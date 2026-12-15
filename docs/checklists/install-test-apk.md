@@ -55,7 +55,11 @@ gerekir ve **kayıtlar silinir**. Böyle bir durumda önce bana haber ver.
       "drop" ve "off"): altta öbek olarak görünür; kaydet.
 - [ ] Bir kelimeye basılı tut (yaklaşık yarım saniye), kelime mavi olunca
       parmağını kaldırmadan yandaki kelimelere kaydır: aradaki kelimeler
-      seçilir. Basılı tutmadan kaydırınca sayfa normal kayar.
+      boşluklarıyla birlikte tek parça seçilir ve ilk kelime seçimde kalır.
+- [ ] Bir kelimeye basılı tutup kaydırmadan bırak: kelime seçili kalır.
+- [ ] Seçim varken metnin boş bir yerine (kenar boşluğu, paragraf arası)
+      dokun: seçim kalkar.
+- [ ] Basılı tutmadan kaydırınca sayfa normal kayar, hiçbir şey seçilmez.
 - [ ] Geri dön, "Kelimeler" sekmesine geç: kayıtlar cümleleriyle listede,
       kelime cümlede sarı işaretli.
 - [ ] "+ Elle ekle": kelime ve cümle yaz, kaydet; listede görünür. Klavye
