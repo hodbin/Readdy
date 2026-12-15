@@ -1,0 +1,135 @@
+import type { DbDriver } from '../driver';
+import { migrate } from '../migrations';
+import {
+  countWords,
+  deleteWord,
+  listWords,
+  listWordsForText,
+  saveWord,
+  type NewSavedWord,
+} from '../savedWords';
+import { createMemoryDriver } from '../testing/memoryDriver';
+
+const SENTENCE = 'She gave it up after a week.';
+
+function entry(overrides: Partial<NewSavedWord> = {}): NewSavedWord {
+  return {
+    surface: 'week',
+    normalized: 'week',
+    sentence: SENTENCE,
+    spans: [[22, 26]],
+    sourceType: 'text',
+    sourceTextId: 'sample-text',
+    ...overrides,
+  };
+}
+
+describe('saved words repository', () => {
+  let db: DbDriver;
+
+  beforeEach(async () => {
+    db = createMemoryDriver();
+    await migrate(db);
+  });
+
+  it('saves a word with its sentence and reads it back', async () => {
+    const { word, created } = await saveWord(db, entry(), 1000);
+    expect(created).toBe(true);
+    expect(word).toEqual({
+      id: expect.any(Number),
+      surface: 'week',
+      normalized: 'week',
+      sentence: SENTENCE,
+      spans: [[22, 26]],
+      sourceType: 'text',
+      sourceTextId: 'sample-text',
+      sourceLabel: null,
+      note: null,
+      createdAt: 1000,
+    });
+    expect(await listWords(db)).toEqual([word]);
+  });
+
+  it('keeps a discontinuous phrase as several spans', async () => {
+    const { word } = await saveWord(
+      db,
+      entry({
+        surface: 'gave … up',
+        normalized: 'gave … up',
+        spans: [
+          [4, 8],
+          [12, 14],
+        ],
+      }),
+    );
+    expect(word.spans).toEqual([
+      [4, 8],
+      [12, 14],
+    ]);
+    expect(word.spans.map(([s, e]) => word.sentence.slice(s, e))).toEqual(['gave', 'up']);
+  });
+
+  it('does not duplicate the same word in the same sentence', async () => {
+    const first = await saveWord(db, entry({ note: 'hafta' }), 1000);
+    const second = await saveWord(db, entry({ note: 'something else' }), 2000);
+    expect(second.created).toBe(false);
+    expect(second.word).toEqual(first.word);
+    expect(await countWords(db)).toBe(1);
+  });
+
+  it('treats the same word in another sentence as a new entry', async () => {
+    await saveWord(db, entry());
+    const other = await saveWord(
+      db,
+      entry({ sentence: 'It took a week.', spans: [[10, 14]], sourceType: 'manual' }),
+    );
+    expect(other.created).toBe(true);
+    expect(await countWords(db)).toBe(2);
+  });
+
+  it('lists newest first', async () => {
+    await saveWord(db, entry({ surface: 'a', normalized: 'a', spans: [[20, 21]] }), 1000);
+    await saveWord(db, entry({ surface: 'gave', normalized: 'gave', spans: [[4, 8]] }), 3000);
+    await saveWord(db, entry(), 2000);
+    expect((await listWords(db)).map((w) => w.normalized)).toEqual(['gave', 'week', 'a']);
+  });
+
+  it('lists the words of one text', async () => {
+    await saveWord(db, entry());
+    await saveWord(db, entry({ sentence: 'One week.', spans: [[4, 8]], sourceTextId: 'other' }));
+    await saveWord(
+      db,
+      entry({
+        sentence: 'A long week.',
+        spans: [[7, 11]],
+        sourceType: 'manual',
+        sourceTextId: null,
+      }),
+    );
+    const words = await listWordsForText(db, 'sample-text');
+    expect(words.map((w) => w.sentence)).toEqual([SENTENCE]);
+  });
+
+  it('stores blank optional fields as null and trims the others', async () => {
+    const { word } = await saveWord(
+      db,
+      entry({ sourceType: 'manual', sourceTextId: null, sourceLabel: '  ', note: ' hafta ' }),
+    );
+    expect(word.sourceLabel).toBeNull();
+    expect(word.note).toBe('hafta');
+  });
+
+  it('rejects empty input', async () => {
+    await expect(saveWord(db, entry({ surface: ' ' }))).rejects.toThrow();
+    await expect(saveWord(db, entry({ sentence: '' }))).rejects.toThrow();
+    await expect(saveWord(db, entry({ spans: [] }))).rejects.toThrow();
+    expect(await countWords(db)).toBe(0);
+  });
+
+  it('deletes an entry', async () => {
+    const { word } = await saveWord(db, entry());
+    expect(await deleteWord(db, word.id)).toBe(true);
+    expect(await deleteWord(db, word.id)).toBe(false);
+    expect(await listWords(db)).toEqual([]);
+  });
+});
