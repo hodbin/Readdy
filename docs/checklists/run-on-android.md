@@ -10,7 +10,7 @@ kurulum (APK) M2'nin sonunda ayrı bir listeyle gelecek.
    ```bash
    node -v
    ```
-   `v20.19` ya da daha yenisi olmalı (`v22` önerilir). Değilse
+   `v22.13` ya da daha yenisi olmalı (Expo SDK 58 daha eskisini kabul etmiyor). Değilse
    [nvm](https://github.com/nvm-sh/nvm) ile kur: `nvm install 22`.
 2. **Depoyu indir ve bağımlılıkları kur.**
    ```bash
