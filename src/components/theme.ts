@@ -8,6 +8,7 @@ export const colors = {
   onPrimary: '#FFFFFF',
   selected: '#BFDBFE',
   saved: '#FDE68A',
+  savedText: '#C2410C',
   danger: '#B91C1C',
   badge: '#FEF3C7',
   badgeText: '#92400E',

@@ -12,8 +12,8 @@
     "notFound": "Metin bulunamadı."
   },
   "reader": {
-    "hint": "Kaydetmek için bir kelimeye dokun.",
-    "phraseHint": "Öbek için aynı cümlede başka kelimelere de dokun.",
+    "hint": "Kelimeye dokun; öbek için basılı tutup kaydır.",
+    "phraseHint": "Öbek için basılı tutup kaydır ya da aynı cümlede başka kelimelere dokun.",
     "save": "Kaydet",
     "cancel": "Vazgeç",
     "saved": "Kaydedildi: {{word}}",
