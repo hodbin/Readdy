@@ -3,10 +3,17 @@
 # texts; it is not a store build.
 name: Android test APK
 
+# A new APK is only needed when native code or app configuration changes;
+# everything else reaches the phone through eas-update.yml.
 on:
   push:
     branches: ['main', 'claude/**']
-    paths-ignore: ['docs/**', '**.md']
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app.json'
+      - 'assets/**'
+      - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 
 concurrency:

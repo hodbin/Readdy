@@ -1,0 +1,54 @@
+# Publishes the JavaScript bundle to EAS Update so the installed test APK picks
+# up code changes at its next launch, without a reinstall.
+name: Publish update
+
+on:
+  push:
+    branches: ['main', 'claude/**']
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+concurrency:
+  group: eas-update-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck, lint, format check and tests
+        run: npm run check
+
+      - name: Skip publishing when Expo is not set up yet
+        if: env.EXPO_TOKEN == ''
+        run: echo "::warning::EXPO_TOKEN secret is missing; update not published."
+
+      - name: Make sure the preview channel exists
+        if: env.EXPO_TOKEN != ''
+        run: npx eas-cli@latest channel:create preview --non-interactive || true
+
+      - name: Publish to the preview channel
+        if: env.EXPO_TOKEN != ''
+        env:
+          EXPO_PUBLIC_SHOW_DRAFTS: '1'
+        run: >
+          npx eas-cli@latest update
+          --branch preview
+          --platform android
+          --message "${GITHUB_SHA::7} $(git log -1 --pretty=%s)"
+          --non-interactive
