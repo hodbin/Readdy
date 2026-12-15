@@ -87,9 +87,17 @@ docs/checklists/ step-by-step lists for first-time tasks
   Drafts are visible, with a badge, in development and in test APKs built with
   `EXPO_PUBLIC_SHOW_DRAFTS=1` (`SHOW_DRAFTS` in `src/content/index.ts`). Store
   builds never set it and show reviewed texts only.
-- `.github/workflows/android-apk.yml` builds a test APK on every push and
-  publishes it as the `apk-latest` pre-release. It is signed with the debug
-  key: fine for the owner's phone, not for the store.
+- `.github/workflows/android-apk.yml` builds a test APK and publishes it as the
+  `apk-latest` pre-release. It runs only when native inputs change
+  (`package.json`, `package-lock.json`, `app.json`, `assets/`). It is signed
+  with the debug key: fine for the owner's phone, not for the store.
+- `.github/workflows/eas-update.yml` publishes the JavaScript bundle to the EAS
+  Update `preview` channel on every push; the test APK fetches it at launch
+  (`src/updates/useAutoUpdate.ts`). It needs the `EXPO_TOKEN` repository secret.
+- The update runtime version is the app `version` in `app.json`. **Bump
+  `version` whenever a native dependency or native config changes**, so an old
+  APK never loads JavaScript that needs native code it does not have; then tell
+  the owner to install the new APK.
 
 ## Decided, do not change without asking
 
