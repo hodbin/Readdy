@@ -1,0 +1,28 @@
+import '@/i18n';
+
+import { Stack } from 'expo-router/stack';
+import { StatusBar } from 'expo-status-bar';
+import { useTranslation } from 'react-i18next';
+
+import { colors } from '@/components/theme';
+import { DbProvider } from '@/db/DbProvider';
+
+export default function RootLayout() {
+  const { t } = useTranslation();
+  return (
+    <DbProvider>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="reader/[id]" options={{ title: '' }} />
+        <Stack.Screen name="add-word" options={{ title: t('addWord.title') }} />
+      </Stack>
+    </DbProvider>
+  );
+}
