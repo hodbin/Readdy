@@ -3,26 +3,32 @@ import { LEVELS, type Level, type ReadingText } from './types';
 
 export const ALL_TEXTS: ReadingText[] = TEXT_FILES as ReadingText[];
 
-/** Drafts are shown in development only; release builds show reviewed texts. */
-export function isVisible(text: ReadingText, isDev: boolean): boolean {
-  return text.status === 'reviewed' || isDev;
+/**
+ * Whether this build shows draft texts: always in development, and in test
+ * APKs built with EXPO_PUBLIC_SHOW_DRAFTS=1. Store builds never set it.
+ */
+export const SHOW_DRAFTS: boolean = __DEV__ || process.env.EXPO_PUBLIC_SHOW_DRAFTS === '1';
+
+/** Drafts are hidden unless the build shows them; reviewed texts always show. */
+export function isVisible(text: ReadingText, showDrafts: boolean): boolean {
+  return text.status === 'reviewed' || showDrafts;
 }
 
 export function visibleTextsByLevel(
-  isDev: boolean,
+  showDrafts: boolean,
   texts: ReadingText[] = ALL_TEXTS,
 ): { level: Level; texts: ReadingText[] }[] {
   return LEVELS.map((level) => ({
     level,
-    texts: texts.filter((text) => text.level === level && isVisible(text, isDev)),
+    texts: texts.filter((text) => text.level === level && isVisible(text, showDrafts)),
   })).filter((group) => group.texts.length > 0);
 }
 
 export function findText(
   id: string,
-  isDev: boolean,
+  showDrafts: boolean,
   texts: ReadingText[] = ALL_TEXTS,
 ): ReadingText | null {
   const text = texts.find((candidate) => candidate.id === id);
-  return text && isVisible(text, isDev) ? text : null;
+  return text && isVisible(text, showDrafts) ? text : null;
 }

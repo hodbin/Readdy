@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, spacing } from '@/components/theme';
-import { findText } from '@/content';
+import { findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { listWordsForText, saveWord, type SavedWord } from '@/db/savedWords';
 import { buildSelection } from '@/reader/selection';
@@ -41,7 +41,7 @@ export default function ReaderScreen() {
   const { t } = useTranslation();
   const db = useDb();
   const insets = useSafeAreaInsets();
-  const text = findText(id, __DEV__);
+  const text = findText(id, SHOW_DRAFTS);
 
   const [picked, setPicked] = useState<Picked | null>(null);
   const [saved, setSaved] = useState<SavedWord[]>([]);

@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 
 import { colors, spacing } from '@/components/theme';
-import { visibleTextsByLevel } from '@/content';
+import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { wordCount } from '@/content/types';
 
 export default function TextsScreen() {
   const { t } = useTranslation();
   const sections = useMemo(
     () =>
-      visibleTextsByLevel(__DEV__).map((group) => ({
+      visibleTextsByLevel(SHOW_DRAFTS).map((group) => ({
         title: t('texts.level', { level: group.level }),
         data: group.texts,
       })),
