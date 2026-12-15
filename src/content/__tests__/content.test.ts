@@ -1,0 +1,75 @@
+import fs from 'fs';
+import path from 'path';
+
+import { ALL_TEXTS, findText, isVisible, visibleTextsByLevel } from '../index';
+import { validateText, wordCount, type ReadingText } from '../types';
+
+const TEXT_DIR = path.join(__dirname, '../../../content/texts');
+
+describe('text files', () => {
+  const files = fs.readdirSync(TEXT_DIR).filter((name) => name.endsWith('.json'));
+
+  it('are all registered in content/texts/index.ts', () => {
+    const ids = ALL_TEXTS.map((text) => text.id).sort();
+    expect(ids).toEqual(files.map((name) => name.replace(/\.json$/, '')).sort());
+  });
+
+  it.each(files)('%s is well formed and named after its id', (name) => {
+    const text = JSON.parse(fs.readFileSync(path.join(TEXT_DIR, name), 'utf8'));
+    expect(validateText(text)).toEqual([]);
+    expect(`${text.id}.json`).toBe(name);
+  });
+
+  it('have unique ids', () => {
+    const ids = ALL_TEXTS.map((text) => text.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('validateText', () => {
+  it('reports problems', () => {
+    expect(validateText(null)).toEqual(['not an object']);
+    const problems = validateText({
+      id: 'Bad Id',
+      title: '',
+      level: 'C2',
+      status: 'published',
+      paragraphs: [[], ['ok', ' padded ']],
+    });
+    expect(problems).toHaveLength(6);
+  });
+});
+
+describe('visibility', () => {
+  const draft: ReadingText = {
+    id: 'draft-text',
+    title: 'Draft',
+    level: 'B2',
+    status: 'draft',
+    paragraphs: [['One two three.']],
+  };
+  const reviewed: ReadingText = { ...draft, id: 'reviewed-text', status: 'reviewed', level: 'B1' };
+
+  it('hides drafts outside development', () => {
+    expect(isVisible(draft, false)).toBe(false);
+    expect(isVisible(draft, true)).toBe(true);
+    expect(isVisible(reviewed, false)).toBe(true);
+  });
+
+  it('groups visible texts by level and drops empty levels', () => {
+    expect(visibleTextsByLevel(false, [draft, reviewed])).toEqual([
+      { level: 'B1', texts: [reviewed] },
+    ]);
+    expect(visibleTextsByLevel(true, [draft, reviewed]).map((g) => g.level)).toEqual(['B1', 'B2']);
+  });
+
+  it('does not open a hidden draft by id', () => {
+    expect(findText('draft-text', false, [draft])).toBeNull();
+    expect(findText('draft-text', true, [draft])).toBe(draft);
+    expect(findText('missing', true, [draft])).toBeNull();
+  });
+
+  it('counts words', () => {
+    expect(wordCount(draft)).toBe(3);
+  });
+});
