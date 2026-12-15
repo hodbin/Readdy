@@ -1,0 +1,118 @@
+# Readdy
+
+Mobile app for Turkish-speaking adults moving their English from B1 to B2–C1 by
+reading. The user reads short levelled texts, saves an unknown word or phrase
+together with the sentence it occurs in, sees a Turkish explanation, and reviews
+with spaced repetition. The first user is the owner, replacing a hand-kept
+vocabulary notebook. The owner is new to mobile development (background:
+embedded C, Python, C#).
+
+## Status
+
+Milestones are implemented one at a time; stop at the end of each and wait for
+the owner to start the next.
+
+- **M1 (current):** skeleton, schema, reader, save word/phrase with sentence,
+  manual add form, word list, three sample texts.
+- M2: FSRS scheduling, daily review screen, unit tests, standalone APK on the
+  owner's phone.
+- M3: explanation service, JSON schema, cache, 50-item evaluation set and
+  script, proxy server design.
+- M4: add words by camera (on-device OCR).
+- M5: content pipeline, 30 texts (B1 and B2), weekly summary.
+- M6: closed beta prep: privacy-respecting usage metrics, paywall, store
+  checklist.
+
+Out of scope: speaking practice, social features, a second language pair, a web
+version, user accounts, cloud sync.
+
+## Commands
+
+```bash
+npm start            # Expo dev server (open on the phone with Expo Go)
+npm test             # Jest unit tests
+npm run lint         # ESLint
+npm run typecheck    # tsc --noEmit
+npm run format       # Prettier write
+npm run format:check # Prettier check
+npm run check        # typecheck + lint + format:check + test
+```
+
+Run `npm run check` at the end of every step and show the output.
+
+Install Expo-managed packages with `npx expo install <pkg>` so versions match
+the SDK. Expo changes between SDK releases: check the installed package's types
+in `node_modules` (or the versioned docs) before using an Expo API from memory.
+
+## Architecture
+
+- Expo (React Native) + TypeScript, Expo Router. Development on Ubuntu, test
+  device is an Android 13 phone. iOS comes later.
+- All data is on the device in SQLite (`expo-sqlite`). Reading and review work
+  offline.
+
+```
+src/app/         Expo Router screens only; no business logic
+src/db/          driver interface, migrations, repositories
+src/reader/      tokenizer, selection and normalisation (pure TS)
+src/content/     text types, registry, visibility rules
+src/i18n/        i18next setup and tr.json
+src/components/  shared UI
+content/texts/   in-app texts as JSON (status, level, sentences)
+docs/checklists/ step-by-step lists for first-time tasks
+```
+
+### Data layer
+
+- Screens never call `expo-sqlite` directly. They use repositories, which take
+  a `DbDriver` (`src/db/driver.ts`). The app uses the Expo adapter; tests use a
+  `better-sqlite3` adapter against a real in-memory SQLite.
+- Schema changes are numbered migrations in `src/db/migrations.ts`, tracked with
+  `PRAGMA user_version`. Never edit a migration that has shipped; add a new one.
+- Timestamps are UTC milliseconds (INTEGER).
+- The saved unit is one **word or phrase in one sentence**
+  (`UNIQUE (normalized, sentence)`). The same word in another sentence is a
+  separate entry, because meaning depends on context.
+- `spans` is a JSON list of `[start, end)` offsets into `sentence`. A phrase may
+  be discontinuous ("gave … up"), so there can be more than one span.
+- In-app texts are not stored in the database. Entries point to them by id.
+
+### Content
+
+- Texts live in `content/texts/*.json`, already split into paragraphs and
+  sentences, so the sentence of a tapped word is never guessed at run time.
+- Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
+  Drafts are visible in development builds only, with a badge; release builds
+  show reviewed texts only.
+
+## Decided, do not change without asking
+
+Ask first, with reasons, before changing any of these or adding a dependency.
+Never add a paid service without asking.
+
+- Spaced repetition uses an open-source FSRS implementation; do not write one.
+- Explanations come from a language-model API behind a provider interface, with
+  output validated against a fixed JSON schema and cached on the device.
+- Camera add uses on-device OCR; the image never leaves the device.
+- No ORM; hand-written SQL.
+
+## Rules
+
+- **Copyright:** text from publishers' graded readers never enters the app or
+  the repository. In-app texts are original. From their own book the user adds
+  only a word and a one-sentence context. Show the owner the licence before
+  adding any word list or dictionary data. Evaluation-set sentences are
+  original too.
+- **Secrets:** no API key in the app bundle or the repository. In release,
+  calls go through a small proxy server (designed together in M3).
+- **Explanation quality is measured:** a fixed evaluation set of 50 words with
+  contexts lives in the repository, with a script that reruns it when the
+  prompt or model changes and shows outputs side by side with the previous run.
+- **Tests:** review scheduling and the data layer come with unit tests.
+- **Language:** UI is Turkish, every string goes through i18n
+  (`src/i18n/tr.json`); no hard-coded UI text. Code, comments and commit
+  messages are English.
+- **Commits:** small and focused.
+- **First-time tasks** (running on a device, building, store submission): give
+  the owner a step-by-step checklist in `docs/checklists/`; assume nothing.
+- Talk to the owner in Turkish.
