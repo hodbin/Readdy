@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Readdy",
-    "slug": "readdy",
+    "slug": "hasan-cengiz",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -24,6 +24,13 @@
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "preview"
+      },
+      "url": "https://u.expo.dev/49ce3183-d734-4b9a-8776-85e12e5ea11f"
+    },
+    "owner": "hodbin",
+    "extra": {
+      "eas": {
+        "projectId": "49ce3183-d734-4b9a-8776-85e12e5ea11f"
       }
     }
   }
