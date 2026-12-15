@@ -49,9 +49,13 @@ gerekir ve **kayıtlar silinir**. Böyle bir durumda önce bana haber ver.
       "Taslak" etiketi var.
 - [ ] Bir metni aç, bir kelimeye dokun: kelime mavi olur, altta kelime ve
       "Kaydet" çıkar.
-- [ ] "Kaydet"e dokun: "Kaydedildi" yazısı görünür, kelime metinde sarı kalır.
+- [ ] "Kaydet"e dokun: "Kaydedildi" yazısı görünür, kelimenin harfleri metinde
+      turuncu ve kalın kalır.
 - [ ] Aynı cümlede iki ayrı kelimeye dokun (örn. "The Repair Café" metninde
       "drop" ve "off"): altta öbek olarak görünür; kaydet.
+- [ ] Bir kelimeye basılı tut (yaklaşık yarım saniye), kelime mavi olunca
+      parmağını kaldırmadan yandaki kelimelere kaydır: aradaki kelimeler
+      seçilir. Basılı tutmadan kaydırınca sayfa normal kayar.
 - [ ] Geri dön, "Kelimeler" sekmesine geç: kayıtlar cümleleriyle listede,
       kelime cümlede sarı işaretli.
 - [ ] "+ Elle ekle": kelime ve cümle yaz, kaydet; listede görünür. Klavye
