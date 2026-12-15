@@ -40,6 +40,8 @@ npm run check        # typecheck + lint + format:check + test
 
 Run `npm run check` at the end of every step and show the output.
 
+Import `Stack` from `expo-router/stack` and `Tabs` from `expo-router/js-tabs` (SDK 58).
+
 Install Expo-managed packages with `npx expo install <pkg>` so versions match
 the SDK. Expo changes between SDK releases: check the installed package's types
 in `node_modules` (or the versioned docs) before using an Expo API from memory.
