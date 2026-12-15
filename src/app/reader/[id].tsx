@@ -16,7 +16,14 @@ import { colors, spacing } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { listWords, saveWord, type SavedWord } from '@/db/savedWords';
-import { chunkTokens, nearestRect, wordRange, type Rect } from '@/reader/layout';
+import {
+  chunkTokens,
+  isInsideRun,
+  nearestRect,
+  wordAtFraction,
+  wordRange,
+  type Rect,
+} from '@/reader/layout';
 import { buildSelection } from '@/reader/selection';
 import { normalize, tokenize, type Token } from '@/reader/tokenize';
 
@@ -32,6 +39,7 @@ const NOTICE_MS = 2500;
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
+const NOTHING_PICKED: ReadonlySet<number> = new Set();
 
 /** An in-progress press-and-slide selection. */
 interface Drag {
@@ -76,9 +84,10 @@ export default function ReaderScreen() {
   const drag = useRef<Drag | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdStart = useRef({ x: 0, y: 0 });
-  const ignorePress = useRef(false);
+  /** True while the current touch can still turn out to be a short tap. */
+  const touchIsTap = useRef(false);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
-  /** Page position of the text container, measured when a drag starts. */
+  /** Page position of the page content, measured when a touch starts. */
   const contentOrigin = useRef({ x: 0, y: 0 });
   const paragraphOffsets = useRef<{ x: number; y: number }[]>([]);
   /** Measured boxes of each chunk, per paragraph, relative to the paragraph. */
@@ -147,11 +156,53 @@ export default function ReaderScreen() {
     );
   }
 
-  const onWordPress = (paragraph: number, sentence: number, wordIndex: number) => {
-    // Lifting the finger after a hold also counts as a press; ignore that one.
-    if (ignorePress.current) return;
+  /** Finds the word at a point of the screen, if there is one. */
+  const wordAt = (pageX: number, pageY: number): Drag | null => {
+    const x = pageX - contentOrigin.current.x;
+    const y = pageY - contentOrigin.current.y;
+    for (let p = 0; p < paragraphChunks.length; p++) {
+      const offset = paragraphOffsets.current[p];
+      const rects = chunkRects.current[p];
+      if (!offset || !rects) continue;
+      const localX = x - offset.x;
+      const localY = y - offset.y;
+      const hit = rects.findIndex(
+        (rect) =>
+          rect &&
+          localX >= rect.x &&
+          localX <= rect.x + rect.width &&
+          localY >= rect.y &&
+          localY <= rect.y + rect.height,
+      );
+      const rect = rects[hit];
+      if (!rect) continue;
+      const chunk = paragraphChunks[p][hit];
+      const wordIndex = wordAtFraction(chunk, (localX - rect.x) / rect.width);
+      return wordIndex < 0 ? null : { paragraph: p, sentence: chunk.sentence, anchor: wordIndex };
+    }
+    return null;
+  };
+
+  const measureContent = (then?: () => void) => {
+    contentRef.current?.measure((_x, _y, _width, _height, pageX, pageY) => {
+      contentOrigin.current = { x: pageX, y: pageY };
+      then?.();
+    });
+  };
+
+  const clearHold = () => {
+    if (holdTimer.current) clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+  };
+
+  // A short tap on a word adds it to (or removes it from) the selection; a tap
+  // anywhere else clears the selection.
+  const onTap = (pageX: number, pageY: number) => {
+    const word = wordAt(pageX, pageY);
     setNotice(null);
     setPicked((current) => {
+      if (!word) return null;
+      const { paragraph, sentence, anchor: wordIndex } = word;
       const sameSentence =
         current && current.paragraph === paragraph && current.sentence === sentence;
       if (!sameSentence) return { paragraph, sentence, wordIndexes: [wordIndex] };
@@ -162,46 +213,29 @@ export default function ReaderScreen() {
     });
   };
 
-  const clearHold = () => {
-    if (holdTimer.current) clearTimeout(holdTimer.current);
-    holdTimer.current = null;
-  };
-
-  // Press and hold a word, then slide to select the words up to the finger.
-  // Long presses are timed here rather than with Text.onLongPress so that the
-  // same finger can go on to drag.
+  // All touches on the page are handled here rather than with Text.onPress, so
+  // that one finger can tap, hold, and then slide. Holding a word selects it;
+  // sliding on from there extends the selection within the sentence.
   const onTouchStart = (event: GestureResponderEvent) => {
     clearHold();
     const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
     const start = { x: touch.pageX, y: touch.pageY };
     holdStart.current = start;
-    contentRef.current?.measure((_x, _y, _width, _height, pageX, pageY) => {
-      contentOrigin.current = { x: pageX, y: pageY };
-    });
+    touchIsTap.current = true;
+    measureContent();
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
-      const x = start.x - contentOrigin.current.x;
-      const y = start.y - contentOrigin.current.y;
-      for (let p = 0; p < paragraphChunks.length; p++) {
-        const offset = paragraphOffsets.current[p];
-        const rects = chunkRects.current[p];
-        if (!offset || !rects) continue;
-        const hit = rects.findIndex(
-          (rect) =>
-            rect &&
-            x - offset.x >= rect.x &&
-            x - offset.x <= rect.x + rect.width &&
-            y - offset.y >= rect.y &&
-            y - offset.y <= rect.y + rect.height,
-        );
-        const chunk = hit >= 0 ? paragraphChunks[p][hit] : undefined;
-        if (!chunk || chunk.firstWord < 0) continue;
-        drag.current = { paragraph: p, sentence: chunk.sentence, anchor: chunk.firstWord };
-        setNotice(null);
-        setPicked({ paragraph: p, sentence: chunk.sentence, wordIndexes: [chunk.firstWord] });
-        setDragging(true); // stops the page scrolling under the finger
-        return;
-      }
+      touchIsTap.current = false;
+      const word = wordAt(start.x, start.y);
+      if (!word) return;
+      drag.current = word;
+      setNotice(null);
+      setPicked({
+        paragraph: word.paragraph,
+        sentence: word.sentence,
+        wordIndexes: [word.anchor],
+      });
+      setDragging(true); // stops the page scrolling under the finger
     }, HOLD_MS);
   };
 
@@ -212,7 +246,10 @@ export default function ReaderScreen() {
       // Moving before the hold time is a scroll, not a selection.
       const moved =
         Math.abs(touch.pageX - holdStart.current.x) + Math.abs(touch.pageY - holdStart.current.y);
-      if (moved > HOLD_SLOP) clearHold();
+      if (moved > HOLD_SLOP) {
+        touchIsTap.current = false;
+        clearHold();
+      }
       return;
     }
     const offset = paragraphOffsets.current[current.paragraph] ?? { x: 0, y: 0 };
@@ -238,17 +275,29 @@ export default function ReaderScreen() {
     );
   };
 
-  const endDrag = () => {
+  const onTouchEnd = () => {
     clearHold();
+    if (drag.current) {
+      // The selection stays; lifting the finger only ends the slide.
+      drag.current = null;
+      setDragging(false);
+    } else if (touchIsTap.current) {
+      const { x, y } = holdStart.current;
+      measureContent(() => onTap(x, y));
+    }
+    touchIsTap.current = false;
+  };
+
+  // The system took the touch away, usually because the page started scrolling.
+  const onTouchCancel = () => {
+    clearHold();
+    touchIsTap.current = false;
     if (!drag.current) return;
     drag.current = null;
-    ignorePress.current = true;
-    setTimeout(() => {
-      ignorePress.current = false;
-    }, 300);
     setDragging(false);
   };
 
+  const pickedSet = new Set(picked?.wordIndexes ?? []);
   const pickedSentence = picked ? text.paragraphs[picked.paragraph][picked.sentence] : null;
   const selection =
     picked && pickedSentence
@@ -281,17 +330,18 @@ export default function ReaderScreen() {
   return (
     <View style={styles.screen}>
       <Stack.Screen options={{ title: text.title }} />
-      <ScrollView contentContainerStyle={styles.content} scrollEnabled={!dragging}>
-        <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
-        <Text style={styles.title}>{text.title}</Text>
+      <ScrollView contentContainerStyle={styles.scroll} scrollEnabled={!dragging}>
         <View
           ref={contentRef}
           collapsable={false}
+          style={styles.content}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
-          onTouchEnd={endDrag}
-          onTouchCancel={endDrag}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchCancel}
         >
+          <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+          <Text style={styles.title}>{text.title}</Text>
           {paragraphChunks.map((chunks, p) => (
             <View
               key={p}
@@ -303,7 +353,8 @@ export default function ReaderScreen() {
             >
               {chunks.map((chunk, c) => {
                 const s = chunk.sentence;
-                const isPickedSentence = picked?.paragraph === p && picked.sentence === s;
+                const pickedHere =
+                  picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
                 return (
                   <Text
                     key={c}
@@ -313,24 +364,33 @@ export default function ReaderScreen() {
                     }}
                   >
                     {chunk.pieces.map((piece, index) => {
-                      if (piece.wordIndex < 0) return piece.text;
-                      const isPicked =
-                        isPickedSentence && picked.wordIndexes.includes(piece.wordIndex);
+                      if (piece.wordIndex < 0) {
+                        // Punctuation between two selected words joins the highlight.
+                        return isInsideRun(pickedHere, piece.after) ? (
+                          <Text key={index} style={styles.picked}>
+                            {piece.text}
+                          </Text>
+                        ) : (
+                          piece.text
+                        );
+                      }
                       return (
                         <Text
                           key={index}
-                          onPress={() => onWordPress(p, s, piece.wordIndex)}
-                          suppressHighlighting
                           style={[
                             savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
-                            isPicked && styles.picked,
+                            pickedHere.has(piece.wordIndex) && styles.picked,
                           ]}
                         >
                           {piece.text}
                         </Text>
                       );
                     })}
-                    {c < chunks.length - 1 ? ' ' : ''}
+                    {c < chunks.length - 1 && (
+                      <Text style={isInsideRun(pickedHere, chunk.endsAfter) && styles.picked}>
+                        {' '}
+                      </Text>
+                    )}
                   </Text>
                 );
               })}
@@ -370,7 +430,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   muted: { color: colors.muted },
-  content: { padding: spacing.lg, paddingBottom: spacing.lg * 2 },
+  scroll: { flexGrow: 1 },
+  content: { flexGrow: 1, padding: spacing.lg, paddingBottom: spacing.lg * 2 },
   level: { fontSize: 13, fontWeight: '700', color: colors.muted, textTransform: 'uppercase' },
   title: {
     fontSize: 26,
