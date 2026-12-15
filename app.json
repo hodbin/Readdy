@@ -17,6 +17,14 @@
       "package": "com.hodbin.readdy"
     },
     "plugins": ["expo-router", "expo-sqlite", "expo-localization"],
-    "scheme": "readdy"
+    "scheme": "readdy",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "requestHeaders": {
+        "expo-channel-name": "preview"
+      }
+    }
   }
 }

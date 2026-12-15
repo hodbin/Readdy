@@ -6,9 +6,11 @@ import { useTranslation } from 'react-i18next';
 
 import { colors } from '@/components/theme';
 import { DbProvider } from '@/db/DbProvider';
+import { useAutoUpdate } from '@/updates/useAutoUpdate';
 
 export default function RootLayout() {
   const { t } = useTranslation();
+  useAutoUpdate();
   return (
     <DbProvider>
       <StatusBar style="dark" />
