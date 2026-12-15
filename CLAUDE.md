@@ -84,8 +84,12 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Texts live in `content/texts/*.json`, already split into paragraphs and
   sentences, so the sentence of a tapped word is never guessed at run time.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
-  Drafts are visible in development builds only, with a badge; release builds
-  show reviewed texts only.
+  Drafts are visible, with a badge, in development and in test APKs built with
+  `EXPO_PUBLIC_SHOW_DRAFTS=1` (`SHOW_DRAFTS` in `src/content/index.ts`). Store
+  builds never set it and show reviewed texts only.
+- `.github/workflows/android-apk.yml` builds a test APK on every push and
+  publishes it as the `apk-latest` pre-release. It is signed with the debug
+  key: fine for the owner's phone, not for the store.
 
 ## Decided, do not change without asking
 

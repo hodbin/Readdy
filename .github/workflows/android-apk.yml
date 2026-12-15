@@ -1,0 +1,69 @@
+# Builds an installable test APK so the app can be tried on a phone without a
+# development computer. The APK is signed with the debug key and shows draft
+# texts; it is not a store build.
+name: Android test APK
+
+on:
+  push:
+    branches: ['main', 'claude/**']
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to publish the APK as a pre-release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - run: npm ci
+
+      - name: Typecheck, lint, format check and tests
+        run: npm run check
+
+      - name: Generate the native Android project
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build the APK (64-bit ARM only, to keep the build short)
+        working-directory: android
+        env:
+          EXPO_PUBLIC_SHOW_DRAFTS: '1'
+          NODE_ENV: production
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk readdy-test.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: readdy-test-apk
+          path: readdy-test.apk
+
+      - name: Publish as the apk-latest pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-latest --cleanup-tag --yes || true
+          gh release create apk-latest readdy-test.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Test APK" \
+            --notes "Test build of ${GITHUB_SHA::7} from ${GITHUB_REF_NAME}. Debug-signed, shows draft texts. Not a store build."
