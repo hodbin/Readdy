@@ -1,0 +1,32 @@
+import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
+
+import { splitBySpans, type Span } from '@/reader/selection';
+
+import { colors } from './theme';
+
+interface Props {
+  sentence: string;
+  spans: Span[];
+  style?: StyleProp<TextStyle>;
+}
+
+/** A sentence with the saved word or phrase marked. */
+export function HighlightedSentence({ sentence, spans, style }: Props) {
+  return (
+    <Text style={style}>
+      {splitBySpans(sentence, spans).map((piece, index) =>
+        piece.highlighted ? (
+          <Text key={index} style={styles.highlight}>
+            {piece.text}
+          </Text>
+        ) : (
+          piece.text
+        ),
+      )}
+    </Text>
+  );
+}
+
+const styles = StyleSheet.create({
+  highlight: { backgroundColor: colors.saved, fontWeight: '600' },
+});
