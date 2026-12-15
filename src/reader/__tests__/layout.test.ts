@@ -1,4 +1,4 @@
-import { chunkTokens, nearestRect, wordRange } from '../layout';
+import { chunkTokens, isInsideRun, nearestRect, wordAtFraction, wordRange } from '../layout';
 import { tokenize } from '../tokenize';
 
 describe('chunkTokens', () => {
@@ -60,7 +60,12 @@ describe('nearestRect', () => {
 });
 
 describe('wordRange', () => {
-  const chunk = (firstWord: number, lastWord: number) => ({ pieces: [], firstWord, lastWord });
+  const chunk = (firstWord: number, lastWord: number) => ({
+    pieces: [],
+    firstWord,
+    lastWord,
+    endsAfter: lastWord,
+  });
 
   it('covers the words between the anchor and the chunk in both directions', () => {
     expect(wordRange(2, chunk(4, 5))).toEqual([2, 3, 4, 5]);
@@ -70,5 +75,41 @@ describe('wordRange', () => {
 
   it('keeps only the anchor over punctuation', () => {
     expect(wordRange(3, chunk(-1, -1))).toEqual([3]);
+  });
+});
+
+describe('punctuation and spaces between words', () => {
+  const chunks = chunkTokens(tokenize('"Wait," she said - and/or.'));
+
+  it('records which word each piece and each trailing space follows', () => {
+    expect(chunks.map((chunk) => chunk.endsAfter)).toEqual([0, 1, 2, 2, 4]);
+    expect(chunks[0].pieces.map((piece) => piece.after)).toEqual([-1, 0, 0]);
+    expect(chunks[3].pieces.map((piece) => piece.after)).toEqual([2]);
+  });
+
+  it('is inside a run only when the words on both sides are selected', () => {
+    expect(isInsideRun(new Set([1, 2]), 1)).toBe(true);
+    expect(isInsideRun(new Set([1, 2]), 2)).toBe(false);
+    expect(isInsideRun(new Set([1, 3]), 1)).toBe(false);
+    expect(isInsideRun(new Set([0]), -1)).toBe(false);
+  });
+});
+
+describe('wordAtFraction', () => {
+  const [quoted, , , dash, pair] = chunkTokens(tokenize('"Wait," she said - and/or.'));
+
+  it('finds the word under a position', () => {
+    expect(wordAtFraction(pair, 0.1)).toBe(3);
+    expect(wordAtFraction(pair, 0.8)).toBe(4);
+  });
+
+  it('snaps punctuation to a neighbouring word', () => {
+    expect(wordAtFraction(quoted, 0)).toBe(0);
+    expect(wordAtFraction(quoted, 1)).toBe(0);
+    expect(wordAtFraction(pair, 1)).toBe(4);
+  });
+
+  it('returns -1 for punctuation-only chunks', () => {
+    expect(wordAtFraction(dash, 0.5)).toBe(-1);
   });
 });
