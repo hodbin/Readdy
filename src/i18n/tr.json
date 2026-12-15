@@ -1,0 +1,53 @@
+{
+  "tabs": {
+    "texts": "Metinler",
+    "words": "Kelimeler"
+  },
+  "texts": {
+    "title": "Metinler",
+    "level": "Seviye {{level}}",
+    "wordCount": "{{n}} kelime",
+    "draft": "Taslak",
+    "empty": "Henüz okunacak metin yok.",
+    "notFound": "Metin bulunamadı."
+  },
+  "reader": {
+    "hint": "Kaydetmek için bir kelimeye dokun.",
+    "phraseHint": "Öbek için aynı cümlede başka kelimelere de dokun.",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "saved": "Kaydedildi: {{word}}",
+    "alreadySaved": "Zaten kayıtlı: {{word}}",
+    "saveFailed": "Kaydedilemedi. Tekrar dene."
+  },
+  "words": {
+    "title": "Kelimeler",
+    "total": "{{n}} kayıt",
+    "empty": "Henüz kelime kaydetmedin. Bir metin aç ve bilmediğin kelimeye dokun, ya da kendi kitabından elle ekle.",
+    "add": "Elle ekle",
+    "delete": "Sil",
+    "deleteTitle": "Kayıt silinsin mi?",
+    "deleteMessage": "\"{{word}}\" listeden kaldırılacak.",
+    "cancel": "Vazgeç",
+    "sourceManual": "Elle eklendi",
+    "loadFailed": "Kelimeler yüklenemedi."
+  },
+  "addWord": {
+    "title": "Elle ekle",
+    "word": "Kelime ya da öbek",
+    "wordPlaceholder": "cümledeki haliyle, örn. gave ... up",
+    "sentence": "Geçtiği cümle",
+    "sentencePlaceholder": "Kitaptaki cümlenin tamamı (tek cümle)",
+    "source": "Kitap adı (isteğe bağlı)",
+    "note": "Türkçe karşılık / not (isteğe bağlı)",
+    "save": "Kaydet",
+    "errorWord": "Kelimeyi yaz.",
+    "errorSentence": "Cümleyi yaz.",
+    "errorNotInSentence": "Kelime cümlede bu biçimde geçmiyor. Cümledeki haliyle yaz; ayrık öbekte araya ... koy.",
+    "alreadySaved": "Bu kelime bu cümleyle zaten kayıtlı.",
+    "saveFailed": "Kaydedilemedi. Tekrar dene."
+  },
+  "app": {
+    "dbError": "Veritabanı açılamadı."
+  }
+}
