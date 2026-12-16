@@ -16,6 +16,15 @@ import { colors, spacing } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
+import { getSetting, setSetting } from '@/db/settings';
+import { isTextRead, setTextRead } from '@/db/textProgress';
+import {
+  DEFAULT_FONT_SIZE,
+  FONT_SIZE_SETTING,
+  lineHeightFor,
+  parseFontSize,
+  stepFontSize,
+} from '@/reader/fontSize';
 import {
   chunkTokens,
   isInsideRun,
@@ -50,7 +59,8 @@ interface Drag {
 }
 
 export default function ReaderScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // `entry` is the id of a saved word to scroll to and select on opening.
+  const { id, entry: entryParam } = useLocalSearchParams<{ id: string; entry?: string }>();
   const { t } = useTranslation();
   const db = useDb();
   const insets = useSafeAreaInsets();
@@ -60,6 +70,11 @@ export default function ReaderScreen() {
   const [saved, setSaved] = useState<SavedWord[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
+  const [isRead, setIsRead] = useState(false);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const focusedEntry = useRef(false);
 
   const [dragging, setDragging] = useState(false);
   const drag = useRef<Drag | null>(null);
@@ -99,13 +114,46 @@ export default function ReaderScreen() {
     [saved, blocks, tokens],
   );
 
+  // When opened from a saved word, select that entry and scroll to it once.
+  const focusOnEntry = (words: SavedWord[]) => {
+    if (focusedEntry.current || !entryParam) return;
+    focusedEntry.current = true;
+    const entry = words.find((word) => String(word.id) === entryParam);
+    if (!entry) return;
+    for (let p = 0; p < blocks.length; p++) {
+      const s = blocks[p].indexOf(entry.sentence);
+      if (s < 0) continue;
+      const wordIndexes = wordIndexesOfEntry(entry, tokens[p][s]);
+      if (wordIndexes.length === 0) return;
+      setPicked({ paragraph: p, sentence: s, wordIndexes });
+      // The layout is measured asynchronously; retry briefly until it is known.
+      let attempts = 0;
+      const scroll = () => {
+        const offset = paragraphOffsets.current[p];
+        const chunk = paragraphChunks[p].findIndex(
+          (candidate) => candidate.sentence === s && candidate.firstWord >= 0,
+        );
+        const rect = chunkRects.current[p]?.[chunk];
+        if (offset && rect) {
+          scrollRef.current?.scrollTo({ y: Math.max(offset.y + rect.y - 96, 0), animated: true });
+        } else if (attempts++ < 15) {
+          setTimeout(scroll, 100);
+        }
+      };
+      setTimeout(scroll, 100);
+      return;
+    }
+  };
+
   // Reload on focus so words added elsewhere are marked too.
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
       listWords(db)
         .then((words) => {
-          if (!cancelled) setSaved(words);
+          if (cancelled) return;
+          setSaved(words);
+          focusOnEntry(words);
         })
         .catch(() => {
           // Marking saved words is a convenience; reading still works without it.
@@ -113,8 +161,30 @@ export default function ReaderScreen() {
       return () => {
         cancelled = true;
       };
+      // focusOnEntry only acts once, on the first load.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [db]),
   );
+
+  const textId = text?.id;
+  useEffect(() => {
+    let cancelled = false;
+    getSetting(db, FONT_SIZE_SETTING)
+      .then((stored) => {
+        if (!cancelled) setFontSize(parseFontSize(stored));
+      })
+      .catch(() => {});
+    if (textId) {
+      isTextRead(db, textId)
+        .then((read) => {
+          if (!cancelled) setIsRead(read);
+        })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [db, textId]);
 
   useEffect(
     () => () => {
@@ -317,6 +387,18 @@ export default function ReaderScreen() {
     }
   };
 
+  const changeFontSize = (direction: 1 | -1) => {
+    const next = stepFontSize(fontSize, direction);
+    setFontSize(next);
+    setSetting(db, FONT_SIZE_SETTING, String(next)).catch(() => {});
+  };
+
+  const toggleRead = () => {
+    const next = !isRead;
+    setIsRead(next);
+    setTextRead(db, text.id, next).catch(() => setIsRead(!next));
+  };
+
   const onSave = async () => {
     if (!selection || !pickedSentence) return;
     try {
@@ -338,8 +420,30 @@ export default function ReaderScreen() {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: text.title }} />
-      <ScrollView contentContainerStyle={styles.scroll} scrollEnabled={!dragging}>
+      <Stack.Screen
+        options={{
+          title: text.title,
+          headerRight: () => (
+            <View style={styles.headerButtons}>
+              <Pressable
+                hitSlop={8}
+                onPress={() => changeFontSize(-1)}
+                accessibilityLabel={t('reader.smallerText')}
+              >
+                <Text style={styles.headerButtonSmall}>A</Text>
+              </Pressable>
+              <Pressable
+                hitSlop={8}
+                onPress={() => changeFontSize(1)}
+                accessibilityLabel={t('reader.largerText')}
+              >
+                <Text style={styles.headerButtonLarge}>A</Text>
+              </Pressable>
+            </View>
+          ),
+        }}
+      />
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll} scrollEnabled={!dragging}>
         <View
           ref={contentRef}
           collapsable={false}
@@ -366,7 +470,11 @@ export default function ReaderScreen() {
                 return (
                   <Text
                     key={c}
-                    style={p === 0 ? styles.titleChunk : styles.chunk}
+                    style={
+                      p === 0
+                        ? styles.titleChunk
+                        : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
+                    }
                     onLayout={(event) => {
                       (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
                     }}
@@ -405,6 +513,14 @@ export default function ReaderScreen() {
             </View>
           ))}
         </View>
+        <Pressable
+          style={[styles.readButton, isRead && styles.readButtonDone]}
+          onPress={toggleRead}
+        >
+          <Text style={[styles.readButtonText, isRead && styles.readButtonTextDone]}>
+            {t(isRead ? 'reader.read' : 'reader.markRead')}
+          </Text>
+        </Pressable>
       </ScrollView>
 
       <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
@@ -447,7 +563,28 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   muted: { color: colors.muted },
   scroll: { flexGrow: 1 },
-  content: { flexGrow: 1, padding: spacing.lg, paddingBottom: spacing.lg * 2 },
+  headerButtons: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: spacing.md,
+    paddingHorizontal: spacing.sm,
+  },
+  headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
+  headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
+  readButton: {
+    marginHorizontal: spacing.lg,
+    marginBottom: spacing.lg,
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  readButtonDone: { borderColor: colors.success, backgroundColor: colors.successTint },
+  readButtonText: { fontSize: 16, color: colors.text },
+  readButtonTextDone: { color: colors.success, fontWeight: '600' },
+  content: { flexGrow: 1, padding: spacing.lg, paddingBottom: spacing.lg },
   level: { fontSize: 13, fontWeight: '700', color: colors.muted, textTransform: 'uppercase' },
   titleBlock: {
     flexDirection: 'row',
