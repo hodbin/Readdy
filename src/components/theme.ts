@@ -7,6 +7,7 @@ export const colors = {
   primary: '#1D4ED8',
   onPrimary: '#FFFFFF',
   selected: '#BFDBFE',
+  selectedCard: '#EFF6FF',
   saved: '#FDE68A',
   savedText: '#C2410C',
   danger: '#B91C1C',

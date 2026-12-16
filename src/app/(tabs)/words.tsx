@@ -1,14 +1,14 @@
 import { Link, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { colors, spacing } from '@/components/theme';
 import { ALL_TEXTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
-import { deleteWord, listWords, type SavedWord } from '@/db/savedWords';
+import { deleteWord, deleteWords, listWords, type SavedWord } from '@/db/savedWords';
 import { filterWords, sourceFilters } from '@/words/filters';
 
 function textTitle(textId: string): string | undefined {
@@ -50,12 +50,53 @@ export default function WordsScreen() {
   const activeKey = filters.some((filter) => filter.key === filterKey) ? filterKey : null;
   const shown = useMemo(() => filterWords(words, activeKey), [words, activeKey]);
 
+  // Multi-select: a long press on a card starts it, taps then toggle cards.
+  const [selectedIds, setSelectedIds] = useState<ReadonlySet<number> | null>(null);
+  const [confirmMany, setConfirmMany] = useState(false);
+  const selecting = selectedIds !== null;
+  // Only cards that are on screen count, so a filter change cannot hide a
+  // selected card that would then be deleted unseen.
+  const selectedShown = useMemo(
+    () => (selectedIds ? shown.filter((word) => selectedIds.has(word.id)) : []),
+    [selectedIds, shown],
+  );
+  const allSelected = shown.length > 0 && selectedShown.length === shown.length;
+
+  const toggleSelected = (id: number) => {
+    setSelectedIds((current) => {
+      const next = new Set(current ?? []);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  };
+
+  // The Android back button leaves selection mode instead of the screen.
+  useEffect(() => {
+    if (!selecting) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      setSelectedIds(null);
+      return true;
+    });
+    return () => subscription.remove();
+  }, [selecting]);
+
   const onConfirmDelete = async () => {
     const word = toDelete;
     setToDelete(null);
     if (!word) return;
     try {
       await deleteWord(db, word.id);
+    } finally {
+      await reload();
+    }
+  };
+
+  const onConfirmDeleteMany = async () => {
+    const ids = selectedShown.map((word) => word.id);
+    setConfirmMany(false);
+    setSelectedIds(null);
+    try {
+      await deleteWords(db, ids);
     } finally {
       await reload();
     }
@@ -88,8 +129,29 @@ export default function WordsScreen() {
           )}
         </ScrollView>
       )}
+      {selecting && (
+        <View style={styles.selectionBar}>
+          <Text style={styles.selectionCount}>
+            {t('words.selected', { n: selectedShown.length })}
+          </Text>
+          <Pressable
+            hitSlop={8}
+            onPress={() =>
+              setSelectedIds(allSelected ? new Set() : new Set(shown.map((word) => word.id)))
+            }
+          >
+            <Text style={styles.selectionAction}>
+              {t(allSelected ? 'words.selectNone' : 'words.selectAll')}
+            </Text>
+          </Pressable>
+          <Pressable hitSlop={8} onPress={() => setSelectedIds(null)}>
+            <Text style={styles.selectionAction}>{t('words.cancel')}</Text>
+          </Pressable>
+        </View>
+      )}
       <FlatList
         data={shown}
+        extraData={selectedIds}
         keyExtractor={(word) => String(word.id)}
         contentContainerStyle={styles.list}
         ListHeaderComponent={
@@ -100,26 +162,35 @@ export default function WordsScreen() {
         ListEmptyComponent={
           <Text style={styles.empty}>{failed ? t('words.loadFailed') : t('words.empty')}</Text>
         }
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <View style={styles.cardHeader}>
-              <Text style={styles.word}>{item.surface}</Text>
-              <Pressable onPress={() => setToDelete(item)} hitSlop={12}>
-                <Text style={styles.delete}>{t('words.delete')}</Text>
-              </Pressable>
-            </View>
-            <HighlightedSentence
-              sentence={item.sentence}
-              spans={item.spans}
-              style={styles.sentence}
-            />
-            {item.note && <Text style={styles.note}>{item.note}</Text>}
-            <Text style={styles.meta}>
-              {sourceName(item, t('words.sourceManual'))} ·{' '}
-              {new Date(item.createdAt).toLocaleDateString(i18n.language)}
-            </Text>
-          </View>
-        )}
+        renderItem={({ item }) => {
+          const isSelected = selectedIds?.has(item.id) ?? false;
+          return (
+            <Pressable
+              style={[styles.card, isSelected && styles.cardSelected]}
+              onLongPress={() => toggleSelected(item.id)}
+              onPress={selecting ? () => toggleSelected(item.id) : undefined}
+            >
+              <View style={styles.cardHeader}>
+                <Text style={styles.word}>{item.surface}</Text>
+                {!selecting && (
+                  <Pressable onPress={() => setToDelete(item)} hitSlop={12}>
+                    <Text style={styles.delete}>{t('words.delete')}</Text>
+                  </Pressable>
+                )}
+              </View>
+              <HighlightedSentence
+                sentence={item.sentence}
+                spans={item.spans}
+                style={styles.sentence}
+              />
+              {item.note && <Text style={styles.note}>{item.note}</Text>}
+              <Text style={styles.meta}>
+                {sourceName(item, t('words.sourceManual'))} ·{' '}
+                {new Date(item.createdAt).toLocaleDateString(i18n.language)}
+              </Text>
+            </Pressable>
+          );
+        }}
       />
       <ConfirmDialog
         visible={toDelete !== null}
@@ -131,11 +202,33 @@ export default function WordsScreen() {
         onConfirm={onConfirmDelete}
         onCancel={() => setToDelete(null)}
       />
-      <Link href="/add-word" asChild>
-        <Pressable style={styles.addButton} android_ripple={{ color: colors.selected }}>
-          <Text style={styles.addButtonText}>+ {t('words.add')}</Text>
+      <ConfirmDialog
+        visible={confirmMany}
+        title={t('words.deleteManyTitle', { n: selectedShown.length })}
+        message={t('words.deleteManyMessage')}
+        confirmLabel={t('words.delete')}
+        cancelLabel={t('words.cancel')}
+        destructive
+        onConfirm={onConfirmDeleteMany}
+        onCancel={() => setConfirmMany(false)}
+      />
+      {selecting ? (
+        <Pressable
+          style={[styles.addButton, styles.deleteButton, selectedShown.length === 0 && styles.off]}
+          disabled={selectedShown.length === 0}
+          onPress={() => setConfirmMany(true)}
+        >
+          <Text style={styles.addButtonText}>
+            {t('words.deleteSelected', { n: selectedShown.length })}
+          </Text>
         </Pressable>
-      </Link>
+      ) : (
+        <Link href="/add-word" asChild>
+          <Pressable style={styles.addButton} android_ripple={{ color: colors.selected }}>
+            <Text style={styles.addButtonText}>+ {t('words.add')}</Text>
+          </Pressable>
+        </Link>
+      )}
     </View>
   );
 }
@@ -165,6 +258,21 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginBottom: spacing.sm,
   },
+  cardSelected: { borderColor: colors.primary, backgroundColor: colors.selectedCard },
+  selectionBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  selectionCount: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
+  selectionAction: { fontSize: 15, fontWeight: '600', color: colors.primary },
+  deleteButton: { backgroundColor: colors.danger },
+  off: { opacity: 0.5 },
   cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   word: { flex: 1, fontSize: 18, fontWeight: '700', color: colors.text },
   delete: { fontSize: 14, color: colors.danger },

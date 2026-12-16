@@ -34,6 +34,12 @@
     "deleteMessage": "\"{{word}}\" listeden kaldırılacak.",
     "cancel": "Vazgeç",
     "sourceManual": "Elle eklendi",
+    "selected": "{{n}} seçili",
+    "selectAll": "Tümünü seç",
+    "selectNone": "Seçimi kaldır",
+    "deleteSelected": "Sil ({{n}})",
+    "deleteManyTitle": "{{n}} kayıt silinsin mi?",
+    "deleteManyMessage": "Seçtiğin kayıtlar listeden kaldırılacak.",
     "filterAll": "Tümü",
     "filterNoSource": "Kaynaksız",
     "loadFailed": "Kelimeler yüklenemedi."
