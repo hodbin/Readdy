@@ -21,8 +21,8 @@ function Screens() {
           headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
-          // A plain cross-fade: a sliding screen briefly uncovers the window behind it.
-          animation: 'fade',
+          // Screens change at once, like a page turn on an e-reader: no slide, no fade.
+          animation: 'none',
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

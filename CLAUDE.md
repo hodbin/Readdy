@@ -139,10 +139,12 @@ docs/checklists/ step-by-step lists for first-time tasks
 - The reader lays every word out as its own box (needed to find the word
   under a finger), so text cannot be justified with `textAlign`. Lines are
   justified by spacer boxes whose widths are worked out from the measured
-  word boxes (`justifyMargins` in `src/reader/layout.ts`), redone when the
-  font size or the screen width changes. The page is hidden while that
-  happens and then fades in.
-- Screens change with a plain cross-fade (`animation: 'fade'`), not a slide.
+  word boxes (`justifyMargins` in `src/reader/layout.ts`). The hook
+  `useJustifiedPage` repeats measure, set, measure until nothing changes and
+  only then shows the page (short fade); a new font size or screen width
+  starts over. Never show the page while its spacing is still changing.
+- Screens change at once (`animation: 'none'`): slides and fades both looked
+  rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
   screen edge add the safe-area insets to their side padding.
 
