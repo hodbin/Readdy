@@ -90,15 +90,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   second package. Only `src/review/scheduler.ts` imports it.
 - Each entry has up to two cards (`review_cards`, one schedule each):
   `recognize` (sentence shown, recall the meaning) and `recall` (word blanked
-  out, note shown as the question). A `recall` card exists only when the entry
-  has a note. Cards are created lazily by `ensureCards`.
+  out, typed; the note, if any, is the hint). Entries without a note get both
+  cards too. Cards are created lazily by `ensureCards`.
 - Session rules live in `buildQueue` (`src/review/queue.ts`): the two directions
   of one word never appear on the same day; at most 20 new cards a day; order is
   learning, reviews, new. A card due again within 20 minutes returns in the
   same session.
 - The user answers before grading (`src/review/answer.ts`): `recall` is typed
-  and checked; `recognize` is a multiple choice among the user's own notes when
-  at least two other notes exist, otherwise self-assessed. A wrong answer is
+  and checked; `recognize` is a multiple choice: the meaning among the user's own notes, or,
+  when notes are missing, the word that fits the blank among the saved words.
+  Only with fewer than three entries is it self-assessed. A wrong answer is
   graded "again" (the user may override a slip); a right one offers hard / good
   / easy.
 - When nothing is due the user can start free practice (`getPracticeItems`),

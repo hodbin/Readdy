@@ -42,8 +42,35 @@ function sourceName(item: ReviewItem): string | null {
   return sourceLabel;
 }
 
+/**
+ * A multiple choice: pick the meaning (among the user's notes) or, when notes
+ * are missing, pick the word that fits the blank (among the saved words).
+ */
+interface Choice {
+  kind: 'meaning' | 'word';
+  answer: string;
+  options: string[];
+}
+
 /** A card with its answer options, if it is asked as a multiple choice. */
-type Item = ReviewItem & { choices: string[] | null };
+type Item = ReviewItem & { choice: Choice | null };
+
+function makeChoice(item: ReviewItem, others: ReviewItem['word'][]): Choice | null {
+  if (item.card.direction !== 'recognize') return null;
+  const { note, surface } = item.word;
+  if (note) {
+    const options = buildChoices(
+      note,
+      others.map((word) => word.note ?? ''),
+    );
+    if (options) return { kind: 'meaning', answer: note, options };
+  }
+  const options = buildChoices(
+    surface,
+    others.map((word) => word.surface),
+  );
+  return options ? { kind: 'word', answer: surface, options } : null;
+}
 
 /** "due": today's scheduled cards. "practice": extra rounds that change no schedule. */
 type Mode = 'due' | 'practice';
@@ -91,13 +118,10 @@ export default function ReviewScreen() {
         setQueue(
           items.map((item) => ({
             ...item,
-            choices:
-              item.card.direction === 'recognize' && item.word.note
-                ? buildChoices(
-                    item.word.note,
-                    words.filter((word) => word.id !== item.word.id).map((word) => word.note ?? ''),
-                  )
-                : null,
+            choice: makeChoice(
+              item,
+              words.filter((word) => word.id !== item.word.id),
+            ),
           })),
         );
         setMode(next);
@@ -205,9 +229,10 @@ export default function ReviewScreen() {
     );
   }
 
-  const { word, card, choices } = current;
+  const { word, card, choice } = current;
+  const choices = choice?.options;
   const recall = card.direction === 'recall';
-  const cloze = recall ? clozeSentence(word.sentence, word.spans) : null;
+  const cloze = recall || choice?.kind === 'word' ? clozeSentence(word.sentence, word.spans) : null;
   const source = sourceName(current);
   const practice = mode === 'practice';
 
@@ -242,9 +267,11 @@ export default function ReviewScreen() {
             {t(
               recall
                 ? 'review.promptRecall'
-                : choices
+                : choice?.kind === 'meaning'
                   ? 'review.promptChoose'
-                  : 'review.promptRecognize',
+                  : choice
+                    ? 'review.promptChooseWord'
+                    : 'review.promptRecognize',
             )}
           </Text>
           {cloze && !result ? (
@@ -260,7 +287,7 @@ export default function ReviewScreen() {
               style={styles.sentence}
             />
           )}
-          {recall && <Text style={styles.hint}>{word.note}</Text>}
+          {recall && word.note && <Text style={styles.hint}>{word.note}</Text>}
 
           {recall && !result && (
             <TextInput
@@ -279,12 +306,12 @@ export default function ReviewScreen() {
 
           {choices && (
             <View style={styles.choices}>
-              {choices.map((choice) => {
-                const right = result !== null && choice === word.note;
-                const wrong = result !== null && choice === picked && !right;
+              {choices.map((option) => {
+                const right = result !== null && option === choice?.answer;
+                const wrong = result !== null && option === picked && !right;
                 return (
                   <Pressable
-                    key={choice}
+                    key={option}
                     style={[
                       styles.choice,
                       right && styles.choiceRight,
@@ -292,11 +319,11 @@ export default function ReviewScreen() {
                     ]}
                     disabled={result !== null}
                     onPress={() => {
-                      setPicked(choice);
-                      open(choice === word.note);
+                      setPicked(option);
+                      open(option === choice?.answer);
                     }}
                   >
-                    <Text style={styles.choiceLabel}>{choice}</Text>
+                    <Text style={styles.choiceLabel}>{option}</Text>
                   </Pressable>
                 );
               })}
@@ -312,8 +339,8 @@ export default function ReviewScreen() {
                 </Text>
               )}
               <Text style={styles.answerWord}>{word.surface}</Text>
-              {!recall &&
-                !choices &&
+              {choice?.kind !== 'meaning' &&
+                !(recall && word.note) &&
                 (word.note ? (
                   <Text style={styles.answerNote}>{word.note}</Text>
                 ) : (

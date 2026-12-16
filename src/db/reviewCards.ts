@@ -1,4 +1,10 @@
-import type { CardPhase, CardState, Direction, Grade } from '@/review/cards';
+import {
+  DIRECTIONS,
+  type CardPhase,
+  type CardState,
+  type Direction,
+  type Grade,
+} from '@/review/cards';
 import { buildQueue, startOfLocalDay } from '@/review/queue';
 
 import type { DbDriver } from './driver';
@@ -57,24 +63,19 @@ function fromRow(row: Row): ReviewCard {
 }
 
 /**
- * Creates the cards that are missing: "recognize" for every entry, "recall"
- * only for entries with a note, because the note is the question there.
- * New cards are ordered by when the entry was saved. Returns how many were made.
+ * Creates the cards that are missing: both directions for every entry. New
+ * cards are ordered by when the entry was saved. Returns how many were made.
  */
 export async function ensureCards(db: DbDriver): Promise<number> {
   // No transaction: each insert is complete on its own and safe to repeat.
   let created = 0;
-  for (const [direction, condition] of [
-    ['recognize', '1'],
-    ['recall', "w.note IS NOT NULL AND w.note <> ''"],
-  ] as const) {
+  for (const direction of DIRECTIONS) {
     const result = await db.run(
       `INSERT INTO review_cards (word_id, direction, due)
        SELECT w.id, ?, w.created_at FROM saved_words w
-       WHERE ${condition}
-         AND NOT EXISTS (
-           SELECT 1 FROM review_cards c WHERE c.word_id = w.id AND c.direction = ?
-         )`,
+       WHERE NOT EXISTS (
+         SELECT 1 FROM review_cards c WHERE c.word_id = w.id AND c.direction = ?
+       )`,
       [direction, direction],
     );
     created += result.changes;
@@ -107,11 +108,9 @@ export async function getReviewQueue(
   await ensureCards(db);
   const dayStart = startOfLocalDay(now);
 
-  // A recall card whose note was deleted later has no question; leave it out.
   const rows = await db.getAll<Row>(
     `SELECT ${COLUMNS} FROM review_cards c JOIN saved_words w ON w.id = c.word_id
-     WHERE (c.state = 0 OR c.due <= ?)
-       AND (c.direction = 'recognize' OR (w.note IS NOT NULL AND w.note <> ''))`,
+     WHERE c.state = 0 OR c.due <= ?`,
     [now],
   );
   const answered = await db.getAll<{ id: number; word_id: number }>(
@@ -159,7 +158,6 @@ export async function getPracticeItems(db: DbDriver, limit: number = 20): Promis
   await ensureCards(db);
   const rows = await db.getAll<Row>(
     `SELECT ${COLUMNS} FROM review_cards c JOIN saved_words w ON w.id = c.word_id
-     WHERE c.direction = 'recognize' OR (w.note IS NOT NULL AND w.note <> '')
      ORDER BY (c.state = 0), c.due, c.id`,
   );
   const wordById = new Map((await listWords(db)).map((word) => [word.id, word]));

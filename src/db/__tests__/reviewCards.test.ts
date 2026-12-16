@@ -11,7 +11,7 @@ import {
   nextDueTime,
   recordReview,
 } from '../reviewCards';
-import { deleteWord, importWords, listWords, saveWord, updateNote } from '../savedWords';
+import { deleteWord, importWords, listWords, saveWord } from '../savedWords';
 import { createMemoryDriver } from '../testing/memoryDriver';
 
 const scheduler = createScheduler({ fuzz: false });
@@ -45,14 +45,11 @@ describe('review cards', () => {
     await migrate(db);
   });
 
-  it('makes a recognize card for every entry and a recall card only with a note', async () => {
+  it('makes both cards for every entry, with or without a note, once', async () => {
     await add(db, 'week', 'hafta', 1);
     const bare = await add(db, 'bus', null, 2);
-    expect(await ensureCards(db)).toBe(3);
+    expect(await ensureCards(db)).toBe(4);
     expect(await ensureCards(db)).toBe(0);
-
-    await updateNote(db, bare.id, 'otobüs');
-    expect(await ensureCards(db)).toBe(1);
     const cards = await listCardsByWord(db);
     expect(cards.get(bare.id)?.map((c) => c.direction)).toEqual(['recognize', 'recall']);
   });
@@ -108,12 +105,11 @@ describe('review cards', () => {
     expect(await describeQueue(db, morning + DAY)).toEqual(['week:recall']);
   });
 
-  it('does not ask a recall card after its note was removed', async () => {
-    const word = await add(db, 'week', 'hafta', 1);
+  it('asks the other direction of an entry without a note too', async () => {
+    await add(db, 'week', null, 1);
     const [item] = await getReviewQueue(db, morning);
     await recordReview(db, item.card, 4, scheduler.rate(item.card.state, 4, morning), morning);
-    await updateNote(db, word.id, null);
-    expect(await describeQueue(db, morning + DAY)).toEqual([]);
+    expect(await describeQueue(db, morning + DAY)).toEqual(['week:recall']);
   });
 
   it('limits new cards per day across sessions', async () => {

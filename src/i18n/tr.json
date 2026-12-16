@@ -70,7 +70,7 @@
       "month": "{{n}} ay",
       "year": "{{n}} yıl"
     },
-    "noNote": "Bu kayıt için not yazmamışsın. Kelimeler sekmesinde karta dokunup ekleyebilirsin.",
+    "noNote": "Bu kayıtta Türkçe not yok. Kelimeler sekmesinde karta dokunup ekleyebilirsin.",
     "doneTitle": "Bugünlük bu kadar",
     "nothingTitle": "Şu an tekrar edilecek kart yok",
     "nothingText": "Bir metin aç ve bilmediğin kelimeleri kaydet; burada tekrar etmeye başlarsın.",
@@ -89,7 +89,8 @@
     "practice": "Yine de çalış",
     "practiceNote": "Serbest çalışma: istediğin kadar tekrar edebilirsin, kartların zamanlamasını değiştirmez.",
     "practiceRemaining": "Serbest çalışma · kalan {{n}} kart",
-    "finish": "Bitir"
+    "finish": "Bitir",
+    "promptChooseWord": "Boşluğa hangi kelime gelir?"
   },
   "wordSheet": {
     "note": "Türkçe karşılık / not",
