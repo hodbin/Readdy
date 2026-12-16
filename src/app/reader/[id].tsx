@@ -77,8 +77,10 @@ const HOLD_SLOP = 10;
 /** A change has settled when no layout report has come for this long. */
 const SETTLE_QUIET_MS = 400;
 /** The page fades in when no layout report has come for this long. */
-const REVEAL_QUIET_MS = 70;
+const REVEAL_QUIET_MS = 40;
 const FADE_IN_MS = 280;
+/** After a rotation nothing fades out first, so the page comes back faster. */
+const FADE_IN_AFTER_TURN_MS = 200;
 const timeNow = () => Date.now();
 const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
@@ -274,11 +276,12 @@ export default function ReaderScreen() {
   // out stutters, however long it is.
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const revealDeadline = useRef(0);
+  const revealDuration = useRef(FADE_IN_MS);
   const reveal = useCallback(() => {
     revealTimer.current = null;
     Animated.timing(pageOpacity, {
       toValue: 1,
-      duration: FADE_IN_MS,
+      duration: revealDuration.current,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }).start();
@@ -334,6 +337,7 @@ export default function ReaderScreen() {
     }
     const wait = maxSettleWait(settleTimes.current);
     revealDeadline.current = now + wait;
+    revealDuration.current = turned ? FADE_IN_AFTER_TURN_MS : FADE_IN_MS;
     revealTimer.current = setTimeout(reveal, wait);
     return () => {
       if (revealTimer.current) clearTimeout(revealTimer.current);

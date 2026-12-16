@@ -192,6 +192,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   words are reported as "not a unit" with each word explained separately. The
   app never invents a translation. The evaluation set must include
   discontinuous phrasal verbs, partial selections and non-units.
+- **Long texts (noted 2026-12-16, for M5):** the reader renders every
+  paragraph of a text at once, which is fine for the short texts so far. For
+  long texts, render only the paragraphs near the screen (a virtualised
+  list); jumping to a saved word and finding the word under a finger then
+  need positions for paragraphs that are not rendered. If a rotation still
+  feels slow before that, place each word at a computed position instead of
+  in per-line rows, so that words are moved rather than recreated.
 - **The user's own content:** a word and one sentence from their own book stay
   free with the user's own note. Automatic explanation for those is the only
   run-time model use: paid or quota-limited, behind the proxy server, decided
