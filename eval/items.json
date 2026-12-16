@@ -1,0 +1,354 @@
+[
+  {
+    "id": "e01",
+    "sentence": "The bank of the river was covered in wild flowers.",
+    "select": "bank",
+    "expect": "word",
+    "reference": "kıyı"
+  },
+  {
+    "id": "e02",
+    "sentence": "She could not bear the noise any longer.",
+    "select": "bear",
+    "expect": "word",
+    "reference": "katlanmak, dayanmak"
+  },
+  {
+    "id": "e03",
+    "sentence": "He runs a small hotel near the coast.",
+    "select": "runs",
+    "expect": "word",
+    "reference": "işletiyor"
+  },
+  {
+    "id": "e04",
+    "sentence": "The meeting will last about two hours.",
+    "select": "last",
+    "expect": "word",
+    "reference": "sürmek"
+  },
+  {
+    "id": "e05",
+    "sentence": "Please mind the step when you come in.",
+    "select": "mind",
+    "expect": "word",
+    "reference": "dikkat etmek"
+  },
+  {
+    "id": "e06",
+    "sentence": "The company is going to fire fifty workers.",
+    "select": "fire",
+    "expect": "word",
+    "reference": "işten çıkarmak"
+  },
+  {
+    "id": "e07",
+    "sentence": "It was a fair decision, and nobody complained.",
+    "select": "fair",
+    "expect": "word",
+    "reference": "adil"
+  },
+  {
+    "id": "e08",
+    "sentence": "She is still waiting for an answer.",
+    "select": "still",
+    "expect": "word",
+    "reference": "hâlâ"
+  },
+  {
+    "id": "e09",
+    "sentence": "Sit still while I cut your hair.",
+    "select": "still",
+    "expect": "word",
+    "reference": "kıpırdamadan"
+  },
+  {
+    "id": "e10",
+    "sentence": "The book was rather long, but I enjoyed it.",
+    "select": "rather",
+    "expect": "word",
+    "reference": "oldukça"
+  },
+  {
+    "id": "e11",
+    "sentence": "He hardly slept last night.",
+    "select": "hardly",
+    "expect": "word",
+    "reference": "neredeyse hiç"
+  },
+  {
+    "id": "e12",
+    "sentence": "They live in a pretty village in the mountains.",
+    "select": "pretty",
+    "expect": "word",
+    "reference": "güzel, şirin"
+  },
+  {
+    "id": "e13",
+    "sentence": "The test was pretty difficult.",
+    "select": "pretty",
+    "expect": "word",
+    "reference": "epey, oldukça"
+  },
+  {
+    "id": "e14",
+    "sentence": "Actually, I have never been to London.",
+    "select": "Actually",
+    "expect": "word",
+    "reference": "aslında"
+  },
+  {
+    "id": "e15",
+    "sentence": "She turned the offer down without thinking.",
+    "select": "turned … down",
+    "expect": "unit",
+    "reference": "reddetmek"
+  },
+  {
+    "id": "e16",
+    "sentence": "Could you pick me up from the station at six?",
+    "select": "pick … up",
+    "expect": "unit",
+    "reference": "(arabayla) almak"
+  },
+  {
+    "id": "e17",
+    "sentence": "He put the meeting off until Friday.",
+    "select": "put … off",
+    "expect": "unit",
+    "reference": "ertelemek"
+  },
+  {
+    "id": "e18",
+    "sentence": "I looked the word up in a dictionary.",
+    "select": "looked … up",
+    "expect": "unit",
+    "reference": "(sözlükte) aramak, bakmak"
+  },
+  {
+    "id": "e19",
+    "sentence": "They called the concert off because of the storm.",
+    "select": "called … off",
+    "expect": "unit",
+    "reference": "iptal etmek"
+  },
+  {
+    "id": "e20",
+    "sentence": "Please take your shoes off before you come in.",
+    "select": "take … off",
+    "expect": "unit",
+    "reference": "çıkarmak"
+  },
+  {
+    "id": "e21",
+    "sentence": "We ran out of milk this morning.",
+    "select": "ran out of",
+    "expect": "unit",
+    "reference": "bitmek, tükenmek"
+  },
+  {
+    "id": "e22",
+    "sentence": "She takes after her grandmother.",
+    "select": "takes after",
+    "expect": "unit",
+    "reference": "benzemek, çekmek"
+  },
+  {
+    "id": "e23",
+    "sentence": "The plane took off an hour late.",
+    "select": "took off",
+    "expect": "unit",
+    "reference": "havalanmak, kalkmak"
+  },
+  {
+    "id": "e24",
+    "sentence": "I came across an old photo while cleaning.",
+    "select": "came across",
+    "expect": "unit",
+    "reference": "rastlamak, tesadüfen bulmak"
+  },
+  {
+    "id": "e25",
+    "sentence": "The exam was a piece of cake.",
+    "select": "a piece of cake",
+    "expect": "unit",
+    "reference": "çocuk oyuncağı, çok kolay"
+  },
+  {
+    "id": "e26",
+    "sentence": "I see my cousins once in a blue moon.",
+    "select": "once in a blue moon",
+    "expect": "unit",
+    "reference": "kırk yılda bir"
+  },
+  {
+    "id": "e27",
+    "sentence": "He was feeling under the weather, so he stayed in bed.",
+    "select": "under the weather",
+    "expect": "unit",
+    "reference": "keyifsiz, hafif hasta"
+  },
+  {
+    "id": "e28",
+    "sentence": "Let's call it a day and go home.",
+    "select": "call it a day",
+    "expect": "unit",
+    "reference": "bugünlük bu kadar demek, paydos etmek"
+  },
+  {
+    "id": "e29",
+    "sentence": "She kept an eye on the children while they swam.",
+    "select": "kept an eye on",
+    "expect": "unit",
+    "reference": "göz kulak olmak"
+  },
+  {
+    "id": "e30",
+    "sentence": "In spite of the cold, they went for a walk.",
+    "select": "In spite of",
+    "expect": "unit",
+    "reference": "-e rağmen"
+  },
+  {
+    "id": "e31",
+    "sentence": "As far as I know, the shop is closed on Sundays.",
+    "select": "As far as I know",
+    "expect": "unit",
+    "reference": "bildiğim kadarıyla"
+  },
+  {
+    "id": "e32",
+    "sentence": "On the other hand, the flat is very cheap.",
+    "select": "On the other hand",
+    "expect": "unit",
+    "reference": "öte yandan"
+  },
+  {
+    "id": "e33",
+    "sentence": "He left early in order to catch the train.",
+    "select": "in order to",
+    "expect": "unit",
+    "reference": "-mek için"
+  },
+  {
+    "id": "e34",
+    "sentence": "As soon as the bell rang, the children ran outside.",
+    "select": "As soon as",
+    "expect": "unit",
+    "reference": "-er -mez"
+  },
+  {
+    "id": "e35",
+    "sentence": "She made a mistake in the first line.",
+    "select": "made a mistake",
+    "expect": "unit",
+    "reference": "hata yapmak"
+  },
+  {
+    "id": "e36",
+    "sentence": "It takes time to learn a language well.",
+    "select": "takes time",
+    "expect": "unit",
+    "reference": "zaman almak"
+  },
+  {
+    "id": "e37",
+    "sentence": "He paid attention to every detail.",
+    "select": "paid attention to",
+    "expect": "unit",
+    "reference": "dikkat etmek, önem vermek"
+  },
+  {
+    "id": "e38",
+    "sentence": "Heavy rain is expected in the north tomorrow.",
+    "select": "Heavy rain",
+    "expect": "unit",
+    "reference": "şiddetli yağmur"
+  },
+  {
+    "id": "e39",
+    "sentence": "In spite of the traffic, we arrived on time.",
+    "select": "spite of",
+    "expect": "part",
+    "unit": "In spite of",
+    "reference": "-e rağmen"
+  },
+  {
+    "id": "e40",
+    "sentence": "She is looking forward to the holiday.",
+    "select": "looking forward",
+    "expect": "part",
+    "unit": "looking forward to",
+    "reference": "dört gözle beklemek"
+  },
+  {
+    "id": "e41",
+    "sentence": "He gave the idea up after a week.",
+    "select": "gave",
+    "expect": "word",
+    "unit": "gave … up",
+    "reference": "vazgeçmek"
+  },
+  {
+    "id": "e42",
+    "sentence": "As a matter of fact, I agree with you.",
+    "select": "matter of fact",
+    "expect": "part",
+    "unit": "As a matter of fact",
+    "reference": "aslına bakarsan, doğrusu"
+  },
+  {
+    "id": "e43",
+    "sentence": "We ran out of petrol on the motorway.",
+    "select": "ran out",
+    "expect": "part",
+    "unit": "ran out of",
+    "reference": "bitmek, tükenmek"
+  },
+  {
+    "id": "e44",
+    "sentence": "She took care of her sick neighbour.",
+    "select": "care of",
+    "expect": "part",
+    "unit": "took care of",
+    "reference": "bakmak, ilgilenmek"
+  },
+  {
+    "id": "e45",
+    "sentence": "By the way, your sister called this morning.",
+    "select": "the way",
+    "expect": "part",
+    "unit": "By the way",
+    "reference": "bu arada"
+  },
+  {
+    "id": "e46",
+    "sentence": "The old man walked slowly across the square.",
+    "select": "man walked",
+    "expect": "loose"
+  },
+  {
+    "id": "e47",
+    "sentence": "She bought fresh bread and some cheese.",
+    "select": "bread … cheese",
+    "expect": "loose"
+  },
+  {
+    "id": "e48",
+    "sentence": "She walked up the hill to the old church.",
+    "select": "walked up",
+    "expect": "loose"
+  },
+  {
+    "id": "e49",
+    "sentence": "They painted the kitchen a bright yellow.",
+    "select": "the kitchen a",
+    "expect": "loose"
+  },
+  {
+    "id": "e50",
+    "sentence": "I turned on the radio and opened the window.",
+    "select": "radio and opened",
+    "expect": "loose"
+  }
+]

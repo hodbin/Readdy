@@ -1,0 +1,495 @@
+% run 001, 2026-12-16, prompts/annotate.md version 1, annotator: Claude Sonnet (subagent)
+## e01
+The | (belirli tanımlık)
+bank | kıyı, yaka
+of | -in
+the | (belirli tanımlık)
+river | nehir
+was | (was covered in: kaplıydı)
+covered | (covered in: kaplıydı)
+in | (covered in: ile)
+wild | yabani
+flowers | çiçekler
++ phrasal-verb | covered in | ile kaplı olmak
+## e02
+She | o (kadın)
+could | (could not bear: dayanamadı)
+not | (olumsuzluk eki: -me)
+bear | dayanmak, katlanmak
+the | (belirli tanımlık)
+noise | gürültü
+any | (any longer: artık)
+longer | (any longer: artık)
++ fixed-phrase | any longer | artık
+## e03
+He | o (erkek)
+runs | işletiyor (run)
+a | (belirsiz tanımlık)
+small | küçük
+hotel | otel
+near | yakınında
+the | (belirli tanımlık)
+coast | kıyı, sahil
+## e04
+The | (belirli tanımlık)
+meeting | toplantı
+will | (will last: sürecek)
+last | sürmek
+about | yaklaşık
+two | iki
+hours | saat
+## e05
+Please | lütfen
+mind | dikkat etmek
+the | (belirli tanımlık)
+step | basamak
+when | -dığında
+you | sen, siz
+come | (come in: girmek)
+in | (come in: girmek)
++ phrasal-verb | come in | içeri girmek
+## e06
+The | (belirli tanımlık)
+company | şirket
+is | (is going to fire: kovacak)
+going | (is going to fire: kovacak)
+to | (is going to fire: kovacak)
+fire | kovmak, işten çıkarmak
+fifty | elli
+workers | işçi
+## e07
+It | o
+was | idi
+a | (belirsiz tanımlık)
+fair | adil
+decision | karar
+and | ve
+nobody | hiç kimse
+complained | şikayet etti
+## e08
+She | o (kadın)
+is | (is waiting: bekliyor)
+still | hâlâ
+waiting | (waiting for: bekliyor)
+for | (waiting for: -i)
+an | (belirsiz tanımlık)
+answer | cevap
++ phrasal-verb | waiting for | beklemek
+## e09
+Sit | otur
+still | kıpırdamadan
+while | -erken
+I | ben
+cut | kesiyorum (cut)
+your | senin
+hair | saç
+## e10
+The | (belirli tanımlık)
+book | kitap
+was | idi
+rather | oldukça
+long | uzun
+but | ama
+I | ben
+enjoyed | beğendim, keyif aldım
+it | onu
+## e11
+He | o (erkek)
+hardly | neredeyse hiç
+slept | uyudu (sleep)
+last | geçen
+night | gece
++ fixed-phrase | last night | dün gece
+## e12
+They | onlar
+live | yaşıyor
+in | -de
+a | (belirsiz tanımlık)
+pretty | güzel, sevimli
+village | köy
+in | -de
+the | (belirli tanımlık)
+mountains | dağlar
+## e13
+The | (belirli tanımlık)
+test | sınav
+was | idi
+pretty | oldukça
+difficult | zor
+## e14
+Actually | aslında
+I | ben
+have | (have been: bulundum)
+never | hiç
+been | bulundum (be)
+to | -e
+London | Londra
+## e15
+She | o (kadın)
+turned | (turned … down: reddetti)
+the | (belirli tanımlık)
+offer | teklif
+down | (turned … down: reddetti)
+without | -meden
+thinking | düşünme
++ phrasal-verb | turned … down | reddetmek
+## e16
+Could | (rica: -ebilir misiniz)
+you | sen, siz
+pick | (pick … up: almak)
+me | beni
+up | (pick … up: almak)
+from | -den
+the | (belirli tanımlık)
+station | istasyon
+at | -de
+six | altı
++ phrasal-verb | pick … up | (birini) almak
+## e17
+He | o (erkek)
+put | (put … off: erteledi)
+the | (belirli tanımlık)
+meeting | toplantı
+off | (put … off: erteledi)
+until | -e kadar
+Friday | Cuma
++ phrasal-verb | put … off | ertelemek
+## e18
+I | ben
+looked | (looked … up: aradım)
+the | (belirli tanımlık)
+word | sözcük
+up | (looked … up: aradım)
+in | -de
+a | (belirsiz tanımlık)
+dictionary | sözlük
++ phrasal-verb | looked … up | (sözlükte) aramak, bakmak
+## e19
+They | onlar
+called | (called … off: iptal etti)
+the | (belirli tanımlık)
+concert | konser
+off | (called … off: iptal etti)
+because | (because of: yüzünden)
+of | (because of: yüzünden)
+the | (belirli tanımlık)
+storm | fırtına
++ phrasal-verb | called … off | iptal etmek
++ fixed-phrase | because of | yüzünden
+## e20
+Please | lütfen
+take | (take … off: çıkarmak)
+your | senin
+shoes | ayakkabılar
+off | (take … off: çıkarmak)
+before | -meden önce
+you | sen, siz
+come | (come in: girmek)
+in | (come in: girmek)
++ phrasal-verb | take … off | çıkarmak
++ phrasal-verb | come in | içeri girmek
+## e21
+We | biz
+ran | (ran out of: tükendi)
+out | (ran out of: tükendi)
+of | (ran out of: tükendi)
+milk | süt
+this | bu
+morning | sabah
++ phrasal-verb | ran out of | tükenmek, bitmek
+## e22
+She | o (kadın)
+takes | (takes after: benziyor)
+after | (takes after: -e)
+her | onun (kadın)
+grandmother | büyükanne
++ phrasal-verb | takes after | benzemek
+## e23
+The | (belirli tanımlık)
+plane | uçak
+took | (took off: havalandı)
+off | (took off: havalandı)
+an | (belirsiz tanımlık)
+hour | saat
+late | gecikmeli
++ phrasal-verb | took off | havalanmak
+## e24
+I | ben
+came | (came across: rastladım)
+across | (came across: -e)
+an | (belirsiz tanımlık)
+old | eski
+photo | fotoğraf
+while | -erken
+cleaning | temizlerken
++ phrasal-verb | came across | rastlamak
+## e25
+The | (belirli tanımlık)
+exam | sınav
+was | idi
+a | (a piece of cake: çocuk oyuncağı)
+piece | (a piece of cake: çocuk oyuncağı)
+of | (a piece of cake: çocuk oyuncağı)
+cake | (a piece of cake: çocuk oyuncağı)
++ idiom | a piece of cake | çocuk oyuncağı, çok kolay şey
+## e26
+I | ben
+see | görüyorum
+my | benim
+cousins | kuzenler
+once | (once in a blue moon: çok nadiren)
+in | (once in a blue moon: çok nadiren)
+a | (once in a blue moon: çok nadiren)
+blue | (once in a blue moon: çok nadiren)
+moon | (once in a blue moon: çok nadiren)
++ idiom | once in a blue moon | çok nadiren
+## e27
+He | o (erkek)
+was | (was feeling: hissediyordu)
+feeling | hissediyordu
+under | (under the weather: keyifsiz)
+the | (under the weather: keyifsiz)
+weather | (under the weather: keyifsiz)
+so | bu yüzden
+he | o (erkek)
+stayed | kaldı
+in | -de
+bed | yatak
++ idiom | under the weather | keyifsiz, rahatsız
+## e28
+Let's | haydi (-elim)
+call | (call it a day: paydos etmek)
+it | (call it a day: paydos etmek)
+a | (call it a day: paydos etmek)
+day | (call it a day: paydos etmek)
+and | ve
+go | gitmek
+home | eve
++ idiom | call it a day | paydos etmek, işi bitirmek
+## e29
+She | o (kadın)
+kept | (kept an eye on: göz kulak oldu)
+an | (kept an eye on: göz kulak oldu)
+eye | (kept an eye on: göz kulak oldu)
+on | (kept an eye on: göz kulak oldu)
+the | (belirli tanımlık)
+children | çocuklar
+while | -erken
+they | onlar
+swam | yüzdü (swim)
++ idiom | kept an eye on | göz kulak olmak
+## e30
+In | (in spite of: -e rağmen)
+spite | (in spite of: -e rağmen)
+of | (in spite of: -e rağmen)
+the | (belirli tanımlık)
+cold | soğuk
+they | onlar
+went | (went for a walk: çıktılar)
+for | (went for a walk: yürüyüşe)
+a | (went for a walk: yürüyüşe)
+walk | (went for a walk: yürüyüşe)
++ fixed-phrase | In spite of | -e rağmen
++ collocation | went for a walk | yürüyüşe çıkmak
+## e31
+As | (as far as I know: bildiğim kadarıyla)
+far | (as far as I know: bildiğim kadarıyla)
+as | (as far as I know: bildiğim kadarıyla)
+I | (as far as I know: bildiğim kadarıyla)
+know | (as far as I know: bildiğim kadarıyla)
+the | (belirli tanımlık)
+shop | dükkân
+is | (is closed: kapalı)
+closed | kapalı
+on | -de
+Sundays | pazar günleri
++ fixed-phrase | As far as I know | bildiğim kadarıyla
+## e32
+On | (on the other hand: diğer yandan)
+the | (on the other hand: diğer yandan)
+other | (on the other hand: diğer yandan)
+hand | (on the other hand: diğer yandan)
+the | (belirli tanımlık)
+flat | daire
+is | -dir
+very | çok
+cheap | ucuz
++ fixed-phrase | On the other hand | diğer yandan
+## e33
+He | o (erkek)
+left | ayrıldı (leave)
+early | erken
+in | (in order to: -mek için)
+order | (in order to: -mek için)
+to | (in order to: -mek için)
+catch | yetişmek
+the | (belirli tanımlık)
+train | tren
++ fixed-phrase | in order to | -mek için
+## e34
+As | (as soon as: -er etmez)
+soon | (as soon as: -er etmez)
+as | (as soon as: -er etmez)
+the | (belirli tanımlık)
+bell | zil
+rang | çaldı (ring)
+the | (belirli tanımlık)
+children | çocuklar
+ran | koştu (run)
+outside | dışarı
++ fixed-phrase | As soon as | -er etmez
+## e35
+She | o (kadın)
+made | (made a mistake: hata yaptı)
+a | (made a mistake: hata yaptı)
+mistake | (made a mistake: hata yaptı)
+in | -de
+the | (belirli tanımlık)
+first | ilk
+line | satır
++ collocation | made a mistake | hata yapmak
+## e36
+It | (boş özne)
+takes | (takes time: zaman alır)
+time | (takes time: zaman alır)
+to | (mastar eki: -mek)
+learn | öğrenmek
+a | (belirsiz tanımlık)
+language | dil
+well | iyi
++ collocation | takes time | zaman almak
+## e37
+He | o (erkek)
+paid | (paid attention to: dikkat etti)
+attention | (paid attention to: dikkat etti)
+to | (paid attention to: -e)
+every | her
+detail | ayrıntı
++ collocation | paid attention to | -e dikkat etmek
+## e38
+Heavy | şiddetli
+rain | yağmur
+is | (is expected: bekleniyor)
+expected | bekleniyor
+in | -de
+the | (belirli tanımlık)
+north | kuzey
+tomorrow | yarın
+## e39
+In | (in spite of: -e rağmen)
+spite | (in spite of: -e rağmen)
+of | (in spite of: -e rağmen)
+the | (belirli tanımlık)
+traffic | trafik
+we | biz
+arrived | vardık
+on | (on time: zamanında)
+time | (on time: zamanında)
++ fixed-phrase | In spite of | -e rağmen
++ fixed-phrase | on time | zamanında
+## e40
+She | o (kadın)
+is | (looking forward to: bekliyor)
+looking | (looking forward to: dört gözle bekliyor)
+forward | (looking forward to: dört gözle bekliyor)
+to | (looking forward to: -i)
+the | (belirli tanımlık)
+holiday | tatil
++ phrasal-verb | looking forward to | dört gözle beklemek
+## e41
+He | o (erkek)
+gave | (gave … up: vazgeçti)
+the | (belirli tanımlık)
+idea | fikir
+up | (gave … up: vazgeçti)
+after | sonra
+a | (belirsiz tanımlık)
+week | hafta
++ phrasal-verb | gave … up | vazgeçmek
+## e42
+As | (as a matter of fact: aslında)
+a | (as a matter of fact: aslında)
+matter | (as a matter of fact: aslında)
+of | (as a matter of fact: aslında)
+fact | (as a matter of fact: aslında)
+I | ben
+agree | (agree with: katılıyorum)
+with | (agree with: -e)
+you | sen, siz
++ fixed-phrase | As a matter of fact | aslında
++ phrasal-verb | agree with | -e katılmak
+## e43
+We | biz
+ran | (ran out of: tükendi)
+out | (ran out of: tükendi)
+of | (ran out of: tükendi)
+petrol | benzin
+on | -de
+the | (belirli tanımlık)
+motorway | otoyol
++ phrasal-verb | ran out of | tükenmek, bitmek
+## e44
+She | o (kadın)
+took | (took care of: baktı)
+care | (took care of: baktı)
+of | (took care of: -e)
+her | onun (kadın)
+sick | hasta
+neighbour | komşu
++ collocation | took care of | -e bakmak
+## e45
+By | (by the way: bu arada)
+the | (by the way: bu arada)
+way | (by the way: bu arada)
+your | senin
+sister | kız kardeş
+called | aradı
+this | bu
+morning | sabah
++ fixed-phrase | By the way | bu arada
+## e46
+The | (belirli tanımlık)
+old | yaşlı
+man | adam
+walked | yürüdü
+slowly | yavaşça
+across | boyunca, karşıdan karşıya
+the | (belirli tanımlık)
+square | meydan
+## e47
+She | o (kadın)
+bought | satın aldı (buy)
+fresh | taze
+bread | ekmek
+and | ve
+some | biraz
+cheese | peynir
+## e48
+She | o (kadın)
+walked | yürüdü
+up | yukarı
+the | (belirli tanımlık)
+hill | tepe
+to | -e
+the | (belirli tanımlık)
+old | eski
+church | kilise
+## e49
+They | onlar
+painted | boyadı
+the | (belirli tanımlık)
+kitchen | mutfak
+a | (belirsiz tanımlık)
+bright | parlak
+yellow | sarı
+## e50
+I | ben
+turned | (turned on: açtım)
+on | (turned on: açtım)
+the | (belirli tanımlık)
+radio | radyo
+and | ve
+opened | açtı
+the | (belirli tanımlık)
+window | pencere
++ phrasal-verb | turned on | açmak
