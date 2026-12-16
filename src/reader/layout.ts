@@ -116,58 +116,41 @@ export function isInsideRun(picked: ReadonlySet<number>, after: number): boolean
   return picked.has(after) && picked.has(after + 1);
 }
 
-/** A line may be stretched by at most this many font sizes per gap; looser lines stay ragged. */
+/** A line is stretched by at most this many font sizes per gap; looser lines stay ragged. */
 const MAX_GAP_IN_FONT_SIZES = 0.9;
-/**
- * Space left unused on a justified line, so that a word is never pushed to
- * the next line: measured boxes are rounded to the pixel grid, and the error
- * adds up with the number of chunks on the line.
- */
-const SLACK = 1;
-export const SLACK_PER_CHUNK = 0.2;
+/** Measured widths are rounded to the pixel grid; a line may be over by this much. */
+const FIT_TOLERANCE = 0.5;
+
+export interface Line {
+  /** Chunks `start` up to, not including, `end`. */
+  start: number;
+  end: number;
+  /** Whether the line is stretched to the full width. */
+  justified: boolean;
+}
 
 /**
- * Extra right margins that make wrapped lines end at the same right edge
- * ("justified").
- *
- * `rects` are the measured chunk boxes of one paragraph, in order. The last
- * line stays as it is. Every chunk box ends with its space, so a justified
- * line ends one space short of `width`; the screen makes up for that with a
- * smaller right padding.
- *
- * Returns `'reflow'` when the measured line breaks are not natural ones (a
- * word would fit on the line above): the margins in use belong to another
- * width or font size and must be dropped first. Returns null until every
- * chunk has been measured.
+ * Breaks a paragraph into lines, given the width of each chunk (with the
+ * space that follows it) and the width available. Every line but the last is
+ * justified, unless that would pull its words too far apart.
  */
-export function justifyMargins(
-  rects: (Rect | undefined)[],
-  count: number,
-  width: number,
-  fontSize: number,
-  slackPerChunk = SLACK_PER_CHUNK,
-): number[] | 'reflow' | null {
-  const lines: Rect[][] = [];
-  for (let i = 0; i < count; i++) {
-    const rect = rects[i];
-    if (!rect) return null;
-    const line = lines[lines.length - 1];
-    if (line && Math.abs(line[0].y - rect.y) < 1) line.push(rect);
-    else lines.push([rect]);
-  }
-  const margins: number[] = [];
-  for (let l = 0; l < lines.length; l++) {
-    const line = lines[l];
-    const natural = line.reduce((sum, rect) => sum + rect.width, 0);
-    const next = lines[l + 1];
-    const usable = width - SLACK - slackPerChunk * line.length;
-    if (next && natural + next[0].width <= usable - slackPerChunk) return 'reflow';
-    const gaps = line.length - 1;
-    const gap = next && gaps > 0 ? (usable - natural) / gaps : 0;
-    const stretch = gap > 0 && gap <= fontSize * MAX_GAP_IN_FONT_SIZES;
-    for (let i = 0; i < line.length; i++) {
-      margins.push(stretch && i < gaps ? Math.floor(gap * 100) / 100 : 0);
+export function breakLines(widths: number[], width: number, fontSize: number): Line[] {
+  const lines: Line[] = [];
+  let start = 0;
+  let used = 0;
+  const close = (end: number, last: boolean) => {
+    const gaps = end - start - 1;
+    const gap = gaps > 0 ? (width - used) / gaps : Infinity;
+    lines.push({ start, end, justified: !last && gap <= fontSize * MAX_GAP_IN_FONT_SIZES });
+  };
+  for (let c = 0; c < widths.length; c++) {
+    if (c > start && used + widths[c] > width + FIT_TOLERANCE) {
+      close(c, false);
+      start = c;
+      used = 0;
     }
+    used += widths[c];
   }
-  return margins;
+  if (widths.length > 0) close(widths.length, true);
+  return lines;
 }

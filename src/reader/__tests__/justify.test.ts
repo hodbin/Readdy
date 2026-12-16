@@ -1,51 +1,42 @@
-import { justifyMargins, type Rect } from '../layout';
+import { breakLines } from '../layout';
 
-const row = (y: number, widths: number[]): Rect[] => {
-  let x = 0;
-  return widths.map((width) => {
-    const rect = { x, y, width, height: 30 };
-    x += width;
-    return rect;
-  });
-};
-
-describe('justifyMargins', () => {
-  it('stretches full lines to the width and leaves the last line alone', () => {
-    const rects = [...row(0, [40, 30, 20]), ...row(30, [50, 20])];
-    // 100 wide: natural 90, 1 kept as slack, shared by two gaps.
-    expect(justifyMargins(rects, 5, 100, 20, 0)).toEqual([4.5, 4.5, 0, 0, 0]);
+describe('breakLines', () => {
+  it('fills each line and justifies all but the last', () => {
+    expect(breakLines([40, 30, 20, 50, 20], 100, 20)).toEqual([
+      { start: 0, end: 3, justified: true },
+      { start: 3, end: 5, justified: false },
+    ]);
   });
 
-  it('gives the same result when the margins are already applied', () => {
-    const rects = [...row(0, [40, 30, 20]), ...row(30, [50, 20])];
-    rects[1].x += 4.5;
-    rects[2].x += 9;
-    expect(justifyMargins(rects, 5, 100, 20, 0)).toEqual([4.5, 4.5, 0, 0, 0]);
+  it('keeps a line ragged when its words would be pulled too far apart', () => {
+    expect(breakLines([30, 20, 80], 100, 20)).toEqual([
+      { start: 0, end: 2, justified: false },
+      { start: 2, end: 3, justified: false },
+    ]);
   });
 
-  it('keeps a line ragged when the gaps would be too wide', () => {
-    const rects = [...row(0, [30, 20]), ...row(30, [80])];
-    expect(justifyMargins(rects, 3, 100, 20, 0)).toEqual([0, 0, 0]);
+  it('gives a chunk wider than the page a line of its own', () => {
+    expect(breakLines([150, 40], 100, 20)).toEqual([
+      { start: 0, end: 1, justified: false },
+      { start: 1, end: 2, justified: false },
+    ]);
   });
 
-  it('keeps a one-word line as it is', () => {
-    const rects = [...row(0, [70]), ...row(30, [60])];
-    expect(justifyMargins(rects, 2, 100, 20, 0)).toEqual([0, 0]);
+  it('forgives the rounding of measured widths', () => {
+    expect(breakLines([50.2, 50.2, 10], 100, 20)[0]).toEqual({
+      start: 0,
+      end: 2,
+      justified: true,
+    });
   });
 
-  it('asks for a reflow when a word would fit on the line above', () => {
-    // Line breaks left over from a narrower screen.
-    const rects = [...row(0, [40, 30]), ...row(30, [20, 50])];
-    expect(justifyMargins(rects, 4, 200, 20, 0)).toBe('reflow');
+  it('breaks differently for a wider page', () => {
+    expect(breakLines([40, 30, 20, 50, 20], 200, 20)).toEqual([
+      { start: 0, end: 5, justified: false },
+    ]);
   });
 
-  it('leaves more room on lines with many chunks', () => {
-    const rects = [...row(0, [40, 30, 20]), ...row(30, [50, 20])];
-    // 3 chunks at 1 each: 4 unused instead of 1.
-    expect(justifyMargins(rects, 5, 100, 20, 1)).toEqual([3, 3, 0, 0, 0]);
-  });
-
-  it('waits until every chunk is measured', () => {
-    expect(justifyMargins([row(0, [40])[0], undefined], 2, 100, 20, 0)).toBeNull();
+  it('returns no lines for an empty paragraph', () => {
+    expect(breakLines([], 100, 20)).toEqual([]);
   });
 });

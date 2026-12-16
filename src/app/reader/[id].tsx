@@ -44,11 +44,12 @@ import {
   wordAtFraction,
   wordRange,
   type Rect,
+  breakLines,
+  type Line,
 } from '@/reader/layout';
 import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
 import { tokenize } from '@/reader/tokenize';
-import { useJustifiedPage } from '@/reader/useJustifiedPage';
 
 /** Words picked so far; they always belong to a single sentence. */
 interface Picked {
@@ -63,7 +64,15 @@ const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
 const FADE_IN_MS = 120;
-/** Justify spacers overlap their neighbours by this much, so a highlight shows no seam. */
+const WIDTHS_QUIET_MS = 30;
+/** A measured page width this close to the expected one is from the current orientation. */
+const SAME_ORIENTATION_PX = 40;
+interface MeasuredWidth {
+  width: number;
+  /** The font size the width was measured at; widths scale with it. */
+  fontSize: number;
+}
+/** Stretch boxes overlap their neighbours by this much, so a highlight shows no seam. */
 const SEAM = 1;
 /** Width of a space in the reading font, as a share of the font size (serif fonts: about a quarter). */
 const SPACE_WIDTH_IN_FONT_SIZES = 0.25;
@@ -105,15 +114,56 @@ export default function ReaderScreen() {
   /** Page position of the page content, measured when a touch starts. */
   const contentOrigin = useRef({ x: 0, y: 0 });
   const paragraphOffsets = useRef<{ x: number; y: number }[]>([]);
-  /** Measured boxes of each chunk, per paragraph, relative to the paragraph. */
+  /** Measured boxes of each chunk, per paragraph, relative to its line (or, for the title, its block). */
   const chunkRects = useRef<(Rect | undefined)[][]>([]);
-
-  // Justified lines: extra margins per chunk, worked out from the measured
-  // layout. They belong to one font size and screen width; after a change the
-  // text is laid out without them first and then measured again.
+  /** Top of each line of a paragraph, relative to the paragraph. */
+  const lineTops = useRef<number[][]>([]);
   const { width: windowWidth } = useWindowDimensions();
-  const layoutKey = `${fontSize}:${windowWidth}`;
-  const paragraphWidths = useRef<number[]>([]);
+  // Width of each chunk and the font size it was measured at. Widths are
+  // measured once; lines are then worked out here, so turning the phone or
+  // changing the font size needs no new measuring before the page is right.
+  const [chunkWidths, setChunkWidths] = useState<MeasuredWidth[][]>([]);
+  const pendingWidths = useRef<MeasuredWidth[][]>([]);
+  const widthTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flushWidths = useCallback(() => {
+    widthTimer.current = null;
+    const fresh = pendingWidths.current;
+    pendingWidths.current = [];
+    setChunkWidths((previous) => {
+      let changed = false;
+      const next = [...previous];
+      fresh.forEach((row, p) => {
+        row.forEach((measured, c) => {
+          const old = previous[p]?.[c];
+          if (
+            old &&
+            old.fontSize === measured.fontSize &&
+            Math.abs(old.width - measured.width) < 0.1
+          ) {
+            return;
+          }
+          if (next[p] === previous[p]) next[p] = [...(previous[p] ?? [])];
+          next[p][c] = measured;
+          changed = true;
+        });
+      });
+      return changed ? next : previous;
+    });
+  }, []);
+  useEffect(
+    () => () => {
+      if (widthTimer.current) clearTimeout(widthTimer.current);
+      widthTimer.current = null;
+    },
+    [],
+  );
+  const noteWidth = (p: number, c: number, width: number) => {
+    (pendingWidths.current[p] ??= [])[c] = { width, fontSize };
+    if (widthTimer.current) clearTimeout(widthTimer.current);
+    widthTimer.current = setTimeout(flushWidths, WIDTHS_QUIET_MS);
+  };
+  /** Width of the page as last laid out. */
+  const [measuredPageWidth, setMeasuredPageWidth] = useState(0);
 
   // The title is block 0, so its words can be saved like any other; the
   // paragraphs follow. "paragraph" indexes below refer to these blocks.
@@ -132,17 +182,53 @@ export default function ReaderScreen() {
     [tokens],
   );
 
-  const chunkCounts = useMemo(
-    () => paragraphChunks.map((chunks) => chunks.length),
-    [paragraphChunks],
+  const paddingLeft = spacing.md + insets.left;
+  // Each line ends with the space after its last word.
+  const paddingRight = Math.max(
+    0,
+    spacing.md + insets.right - fontSize * SPACE_WIDTH_IN_FONT_SIZES,
   );
-  const {
-    gaps: margins,
-    visible: pageSet,
-    noteLayout,
-  } = useJustifiedPage(layoutKey, fontSize, chunkCounts, chunkRects, paragraphWidths);
-  // While the lines are being set (first open, rotation, font size) the page
-  // is hidden, then fades in: the words are never seen moving.
+  // The window size is known at once after a rotation; the measured width
+  // follows a moment later and wins when it belongs to this orientation.
+  const expectedPageWidth = windowWidth - paddingLeft - paddingRight;
+  const pageWidth =
+    Math.abs(measuredPageWidth - expectedPageWidth) < SAME_ORIENTATION_PX
+      ? measuredPageWidth
+      : expectedPageWidth;
+
+  // Lines of each paragraph; null for the title and until every width is known.
+  const lines = useMemo(() => {
+    const all = paragraphChunks.map((chunks, p) => {
+      if (p === 0) return null;
+      const widths: number[] = [];
+      for (let c = 0; c < chunks.length; c++) {
+        const measured = chunkWidths[p]?.[c];
+        if (!measured) return undefined;
+        widths.push((measured.width * fontSize) / measured.fontSize);
+      }
+      return breakLines(widths, pageWidth, fontSize);
+    });
+    return all.includes(undefined) ? null : (all as (Line[] | null)[]);
+  }, [paragraphChunks, chunkWidths, fontSize, pageWidth]);
+  const pageSet = lines !== null;
+
+  /** Boxes of a block's chunks, relative to the block. */
+  const rectsOf = (p: number): (Rect | undefined)[] => {
+    const rects = chunkRects.current[p] ?? [];
+    const blockLines = lines?.[p];
+    if (!blockLines) return rects;
+    const result: (Rect | undefined)[] = [];
+    blockLines.forEach((line, l) => {
+      const top = lineTops.current[p]?.[l] ?? 0;
+      for (let c = line.start; c < line.end; c++) {
+        const rect = rects[c];
+        result[c] = rect && { ...rect, y: rect.y + top };
+      }
+    });
+    return result;
+  };
+
+  // Until the words have been measured the page is hidden, then it fades in.
   const [pageOpacity] = useState(() => new Animated.Value(0));
   useLayoutEffect(() => {
     if (!pageSet) {
@@ -186,7 +272,7 @@ export default function ReaderScreen() {
         const chunk = paragraphChunks[p].findIndex(
           (candidate) => candidate.sentence === s && candidate.firstWord >= 0,
         );
-        const rect = chunkRects.current[p]?.[chunk];
+        const rect = rectsOf(p)[chunk];
         if (offset && rect) {
           scrollRef.current?.scrollTo({ y: Math.max(offset.y + rect.y - 96, 0), animated: true });
         } else if (attempts++ < 15) {
@@ -267,7 +353,7 @@ export default function ReaderScreen() {
     const y = pageY - contentOrigin.current.y;
     for (let p = 0; p < paragraphChunks.length; p++) {
       const offset = paragraphOffsets.current[p];
-      const rects = chunkRects.current[p];
+      const rects = rectsOf(p);
       if (!offset || !rects) continue;
       const localX = x - offset.x;
       const localY = y - offset.y;
@@ -373,7 +459,7 @@ export default function ReaderScreen() {
 
     // Only chunks of the sentence the drag started in can be reached.
     const chunks = paragraphChunks[current.paragraph];
-    const rects = (chunkRects.current[current.paragraph] ?? []).map((rect, index) =>
+    const rects = rectsOf(current.paragraph).map((rect, index) =>
       chunks[index]?.sentence === current.sentence && chunks[index].firstWord >= 0
         ? rect
         : undefined,
@@ -504,12 +590,8 @@ export default function ReaderScreen() {
             styles.content,
             {
               opacity: pageSet ? pageOpacity : 0,
-              paddingLeft: spacing.md + insets.left,
-              // Each line ends with the space after its last word.
-              paddingRight: Math.max(
-                0,
-                spacing.md + insets.right - fontSize * SPACE_WIDTH_IN_FONT_SIZES,
-              ),
+              paddingLeft,
+              paddingRight,
             },
           ]}
           onTouchStart={onTouchStart}
@@ -518,79 +600,98 @@ export default function ReaderScreen() {
           onTouchCancel={onTouchCancel}
         >
           <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
-          {paragraphChunks.map((chunks, p) => (
-            <View
-              key={p}
-              style={p === 0 ? styles.titleBlock : styles.paragraph}
-              onLayout={(event) => {
-                const { x, y, width } = event.nativeEvent.layout;
-                paragraphOffsets.current[p] = { x, y };
-                paragraphWidths.current[p] = width;
-                noteLayout();
-              }}
-            >
-              {chunks.map((chunk, c) => {
-                const s = chunk.sentence;
-                const pickedHere =
-                  picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
-                const gap = margins[p]?.[c] ?? 0;
-                return (
-                  <Fragment key={c}>
-                    <Text
-                      style={
-                        p === 0
-                          ? styles.titleChunk
-                          : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
-                      }
-                      onLayout={(event) => {
-                        (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
-                        noteLayout();
-                      }}
-                    >
-                      {chunk.pieces.map((piece, index) => {
-                        if (piece.wordIndex < 0) {
-                          // Punctuation between two selected words joins the highlight.
-                          return isInsideRun(pickedHere, piece.after) ? (
-                            <Text key={index} style={styles.picked}>
-                              {piece.text}
-                            </Text>
-                          ) : (
-                            piece.text
-                          );
-                        }
-                        return (
-                          <Text
-                            key={index}
-                            style={[
-                              savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
-                              pickedHere.has(piece.wordIndex) && styles.picked,
-                            ]}
-                          >
+          {paragraphChunks.map((chunks, p) => {
+            const renderChunk = (c: number, stretch: boolean) => {
+              const chunk = chunks[c];
+              const s = chunk.sentence;
+              const pickedHere =
+                picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
+              const spaceIsPicked = isInsideRun(pickedHere, chunk.endsAfter);
+              return (
+                <Fragment key={c}>
+                  <Text
+                    style={
+                      p === 0
+                        ? styles.titleChunk
+                        : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
+                    }
+                    onLayout={(event) => {
+                      (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
+                      if (p > 0) noteWidth(p, c, event.nativeEvent.layout.width);
+                    }}
+                  >
+                    {chunk.pieces.map((piece, index) => {
+                      if (piece.wordIndex < 0) {
+                        // Punctuation between two selected words joins the highlight.
+                        return isInsideRun(pickedHere, piece.after) ? (
+                          <Text key={index} style={styles.picked}>
                             {piece.text}
                           </Text>
+                        ) : (
+                          piece.text
                         );
-                      })}
-                      {c < chunks.length - 1 && (
-                        <Text style={isInsideRun(pickedHere, chunk.endsAfter) && styles.picked}>
-                          {' '}
+                      }
+                      return (
+                        <Text
+                          key={index}
+                          style={[
+                            savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
+                            pickedHere.has(piece.wordIndex) && styles.picked,
+                          ]}
+                        >
+                          {piece.text}
                         </Text>
-                      )}
-                    </Text>
-                    {gap > 0 && (
-                      // The extra space of a justified line; part of the
-                      // highlight when the words on both sides are selected.
+                      );
+                    })}
+                    {c < chunks.length - 1 && <Text style={spaceIsPicked && styles.picked}> </Text>}
+                  </Text>
+                  {stretch && (
+                    // Takes up the extra space of a justified line; part of the
+                    // highlight when the words on both sides are selected.
+                    <View style={[styles.stretch, spaceIsPicked && styles.picked]} />
+                  )}
+                </Fragment>
+              );
+            };
+            const blockLines = lines?.[p];
+            return (
+              <View
+                key={p}
+                style={p === 0 ? styles.titleBlock : blockLines ? styles.paragraph : styles.unset}
+                onLayout={(event) => {
+                  const { x, y, width } = event.nativeEvent.layout;
+                  paragraphOffsets.current[p] = { x, y };
+                  // Every block is as wide as the page.
+                  if (p === 0) {
+                    setMeasuredPageWidth((previous) =>
+                      Math.abs(previous - width) < 0.1 ? previous : width,
+                    );
+                  }
+                }}
+              >
+                {blockLines
+                  ? blockLines.map((line, l) => (
                       <View
-                        style={[
-                          { width: gap + 2 * SEAM, marginHorizontal: -SEAM },
-                          isInsideRun(pickedHere, chunk.endsAfter) && styles.picked,
-                        ]}
-                      />
-                    )}
-                  </Fragment>
-                );
-              })}
-            </View>
-          ))}
+                        key={l}
+                        style={styles.line}
+                        onLayout={(event) => {
+                          (lineTops.current[p] ??= [])[l] = event.nativeEvent.layout.y;
+                        }}
+                      >
+                        {chunks
+                          .slice(line.start, line.end)
+                          .map((_, i) =>
+                            renderChunk(
+                              line.start + i,
+                              line.justified && line.start + i < line.end - 1,
+                            ),
+                          )}
+                      </View>
+                    ))
+                  : chunks.map((_, c) => renderChunk(c, false))}
+              </View>
+            );
+          })}
         </Animated.View>
         <Pressable
           style={[styles.readButton, isRead && styles.readButtonDone]}
@@ -700,7 +801,11 @@ const makeStyles = (colors: Palette) =>
       fontWeight: '700',
       color: colors.text,
     },
-    paragraph: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md + 2 },
+    paragraph: { marginBottom: spacing.md + 2 },
+    /** A paragraph whose words are still being measured. */
+    unset: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md + 2 },
+    line: { flexDirection: 'row' },
+    stretch: { flexGrow: 1, marginHorizontal: -SEAM },
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
     picked: { backgroundColor: colors.selected },
     saved: { color: colors.savedText, textDecorationLine: 'underline' },

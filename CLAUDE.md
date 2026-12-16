@@ -137,12 +137,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   settings (stored under the `theme` settings key).
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
 - The reader lays every word out as its own box (needed to find the word
-  under a finger), so text cannot be justified with `textAlign`. Lines are
-  justified by spacer boxes whose widths are worked out from the measured
-  word boxes (`justifyMargins` in `src/reader/layout.ts`). The hook
-  `useJustifiedPage` repeats measure, set, measure until nothing changes and
-  only then shows the page (short fade); a new font size or screen width
-  starts over. Never show the page while its spacing is still changing.
+  under a finger), so text cannot be justified with `textAlign`. Word widths
+  are measured once (hidden, then a short fade); after that the reader breaks
+  the lines itself (`breakLines` in `src/reader/layout.ts`) and renders one
+  row per line, with stretch boxes between the words of a justified line. A
+  rotation or a font size change (widths scale with the font size) is
+  therefore a plain re-render: never hide the page or wait for a measurement
+  there.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
