@@ -1,7 +1,7 @@
 import {
-  fadeInDuration,
-  MAX_FADE_IN_MS,
-  MIN_FADE_IN_MS,
+  maxSettleWait,
+  MAX_SETTLE_WAIT_MS,
+  MIN_SETTLE_WAIT_MS,
   NO_SETTLE_TIMES,
   parseSettleTimes,
   withMeasurement,
@@ -22,10 +22,10 @@ describe('settle times', () => {
     expect(withMeasurement(first, 'size', 90)).toEqual({ rotation: 251, size: 90 });
   });
 
-  it('fades for the slowest change plus a margin, within limits', () => {
-    expect(fadeInDuration(NO_SETTLE_TIMES)).toBe(MIN_FADE_IN_MS);
-    expect(fadeInDuration({ rotation: 100, size: 80 })).toBe(MIN_FADE_IN_MS);
-    expect(fadeInDuration({ rotation: 258, size: 248 })).toBe(387);
-    expect(fadeInDuration({ rotation: 5000, size: 0 })).toBe(MAX_FADE_IN_MS);
+  it('waits for the slowest change plus a margin, within limits', () => {
+    expect(maxSettleWait(NO_SETTLE_TIMES)).toBe(MIN_SETTLE_WAIT_MS);
+    expect(maxSettleWait({ rotation: 100, size: 80 })).toBe(MIN_SETTLE_WAIT_MS);
+    expect(maxSettleWait({ rotation: 258, size: 248 })).toBe(387);
+    expect(maxSettleWait({ rotation: 5000, size: 0 })).toBe(MAX_SETTLE_WAIT_MS);
   });
 });

@@ -187,7 +187,7 @@
     },
     "diagnostics": "Tanılama (test sürümü)",
     "settleTitle": "Okuyucuda sayfanın yeniden dizilme süresi",
-    "settleValues": "En uzun ölçülen: dönüşte {{rotation}} ms, yazı boyutunda {{size}} ms. Belirme süresi: {{fade}} ms. Sıfırlamak için dokun."
+    "settleValues": "En uzun ölçülen: dönüşte {{rotation}} ms, yazı boyutunda {{size}} ms. En fazla bekleme: {{wait}} ms. Sıfırlamak için dokun."
   },
   "reminder": {
     "title": "Tekrar zamanı",

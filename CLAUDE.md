@@ -144,13 +144,14 @@ docs/checklists/ step-by-step lists for first-time tasks
   the lines itself (`breakLines` in `src/reader/layout.ts`) and renders one
   row per line, with stretch boxes between the words of a justified line. A
   rotation or a font size change (widths scale with the font size) is
-  therefore a plain re-render that waits for no measurement. Both are
-  softened with a short fade: a font size change fades the page out, switches
-  and fades in; a rotation fades the new page in. The reader measures on the
-  phone how long such a change takes to settle (`src/reader/settle.ts`, kept
-  in the settings) and fades in for one and a half times the slowest one, between
-  320 and 800 ms; test builds show the measured times at the end of the settings
-  screen.
+  therefore a plain re-render that needs no new widths. The page is hidden
+  while such a change is laid out and fades in once the layout reports have
+  stopped (a fade that runs during layout stutters): a font size change
+  fades out first; a rotation hides the page the moment the turn is reported.
+  The reader measures on the phone how long a change takes to settle
+  (`src/reader/settle.ts`, kept in the settings); one and a half times the
+  slowest, between 320 and 800 ms, is the longest the page stays hidden. Test
+  builds show the measured times at the end of the settings screen.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the

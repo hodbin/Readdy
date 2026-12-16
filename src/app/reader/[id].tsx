@@ -13,6 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
+  Dimensions,
   Easing,
   Pressable,
   ScrollView,
@@ -21,6 +22,7 @@ import {
   View,
   useWindowDimensions,
   type GestureResponderEvent,
+  type ScaledSize,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -51,7 +53,7 @@ import {
 import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
 import {
-  fadeInDuration,
+  maxSettleWait,
   NO_SETTLE_TIMES,
   parseSettleTimes,
   SETTLE_SETTING,
@@ -74,6 +76,9 @@ const HOLD_MS = 350;
 const HOLD_SLOP = 10;
 /** A change has settled when no layout report has come for this long. */
 const SETTLE_QUIET_MS = 400;
+/** The page fades in when no layout report has come for this long. */
+const REVEAL_QUIET_MS = 70;
+const FADE_IN_MS = 280;
 const timeNow = () => Date.now();
 const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
@@ -264,12 +269,48 @@ export default function ReaderScreen() {
     settleTimes.current = next;
     setSetting(db, SETTLE_SETTING, JSON.stringify(next)).catch(() => {});
   }, [db]);
+  // The page stays hidden until its layout reports have stopped, and only
+  // then fades in: a fade that runs while the phone is still laying the page
+  // out stutters, however long it is.
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const revealDeadline = useRef(0);
+  const reveal = useCallback(() => {
+    revealTimer.current = null;
+    Animated.timing(pageOpacity, {
+      toValue: 1,
+      duration: FADE_IN_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start();
+  }, [pageOpacity]);
+  // Turning the phone lays the old lines out at the new width at once, before
+  // the new lines are ready: hide the page the moment the turn is reported.
+  useEffect(() => {
+    const subscription = Dimensions.addEventListener(
+      'change',
+      ({ window }: { window: ScaledSize }) => {
+        // Only a new width sets the lines again and brings the page back.
+        if (window.width === shownWindowWidth.current) return;
+        pageOpacity.stopAnimation();
+        pageOpacity.setValue(0);
+      },
+    );
+    return () => subscription.remove();
+  }, [pageOpacity]);
   /** Every layout report while a change is settling pushes its end further out. */
   const noteLayout = () => {
-    if (!settle.current.kind) return;
-    settle.current.last = timeNow();
-    if (settleTimer.current) clearTimeout(settleTimer.current);
-    settleTimer.current = setTimeout(finishSettle, SETTLE_QUIET_MS);
+    const now = timeNow();
+    if (settle.current.kind) {
+      settle.current.last = now;
+      if (settleTimer.current) clearTimeout(settleTimer.current);
+      settleTimer.current = setTimeout(finishSettle, SETTLE_QUIET_MS);
+    }
+    // The page shows once the reports have stopped for a moment.
+    if (revealTimer.current) {
+      clearTimeout(revealTimer.current);
+      const left = revealDeadline.current - now;
+      revealTimer.current = setTimeout(reveal, Math.max(0, Math.min(REVEAL_QUIET_MS, left)));
+    }
   };
   useEffect(
     () => () => {
@@ -291,15 +332,14 @@ export default function ReaderScreen() {
       if (settleTimer.current) clearTimeout(settleTimer.current);
       settleTimer.current = setTimeout(finishSettle, SETTLE_QUIET_MS);
     }
-    const fade = Animated.timing(pageOpacity, {
-      toValue: 1,
-      duration: fadeInDuration(settleTimes.current),
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: false,
-    });
-    fade.start();
-    return () => fade.stop();
-  }, [pageSet, fadeIns, windowWidth, pageOpacity, finishSettle]);
+    const wait = maxSettleWait(settleTimes.current);
+    revealDeadline.current = now + wait;
+    revealTimer.current = setTimeout(reveal, wait);
+    return () => {
+      if (revealTimer.current) clearTimeout(revealTimer.current);
+      revealTimer.current = null;
+    };
+  }, [pageSet, fadeIns, windowWidth, pageOpacity, finishSettle, reveal]);
 
   const savedIndexes = useMemo(
     () =>

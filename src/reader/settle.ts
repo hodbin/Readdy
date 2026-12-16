@@ -1,8 +1,8 @@
 /**
  * How long the reader's page took, at worst, to settle after its lines
  * changed: the time from the change to the last layout report that followed.
- * Measured on the device and kept in the settings, so the fade that covers
- * the change can last as long as the change itself.
+ * Measured on the device and kept in the settings. The page is hidden while
+ * a change settles; this bounds how long it may stay hidden.
  */
 export interface SettleTimes {
   /** After the phone was turned. */
@@ -14,12 +14,12 @@ export interface SettleTimes {
 export const SETTLE_SETTING = 'reader_settle_ms';
 export const NO_SETTLE_TIMES: SettleTimes = { rotation: 0, size: 0 };
 
-/** The fade never gets shorter than this, however fast the phone is. */
-export const MIN_FADE_IN_MS = 320;
-/** The fade lasts this much longer than the slowest change, to be on the safe side. */
-export const FADE_MARGIN = 1.5;
-/** One slow moment (a busy phone) must not make every fade sluggish. */
-export const MAX_FADE_IN_MS = 800;
+/** The page waits at least this long for its layout before it gives up and shows. */
+export const MIN_SETTLE_WAIT_MS = 320;
+/** One slow moment (a busy phone) must not make every change sluggish. */
+export const MAX_SETTLE_WAIT_MS = 800;
+/** The wait allows this much more than the slowest change seen. */
+export const WAIT_MARGIN = 1.5;
 
 export function parseSettleTimes(stored: string | null): SettleTimes {
   if (!stored) return NO_SETTLE_TIMES;
@@ -43,8 +43,15 @@ export function withMeasurement(
   return rounded > times[kind] ? { ...times, [kind]: rounded } : times;
 }
 
-/** How long the page takes to fade in: its slowest change plus a margin, within limits. */
-export function fadeInDuration(times: SettleTimes): number {
+/**
+ * The longest the page stays hidden after a change, waiting for its layout
+ * reports to stop: the slowest change seen plus a margin, within limits.
+ * Normally the reports stop sooner and the page shows then.
+ */
+export function maxSettleWait(times: SettleTimes): number {
   const worst = Math.max(times.rotation, times.size);
-  return Math.min(MAX_FADE_IN_MS, Math.max(MIN_FADE_IN_MS, Math.round(worst * FADE_MARGIN)));
+  return Math.min(
+    MAX_SETTLE_WAIT_MS,
+    Math.max(MIN_SETTLE_WAIT_MS, Math.round(worst * WAIT_MARGIN)),
+  );
 }

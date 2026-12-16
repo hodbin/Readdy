@@ -15,7 +15,7 @@ import { SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { getSetting, setSetting } from '@/db/settings';
 import {
-  fadeInDuration,
+  maxSettleWait,
   NO_SETTLE_TIMES,
   parseSettleTimes,
   SETTLE_SETTING,
@@ -195,7 +195,7 @@ export default function SettingsScreen() {
               {t('settings.settleValues', {
                 rotation: settleTimes.rotation,
                 size: settleTimes.size,
-                fade: fadeInDuration(settleTimes),
+                wait: maxSettleWait(settleTimes),
               })}
             </Text>
           </Pressable>
