@@ -26,9 +26,14 @@ the owner to start the next.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
   checklist; paid or quota-limited automatic explanations for the user's own
   words, with the proxy server design.
+- M7: other native languages besides Turkish (asked by the owner 2026-12-16;
+  the app still teaches English only): interface strings and prepared
+  explanations per language, chosen in settings. Target languages are not
+  decided yet. Each language needs a native speaker to check its
+  explanations, as the owner does for Turkish.
 
-Out of scope: speaking practice, social features, a second language pair, a web
-version, user accounts, cloud sync.
+Out of scope: speaking practice, social features, teaching a language other
+than English, a web version, user accounts, cloud sync.
 
 ## Commands
 
