@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { ALL_TEXTS, findText, isVisible, visibleTextsByLevel } from '../index';
+import { buildReviewPage } from '../reviewPage';
 import { validateText, wordCount, type ReadingText } from '../types';
 
 const TEXT_DIR = path.join(__dirname, '../../../content/texts');
@@ -18,6 +19,13 @@ describe('text files', () => {
     const text = JSON.parse(fs.readFileSync(path.join(TEXT_DIR, name), 'utf8'));
     expect(validateText(text)).toEqual([]);
     expect(`${text.id}.json`).toBe(name);
+  });
+
+  it('have an up-to-date review page (npm run review-pages)', () => {
+    for (const text of ALL_TEXTS) {
+      const page = path.join(__dirname, '../../../docs/review', `${text.id}.md`);
+      expect(fs.readFileSync(page, 'utf8')).toBe(buildReviewPage(text));
+    }
   });
 
   it('have unique ids', () => {

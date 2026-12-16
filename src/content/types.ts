@@ -1,3 +1,10 @@
+import {
+  validateGlossary,
+  validateSentenceGloss,
+  type Glossary,
+  type SentenceGloss,
+} from './glossary';
+
 export type Level = 'B1' | 'B2';
 export const LEVELS: Level[] = ['B1', 'B2'];
 
@@ -12,6 +19,13 @@ export interface ReadingText {
   status: TextStatus;
   /** Paragraphs, each a list of sentences. */
   paragraphs: string[][];
+  /**
+   * Prepared explanations, one per sentence. A draft may still lack them; a
+   * reviewed text never does.
+   */
+  glossary?: Glossary;
+  /** Explanation of the title, which can be selected like any sentence. */
+  titleGloss?: SentenceGloss;
 }
 
 /** Returns a list of problems; empty when the text is well formed. */
@@ -44,6 +58,20 @@ export function validateText(value: unknown): string[] {
         }
       });
     });
+    if (text.glossary !== undefined) {
+      const sound = text.paragraphs.every(
+        (paragraph) =>
+          Array.isArray(paragraph) && paragraph.every((sentence) => typeof sentence === 'string'),
+      );
+      if (sound) problems.push(...validateGlossary(text.paragraphs as string[][], text.glossary));
+      if (typeof text.title === 'string') {
+        for (const problem of validateSentenceGloss(text.title, text.titleGloss)) {
+          problems.push(`title: ${problem}`);
+        }
+      }
+    } else if (text.status === 'reviewed') {
+      problems.push('a reviewed text needs a glossary');
+    }
   }
   return problems;
 }
