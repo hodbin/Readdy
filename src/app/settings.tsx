@@ -11,7 +11,16 @@ import {
   radius,
   readingFont,
 } from '@/components/theme';
+import { SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
+import { getSetting, setSetting } from '@/db/settings';
+import {
+  fadeInDuration,
+  NO_SETTLE_TIMES,
+  parseSettleTimes,
+  SETTLE_SETTING,
+  type SettleTimes,
+} from '@/reader/settle';
 import {
   loadReviewSettings,
   NEW_PER_DAY_OPTIONS,
@@ -31,11 +40,23 @@ export default function SettingsScreen() {
   const [settings, setSettings] = useState<ReviewSettings | null>(null);
   const [denied, setDenied] = useState(false);
 
+  const [settleTimes, setSettleTimes] = useState<SettleTimes | null>(null);
+
   useEffect(() => {
     loadReviewSettings(db)
       .then(setSettings)
       .catch(() => {});
+    if (SHOW_DRAFTS) {
+      getSetting(db, SETTLE_SETTING)
+        .then((stored) => setSettleTimes(parseSettleTimes(stored)))
+        .catch(() => {});
+    }
   }, [db]);
+
+  const resetSettleTimes = () => {
+    setSettleTimes(NO_SETTLE_TIMES);
+    setSetting(db, SETTLE_SETTING, JSON.stringify(NO_SETTLE_TIMES)).catch(() => {});
+  };
 
   if (!settings) return null;
 
@@ -163,6 +184,23 @@ export default function SettingsScreen() {
           </View>
         )}
       </View>
+
+      {settleTimes && (
+        // Test builds only: what the reader measured on this phone.
+        <>
+          <Text style={styles.heading}>{t('settings.diagnostics')}</Text>
+          <Pressable style={styles.card} onPress={resetSettleTimes}>
+            <Text style={styles.label}>{t('settings.settleTitle')}</Text>
+            <Text style={styles.help}>
+              {t('settings.settleValues', {
+                rotation: settleTimes.rotation,
+                size: settleTimes.size,
+                fade: fadeInDuration(settleTimes),
+              })}
+            </Text>
+          </Pressable>
+        </>
+      )}
     </ScrollView>
   );
 }

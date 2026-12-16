@@ -134,7 +134,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   `const makeStyles = (colors: Palette) => StyleSheet.create({...})` and calls
   `useThemed(makeStyles)` in the component.
 - The theme follows the phone by default; the user can force light or dark in
-  settings (stored under the `theme` settings key).
+  settings (stored under the `theme` settings key). A copy in
+  `expo-sqlite/kv-store` is read synchronously for the first frame, so the
+  app never starts in the phone's theme and then switches.
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
 - The reader lays every word out as its own box (needed to find the word
   under a finger), so text cannot be justified with `textAlign`. Word widths
@@ -144,7 +146,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   rotation or a font size change (widths scale with the font size) is
   therefore a plain re-render that waits for no measurement. Both are
   softened with a short fade: a font size change fades the page out, switches
-  and fades in; a rotation fades the new page in.
+  and fades in; a rotation fades the new page in. The reader measures on the
+  phone how long such a change takes to settle (`src/reader/settle.ts`, kept
+  in the settings) and fades in for as long as the slowest one, between 320
+  and 800 ms; test builds show the measured times at the end of the settings
+  screen.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the

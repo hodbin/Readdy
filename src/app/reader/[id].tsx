@@ -50,6 +50,14 @@ import {
 } from '@/reader/layout';
 import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
+import {
+  fadeInDuration,
+  NO_SETTLE_TIMES,
+  parseSettleTimes,
+  SETTLE_SETTING,
+  withMeasurement,
+  type SettleTimes,
+} from '@/reader/settle';
 import { tokenize } from '@/reader/tokenize';
 
 /** Words picked so far; they always belong to a single sentence. */
@@ -64,7 +72,9 @@ const NOTICE_MS = 2500;
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
-const FADE_IN_MS = 320;
+/** A change has settled when no layout report has come for this long. */
+const SETTLE_QUIET_MS = 400;
+const timeNow = () => Date.now();
 const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
 /** A measured page width this close to the expected one is from the current orientation. */
@@ -238,19 +248,58 @@ export default function ReaderScreen() {
   // every change of its lines: a rotation (the old lines are gone at once) or
   // a new font size (which first fades the old page out, see changeFontSize).
   const [pageOpacity] = useState(() => new Animated.Value(0));
+  // How long the page takes to settle after such a change is measured here,
+  // on this phone, and the fade-in lasts as long as the slowest one so far.
+  const settleTimes = useRef(NO_SETTLE_TIMES);
+  const settle = useRef({ kind: null as keyof SettleTimes | null, start: 0, last: 0 });
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shownWindowWidth = useRef(windowWidth);
+  const finishSettle = useCallback(() => {
+    settleTimer.current = null;
+    const { kind, start, last } = settle.current;
+    settle.current.kind = null;
+    if (!kind) return;
+    const next = withMeasurement(settleTimes.current, kind, last - start);
+    if (next === settleTimes.current) return;
+    settleTimes.current = next;
+    setSetting(db, SETTLE_SETTING, JSON.stringify(next)).catch(() => {});
+  }, [db]);
+  /** Every layout report while a change is settling pushes its end further out. */
+  const noteLayout = () => {
+    if (!settle.current.kind) return;
+    settle.current.last = timeNow();
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(finishSettle, SETTLE_QUIET_MS);
+  };
+  useEffect(
+    () => () => {
+      if (settleTimer.current) clearTimeout(settleTimer.current);
+      settleTimer.current = null;
+    },
+    [],
+  );
   useLayoutEffect(() => {
     pageOpacity.stopAnimation();
     pageOpacity.setValue(0);
     if (!pageSet) return;
+    // What changed: the screen width (rotation) or, after a fade-out, the font size.
+    const now = Date.now();
+    const turned = shownWindowWidth.current !== windowWidth;
+    shownWindowWidth.current = windowWidth;
+    if (turned || fadeIns > 0) {
+      settle.current = { kind: turned ? 'rotation' : 'size', start: now, last: now };
+      if (settleTimer.current) clearTimeout(settleTimer.current);
+      settleTimer.current = setTimeout(finishSettle, SETTLE_QUIET_MS);
+    }
     const fade = Animated.timing(pageOpacity, {
       toValue: 1,
-      duration: FADE_IN_MS,
+      duration: fadeInDuration(settleTimes.current),
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     });
     fade.start();
     return () => fade.stop();
-  }, [pageSet, fadeIns, windowWidth, pageOpacity]);
+  }, [pageSet, fadeIns, windowWidth, pageOpacity, finishSettle]);
 
   const savedIndexes = useMemo(
     () =>
@@ -315,6 +364,11 @@ export default function ReaderScreen() {
   const textId = text?.id;
   useEffect(() => {
     let cancelled = false;
+    getSetting(db, SETTLE_SETTING)
+      .then((stored) => {
+        if (!cancelled) settleTimes.current = parseSettleTimes(stored);
+      })
+      .catch(() => {});
     getSetting(db, FONT_SIZE_SETTING)
       .then((stored) => {
         if (cancelled) return;
@@ -642,6 +696,7 @@ export default function ReaderScreen() {
                     }
                     onLayout={(event) => {
                       (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
+                      noteLayout();
                       if (p > 0) noteWidth(p, c, event.nativeEvent.layout.width);
                     }}
                   >
@@ -701,6 +756,7 @@ export default function ReaderScreen() {
                         style={styles.line}
                         onLayout={(event) => {
                           (lineTops.current[p] ??= [])[l] = event.nativeEvent.layout.y;
+                          noteLayout();
                         }}
                       >
                         {chunks

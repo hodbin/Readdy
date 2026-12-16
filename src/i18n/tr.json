@@ -184,7 +184,10 @@
       "system": "Telefonla aynı",
       "light": "Açık",
       "dark": "Koyu"
-    }
+    },
+    "diagnostics": "Tanılama (test sürümü)",
+    "settleTitle": "Okuyucuda sayfanın yeniden dizilme süresi",
+    "settleValues": "En uzun ölçülen: dönüşte {{rotation}} ms, yazı boyutunda {{size}} ms. Belirme süresi: {{fade}} ms. Sıfırlamak için dokun."
   },
   "reminder": {
     "title": "Tekrar zamanı",

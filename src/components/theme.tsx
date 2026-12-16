@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { Storage } from 'expo-sqlite/kv-store';
 import { Platform, useColorScheme } from 'react-native';
 
 import { useDb } from '@/db/DbProvider';
@@ -100,23 +101,54 @@ const ThemeContext = createContext<Theme>({
   setPreference: () => {},
 });
 
+const isForced = (value: string | null): value is 'light' | 'dark' =>
+  value === 'light' || value === 'dark';
+
+/**
+ * The preference, read without waiting. The database answers a moment after
+ * the first frame, which showed the phone's theme first and then the chosen
+ * one; this copy can be read while the first frame is being built.
+ */
+function readQuickPreference(): ThemePreference | null {
+  try {
+    const value = Storage.getItemSync(THEME_KEY);
+    return isForced(value) || value === 'system' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeQuickPreference(preference: ThemePreference) {
+  try {
+    Storage.setItemSync(THEME_KEY, preference);
+  } catch {
+    // The database copy still holds it.
+  }
+}
+
 /** Chooses light or dark from the saved preference, or from the phone when it says "system". */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const db = useDb();
   const system = useColorScheme();
-  const [preference, setStored] = useState<ThemePreference>('system');
+  const [quick] = useState(readQuickPreference);
+  const [preference, setStored] = useState<ThemePreference>(quick ?? 'system');
 
+  // A preference saved before the quick copy existed is only in the database.
   useEffect(() => {
+    if (quick) return;
     getSetting(db, THEME_KEY)
       .then((value) => {
-        if (value === 'light' || value === 'dark') setStored(value);
+        if (!isForced(value)) return;
+        setStored(value);
+        writeQuickPreference(value);
       })
       .catch(() => {});
-  }, [db]);
+  }, [db, quick]);
 
   const setPreference = useCallback(
     (next: ThemePreference) => {
       setStored(next);
+      writeQuickPreference(next);
       setSetting(db, THEME_KEY, next).catch(() => {});
     },
     [db],
