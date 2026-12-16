@@ -160,3 +160,15 @@ export async function deleteWord(db: DbDriver, id: number): Promise<boolean> {
   const result = await db.run('DELETE FROM saved_words WHERE id = ?', [id]);
   return result.changes > 0;
 }
+
+/** Deletes several entries at once, all or none. Returns how many were deleted. */
+export async function deleteWords(db: DbDriver, ids: number[]): Promise<number> {
+  let deleted = 0;
+  await db.transaction(async () => {
+    for (const id of ids) {
+      const result = await db.run('DELETE FROM saved_words WHERE id = ?', [id]);
+      deleted += result.changes;
+    }
+  });
+  return deleted;
+}

@@ -3,6 +3,7 @@ import { migrate } from '../migrations';
 import {
   countWords,
   deleteWord,
+  deleteWords,
   listSourceLabels,
   listWords,
   listWordsForText,
@@ -141,5 +142,14 @@ describe('saved words repository', () => {
     expect(await deleteWord(db, word.id)).toBe(true);
     expect(await deleteWord(db, word.id)).toBe(false);
     expect(await listWords(db)).toEqual([]);
+  });
+
+  it('deletes several entries at once and skips unknown ids', async () => {
+    const a = await saveWord(db, entry({ sentence: 'One week.' }));
+    const b = await saveWord(db, entry({ sentence: 'Two weeks.' }));
+    const c = await saveWord(db, entry({ sentence: 'A week.' }));
+    expect(await deleteWords(db, [a.word.id, c.word.id, 9999])).toBe(2);
+    expect((await listWords(db)).map((w) => w.id)).toEqual([b.word.id]);
+    expect(await deleteWords(db, [])).toBe(0);
   });
 });
