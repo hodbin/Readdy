@@ -14,12 +14,13 @@ the owner to start the next.
 
 - M1 (done, plus backup/export): skeleton, schema, reader, save word/phrase
   with sentence, manual add form, word list, three sample texts.
-- **M2 (current, awaiting the owner's full check on the phone):** FSRS
-  scheduling, daily review with typed and multiple-choice answers, free
-  practice, settings, daily reminder, pronunciation, unit tests, standalone APK.
-- M3: text annotation pipeline (see "Agreed designs"): glossary format in the
-  text JSON, reader and review use it, 50-item evaluation set and script. No
-  model call at run time.
+- M2 (done): FSRS scheduling, daily review with typed and multiple-choice
+  answers, free practice, settings, daily reminder, pronunciation, unit tests,
+  standalone APK, e-reader look, justified reader that rotates.
+- **M3 (current, awaiting the owner's check on the phone and of the Turkish
+  meanings):** prepared explanations in the text JSON, reader and review use
+  them, annotation prompt, 50-item evaluation set and script. No model call at
+  run time.
 - M4: add words by camera (on-device OCR).
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
@@ -39,6 +40,9 @@ npm run typecheck    # tsc --noEmit
 npm run format       # Prettier write
 npm run format:check # Prettier check
 npm run check        # typecheck + lint + format:check + test
+npm run eval         # rerun the evaluation set, write eval/report.md
+npm run review-pages # regenerate docs/review/<id>.md from the texts
+TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text
 ```
 
 Run `npm run check` at the end of every step and show the output.
@@ -60,13 +64,17 @@ in `node_modules` (or the versioned docs) before using an Expo API from memory.
 src/app/         Expo Router screens only; no business logic
 src/db/          driver interface, migrations, repositories
 src/reader/      tokenizer, selection and normalisation (pure TS)
-src/content/     text types, registry, visibility rules
+src/content/     text types, registry, visibility rules, explanations (glossary, lookup, draft format, evaluation)
 src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
 src/device/      thin wrappers around native modules: speech, haptics, reminders
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
 content/texts/   in-app texts as JSON (status, level, sentences)
+prompts/         the fixed annotation prompt
+eval/            evaluation items, runs and the latest report
+scripts/         *.run.ts scripts, run through Jest (it already loads the TypeScript)
+docs/review/     generated page per text for the owner's read-through
 docs/checklists/ step-by-step lists for first-time tasks
 ```
 
@@ -165,6 +173,27 @@ docs/checklists/ step-by-step lists for first-time tasks
 
 - Texts live in `content/texts/*.json`, already split into paragraphs and
   sentences, so the sentence of a tapped word is never guessed at run time.
+- Explanations are stored with the text (`glossary`, one entry per sentence,
+  and `titleGloss`; types in `src/content/glossary.ts`): every word with its
+  Turkish meaning in that sentence, and the multiword units (word positions,
+  kind, meaning). `validateText` checks them word by word against the
+  sentence, so editing a sentence without its explanation fails the tests. A
+  reviewed text must have them.
+- They are written with `prompts/annotate.md` in a line format
+  (`src/content/draft.ts`) and applied with `npm run annotate`. The first
+  three texts were annotated in a Claude Code session (two of them and the
+  evaluation run by a cheaper model, then corrected); no API key is involved.
+- `lookupSelection` answers what a selection is: a word, a unit, a part of a
+  unit (the reader offers saving the whole unit) or loose words (each
+  explained on its own). The app never makes a meaning up.
+- A saved entry's meaning is not copied into the database: `meaningOf`
+  (`src/content/meaning.ts`) gives the user's note if there is one, else the
+  prepared meaning found through the entry's text id, sentence and spans.
+  Review asks with `quizMeaning`, which drops bracketed remarks because they
+  can name the English word. Excel and PDF export use `meaningOf`; the backup
+  file holds only the user's own notes.
+- After changing a text or its explanations run `npm run review-pages`; a
+  test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
   Drafts are visible, with a badge, in development and in test APKs built with
   `EXPO_PUBLIC_SHOW_DRAFTS=1` (`SHOW_DRAFTS` in `src/content/index.ts`). Store
@@ -230,7 +259,9 @@ Never add a paid service without asking.
   any run-time call goes through a small proxy server (designed together, M6).
 - **Explanation quality is measured:** a fixed evaluation set of 50 words with
   contexts lives in the repository, with a script that reruns it when the
-  prompt or model changes and shows outputs side by side with the previous run.
+  prompt or model changes and shows outputs side by side with the previous run
+  (`eval/README.md`). The annotator sees only the sentences. Items are not
+  edited once a run exists, and a miss in a run is left as it is.
 - **Tests:** review scheduling and the data layer come with unit tests.
 - **Language:** UI is Turkish, every string goes through i18n
   (`src/i18n/tr.json`); no hard-coded UI text. Code, comments and commit
