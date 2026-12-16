@@ -12,9 +12,9 @@ embedded C, Python, C#).
 Milestones are implemented one at a time; stop at the end of each and wait for
 the owner to start the next.
 
-- **M1 (current):** skeleton, schema, reader, save word/phrase with sentence,
-  manual add form, word list, three sample texts.
-- M2: FSRS scheduling, daily review screen, unit tests, standalone APK on the
+- M1 (done, plus backup/export): skeleton, schema, reader, save word/phrase
+  with sentence, manual add form, word list, three sample texts.
+- **M2 (current):** FSRS scheduling, daily review screen, unit tests, standalone APK on the
   owner's phone.
 - M3: explanation service, JSON schema, cache, 50-item evaluation set and
   script, proxy server design.
@@ -102,6 +102,23 @@ docs/checklists/ step-by-step lists for first-time tasks
   `version` whenever a native dependency or native config changes**, so an old
   APK never loads JavaScript that needs native code it does not have; then tell
   the owner to install the new APK.
+
+## Agreed designs for later milestones
+
+- **Arbitrary selections (M3):** the reader does not restrict what can be
+  selected inside a sentence. The explanation service judges the selection. Its
+  JSON schema carries (1) the unit type: single word, phrasal verb, idiom,
+  fixed phrase, collocation, or "not a unit"; (2) the Turkish meaning in this
+  sentence; (3) a suggested correction: the spans of the real unit when the
+  selection is part of a larger one ("spite of" -> "in spite of"), offered as a
+  one-tap "save the whole phrase". For "not a unit" the app says so and
+  explains the words separately; it never invents a translation. The
+  evaluation set must include discontinuous phrasal verbs, partial selections
+  and non-units.
+- **Pre-marked phrases (M5, to be evaluated then):** multiword units in in-app
+  texts may be annotated once at content-preparation time and stored in the
+  text JSON (reviewed by the owner), so the reader can suggest the full phrase
+  offline. No model call when a user opens a text; cost is one-off per text.
 
 ## Decided, do not change without asking
 
