@@ -11,6 +11,8 @@ export const colors = {
   saved: '#FDE68A',
   savedText: '#C2410C',
   danger: '#B91C1C',
+  success: '#15803D',
+  successTint: '#F0FDF4',
   badge: '#FEF3C7',
   badgeText: '#92400E',
 };

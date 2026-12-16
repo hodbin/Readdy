@@ -1,0 +1,115 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+
+import type { SavedWord } from '@/db/savedWords';
+
+import { HighlightedSentence } from './HighlightedSentence';
+import { colors, spacing } from './theme';
+
+interface Props {
+  /** The entry to show; the sheet must be remounted (keyed) per entry. */
+  word: SavedWord;
+  /** Shown only when the entry comes from an in-app text that can be opened. */
+  onOpenText?: () => void;
+  onSaveNote: (note: string) => void;
+  onClose: () => void;
+}
+
+/** Bottom sheet for one saved word: its sentence, an editable note, a link to the text. */
+export function WordSheet({ word, onOpenText, onSaveNote, onClose }: Props) {
+  const { t } = useTranslation();
+  const [note, setNote] = useState(word.note ?? '');
+  const changed = note.trim() !== (word.note ?? '');
+
+  return (
+    <Modal visible transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>
+      <KeyboardAvoidingView style={styles.fill} behavior="padding">
+        <Pressable style={styles.backdrop} onPress={onClose} />
+        <View style={styles.sheet}>
+          <Text style={styles.word}>{word.surface}</Text>
+          <HighlightedSentence
+            sentence={word.sentence}
+            spans={word.spans}
+            style={styles.sentence}
+          />
+
+          <Text style={styles.label}>{t('wordSheet.note')}</Text>
+          <TextInput
+            style={styles.input}
+            value={note}
+            onChangeText={setNote}
+            placeholder={t('wordSheet.notePlaceholder')}
+            placeholderTextColor={colors.muted}
+            multiline
+          />
+
+          <View style={styles.buttons}>
+            {onOpenText && (
+              <Pressable style={[styles.button, styles.secondary]} onPress={onOpenText}>
+                <Text style={styles.secondaryText}>{t('wordSheet.openText')}</Text>
+              </Pressable>
+            )}
+            <Pressable
+              style={[styles.button, styles.primary]}
+              onPress={() => (changed ? onSaveNote(note) : onClose())}
+            >
+              <Text style={styles.primaryText}>
+                {t(changed ? 'wordSheet.save' : 'wordSheet.close')}
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1, justifyContent: 'flex-end' },
+  backdrop: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: 'rgba(31, 35, 40, 0.45)',
+  },
+  sheet: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: spacing.lg,
+    paddingBottom: spacing.lg + spacing.sm,
+  },
+  word: { fontSize: 22, fontWeight: '700', color: colors.text },
+  sentence: { marginTop: spacing.sm, fontSize: 17, lineHeight: 26, color: colors.text },
+  label: { marginTop: spacing.md, fontSize: 14, fontWeight: '600', color: colors.text },
+  input: {
+    marginTop: spacing.xs,
+    minHeight: 64,
+    textAlignVertical: 'top',
+    backgroundColor: colors.background,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
+    color: colors.text,
+  },
+  buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
+  button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 10 },
+  primary: { backgroundColor: colors.primary },
+  primaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+  secondary: { borderWidth: 1, borderColor: colors.border },
+  secondaryText: { color: colors.text, fontSize: 16 },
+});

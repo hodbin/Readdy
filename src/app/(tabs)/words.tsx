@@ -1,15 +1,26 @@
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  BackHandler,
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { colors, spacing } from '@/components/theme';
-import { ALL_TEXTS } from '@/content';
+import { WordSheet } from '@/components/WordSheet';
+import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
-import { deleteWord, deleteWords, listWords, type SavedWord } from '@/db/savedWords';
+import { deleteWord, deleteWords, listWords, updateNote, type SavedWord } from '@/db/savedWords';
 import { filterWords, sourceFilters } from '@/words/filters';
+import { searchWords } from '@/words/search';
 
 function textTitle(textId: string): string | undefined {
   return ALL_TEXTS.find((text) => text.id === textId)?.title;
@@ -23,6 +34,7 @@ function sourceName(word: SavedWord, manualLabel: string): string {
 export default function WordsScreen() {
   const { t, i18n } = useTranslation();
   const db = useDb();
+  const router = useRouter();
   const [words, setWords] = useState<SavedWord[]>([]);
   const [failed, setFailed] = useState(false);
 
@@ -48,7 +60,25 @@ export default function WordsScreen() {
   const filters = useMemo(() => sourceFilters(words, textTitle), [words]);
   // If the last word of the chosen source is deleted, fall back to everything.
   const activeKey = filters.some((filter) => filter.key === filterKey) ? filterKey : null;
-  const shown = useMemo(() => filterWords(words, activeKey), [words, activeKey]);
+  const [query, setQuery] = useState('');
+  const shown = useMemo(
+    () => searchWords(filterWords(words, activeKey), query),
+    [words, activeKey, query],
+  );
+
+  const [opened, setOpened] = useState<SavedWord | null>(null);
+  const openedText = opened?.sourceTextId ? findText(opened.sourceTextId, SHOW_DRAFTS) : null;
+
+  const onSaveNote = async (note: string) => {
+    const word = opened;
+    setOpened(null);
+    if (!word) return;
+    try {
+      await updateNote(db, word.id, note);
+    } finally {
+      await reload();
+    }
+  };
 
   // Multi-select: a long press on a card starts it, taps then toggle cards.
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<number> | null>(null);
@@ -104,6 +134,18 @@ export default function WordsScreen() {
 
   return (
     <View style={styles.screen}>
+      {words.length > 0 && (
+        <TextInput
+          style={styles.search}
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('words.search')}
+          placeholderTextColor={colors.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          clearButtonMode="while-editing"
+        />
+      )}
       {filters.length > 1 && (
         <ScrollView
           horizontal
@@ -161,7 +203,13 @@ export default function WordsScreen() {
           ) : undefined
         }
         ListEmptyComponent={
-          <Text style={styles.empty}>{failed ? t('words.loadFailed') : t('words.empty')}</Text>
+          <Text style={styles.empty}>
+            {failed
+              ? t('words.loadFailed')
+              : words.length > 0
+                ? t('words.noMatch')
+                : t('words.empty')}
+          </Text>
         }
         renderItem={({ item }) => {
           const isSelected = selectedIds?.has(item.id) ?? false;
@@ -169,7 +217,7 @@ export default function WordsScreen() {
             <Pressable
               style={[styles.card, isSelected && styles.cardSelected]}
               onLongPress={() => toggleSelected(item.id)}
-              onPress={selecting ? () => toggleSelected(item.id) : undefined}
+              onPress={() => (selecting ? toggleSelected(item.id) : setOpened(item))}
             >
               <View style={styles.cardHeader}>
                 <Text style={styles.word}>{item.surface}</Text>
@@ -193,6 +241,26 @@ export default function WordsScreen() {
           );
         }}
       />
+      {opened && (
+        <WordSheet
+          key={opened.id}
+          word={opened}
+          onOpenText={
+            openedText
+              ? () => {
+                  const target = opened;
+                  setOpened(null);
+                  router.push({
+                    pathname: '/reader/[id]',
+                    params: { id: openedText.id, entry: String(target.id) },
+                  });
+                }
+              : undefined
+          }
+          onSaveNote={onSaveNote}
+          onClose={() => setOpened(null)}
+        />
+      )}
       <ConfirmDialog
         visible={toDelete !== null}
         title={t('words.deleteTitle')}
@@ -236,6 +304,20 @@ export default function WordsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  search: {
+    flexShrink: 0,
+    marginHorizontal: spacing.md,
+    marginTop: spacing.sm,
+    marginBottom: spacing.xs,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 16,
+    color: colors.text,
+  },
   // flexShrink 0: otherwise the row is squeezed when the selection bar appears.
   filters: {
     flexGrow: 0,
