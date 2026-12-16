@@ -7,6 +7,8 @@
     "title": "Metinler",
     "level": "Seviye {{level}}",
     "wordCount": "{{n}} kelime",
+    "savedCount": "{{n}} kayıt",
+    "read": "✓ Okundu",
     "draft": "Taslak",
     "empty": "Henüz okunacak metin yok.",
     "notFound": "Metin bulunamadı."
@@ -15,6 +17,10 @@
     "hint": "Kelimeye dokun; öbek için basılı tutup kaydır.",
     "phraseHint": "Öbek için basılı tutup kaydır ya da aynı cümlede başka kelimelere dokun.",
     "save": "Kaydet",
+    "smallerText": "Yazıyı küçült",
+    "largerText": "Yazıyı büyüt",
+    "markRead": "Okudum olarak işaretle",
+    "read": "✓ Okundu (geri almak için dokun)",
     "delete": "Sil",
     "savedHint": "Bu kayıt listende.",
     "deleted": "Silindi: {{word}}",
@@ -40,9 +46,18 @@
     "deleteSelected": "Sil ({{n}})",
     "deleteManyTitle": "{{n}} kayıt silinsin mi?",
     "deleteManyMessage": "Seçtiğin kayıtlar listeden kaldırılacak.",
+    "search": "Kelime, cümle ya da notta ara",
+    "noMatch": "Aramana uyan kayıt yok.",
     "filterAll": "Tümü",
     "filterNoSource": "Kaynaksız",
     "loadFailed": "Kelimeler yüklenemedi."
+  },
+  "wordSheet": {
+    "note": "Türkçe karşılık / not",
+    "notePlaceholder": "Kendi notunu yaz",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "openText": "Metinde göster"
   },
   "addWord": {
     "title": "Elle ekle",
