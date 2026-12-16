@@ -13,6 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
+  Easing,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -63,8 +64,8 @@ const NOTICE_MS = 2500;
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
-const FADE_IN_MS = 160;
-const FADE_OUT_MS = 90;
+const FADE_IN_MS = 320;
+const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
 /** A measured page width this close to the expected one is from the current orientation. */
 const SAME_ORIENTATION_PX = 40;
@@ -244,6 +245,7 @@ export default function ReaderScreen() {
     const fade = Animated.timing(pageOpacity, {
       toValue: 1,
       duration: FADE_IN_MS,
+      easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     });
     fade.start();
@@ -545,6 +547,7 @@ export default function ReaderScreen() {
     Animated.timing(pageOpacity, {
       toValue: 0,
       duration: FADE_OUT_MS,
+      easing: Easing.in(Easing.quad),
       useNativeDriver: false,
     }).start(() => {
       fadingOut.current = false;
