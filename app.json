@@ -2,7 +2,7 @@
   "expo": {
     "name": "Readdy",
     "slug": "hasan-cengiz",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,7 +16,13 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.hodbin.readdy"
     },
-    "plugins": ["expo-router", "expo-sqlite", "expo-localization", "expo-sharing"],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-localization",
+      "expo-sharing",
+      "expo-notifications"
+    ],
     "scheme": "readdy",
     "runtimeVersion": {
       "policy": "appVersion"
