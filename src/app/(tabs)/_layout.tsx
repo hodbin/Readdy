@@ -7,6 +7,8 @@ import { Text, type ColorValue } from 'react-native';
 import { colors, spacing } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getReviewQueue } from '@/db/reviewCards';
+import { loadReviewSettings } from '@/db/reviewSettings';
+import { syncReminders } from '@/device/reminders';
 import { setDueCount, useDueCount } from '@/review/dueStore';
 
 function TabGlyph({ glyph, color }: { glyph: string; color: ColorValue }) {
@@ -20,11 +22,21 @@ export default function TabsLayout() {
 
   // Keeps the badge on the review tab current: at launch and on every tab change.
   const refreshDue = useCallback(() => {
-    getReviewQueue(db)
+    loadReviewSettings(db)
+      .then((settings) => getReviewQueue(db, Date.now(), settings.newPerDay))
       .then((items) => setDueCount(items.length))
       .catch(() => {});
   }, [db]);
   useEffect(refreshDue, [refreshDue]);
+
+  // Plans the coming reminders each time the app is opened.
+  useEffect(() => {
+    void syncReminders(db, {
+      title: t('reminder.title'),
+      body: t('reminder.body'),
+      channelName: t('reminder.channel'),
+    });
+  }, [db, t]);
 
   return (
     <Tabs
@@ -50,6 +62,14 @@ export default function TabsLayout() {
           title: t('tabs.review'),
           tabBarIcon: ({ color }) => <TabGlyph glyph="↻" color={color} />,
           tabBarBadge: dueCount > 0 ? dueCount : undefined,
+          headerRight: () => (
+            <Link
+              href="/settings"
+              style={{ color: colors.primary, padding: spacing.md, fontSize: 15 }}
+            >
+              {t('words.settings')}
+            </Link>
+          ),
         }}
       />
       <Tabs.Screen

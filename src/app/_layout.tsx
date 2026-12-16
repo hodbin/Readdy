@@ -25,6 +25,7 @@ export default function RootLayout() {
         <Stack.Screen name="reader/[id]" options={{ title: '' }} />
         <Stack.Screen name="add-word" options={{ title: t('addWord.title') }} />
         <Stack.Screen name="backup" options={{ title: t('backup.title') }} />
+        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
       </Stack>
     </DbProvider>
   );

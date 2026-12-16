@@ -1,0 +1,194 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+
+import { colors, spacing } from '@/components/theme';
+import { useDb } from '@/db/DbProvider';
+import {
+  loadReviewSettings,
+  NEW_PER_DAY_OPTIONS,
+  PRACTICE_SIZE_OPTIONS,
+  saveReviewSettings,
+  type ReviewSettings,
+} from '@/db/reviewSettings';
+import { requestReminderPermission, syncReminders } from '@/device/reminders';
+
+const REMINDER_STEP_MINUTES = 30;
+
+export default function SettingsScreen() {
+  const { t } = useTranslation();
+  const db = useDb();
+  const [settings, setSettings] = useState<ReviewSettings | null>(null);
+  const [denied, setDenied] = useState(false);
+
+  useEffect(() => {
+    loadReviewSettings(db)
+      .then(setSettings)
+      .catch(() => {});
+  }, [db]);
+
+  if (!settings) return null;
+
+  const change = async (changes: Partial<ReviewSettings>) => {
+    setSettings({ ...settings, ...changes });
+    await saveReviewSettings(db, changes);
+    if ('reminderOn' in changes || 'reminderHour' in changes || 'reminderMinute' in changes) {
+      await syncReminders(db, {
+        title: t('reminder.title'),
+        body: t('reminder.body'),
+        channelName: t('reminder.channel'),
+      });
+    }
+  };
+
+  const onToggleReminder = async (on: boolean) => {
+    setDenied(false);
+    if (on && !(await requestReminderPermission())) {
+      setDenied(true);
+      return;
+    }
+    await change({ reminderOn: on });
+  };
+
+  const shiftReminder = (minutes: number) => {
+    const total =
+      (settings.reminderHour * 60 + settings.reminderMinute + minutes + 24 * 60) % (24 * 60);
+    void change({ reminderHour: Math.floor(total / 60), reminderMinute: total % 60 });
+  };
+
+  const options = (values: number[], current: number, onPick: (value: number) => void) => (
+    <View style={styles.options}>
+      {values.map((value) => (
+        <Pressable
+          key={value}
+          style={[styles.option, value === current && styles.optionActive]}
+          onPress={() => onPick(value)}
+        >
+          <Text style={[styles.optionText, value === current && styles.optionTextActive]}>
+            {value}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  return (
+    <ScrollView contentContainerStyle={styles.content}>
+      <Text style={styles.heading}>{t('settings.review')}</Text>
+      <View style={styles.card}>
+        <Text style={styles.label}>{t('settings.newPerDay')}</Text>
+        <Text style={styles.help}>{t('settings.newPerDayHelp')}</Text>
+        {options(NEW_PER_DAY_OPTIONS, settings.newPerDay, (v) => void change({ newPerDay: v }))}
+      </View>
+      <View style={styles.card}>
+        <Text style={styles.label}>{t('settings.practiceSize')}</Text>
+        {options(
+          PRACTICE_SIZE_OPTIONS,
+          settings.practiceSize,
+          (v) => void change({ practiceSize: v }),
+        )}
+      </View>
+      <View style={[styles.card, styles.row]}>
+        <Text style={[styles.label, styles.flex]}>{t('settings.haptics')}</Text>
+        <Switch value={settings.haptics} onValueChange={(v) => void change({ haptics: v })} />
+      </View>
+
+      <Text style={styles.heading}>{t('settings.reminder')}</Text>
+      <View style={styles.card}>
+        <View style={styles.row}>
+          <Text style={[styles.label, styles.flex]}>{t('settings.reminderOn')}</Text>
+          <Switch value={settings.reminderOn} onValueChange={(v) => void onToggleReminder(v)} />
+        </View>
+        <Text style={styles.help}>{t('settings.reminderHelp')}</Text>
+        {denied && <Text style={styles.error}>{t('settings.reminderDenied')}</Text>}
+        {settings.reminderOn && (
+          <View style={styles.time}>
+            <Pressable
+              style={styles.step}
+              onPress={() => shiftReminder(-REMINDER_STEP_MINUTES)}
+              accessibilityLabel={t('settings.earlier')}
+            >
+              <Text style={styles.stepText}>−</Text>
+            </Pressable>
+            <Text style={styles.timeText}>
+              {pad(settings.reminderHour)}:{pad(settings.reminderMinute)}
+            </Text>
+            <Pressable
+              style={styles.step}
+              onPress={() => shiftReminder(REMINDER_STEP_MINUTES)}
+              accessibilityLabel={t('settings.later')}
+            >
+              <Text style={styles.stepText}>+</Text>
+            </Pressable>
+          </View>
+        )}
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { padding: spacing.md, paddingBottom: spacing.lg },
+  heading: {
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.muted,
+    textTransform: 'uppercase',
+  },
+  card: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: spacing.md,
+    marginBottom: spacing.sm,
+  },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
+  label: { fontSize: 16, fontWeight: '600', color: colors.text },
+  help: { marginTop: spacing.xs, fontSize: 13, lineHeight: 19, color: colors.muted },
+  error: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.danger },
+  options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
+  option: {
+    minWidth: 52,
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: spacing.md,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.background,
+  },
+  optionActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  optionText: { fontSize: 15, color: colors.text },
+  optionTextActive: { color: colors.onPrimary, fontWeight: '600' },
+  time: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.lg,
+    marginTop: spacing.md,
+  },
+  step: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.background,
+  },
+  stepText: { fontSize: 22, color: colors.text },
+  timeText: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.text,
+    minWidth: 80,
+    textAlign: 'center',
+  },
+});
