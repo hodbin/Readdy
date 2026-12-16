@@ -43,6 +43,37 @@ export const MIGRATIONS: Migration[] = [
       );
     `,
   },
+  {
+    version: 3,
+    sql: `
+      CREATE TABLE review_cards (
+        id             INTEGER PRIMARY KEY AUTOINCREMENT,
+        word_id        INTEGER NOT NULL,
+        direction      TEXT NOT NULL CHECK (direction IN ('recognize', 'recall')),
+        due            INTEGER NOT NULL,
+        stability      REAL NOT NULL DEFAULT 0,
+        difficulty     REAL NOT NULL DEFAULT 0,
+        elapsed_days   REAL NOT NULL DEFAULT 0,
+        scheduled_days REAL NOT NULL DEFAULT 0,
+        learning_steps INTEGER NOT NULL DEFAULT 0,
+        reps           INTEGER NOT NULL DEFAULT 0,
+        lapses         INTEGER NOT NULL DEFAULT 0,
+        state          INTEGER NOT NULL DEFAULT 0 CHECK (state IN (0, 1, 2, 3)),
+        last_review    INTEGER,
+        UNIQUE (word_id, direction)
+      );
+      CREATE INDEX idx_review_cards_due ON review_cards (due);
+      CREATE TABLE review_log (
+        id             INTEGER PRIMARY KEY,
+        card_id        INTEGER NOT NULL,
+        grade          INTEGER NOT NULL CHECK (grade IN (1, 2, 3, 4)),
+        state_before   INTEGER NOT NULL,
+        scheduled_days REAL NOT NULL,
+        reviewed_at    INTEGER NOT NULL
+      );
+      CREATE INDEX idx_review_log_reviewed_at ON review_log (reviewed_at);
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

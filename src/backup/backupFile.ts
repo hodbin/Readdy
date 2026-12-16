@@ -1,9 +1,14 @@
-import type { SavedWord, SourceType } from '@/db/savedWords';
+import type { ImportedWord, SavedWord, SourceType } from '@/db/savedWords';
+import { DIRECTIONS, type CardState, type Direction } from '@/review/cards';
 
-/** Bumped only when an older app could no longer read the file. */
-export const BACKUP_FORMAT = 1;
+/**
+ * Bumped when the file shape changes. Older formats stay readable:
+ * 1 = words and read texts; 2 = adds each word's review cards.
+ */
+export const BACKUP_FORMAT = 2;
 
-export type BackupWord = Omit<SavedWord, 'id'>;
+export type BackupWord = ImportedWord;
+export type BackupCard = { direction: Direction; state: CardState };
 
 export interface Backup {
   /** UTC milliseconds. */
@@ -21,13 +26,18 @@ export class BackupError extends Error {
 }
 
 /** Serialises everything the user has created into the app's own backup file. */
-export function createBackup(words: SavedWord[], readTextIds: string[], now: number): string {
+export function createBackup(
+  words: SavedWord[],
+  readTextIds: string[],
+  now: number,
+  cardsByWordId: Map<number, BackupCard[]> = new Map(),
+): string {
   return JSON.stringify(
     {
       app: 'readdy',
       format: BACKUP_FORMAT,
       exportedAt: now,
-      words: words.map(({ id: _id, ...word }) => word),
+      words: words.map(({ id, ...word }) => ({ ...word, cards: cardsByWordId.get(id) ?? [] })),
       readTextIds,
     },
     null,
@@ -39,6 +49,48 @@ const SOURCE_TYPES: SourceType[] = ['text', 'manual', 'camera'];
 
 function optionalString(value: unknown): value is string | null | undefined {
   return value === null || value === undefined || typeof value === 'string';
+}
+
+const CARD_NUMBERS = [
+  'due',
+  'stability',
+  'difficulty',
+  'elapsedDays',
+  'scheduledDays',
+  'learningSteps',
+  'reps',
+  'lapses',
+] as const;
+
+function parseCard(value: unknown): BackupCard | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const { direction, state } = value as Record<string, unknown>;
+  if (!DIRECTIONS.includes(direction as Direction)) return null;
+  if (typeof state !== 'object' || state === null) return null;
+  const fields = state as Record<string, unknown>;
+  for (const name of CARD_NUMBERS) {
+    const n = fields[name];
+    if (typeof n !== 'number' || !Number.isFinite(n) || n < 0) return null;
+  }
+  if (![0, 1, 2, 3].includes(fields.phase as number)) return null;
+  const { lastReview } = fields;
+  if (lastReview !== null && (typeof lastReview !== 'number' || !Number.isFinite(lastReview))) {
+    return null;
+  }
+  return { direction: direction as Direction, state: fields as unknown as CardState };
+}
+
+/** Cards are optional (format 1 has none); a damaged card rejects the word. */
+function parseCards(value: unknown): BackupCard[] | null {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) return null;
+  const cards: BackupCard[] = [];
+  for (const raw of value) {
+    const card = parseCard(raw);
+    if (!card || cards.some((other) => other.direction === card.direction)) return null;
+    cards.push(card);
+  }
+  return cards;
 }
 
 function parseWord(value: unknown): BackupWord | null {
@@ -60,7 +112,10 @@ function parseWord(value: unknown): BackupWord | null {
     if ((start as number) < 0 || (end as number) <= (start as number)) return null;
     if ((end as number) > sentence.length) return null;
   }
+  const cards = parseCards(word.cards);
+  if (!cards) return null;
   return {
+    cards,
     surface,
     normalized,
     sentence,

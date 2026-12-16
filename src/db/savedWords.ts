@@ -1,3 +1,4 @@
+import type { CardState, Direction } from '@/review/cards';
 import type { Span } from '@/reader/selection';
 
 import type { DbDriver } from './driver';
@@ -155,10 +156,9 @@ export async function countWords(db: DbDriver): Promise<number> {
   return row?.n ?? 0;
 }
 
-/** Returns true if an entry was deleted. */
+/** Returns true if an entry was deleted. Its review cards go with it. */
 export async function deleteWord(db: DbDriver, id: number): Promise<boolean> {
-  const result = await db.run('DELETE FROM saved_words WHERE id = ?', [id]);
-  return result.changes > 0;
+  return (await deleteWords(db, [id])) > 0;
 }
 
 /** Deletes several entries at once, all or none. Returns how many were deleted. */
@@ -167,6 +167,8 @@ export async function deleteWords(db: DbDriver, ids: number[]): Promise<number> 
   await db.transaction(async () => {
     for (const id of ids) {
       const result = await db.run('DELETE FROM saved_words WHERE id = ?', [id]);
+      // Row ids can be reused, so cards must never outlive their word.
+      await db.run('DELETE FROM review_cards WHERE word_id = ?', [id]);
       deleted += result.changes;
     }
   });
@@ -197,14 +199,17 @@ export interface ImportResult {
   alreadyThere: number;
 }
 
+/** A saved word as it travels in a backup, with its review progress if any. */
+export type ImportedWord = Omit<SavedWord, 'id'> & {
+  cards?: { direction: Direction; state: CardState }[];
+};
+
 /**
  * Adds entries from a backup, all or none. Nothing existing is removed or
- * overwritten; an existing entry only gains the backup's note if it has none.
+ * overwritten; an existing entry only gains the backup's note if it has none,
+ * and keeps its own review progress.
  */
-export async function importWords(
-  db: DbDriver,
-  words: Omit<SavedWord, 'id'>[],
-): Promise<ImportResult> {
+export async function importWords(db: DbDriver, words: ImportedWord[]): Promise<ImportResult> {
   let added = 0;
   await db.transaction(async () => {
     for (const word of words) {
@@ -227,6 +232,29 @@ export async function importWords(
       );
       if (result.changes > 0) {
         added++;
+        for (const { direction, state } of word.cards ?? []) {
+          await db.run(
+            `INSERT INTO review_cards
+               (word_id, direction, due, stability, difficulty, elapsed_days, scheduled_days,
+                learning_steps, reps, lapses, state, last_review)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT (word_id, direction) DO NOTHING`,
+            [
+              result.lastInsertRowId,
+              direction,
+              state.due,
+              state.stability,
+              state.difficulty,
+              state.elapsedDays,
+              state.scheduledDays,
+              state.learningSteps,
+              state.reps,
+              state.lapses,
+              state.phase,
+              state.lastReview,
+            ],
+          );
+        }
       } else if (emptyToNull(word.note)) {
         await db.run(
           `UPDATE saved_words SET note = ?
