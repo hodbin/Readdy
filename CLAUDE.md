@@ -14,14 +14,17 @@ the owner to start the next.
 
 - M1 (done, plus backup/export): skeleton, schema, reader, save word/phrase
   with sentence, manual add form, word list, three sample texts.
-- **M2 (current):** FSRS scheduling, daily review screen, unit tests, standalone APK on the
-  owner's phone.
-- M3: explanation service, JSON schema, cache, 50-item evaluation set and
-  script, proxy server design.
+- **M2 (current, awaiting the owner's full check on the phone):** FSRS
+  scheduling, daily review with typed and multiple-choice answers, free
+  practice, settings, daily reminder, pronunciation, unit tests, standalone APK.
+- M3: text annotation pipeline (see "Agreed designs"): glossary format in the
+  text JSON, reader and review use it, 50-item evaluation set and script. No
+  model call at run time.
 - M4: add words by camera (on-device OCR).
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
-  checklist.
+  checklist; paid or quota-limited automatic explanations for the user's own
+  words, with the proxy server design.
 
 Out of scope: speaking practice, social features, a second language pair, a web
 version, user accounts, cloud sync.
@@ -59,6 +62,7 @@ src/db/          driver interface, migrations, repositories
 src/reader/      tokenizer, selection and normalisation (pure TS)
 src/content/     text types, registry, visibility rules
 src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
+src/device/      thin wrappers around native modules: speech, haptics, reminders
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI
@@ -95,7 +99,15 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Session rules live in `buildQueue` (`src/review/queue.ts`): the two directions
   of one word never appear on the same day; at most 20 new cards a day; order is
   learning, reviews, new. A card due again within 20 minutes returns in the
-  same session.
+  same session. The study day starts at 04:00; a review card can be answered
+  any time during the study day it falls due in.
+- The user can undo the last answer, suspend a word ("do not ask"), reset its
+  progress, and set new cards per day and practice size (`src/db/reviewSettings.ts`).
+- The daily reminder is a set of local notifications planned 14 days ahead
+  (`src/device/reminders.ts`), re-planned when the app opens, when today's cards
+  are finished and when settings change. No server, no push token.
+- Pronunciation uses the phone's own text-to-speech (`src/device/speech.ts`);
+  nothing leaves the device.
 - The user answers before grading (`src/review/answer.ts`): `recall` is typed
   and checked; `recognize` is a multiple choice: the meaning among the user's own notes, or,
   when notes are missing, the word that fits the blank among the saved words.
@@ -132,20 +144,23 @@ docs/checklists/ step-by-step lists for first-time tasks
 
 ## Agreed designs for later milestones
 
-- **Arbitrary selections (M3):** the reader does not restrict what can be
-  selected inside a sentence. The explanation service judges the selection. Its
-  JSON schema carries (1) the unit type: single word, phrasal verb, idiom,
-  fixed phrase, collocation, or "not a unit"; (2) the Turkish meaning in this
-  sentence; (3) a suggested correction: the spans of the real unit when the
-  selection is part of a larger one ("spite of" -> "in spite of"), offered as a
-  one-tap "save the whole phrase". For "not a unit" the app says so and
-  explains the words separately; it never invents a translation. The
-  evaluation set must include discontinuous phrasal verbs, partial selections
-  and non-units.
-- **Pre-marked phrases (M5, to be evaluated then):** multiword units in in-app
-  texts may be annotated once at content-preparation time and stored in the
-  text JSON (reviewed by the owner), so the reader can suggest the full phrase
-  offline. No model call when a user opens a text; cost is one-off per text.
+- **No model call at run time for in-app texts (agreed 2026-12-16):** each
+  text is annotated once when it is prepared, and the result is stored in the
+  text JSON and reviewed by the owner together with the text: the Turkish
+  meaning of every word in its sentence, and every multiword unit (phrasal
+  verb, idiom, fixed phrase, collocation) with its spans and meaning. Cost is
+  one-off per text and does not grow with users; no server or key is needed.
+- **Arbitrary selections:** the reader does not restrict what can be selected
+  inside a sentence. The app looks the selection up in the annotations: a
+  single word shows its meaning; a marked unit shows the unit's meaning; part
+  of a unit ("spite of") offers a one-tap "save the whole phrase"; unrelated
+  words are reported as "not a unit" with each word explained separately. The
+  app never invents a translation. The evaluation set must include
+  discontinuous phrasal verbs, partial selections and non-units.
+- **The user's own content:** a word and one sentence from their own book stay
+  free with the user's own note. Automatic explanation for those is the only
+  run-time model use: paid or quota-limited, behind the proxy server, decided
+  in M6. Importing whole texts is not in the MVP.
 
 ## Decided, do not change without asking
 
@@ -153,8 +168,10 @@ Ask first, with reasons, before changing any of these or adding a dependency.
 Never add a paid service without asking.
 
 - Spaced repetition uses an open-source FSRS implementation; do not write one.
-- Explanations come from a language-model API behind a provider interface, with
-  output validated against a fixed JSON schema and cached on the device.
+- Explanations for in-app texts are prepared in advance with a language model
+  and shipped in the text JSON, validated against a fixed JSON schema. Any
+  run-time model call (the user's own words, later) goes behind a provider
+  interface and a proxy server, and is cached on the device.
 - Camera add uses on-device OCR; the image never leaves the device.
 - No ORM; hand-written SQL.
 
@@ -166,7 +183,7 @@ Never add a paid service without asking.
   adding any word list or dictionary data. Evaluation-set sentences are
   original too.
 - **Secrets:** no API key in the app bundle or the repository. In release,
-  calls go through a small proxy server (designed together in M3).
+  any run-time call goes through a small proxy server (designed together, M6).
 - **Explanation quality is measured:** a fixed evaluation set of 50 words with
   contexts lives in the repository, with a script that reruns it when the
   prompt or model changes and shows outputs side by side with the previous run.

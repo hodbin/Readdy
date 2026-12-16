@@ -52,7 +52,16 @@
     "filterAll": "Tümü",
     "filterNoSource": "Kaynaksız",
     "loadFailed": "Kelimeler yüklenemedi.",
-    "backup": "Yedek / Dışa aktar"
+    "backup": "Yedek / Dışa aktar",
+    "filterDifficult": "Zorlandıklarım",
+    "settings": "Ayarlar",
+    "status": {
+      "new": "Yeni",
+      "learning": "Öğreniliyor",
+      "known": "Biliniyor",
+      "suspended": "Sorulmuyor"
+    },
+    "nextDue": "sıradaki tekrar {{date}}"
   },
   "review": {
     "remaining": "Kalan: {{n}} kart",
@@ -70,11 +79,10 @@
       "month": "{{n}} ay",
       "year": "{{n}} yıl"
     },
-    "noNote": "Bu kayıtta Türkçe not yok. Kelimeler sekmesinde karta dokunup ekleyebilirsin.",
     "doneTitle": "Bugünlük bu kadar",
     "nothingTitle": "Şu an tekrar edilecek kart yok",
     "nothingText": "Bir metin aç ve bilmediğin kelimeleri kaydet; burada tekrar etmeye başlarsın.",
-    "nextDue": "Sıradaki tekrar: {{date}}, {{time}}",
+    "nextDue": "Sıradaki tekrar: {{date}}",
     "loadFailed": "Kartlar yüklenemedi.",
     "promptChoose": "Vurgulu kelime bu cümlede ne demek?",
     "typeHere": "Kelimeyi yaz",
@@ -90,14 +98,27 @@
     "practiceNote": "Serbest çalışma: istediğin kadar tekrar edebilirsin, kartların zamanlamasını değiştirmez.",
     "practiceRemaining": "Serbest çalışma · kalan {{n}} kart",
     "finish": "Bitir",
-    "promptChooseWord": "Boşluğa hangi kelime gelir?"
+    "promptChooseWord": "Boşluğa hangi kelime gelir?",
+    "undo": "Son cevabı geri al",
+    "almost": "Neredeyse doğru; yazımına bak",
+    "addNote": "Not ekle",
+    "editNote": "Notu düzelt",
+    "today": "Bugün {{n}} cevap, {{correct}} doğru",
+    "streak": "{{n}} gündür aralıksız",
+    "scopeAll": "Tüm kelimeler"
   },
   "wordSheet": {
     "note": "Türkçe karşılık / not",
     "notePlaceholder": "Kendi notunu yaz",
     "save": "Kaydet",
     "close": "Kapat",
-    "openText": "Metinde göster"
+    "openText": "Metinde göster",
+    "suspend": "Bunu artık sorma",
+    "resume": "Yeniden sor",
+    "reset": "Baştan başlat",
+    "resetTitle": "Tekrar geçmişi silinsin mi?",
+    "resetMessage": "Bu kelime yeni eklenmiş gibi baştan sorulacak.",
+    "resetConfirm": "Baştan başlat"
   },
   "addWord": {
     "title": "Elle ekle",
@@ -143,6 +164,28 @@
     "colNote": "Not",
     "colSource": "Kaynak",
     "colDate": "Tarih"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "review": "Tekrar",
+    "newPerDay": "Günde yeni kart",
+    "newPerDayHelp": "Her gün ilk kez sorulacak en fazla kart sayısı. Vakti gelen tekrarlar bu sınıra girmez.",
+    "practiceSize": "Serbest çalışmada tur boyu",
+    "haptics": "Doğru/yanlışta titreşim",
+    "reminder": "Hatırlatma",
+    "reminderOn": "Günlük hatırlatma",
+    "reminderHelp": "Seçtiğin saatte bildirim gelir. O gün kartlarını bitirdiysen gelmez.",
+    "reminderDenied": "Bildirim izni verilmedi. Telefonun Ayarlar > Uygulamalar > Readdy > Bildirimler bölümünden açabilirsin.",
+    "earlier": "Daha erken",
+    "later": "Daha geç"
+  },
+  "reminder": {
+    "title": "Tekrar zamanı",
+    "body": "Bugünkü kartların seni bekliyor.",
+    "channel": "Günlük hatırlatma"
+  },
+  "common": {
+    "listen": "Sesli dinle"
   },
   "app": {
     "dbError": "Veritabanı açılamadı."
