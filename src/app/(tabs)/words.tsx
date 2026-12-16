@@ -17,6 +17,7 @@ import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
+import { meaningOf } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { listWordProgress, resetWordProgress, setWordSuspended } from '@/db/reviewCards';
 import { deleteWord, deleteWords, listWords, updateNote, type SavedWord } from '@/db/savedWords';
@@ -287,7 +288,7 @@ export default function WordsScreen() {
                 spans={item.spans}
                 style={styles.sentence}
               />
-              {item.note && <Text style={styles.note}>{item.note}</Text>}
+              {meaningOf(item) && <Text style={styles.note}>{meaningOf(item)}</Text>}
               <Text style={styles.meta}>
                 {sourceName(item, t('words.sourceManual'))} ·{' '}
                 {new Date(item.createdAt).toLocaleDateString(i18n.language)}

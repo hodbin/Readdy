@@ -22,6 +22,16 @@
     "read": "✓ Okundu (geri almak için dokun)",
     "delete": "Sil",
     "savedHint": "Bu kayıt listende.",
+    "notUnit": "Bu kelimeler birlikte kalıplaşmış bir öbek değil. Tek tek anlamları:",
+    "partOf": "Bir öbeğin parçası:",
+    "saveUnit": "Öbeğin tamamını kaydet",
+    "yourNote": "Notun: {{note}}",
+    "kinds": {
+      "phrasal-verb": "öbek fiil",
+      "idiom": "deyim",
+      "fixed-phrase": "kalıp ifade",
+      "collocation": "birlikte kullanılan kelimeler"
+    },
     "deleted": "Silindi: {{word}}",
     "deleteFailed": "Silinemedi. Tekrar dene.",
     "cancel": "Vazgeç",
@@ -106,7 +116,8 @@
     "scopeAll": "Tüm kelimeler"
   },
   "wordSheet": {
-    "note": "Türkçe karşılık / not",
+    "meaning": "Bu cümledeki anlamı",
+    "note": "Kendi notun",
     "notePlaceholder": "Kendi notunu yaz",
     "save": "Kaydet",
     "close": "Kapat",

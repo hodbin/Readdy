@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 
+import { preparedMeaning } from '@/content/meaning';
 import type { SavedWord } from '@/db/savedWords';
 
 import { HighlightedSentence } from './HighlightedSentence';
@@ -43,6 +44,7 @@ export function WordSheet({
   const { t } = useTranslation();
   const [note, setNote] = useState(word.note ?? '');
   const changed = note.trim() !== (word.note ?? '');
+  const prepared = preparedMeaning(word);
 
   return (
     <Modal visible transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>
@@ -59,6 +61,12 @@ export function WordSheet({
             style={styles.sentence}
           />
 
+          {prepared && (
+            <>
+              <Text style={styles.label}>{t('wordSheet.meaning')}</Text>
+              <Text style={styles.prepared}>{prepared}</Text>
+            </>
+          )}
           <Text style={styles.label}>{t('wordSheet.note')}</Text>
           <TextInput
             style={styles.input}
@@ -139,6 +147,7 @@ const makeStyles = (colors: Palette) =>
       lineHeight: 26,
       color: colors.text,
     },
+    prepared: { fontSize: 16, color: colors.text, marginTop: spacing.xs },
     label: {
       marginTop: spacing.lg,
       fontSize: 12,

@@ -1,3 +1,4 @@
+import { meaningOf } from '@/content/meaning';
 import type { SavedWord } from '@/db/savedWords';
 
 /** Day.month.year in the device's time zone, e.g. 16.12.2026. */
@@ -34,7 +35,7 @@ export function wordRows(
     ...words.map((word) => [
       word.surface,
       word.sentence,
-      word.note ?? '',
+      meaningOf(word) ?? '',
       sourceOf(word, titleOf),
       formatDate(word.createdAt),
     ]),

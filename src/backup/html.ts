@@ -1,3 +1,4 @@
+import { meaningOf } from '@/content/meaning';
 import type { SavedWord } from '@/db/savedWords';
 import { splitBySpans } from '@/reader/selection';
 
@@ -27,10 +28,11 @@ export function wordsHtml(
       const meta = [sourceOf(word, titleOf), formatDate(word.createdAt)]
         .filter(Boolean)
         .join(' · ');
+      const meaning = meaningOf(word);
       return (
         `<div class="entry"><div class="word">${escapeHtml(word.surface)}</div>` +
         `<div class="sentence">${sentence}</div>` +
-        (word.note ? `<div class="note">${escapeHtml(word.note)}</div>` : '') +
+        (meaning ? `<div class="note">${escapeHtml(meaning)}</div>` : '') +
         `<div class="meta">${escapeHtml(meta)}</div></div>`
       );
     })

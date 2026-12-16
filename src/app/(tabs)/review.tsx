@@ -17,6 +17,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
+import { meaningOf, quizMeaning } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import {
   getPracticeItems,
@@ -79,11 +80,12 @@ type Item = ReviewItem & { choice: Choice | null };
 
 function makeChoice(item: ReviewItem, others: ReviewItem['word'][]): Choice | null {
   if (item.card.direction !== 'recognize') return null;
-  const { note, surface } = item.word;
+  const { surface } = item.word;
+  const note = quizMeaning(item.word);
   if (note) {
     const options = buildChoices(
       note,
-      others.map((word) => word.note ?? ''),
+      others.map((word) => quizMeaning(word) ?? ''),
     );
     if (options) return { kind: 'meaning', answer: note, options };
   }
@@ -384,6 +386,8 @@ export default function ReviewScreen() {
   const { word, card, choice } = current;
   const choices = choice?.options;
   const recall = card.direction === 'recall';
+  const meaning = meaningOf(word);
+  const hint = quizMeaning(word);
   const cloze = recall || choice?.kind === 'word' ? clozeSentence(word.sentence, word.spans) : null;
   const source = sourceName(current);
   const practice = mode === 'practice';
@@ -460,7 +464,7 @@ export default function ReviewScreen() {
               <SpeakButton text={word.sentence} />
             </View>
           )}
-          {recall && word.note && <Text style={styles.hint}>{word.note}</Text>}
+          {recall && hint && <Text style={styles.hint}>{hint}</Text>}
 
           {recall && !result && (
             <TextInput
@@ -525,8 +529,8 @@ export default function ReviewScreen() {
                 <Text style={[styles.answerWord, styles.flex]}>{word.surface}</Text>
                 <SpeakButton text={word.surface} />
               </View>
-              {choice?.kind !== 'meaning' && !(recall && word.note) && word.note && (
-                <Text style={styles.answerNote}>{word.note}</Text>
+              {meaning && (meaning !== hint || (choice?.kind !== 'meaning' && !recall)) && (
+                <Text style={styles.answerNote}>{meaning}</Text>
               )}
               <Pressable style={styles.noteLink} onPress={() => setEditing(true)} hitSlop={8}>
                 <Text style={styles.link}>
