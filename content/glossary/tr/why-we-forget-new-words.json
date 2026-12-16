@@ -475,5 +475,146 @@
         "units": ["-e geri dönmek"]
       }
     ]
+  ],
+  "examples": [
+    ["Unutmadan önce adresini not alayım.", "Teyzesi konuşurken tarifi not aldı."],
+    [
+      "Bu sefer sınavı geçeceğinden eminim.",
+      "Dükkânın pazar günleri açık olduğundan emin değildi."
+    ],
+    [
+      "Şu büyük bulut uzun kulaklı bir köpeğe benziyor.",
+      "Yağmur yağacak gibi görünüyor, şemsiyeni yanına al."
+    ],
+    [
+      "Annem bana sokakta asla yabancılarla konuşmamamı söyledi.",
+      "Büyüdüğü köyde kendini yabancı gibi hissetti."
+    ],
+    [
+      "Dün eve dönerken başıma garip bir şey geldi.",
+      "Eski komşumuzun başına ne geldi merak ediyorum; taşınıp gitti."
+    ],
+    ["Merak etme, böyle kazalar sürekli olur.", "Koluna ne oldu? Bisikletten mi düştün?"],
+    [
+      "Dedemin isimler ve yüzler konusunda çok iyi bir hafızası var.",
+      "Telefonumun belleği dolu olduğu için daha fazla fotoğraf çekemiyorum."
+    ],
+    [
+      "Duman alarmı görevini yaptı ve herkesi zamanında uyandırdı.",
+      "Hakeme bağırma; o sadece görevini yapıyor."
+    ],
+    [
+      "Bir çocuğun beyni hayatının ilk yıllarında çok hızlı gelişir.",
+      "Beynini kullandı ve bulmacayı bir dakikada çözdü."
+    ],
+    ["Bugün çöpü çıkarmak kimin görevi?", "Her gece bütün kapıları kilitlemek benim görevim."],
+    [
+      "Geçen yıl düğünü için çok büyük miktarda para harcadı.",
+      "Cuma gününe kadar bitirilmesi gereken çok büyük miktarda iş var."
+    ],
+    [
+      "Her sabah kahvaltıdan önce yaklaşık elli e-posta alıyor.",
+      "Dün bankadan uzun bir mektup aldı."
+    ],
+    [
+      "On iki yatak odalı kocaman bir evde yaşıyorlar.",
+      "Kocaman bir dalga küçük tekneye çarptı ve herkes ıslandı."
+    ],
+    ["Lütfen çorbaya az miktarda tuz ekle.", "Bu ayki yağmur miktarı büyük bir sürprizdi."],
+    [
+      "Okula giderken küçük bir fırının yanından geçtik.",
+      "Sokakta yanımdan geçti ama selam vermedi."
+    ],
+    [
+      "Eski yiyecekler bozulmadan önce atılmalıdır.",
+      "Bu kutu neden çöpe atıldı? Hâlâ işe yarıyordu."
+    ],
+    ["O, okuldan eski arkadaşlarımdan biri.", "Masadaki üç kekten yalnızca birini yedim."],
+    [
+      "Uzun bir tren yolculuğunda kiminle karşılaşacağını asla bilemezsin.",
+      "Geçen hafta markette tesadüfen karşılaştık."
+    ],
+    [
+      "İyi haber şu ki uçağımız yalnızca bir saat rötarlı.",
+      "Anahtarlarımı kaybettim ama iyi haber şu ki kız kardeşimde yedekleri var."
+    ],
+    [
+      "Aynı kural İngilizcedeki çoğu düzenli fiil için geçerlidir.",
+      "Anahtar bu eski kilitte işlemiyor."
+    ],
+    [
+      "Sonunda yine de plaja gitmeye karar verdik.",
+      "Sonuçta şemsiyeye ihtiyacı olmadı; bütün gün hava kuru kaldı."
+    ],
+    ["Onu her aradığımda telefon meşgul.", "Her yağmur yağdığında evimizin bodrumu ıslanıyor."],
+    ["O filmi kardeşimle üç kez izledim.", "Lütfen başlamadan önce talimatları bir kez daha oku."],
+    [
+      "Biraz daha yavaş konuşabilir misin lütfen?",
+      "Eve uzun yürüyüşten sonra biraz yorgun hissettim."
+    ],
+    [
+      "Aylarca süren antrenmandan sonra bacakları çok daha güçlü.",
+      "Bu çay normalde içtiğimden daha güçlü."
+    ],
+    [
+      "Havalimanına otobüsle yolculuk yaklaşık kırk dakika sürüyor.",
+      "Yeni bir şehre alışmak zaman alır."
+    ],
+    [
+      "Otobüs daha ucuz ama trenden daha uzun sürüyor.",
+      "Lütfen biraz daha uzun kal; parti yeni başlıyor."
+    ],
+    ["Hava ısınır ısınmaz kar kaybolacak.", "Odadan her çıktığımda kalemlerim kayboluyor gibi."],
+    [
+      "Parkta birkaç karşılaşmadan sonra konuşmaya başladılar.",
+      "Karşılaşmaları hep tesadüfendi ve hiç planlanmamıştı."
+    ],
+    [
+      "Yolu onarmak günler, hatta haftalar alacak.",
+      "Arkadaşlarına, hatta yabancılara bile karşı naziktir."
+    ],
+    [
+      "Aramasının zamanlaması mükemmeldi; eve yeni gelmiştim.",
+      "Fıkra anlatırken iyi bir zamanlama önemlidir."
+    ],
+    ["Küçük bir hata yapman önemli değil.", "Sağlığın işinden daha önemlidir."],
+    [
+      "Soruyu tekrar eder misiniz lütfen? Duymadım.",
+      "Çocuklar okulda öğrendikleri şarkıları tekrar etmeyi sever."
+    ],
+    [
+      "Geçen ay giysilere çok fazla para harcadı.",
+      "Bu sabah anahtarlarımı aramak için iki saat harcadım."
+    ],
+    ["Lütfen tahtaya bak ve cümleyi kopyala.", "Sipariş vermeden önce menüye bile bakmadı."],
+    ["Patronundan bir gün izin istemek için tam zamanı.", "Denizi ilk gördüğü anı hatırlıyor."],
+    ["Tren istasyondan kalkmadan hemen önce geldi.", "Ders başladıktan hemen sonra oturdu."],
+    [
+      "Alışverişe gitmeden önce kısa bir liste yazmak işe yarar.",
+      "Gergin hissettiğimde bir fincan sıcak çay her zaman yardımcı olur."
+    ],
+    [
+      "Yazıcı, dizüstü bilgisayara bir kabloyla bağlı.",
+      "Birçok hastalık yediklerimize ve içtiklerimize bağlıdır."
+    ],
+    [
+      "Lütfen iade etmek istersen diye fişi sakla.",
+      "Büyükannesinin eski yüzüğünü sonsuza kadar saklamak istiyor."
+    ],
+    [
+      "İki kasaba yeni bir köprüyle birbirine bağlı.",
+      "Hoparlörleri telefonuna bağladı ve müzik çaldı."
+    ],
+    [
+      "Telefon bir kılıf ve bir şarj aletiyle birlikte geliyor.",
+      "Büyük bir şehirde yaşamak beraberinde çok gürültü ve stres getirir."
+    ],
+    [
+      "Dün gece konserden gerçekten keyif aldık.",
+      "Babam hafta sonları balık tutmaktan keyif alır."
+    ],
+    ["Uzaydaki başka gezegenlerde yaşam var mı?", "O dükkân artık yok; yıllar önce kapandı."],
+    ["Endişelenme; orada zamanında olacağım.", "Oğlu geç kaldığında hep endişelenmeye başlar."],
+    ["Yerlerinize geri dönün; film başlıyor.", "Gelecek yaz memleketime geri dönmek istiyorum."]
   ]
 }

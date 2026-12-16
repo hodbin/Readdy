@@ -182,3 +182,327 @@ So: bu yüzden · do: (do not worry: endişelenme) · not: (do not worry: endiş
 Go: (go back to: -e geri dönmek) (go: gitmek) · back: (go back to: -e geri dönmek) · to: (go back to: -e geri dönmek) · the: (belirli tanımlık) · sentence: cümle (sentence: cümle) · read: oku (read: okumak) · it: onu · again: yeniden, tekrar (again: yeniden) · and: ve · give: ver (give: vermek) · your: senin, sizin · brain: beyin (brain: beyin) · one: bir · more: daha (one more: bir … daha) · reason: neden, sebep (reason: neden, sebep) · to: (mastar eki: -mek) · keep: tutmak, korumak (keep: tutmak, saklamak) · the: (belirli tanımlık) · word: kelime (word: kelime)
 
 - **Go back to** (phrasal-verb, go back to): -e geri dönmek
+
+## Example sentences
+
+**write down** (1.2)
+
+- Let me **write** your address **down** before I forget it.  
+  Unutmadan önce adresini not alayım.
+- She **wrote** the recipe **down** while her aunt was talking.  
+  Teyzesi konuşurken tarifi not aldı.
+
+**feel sure** (1.2)
+
+- I **feel sure** that he will pass the exam this time.  
+  Bu sefer sınavı geçeceğinden eminim.
+- She did not **feel sure** that the shop was open on Sundays.  
+  Dükkânın pazar günleri açık olduğundan emin değildi.
+
+**looks like** (1.3)
+
+- That big cloud **looks like** a dog with long ears.  
+  Şu büyük bulut uzun kulaklı bir köpeğe benziyor.
+- It **looks like** rain, so take your umbrella with you.  
+  Yağmur yağacak gibi görünüyor, şemsiyeni yanına al.
+
+**stranger** (1.3)
+
+- My mother told me never to talk to **strangers** in the street.  
+  Annem bana sokakta asla yabancılarla konuşmamamı söyledi.
+- He felt like a **stranger** in the village where he grew up.  
+  Büyüdüğü köyde kendini yabancı gibi hissetti.
+
+**happens to** (1.4)
+
+- Something strange **happened to** me on the way home yesterday.  
+  Dün eve dönerken başıma garip bir şey geldi.
+- I wonder what **happened to** our old neighbour; he moved away.  
+  Eski komşumuzun başına ne geldi merak ediyorum; taşınıp gitti.
+
+**happens** (1.4)
+
+- Do not worry, accidents like this **happen** all the time.  
+  Merak etme, böyle kazalar sürekli olur.
+- What **happened** to your arm? Did you fall off your bike?  
+  Koluna ne oldu? Bisikletten mi düştün?
+
+**memory** (1.4)
+
+- My grandfather has a very good **memory** for names and faces.  
+  Dedemin isimler ve yüzler konusunda çok iyi bir hafızası var.
+- I cannot take more photos because the **memory** of my phone is full.  
+  Telefonumun belleği dolu olduğu için daha fazla fotoğraf çekemiyorum.
+
+**doing its job** (1.5)
+
+- The smoke alarm **did its job** and woke everyone up in time.  
+  Duman alarmı görevini yaptı ve herkesi zamanında uyandırdı.
+- Do not shout at the referee; he is just **doing his job**.  
+  Hakeme bağırma; o sadece görevini yapıyor.
+
+**brain** (1.5)
+
+- A child's **brain** grows very fast in the first years of life.  
+  Bir çocuğun beyni hayatının ilk yıllarında çok hızlı gelişir.
+- He used his **brain** and solved the puzzle in one minute.  
+  Beynini kullandı ve bulmacayı bir dakikada çözdü.
+
+**job** (1.5)
+
+- Whose **job** is it to take out the rubbish today?  
+  Bugün çöpü çıkarmak kimin görevi?
+- It is my **job** to lock all the doors every night.  
+  Her gece bütün kapıları kilitlemek benim görevim.
+
+**a huge amount of** (2.1)
+
+- She spent **a huge amount of** money on her wedding last year.  
+  Geçen yıl düğünü için çok büyük miktarda para harcadı.
+- There is **a huge amount of** work to finish before Friday.  
+  Cuma gününe kadar bitirilmesi gereken çok büyük miktarda iş var.
+
+**receives** (2.1)
+
+- She **receives** about fifty emails every morning before breakfast.  
+  Her sabah kahvaltıdan önce yaklaşık elli e-posta alıyor.
+- He **received** a long letter from the bank yesterday.  
+  Dün bankadan uzun bir mektup aldı.
+
+**huge** (2.1)
+
+- They live in a **huge** house with twelve bedrooms.  
+  On iki yatak odalı kocaman bir evde yaşıyorlar.
+- A **huge** wave hit the small boat and everyone got wet.  
+  Kocaman bir dalga küçük tekneye çarptı ve herkes ıslandı.
+
+**amount** (2.1)
+
+- Please add a small **amount** of salt to the soup.  
+  Lütfen çorbaya az miktarda tuz ekle.
+- The **amount** of rain this month was a big surprise.  
+  Bu ayki yağmur miktarı büyük bir sürprizdi.
+
+**passed** (2.2)
+
+- We **passed** a small bakery on our way to school.  
+  Okula giderken küçük bir fırının yanından geçtik.
+- She **passed** me in the street but did not say hello.  
+  Sokakta yanımdan geçti ama selam vermedi.
+
+**thrown away** (2.3)
+
+- Old food should be **thrown away** before it goes bad.  
+  Eski yiyecekler bozulmadan önce atılmalıdır.
+- Why was this box **thrown away**? It was still useful.  
+  Bu kutu neden çöpe atıldı? Hâlâ işe yarıyordu.
+
+**one of** (2.4)
+
+- She is **one of** my oldest friends from school.  
+  O, okuldan eski arkadaşlarımdan biri.
+- I only ate **one of** the three cakes on the table.  
+  Masadaki üç kekten yalnızca birini yedim.
+
+**meet** (2.4)
+
+- You never know who you will **meet** on a long train journey.  
+  Uzun bir tren yolculuğunda kiminle karşılaşacağını asla bilemezsin.
+- We **met** by chance in the supermarket last week.  
+  Geçen hafta markette tesadüfen karşılaştık.
+
+**The good news is** (3.1)
+
+- **The good news is** that our flight is only one hour late.  
+  İyi haber şu ki uçağımız yalnızca bir saat rötarlı.
+- I lost my keys, but **the good news is** that my sister has another set.  
+  Anahtarlarımı kaybettim ama iyi haber şu ki kız kardeşimde yedekleri var.
+
+**works** (3.1)
+
+- The same rule **works** for most regular verbs in English.  
+  Aynı kural İngilizcedeki çoğu düzenli fiil için geçerlidir.
+- The key does not **work** in this old lock.  
+  Anahtar bu eski kilitte işlemiyor.
+
+**after all** (3.2)
+
+- We decided to go to the beach **after all**.  
+  Sonunda yine de plaja gitmeye karar verdik.
+- He did not need an umbrella **after all**; it stayed dry all day.  
+  Sonuçta şemsiyeye ihtiyacı olmadı; bütün gün hava kuru kaldı.
+
+**Every time** (3.2)
+
+- **Every time** I call her, the phone is busy.  
+  Onu her aradığımda telefon meşgul.
+- **Every time** it rains, the basement of our house gets wet.  
+  Her yağmur yağdığında evimizin bodrumu ıslanıyor.
+
+**time** (3.2)
+
+- I have seen that film three **times** with my brother.  
+  O filmi kardeşimle üç kez izledim.
+- Please read the instructions one more **time** before you start.  
+  Lütfen başlamadan önce talimatları bir kez daha oku.
+
+**a little** (3.3)
+
+- Could you speak **a little** more slowly, please?  
+  Biraz daha yavaş konuşabilir misin lütfen?
+- I felt **a little** tired after the long walk home.  
+  Eve uzun yürüyüşten sonra biraz yorgun hissettim.
+
+**stronger** (3.3)
+
+- After months of training, her legs are much **stronger**.  
+  Aylarca süren antrenmandan sonra bacakları çok daha güçlü.
+- This tea is **stronger** than the one I usually drink.  
+  Bu çay normalde içtiğimden daha güçlü.
+
+**takes** (3.3)
+
+- The trip to the airport **takes** about forty minutes by bus.  
+  Havalimanına otobüsle yolculuk yaklaşık kırk dakika sürüyor.
+- It **takes** time to get used to a new city.  
+  Yeni bir şehre alışmak zaman alır.
+
+**longer** (3.3)
+
+- The bus is cheaper, but it takes **longer** than the train.  
+  Otobüs daha ucuz ama trenden daha uzun sürüyor.
+- Please stay a little **longer**; the party is just starting.  
+  Lütfen biraz daha uzun kal; parti yeni başlıyor.
+
+**disappear** (3.3)
+
+- The snow will **disappear** as soon as the weather gets warm.  
+  Hava ısınır ısınmaz kar kaybolacak.
+- My pens seem to **disappear** every time I leave the room.  
+  Odadan her çıktığımda kalemlerim kayboluyor gibi.
+
+**meetings** (3.4)
+
+- After a few **meetings** in the park, they started to talk.  
+  Parkta birkaç karşılaşmadan sonra konuşmaya başladılar.
+- Their **meetings** were always by chance and never planned.  
+  Karşılaşmaları hep tesadüfendi ve hiç planlanmamıştı.
+
+**even** (3.4)
+
+- It will take days, or **even** weeks, to repair the road.  
+  Yolu onarmak günler, hatta haftalar alacak.
+- He is kind to his friends, and **even** to strangers.  
+  Arkadaşlarına, hatta yabancılara bile karşı naziktir.
+
+**timing** (4.1)
+
+- The **timing** of her call was perfect; I had just got home.  
+  Aramasının zamanlaması mükemmeldi; eve yeni gelmiştim.
+- Good **timing** is important when you tell a joke.  
+  Fıkra anlatırken iyi bir zamanlama önemlidir.
+
+**matters** (4.1)
+
+- It does not **matter** if you make a small mistake.  
+  Küçük bir hata yapman önemli değil.
+- Your health **matters** more than your work.  
+  Sağlığın işinden daha önemlidir.
+
+**repeat** (4.2)
+
+- Could you **repeat** the question, please? I did not hear it.  
+  Soruyu tekrar eder misiniz lütfen? Duymadım.
+- Children like to **repeat** the songs they learn at school.  
+  Çocuklar okulda öğrendikleri şarkıları tekrar etmeyi sever.
+
+**spent** (4.3)
+
+- He **spent** too much money on clothes last month.  
+  Geçen ay giysilere çok fazla para harcadı.
+- I **spent** two hours looking for my keys this morning.  
+  Bu sabah anahtarlarımı aramak için iki saat harcadım.
+
+**look at** (4.4)
+
+- Please **look at** the board and copy the sentence.  
+  Lütfen tahtaya bak ve cümleyi kopyala.
+- He did not even **look at** the menu before ordering.  
+  Sipariş vermeden önce menüye bile bakmadı.
+
+**moment** (4.4)
+
+- This is the perfect **moment** to ask your boss for a day off.  
+  Patronundan bir gün izin istemek için tam zamanı.
+- She remembers the **moment** when she first saw the sea.  
+  Denizi ilk gördüğü anı hatırlıyor.
+
+**just** (4.4)
+
+- He arrived **just** before the train left the station.  
+  Tren istasyondan kalkmadan hemen önce geldi.
+- She sat down **just** after the lesson began.  
+  Ders başladıktan hemen sonra oturdu.
+
+**helps** (5.1)
+
+- It **helps** to write a short list before you go shopping.  
+  Alışverişe gitmeden önce kısa bir liste yazmak işe yarar.
+- A cup of hot tea always **helps** when I feel stressed.  
+  Gergin hissettiğimde bir fincan sıcak çay her zaman yardımcı olur.
+
+**connected to** (5.2)
+
+- The printer is **connected to** the laptop with a cable.  
+  Yazıcı, dizüstü bilgisayara bir kabloyla bağlı.
+- Many illnesses are **connected to** what we eat and drink.  
+  Birçok hastalık yediklerimize ve içtiklerimize bağlıdır.
+
+**keep** (5.2)
+
+- Please **keep** the receipt in case you want to return it.  
+  Lütfen iade etmek istersen diye fişi sakla.
+- She wants to **keep** her grandmother's old ring forever.  
+  Büyükannesinin eski yüzüğünü sonsuza kadar saklamak istiyor.
+
+**connected** (5.2)
+
+- The two towns are **connected** by a new bridge.  
+  İki kasaba yeni bir köprüyle birbirine bağlı.
+- He **connected** the speakers to his phone and played music.  
+  Hoparlörleri telefonuna bağladı ve müzik çaldı.
+
+**comes with** (5.3)
+
+- The phone **comes with** a case and a charger.  
+  Telefon bir kılıf ve bir şarj aletiyle birlikte geliyor.
+- Living in a big city **comes with** a lot of noise and stress.  
+  Büyük bir şehirde yaşamak beraberinde çok gürültü ve stres getirir.
+
+**enjoyed** (5.3)
+
+- We really **enjoyed** the concert last night.  
+  Dün gece konserden gerçekten keyif aldık.
+- My father **enjoys** fishing at the weekend.  
+  Babam hafta sonları balık tutmaktan keyif alır.
+
+**exist** (5.3)
+
+- Does life **exist** on other planets in space?  
+  Uzaydaki başka gezegenlerde yaşam var mı?
+- That shop does not **exist** any more; it closed years ago.  
+  O dükkân artık yok; yıllar önce kapandı.
+
+**worry** (5.4)
+
+- Do not **worry**; I will be there on time.  
+  Endişelenme; orada zamanında olacağım.
+- She always starts to **worry** when her son is late.  
+  Oğlu geç kaldığında hep endişelenmeye başlar.
+
+**Go back to** (5.5)
+
+- **Go back to** your seats; the film is starting.  
+  Yerlerinize geri dönün; film başlıyor.
+- I want to **go back to** my home town next summer.  
+  Gelecek yaz memleketime geri dönmek istiyorum.

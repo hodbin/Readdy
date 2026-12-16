@@ -222,3 +222,362 @@ But: ama · she: o (kadın) · also: de, ayrıca (also: ayrıca) · knew: biliyo
 
 - **would miss** (grammar, would + verb): kaçıracaktı (geçmişten bakınca gelecek)
 - **on purpose** (idiom, on purpose): bilerek, kasten
+
+## Example sentences
+
+**missed bus** (1.1)
+
+- I **missed** the early **bus** because my alarm did not ring.  
+  Alarmım çalmadığı için erken otobüsü kaçırdım.
+- If you **miss** the next **bus**, you will have to wait an hour.  
+  Bir sonraki otobüsü kaçırırsan bir saat beklemek zorunda kalırsın.
+
+**last bus** (1.1)
+
+- The **last bus** to the airport leaves at half past eleven.  
+  Havalimanına giden son otobüs on bir buçukta kalkıyor.
+- We stayed at the concert too long and nearly lost the **last bus**.  
+  Konserde çok kaldık ve neredeyse son otobüsü kaçıracaktık.
+
+**bakery** (1.1)
+
+- I buy fresh bread from the **bakery** on my street every morning.  
+  Her sabah sokağımdaki fırından taze ekmek alırım.
+- The **bakery** smelled so good that we bought three rolls and a cake.  
+  Fırın o kadar güzel kokuyordu ki üç sandviç ekmeği ve bir pasta aldık.
+
+**fault** (1.2)
+
+- Don't worry, the mistake was not your **fault**; the instructions were unclear.  
+  Merak etme, hata senin suçun değildi; talimatlar belirsizdi.
+- It was my own **fault** that we were late, because I forgot the tickets.  
+  Geç kalmamız benim kendi suçumdu, çünkü biletleri unuttum.
+
+**come in** (1.3)
+
+- Please **come in** and sit down; the doctor will see you soon.  
+  Lütfen içeri gelin ve oturun; doktor sizi birazdan görecek.
+- It was cold outside, so I asked my neighbour to **come in**.  
+  Dışarısı soğuktu, bu yüzden komşuma içeri girmesini söyledim.
+
+**closing time** (1.3)
+
+- The shop was almost empty at **closing time**, so we went home early.  
+  Dükkân kapanış saatinde neredeyse boştu, bu yüzden eve erken gittik.
+- The waiter told us that **closing time** was ten o'clock on weekdays.  
+  Garson hafta içi kapanış saatinin on olduğunu söyledi.
+
+**decide between** (1.3)
+
+- I could not **decide between** the red shirt and the blue one.  
+  Kırmızı gömlekle mavi gömlek arasında karar veremedim.
+- It is hard to **decide between** staying at home and going to the party.  
+  Evde kalmakla partiye gitmek arasında karar vermek zor.
+
+**customer** (1.3)
+
+- Each **customer** who spends a lot gets a small free gift.  
+  Çok harcama yapan her müşteri küçük bir hediye alıyor.
+- The **customer** was angry because her new phone did not work.  
+  Müşteri kızgındı çünkü yeni telefonu çalışmıyordu.
+
+**By the time** (1.4)
+
+- **By the time** we reached the cinema, the film had already started.  
+  Sinemaya vardığımızda film çoktan başlamıştı.
+- **By the time** I finished cooking, all the guests were hungry.  
+  Yemeği bitirdiğimde bütün misafirler acıkmıştı.
+
+**turning the corner** (1.4)
+
+- A police car was **turning the corner** when we heard the loud noise.  
+  O yüksek sesi duyduğumuzda bir polis arabası köşeyi dönüyordu.
+- The runners were **turning the corner** and I could finally see my friend.  
+  Koşucular köşeyi dönüyordu ve sonunda arkadaşımı görebildim.
+
+**at the end of** (1.4)
+
+- There is a small post office **at the end of** our road.  
+  Yolumuzun sonunda küçük bir postane var.
+- Our seats were **at the end of** the row, next to the exit.  
+  Koltuklarımız sıranın ucundaydı, çıkışın yanındaydı.
+
+**locked** (1.4)
+
+- Did you remember to **lock** the car before you walked away?  
+  Uzaklaşmadan önce arabayı kilitlemeyi hatırladın mı?
+- She **locked** her bike to the fence so nobody could take it.  
+  Kimse alamasın diye bisikletini çite kilitledi.
+
+**looked at** (2.1)
+
+- The teacher **looked at** my homework and smiled.  
+  Öğretmen ödevime baktı ve gülümsedi.
+- Everyone **looked at** the clock because the meeting was very long.  
+  Toplantı çok uzun sürdüğü için herkes saate baktı.
+
+**battery** (2.2)
+
+- My laptop **battery** only lasts two hours now, so I carry the charger.  
+  Dizüstü bilgisayarımın pili artık sadece iki saat dayanıyor, bu yüzden şarj aletini taşıyorum.
+- The torch stopped working because the **battery** was empty.  
+  Fener pili bittiği için çalışmayı bıraktı.
+
+**percent** (2.2)
+
+- About sixty **percent** of the students come to school by bike.  
+  Öğrencilerin yaklaşık yüzde altmışı okula bisikletle geliyor.
+- The shop is giving a twenty **percent** discount on all coats this week.  
+  Dükkân bu hafta bütün montlarda yüzde yirmi indirim yapıyor.
+
+**on the other side of** (2.3)
+
+- The post office is **on the other side of** the park, near the school.  
+  Postane parkın öbür tarafında, okulun yakınında.
+- My cousin lives **on the other side of** the world, in Australia.  
+  Kuzenim dünyanın öbür ucunda, Avustralya'da yaşıyor.
+
+**on foot** (2.3)
+
+- It is quicker to go **on foot** than to wait for a bus in this traffic.  
+  Bu trafikte otobüs beklemektense yürüyerek gitmek daha hızlı.
+- The village is hard to reach, so most visitors arrive **on foot**.  
+  Köye ulaşmak zor, bu yüzden ziyaretçilerin çoğu yaya gelir.
+
+**started to rain** (2.3)
+
+- The picnic was going well until it **started to rain** at noon.  
+  Piknik, öğlen yağmur yağmaya başlayana kadar iyi gidiyordu.
+- We had just sat down outside when it **started to rain** hard.  
+  Dışarıda yeni oturmuştuk ki yağmur şiddetle yağmaya başladı.
+
+**flat** (2.3)
+
+- We share a small **flat** near the station with two friends.  
+  İstasyonun yakınında iki arkadaşımızla küçük bir daireyi paylaşıyoruz.
+- Their **flat** is on the fourth floor, and the building has no lift.  
+  Dairesi dördüncü katta ve binada asansör yok.
+
+**away** (2.3)
+
+- The sea is only twenty minutes **away** by car from our hotel.  
+  Deniz, otelimizden arabayla sadece yirmi dakika uzaklıkta.
+- My parents live far **away**, so we only meet at holidays.  
+  Annemle babam çok uzakta yaşıyor, bu yüzden sadece bayramlarda görüşüyoruz.
+
+**thought about** (2.4)
+
+- I **thought about** changing my job, but I need the money.  
+  İşimi değiştirmeyi düşündüm ama paraya ihtiyacım var.
+- She often **thinks about** moving to a quieter town by the sea.  
+  Sık sık deniz kenarında daha sessiz bir kasabaya taşınmayı düşünüyor.
+
+**by now** (2.4)
+
+- It is nine o'clock, so the shop must be closed **by now**.  
+  Saat dokuz, dolayısıyla dükkân artık kapanmış olmalı.
+- Our guests left an hour ago, so they should be home **by now**.  
+  Misafirlerimiz bir saat önce çıktı, yani şimdiye kadar eve varmış olmalılar.
+
+**wake up** (2.4)
+
+- Please don't **wake** the baby **up**; she only fell asleep a minute ago.  
+  Lütfen bebeği uyandırma; daha bir dakika önce uykuya daldı.
+- The loud noise **woke** everyone in the building **up** at five.  
+  Yüksek gürültü binadaki herkesi saat beşte uyandırdı.
+
+**asleep** (2.4)
+
+- The baby was **asleep** in the back seat, so we drove quietly.  
+  Bebek arka koltukta uyuyordu, bu yüzden sessizce sürdük.
+- I was so tired that I fell **asleep** on the sofa during the film.  
+  O kadar yorgundum ki film sırasında kanepede uyuyakaldım.
+
+**At first** (3.2)
+
+- **At first** I did not like my new job, but now I enjoy it.  
+  İlk başta yeni işimi sevmedim ama şimdi keyif alıyorum.
+- **At first** the soup tasted strange, but then we got used to it.  
+  Başta çorbanın tadı tuhaftı ama sonra alıştık.
+
+**annoyed** (3.2)
+
+- She was **annoyed** because the train was late again.  
+  Tren yine geciktiği için canı sıkkındı.
+- I get **annoyed** when people talk loudly in the cinema.  
+  İnsanlar sinemada yüksek sesle konuşunca sinirleniyorum.
+
+**on her feet** (3.3)
+
+- My grandmother is seventy, but she is still **on her feet** all day at the market.  
+  Büyükannem yetmiş yaşında ama hâlâ bütün gün pazarda ayakta.
+- After eight hours **on his feet**, the waiter could hardly walk home.  
+  Garson sekiz saat ayakta kaldıktan sonra eve zor yürüdü.
+
+**after a while** (3.4)
+
+- **After a while** the music stopped and everyone went quiet.  
+  Bir süre sonra müzik durdu ve herkes sustu.
+- We waited at the station, and **after a while** a taxi arrived.  
+  İstasyonda bekledik ve bir süre sonra bir taksi geldi.
+
+**while** (3.4)
+
+- It took a **while** for the computer to start, so we waited.  
+  Bilgisayarın açılması biraz zaman aldı, biz de bekledik.
+- You look tired; sit down and rest for a **while**.  
+  Yorgun görünüyorsun; otur ve bir süre dinlen.
+
+**noticed** (3.4)
+
+- I **noticed** a small hole in my sock when I took off my shoes.  
+  Ayakkabılarımı çıkarınca çorabımda küçük bir delik olduğunu fark ettim.
+- Nobody **noticed** that the teacher had cut his hair.  
+  Kimse öğretmenin saçını kestirdiğini fark etmedi.
+
+**strange** (3.4)
+
+- I heard a **strange** noise coming from the kitchen at midnight.  
+  Gece yarısı mutfaktan gelen tuhaf bir ses duydum.
+- It is **strange** that he has not answered any of my messages.  
+  Hiçbir mesajıma cevap vermemiş olması tuhaf.
+
+**completely different** (3.5)
+
+- My sister and I look alike, but we are **completely different** people.  
+  Kız kardeşimle birbirimize benziyoruz ama bambaşka insanlarız.
+- The new office is **completely different** from the old one.  
+  Yeni ofis eskisinden tamamen farklı.
+
+**knew** (3.5)
+
+- I **knew** the old town well, because I grew up there.  
+  Eski kasabayı iyi tanıyordum, çünkü orada büyüdüm.
+- He **knew** every shop in the market and where to find cheap fruit.  
+  Çarşıdaki her dükkânı ve ucuz meyvenin nerede bulunacağını biliyordu.
+
+**had its lights on** (3.6)
+
+- The shop **had its lights on**, so we thought it was still open.  
+  Dükkânın ışıkları açıktı, bu yüzden hâlâ açık olduğunu düşündük.
+- The whole house **had its lights on**, although nobody seemed to be at home.  
+  Evde kimse yok gibiydi ama bütün ışıklar açıktı.
+
+**bookshop** (3.6)
+
+- I found a rare old cookbook in a small **bookshop**.  
+  Küçük bir kitapçıda nadir bulunan eski bir yemek kitabı buldum.
+- There is a **bookshop** next to the cinema where we meet on Saturdays.  
+  Sinemanın yanında cumartesileri buluştuğumuz bir kitapçı var.
+
+**waved at** (3.7)
+
+- The children **waved at** the train as it passed.  
+  Çocuklar tren geçerken ona el salladı.
+- I **waved at** my friend across the street, but she did not see me.  
+  Sokağın karşısındaki arkadaşıma el salladım ama beni görmedi.
+
+**front** (3.7)
+
+- The **front** of the building was covered with green leaves.  
+  Binanın ön cephesi yeşil yapraklarla kaplıydı.
+- They painted the **front** of the house white to make it look bright.  
+  Parlak görünsün diye evin ön cephesini beyaza boyadılar.
+
+**passed** (3.7)
+
+- A motorbike **passed** us so fast that I felt the wind.  
+  Bir motosiklet yanımızdan o kadar hızlı geçti ki rüzgârı hissettim.
+- I waved at the neighbour as she **passed** our window.  
+  Komşu penceremizin önünden geçerken ona el salladım.
+
+**get out of** (4.1)
+
+- We went into a shop to **get out of** the heavy rain.  
+  Şiddetli yağmurdan korunmak için bir dükkâna girdik.
+- Let's stand under this tree to **get out of** the hot sun.  
+  Sıcak güneşten korunmak için şu ağacın altında duralım.
+
+**bridge** (4.1)
+
+- We crossed the old stone **bridge** to reach the other side of the river.  
+  Nehrin öbür yakasına ulaşmak için eski taş köprüyü geçtik.
+- The **bridge** was closed for a week because of the flood.  
+  Köprü sel yüzünden bir hafta kapalı kaldı.
+
+**started talking** (4.3)
+
+- As soon as the film ended, they **started talking** about the ending.  
+  Film biter bitmez filmin sonu hakkında konuşmaya başladılar.
+- The two strangers **started talking** while they waited for the lift.  
+  İki yabancı asansörü beklerken konuşmaya başladı.
+
+**waiting for** (4.3)
+
+- I am **waiting for** a friend outside the station.  
+  İstasyonun önünde bir arkadaşımı bekliyorum.
+- We have been **waiting for** the pizza for almost forty minutes.  
+  Neredeyse kırk dakikadır pizzayı bekliyoruz.
+
+**change** (4.3)
+
+- The weather can **change** quickly in the mountains, so take a coat.  
+  Dağlarda hava çabuk değişebilir, bu yüzden bir mont al.
+- Her mood seemed to **change** every time the phone rang.  
+  Telefon her çaldığında ruh hâli değişiyor gibiydi.
+
+**belonged to** (4.4)
+
+- This old watch **belonged to** my grandfather, so I never lose it.  
+  Bu eski saat dedemin olduğu için onu hiç kaybetmem.
+- The big garden once **belonged to** a rich family from the city.  
+  Büyük bahçe bir zamanlar şehirden zengin bir aileye aitti.
+
+**midnight** (4.4)
+
+- The party ended at **midnight**, and everyone went home tired.  
+  Parti gece yarısı bitti ve herkes yorgun bir şekilde eve gitti.
+- The fireworks start at **midnight** on the last day of the year.  
+  Havai fişekler yılın son gününde gece yarısı başlıyor.
+
+**got home** (5.1)
+
+- We **got home** so late that everyone was already in bed.  
+  Eve o kadar geç vardık ki herkes çoktan yatmıştı.
+- When I **get home**, the first thing I do is take a shower.  
+  Eve vardığımda ilk yaptığım şey duş almak.
+
+**hurt** (5.2)
+
+- My back **hurts** when I sit at the desk for hours.  
+  Saatlerce masada oturunca sırtım ağrıyor.
+- His tooth **hurt** so badly that he could not eat anything.  
+  Dişi o kadar çok ağrıdı ki hiçbir şey yiyemedi.
+
+**made tea** (5.3)
+
+- I **made** some **tea** for my guests while they waited.  
+  Misafirlerim beklerken onlar için çay demledim.
+- Could you **make** a pot of **tea** while I cook dinner?  
+  Ben akşam yemeği pişirirken bir demlik çay yapar mısın?
+
+**catch the bus** (5.4)
+
+- If we hurry, we can still **catch the bus** to the station.  
+  Acele edersek istasyona giden otobüse hâlâ yetişebiliriz.
+- I run every morning so that I can **catch the bus** on time.  
+  Otobüse zamanında yetişebilmek için her sabah koşuyorum.
+
+**on purpose** (5.5)
+
+- He did not break the glass **on purpose**; his hand just slipped.  
+  Bardağı bilerek kırmadı; eli kaydı.
+- I think she shut the door loudly **on purpose** to show she was angry.  
+  Bence kızgın olduğunu göstermek için kapıyı kasten sert kapattı.
+
+**purpose** (5.5)
+
+- The **purpose** of this meeting is to choose a new team leader.  
+  Bu toplantının amacı yeni bir takım lideri seçmek.
+- What is the **purpose** of this button? It does nothing when I press it.  
+  Bu düğmenin amacı ne? Bastığımda hiçbir şey yapmıyor.

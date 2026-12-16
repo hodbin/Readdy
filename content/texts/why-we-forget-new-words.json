@@ -623,5 +623,657 @@
         }
       ]
     ]
-  }
+  },
+  "examples": [
+    {
+      "at": [0, 1],
+      "words": [4, 6],
+      "sentences": [
+        {
+          "text": "Let me write your address down before I forget it.",
+          "spans": [
+            [7, 12],
+            [26, 30]
+          ]
+        },
+        {
+          "text": "She wrote the recipe down while her aunt was talking.",
+          "spans": [
+            [4, 9],
+            [21, 25]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "I feel sure that he will pass the exam this time.",
+          "spans": [[2, 11]]
+        },
+        {
+          "text": "She did not feel sure that the shop was open on Sundays.",
+          "spans": [[12, 21]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "That big cloud looks like a dog with long ears.",
+          "spans": [[15, 25]]
+        },
+        {
+          "text": "It looks like rain, so take your umbrella with you.",
+          "spans": [[3, 13]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "My mother told me never to talk to strangers in the street.",
+          "spans": [[35, 44]]
+        },
+        {
+          "text": "He felt like a stranger in the village where he grew up.",
+          "spans": [[15, 23]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "Something strange happened to me on the way home yesterday.",
+          "spans": [[18, 29]]
+        },
+        {
+          "text": "I wonder what happened to our old neighbour; he moved away.",
+          "spans": [[14, 25]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Do not worry, accidents like this happen all the time.",
+          "spans": [[34, 40]]
+        },
+        {
+          "text": "What happened to your arm? Did you fall off your bike?",
+          "spans": [[5, 13]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "My grandfather has a very good memory for names and faces.",
+          "spans": [[31, 37]]
+        },
+        {
+          "text": "I cannot take more photos because the memory of my phone is full.",
+          "spans": [[38, 44]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [6, 7, 8],
+      "sentences": [
+        {
+          "text": "The smoke alarm did its job and woke everyone up in time.",
+          "spans": [[16, 27]]
+        },
+        {
+          "text": "Do not shout at the referee; he is just doing his job.",
+          "spans": [[40, 53]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "A child's brain grows very fast in the first years of life.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "He used his brain and solved the puzzle in one minute.",
+          "spans": [[12, 17]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Whose job is it to take out the rubbish today?",
+          "spans": [[6, 9]]
+        },
+        {
+          "text": "It is my job to lock all the doors every night.",
+          "spans": [[9, 12]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [3, 4, 5, 6],
+      "sentences": [
+        {
+          "text": "She spent a huge amount of money on her wedding last year.",
+          "spans": [[10, 26]]
+        },
+        {
+          "text": "There is a huge amount of work to finish before Friday.",
+          "spans": [[9, 25]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "She receives about fifty emails every morning before breakfast.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "He received a long letter from the bank yesterday.",
+          "spans": [[3, 11]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "They live in a huge house with twelve bedrooms.",
+          "spans": [[15, 19]]
+        },
+        {
+          "text": "A huge wave hit the small boat and everyone got wet.",
+          "spans": [[2, 6]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "Please add a small amount of salt to the soup.",
+          "spans": [[19, 25]]
+        },
+        {
+          "text": "The amount of rain this month was a big surprise.",
+          "spans": [[4, 10]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "We passed a small bakery on our way to school.",
+          "spans": [[3, 9]]
+        },
+        {
+          "text": "She passed me in the street but did not say hello.",
+          "spans": [[4, 10]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "Old food should be thrown away before it goes bad.",
+          "spans": [[19, 30]]
+        },
+        {
+          "text": "Why was this box thrown away? It was still useful.",
+          "spans": [[17, 28]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "She is one of my oldest friends from school.",
+          "spans": [[7, 13]]
+        },
+        {
+          "text": "I only ate one of the three cakes on the table.",
+          "spans": [[11, 17]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "You never know who you will meet on a long train journey.",
+          "spans": [[28, 32]]
+        },
+        {
+          "text": "We met by chance in the supermarket last week.",
+          "spans": [[3, 6]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [0, 1, 2, 3],
+      "sentences": [
+        {
+          "text": "The good news is that our flight is only one hour late.",
+          "spans": [[0, 16]]
+        },
+        {
+          "text": "I lost my keys, but the good news is that my sister has another set.",
+          "spans": [[20, 36]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The same rule works for most regular verbs in English.",
+          "spans": [[14, 19]]
+        },
+        {
+          "text": "The key does not work in this old lock.",
+          "spans": [[17, 21]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "We decided to go to the beach after all.",
+          "spans": [[30, 39]]
+        },
+        {
+          "text": "He did not need an umbrella after all; it stayed dry all day.",
+          "spans": [[28, 37]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "Every time I call her, the phone is busy.",
+          "spans": [[0, 10]]
+        },
+        {
+          "text": "Every time it rains, the basement of our house gets wet.",
+          "spans": [[0, 10]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "I have seen that film three times with my brother.",
+          "spans": [[28, 33]]
+        },
+        {
+          "text": "Please read the instructions one more time before you start.",
+          "spans": [[38, 42]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "Could you speak a little more slowly, please?",
+          "spans": [[16, 24]]
+        },
+        {
+          "text": "I felt a little tired after the long walk home.",
+          "spans": [[7, 15]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "After months of training, her legs are much stronger.",
+          "spans": [[44, 52]]
+        },
+        {
+          "text": "This tea is stronger than the one I usually drink.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The trip to the airport takes about forty minutes by bus.",
+          "spans": [[24, 29]]
+        },
+        {
+          "text": "It takes time to get used to a new city.",
+          "spans": [[3, 8]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The bus is cheaper, but it takes longer than the train.",
+          "spans": [[33, 39]]
+        },
+        {
+          "text": "Please stay a little longer; the party is just starting.",
+          "spans": [[21, 27]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The snow will disappear as soon as the weather gets warm.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "My pens seem to disappear every time I leave the room.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "After a few meetings in the park, they started to talk.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "Their meetings were always by chance and never planned.",
+          "spans": [[6, 14]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "It will take days, or even weeks, to repair the road.",
+          "spans": [[22, 26]]
+        },
+        {
+          "text": "He is kind to his friends, and even to strangers.",
+          "spans": [[31, 35]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The timing of her call was perfect; I had just got home.",
+          "spans": [[4, 10]]
+        },
+        {
+          "text": "Good timing is important when you tell a joke.",
+          "spans": [[5, 11]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "It does not matter if you make a small mistake.",
+          "spans": [[12, 18]]
+        },
+        {
+          "text": "Your health matters more than your work.",
+          "spans": [[12, 19]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "Could you repeat the question, please? I did not hear it.",
+          "spans": [[10, 16]]
+        },
+        {
+          "text": "Children like to repeat the songs they learn at school.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "He spent too much money on clothes last month.",
+          "spans": [[3, 8]]
+        },
+        {
+          "text": "I spent two hours looking for my keys this morning.",
+          "spans": [[2, 7]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Please look at the board and copy the sentence.",
+          "spans": [[7, 14]]
+        },
+        {
+          "text": "He did not even look at the menu before ordering.",
+          "spans": [[16, 23]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "This is the perfect moment to ask your boss for a day off.",
+          "spans": [[20, 26]]
+        },
+        {
+          "text": "She remembers the moment when she first saw the sea.",
+          "spans": [[18, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "He arrived just before the train left the station.",
+          "spans": [[11, 15]]
+        },
+        {
+          "text": "She sat down just after the lesson began.",
+          "spans": [[13, 17]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "It helps to write a short list before you go shopping.",
+          "spans": [[3, 8]]
+        },
+        {
+          "text": "A cup of hot tea always helps when I feel stressed.",
+          "spans": [[24, 29]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "The printer is connected to the laptop with a cable.",
+          "spans": [[15, 27]]
+        },
+        {
+          "text": "Many illnesses are connected to what we eat and drink.",
+          "spans": [[19, 31]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Please keep the receipt in case you want to return it.",
+          "spans": [[7, 11]]
+        },
+        {
+          "text": "She wants to keep her grandmother's old ring forever.",
+          "spans": [[13, 17]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The two towns are connected by a new bridge.",
+          "spans": [[18, 27]]
+        },
+        {
+          "text": "He connected the speakers to his phone and played music.",
+          "spans": [[3, 12]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "The phone comes with a case and a charger.",
+          "spans": [[10, 20]]
+        },
+        {
+          "text": "Living in a big city comes with a lot of noise and stress.",
+          "spans": [[21, 31]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "We really enjoyed the concert last night.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "My father enjoys fishing at the weekend.",
+          "spans": [[10, 16]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "Does life exist on other planets in space?",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "That shop does not exist any more; it closed years ago.",
+          "spans": [[19, 24]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "Do not worry; I will be there on time.",
+          "spans": [[7, 12]]
+        },
+        {
+          "text": "She always starts to worry when her son is late.",
+          "spans": [[21, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "Go back to your seats; the film is starting.",
+          "spans": [[0, 10]]
+        },
+        {
+          "text": "I want to go back to my home town next summer.",
+          "spans": [[10, 20]]
+        }
+      ]
+    }
+  ]
 }

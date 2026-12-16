@@ -766,5 +766,739 @@
         }
       ]
     ]
-  }
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [13, 16],
+      "sentences": [
+        {
+          "text": "I missed the early bus because my alarm did not ring.",
+          "spans": [
+            [2, 8],
+            [19, 22]
+          ]
+        },
+        {
+          "text": "If you miss the next bus, you will have to wait an hour.",
+          "spans": [
+            [7, 11],
+            [21, 24]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "The last bus to the airport leaves at half past eleven.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "We stayed at the concert too long and nearly lost the last bus.",
+          "spans": [[54, 62]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "I buy fresh bread from the bakery on my street every morning.",
+          "spans": [[27, 33]]
+        },
+        {
+          "text": "The bakery smelled so good that we bought three rolls and a cake.",
+          "spans": [[4, 10]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "Don't worry, the mistake was not your fault; the instructions were unclear.",
+          "spans": [[38, 43]]
+        },
+        {
+          "text": "It was my own fault that we were late, because I forgot the tickets.",
+          "spans": [[14, 19]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "Please come in and sit down; the doctor will see you soon.",
+          "spans": [[7, 14]]
+        },
+        {
+          "text": "It was cold outside, so I asked my neighbour to come in.",
+          "spans": [[48, 55]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "The shop was almost empty at closing time, so we went home early.",
+          "spans": [[29, 41]]
+        },
+        {
+          "text": "The waiter told us that closing time was ten o'clock on weekdays.",
+          "spans": [[24, 36]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "I could not decide between the red shirt and the blue one.",
+          "spans": [[12, 26]]
+        },
+        {
+          "text": "It is hard to decide between staying at home and going to the party.",
+          "spans": [[14, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Each customer who spends a lot gets a small free gift.",
+          "spans": [[5, 13]]
+        },
+        {
+          "text": "The customer was angry because her new phone did not work.",
+          "spans": [[4, 12]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "By the time we reached the cinema, the film had already started.",
+          "spans": [[0, 11]]
+        },
+        {
+          "text": "By the time I finished cooking, all the guests were hungry.",
+          "spans": [[0, 11]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [11, 12, 13],
+      "sentences": [
+        {
+          "text": "A police car was turning the corner when we heard the loud noise.",
+          "spans": [[17, 35]]
+        },
+        {
+          "text": "The runners were turning the corner and I could finally see my friend.",
+          "spans": [[17, 35]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [14, 15, 16, 17],
+      "sentences": [
+        {
+          "text": "There is a small post office at the end of our road.",
+          "spans": [[29, 42]]
+        },
+        {
+          "text": "Our seats were at the end of the row, next to the exit.",
+          "spans": [[15, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Did you remember to lock the car before you walked away?",
+          "spans": [[20, 24]]
+        },
+        {
+          "text": "She locked her bike to the fence so nobody could take it.",
+          "spans": [[4, 10]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "The teacher looked at my homework and smiled.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "Everyone looked at the clock because the meeting was very long.",
+          "spans": [[9, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "My laptop battery only lasts two hours now, so I carry the charger.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "The torch stopped working because the battery was empty.",
+          "spans": [[38, 45]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "About sixty percent of the students come to school by bike.",
+          "spans": [[12, 19]]
+        },
+        {
+          "text": "The shop is giving a twenty percent discount on all coats this week.",
+          "spans": [[28, 35]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [3, 4, 5, 6, 7],
+      "sentences": [
+        {
+          "text": "The post office is on the other side of the park, near the school.",
+          "spans": [[19, 39]]
+        },
+        {
+          "text": "My cousin lives on the other side of the world, in Australia.",
+          "spans": [[16, 36]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [14, 15],
+      "sentences": [
+        {
+          "text": "It is quicker to go on foot than to wait for a bus in this traffic.",
+          "spans": [[20, 27]]
+        },
+        {
+          "text": "The village is hard to reach, so most visitors arrive on foot.",
+          "spans": [[54, 61]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [19, 20, 21],
+      "sentences": [
+        {
+          "text": "The picnic was going well until it started to rain at noon.",
+          "spans": [[35, 50]]
+        },
+        {
+          "text": "We had just sat down outside when it started to rain hard.",
+          "spans": [[37, 52]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "We share a small flat near the station with two friends.",
+          "spans": [[17, 21]]
+        },
+        {
+          "text": "Their flat is on the fourth floor, and the building has no lift.",
+          "spans": [[6, 10]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The sea is only twenty minutes away by car from our hotel.",
+          "spans": [[31, 35]]
+        },
+        {
+          "text": "My parents live far away, so we only meet at holidays.",
+          "spans": [[20, 24]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "I thought about changing my job, but I need the money.",
+          "spans": [[2, 15]]
+        },
+        {
+          "text": "She often thinks about moving to a quieter town by the sea.",
+          "spans": [[10, 22]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "It is nine o'clock, so the shop must be closed by now.",
+          "spans": [[47, 53]]
+        },
+        {
+          "text": "Our guests left an hour ago, so they should be home by now.",
+          "spans": [[52, 58]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [19, 21],
+      "sentences": [
+        {
+          "text": "Please don't wake the baby up; she only fell asleep a minute ago.",
+          "spans": [
+            [13, 17],
+            [27, 29]
+          ]
+        },
+        {
+          "text": "The loud noise woke everyone in the building up at five.",
+          "spans": [
+            [15, 19],
+            [45, 47]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The baby was asleep in the back seat, so we drove quietly.",
+          "spans": [[13, 19]]
+        },
+        {
+          "text": "I was so tired that I fell asleep on the sofa during the film.",
+          "spans": [[27, 33]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "At first I did not like my new job, but now I enjoy it.",
+          "spans": [[0, 8]]
+        },
+        {
+          "text": "At first the soup tasted strange, but then we got used to it.",
+          "spans": [[0, 8]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "She was annoyed because the train was late again.",
+          "spans": [[8, 15]]
+        },
+        {
+          "text": "I get annoyed when people talk loudly in the cinema.",
+          "spans": [[6, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [15, 16, 17],
+      "sentences": [
+        {
+          "text": "My grandmother is seventy, but she is still on her feet all day at the market.",
+          "spans": [[44, 55]]
+        },
+        {
+          "text": "After eight hours on his feet, the waiter could hardly walk home.",
+          "spans": [[18, 29]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [1, 2, 3],
+      "sentences": [
+        {
+          "text": "After a while the music stopped and everyone went quiet.",
+          "spans": [[0, 13]]
+        },
+        {
+          "text": "We waited at the station, and after a while a taxi arrived.",
+          "spans": [[30, 43]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "It took a while for the computer to start, so we waited.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "You look tired; sit down and rest for a while.",
+          "spans": [[40, 45]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "I noticed a small hole in my sock when I took off my shoes.",
+          "spans": [[2, 9]]
+        },
+        {
+          "text": "Nobody noticed that the teacher had cut his hair.",
+          "spans": [[7, 14]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "I heard a strange noise coming from the kitchen at midnight.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "It is strange that he has not answered any of my messages.",
+          "spans": [[6, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "My sister and I look alike, but we are completely different people.",
+          "spans": [[39, 59]]
+        },
+        {
+          "text": "The new office is completely different from the old one.",
+          "spans": [[18, 38]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "I knew the old town well, because I grew up there.",
+          "spans": [[2, 6]]
+        },
+        {
+          "text": "He knew every shop in the market and where to find cheap fruit.",
+          "spans": [[3, 7]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [8, 9, 10, 11],
+      "sentences": [
+        {
+          "text": "The shop had its lights on, so we thought it was still open.",
+          "spans": [[9, 26]]
+        },
+        {
+          "text": "The whole house had its lights on, although nobody seemed to be at home.",
+          "spans": [[16, 33]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "I found a rare old cookbook in a small bookshop.",
+          "spans": [[39, 47]]
+        },
+        {
+          "text": "There is a bookshop next to the cinema where we meet on Saturdays.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [2, 6],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "The children waved at the train as it passed.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "I waved at my friend across the street, but she did not see me.",
+          "spans": [[2, 10]]
+        }
+      ]
+    },
+    {
+      "at": [2, 6],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The front of the building was covered with green leaves.",
+          "spans": [[4, 9]]
+        },
+        {
+          "text": "They painted the front of the house white to make it look bright.",
+          "spans": [[17, 22]]
+        }
+      ]
+    },
+    {
+      "at": [2, 6],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "A motorbike passed us so fast that I felt the wind.",
+          "spans": [[12, 18]]
+        },
+        {
+          "text": "I waved at the neighbour as she passed our window.",
+          "spans": [[32, 38]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [9, 10, 11],
+      "sentences": [
+        {
+          "text": "We went into a shop to get out of the heavy rain.",
+          "spans": [[23, 33]]
+        },
+        {
+          "text": "Let's stand under this tree to get out of the hot sun.",
+          "spans": [[31, 41]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "We crossed the old stone bridge to reach the other side of the river.",
+          "spans": [[25, 31]]
+        },
+        {
+          "text": "The bridge was closed for a week because of the flood.",
+          "spans": [[4, 10]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "As soon as the film ended, they started talking about the ending.",
+          "spans": [[32, 47]]
+        },
+        {
+          "text": "The two strangers started talking while they waited for the lift.",
+          "spans": [[18, 33]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "I am waiting for a friend outside the station.",
+          "spans": [[5, 16]]
+        },
+        {
+          "text": "We have been waiting for the pizza for almost forty minutes.",
+          "spans": [[13, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The weather can change quickly in the mountains, so take a coat.",
+          "spans": [[16, 22]]
+        },
+        {
+          "text": "Her mood seemed to change every time the phone rang.",
+          "spans": [[19, 25]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [17, 18],
+      "sentences": [
+        {
+          "text": "This old watch belonged to my grandfather, so I never lose it.",
+          "spans": [[15, 26]]
+        },
+        {
+          "text": "The big garden once belonged to a rich family from the city.",
+          "spans": [[20, 31]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "The party ended at midnight, and everyone went home tired.",
+          "spans": [[19, 27]]
+        },
+        {
+          "text": "The fireworks start at midnight on the last day of the year.",
+          "spans": [[23, 31]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "We got home so late that everyone was already in bed.",
+          "spans": [[3, 11]]
+        },
+        {
+          "text": "When I get home, the first thing I do is take a shower.",
+          "spans": [[7, 15]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "My back hurts when I sit at the desk for hours.",
+          "spans": [[8, 13]]
+        },
+        {
+          "text": "His tooth hurt so badly that he could not eat anything.",
+          "spans": [[10, 14]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [1, 5],
+      "sentences": [
+        {
+          "text": "I made some tea for my guests while they waited.",
+          "spans": [
+            [2, 6],
+            [12, 15]
+          ]
+        },
+        {
+          "text": "Could you make a pot of tea while I cook dinner?",
+          "spans": [
+            [10, 14],
+            [24, 27]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "If we hurry, we can still catch the bus to the station.",
+          "spans": [[26, 39]]
+        },
+        {
+          "text": "I run every morning so that I can catch the bus on time.",
+          "spans": [[34, 47]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "He did not break the glass on purpose; his hand just slipped.",
+          "spans": [[27, 37]]
+        },
+        {
+          "text": "I think she shut the door loudly on purpose to show she was angry.",
+          "spans": [[33, 43]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The purpose of this meeting is to choose a new team leader.",
+          "spans": [[4, 11]]
+        },
+        {
+          "text": "What is the purpose of this button? It does nothing when I press it.",
+          "spans": [[12, 19]]
+        }
+      ]
+    }
+  ]
 }

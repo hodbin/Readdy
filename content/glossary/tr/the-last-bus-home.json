@@ -511,5 +511,208 @@
         "units": ["kaçıracaktı (geçmişten bakınca gelecek)", "bilerek, kasten"]
       }
     ]
+  ],
+  "examples": [
+    [
+      "Alarmım çalmadığı için erken otobüsü kaçırdım.",
+      "Bir sonraki otobüsü kaçırırsan bir saat beklemek zorunda kalırsın."
+    ],
+    [
+      "Havalimanına giden son otobüs on bir buçukta kalkıyor.",
+      "Konserde çok kaldık ve neredeyse son otobüsü kaçıracaktık."
+    ],
+    [
+      "Her sabah sokağımdaki fırından taze ekmek alırım.",
+      "Fırın o kadar güzel kokuyordu ki üç sandviç ekmeği ve bir pasta aldık."
+    ],
+    [
+      "Merak etme, hata senin suçun değildi; talimatlar belirsizdi.",
+      "Geç kalmamız benim kendi suçumdu, çünkü biletleri unuttum."
+    ],
+    [
+      "Lütfen içeri gelin ve oturun; doktor sizi birazdan görecek.",
+      "Dışarısı soğuktu, bu yüzden komşuma içeri girmesini söyledim."
+    ],
+    [
+      "Dükkân kapanış saatinde neredeyse boştu, bu yüzden eve erken gittik.",
+      "Garson hafta içi kapanış saatinin on olduğunu söyledi."
+    ],
+    [
+      "Kırmızı gömlekle mavi gömlek arasında karar veremedim.",
+      "Evde kalmakla partiye gitmek arasında karar vermek zor."
+    ],
+    [
+      "Çok harcama yapan her müşteri küçük bir hediye alıyor.",
+      "Müşteri kızgındı çünkü yeni telefonu çalışmıyordu."
+    ],
+    [
+      "Sinemaya vardığımızda film çoktan başlamıştı.",
+      "Yemeği bitirdiğimde bütün misafirler acıkmıştı."
+    ],
+    [
+      "O yüksek sesi duyduğumuzda bir polis arabası köşeyi dönüyordu.",
+      "Koşucular köşeyi dönüyordu ve sonunda arkadaşımı görebildim."
+    ],
+    [
+      "Yolumuzun sonunda küçük bir postane var.",
+      "Koltuklarımız sıranın ucundaydı, çıkışın yanındaydı."
+    ],
+    [
+      "Uzaklaşmadan önce arabayı kilitlemeyi hatırladın mı?",
+      "Kimse alamasın diye bisikletini çite kilitledi."
+    ],
+    ["Öğretmen ödevime baktı ve gülümsedi.", "Toplantı çok uzun sürdüğü için herkes saate baktı."],
+    [
+      "Dizüstü bilgisayarımın pili artık sadece iki saat dayanıyor, bu yüzden şarj aletini taşıyorum.",
+      "Fener pili bittiği için çalışmayı bıraktı."
+    ],
+    [
+      "Öğrencilerin yaklaşık yüzde altmışı okula bisikletle geliyor.",
+      "Dükkân bu hafta bütün montlarda yüzde yirmi indirim yapıyor."
+    ],
+    [
+      "Postane parkın öbür tarafında, okulun yakınında.",
+      "Kuzenim dünyanın öbür ucunda, Avustralya'da yaşıyor."
+    ],
+    [
+      "Bu trafikte otobüs beklemektense yürüyerek gitmek daha hızlı.",
+      "Köye ulaşmak zor, bu yüzden ziyaretçilerin çoğu yaya gelir."
+    ],
+    [
+      "Piknik, öğlen yağmur yağmaya başlayana kadar iyi gidiyordu.",
+      "Dışarıda yeni oturmuştuk ki yağmur şiddetle yağmaya başladı."
+    ],
+    [
+      "İstasyonun yakınında iki arkadaşımızla küçük bir daireyi paylaşıyoruz.",
+      "Dairesi dördüncü katta ve binada asansör yok."
+    ],
+    [
+      "Deniz, otelimizden arabayla sadece yirmi dakika uzaklıkta.",
+      "Annemle babam çok uzakta yaşıyor, bu yüzden sadece bayramlarda görüşüyoruz."
+    ],
+    [
+      "İşimi değiştirmeyi düşündüm ama paraya ihtiyacım var.",
+      "Sık sık deniz kenarında daha sessiz bir kasabaya taşınmayı düşünüyor."
+    ],
+    [
+      "Saat dokuz, dolayısıyla dükkân artık kapanmış olmalı.",
+      "Misafirlerimiz bir saat önce çıktı, yani şimdiye kadar eve varmış olmalılar."
+    ],
+    [
+      "Lütfen bebeği uyandırma; daha bir dakika önce uykuya daldı.",
+      "Yüksek gürültü binadaki herkesi saat beşte uyandırdı."
+    ],
+    [
+      "Bebek arka koltukta uyuyordu, bu yüzden sessizce sürdük.",
+      "O kadar yorgundum ki film sırasında kanepede uyuyakaldım."
+    ],
+    [
+      "İlk başta yeni işimi sevmedim ama şimdi keyif alıyorum.",
+      "Başta çorbanın tadı tuhaftı ama sonra alıştık."
+    ],
+    [
+      "Tren yine geciktiği için canı sıkkındı.",
+      "İnsanlar sinemada yüksek sesle konuşunca sinirleniyorum."
+    ],
+    [
+      "Büyükannem yetmiş yaşında ama hâlâ bütün gün pazarda ayakta.",
+      "Garson sekiz saat ayakta kaldıktan sonra eve zor yürüdü."
+    ],
+    [
+      "Bir süre sonra müzik durdu ve herkes sustu.",
+      "İstasyonda bekledik ve bir süre sonra bir taksi geldi."
+    ],
+    [
+      "Bilgisayarın açılması biraz zaman aldı, biz de bekledik.",
+      "Yorgun görünüyorsun; otur ve bir süre dinlen."
+    ],
+    [
+      "Ayakkabılarımı çıkarınca çorabımda küçük bir delik olduğunu fark ettim.",
+      "Kimse öğretmenin saçını kestirdiğini fark etmedi."
+    ],
+    [
+      "Gece yarısı mutfaktan gelen tuhaf bir ses duydum.",
+      "Hiçbir mesajıma cevap vermemiş olması tuhaf."
+    ],
+    [
+      "Kız kardeşimle birbirimize benziyoruz ama bambaşka insanlarız.",
+      "Yeni ofis eskisinden tamamen farklı."
+    ],
+    [
+      "Eski kasabayı iyi tanıyordum, çünkü orada büyüdüm.",
+      "Çarşıdaki her dükkânı ve ucuz meyvenin nerede bulunacağını biliyordu."
+    ],
+    [
+      "Dükkânın ışıkları açıktı, bu yüzden hâlâ açık olduğunu düşündük.",
+      "Evde kimse yok gibiydi ama bütün ışıklar açıktı."
+    ],
+    [
+      "Küçük bir kitapçıda nadir bulunan eski bir yemek kitabı buldum.",
+      "Sinemanın yanında cumartesileri buluştuğumuz bir kitapçı var."
+    ],
+    [
+      "Çocuklar tren geçerken ona el salladı.",
+      "Sokağın karşısındaki arkadaşıma el salladım ama beni görmedi."
+    ],
+    [
+      "Binanın ön cephesi yeşil yapraklarla kaplıydı.",
+      "Parlak görünsün diye evin ön cephesini beyaza boyadılar."
+    ],
+    [
+      "Bir motosiklet yanımızdan o kadar hızlı geçti ki rüzgârı hissettim.",
+      "Komşu penceremizin önünden geçerken ona el salladım."
+    ],
+    [
+      "Şiddetli yağmurdan korunmak için bir dükkâna girdik.",
+      "Sıcak güneşten korunmak için şu ağacın altında duralım."
+    ],
+    [
+      "Nehrin öbür yakasına ulaşmak için eski taş köprüyü geçtik.",
+      "Köprü sel yüzünden bir hafta kapalı kaldı."
+    ],
+    [
+      "Film biter bitmez filmin sonu hakkında konuşmaya başladılar.",
+      "İki yabancı asansörü beklerken konuşmaya başladı."
+    ],
+    [
+      "İstasyonun önünde bir arkadaşımı bekliyorum.",
+      "Neredeyse kırk dakikadır pizzayı bekliyoruz."
+    ],
+    [
+      "Dağlarda hava çabuk değişebilir, bu yüzden bir mont al.",
+      "Telefon her çaldığında ruh hâli değişiyor gibiydi."
+    ],
+    [
+      "Bu eski saat dedemin olduğu için onu hiç kaybetmem.",
+      "Büyük bahçe bir zamanlar şehirden zengin bir aileye aitti."
+    ],
+    [
+      "Parti gece yarısı bitti ve herkes yorgun bir şekilde eve gitti.",
+      "Havai fişekler yılın son gününde gece yarısı başlıyor."
+    ],
+    [
+      "Eve o kadar geç vardık ki herkes çoktan yatmıştı.",
+      "Eve vardığımda ilk yaptığım şey duş almak."
+    ],
+    [
+      "Saatlerce masada oturunca sırtım ağrıyor.",
+      "Dişi o kadar çok ağrıdı ki hiçbir şey yiyemedi."
+    ],
+    [
+      "Misafirlerim beklerken onlar için çay demledim.",
+      "Ben akşam yemeği pişirirken bir demlik çay yapar mısın?"
+    ],
+    [
+      "Acele edersek istasyona giden otobüse hâlâ yetişebiliriz.",
+      "Otobüse zamanında yetişebilmek için her sabah koşuyorum."
+    ],
+    [
+      "Bardağı bilerek kırmadı; eli kaydı.",
+      "Bence kızgın olduğunu göstermek için kapıyı kasten sert kapattı."
+    ],
+    [
+      "Bu toplantının amacı yeni bir takım lideri seçmek.",
+      "Bu düğmenin amacı ne? Bastığımda hiçbir şey yapmıyor."
+    ]
   ]
 }
