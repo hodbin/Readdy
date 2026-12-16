@@ -2,7 +2,15 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
-import { colors, spacing } from '@/components/theme';
+import {
+  THEME_PREFERENCES,
+  useTheme,
+  spacing,
+  useThemed,
+  type Palette,
+  radius,
+  readingFont,
+} from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import {
   loadReviewSettings,
@@ -16,6 +24,8 @@ import { requestReminderPermission, syncReminders } from '@/device/reminders';
 const REMINDER_STEP_MINUTES = 30;
 
 export default function SettingsScreen() {
+  const { colors, styles } = useThemed(makeStyles);
+  const { preference, setPreference } = useTheme();
   const { t } = useTranslation();
   const db = useDb();
   const [settings, setSettings] = useState<ReviewSettings | null>(null);
@@ -92,14 +102,42 @@ export default function SettingsScreen() {
       </View>
       <View style={[styles.card, styles.row]}>
         <Text style={[styles.label, styles.flex]}>{t('settings.haptics')}</Text>
-        <Switch value={settings.haptics} onValueChange={(v) => void change({ haptics: v })} />
+        <Switch
+          trackColor={{ false: colors.border, true: colors.text }}
+          thumbColor={settings.haptics ? colors.background : colors.muted}
+          value={settings.haptics}
+          onValueChange={(v) => void change({ haptics: v })}
+        />
+      </View>
+
+      <Text style={styles.heading}>{t('settings.appearance')}</Text>
+      <View style={styles.card}>
+        <Text style={styles.label}>{t('settings.theme')}</Text>
+        <View style={styles.options}>
+          {THEME_PREFERENCES.map((value) => (
+            <Pressable
+              key={value}
+              style={[styles.option, value === preference && styles.optionActive]}
+              onPress={() => setPreference(value)}
+            >
+              <Text style={[styles.optionText, value === preference && styles.optionTextActive]}>
+                {t(`settings.themes.${value}`)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
 
       <Text style={styles.heading}>{t('settings.reminder')}</Text>
       <View style={styles.card}>
         <View style={styles.row}>
           <Text style={[styles.label, styles.flex]}>{t('settings.reminderOn')}</Text>
-          <Switch value={settings.reminderOn} onValueChange={(v) => void onToggleReminder(v)} />
+          <Switch
+            trackColor={{ false: colors.border, true: colors.text }}
+            thumbColor={settings.reminderOn ? colors.background : colors.muted}
+            value={settings.reminderOn}
+            onValueChange={(v) => void onToggleReminder(v)}
+          />
         </View>
         <Text style={styles.help}>{t('settings.reminderHelp')}</Text>
         {denied && <Text style={styles.error}>{t('settings.reminderDenied')}</Text>}
@@ -129,66 +167,65 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: spacing.md, paddingBottom: spacing.lg },
-  heading: {
-    marginTop: spacing.md,
-    marginBottom: spacing.sm,
-    fontSize: 13,
-    fontWeight: '600',
-    color: colors.muted,
-    textTransform: 'uppercase',
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  flex: { flex: 1 },
-  label: { fontSize: 16, fontWeight: '600', color: colors.text },
-  help: { marginTop: spacing.xs, fontSize: 13, lineHeight: 19, color: colors.muted },
-  error: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.danger },
-  options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
-  option: {
-    minWidth: 52,
-    alignItems: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: spacing.md,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.background,
-  },
-  optionActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  optionText: { fontSize: 15, color: colors.text },
-  optionTextActive: { color: colors.onPrimary, fontWeight: '600' },
-  time: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.lg,
-    marginTop: spacing.md,
-  },
-  step: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.background,
-  },
-  stepText: { fontSize: 22, color: colors.text },
-  timeText: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: colors.text,
-    minWidth: 80,
-    textAlign: 'center',
-  },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
+    heading: {
+      marginTop: spacing.lg,
+      paddingBottom: spacing.sm,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.text,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+      color: colors.muted,
+    },
+    card: {
+      paddingVertical: spacing.md,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    row: { flexDirection: 'row', alignItems: 'center' },
+    flex: { flex: 1 },
+    label: { fontSize: 16, color: colors.text },
+    help: { marginTop: spacing.xs, fontSize: 13, lineHeight: 19, color: colors.muted },
+    error: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.danger },
+    options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
+    option: {
+      minWidth: 52,
+      alignItems: 'center',
+      paddingVertical: 7,
+      paddingHorizontal: spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.pill,
+    },
+    optionActive: { backgroundColor: colors.text, borderColor: colors.text },
+    optionText: { fontSize: 15, color: colors.text },
+    optionTextActive: { color: colors.background, fontWeight: '600' },
+    time: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.lg,
+      marginTop: spacing.md,
+    },
+    step: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    stepText: { fontSize: 22, color: colors.text },
+    timeText: {
+      fontFamily: readingFont,
+      fontSize: 28,
+      color: colors.text,
+      minWidth: 90,
+      textAlign: 'center',
+    },
+  });

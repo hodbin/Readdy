@@ -1,0 +1,146 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import { Platform, useColorScheme } from 'react-native';
+
+import { useDb } from '@/db/DbProvider';
+import { getSetting, setSetting } from '@/db/settings';
+
+/**
+ * The look is an e-reader's: a paper page, ink text, hairlines, no decoration.
+ * Ink is also the accent (buttons, links); colour appears only where it
+ * carries meaning: right and wrong, and the words the user has saved. Every
+ * colour the app draws comes from here, once for light and once for dark.
+ */
+const light = {
+  background: '#F8F4EA',
+  surface: '#FCFAF4',
+  /** Slightly sunk areas inside a surface: inputs, answer options. */
+  inset: '#F2EDE1',
+  text: '#1F1E1C',
+  muted: '#777168',
+  border: '#DDD6C7',
+  primary: '#1F1E1C',
+  onPrimary: '#F8F4EA',
+  /** The word being selected in the reader; pressed states. */
+  selected: '#D9D2C2',
+  selectedCard: '#EFEADD',
+  /** Highlight behind a saved word, and its text colour in the reader. */
+  saved: '#EFE1B0',
+  savedText: '#7A4E12',
+  danger: '#8C2F23',
+  dangerTint: '#F4E6E1',
+  success: '#2E5A3C',
+  successTint: '#E6EEE4',
+  warning: '#7A4E12',
+  badge: '#EDE6D6',
+  badgeText: '#5F5A51',
+  backdrop: 'rgba(31, 30, 28, 0.45)',
+};
+
+export type Palette = typeof light;
+
+const dark: Palette = {
+  background: '#131312',
+  surface: '#1B1A18',
+  inset: '#201F1C',
+  text: '#D9D5CB',
+  muted: '#8E897F',
+  border: '#33312C',
+  primary: '#D9D5CB',
+  onPrimary: '#131312',
+  selected: '#45423A',
+  selectedCard: '#24231F',
+  saved: '#4F431C',
+  savedText: '#E2C77E',
+  danger: '#DE8C7E',
+  dangerTint: '#33211D',
+  success: '#93C4A1',
+  successTint: '#1E2B22',
+  warning: '#E2C77E',
+  badge: '#2B2A25',
+  badgeText: '#A9A498',
+  backdrop: 'rgba(0, 0, 0, 0.6)',
+};
+
+export const palettes = { light, dark };
+
+export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
+
+export const radius = { sm: 6, md: 8, lg: 12, pill: 999 };
+
+/** Reading text and titles are set in a serif face, like a book; controls are sans-serif. */
+export const readingFont = Platform.select({
+  android: 'serif',
+  ios: 'Georgia',
+  default: 'Georgia, "Times New Roman", serif',
+});
+
+export type ThemePreference = 'system' | 'light' | 'dark';
+export const THEME_PREFERENCES: ThemePreference[] = ['system', 'light', 'dark'];
+const THEME_KEY = 'theme';
+
+interface Theme {
+  colors: Palette;
+  dark: boolean;
+  preference: ThemePreference;
+  setPreference: (preference: ThemePreference) => void;
+}
+
+const ThemeContext = createContext<Theme>({
+  colors: light,
+  dark: false,
+  preference: 'system',
+  setPreference: () => {},
+});
+
+/** Chooses light or dark from the saved preference, or from the phone when it says "system". */
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const db = useDb();
+  const system = useColorScheme();
+  const [preference, setStored] = useState<ThemePreference>('system');
+
+  useEffect(() => {
+    getSetting(db, THEME_KEY)
+      .then((value) => {
+        if (value === 'light' || value === 'dark') setStored(value);
+      })
+      .catch(() => {});
+  }, [db]);
+
+  const setPreference = useCallback(
+    (next: ThemePreference) => {
+      setStored(next);
+      setSetting(db, THEME_KEY, next).catch(() => {});
+    },
+    [db],
+  );
+
+  const theme = useMemo(() => {
+    const isDark = preference === 'system' ? system === 'dark' : preference === 'dark';
+    return { colors: isDark ? dark : light, dark: isDark, preference, setPreference };
+  }, [preference, system, setPreference]);
+
+  return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
+}
+
+export function useTheme(): Theme {
+  return useContext(ThemeContext);
+}
+
+/**
+ * The current colours and a component's styles built from them.
+ *
+ * @param make a module-level function, so the styles are rebuilt only when the theme changes
+ */
+export function useThemed<T>(make: (colors: Palette) => T): { colors: Palette; styles: T } {
+  const { colors } = useTheme();
+  const styles = useMemo(() => make(colors), [make, colors]);
+  return { colors, styles };
+}

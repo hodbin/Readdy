@@ -4,20 +4,22 @@ import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 
-import { colors } from '@/components/theme';
+import { readingFont, ThemeProvider, useTheme } from '@/components/theme';
 import { DbProvider } from '@/db/DbProvider';
 import { useAutoUpdate } from '@/updates/useAutoUpdate';
 
-export default function RootLayout() {
+function Screens() {
+  const { colors, dark } = useTheme();
   const { t } = useTranslation();
-  useAutoUpdate();
   return (
-    <DbProvider>
-      <StatusBar style="dark" />
+    <>
+      <StatusBar style={dark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
+          headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },
+          headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
         }}
       >
@@ -27,6 +29,17 @@ export default function RootLayout() {
         <Stack.Screen name="backup" options={{ title: t('backup.title') }} />
         <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
       </Stack>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  useAutoUpdate();
+  return (
+    <DbProvider>
+      <ThemeProvider>
+        <Screens />
+      </ThemeProvider>
     </DbProvider>
   );
 }

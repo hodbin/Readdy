@@ -177,7 +177,14 @@
     "reminderHelp": "Seçtiğin saatte bildirim gelir. O gün kartlarını bitirdiysen gelmez.",
     "reminderDenied": "Bildirim izni verilmedi. Telefonun Ayarlar > Uygulamalar > Readdy > Bildirimler bölümünden açabilirsin.",
     "earlier": "Daha erken",
-    "later": "Daha geç"
+    "later": "Daha geç",
+    "appearance": "Görünüm",
+    "theme": "Tema",
+    "themes": {
+      "system": "Telefonla aynı",
+      "light": "Açık",
+      "dark": "Koyu"
+    }
   },
   "reminder": {
     "title": "Tekrar zamanı",

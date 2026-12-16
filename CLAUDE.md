@@ -65,7 +65,7 @@ src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
 src/device/      thin wrappers around native modules: speech, haptics, reminders
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
-src/components/  shared UI
+src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
 content/texts/   in-app texts as JSON (status, level, sentences)
 docs/checklists/ step-by-step lists for first-time tasks
 ```
@@ -121,6 +121,21 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Backup is a versioned JSON file (`BACKUP_FORMAT` in `src/backup/backupFile.ts`).
   Restoring merges: it never deletes or overwrites existing entries. Bump the
   format number when the file shape changes and keep reading older formats.
+
+### Look and feel
+
+- The look is deliberately plain, like an e-reader ("Kindle feel", agreed
+  2026-12-16): paper background, ink text, ink as the only accent, flat
+  surfaces separated by hairlines, serif (`readingFont`) for English text and
+  titles. Colour appears only where it carries meaning: right / wrong, saved
+  words, destructive actions. No decoration, gradients or shadows.
+- Colours come from `src/components/theme.tsx` (`light` and `dark` palettes);
+  never hard-code a colour in a screen. Each file declares
+  `const makeStyles = (colors: Palette) => StyleSheet.create({...})` and calls
+  `useThemed(makeStyles)` in the component.
+- The theme follows the phone by default; the user can force light or dark in
+  settings (stored under the `theme` settings key).
+- Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
 
 ### Content
 

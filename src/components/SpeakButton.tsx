@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { speakEnglish } from '@/device/speech';
 
-import { colors } from './theme';
+import { useThemed, type Palette } from './theme';
 
 interface Props {
   /** The English text to read aloud. */
@@ -13,6 +14,7 @@ interface Props {
 
 /** A small button that reads a word or sentence aloud. */
 export function SpeakButton({ text, style }: Props) {
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   return (
     <Pressable
@@ -22,19 +24,20 @@ export function SpeakButton({ text, style }: Props) {
       accessibilityRole="button"
       accessibilityLabel={t('common.listen')}
     >
-      <Text style={styles.glyph}>🔊</Text>
+      <Ionicons name="volume-medium-outline" size={20} color={colors.muted} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.selectedCard,
-  },
-  glyph: { fontSize: 16 },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    button: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
+    },
+  });

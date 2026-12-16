@@ -13,7 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SpeakButton } from '@/components/SpeakButton';
-import { colors, spacing } from '@/components/theme';
+import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
@@ -60,6 +60,7 @@ interface Drag {
 }
 
 export default function ReaderScreen() {
+  const { styles } = useThemed(makeStyles);
   // `entry` is the id of a saved word to scroll to and select on opening.
   const { id, entry: entryParam } = useLocalSearchParams<{ id: string; entry?: string }>();
   const { t } = useTranslation();
@@ -562,62 +563,79 @@ export default function ReaderScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  muted: { color: colors.muted },
-  scroll: { flexGrow: 1 },
-  headerButtons: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: spacing.md,
-    paddingHorizontal: spacing.sm,
-  },
-  headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
-  headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
-  readButton: {
-    marginHorizontal: spacing.lg,
-    marginBottom: spacing.lg,
-    alignItems: 'center',
-    paddingVertical: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  readButtonDone: { borderColor: colors.success, backgroundColor: colors.successTint },
-  readButtonText: { fontSize: 16, color: colors.text },
-  readButtonTextDone: { color: colors.success, fontWeight: '600' },
-  content: { flexGrow: 1, padding: spacing.lg, paddingBottom: spacing.lg },
-  level: { fontSize: 13, fontWeight: '700', color: colors.muted, textTransform: 'uppercase' },
-  titleBlock: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: spacing.xs,
-    marginBottom: spacing.md,
-  },
-  titleChunk: { fontSize: 26, lineHeight: 34, fontWeight: '700', color: colors.text },
-  paragraph: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md },
-  chunk: { fontSize: 19, lineHeight: 32, color: colors.text },
-  picked: { backgroundColor: colors.selected },
-  saved: { color: colors.savedText, fontWeight: '700' },
-  bar: {
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingHorizontal: spacing.md,
-    paddingTop: spacing.md,
-  },
-  barWordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  barWordText: { flex: 1 },
-  barWord: { fontSize: 20, fontWeight: '700', color: colors.text },
-  barHint: { fontSize: 14, color: colors.muted, marginTop: 2 },
-  notice: { fontSize: 15, fontWeight: '600', color: colors.text, marginTop: 2 },
-  barButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
-  button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 10 },
-  buttonPrimary: { backgroundColor: colors.primary },
-  buttonDanger: { backgroundColor: colors.danger },
-  buttonPrimaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-  buttonSecondary: { borderWidth: 1, borderColor: colors.border },
-  buttonSecondaryText: { color: colors.text, fontSize: 16 },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+    muted: { color: colors.muted },
+    scroll: { flexGrow: 1 },
+    headerButtons: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: spacing.md,
+      paddingHorizontal: spacing.sm,
+    },
+    headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
+    headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
+    readButton: {
+      marginHorizontal: spacing.lg,
+      marginBottom: spacing.lg,
+      alignItems: 'center',
+      paddingVertical: 13,
+      borderRadius: radius.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    readButtonDone: { borderColor: colors.text },
+    readButtonText: { fontSize: 15, color: colors.text },
+    readButtonTextDone: { color: colors.text, fontWeight: '600' },
+    content: {
+      flexGrow: 1,
+      paddingHorizontal: spacing.lg + 4,
+      paddingTop: spacing.md,
+      paddingBottom: spacing.lg,
+    },
+    level: {
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      color: colors.muted,
+      textTransform: 'uppercase',
+    },
+    titleBlock: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      marginTop: spacing.sm,
+      marginBottom: spacing.lg,
+    },
+    titleChunk: {
+      fontFamily: readingFont,
+      fontSize: 28,
+      lineHeight: 38,
+      fontWeight: '700',
+      color: colors.text,
+    },
+    paragraph: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md + 2 },
+    chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
+    picked: { backgroundColor: colors.selected },
+    saved: { color: colors.savedText, textDecorationLine: 'underline' },
+    bar: {
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+      backgroundColor: colors.background,
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.md,
+    },
+    barWordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    barWordText: { flex: 1 },
+    barWord: { fontFamily: readingFont, fontSize: 21, fontWeight: '700', color: colors.text },
+    barHint: { fontSize: 13, color: colors.muted, marginTop: 2 },
+    notice: { fontSize: 15, fontWeight: '600', color: colors.text, marginTop: 2 },
+    barButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
+    button: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.md },
+    buttonPrimary: { backgroundColor: colors.primary },
+    buttonDanger: { backgroundColor: colors.danger },
+    buttonPrimaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+    buttonSecondary: { borderWidth: 1, borderColor: colors.border },
+    buttonSecondaryText: { color: colors.text, fontSize: 16 },
+  });

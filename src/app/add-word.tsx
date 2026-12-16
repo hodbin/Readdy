@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 
-import { colors, spacing } from '@/components/theme';
+import { spacing, useThemed, type Palette, radius } from '@/components/theme';
 import { ALL_TEXTS, isVisible, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
@@ -24,6 +24,7 @@ const TEXT_TITLES = ALL_TEXTS.filter((text) => isVisible(text, SHOW_DRAFTS)).map
 
 /** Manual entry for words from the user's own printed book. */
 export default function AddWordScreen() {
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const router = useRouter();
   const db = useDb();
@@ -169,40 +170,45 @@ export default function AddWordScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.md },
-  label: { fontSize: 14, fontWeight: '600', color: colors.text, marginTop: spacing.md },
-  input: {
-    marginTop: spacing.xs,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-    color: colors.text,
-  },
-  suggestions: {
-    marginTop: spacing.xs,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
-  suggestion: { paddingHorizontal: 12, paddingVertical: 10 },
-  suggestionText: { fontSize: 15, color: colors.text },
-  multiline: { minHeight: 96, textAlignVertical: 'top' },
-  error: { marginTop: spacing.md, color: colors.danger, fontSize: 14, lineHeight: 20 },
-  button: {
-    marginTop: spacing.lg,
-    backgroundColor: colors.primary,
-    borderRadius: 10,
-    alignItems: 'center',
-    paddingVertical: 14,
-  },
-  buttonDisabled: { opacity: 0.6 },
-  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { padding: spacing.lg },
+    label: {
+      marginTop: spacing.lg,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+      color: colors.muted,
+    },
+    input: {
+      marginTop: spacing.sm,
+      backgroundColor: colors.inset,
+      borderRadius: radius.md,
+      paddingHorizontal: 12,
+      paddingVertical: 11,
+      fontSize: 16,
+      color: colors.text,
+    },
+    suggestions: {
+      marginTop: spacing.xs,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
+      borderRadius: radius.md,
+      overflow: 'hidden',
+    },
+    suggestion: { paddingHorizontal: 12, paddingVertical: 10 },
+    suggestionText: { fontSize: 15, color: colors.text },
+    multiline: { minHeight: 96, textAlignVertical: 'top' },
+    error: { marginTop: spacing.md, color: colors.danger, fontSize: 14, lineHeight: 20 },
+    button: {
+      marginTop: spacing.xl,
+      backgroundColor: colors.primary,
+      borderRadius: radius.md,
+      alignItems: 'center',
+      paddingVertical: 14,
+    },
+    buttonDisabled: { opacity: 0.6 },
+    buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+  });

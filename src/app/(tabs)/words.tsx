@@ -14,7 +14,7 @@ import {
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
-import { colors, spacing } from '@/components/theme';
+import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
@@ -37,6 +37,7 @@ function sourceName(word: SavedWord, manualLabel: string): string {
 }
 
 export default function WordsScreen() {
+  const { colors, styles } = useThemed(makeStyles);
   const { t, i18n } = useTranslation();
   const db = useDb();
   const router = useRouter();
@@ -376,90 +377,95 @@ export default function WordsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  search: {
-    flexShrink: 0,
-    marginHorizontal: spacing.md,
-    marginTop: spacing.sm,
-    marginBottom: spacing.xs,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    fontSize: 16,
-    color: colors.text,
-  },
-  // flexShrink 0: otherwise the row is squeezed when the selection bar appears.
-  filters: {
-    flexGrow: 0,
-    flexShrink: 0,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  filtersContent: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: spacing.sm },
-  chip: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    borderRadius: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { fontSize: 14, color: colors.text },
-  chipTextActive: { color: colors.onPrimary, fontWeight: '600' },
-  listView: { flex: 1 },
-  list: { padding: spacing.md, paddingBottom: 96 },
-  total: { fontSize: 13, color: colors.muted, marginBottom: spacing.sm },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  cardSelected: { borderColor: colors.primary, backgroundColor: colors.selectedCard },
-  selectionBar: {
-    flexShrink: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  selectionCount: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
-  selectionAction: { fontSize: 15, fontWeight: '600', color: colors.primary },
-  deleteButton: { backgroundColor: colors.danger },
-  off: { opacity: 0.5 },
-  cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-  word: { flex: 1, fontSize: 18, fontWeight: '700', color: colors.text },
-  delete: { fontSize: 14, color: colors.danger },
-  sentence: { marginTop: spacing.xs, fontSize: 16, lineHeight: 24, color: colors.text },
-  note: { marginTop: spacing.xs, fontSize: 15, color: colors.primary },
-  meta: { marginTop: spacing.sm, fontSize: 12, color: colors.muted },
-  empty: {
-    textAlign: 'center',
-    color: colors.muted,
-    marginTop: spacing.lg,
-    lineHeight: 22,
-    paddingHorizontal: spacing.md,
-  },
-  addButton: {
-    position: 'absolute',
-    right: spacing.md,
-    bottom: spacing.md,
-    backgroundColor: colors.primary,
-    borderRadius: 24,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 12,
-    elevation: 3,
-  },
-  addButtonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1 },
+    search: {
+      flexShrink: 0,
+      marginHorizontal: spacing.lg,
+      marginTop: spacing.sm,
+      marginBottom: spacing.xs,
+      backgroundColor: colors.inset,
+      borderRadius: radius.md,
+      paddingHorizontal: 12,
+      paddingVertical: 9,
+      fontSize: 15,
+      color: colors.text,
+    },
+    // flexShrink 0: otherwise the row is squeezed when the selection bar appears.
+    filters: {
+      flexGrow: 0,
+      flexShrink: 0,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    filtersContent: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: spacing.sm },
+    chip: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.pill,
+      paddingHorizontal: 12,
+      paddingVertical: 5,
+    },
+    chipActive: { backgroundColor: colors.text, borderColor: colors.text },
+    chipText: { fontSize: 13, color: colors.text },
+    chipTextActive: { color: colors.background, fontWeight: '600' },
+    listView: { flex: 1 },
+    list: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: 96 },
+    total: { fontSize: 12, color: colors.muted, marginTop: spacing.xs },
+    card: {
+      paddingVertical: spacing.md,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    cardSelected: {
+      backgroundColor: colors.selectedCard,
+      marginHorizontal: -spacing.lg,
+      paddingHorizontal: spacing.lg,
+    },
+    selectionBar: {
+      flexShrink: 0,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: 10,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+      backgroundColor: colors.selectedCard,
+    },
+    selectionCount: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
+    selectionAction: { fontSize: 14, color: colors.text, textDecorationLine: 'underline' },
+    deleteButton: { backgroundColor: colors.danger },
+    off: { opacity: 0.5 },
+    cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
+    word: { flex: 1, fontFamily: readingFont, fontSize: 19, fontWeight: '700', color: colors.text },
+    delete: { fontSize: 13, color: colors.muted, textDecorationLine: 'underline' },
+    sentence: {
+      marginTop: spacing.xs,
+      fontFamily: readingFont,
+      fontSize: 16,
+      lineHeight: 24,
+      color: colors.text,
+    },
+    note: { marginTop: spacing.xs, fontSize: 15, fontStyle: 'italic', color: colors.text },
+    meta: { marginTop: spacing.sm, fontSize: 12, color: colors.muted },
+    empty: {
+      textAlign: 'center',
+      color: colors.muted,
+      marginTop: spacing.lg,
+      lineHeight: 22,
+      paddingHorizontal: spacing.md,
+    },
+    addButton: {
+      position: 'absolute',
+      right: spacing.lg,
+      bottom: spacing.md,
+      backgroundColor: colors.primary,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: 12,
+      elevation: 2,
+    },
+    addButtonText: { color: colors.onPrimary, fontSize: 15, fontWeight: '600' },
+  });

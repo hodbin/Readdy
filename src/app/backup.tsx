@@ -8,7 +8,7 @@ import { wordsHtml } from '@/backup/html';
 import { fileDate, formatDate, wordRows } from '@/backup/table';
 import { buildXlsx } from '@/backup/xlsx';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { colors, spacing } from '@/components/theme';
+import { spacing, useThemed, type Palette, readingFont } from '@/components/theme';
 import { ALL_TEXTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { listCardsByWord } from '@/db/reviewCards';
@@ -24,6 +24,7 @@ function textTitle(textId: string): string | undefined {
 type Message = { kind: 'ok' | 'error'; text: string };
 
 export default function BackupScreen() {
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
   const [busy, setBusy] = useState(false);
@@ -182,28 +183,29 @@ export default function BackupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: spacing.md, paddingBottom: spacing.lg },
-  heading: {
-    marginTop: spacing.md,
-    marginBottom: spacing.sm,
-    fontSize: 13,
-    fontWeight: '600',
-    color: colors.muted,
-    textTransform: 'uppercase',
-  },
-  option: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  off: { opacity: 0.5 },
-  optionTitle: { fontSize: 17, fontWeight: '600', color: colors.text },
-  optionText: { marginTop: spacing.xs, fontSize: 14, lineHeight: 20, color: colors.muted },
-  status: { marginTop: spacing.md, minHeight: 48, alignItems: 'center' },
-  ok: { color: colors.success, fontSize: 15, textAlign: 'center' },
-  error: { color: colors.danger, fontSize: 15, textAlign: 'center' },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
+    heading: {
+      marginTop: spacing.lg,
+      paddingBottom: spacing.sm,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.text,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+      color: colors.muted,
+    },
+    option: {
+      paddingVertical: spacing.md,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    off: { opacity: 0.5 },
+    optionTitle: { fontFamily: readingFont, fontSize: 19, color: colors.text },
+    optionText: { marginTop: 2, fontSize: 14, lineHeight: 20, color: colors.muted },
+    status: { marginTop: spacing.md, minHeight: 48, alignItems: 'center' },
+    ok: { color: colors.success, fontSize: 15, textAlign: 'center' },
+    error: { color: colors.danger, fontSize: 15, textAlign: 'center' },
+  });

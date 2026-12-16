@@ -1,21 +1,38 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'expo-router';
-import { Text, type ColorValue } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Link, type Href } from 'expo-router';
+import { Pressable, View, type ColorValue } from 'react-native';
 
-import { colors, spacing } from '@/components/theme';
+import { readingFont, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getReviewQueue } from '@/db/reviewCards';
 import { loadReviewSettings } from '@/db/reviewSettings';
 import { syncReminders } from '@/device/reminders';
 import { setDueCount, useDueCount } from '@/review/dueStore';
 
-function TabGlyph({ glyph, color }: { glyph: string; color: ColorValue }) {
-  return <Text style={{ color, fontSize: 18, fontWeight: '700' }}>{glyph}</Text>;
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** An icon in the header that opens another screen. */
+function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: string }) {
+  const { colors } = useTheme();
+  return (
+    <Link href={href} asChild>
+      <Pressable
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        style={{ paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
+      >
+        <Ionicons name={icon} size={22} color={colors.text} />
+      </Pressable>
+    </Link>
+  );
 }
 
 export default function TabsLayout() {
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const db = useDb();
   const dueCount = useDueCount();
@@ -38,53 +55,59 @@ export default function TabsLayout() {
     });
   }, [db, t]);
 
+  const settingsLink = () => (
+    <HeaderLink href="/settings" icon="settings-outline" label={t('words.settings')} />
+  );
+  const tabIcon = (name: IconName) => {
+    const TabIcon = ({ color, size }: { color: ColorValue; size: number }) => (
+      <Ionicons name={name} size={size - 2} color={color as string} />
+    );
+    return TabIcon;
+  };
+
   return (
     <Tabs
       screenListeners={{ focus: refreshDue }}
       screenOptions={{
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
+        headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },
+        headerShadowVisible: false,
+        headerRight: settingsLink,
         sceneStyle: { backgroundColor: colors.background },
-        tabBarActiveTintColor: colors.primary,
+        tabBarStyle: {
+          backgroundColor: colors.background,
+          borderTopColor: colors.border,
+          elevation: 0,
+        },
+        tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.muted,
+        tabBarBadgeStyle: { backgroundColor: colors.text, color: colors.background, fontSize: 11 },
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{
-          title: t('tabs.texts'),
-          tabBarIcon: ({ color }) => <TabGlyph glyph="¶" color={color} />,
-        }}
+        options={{ title: t('tabs.texts'), tabBarIcon: tabIcon('book-outline') }}
       />
       <Tabs.Screen
         name="review"
         options={{
           title: t('tabs.review'),
-          tabBarIcon: ({ color }) => <TabGlyph glyph="↻" color={color} />,
+          tabBarIcon: tabIcon('layers-outline'),
           tabBarBadge: dueCount > 0 ? dueCount : undefined,
-          headerRight: () => (
-            <Link
-              href="/settings"
-              style={{ color: colors.primary, padding: spacing.md, fontSize: 15 }}
-            >
-              {t('words.settings')}
-            </Link>
-          ),
         }}
       />
       <Tabs.Screen
         name="words"
         options={{
           title: t('tabs.words'),
+          tabBarIcon: tabIcon('bookmark-outline'),
           headerRight: () => (
-            <Link
-              href="/backup"
-              style={{ color: colors.primary, padding: spacing.md, fontSize: 15 }}
-            >
-              {t('words.backup')}
-            </Link>
+            <View style={{ flexDirection: 'row' }}>
+              <HeaderLink href="/backup" icon="share-outline" label={t('words.backup')} />
+              {settingsLink()}
+            </View>
           ),
-          tabBarIcon: ({ color }) => <TabGlyph glyph="Aa" color={color} />,
         }}
       />
     </Tabs>

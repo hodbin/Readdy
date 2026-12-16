@@ -14,7 +14,7 @@ import type { SavedWord } from '@/db/savedWords';
 
 import { HighlightedSentence } from './HighlightedSentence';
 import { SpeakButton } from './SpeakButton';
-import { colors, spacing } from './theme';
+import { spacing, useThemed, type Palette, radius, readingFont } from './theme';
 
 interface Props {
   /** The entry to show; the sheet must be remounted (keyed) per entry. */
@@ -39,6 +39,7 @@ export function WordSheet({
   onToggleSuspended,
   onReset,
 }: Props) {
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const [note, setNote] = useState(word.note ?? '');
   const changed = note.trim() !== (word.note ?? '');
@@ -106,47 +107,61 @@ export function WordSheet({
   );
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: 'rgba(31, 35, 40, 0.45)',
-  },
-  sheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: spacing.lg,
-    paddingBottom: spacing.lg + spacing.sm,
-  },
-  wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  flex: { flex: 1 },
-  links: { flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md },
-  link: { color: colors.primary, fontSize: 14 },
-  word: { fontSize: 22, fontWeight: '700', color: colors.text },
-  sentence: { marginTop: spacing.sm, fontSize: 17, lineHeight: 26, color: colors.text },
-  label: { marginTop: spacing.md, fontSize: 14, fontWeight: '600', color: colors.text },
-  input: {
-    marginTop: spacing.xs,
-    minHeight: 64,
-    textAlignVertical: 'top',
-    backgroundColor: colors.background,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-    color: colors.text,
-  },
-  buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
-  button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 10 },
-  primary: { backgroundColor: colors.primary },
-  primaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-  secondary: { borderWidth: 1, borderColor: colors.border },
-  secondaryText: { color: colors.text, fontSize: 16 },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    fill: { flex: 1, justifyContent: 'flex-end' },
+    backdrop: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      backgroundColor: colors.backdrop,
+    },
+    sheet: {
+      backgroundColor: colors.surface,
+      borderTopLeftRadius: radius.lg,
+      borderTopRightRadius: radius.lg,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
+      padding: spacing.lg,
+      paddingBottom: spacing.lg + spacing.sm,
+    },
+    wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    flex: { flex: 1 },
+    links: { flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md },
+    link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
+    word: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },
+    sentence: {
+      marginTop: spacing.sm,
+      fontFamily: readingFont,
+      fontSize: 17,
+      lineHeight: 26,
+      color: colors.text,
+    },
+    label: {
+      marginTop: spacing.lg,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+      color: colors.muted,
+    },
+    input: {
+      marginTop: spacing.sm,
+      minHeight: 64,
+      textAlignVertical: 'top',
+      backgroundColor: colors.inset,
+      borderRadius: radius.md,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      fontSize: 16,
+      color: colors.text,
+    },
+    buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
+    button: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.md },
+    primary: { backgroundColor: colors.primary },
+    primaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+    secondary: { borderWidth: 1, borderColor: colors.border },
+    secondaryText: { color: colors.text, fontSize: 16 },
+  });

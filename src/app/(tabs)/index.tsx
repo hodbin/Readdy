@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing } from '@/components/theme';
+import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { wordCount } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
@@ -11,6 +11,7 @@ import { countWordsByText } from '@/db/savedWords';
 import { listReadTextIds } from '@/db/textProgress';
 
 export default function TextsScreen() {
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
   const [savedCounts, setSavedCounts] = useState<Record<string, number>>({});
@@ -72,37 +73,39 @@ export default function TextsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  list: { padding: spacing.md },
-  section: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.muted,
-    textTransform: 'uppercase',
-    marginTop: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { flex: 1, fontSize: 17, fontWeight: '600', color: colors.text },
-  badge: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: colors.badgeText,
-    backgroundColor: colors.badge,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    borderRadius: 8,
-    overflow: 'hidden',
-  },
-  read: { color: colors.success, fontWeight: '600' },
-  meta: { marginTop: spacing.xs, fontSize: 14, color: colors.muted },
-  empty: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
+    section: {
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      color: colors.muted,
+      textTransform: 'uppercase',
+      marginTop: spacing.lg,
+      paddingBottom: spacing.sm,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.text,
+    },
+    card: {
+      paddingVertical: spacing.md,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    title: { flex: 1, fontFamily: readingFont, fontSize: 19, lineHeight: 26, color: colors.text },
+    badge: {
+      fontSize: 11,
+      letterSpacing: 0.5,
+      color: colors.badgeText,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.badgeText,
+      paddingHorizontal: 6,
+      paddingVertical: 1,
+      borderRadius: radius.sm,
+      textTransform: 'uppercase',
+    },
+    read: { color: colors.text },
+    meta: { marginTop: 2, fontSize: 13, color: colors.muted },
+    empty: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
+  });

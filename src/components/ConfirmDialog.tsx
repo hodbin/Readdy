@@ -1,6 +1,6 @@
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing } from './theme';
+import { radius, readingFont, spacing, useThemed, type Palette } from './theme';
 
 interface Props {
   visible: boolean;
@@ -25,6 +25,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: Props) {
+  const { styles } = useThemed(makeStyles);
   return (
     <Modal
       visible={visible}
@@ -55,28 +56,31 @@ export function ConfirmDialog({
   );
 }
 
-const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(31, 35, 40, 0.45)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
-  },
-  card: {
-    width: '100%',
-    maxWidth: 360,
-    backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: spacing.lg,
-  },
-  title: { fontSize: 18, fontWeight: '700', color: colors.text },
-  message: { marginTop: spacing.sm, fontSize: 15, lineHeight: 22, color: colors.muted },
-  buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg },
-  button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 10 },
-  cancel: { borderWidth: 1, borderColor: colors.border },
-  cancelText: { fontSize: 16, color: colors.text },
-  confirm: { backgroundColor: colors.primary },
-  destructive: { backgroundColor: colors.danger },
-  confirmText: { fontSize: 16, fontWeight: '600', color: colors.onPrimary },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    backdrop: {
+      flex: 1,
+      backgroundColor: colors.backdrop,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: spacing.lg,
+    },
+    card: {
+      width: '100%',
+      maxWidth: 360,
+      backgroundColor: colors.surface,
+      borderRadius: radius.lg,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
+      padding: spacing.lg,
+    },
+    title: { fontFamily: readingFont, fontSize: 20, color: colors.text },
+    message: { marginTop: spacing.sm, fontSize: 15, lineHeight: 22, color: colors.muted },
+    buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg },
+    button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: radius.md },
+    cancel: { borderWidth: 1, borderColor: colors.border },
+    cancelText: { fontSize: 16, color: colors.text },
+    confirm: { backgroundColor: colors.primary },
+    destructive: { backgroundColor: colors.danger },
+    confirmText: { fontSize: 16, fontWeight: '600', color: colors.onPrimary },
+  });

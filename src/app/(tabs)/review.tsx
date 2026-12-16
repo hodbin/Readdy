@@ -14,7 +14,7 @@ import {
 
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { SpeakButton } from '@/components/SpeakButton';
-import { colors, spacing } from '@/components/theme';
+import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
@@ -111,6 +111,7 @@ interface Result {
 }
 
 export default function ReviewScreen() {
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
   const scheduler = useMemo(() => createScheduler(), []);
@@ -421,6 +422,15 @@ export default function ReviewScreen() {
         )}
       </View>
 
+      <View style={styles.track}>
+        <View
+          style={[
+            styles.fill,
+            { width: `${Math.round((answered / (answered + queue.length)) * 100)}%` },
+          ]}
+        />
+      </View>
+
       <ScrollView contentContainerStyle={styles.cardArea} keyboardShouldPersistTaps="handled">
         <View style={styles.card}>
           <Text style={styles.prompt}>
@@ -614,132 +624,160 @@ export default function ReviewScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, padding: spacing.md },
-  top: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: spacing.sm },
-  remaining: { color: colors.muted, fontSize: 13 },
-  link: { color: colors.primary, fontSize: 14 },
-  cardArea: { flexGrow: 1, justifyContent: 'center' },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 16,
-    padding: spacing.lg,
-  },
-  prompt: { color: colors.muted, fontSize: 14, marginBottom: spacing.md },
-  sentence: { fontSize: 21, lineHeight: 32, color: colors.text },
-  hint: { marginTop: spacing.md, fontSize: 17, color: colors.primary },
-  input: {
-    marginTop: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 12,
-    fontSize: 18,
-    color: colors.text,
-    backgroundColor: colors.background,
-  },
-  choices: { marginTop: spacing.md, gap: spacing.sm },
-  choice: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 12,
-    backgroundColor: colors.background,
-  },
-  choiceRight: { borderColor: colors.success, backgroundColor: colors.successTint },
-  choiceWrong: { borderColor: colors.danger },
-  choiceLabel: { fontSize: 16, color: colors.text },
-  answer: {
-    marginTop: spacing.lg,
-    paddingTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  close: { color: colors.badgeText, fontSize: 15, fontWeight: '600', marginBottom: spacing.xs },
-  right: { color: colors.success, fontSize: 15, fontWeight: '600', marginBottom: spacing.xs },
-  wrong: { color: colors.danger, fontSize: 15, fontWeight: '600', marginBottom: spacing.xs },
-  answerWord: { fontSize: 20, fontWeight: '700', color: colors.text },
-  answerNote: { marginTop: spacing.xs, fontSize: 18, color: colors.primary },
-  sentenceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  noteLink: { marginTop: spacing.md, alignSelf: 'flex-start' },
-  source: { marginTop: spacing.md, fontSize: 12, color: colors.muted },
-  row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
-  flex: { flex: 1 },
-  flex2: { flex: 2 },
-  primary: {
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    paddingVertical: 16,
-    paddingHorizontal: spacing.lg,
-    alignItems: 'center',
-    marginTop: spacing.md,
-  },
-  primaryLabel: { color: colors.onPrimary, fontSize: 17, fontWeight: '600' },
-  secondary: {
-    borderColor: colors.border,
-    borderWidth: 1,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    paddingVertical: 16,
-    alignItems: 'center',
-    marginTop: spacing.md,
-  },
-  secondaryLabel: { color: colors.text, fontSize: 16, fontWeight: '600' },
-  override: { alignItems: 'center', paddingTop: spacing.md },
-  gradeHelp: { marginTop: spacing.md, color: colors.muted, fontSize: 13, textAlign: 'center' },
-  grade: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  gradeAgain: { borderColor: colors.danger },
-  gradeLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
-  gradeAgainLabel: { color: colors.danger },
-  gradeInterval: { marginTop: 2, fontSize: 12, color: colors.muted },
-  off: { opacity: 0.5 },
-  done: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
-  stats: { marginTop: spacing.md, fontSize: 15, fontWeight: '600', color: colors.success },
-  scopes: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: spacing.sm,
-    marginTop: spacing.md,
-  },
-  scope: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  scopeActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  scopeText: { fontSize: 13, color: colors.text },
-  scopeTextActive: { color: colors.onPrimary, fontWeight: '600' },
-  doneTitle: { fontSize: 22, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  doneText: {
-    marginTop: spacing.sm,
-    fontSize: 15,
-    lineHeight: 22,
-    color: colors.muted,
-    textAlign: 'center',
-  },
-  practiceNote: {
-    marginTop: spacing.sm,
-    fontSize: 13,
-    lineHeight: 19,
-    color: colors.muted,
-    textAlign: 'center',
-  },
-  centerText: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
-});
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: {
+      flex: 1,
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.sm,
+      paddingBottom: spacing.md,
+    },
+    top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+    remaining: { color: colors.muted, fontSize: 12, letterSpacing: 0.5 },
+    link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
+    cardArea: { flexGrow: 1, justifyContent: 'center' },
+    card: { paddingVertical: spacing.lg },
+    prompt: {
+      marginBottom: spacing.md,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+      color: colors.muted,
+    },
+    sentence: { fontFamily: readingFont, fontSize: 23, lineHeight: 35, color: colors.text },
+    hint: { marginTop: spacing.md, fontSize: 17, fontStyle: 'italic', color: colors.muted },
+    input: {
+      marginTop: spacing.lg,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.text,
+      paddingHorizontal: 2,
+      paddingVertical: 10,
+      fontFamily: readingFont,
+      fontSize: 21,
+      color: colors.text,
+    },
+    choices: { marginTop: spacing.lg, gap: spacing.sm },
+    choice: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 13,
+    },
+    choiceRight: { borderColor: colors.success, backgroundColor: colors.successTint },
+    choiceWrong: { borderColor: colors.danger, backgroundColor: colors.dangerTint },
+    choiceLabel: { fontSize: 16, color: colors.text },
+    answer: {
+      marginTop: spacing.lg,
+      paddingTop: spacing.md,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    close: {
+      color: colors.warning,
+      fontSize: 13,
+      fontWeight: '600',
+      letterSpacing: 0.5,
+      marginBottom: spacing.xs,
+    },
+    right: {
+      color: colors.success,
+      fontSize: 13,
+      fontWeight: '600',
+      letterSpacing: 0.5,
+      marginBottom: spacing.xs,
+    },
+    wrong: {
+      color: colors.danger,
+      fontSize: 13,
+      fontWeight: '600',
+      letterSpacing: 0.5,
+      marginBottom: spacing.xs,
+    },
+    answerWord: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },
+    answerNote: { marginTop: spacing.xs, fontSize: 17, fontStyle: 'italic', color: colors.text },
+    sentenceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+    wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    noteLink: { marginTop: spacing.md, alignSelf: 'flex-start' },
+    source: { marginTop: spacing.md, fontSize: 12, color: colors.muted },
+    row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
+    flex: { flex: 1 },
+    flex2: { flex: 2 },
+    primary: {
+      backgroundColor: colors.primary,
+      borderRadius: radius.md,
+      paddingVertical: 15,
+      paddingHorizontal: spacing.lg,
+      alignItems: 'center',
+      marginTop: spacing.md,
+    },
+    primaryLabel: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
+    secondary: {
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.md,
+      paddingVertical: 15,
+      alignItems: 'center',
+      marginTop: spacing.md,
+    },
+    secondaryLabel: { color: colors.text, fontSize: 16 },
+    override: { alignItems: 'center', paddingTop: spacing.md },
+    gradeHelp: {
+      marginTop: spacing.md,
+      color: colors.muted,
+      fontSize: 12,
+      letterSpacing: 0.5,
+      textAlign: 'center',
+    },
+    grade: {
+      flex: 1,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.md,
+      paddingVertical: 12,
+      alignItems: 'center',
+    },
+    gradeAgain: { borderColor: colors.danger },
+    gradeLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
+    gradeAgainLabel: { color: colors.danger },
+    gradeInterval: { marginTop: 2, fontSize: 12, color: colors.muted },
+    off: { opacity: 0.5 },
+    done: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+    stats: { marginTop: spacing.md, fontSize: 14, color: colors.text },
+    scopes: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      gap: spacing.sm,
+      marginTop: spacing.md,
+    },
+    scope: {
+      paddingVertical: 5,
+      paddingHorizontal: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.pill,
+    },
+    scopeActive: { backgroundColor: colors.text, borderColor: colors.text },
+    scopeText: { fontSize: 13, color: colors.text },
+    scopeTextActive: { color: colors.background, fontWeight: '600' },
+    doneTitle: { fontFamily: readingFont, fontSize: 26, color: colors.text, textAlign: 'center' },
+    doneText: {
+      marginTop: spacing.sm,
+      fontSize: 15,
+      lineHeight: 22,
+      color: colors.muted,
+      textAlign: 'center',
+    },
+    practiceNote: {
+      marginTop: spacing.sm,
+      fontSize: 13,
+      lineHeight: 19,
+      color: colors.muted,
+      textAlign: 'center',
+    },
+    centerText: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
+    track: { height: 2, backgroundColor: colors.border, marginTop: spacing.sm },
+    fill: { height: 2, backgroundColor: colors.text },
+  });
