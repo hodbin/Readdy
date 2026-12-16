@@ -152,6 +152,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`src/reader/settle.ts`, kept in the settings); one and a half times the
   slowest, between 320 and 800 ms, is the longest the page stays hidden. Test
   builds show the measured times at the end of the settings screen.
+- Only the paragraphs near the screen are drawn; the others are empty boxes
+  of the right height (lines times line height). While a changed page is
+  still hidden only what will be seen is drawn, and the rest follows after
+  the fade.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
@@ -192,13 +196,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   words are reported as "not a unit" with each word explained separately. The
   app never invents a translation. The evaluation set must include
   discontinuous phrasal verbs, partial selections and non-units.
-- **Long texts (noted 2026-12-16, for M5):** the reader renders every
-  paragraph of a text at once, which is fine for the short texts so far. For
-  long texts, render only the paragraphs near the screen (a virtualised
-  list); jumping to a saved word and finding the word under a finger then
-  need positions for paragraphs that are not rendered. If a rotation still
-  feels slow before that, place each word at a computed position instead of
-  in per-line rows, so that words are moved rather than recreated.
+- **Long texts (for M5):** the reader measures every word of a text when it
+  is opened, which is fine for the short texts so far; a long text needs the
+  widths measured in portions. If a rotation still feels slow, place each
+  word at a computed position instead of in per-line rows, so that words are
+  moved rather than recreated.
 - **The user's own content:** a word and one sentence from their own book stay
   free with the user's own note. Automatic explanation for those is the only
   run-time model use: paid or quota-limited, behind the proxy server, decided

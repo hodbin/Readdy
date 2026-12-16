@@ -77,10 +77,15 @@ const HOLD_SLOP = 10;
 /** A change has settled when no layout report has come for this long. */
 const SETTLE_QUIET_MS = 400;
 /** The page fades in when no layout report has come for this long. */
-const REVEAL_QUIET_MS = 40;
+const REVEAL_QUIET_MS = 30;
 const FADE_IN_MS = 280;
 /** After a rotation nothing fades out first, so the page comes back faster. */
-const FADE_IN_AFTER_TURN_MS = 200;
+const FADE_IN_AFTER_TURN_MS = 160;
+const PARAGRAPH_GAP = spacing.md + 2;
+/** The drawn paragraphs are looked at again each time the page has scrolled this far. */
+const SCROLL_BAND_PX = 200;
+/** Paragraphs this close to the screen are drawn ahead of time. */
+const DRAW_AHEAD_MIN_PX = 400;
 const timeNow = () => Date.now();
 const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
@@ -139,9 +144,16 @@ export default function ReaderScreen() {
   const paragraphOffsets = useRef<{ x: number; y: number }[]>([]);
   /** Measured boxes of each chunk, per paragraph, relative to its line (or, for the title, its block). */
   const chunkRects = useRef<(Rect | undefined)[][]>([]);
-  /** Top of each line of a paragraph, relative to the paragraph. */
-  const lineTops = useRef<number[][]>([]);
-  const { width: windowWidth } = useWindowDimensions();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  const lineHeight = lineHeightFor(fontSize);
+  /** Font size and screen width: what the lines depend on. */
+  const layoutKey = `${fontSize}:${windowWidth}`;
+  /** The `layoutKey` whose page has been shown; until then the page is being set. */
+  const [settledFor, setSettledFor] = useState('');
+  /** How far the page is scrolled, in steps of SCROLL_BAND_PX. */
+  const [scrollBand, setScrollBand] = useState(0);
+  /** Top of the first paragraph within the page. */
+  const [firstParagraphTop, setFirstParagraphTop] = useState(0);
   // Width of each chunk and the font size it was measured at. Widths are
   // measured once; lines are then worked out here, so turning the phone or
   // changing the font size needs no new measuring before the page is right.
@@ -235,6 +247,40 @@ export default function ReaderScreen() {
   }, [paragraphChunks, chunkWidths, fontSize, pageWidth]);
   const pageSet = lines !== null;
 
+  // Only the paragraphs near the screen are drawn; the others keep their
+  // height (lines times line height) and are filled in when they come close.
+  // A rotation or a new font size then sets a screenful of words, not a text.
+  const drawn = useMemo(() => {
+    if (!lines) return null;
+    // While a changed page is still hidden only what will be seen is drawn,
+    // so that it comes back sooner; the rest follows once it is back.
+    const margin = settledFor === layoutKey ? Math.max(DRAW_AHEAD_MIN_PX, windowHeight / 2) : 0;
+    const from = scrollBand * SCROLL_BAND_PX - margin;
+    const to = (scrollBand + 1) * SCROLL_BAND_PX + windowHeight + margin;
+    let top = firstParagraphTop;
+    return lines.map((blockLines, p) => {
+      if (!blockLines) return true;
+      const bottom = top + blockLines.length * lineHeight;
+      const near = bottom >= from && top <= to;
+      top = bottom + PARAGRAPH_GAP;
+      return near || picked?.paragraph === p;
+    });
+  }, [
+    lines,
+    lineHeight,
+    scrollBand,
+    windowHeight,
+    firstParagraphTop,
+    picked?.paragraph,
+    settledFor,
+    layoutKey,
+  ]);
+  /** For code that runs later than the render it was created in. */
+  const latestLayout = useRef({ lines, lineHeight, layoutKey });
+  useEffect(() => {
+    latestLayout.current = { lines, lineHeight, layoutKey };
+  }, [lines, lineHeight, layoutKey]);
+
   /** Boxes of a block's chunks, relative to the block. */
   const rectsOf = (p: number): (Rect | undefined)[] => {
     const rects = chunkRects.current[p] ?? [];
@@ -242,7 +288,7 @@ export default function ReaderScreen() {
     if (!blockLines) return rects;
     const result: (Rect | undefined)[] = [];
     blockLines.forEach((line, l) => {
-      const top = lineTops.current[p]?.[l] ?? 0;
+      const top = l * lineHeight;
       for (let c = line.start; c < line.end; c++) {
         const rect = rects[c];
         result[c] = rect && { ...rect, y: rect.y + top };
@@ -279,13 +325,18 @@ export default function ReaderScreen() {
   const revealDuration = useRef(FADE_IN_MS);
   const reveal = useCallback(() => {
     revealTimer.current = null;
+    // What is drawn after this, off the screen, is not part of the wait.
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    finishSettle();
     Animated.timing(pageOpacity, {
       toValue: 1,
       duration: revealDuration.current,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
-    }).start();
-  }, [pageOpacity]);
+    }).start(({ finished }) => {
+      if (finished) setSettledFor(latestLayout.current.layoutKey);
+    });
+  }, [pageOpacity, finishSettle]);
   // Turning the phone lays the old lines out at the new width at once, before
   // the new lines are ready: hide the page the moment the turn is reported.
   useEffect(() => {
@@ -372,9 +423,14 @@ export default function ReaderScreen() {
         const chunk = paragraphChunks[p].findIndex(
           (candidate) => candidate.sentence === s && candidate.firstWord >= 0,
         );
-        const rect = rectsOf(p)[chunk];
-        if (offset && rect) {
-          scrollRef.current?.scrollTo({ y: Math.max(offset.y + rect.y - 96, 0), animated: true });
+        // The paragraph may not be drawn yet: its line is enough to know where it is.
+        const layout = latestLayout.current;
+        const line = layout.lines?.[p]?.findIndex((l) => chunk >= l.start && chunk < l.end) ?? -1;
+        if (offset && line >= 0) {
+          scrollRef.current?.scrollTo({
+            y: Math.max(offset.y + line * layout.lineHeight - 96, 0),
+            animated: true,
+          });
         } else if (attempts++ < 15) {
           setTimeout(scroll, 100);
         }
@@ -460,8 +516,9 @@ export default function ReaderScreen() {
     const y = pageY - contentOrigin.current.y;
     for (let p = 0; p < paragraphChunks.length; p++) {
       const offset = paragraphOffsets.current[p];
+      // Boxes of a paragraph that is not drawn are leftovers.
+      if (!offset || drawn?.[p] === false) continue;
       const rects = rectsOf(p);
-      if (!offset || !rects) continue;
       const localX = x - offset.x;
       const localY = y - offset.y;
       const hit = rects.findIndex(
@@ -705,7 +762,16 @@ export default function ReaderScreen() {
           ),
         }}
       />
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll} scrollEnabled={!dragging}>
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={styles.scroll}
+        scrollEnabled={!dragging}
+        scrollEventThrottle={32}
+        onScroll={(event) => {
+          const band = Math.floor(event.nativeEvent.contentOffset.y / SCROLL_BAND_PX);
+          setScrollBand((previous) => (previous === band ? previous : band));
+        }}
+      >
         <Animated.View
           ref={contentRef}
           collapsable={false}
@@ -781,10 +847,21 @@ export default function ReaderScreen() {
             return (
               <View
                 key={p}
-                style={p === 0 ? styles.titleBlock : blockLines ? styles.paragraph : styles.unset}
+                style={
+                  p === 0
+                    ? styles.titleBlock
+                    : blockLines
+                      ? [styles.paragraph, { height: blockLines.length * lineHeight }]
+                      : styles.unset
+                }
                 onLayout={(event) => {
                   const { x, y, width } = event.nativeEvent.layout;
                   paragraphOffsets.current[p] = { x, y };
+                  if (p === 1) {
+                    setFirstParagraphTop((previous) =>
+                      Math.abs(previous - y) < 0.5 ? previous : y,
+                    );
+                  }
                   // Every block is as wide as the page.
                   if (p === 0) {
                     setMeasuredPageWidth((previous) =>
@@ -794,15 +871,9 @@ export default function ReaderScreen() {
                 }}
               >
                 {blockLines
-                  ? blockLines.map((line, l) => (
-                      <View
-                        key={l}
-                        style={styles.line}
-                        onLayout={(event) => {
-                          (lineTops.current[p] ??= [])[l] = event.nativeEvent.layout.y;
-                          noteLayout();
-                        }}
-                      >
+                  ? drawn?.[p] !== false &&
+                    blockLines.map((line, l) => (
+                      <View key={l} style={[styles.line, { height: lineHeight }]}>
                         {chunks
                           .slice(line.start, line.end)
                           .map((_, i) =>
@@ -926,9 +997,9 @@ const makeStyles = (colors: Palette) =>
       fontWeight: '700',
       color: colors.text,
     },
-    paragraph: { marginBottom: spacing.md + 2 },
+    paragraph: { marginBottom: PARAGRAPH_GAP },
     /** A paragraph whose words are still being measured. */
-    unset: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md + 2 },
+    unset: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: PARAGRAPH_GAP },
     line: { flexDirection: 'row' },
     stretch: { flexGrow: 1, marginHorizontal: -SEAM },
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
