@@ -1,8 +1,18 @@
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Stack } from 'expo-router/stack';
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Animated,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -61,6 +71,9 @@ interface Justified {
 }
 const NOT_JUSTIFIED: Justified = { key: '', margins: [] };
 const MAX_JUSTIFY_RETRIES = 2;
+const JUSTIFY_QUIET_MS = 50;
+const JUSTIFY_MAX_WAIT_MS = 300;
+const FADE_IN_MS = 160;
 /** Width of a space in the reading font, as a share of the font size (serif fonts: about a quarter). */
 const SPACE_WIDTH_IN_FONT_SIZES = 0.25;
 const NOTHING_PICKED: ReadonlySet<number> = new Set();
@@ -110,7 +123,22 @@ export default function ReaderScreen() {
   const { width: windowWidth } = useWindowDimensions();
   const layoutKey = `${fontSize}:${windowWidth}`;
   const [justified, setJustified] = useState<Justified>(NOT_JUSTIFIED);
-  const margins = justified.key === layoutKey ? justified.margins : NOT_JUSTIFIED.margins;
+  const pageSet = justified.key === layoutKey;
+  const margins = pageSet ? justified.margins : NOT_JUSTIFIED.margins;
+  // While the lines are being set again (first open, rotation, font size) the
+  // page is hidden, then fades in: the words are never seen jumping about.
+  const [pageOpacity] = useState(() => new Animated.Value(0));
+  useLayoutEffect(() => {
+    if (!pageSet) return;
+    pageOpacity.setValue(0);
+    const fade = Animated.timing(pageOpacity, {
+      toValue: 1,
+      duration: FADE_IN_MS,
+      useNativeDriver: true,
+    });
+    fade.start();
+    return () => fade.stop();
+  }, [pageSet, pageOpacity]);
   const paragraphWidths = useRef<number[]>([]);
   /** What the latest justify run worked with; `tries` counts lines that still overflowed. */
   const justifyState = useRef({
@@ -122,9 +150,11 @@ export default function ReaderScreen() {
   });
   const justifyPending = useRef(new Set<number>());
   const justifyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const justifyFirstEvent = useRef<number | null>(null);
 
   const runJustify = useCallback(() => {
     justifyTimer.current = null;
+    justifyFirstEvent.current = null;
     const state = justifyState.current;
     const pending = [...justifyPending.current];
     justifyPending.current.clear();
@@ -182,7 +212,13 @@ export default function ReaderScreen() {
     (p: number) => {
       if (p === 0) return; // the title is not justified
       justifyPending.current.add(p);
-      justifyTimer.current ??= setTimeout(runJustify, 40);
+      // Layout events arrive in bursts: wait until they stop, so the whole
+      // page is justified in one step, but never longer than JUSTIFY_MAX_WAIT_MS.
+      const now = Date.now();
+      justifyFirstEvent.current ??= now;
+      if (justifyTimer.current) clearTimeout(justifyTimer.current);
+      const left = justifyFirstEvent.current + JUSTIFY_MAX_WAIT_MS - now;
+      justifyTimer.current = setTimeout(runJustify, Math.max(0, Math.min(JUSTIFY_QUIET_MS, left)));
     },
     [runJustify],
   );
@@ -563,12 +599,13 @@ export default function ReaderScreen() {
         }}
       />
       <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll} scrollEnabled={!dragging}>
-        <View
+        <Animated.View
           ref={contentRef}
           collapsable={false}
           style={[
             styles.content,
             {
+              opacity: pageSet ? pageOpacity : 0,
               paddingLeft: spacing.md + insets.left,
               // Each line ends with the space after its last word.
               paddingRight: Math.max(
@@ -598,57 +635,65 @@ export default function ReaderScreen() {
                 const s = chunk.sentence;
                 const pickedHere =
                   picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
+                const gap = margins[p]?.[c] ?? 0;
                 return (
-                  <Text
-                    key={c}
-                    style={
-                      p === 0
-                        ? styles.titleChunk
-                        : [
-                            styles.chunk,
-                            { fontSize, lineHeight: lineHeightFor(fontSize) },
-                            margins[p]?.[c] ? { marginRight: margins[p][c] } : null,
-                          ]
-                    }
-                    onLayout={(event) => {
-                      (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
-                      scheduleJustify(p);
-                    }}
-                  >
-                    {chunk.pieces.map((piece, index) => {
-                      if (piece.wordIndex < 0) {
-                        // Punctuation between two selected words joins the highlight.
-                        return isInsideRun(pickedHere, piece.after) ? (
-                          <Text key={index} style={styles.picked}>
+                  <Fragment key={c}>
+                    <Text
+                      style={
+                        p === 0
+                          ? styles.titleChunk
+                          : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
+                      }
+                      onLayout={(event) => {
+                        (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
+                        scheduleJustify(p);
+                      }}
+                    >
+                      {chunk.pieces.map((piece, index) => {
+                        if (piece.wordIndex < 0) {
+                          // Punctuation between two selected words joins the highlight.
+                          return isInsideRun(pickedHere, piece.after) ? (
+                            <Text key={index} style={styles.picked}>
+                              {piece.text}
+                            </Text>
+                          ) : (
+                            piece.text
+                          );
+                        }
+                        return (
+                          <Text
+                            key={index}
+                            style={[
+                              savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
+                              pickedHere.has(piece.wordIndex) && styles.picked,
+                            ]}
+                          >
                             {piece.text}
                           </Text>
-                        ) : (
-                          piece.text
                         );
-                      }
-                      return (
-                        <Text
-                          key={index}
-                          style={[
-                            savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
-                            pickedHere.has(piece.wordIndex) && styles.picked,
-                          ]}
-                        >
-                          {piece.text}
+                      })}
+                      {c < chunks.length - 1 && (
+                        <Text style={isInsideRun(pickedHere, chunk.endsAfter) && styles.picked}>
+                          {' '}
                         </Text>
-                      );
-                    })}
-                    {c < chunks.length - 1 && (
-                      <Text style={isInsideRun(pickedHere, chunk.endsAfter) && styles.picked}>
-                        {' '}
-                      </Text>
+                      )}
+                    </Text>
+                    {gap > 0 && (
+                      // The extra space of a justified line; part of the
+                      // highlight when the words on both sides are selected.
+                      <View
+                        style={[
+                          { width: gap },
+                          isInsideRun(pickedHere, chunk.endsAfter) && styles.picked,
+                        ]}
+                      />
                     )}
-                  </Text>
+                  </Fragment>
                 );
               })}
             </View>
           ))}
-        </View>
+        </Animated.View>
         <Pressable
           style={[styles.readButton, isRead && styles.readButtonDone]}
           onPress={toggleRead}
