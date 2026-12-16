@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
@@ -8,12 +8,19 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  View,
 } from 'react-native';
 
 import { colors, spacing } from '@/components/theme';
+import { ALL_TEXTS, isVisible, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
-import { saveWord } from '@/db/savedWords';
+import { listSourceLabels, saveWord } from '@/db/savedWords';
 import { findPhrase } from '@/reader/selection';
+import { suggestSources } from '@/words/suggest';
+
+const TEXT_TITLES = ALL_TEXTS.filter((text) => isVisible(text, SHOW_DRAFTS)).map(
+  (text) => text.title,
+);
 
 /** Manual entry for words from the user's own printed book. */
 export default function AddWordScreen() {
@@ -27,6 +34,28 @@ export default function AddWordScreen() {
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [sourceFocused, setSourceFocused] = useState(false);
+  const [usedLabels, setUsedLabels] = useState<string[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    listSourceLabels(db)
+      .then((labels) => {
+        if (!cancelled) setUsedLabels(labels);
+      })
+      .catch(() => {
+        // Suggestions are optional; the form works without them.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [db]);
+
+  // Books the user typed before come first, then the in-app text titles.
+  const suggestions = useMemo(
+    () => (sourceFocused ? suggestSources(source, [...usedLabels, ...TEXT_TITLES]) : []),
+    [sourceFocused, source, usedLabels],
+  );
 
   const onSave = async () => {
     const cleanSentence = sentence.replace(/\s+/g, ' ').trim();
@@ -35,13 +64,21 @@ export default function AddWordScreen() {
     const selection = findPhrase(cleanSentence, word);
     if (!selection) return setError(t('addWord.errorNotInSentence'));
 
+    const sourceName = source.replace(/\s+/g, ' ').trim().toLowerCase();
+    const matchingText = ALL_TEXTS.find(
+      (text) => isVisible(text, SHOW_DRAFTS) && text.title.toLowerCase() === sourceName,
+    );
+
     setSaving(true);
     try {
       const result = await saveWord(db, {
         ...selection,
         sentence: cleanSentence,
         sourceType: 'manual',
-        sourceLabel: source,
+        // A name that is an in-app text's title files the word under that text.
+        ...(matchingText
+          ? { sourceTextId: matchingText.id }
+          : { sourceLabel: source.replace(/\s+/g, ' ') }),
         note,
       });
       if (!result.created) {
@@ -59,6 +96,35 @@ export default function AddWordScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior="padding" keyboardVerticalOffset={80}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <Text style={styles.label}>{t('addWord.source')}</Text>
+        <TextInput
+          style={styles.input}
+          value={source}
+          onChangeText={setSource}
+          onFocus={() => setSourceFocused(true)}
+          // Hide a moment later, so a tap on a suggestion still lands on it.
+          onBlur={() => setTimeout(() => setSourceFocused(false), 150)}
+          placeholder={t('addWord.sourcePlaceholder')}
+          placeholderTextColor={colors.muted}
+        />
+        {suggestions.length > 0 && (
+          <View style={styles.suggestions}>
+            {suggestions.map((name) => (
+              <Pressable
+                key={name}
+                style={styles.suggestion}
+                android_ripple={{ color: colors.border }}
+                onPress={() => {
+                  setSource(name);
+                  setSourceFocused(false);
+                }}
+              >
+                <Text style={styles.suggestionText}>{name}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+
         <Text style={styles.label}>{t('addWord.word')}</Text>
         <TextInput
           style={styles.input}
@@ -85,9 +151,6 @@ export default function AddWordScreen() {
           placeholderTextColor={colors.muted}
           multiline
         />
-
-        <Text style={styles.label}>{t('addWord.source')}</Text>
-        <TextInput style={styles.input} value={source} onChangeText={setSource} />
 
         <Text style={styles.label}>{t('addWord.note')}</Text>
         <TextInput style={styles.input} value={note} onChangeText={setNote} />
@@ -121,6 +184,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
   },
+  suggestions: {
+    marginTop: spacing.xs,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    overflow: 'hidden',
+  },
+  suggestion: { paddingHorizontal: 12, paddingVertical: 10 },
+  suggestionText: { fontSize: 15, color: colors.text },
   multiline: { minHeight: 96, textAlignVertical: 'top' },
   error: { marginTop: spacing.md, color: colors.danger, fontSize: 14, lineHeight: 20 },
   button: {
