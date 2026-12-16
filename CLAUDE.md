@@ -136,6 +136,13 @@ docs/checklists/ step-by-step lists for first-time tasks
 - The theme follows the phone by default; the user can force light or dark in
   settings (stored under the `theme` settings key).
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
+- The reader lays every word out as its own box (needed to find the word
+  under a finger), so text cannot be justified with `textAlign`. Lines are
+  justified by extra margins worked out from the measured boxes
+  (`justifyMargins` in `src/reader/layout.ts`), redone when the font size or
+  the screen width changes.
+- The app rotates (`"orientation": "default"`). Screens that draw to the
+  screen edge add the safe-area insets to their side padding.
 
 ### Content
 

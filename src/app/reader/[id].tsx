@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
   type GestureResponderEvent,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -33,6 +34,8 @@ import {
   wordAtFraction,
   wordRange,
   type Rect,
+  justifyMargins,
+  SLACK_PER_CHUNK,
 } from '@/reader/layout';
 import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
@@ -50,6 +53,16 @@ const NOTICE_MS = 2500;
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
+interface Justified {
+  /** Font size and screen width the margins were worked out for. */
+  key: string;
+  /** Extra right margin of each chunk, per paragraph; undefined: not justified. */
+  margins: (number[] | undefined)[];
+}
+const NOT_JUSTIFIED: Justified = { key: '', margins: [] };
+const MAX_JUSTIFY_RETRIES = 2;
+/** Width of a space in the reading font, as a share of the font size (serif fonts: about a quarter). */
+const SPACE_WIDTH_IN_FONT_SIZES = 0.25;
 const NOTHING_PICKED: ReadonlySet<number> = new Set();
 
 /** An in-progress press-and-slide selection. */
@@ -91,11 +104,106 @@ export default function ReaderScreen() {
   /** Measured boxes of each chunk, per paragraph, relative to the paragraph. */
   const chunkRects = useRef<(Rect | undefined)[][]>([]);
 
+  // Justified lines: extra margins per chunk, worked out from the measured
+  // layout. They belong to one font size and screen width; after a change the
+  // text is laid out without them first and then measured again.
+  const { width: windowWidth } = useWindowDimensions();
+  const layoutKey = `${fontSize}:${windowWidth}`;
+  const [justified, setJustified] = useState<Justified>(NOT_JUSTIFIED);
+  const margins = justified.key === layoutKey ? justified.margins : NOT_JUSTIFIED.margins;
+  const paragraphWidths = useRef<number[]>([]);
+  /** What the latest justify run worked with; `tries` counts lines that still overflowed. */
+  const justifyState = useRef({
+    layoutKey,
+    fontSize,
+    counts: [] as number[],
+    current: NOT_JUSTIFIED,
+    tries: [] as number[],
+  });
+  const justifyPending = useRef(new Set<number>());
+  const justifyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const runJustify = useCallback(() => {
+    justifyTimer.current = null;
+    const state = justifyState.current;
+    const pending = [...justifyPending.current];
+    justifyPending.current.clear();
+    const fresh = state.current.key !== state.layoutKey;
+    if (fresh) state.tries = [];
+    const current = fresh ? [] : state.current.margins;
+    const next = [...current];
+    let changed = fresh;
+    const again: number[] = [];
+    for (const p of pending) {
+      const width = paragraphWidths.current[p];
+      const tries = state.tries[p] ?? 0;
+      if (!width || !state.counts[p] || tries > MAX_JUSTIFY_RETRIES) continue;
+      const result = justifyMargins(
+        chunkRects.current[p] ?? [],
+        state.counts[p],
+        width,
+        state.fontSize,
+        SLACK_PER_CHUNK * 3 ** tries,
+      );
+      if (result === null) continue;
+      let value: number[] | undefined;
+      if (result === 'reflow') {
+        // The line breaks are not the natural ones. Without margins that is a
+        // layout still on its way; with them a line overflowed: lay the
+        // paragraph out plainly and try again with more room.
+        if (current[p] === undefined) continue;
+        state.tries[p] = tries + 1;
+        again.push(p);
+      } else {
+        value = result;
+      }
+      const old = current[p];
+      const same =
+        old === value ||
+        (old !== undefined &&
+          value !== undefined &&
+          old.length === value.length &&
+          old.every((margin, i) => Math.abs(margin - value[i]) < 0.2));
+      if (same) continue;
+      next[p] = value;
+      changed = true;
+    }
+    if (changed) {
+      state.current = { key: state.layoutKey, margins: next };
+      setJustified(state.current);
+    }
+    if (again.length > 0) {
+      for (const p of again) justifyPending.current.add(p);
+      justifyTimer.current ??= setTimeout(runJustify, 120);
+    }
+  }, []);
+
+  const scheduleJustify = useCallback(
+    (p: number) => {
+      if (p === 0) return; // the title is not justified
+      justifyPending.current.add(p);
+      justifyTimer.current ??= setTimeout(runJustify, 40);
+    },
+    [runJustify],
+  );
+
   // The title is block 0, so its words can be saved like any other; the
   // paragraphs follow. "paragraph" indexes below refer to these blocks.
   const blocks = useMemo(() => (text ? [[text.title], ...text.paragraphs] : []), [text]);
 
   const tokens = useMemo(() => blocks.map((block) => block.map(tokenize)), [blocks]);
+
+  // After the font size or the screen width changes, measure every paragraph again.
+  useEffect(() => {
+    for (let p = 1; p < blocks.length; p++) scheduleJustify(p);
+  }, [layoutKey, blocks, scheduleJustify]);
+  useEffect(
+    () => () => {
+      if (justifyTimer.current) clearTimeout(justifyTimer.current);
+      justifyTimer.current = null;
+    },
+    [],
+  );
 
   // Each block as a flat list of chunks, remembering their sentence.
   const paragraphChunks = useMemo(
@@ -107,6 +215,15 @@ export default function ReaderScreen() {
       ),
     [tokens],
   );
+
+  useEffect(() => {
+    justifyState.current = {
+      ...justifyState.current,
+      layoutKey,
+      fontSize,
+      counts: paragraphChunks.map((chunks) => chunks.length),
+    };
+  }, [layoutKey, fontSize, paragraphChunks]);
 
   const savedIndexes = useMemo(
     () =>
@@ -449,7 +566,17 @@ export default function ReaderScreen() {
         <View
           ref={contentRef}
           collapsable={false}
-          style={styles.content}
+          style={[
+            styles.content,
+            {
+              paddingLeft: spacing.md + insets.left,
+              // Each line ends with the space after its last word.
+              paddingRight: Math.max(
+                0,
+                spacing.md + insets.right - fontSize * SPACE_WIDTH_IN_FONT_SIZES,
+              ),
+            },
+          ]}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
@@ -461,8 +588,10 @@ export default function ReaderScreen() {
               key={p}
               style={p === 0 ? styles.titleBlock : styles.paragraph}
               onLayout={(event) => {
-                const { x, y } = event.nativeEvent.layout;
+                const { x, y, width } = event.nativeEvent.layout;
                 paragraphOffsets.current[p] = { x, y };
+                paragraphWidths.current[p] = width;
+                scheduleJustify(p);
               }}
             >
               {chunks.map((chunk, c) => {
@@ -475,10 +604,15 @@ export default function ReaderScreen() {
                     style={
                       p === 0
                         ? styles.titleChunk
-                        : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
+                        : [
+                            styles.chunk,
+                            { fontSize, lineHeight: lineHeightFor(fontSize) },
+                            margins[p]?.[c] ? { marginRight: margins[p][c] } : null,
+                          ]
                     }
                     onLayout={(event) => {
                       (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
+                      scheduleJustify(p);
                     }}
                   >
                     {chunk.pieces.map((piece, index) => {
@@ -525,7 +659,16 @@ export default function ReaderScreen() {
         </Pressable>
       </ScrollView>
 
-      <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
+      <View
+        style={[
+          styles.bar,
+          {
+            paddingBottom: Math.max(insets.bottom, spacing.md),
+            paddingLeft: spacing.md + insets.left,
+            paddingRight: spacing.md + insets.right,
+          },
+        ]}
+      >
         {selection ? (
           <>
             <View style={styles.barWordRow}>
@@ -578,7 +721,7 @@ const makeStyles = (colors: Palette) =>
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
     readButton: {
-      marginHorizontal: spacing.lg,
+      marginHorizontal: spacing.md,
       marginBottom: spacing.lg,
       alignItems: 'center',
       paddingVertical: 13,
@@ -591,7 +734,6 @@ const makeStyles = (colors: Palette) =>
     readButtonTextDone: { color: colors.text, fontWeight: '600' },
     content: {
       flexGrow: 1,
-      paddingHorizontal: spacing.lg + 4,
       paddingTop: spacing.md,
       paddingBottom: spacing.lg,
     },
@@ -623,7 +765,6 @@ const makeStyles = (colors: Palette) =>
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
       backgroundColor: colors.background,
-      paddingHorizontal: spacing.lg,
       paddingTop: spacing.md,
     },
     barWordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

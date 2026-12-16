@@ -2,8 +2,8 @@
   "expo": {
     "name": "Readdy",
     "slug": "hasan-cengiz",
-    "version": "1.3.0",
-    "orientation": "portrait",
+    "version": "1.4.0",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "android": {
