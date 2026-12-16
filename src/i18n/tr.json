@@ -15,8 +15,6 @@
     "notFound": "Metin bulunamadı."
   },
   "reader": {
-    "hint": "Kelimeye dokun; öbek için basılı tutup kaydır.",
-    "phraseHint": "Öbek için basılı tutup kaydır ya da aynı cümlede başka kelimelere dokun.",
     "save": "Kaydet",
     "smallerText": "Yazıyı küçült",
     "largerText": "Yazıyı büyüt",

@@ -764,7 +764,7 @@ export default function ReaderScreen() {
       />
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom }]}
         scrollEnabled={!dragging}
         scrollEventThrottle={32}
         onScroll={(event) => {
@@ -899,49 +899,49 @@ export default function ReaderScreen() {
         </Pressable>
       </ScrollView>
 
-      <View
-        style={[
-          styles.bar,
-          {
-            paddingBottom: Math.max(insets.bottom, spacing.md),
-            paddingLeft: spacing.md + insets.left,
-            paddingRight: spacing.md + insets.right,
-          },
-        ]}
-      >
-        {selection ? (
-          <>
-            <View style={styles.barWordRow}>
-              <Text style={[styles.barWord, styles.barWordText]} numberOfLines={2}>
-                {selection.surface}
-              </Text>
-              <SpeakButton text={selection.surface} />
-            </View>
-            <Text style={styles.barHint}>
-              {t(savedEntry ? 'reader.savedHint' : 'reader.phraseHint')}
-            </Text>
-            <View style={styles.barButtons}>
-              <Pressable
-                style={[styles.button, styles.buttonSecondary]}
-                onPress={() => setPicked(null)}
-              >
-                <Text style={styles.buttonSecondaryText}>{t('reader.cancel')}</Text>
-              </Pressable>
-              {savedEntry ? (
-                <Pressable style={[styles.button, styles.buttonDanger]} onPress={onDelete}>
-                  <Text style={styles.buttonPrimaryText}>{t('reader.delete')}</Text>
+      {(selection || notice) && (
+        <View
+          style={[
+            styles.bar,
+            {
+              paddingBottom: Math.max(insets.bottom, spacing.md),
+              paddingLeft: spacing.md + insets.left,
+              paddingRight: spacing.md + insets.right,
+            },
+          ]}
+        >
+          {selection ? (
+            <>
+              <View style={styles.barWordRow}>
+                <Text style={[styles.barWord, styles.barWordText]} numberOfLines={2}>
+                  {selection.surface}
+                </Text>
+                <SpeakButton text={selection.surface} />
+              </View>
+              {savedEntry && <Text style={styles.barHint}>{t('reader.savedHint')}</Text>}
+              <View style={styles.barButtons}>
+                <Pressable
+                  style={[styles.button, styles.buttonSecondary]}
+                  onPress={() => setPicked(null)}
+                >
+                  <Text style={styles.buttonSecondaryText}>{t('reader.cancel')}</Text>
                 </Pressable>
-              ) : (
-                <Pressable style={[styles.button, styles.buttonPrimary]} onPress={onSave}>
-                  <Text style={styles.buttonPrimaryText}>{t('reader.save')}</Text>
-                </Pressable>
-              )}
-            </View>
-          </>
-        ) : (
-          <Text style={notice ? styles.notice : styles.barHint}>{notice ?? t('reader.hint')}</Text>
-        )}
-      </View>
+                {savedEntry ? (
+                  <Pressable style={[styles.button, styles.buttonDanger]} onPress={onDelete}>
+                    <Text style={styles.buttonPrimaryText}>{t('reader.delete')}</Text>
+                  </Pressable>
+                ) : (
+                  <Pressable style={[styles.button, styles.buttonPrimary]} onPress={onSave}>
+                    <Text style={styles.buttonPrimaryText}>{t('reader.save')}</Text>
+                  </Pressable>
+                )}
+              </View>
+            </>
+          ) : (
+            <Text style={styles.notice}>{notice}</Text>
+          )}
+        </View>
+      )}
     </View>
   );
 }
