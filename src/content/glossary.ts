@@ -67,6 +67,8 @@ export interface GlossaryFile {
   language: string;
   title: SentenceMeanings;
   paragraphs: SentenceMeanings[][];
+  /** Translations of the text's example sentences, set by set (see examples.ts). */
+  examples?: string[][];
 }
 
 // --- What the app works with --------------------------------------------------
@@ -288,6 +290,38 @@ export function validateGlossaryFile(id: string, analysis: TextAnalysis, value: 
     });
   });
   return problems;
+}
+
+/** The words and units of a text that example sentences can be written for. */
+export function exampleTargets(
+  analysis: TextAnalysis,
+): { key: string; phrase: string; kind: string; base: string }[] {
+  const targets: { key: string; phrase: string; kind: string; base: string }[] = [];
+  const seen = new Set<string>();
+  analysis.paragraphs.forEach((paragraph, p) =>
+    paragraph.forEach((sentence, s) => {
+      const add = (phrase: string, kind: string, base: string) => {
+        const id = `${kind}|${base.toLowerCase()}`;
+        if (seen.has(id)) return;
+        seen.add(id);
+        targets.push({ key: `${p}.${s}`, phrase, kind, base });
+      };
+      for (const unit of sentence.units ?? []) {
+        if (unit.kind === 'grammar') continue;
+        const phrase = unit.words
+          .map(
+            (word, at) =>
+              (at > 0 && word !== unit.words[at - 1] + 1 ? '… ' : '') + sentence.words[word][0],
+          )
+          .join(' ');
+        add(phrase, unit.kind, unit.base);
+      }
+      for (const [text, pos, lemma] of sentence.words) {
+        if (isContent(pos) && lemma) add(text, pos, lemma);
+      }
+    }),
+  );
+  return targets;
 }
 
 // --- Lookup -------------------------------------------------------------------

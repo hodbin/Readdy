@@ -46,5 +46,24 @@ export function buildReviewPage(text: ReadingText, language: string): string {
       lines.push(...block(`${p + 1}.${s + 1}`, sentence, text.glossary?.[p]?.[s])),
     ),
   );
+  const sets = text.examples ?? [];
+  if (sets.length > 0) lines.push('## Example sentences', '');
+  sets.forEach((set, index) => {
+    const [p, s] = set.at;
+    const gloss = text.glossary?.[p]?.[s];
+    const words = set.words.map((word) => gloss?.words[word].text ?? '?').join(' ');
+    lines.push(`**${words}** (${p + 1}.${s + 1})`, '');
+    set.sentences.forEach((example, n) => {
+      let marked = '';
+      let cursor = 0;
+      for (const [start, end] of example.spans) {
+        marked += `${example.text.slice(cursor, start)}**${example.text.slice(start, end)}**`;
+        cursor = end;
+      }
+      marked += example.text.slice(cursor);
+      lines.push(`- ${marked}  `, `  ${text.exampleMeanings?.[index]?.[n] ?? ''}`);
+    });
+    lines.push('');
+  });
   return `${lines.join('\n').trimEnd()}\n`;
 }

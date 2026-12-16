@@ -52,6 +52,8 @@
     "annotate": "jest --testMatch \"**/scripts/annotate.run.ts\"",
     "eval": "jest --testMatch \"**/scripts/eval.run.ts\"",
     "review-pages": "jest --testMatch \"**/scripts/review-pages.run.ts\"",
+    "example-targets": "jest --testMatch \"**/scripts/example-targets.run.ts\"",
+    "examples": "jest --testMatch \"**/scripts/examples.run.ts\"",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "private": true,

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { GLOSSARY_FILES } from '../../../content/glossary';
+import { validateExampleMeanings } from '../examples';
 import { validateGlossaryFile } from '../glossary';
 import {
   ALL_TEXTS,
@@ -49,6 +50,9 @@ describe('text files', () => {
         const text = ALL_TEXTS.find((candidate) => candidate.id === file.id);
         expect(file.language).toBe(language);
         expect(validateGlossaryFile(file.id, text!.analysis!, file)).toEqual([]);
+        expect(validateExampleMeanings(text!.examples ?? [], text!.exampleMeanings ?? [])).toEqual(
+          [],
+        );
       }
     }
   });

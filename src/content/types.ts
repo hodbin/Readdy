@@ -1,3 +1,4 @@
+import { validateExamples, type ExampleSet } from './examples';
 import {
   mergeGloss,
   validateTextAnalysis,
@@ -27,6 +28,10 @@ export interface ReadingText {
    * does.
    */
   analysis?: TextAnalysis;
+  /** Extra sentences for words and units of the text, used by review. */
+  examples?: ExampleSet[];
+  /** Their translations in the app's language; added when the texts are loaded. */
+  exampleMeanings?: string[][];
   /**
    * The analysis joined with the meanings in the app's language. Not in the
    * text file: `withExplanations` adds it when the texts are loaded.
@@ -72,9 +77,14 @@ export function validateText(value: unknown): string[] {
           Array.isArray(paragraph) && paragraph.every((sentence) => typeof sentence === 'string'),
       );
       if (sound && typeof text.title === 'string') {
-        problems.push(
-          ...validateTextAnalysis(text.title, text.paragraphs as string[][], text.analysis),
-        );
+        const paragraphs = text.paragraphs as string[][];
+        const found = validateTextAnalysis(text.title, paragraphs, text.analysis);
+        problems.push(...found);
+        if (found.length === 0 && text.examples !== undefined) {
+          problems.push(
+            ...validateExamples(paragraphs, text.analysis as TextAnalysis, text.examples),
+          );
+        }
       }
     } else if (text.status === 'reviewed') {
       problems.push('a reviewed text needs an analysis');
@@ -95,6 +105,7 @@ export function withExplanations(text: ReadingText, file: GlossaryFile | undefin
   if (!analysis || !file) return text;
   return {
     ...text,
+    exampleMeanings: file.examples,
     titleGloss: mergeGloss(analysis.title, file.title),
     glossary: analysis.paragraphs.map((paragraph, p) =>
       paragraph.map((sentence, s) => mergeGloss(sentence, file.paragraphs[p][s])),

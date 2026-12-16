@@ -2,6 +2,7 @@ import type { SavedWord } from '@/db/savedWords';
 import { wordIndexesOfEntry } from '@/reader/saved';
 import { tokenize } from '@/reader/tokenize';
 
+import type { Example } from './examples';
 import { lookupSelection, type Lookup, type SentenceGloss } from './glossary';
 import { ALL_TEXTS } from './index';
 import type { ReadingText } from './types';
@@ -150,4 +151,41 @@ export function meaningPool(category: string, texts?: ReadingText[]): string[] {
   const lists = new Map([...pools].map(([key, pool]) => [key, [...pool]]));
   if (!texts) appPools = lists;
   return lists.get(category) ?? [];
+}
+
+type ExampleIndex = Map<string, Example[]>;
+let appExamples: ExampleIndex | null = null;
+
+const exampleKey = (textId: string, explained: Explained) =>
+  [textId, explained.headword, explained.category, explained.meaning].join('|');
+
+function buildExamples(texts: ReadingText[]): ExampleIndex {
+  const index: ExampleIndex = new Map();
+  for (const text of texts) {
+    (text.examples ?? []).forEach((set, at) => {
+      const gloss = text.glossary?.[set.at[0]]?.[set.at[1]];
+      const explained = gloss && explain(lookupSelection(gloss, set.words), gloss);
+      const translations = text.exampleMeanings?.[at];
+      if (!explained || !translations) return;
+      const key = exampleKey(text.id, explained);
+      const list = index.get(key) ?? [];
+      set.sentences.forEach((example, n) =>
+        list.push({ sentence: example.text, spans: example.spans, translation: translations[n] }),
+      );
+      index.set(key, list);
+    });
+  }
+  return index;
+}
+
+/**
+ * Other sentences with the entry's word or unit in the same meaning. They
+ * belong to a meaning, not to a place: the same word saved from another
+ * sentence of the text, in the same sense, gets them too.
+ */
+export function examplesOf(entry: Entry, texts?: ReadingText[]): Example[] {
+  const explained = explainEntry(entry, texts);
+  if (!explained || !entry.sourceTextId) return [];
+  const index = texts ? buildExamples(texts) : (appExamples ??= buildExamples(ALL_TEXTS));
+  return index.get(exampleKey(entry.sourceTextId, explained)) ?? [];
 }
