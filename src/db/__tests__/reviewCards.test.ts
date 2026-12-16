@@ -5,6 +5,7 @@ import type { DbDriver } from '../driver';
 import { migrate } from '../migrations';
 import {
   ensureCards,
+  getPracticeItems,
   getReviewQueue,
   listCardsByWord,
   nextDueTime,
@@ -124,6 +125,25 @@ describe('review cards', () => {
     }
     expect(await getReviewQueue(db, morning + 1000)).toHaveLength(15);
     expect(await getReviewQueue(db, morning + DAY)).toHaveLength(20);
+  });
+
+  it('offers practice when nothing is due, weakest first, without changing schedules', async () => {
+    await add(db, 'week', 'hafta', 1);
+    await add(db, 'bus', null, 2);
+    await add(db, 'road', 'yol', 3);
+    const queue = await getReviewQueue(db, morning);
+    const grades = { week: 4, bus: 3 } as const;
+    for (const { card, word } of queue) {
+      const grade = grades[word.surface as keyof typeof grades];
+      if (grade)
+        await recordReview(db, card, grade, scheduler.rate(card.state, grade, morning), morning);
+    }
+    const before = await listCardsByWord(db);
+    const practice = await getPracticeItems(db);
+    // bus is due in minutes, week in days; road was never seen. One card per word.
+    expect(practice.map(({ word }) => word.surface)).toEqual(['bus', 'week', 'road']);
+    expect(await getPracticeItems(db, 2)).toHaveLength(2);
+    expect(await listCardsByWord(db)).toEqual(before);
   });
 
   it('refuses to record a review for a card that is gone, and logs nothing', async () => {

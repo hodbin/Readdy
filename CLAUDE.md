@@ -96,6 +96,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   of one word never appear on the same day; at most 20 new cards a day; order is
   learning, reviews, new. A card due again within 20 minutes returns in the
   same session.
+- The user answers before grading (`src/review/answer.ts`): `recall` is typed
+  and checked; `recognize` is a multiple choice among the user's own notes when
+  at least two other notes exist, otherwise self-assessed. A wrong answer is
+  graded "again" (the user may override a slip); a right one offers hard / good
+  / easy.
+- When nothing is due the user can start free practice (`getPracticeItems`),
+  which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
   tuning later). Deleting a word deletes its cards, because row ids are reused.
 - Backup is a versioned JSON file (`BACKUP_FORMAT` in `src/backup/backupFile.ts`).

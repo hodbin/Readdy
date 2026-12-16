@@ -150,6 +150,31 @@ export async function getReviewQueue(
   return items;
 }
 
+/**
+ * Cards for free practice when nothing is due: every card that can be asked,
+ * one direction per word, soonest due first and never-seen cards last.
+ * Practice does not change any schedule.
+ */
+export async function getPracticeItems(db: DbDriver, limit: number = 20): Promise<ReviewItem[]> {
+  await ensureCards(db);
+  const rows = await db.getAll<Row>(
+    `SELECT ${COLUMNS} FROM review_cards c JOIN saved_words w ON w.id = c.word_id
+     WHERE c.direction = 'recognize' OR (w.note IS NOT NULL AND w.note <> '')
+     ORDER BY (c.state = 0), c.due, c.id`,
+  );
+  const wordById = new Map((await listWords(db)).map((word) => [word.id, word]));
+  const items: ReviewItem[] = [];
+  const used = new Set<number>();
+  for (const card of rows.map(fromRow)) {
+    const word = wordById.get(card.wordId);
+    if (!word || used.has(card.wordId)) continue;
+    used.add(card.wordId);
+    items.push({ card, word });
+    if (items.length === limit) break;
+  }
+  return items;
+}
+
 /** Stores the card's new schedule and logs the answer, together or not at all. */
 export async function recordReview(
   db: DbDriver,
