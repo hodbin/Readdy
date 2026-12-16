@@ -1,4 +1,4 @@
-import { buildChoices, isTypedCorrect } from '../answer';
+import { buildChoices, buildMeaningChoices, isTypedCorrect, letterHint } from '../answer';
 
 describe('isTypedCorrect', () => {
   it('ignores case, spacing and punctuation around the word', () => {
@@ -51,5 +51,39 @@ describe('buildChoices', () => {
     expect(buildChoices('hafta', ['otobüs'])).toBeNull();
     expect(buildChoices('hafta', ['otobüs', 'OTOBÜS', 'hafta'])).toBeNull();
     expect(buildChoices('hafta', ['otobüs', 'tamir'])).toHaveLength(3);
+  });
+});
+
+describe('buildMeaningChoices', () => {
+  const first = () => 0;
+
+  it("takes the user's own words first and fills up from the texts", () => {
+    const options = buildMeaningChoices('fırın', ['müşteri'], ['kapı', 'sokak', 'köprü'], first);
+    expect(options).toHaveLength(4);
+    expect(options).toContain('fırın');
+    expect(options).toContain('müşteri');
+  });
+
+  it('skips a candidate that shares a synonym with the answer or with another option', () => {
+    const options = buildMeaningChoices(
+      'suç, kabahat',
+      ['kabahat', 'Suç'],
+      ['kapı, giriş', 'giriş', 'sokak', 'köprü'],
+      first,
+    );
+    expect(options).not.toContain('kabahat');
+    expect(options).not.toContain('Suç');
+    expect(options?.includes('giriş') && options.includes('kapı, giriş')).toBe(false);
+  });
+
+  it('gives up with fewer than two wrong answers', () => {
+    expect(buildMeaningChoices('fırın', ['fırın'], ['kapı'], first)).toBeNull();
+  });
+});
+
+describe('letterHint', () => {
+  it('keeps the first letter of every word and the gap', () => {
+    expect(letterHint('gave … up')).toBe('g___ … u_');
+    expect(letterHint("o'clock")).toBe("o'c____");
   });
 });

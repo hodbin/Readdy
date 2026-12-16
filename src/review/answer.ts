@@ -92,3 +92,43 @@ export function buildChoices(
   const otherShape = shuffled.filter((note) => isPhrase(note) !== isPhrase(correct));
   return shuffle([correct, ...[...sameShape, ...otherShape].slice(0, 3)]);
 }
+
+/**
+ * Answer options for a meaning that comes with a category (noun, verb, unit …):
+ * the right meaning and three wrong ones of the same category, so that the
+ * kind of word gives nothing away. The user's own words come first, the
+ * meanings prepared with the texts fill up. A candidate sharing a synonym
+ * with the answer, or with an option already taken, is skipped. Returns null
+ * with fewer than two wrong answers.
+ */
+export function buildMeaningChoices(
+  correct: string,
+  own: string[],
+  pool: string[],
+  random: () => number = Math.random,
+): string[] | null {
+  const shuffle = <T>(items: T[]): T[] => {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  const parts = (text: string) => text.split(/[,;]/).map(simplify).filter(Boolean);
+  const taken = new Set(parts(correct));
+  const wrong: string[] = [];
+  for (const candidate of [...shuffle(own), ...shuffle(pool)]) {
+    const mine = parts(candidate);
+    if (mine.length === 0 || mine.some((part) => taken.has(part))) continue;
+    mine.forEach((part) => taken.add(part));
+    wrong.push(candidate);
+    if (wrong.length === 3) break;
+  }
+  return wrong.length < 2 ? null : shuffle([correct, ...wrong]);
+}
+
+/** The first letter of every word, the rest as blanks: "gave … up" → "g___ … u_". */
+export function letterHint(surface: string): string {
+  return surface.replace(/[\p{L}\p{N}]+/gu, (word) => word[0] + '_'.repeat(word.length - 1));
+}

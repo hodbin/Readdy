@@ -18,9 +18,11 @@ the owner to start the next.
   answers, free practice, settings, daily reminder, pronunciation, unit tests,
   standalone APK, e-reader look, justified reader that rotates.
 - **M3 (current, awaiting the owner's check on the phone and of the Turkish
-  meanings):** prepared explanations in the text JSON, reader and review use
-  them, annotation prompt, 50-item evaluation set and script. No model call at
-  run time.
+  meanings):** prepared explanations (analysis in the text file, meanings per
+  language), reader and review use them, annotation prompt, evaluation set and
+  script; review reworked (options of the same kind of word, teaching answer
+  side, one-tap continue, letter hint, list of today's misses). No model call
+  at run time.
 - M4: add words by camera (on-device OCR).
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
@@ -28,8 +30,9 @@ the owner to start the next.
   words, with the proxy server design.
 - M7: other native languages besides Turkish (asked by the owner 2026-12-16;
   the app still teaches English only): interface strings and prepared
-  explanations per language, chosen in settings. Target languages are not
-  decided yet. Each language needs a native speaker to check its
+  explanations per language, chosen in settings. The explanation files are
+  already per language (see Content); first candidates are Spanish and
+  Brazilian Portuguese, not decided yet. Each language needs a native speaker to check its
   explanations, as the owner does for Turkish.
 
 Out of scope: speaking practice, social features, teaching a language other
@@ -75,7 +78,8 @@ src/device/      thin wrappers around native modules: speech, haptics, reminders
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
-content/texts/   in-app texts as JSON (status, level, sentences)
+content/texts/   in-app texts as JSON (status, level, sentences, analysis)
+content/glossary/<language>/  meanings of each text in one language (tr for now)
 prompts/         the fixed annotation prompt
 eval/            evaluation items, runs and the latest report
 scripts/         *.run.ts scripts, run through Jest (it already loads the TypeScript)
@@ -122,11 +126,20 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Pronunciation uses the phone's own text-to-speech (`src/device/speech.ts`);
   nothing leaves the device.
 - The user answers before grading (`src/review/answer.ts`): `recall` is typed
-  and checked; `recognize` is a multiple choice: the meaning among the user's own notes, or,
-  when notes are missing, the word that fits the blank among the saved words.
-  Only with fewer than three entries is it self-assessed. A wrong answer is
-  graded "again" (the user may override a slip); a right one offers hard / good
-  / easy.
+  and checked (the first letters can be shown; then the answer counts as
+  "hard" at best); `recognize` is a multiple choice of meanings. A prepared
+  meaning is asked in its dictionary form among meanings of the same category
+  (`buildMeaningChoices`: same kind of word, or units of the same shape), the
+  user's own words first and the texts' meanings (`meaningPool`) filling up;
+  a user's note is asked among the other notes. Without any meaning the word
+  that fits the blank is asked; only with fewer than three entries is a card
+  self-assessed. A wrong answer is graded "again" (the user may override a
+  slip); a right one continues as "good" in one tap, with "hard" and "easy"
+  as small links.
+- The answer side teaches: dictionary form and meaning, the meaning in this
+  sentence, the user's note, the sentence translated, and every word of the
+  sentence can be tapped for its meaning (`GlossedSentence`). The end of a
+  session lists the words missed today (`listMissedToday`).
 - When nothing is due the user can start free practice (`getPracticeItems`),
   which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
@@ -178,25 +191,31 @@ docs/checklists/ step-by-step lists for first-time tasks
 
 - Texts live in `content/texts/*.json`, already split into paragraphs and
   sentences, so the sentence of a tapped word is never guessed at run time.
-- Explanations are stored with the text (`glossary`, one entry per sentence,
-  and `titleGloss`; types in `src/content/glossary.ts`): every word with its
-  Turkish meaning in that sentence, and the multiword units (word positions,
-  kind, meaning). `validateText` checks them word by word against the
-  sentence, so editing a sentence without its explanation fails the tests. A
-  reviewed text must have them.
-- They are written with `prompts/annotate.md` in a line format
-  (`src/content/draft.ts`) and applied with `npm run annotate`. The first
-  three texts were annotated in a Claude Code session (two of them and the
-  evaluation run by a cheaper model, then corrected); no API key is involved.
+- Explanations are in two parts (types and checks in
+  `src/content/glossary.ts`). What is true in any language is the `analysis`
+  in the text file: every word with its kind (noun, verb, … function) and
+  dictionary form, and the multiword units (word positions, kind, dictionary
+  form; kinds are phrasal-verb, idiom, fixed-phrase, collocation, grammar).
+  The meanings are in `content/glossary/<language>/<id>.json`, aligned by
+  position: the sentence translated, per word the meaning here and the meaning
+  of the dictionary form, per unit its meaning. `src/content/index.ts` joins
+  the two for `EXPLANATION_LANGUAGE` when the texts are loaded
+  (`text.glossary`, `text.titleGloss`). A second language is a new folder,
+  registered in `content/glossary/index.ts`; the analysis is not repeated.
+- The checks compare the analysis word by word with the sentence, and the
+  meanings with the analysis, so editing a sentence without its explanation
+  fails the tests. A reviewed text must have an analysis.
+- Explanations are written with `prompts/annotate.md` in a line format
+  (`src/content/draft.ts`) and applied with `npm run annotate`, which writes
+  both files. The first three texts were annotated in a Claude Code session,
+  mostly by a cheaper model and then corrected; no API key is involved.
 - `lookupSelection` answers what a selection is: a word, a unit, a part of a
   unit (the reader offers saving the whole unit) or loose words (each
   explained on its own). The app never makes a meaning up.
-- A saved entry's meaning is not copied into the database: `meaningOf`
-  (`src/content/meaning.ts`) gives the user's note if there is one, else the
-  prepared meaning found through the entry's text id, sentence and spans.
-  Review asks with `quizMeaning`, which drops bracketed remarks because they
-  can name the English word. Excel and PDF export use `meaningOf`; the backup
-  file holds only the user's own notes.
+- A saved entry's meaning is not copied into the database: `explainEntry`
+  (`src/content/meaning.ts`) finds it through the entry's text id, sentence
+  and spans, and `meaningOf` puts the user's note first. Excel and PDF export
+  use `meaningOf`; the backup file holds only the user's own notes.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
@@ -262,8 +281,8 @@ Never add a paid service without asking.
   original too.
 - **Secrets:** no API key in the app bundle or the repository. In release,
   any run-time call goes through a small proxy server (designed together, M6).
-- **Explanation quality is measured:** a fixed evaluation set of 50 words with
-  contexts lives in the repository, with a script that reruns it when the
+- **Explanation quality is measured:** a fixed evaluation set (50 items plus
+  6 for grammar patterns) with contexts lives in the repository, with a script that reruns it when the
   prompt or model changes and shows outputs side by side with the previous run
   (`eval/README.md`). The annotator sees only the sentences. Items are not
   edited once a run exists, and a miss in a run is left as it is.

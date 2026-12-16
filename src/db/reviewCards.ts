@@ -329,6 +329,17 @@ export async function getTodayStats(db: DbDriver, now: number = Date.now()): Pro
   };
 }
 
+/** Ids of the words answered "again" at least once during this study day. */
+export async function listMissedToday(db: DbDriver, now: number = Date.now()): Promise<number[]> {
+  const rows = await db.getAll<{ word_id: number }>(
+    `SELECT c.word_id FROM review_log l JOIN review_cards c ON c.id = l.card_id
+     WHERE l.grade = 1 AND l.reviewed_at >= ?
+     GROUP BY c.word_id ORDER BY MAX(l.reviewed_at) DESC`,
+    [startOfStudyDay(now)],
+  );
+  return rows.map((row) => row.word_id);
+}
+
 /** The earliest time a card that is not new becomes due, or null if there is none. */
 export async function nextDueTime(db: DbDriver): Promise<number | null> {
   const row = await db.getFirst<{ due: number | null }>(

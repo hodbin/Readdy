@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,17 +12,19 @@ import {
   View,
 } from 'react-native';
 
+import { GlossedSentence } from '@/components/GlossedSentence';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
-import { meaningOf, quizMeaning } from '@/content/meaning';
+import { explainEntry, glossOf, meaningOf, meaningPool, quizMeaning } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import {
   getPracticeItems,
   getReviewQueue,
   getTodayStats,
+  listMissedToday,
   listWordProgress,
   nextDueTime,
   recordReview,
@@ -38,7 +40,7 @@ import {
 import { listWords, updateNote, type SavedWord } from '@/db/savedWords';
 import { answerFeedback } from '@/device/haptics';
 import { syncReminders } from '@/device/reminders';
-import { buildChoices, judgeTyped } from '@/review/answer';
+import { buildChoices, buildMeaningChoices, judgeTyped, letterHint } from '@/review/answer';
 import type { Grade } from '@/review/cards';
 import { setDueCount } from '@/review/dueStore';
 import { clozeSentence, describeInterval } from '@/review/present';
@@ -78,20 +80,41 @@ interface Choice {
 /** A card with its answer options, if it is asked as a multiple choice. */
 type Item = ReviewItem & { choice: Choice | null };
 
-function makeChoice(item: ReviewItem, others: ReviewItem['word'][]): Choice | null {
+/** A saved word with what it is asked by. */
+interface Asked {
+  word: ReviewItem['word'];
+  meaning: string | null;
+  /** Kind of word or unit, when the meaning is a prepared one. */
+  category: string | null;
+}
+
+function asked(word: ReviewItem['word']): Asked {
+  return {
+    word,
+    meaning: quizMeaning(word),
+    category: word.note?.trim() ? null : (explainEntry(word)?.category ?? null),
+  };
+}
+
+function makeChoice(item: ReviewItem, others: Asked[]): Choice | null {
   if (item.card.direction !== 'recognize') return null;
   const { surface } = item.word;
-  const note = quizMeaning(item.word);
-  if (note) {
-    const options = buildChoices(
-      note,
-      others.map((word) => quizMeaning(word) ?? ''),
-    );
-    if (options) return { kind: 'meaning', answer: note, options };
+  const { meaning, category } = asked(item.word);
+  if (meaning) {
+    const all = others.map((other) => other.meaning ?? '');
+    // A prepared meaning is asked among meanings of the same kind of word.
+    const options = category
+      ? buildMeaningChoices(
+          meaning,
+          others.filter((other) => other.category === category).map((other) => other.meaning ?? ''),
+          meaningPool(category),
+        )
+      : buildChoices(meaning, all);
+    if (options) return { kind: 'meaning', answer: meaning, options };
   }
   const options = buildChoices(
     surface,
-    others.map((word) => word.surface),
+    others.map((other) => other.word.surface),
   );
   return options ? { kind: 'word', answer: surface, options } : null;
 }
@@ -108,6 +131,8 @@ interface Result {
   correct: boolean | null;
   /** Typed with a slip: counted as right, but "easy" is not offered. */
   close?: boolean;
+  /** The first letters were shown: at best "hard". */
+  hinted?: boolean;
   at: number;
   due: Record<Grade, number>;
 }
@@ -135,6 +160,10 @@ export default function ReviewScreen() {
   /** The last answer, kept so it can be taken back. */
   const [last, setLast] = useState<{ before: Item; logId: number } | null>(null);
   const [editing, setEditing] = useState(false);
+  const [hinted, setHinted] = useState(false);
+  /** Ids of the words answered wrong today, for the end of the session. */
+  const [missed, setMissed] = useState<number[]>([]);
+  const router = useRouter();
 
   const reminderText = useMemo(
     () => ({
@@ -149,6 +178,7 @@ export default function ReviewScreen() {
     setResult(null);
     setTyped('');
     setPicked(null);
+    setHinted(false);
   };
 
   const load = useCallback(
@@ -175,15 +205,17 @@ export default function ReviewScreen() {
             chosen && new Set(chosen.map((word) => word.id)),
           );
         }
+        const everything = allWords.map(asked);
         setQueue(
           items.map((item) => ({
             ...item,
             choice: makeChoice(
               item,
-              allWords.filter((word) => word.id !== item.word.id),
+              everything.filter((other) => other.word.id !== item.word.id),
             ),
           })),
         );
+        setMissed(await listMissedToday(db));
         setMode(next);
         setSettings(prefs);
         setWords(allWords);
@@ -194,6 +226,7 @@ export default function ReviewScreen() {
         setResult(null);
         setTyped('');
         setPicked(null);
+        setHinted(false);
         setFailed(false);
       } catch {
         setFailed(true);
@@ -213,7 +246,7 @@ export default function ReviewScreen() {
   const open = (correct: boolean | null, close = false) => {
     if (!current) return;
     const at = timeNow();
-    setResult({ correct, close, at, due: scheduler.preview(current.card.state, at) });
+    setResult({ correct, close, hinted, at, due: scheduler.preview(current.card.state, at) });
     if (correct !== null && settings.haptics) answerFeedback(correct);
   };
 
@@ -257,6 +290,7 @@ export default function ReviewScreen() {
         setNextDue(await nextDueTime(db));
         setStats(await getTodayStats(db));
         setProgress(await listWordProgress(db));
+        setMissed(await listMissedToday(db));
         // Today is done: no reminder needed until tomorrow.
         void syncReminders(db, reminderText);
       }
@@ -327,6 +361,9 @@ export default function ReviewScreen() {
         : []),
     ];
     const activeScope = scopes.some((option) => option.key === scope) ? scope : null;
+    const missedWords = missed
+      .map((id) => words.find((word) => word.id === id))
+      .filter((word): word is SavedWord => word !== undefined);
     return (
       <ScrollView contentContainerStyle={styles.done}>
         <Text style={styles.doneTitle}>
@@ -347,6 +384,29 @@ export default function ReviewScreen() {
             {t('review.today', { n: stats.answered, correct: stats.correct })}
             {stats.streak > 1 ? ` · ${t('review.streak', { n: stats.streak })}` : ''}
           </Text>
+        )}
+        {missedWords.length > 0 && (
+          <View style={styles.missed}>
+            <Text style={styles.prompt}>{t('review.missedToday')}</Text>
+            {missedWords.map((word) => (
+              <Pressable
+                key={word.id}
+                style={styles.missedRow}
+                disabled={!word.sourceTextId}
+                onPress={() =>
+                  router.push({
+                    pathname: '/reader/[id]',
+                    params: { id: word.sourceTextId ?? '', entry: String(word.id) },
+                  })
+                }
+              >
+                <Text style={styles.missedWord}>{word.surface}</Text>
+                <Text style={styles.missedMeaning} numberOfLines={1}>
+                  {meaningOf(word) ?? ''}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
         )}
         {last && mode === 'due' && (
           <Pressable style={styles.override} onPress={() => void onUndo()} hitSlop={8}>
@@ -386,22 +446,24 @@ export default function ReviewScreen() {
   const { word, card, choice } = current;
   const choices = choice?.options;
   const recall = card.direction === 'recall';
-  const meaning = meaningOf(word);
   const hint = quizMeaning(word);
+  const explained = explainEntry(word);
+  const gloss = glossOf(word);
   const cloze = recall || choice?.kind === 'word' ? clozeSentence(word.sentence, word.spans) : null;
   const source = sourceName(current);
   const practice = mode === 'practice';
 
-  // Which grades to offer once the answer is open.
-  const grades: Grade[] = !result
-    ? []
-    : practice || result.correct === false
+  // Once the answer is open: a checked right answer goes on with "good" in
+  // one tap ("hard" after a hint) and may be marked otherwise; an answer the
+  // app could not check is rated by the user.
+  const rated = result !== null && result.correct === null && !practice;
+  const usual: Grade = result?.hinted ? 2 : 3;
+  const others: Grade[] =
+    !result || practice || result.correct !== true || result.hinted
       ? []
-      : result.correct === null
-        ? [1, 2, 3, 4]
-        : result.close
-          ? [1, 2, 3]
-          : [2, 3, 4];
+      : result.close
+        ? [2]
+        : [2, 4];
 
   return (
     <KeyboardAvoidingView
@@ -456,15 +518,29 @@ export default function ReviewScreen() {
             />
           ) : (
             <View style={styles.sentenceRow}>
-              <HighlightedSentence
-                sentence={word.sentence}
-                spans={word.spans}
-                style={[styles.sentence, styles.flex]}
-              />
+              <View style={styles.flex}>
+                {result && gloss ? (
+                  <GlossedSentence
+                    sentence={word.sentence}
+                    spans={word.spans}
+                    gloss={gloss}
+                    style={styles.sentence}
+                  />
+                ) : (
+                  <HighlightedSentence
+                    sentence={word.sentence}
+                    spans={word.spans}
+                    style={styles.sentence}
+                  />
+                )}
+              </View>
               <SpeakButton text={word.sentence} />
             </View>
           )}
-          {recall && hint && <Text style={styles.hint}>{hint}</Text>}
+          {recall && hint && !result && <Text style={styles.hint}>{hint}</Text>}
+          {recall && !result && hinted && (
+            <Text style={styles.letters}>{letterHint(word.surface)}</Text>
+          )}
 
           {recall && !result && (
             <TextInput
@@ -486,6 +562,9 @@ export default function ReviewScreen() {
               {choices.map((option) => {
                 const right = result !== null && option === choice?.answer;
                 const wrong = result !== null && option === picked && !right;
+                // Once answered, only the right option and the one picked stay,
+                // to leave room for the explanation.
+                if (result && !right && !wrong) return null;
                 return (
                   <Pressable
                     key={option}
@@ -526,11 +605,27 @@ export default function ReviewScreen() {
                 </Text>
               )}
               <View style={styles.wordRow}>
-                <Text style={[styles.answerWord, styles.flex]}>{word.surface}</Text>
-                <SpeakButton text={word.surface} />
+                <Text style={[styles.answerWord, styles.flex]}>
+                  {explained?.headword ?? word.surface}
+                </Text>
+                <SpeakButton text={explained?.headword ?? word.surface} />
               </View>
-              {meaning && (meaning !== hint || (choice?.kind !== 'meaning' && !recall)) && (
-                <Text style={styles.answerNote}>{meaning}</Text>
+              {explained && <Text style={styles.answerNote}>{explained.meaning}</Text>}
+              {explained?.here && (
+                <Text style={styles.answerDetail}>
+                  {t('review.hereMeans', { word: word.surface, meaning: explained.here })}
+                </Text>
+              )}
+              {word.note && (
+                <Text style={explained ? styles.answerDetail : styles.answerNote}>
+                  {explained ? t('reader.yourNote', { note: word.note }) : word.note}
+                </Text>
+              )}
+              {gloss && (
+                <>
+                  <Text style={styles.translation}>{gloss.translation}</Text>
+                  <Text style={styles.source}>{t('review.tapWords')}</Text>
+                </>
               )}
               <Pressable style={styles.noteLink} onPress={() => setEditing(true)} hitSlop={8}>
                 <Text style={styles.link}>
@@ -543,6 +638,11 @@ export default function ReviewScreen() {
         </View>
       </ScrollView>
 
+      {!result && recall && !hinted && (
+        <Pressable style={styles.override} onPress={() => setHinted(true)} hitSlop={8}>
+          <Text style={styles.link}>{t('review.showLetters')}</Text>
+        </Pressable>
+      )}
       {!result && recall && (
         <View style={styles.row}>
           <Pressable style={[styles.secondary, styles.flex]} onPress={() => open(false)}>
@@ -568,19 +668,38 @@ export default function ReviewScreen() {
         </Pressable>
       )}
 
-      {result && grades.length === 0 && (
+      {result && !rated && (
         <>
           <Pressable
             style={[styles.primary, saving && styles.off]}
             disabled={saving}
-            onPress={() => void onGrade(result.correct === false ? 1 : 3)}
+            onPress={() => void onGrade(result.correct === false ? 1 : usual)}
           >
             <Text style={styles.primaryLabel}>
               {t('review.continue')}
-              {!practice && ` · ${intervalLabel(result.due[1] - result.at)}`}
+              {!practice &&
+                (result.correct === false
+                  ? ` · ${intervalLabel(result.due[1] - result.at)}`
+                  : ` · ${t(`review.${GRADE_KEYS[usual]}`)} ${intervalLabel(result.due[usual] - result.at)}`)}
             </Text>
           </Pressable>
-          {!practice && (
+          {others.length > 0 && (
+            <View style={styles.otherGrades}>
+              {others.map((grade) => (
+                <Pressable
+                  key={grade}
+                  disabled={saving}
+                  onPress={() => void onGrade(grade)}
+                  hitSlop={8}
+                >
+                  <Text style={styles.link}>
+                    {`${t(`review.${GRADE_KEYS[grade]}`)} · ${intervalLabel(result.due[grade] - result.at)}`}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+          {!practice && result.correct === false && (
             <Pressable
               style={styles.override}
               onPress={() => setResult({ ...result, correct: true })}
@@ -591,13 +710,11 @@ export default function ReviewScreen() {
           )}
         </>
       )}
-      {result && grades.length > 0 && (
+      {result && rated && (
         <>
-          <Text style={styles.gradeHelp}>
-            {t(result.correct === null ? 'review.rateSelf' : 'review.rateEase')}
-          </Text>
+          <Text style={styles.gradeHelp}>{t('review.rateSelf')}</Text>
           <View style={styles.row}>
-            {grades.map((grade) => (
+            {([1, 2, 3, 4] as Grade[]).map((grade) => (
               <Pressable
                 key={grade}
                 style={[styles.grade, grade === 1 && styles.gradeAgain, saving && styles.off]}
@@ -700,6 +817,32 @@ const makeStyles = (colors: Palette) =>
       marginBottom: spacing.xs,
     },
     answerWord: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },
+    answerDetail: { marginTop: spacing.xs, fontSize: 14, color: colors.muted },
+    translation: { marginTop: spacing.md, fontSize: 15, fontStyle: 'italic', color: colors.text },
+    letters: {
+      marginTop: spacing.sm,
+      fontFamily: readingFont,
+      fontSize: 19,
+      letterSpacing: 2,
+      color: colors.text,
+    },
+    otherGrades: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: spacing.xl,
+      paddingTop: spacing.md,
+    },
+    missed: { alignSelf: 'stretch', marginTop: spacing.lg },
+    missedRow: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: spacing.md,
+      paddingVertical: spacing.sm,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    missedWord: { fontFamily: readingFont, fontSize: 17, fontWeight: '700', color: colors.text },
+    missedMeaning: { flex: 1, fontSize: 14, color: colors.muted },
     answerNote: { marginTop: spacing.xs, fontSize: 17, fontStyle: 'italic', color: colors.text },
     sentenceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
     wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

@@ -7,6 +7,7 @@ import {
   getPracticeItems,
   getReviewQueue,
   getTodayStats,
+  listMissedToday,
   listCardsByWord,
   listWordProgress,
   nextDueTime,
@@ -149,6 +150,9 @@ describe('review extras', () => {
 
     await answer(db, 'bus', 1, morning);
     await answer(db, 'bus', 3, morning + 120_000);
+    const [missed] = await listMissedToday(db, morning + 200_000);
+    expect((await listWords(db)).find((word) => word.id === missed)?.surface).toBe('bus');
+    expect(await listMissedToday(db, morning + 2 * DAY)).toEqual([]);
     expect(await getTodayStats(db, morning + 200_000)).toEqual({
       answered: 2,
       correct: 1,
