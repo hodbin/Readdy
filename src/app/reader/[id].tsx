@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, spacing } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
-import { listWords, saveWord, type SavedWord } from '@/db/savedWords';
+import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import {
   chunkTokens,
   isInsideRun,
@@ -24,8 +24,9 @@ import {
   wordRange,
   type Rect,
 } from '@/reader/layout';
+import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
-import { normalize, tokenize, type Token } from '@/reader/tokenize';
+import { tokenize } from '@/reader/tokenize';
 
 /** Words picked so far; they always belong to a single sentence. */
 interface Picked {
@@ -46,26 +47,6 @@ interface Drag {
   paragraph: number;
   sentence: number;
   anchor: number;
-}
-
-/**
- * Word positions to mark as saved in one sentence: the exact places that were
- * saved, plus any other occurrence of a saved single word.
- */
-function savedWordIndexes(saved: SavedWord[], sentence: string, tokens: Token[]): Set<number> {
-  const singleWords = new Set(
-    saved.filter((entry) => !entry.normalized.includes(' ')).map((entry) => entry.normalized),
-  );
-  const here = saved.filter((entry) => entry.sentence === sentence);
-  const result = new Set<number>();
-  for (const token of tokens) {
-    if (!token.isWord) continue;
-    const savedHere = here.some((entry) =>
-      entry.spans.some(([start, end]) => token.start >= start && token.end <= end),
-    );
-    if (savedHere || singleWords.has(normalize(token.text))) result.add(token.wordIndex);
-  }
-  return result;
 }
 
 export default function ReaderScreen() {
@@ -93,12 +74,13 @@ export default function ReaderScreen() {
   /** Measured boxes of each chunk, per paragraph, relative to the paragraph. */
   const chunkRects = useRef<(Rect | undefined)[][]>([]);
 
-  const tokens = useMemo(
-    () => text?.paragraphs.map((paragraph) => paragraph.map(tokenize)) ?? [],
-    [text],
-  );
+  // The title is block 0, so its words can be saved like any other; the
+  // paragraphs follow. "paragraph" indexes below refer to these blocks.
+  const blocks = useMemo(() => (text ? [[text.title], ...text.paragraphs] : []), [text]);
 
-  // Each paragraph as a flat list of chunks, remembering their sentence.
+  const tokens = useMemo(() => blocks.map((block) => block.map(tokenize)), [blocks]);
+
+  // Each block as a flat list of chunks, remembering their sentence.
   const paragraphChunks = useMemo(
     () =>
       tokens.map((sentences) =>
@@ -111,10 +93,10 @@ export default function ReaderScreen() {
 
   const savedIndexes = useMemo(
     () =>
-      text?.paragraphs.map((paragraph, p) =>
-        paragraph.map((sentence, s) => savedWordIndexes(saved, sentence, tokens[p][s])),
-      ) ?? [],
-    [saved, text, tokens],
+      blocks.map((block, p) =>
+        block.map((sentence, s) => savedWordIndexes(saved, sentence, tokens[p][s])),
+      ),
+    [saved, blocks, tokens],
   );
 
   // Reload on focus so words added elsewhere are marked too.
@@ -205,7 +187,17 @@ export default function ReaderScreen() {
       const { paragraph, sentence, anchor: wordIndex } = word;
       const sameSentence =
         current && current.paragraph === paragraph && current.sentence === sentence;
-      if (!sameSentence) return { paragraph, sentence, wordIndexes: [wordIndex] };
+      if (!sameSentence) {
+        // Tapping a word saved from this sentence selects the whole saved
+        // entry, so that a phrase can be removed in one go.
+        const sentenceTokens = tokens[paragraph][sentence];
+        const entry = entryAtWord(saved, blocks[paragraph][sentence], sentenceTokens, wordIndex);
+        return {
+          paragraph,
+          sentence,
+          wordIndexes: entry ? wordIndexesOfEntry(entry, sentenceTokens) : [wordIndex],
+        };
+      }
       const wordIndexes = current.wordIndexes.includes(wordIndex)
         ? current.wordIndexes.filter((index) => index !== wordIndex)
         : [...current.wordIndexes, wordIndex];
@@ -298,7 +290,7 @@ export default function ReaderScreen() {
   };
 
   const pickedSet = new Set(picked?.wordIndexes ?? []);
-  const pickedSentence = picked ? text.paragraphs[picked.paragraph][picked.sentence] : null;
+  const pickedSentence = picked ? blocks[picked.paragraph][picked.sentence] : null;
   const selection =
     picked && pickedSentence
       ? buildSelection(
@@ -307,6 +299,23 @@ export default function ReaderScreen() {
           picked.wordIndexes,
         )
       : null;
+
+  const savedEntry =
+    selection && pickedSentence
+      ? findEntry(saved, pickedSentence, selection.normalized)
+      : undefined;
+
+  const onDelete = async () => {
+    if (!savedEntry) return;
+    try {
+      await deleteWord(db, savedEntry.id);
+      setSaved((current) => current.filter((entry) => entry.id !== savedEntry.id));
+      setPicked(null);
+      showNotice(t('reader.deleted', { word: savedEntry.surface }));
+    } catch {
+      showNotice(t('reader.deleteFailed'));
+    }
+  };
 
   const onSave = async () => {
     if (!selection || !pickedSentence) return;
@@ -341,11 +350,10 @@ export default function ReaderScreen() {
           onTouchCancel={onTouchCancel}
         >
           <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
-          <Text style={styles.title}>{text.title}</Text>
           {paragraphChunks.map((chunks, p) => (
             <View
               key={p}
-              style={styles.paragraph}
+              style={p === 0 ? styles.titleBlock : styles.paragraph}
               onLayout={(event) => {
                 const { x, y } = event.nativeEvent.layout;
                 paragraphOffsets.current[p] = { x, y };
@@ -358,7 +366,7 @@ export default function ReaderScreen() {
                 return (
                   <Text
                     key={c}
-                    style={styles.chunk}
+                    style={p === 0 ? styles.titleChunk : styles.chunk}
                     onLayout={(event) => {
                       (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
                     }}
@@ -405,7 +413,9 @@ export default function ReaderScreen() {
             <Text style={styles.barWord} numberOfLines={2}>
               {selection.surface}
             </Text>
-            <Text style={styles.barHint}>{t('reader.phraseHint')}</Text>
+            <Text style={styles.barHint}>
+              {t(savedEntry ? 'reader.savedHint' : 'reader.phraseHint')}
+            </Text>
             <View style={styles.barButtons}>
               <Pressable
                 style={[styles.button, styles.buttonSecondary]}
@@ -413,9 +423,15 @@ export default function ReaderScreen() {
               >
                 <Text style={styles.buttonSecondaryText}>{t('reader.cancel')}</Text>
               </Pressable>
-              <Pressable style={[styles.button, styles.buttonPrimary]} onPress={onSave}>
-                <Text style={styles.buttonPrimaryText}>{t('reader.save')}</Text>
-              </Pressable>
+              {savedEntry ? (
+                <Pressable style={[styles.button, styles.buttonDanger]} onPress={onDelete}>
+                  <Text style={styles.buttonPrimaryText}>{t('reader.delete')}</Text>
+                </Pressable>
+              ) : (
+                <Pressable style={[styles.button, styles.buttonPrimary]} onPress={onSave}>
+                  <Text style={styles.buttonPrimaryText}>{t('reader.save')}</Text>
+                </Pressable>
+              )}
             </View>
           </>
         ) : (
@@ -433,13 +449,13 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1 },
   content: { flexGrow: 1, padding: spacing.lg, paddingBottom: spacing.lg * 2 },
   level: { fontSize: 13, fontWeight: '700', color: colors.muted, textTransform: 'uppercase' },
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: colors.text,
+  titleBlock: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     marginTop: spacing.xs,
     marginBottom: spacing.md,
   },
+  titleChunk: { fontSize: 26, lineHeight: 34, fontWeight: '700', color: colors.text },
   paragraph: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md },
   chunk: { fontSize: 19, lineHeight: 32, color: colors.text },
   picked: { backgroundColor: colors.selected },
@@ -457,6 +473,7 @@ const styles = StyleSheet.create({
   barButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
   button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 10 },
   buttonPrimary: { backgroundColor: colors.primary },
+  buttonDanger: { backgroundColor: colors.danger },
   buttonPrimaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
   buttonSecondary: { borderWidth: 1, borderColor: colors.border },
   buttonSecondaryText: { color: colors.text, fontSize: 16 },
