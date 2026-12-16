@@ -1,8 +1,9 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'expo-router';
 import { Text, type ColorValue } from 'react-native';
 
-import { colors } from '@/components/theme';
+import { colors, spacing } from '@/components/theme';
 
 function TabGlyph({ glyph, color }: { glyph: string; color: ColorValue }) {
   return <Text style={{ color, fontSize: 18, fontWeight: '700' }}>{glyph}</Text>;
@@ -31,6 +32,14 @@ export default function TabsLayout() {
         name="words"
         options={{
           title: t('tabs.words'),
+          headerRight: () => (
+            <Link
+              href="/backup"
+              style={{ color: colors.primary, padding: spacing.md, fontSize: 15 }}
+            >
+              {t('words.backup')}
+            </Link>
+          ),
           tabBarIcon: ({ color }) => <TabGlyph glyph="Aa" color={color} />,
         }}
       />

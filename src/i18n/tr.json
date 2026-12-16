@@ -50,7 +50,8 @@
     "noMatch": "Aramana uyan kayıt yok.",
     "filterAll": "Tümü",
     "filterNoSource": "Kaynaksız",
-    "loadFailed": "Kelimeler yüklenemedi."
+    "loadFailed": "Kelimeler yüklenemedi.",
+    "backup": "Yedek / Dışa aktar"
   },
   "wordSheet": {
     "note": "Türkçe karşılık / not",
@@ -74,6 +75,35 @@
     "errorNotInSentence": "Kelime cümlede bu biçimde geçmiyor. Cümledeki haliyle yaz; ayrık öbekte araya ... koy.",
     "alreadySaved": "Bu kelime bu cümleyle zaten kayıtlı.",
     "saveFailed": "Kaydedilemedi. Tekrar dene."
+  },
+  "backup": {
+    "title": "Yedek / Dışa aktar",
+    "exportHeading": "Kelimelerimi dışarı al",
+    "excel": "Excel tablosu",
+    "excelText": "Kelimelerin, cümleleri ve notlarınla bir tablo. Excel ya da Google E-Tablolar ile açılır.",
+    "pdf": "PDF",
+    "pdfText": "Okumak ya da yazdırmak için düzenli bir liste.",
+    "backupHeading": "Yedek",
+    "backup": "Yedek al",
+    "backupText": "Bütün kayıtlarını tek dosyada saklar. Dosyayı Drive'a ya da kendine e-postayla gönderebilirsin.",
+    "restore": "Yedekten geri yükle",
+    "restoreText": "Daha önce aldığın yedek dosyasını seç. Şu anki kayıtların silinmez; eksik olanlar eklenir.",
+    "restoreTitle": "Yedek geri yüklensin mi?",
+    "restoreMessage": "{{date}} tarihli yedekte {{n}} kayıt var. Şu anki kayıtların silinmez; listende olmayanlar eklenir.",
+    "restoreConfirm": "Geri yükle",
+    "restored": "{{added}} kayıt eklendi, {{existing}} kayıt zaten vardı.",
+    "nothing": "Henüz kayıtlı kelimen yok.",
+    "exportFailed": "Dosya hazırlanamadı. Tekrar dene.",
+    "restoreFailed": "Geri yüklenemedi. Kayıtların değişmedi.",
+    "notABackup": "Bu dosya bir Readdy yedeği değil ya da bozulmuş.",
+    "newerVersion": "Bu yedek uygulamanın daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelle.",
+    "pdfTitle": "Readdy · Kelimelerim",
+    "pdfSubtitle": "{{n}} kayıt · {{date}}",
+    "colWord": "Kelime",
+    "colSentence": "Cümle",
+    "colNote": "Not",
+    "colSource": "Kaynak",
+    "colDate": "Tarih"
   },
   "app": {
     "dbError": "Veritabanı açılamadı."

@@ -58,6 +58,7 @@ src/app/         Expo Router screens only; no business logic
 src/db/          driver interface, migrations, repositories
 src/reader/      tokenizer, selection and normalisation (pure TS)
 src/content/     text types, registry, visibility rules
+src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI
 content/texts/   in-app texts as JSON (status, level, sentences)
@@ -78,6 +79,9 @@ docs/checklists/ step-by-step lists for first-time tasks
 - `spans` is a JSON list of `[start, end)` offsets into `sentence`. A phrase may
   be discontinuous ("gave … up"), so there can be more than one span.
 - In-app texts are not stored in the database. Entries point to them by id.
+- Backup is a versioned JSON file (`BACKUP_FORMAT` in `src/backup/backupFile.ts`).
+  Restoring merges: it never deletes or overwrites existing entries. Bump the
+  format number when the file shape changes and keep reading older formats.
 
 ### Content
 
