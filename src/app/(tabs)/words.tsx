@@ -152,6 +152,7 @@ export default function WordsScreen() {
       <FlatList
         data={shown}
         extraData={selectedIds}
+        style={styles.listView}
         keyExtractor={(word) => String(word.id)}
         contentContainerStyle={styles.list}
         ListHeaderComponent={
@@ -235,7 +236,13 @@ export default function WordsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  filters: { flexGrow: 0, borderBottomWidth: 1, borderBottomColor: colors.border },
+  // flexShrink 0: otherwise the row is squeezed when the selection bar appears.
+  filters: {
+    flexGrow: 0,
+    flexShrink: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
   filtersContent: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: spacing.sm },
   chip: {
     borderWidth: 1,
@@ -248,6 +255,7 @@ const styles = StyleSheet.create({
   chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   chipText: { fontSize: 14, color: colors.text },
   chipTextActive: { color: colors.onPrimary, fontWeight: '600' },
+  listView: { flex: 1 },
   list: { padding: spacing.md, paddingBottom: 96 },
   total: { fontSize: 13, color: colors.muted, marginBottom: spacing.sm },
   card: {
@@ -260,6 +268,7 @@ const styles = StyleSheet.create({
   },
   cardSelected: { borderColor: colors.primary, backgroundColor: colors.selectedCard },
   selectionBar: {
+    flexShrink: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
