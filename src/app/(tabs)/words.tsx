@@ -1,18 +1,22 @@
 import { Link, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { colors, spacing } from '@/components/theme';
 import { ALL_TEXTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, type SavedWord } from '@/db/savedWords';
+import { filterWords, sourceFilters } from '@/words/filters';
+
+function textTitle(textId: string): string | undefined {
+  return ALL_TEXTS.find((text) => text.id === textId)?.title;
+}
 
 function sourceName(word: SavedWord, manualLabel: string): string {
-  if (word.sourceTextId) {
-    return ALL_TEXTS.find((text) => text.id === word.sourceTextId)?.title ?? word.sourceTextId;
-  }
+  if (word.sourceTextId) return textTitle(word.sourceTextId) ?? word.sourceTextId;
   return word.sourceLabel ?? manualLabel;
 }
 
@@ -38,29 +42,59 @@ export default function WordsScreen() {
     }, [reload]),
   );
 
-  const confirmDelete = (word: SavedWord) => {
-    Alert.alert(t('words.deleteTitle'), t('words.deleteMessage', { word: word.surface }), [
-      { text: t('words.cancel'), style: 'cancel' },
-      {
-        text: t('words.delete'),
-        style: 'destructive',
-        onPress: async () => {
-          await deleteWord(db, word.id);
-          await reload();
-        },
-      },
-    ]);
+  const [filterKey, setFilterKey] = useState<string | null>(null);
+  const [toDelete, setToDelete] = useState<SavedWord | null>(null);
+
+  const filters = useMemo(() => sourceFilters(words, textTitle), [words]);
+  // If the last word of the chosen source is deleted, fall back to everything.
+  const activeKey = filters.some((filter) => filter.key === filterKey) ? filterKey : null;
+  const shown = useMemo(() => filterWords(words, activeKey), [words, activeKey]);
+
+  const onConfirmDelete = async () => {
+    const word = toDelete;
+    setToDelete(null);
+    if (!word) return;
+    try {
+      await deleteWord(db, word.id);
+    } finally {
+      await reload();
+    }
   };
 
   return (
     <View style={styles.screen}>
+      {filters.length > 1 && (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.filters}
+          contentContainerStyle={styles.filtersContent}
+        >
+          {[{ key: null, label: t('words.filterAll'), count: words.length }, ...filters].map(
+            (filter) => {
+              const active = filter.key === activeKey;
+              return (
+                <Pressable
+                  key={filter.key ?? 'all'}
+                  style={[styles.chip, active && styles.chipActive]}
+                  onPress={() => setFilterKey(filter.key)}
+                >
+                  <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                    {filter.label ?? t('words.filterNoSource')} · {filter.count}
+                  </Text>
+                </Pressable>
+              );
+            },
+          )}
+        </ScrollView>
+      )}
       <FlatList
-        data={words}
+        data={shown}
         keyExtractor={(word) => String(word.id)}
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           words.length > 0 ? (
-            <Text style={styles.total}>{t('words.total', { n: words.length })}</Text>
+            <Text style={styles.total}>{t('words.total', { n: shown.length })}</Text>
           ) : undefined
         }
         ListEmptyComponent={
@@ -70,7 +104,7 @@ export default function WordsScreen() {
           <View style={styles.card}>
             <View style={styles.cardHeader}>
               <Text style={styles.word}>{item.surface}</Text>
-              <Pressable onPress={() => confirmDelete(item)} hitSlop={12}>
+              <Pressable onPress={() => setToDelete(item)} hitSlop={12}>
                 <Text style={styles.delete}>{t('words.delete')}</Text>
               </Pressable>
             </View>
@@ -87,6 +121,16 @@ export default function WordsScreen() {
           </View>
         )}
       />
+      <ConfirmDialog
+        visible={toDelete !== null}
+        title={t('words.deleteTitle')}
+        message={toDelete ? t('words.deleteMessage', { word: toDelete.surface }) : undefined}
+        confirmLabel={t('words.delete')}
+        cancelLabel={t('words.cancel')}
+        destructive
+        onConfirm={onConfirmDelete}
+        onCancel={() => setToDelete(null)}
+      />
       <Link href="/add-word" asChild>
         <Pressable style={styles.addButton} android_ripple={{ color: colors.selected }}>
           <Text style={styles.addButtonText}>+ {t('words.add')}</Text>
@@ -98,6 +142,19 @@ export default function WordsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  filters: { flexGrow: 0, borderBottomWidth: 1, borderBottomColor: colors.border },
+  filtersContent: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: spacing.sm },
+  chip: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  chipText: { fontSize: 14, color: colors.text },
+  chipTextActive: { color: colors.onPrimary, fontWeight: '600' },
   list: { padding: spacing.md, paddingBottom: 96 },
   total: { fontSize: 13, color: colors.muted, marginBottom: spacing.sm },
   card: {

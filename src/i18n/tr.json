@@ -30,6 +30,8 @@
     "deleteMessage": "\"{{word}}\" listeden kaldırılacak.",
     "cancel": "Vazgeç",
     "sourceManual": "Elle eklendi",
+    "filterAll": "Tümü",
+    "filterNoSource": "Kaynaksız",
     "loadFailed": "Kelimeler yüklenemedi."
   },
   "addWord": {
