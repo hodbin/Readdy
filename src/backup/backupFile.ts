@@ -8,7 +8,7 @@ import { DIRECTIONS, type CardState, type Direction } from '@/review/cards';
 export const BACKUP_FORMAT = 2;
 
 export type BackupWord = ImportedWord;
-export type BackupCard = { direction: Direction; state: CardState };
+export type BackupCard = { direction: Direction; state: CardState; suspended?: boolean };
 
 export interface Backup {
   /** UTC milliseconds. */
@@ -64,7 +64,7 @@ const CARD_NUMBERS = [
 
 function parseCard(value: unknown): BackupCard | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { direction, state } = value as Record<string, unknown>;
+  const { direction, state, suspended } = value as Record<string, unknown>;
   if (!DIRECTIONS.includes(direction as Direction)) return null;
   if (typeof state !== 'object' || state === null) return null;
   const fields = state as Record<string, unknown>;
@@ -77,7 +77,11 @@ function parseCard(value: unknown): BackupCard | null {
   if (lastReview !== null && (typeof lastReview !== 'number' || !Number.isFinite(lastReview))) {
     return null;
   }
-  return { direction: direction as Direction, state: fields as unknown as CardState };
+  return {
+    direction: direction as Direction,
+    state: fields as unknown as CardState,
+    suspended: suspended === true,
+  };
 }
 
 /** Cards are optional (format 1 has none); a damaged card rejects the word. */

@@ -74,6 +74,12 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_review_log_reviewed_at ON review_log (reviewed_at);
     `,
   },
+  {
+    version: 4,
+    sql: `
+      ALTER TABLE review_cards ADD COLUMN suspended INTEGER NOT NULL DEFAULT 0;
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

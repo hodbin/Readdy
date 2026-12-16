@@ -1,8 +1,8 @@
 import type { CardPhase, Direction } from '../cards';
 import { describeInterval, clozeSentence } from '../present';
-import { buildQueue, startOfLocalDay, type QueueCard } from '../queue';
+import { buildQueue, endOfStudyDay, startOfStudyDay, type QueueCard } from '../queue';
 
-const now = 1_000_000;
+const now = new Date(2026, 11, 16, 10, 0).getTime();
 let nextId = 1;
 function card(wordId: number, direction: Direction, phase: CardPhase, due: number): QueueCard {
   return { id: nextId++, wordId, direction, phase, due };
@@ -13,10 +13,21 @@ const ids = (cards: QueueCard[]) => cards.map((c) => c.id);
 describe('buildQueue', () => {
   it('takes due and new cards and leaves future ones', () => {
     const due = card(1, 'recognize', 2, now - 5);
-    const future = card(2, 'recognize', 2, now + 5);
+    const tomorrow = card(2, 'recognize', 2, endOfStudyDay(now));
+    const learningLater = card(4, 'recognize', 1, now + 5);
     const fresh = card(3, 'recognize', 0, now + 999);
-    const queue = buildQueue([future, fresh, due], { now, answeredToday: none, newDoneToday: 0 });
+    const queue = buildQueue([tomorrow, learningLater, fresh, due], {
+      now,
+      answeredToday: none,
+      newDoneToday: 0,
+    });
     expect(ids(queue)).toEqual([due.id, fresh.id]);
+  });
+
+  it('takes a review that falls due later the same study day', () => {
+    const tonight = card(1, 'recognize', 2, endOfStudyDay(now) - 1);
+    const queue = buildQueue([tonight], { now, answeredToday: none, newDoneToday: 0 });
+    expect(ids(queue)).toEqual([tonight.id]);
   });
 
   it('orders learning, then reviews by how overdue, then new by age', () => {
@@ -79,10 +90,19 @@ describe('buildQueue', () => {
   });
 });
 
-describe('startOfLocalDay', () => {
-  it('returns local midnight of the same day', () => {
+describe('study day', () => {
+  it('starts at four in the morning', () => {
     const afternoon = new Date(2026, 11, 16, 15, 42, 7).getTime();
-    expect(startOfLocalDay(afternoon)).toBe(new Date(2026, 11, 16).getTime());
+    expect(startOfStudyDay(afternoon)).toBe(new Date(2026, 11, 16, 4).getTime());
+    expect(endOfStudyDay(afternoon)).toBe(new Date(2026, 11, 17, 4).getTime());
+  });
+
+  it('counts the small hours as the evening before', () => {
+    const late = new Date(2026, 11, 17, 1, 30).getTime();
+    expect(startOfStudyDay(late)).toBe(new Date(2026, 11, 16, 4).getTime());
+    expect(startOfStudyDay(new Date(2026, 11, 17, 4).getTime())).toBe(
+      new Date(2026, 11, 17, 4).getTime(),
+    );
   });
 });
 

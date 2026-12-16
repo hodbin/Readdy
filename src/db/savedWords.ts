@@ -201,7 +201,7 @@ export interface ImportResult {
 
 /** A saved word as it travels in a backup, with its review progress if any. */
 export type ImportedWord = Omit<SavedWord, 'id'> & {
-  cards?: { direction: Direction; state: CardState }[];
+  cards?: { direction: Direction; state: CardState; suspended?: boolean }[];
 };
 
 /**
@@ -232,12 +232,12 @@ export async function importWords(db: DbDriver, words: ImportedWord[]): Promise<
       );
       if (result.changes > 0) {
         added++;
-        for (const { direction, state } of word.cards ?? []) {
+        for (const { direction, state, suspended } of word.cards ?? []) {
           await db.run(
             `INSERT INTO review_cards
                (word_id, direction, due, stability, difficulty, elapsed_days, scheduled_days,
-                learning_steps, reps, lapses, state, last_review)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                learning_steps, reps, lapses, state, last_review, suspended)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT (word_id, direction) DO NOTHING`,
             [
               result.lastInsertRowId,
@@ -252,6 +252,7 @@ export async function importWords(db: DbDriver, words: ImportedWord[]): Promise<
               state.lapses,
               state.phase,
               state.lastReview,
+              suspended ? 1 : 0,
             ],
           );
         }

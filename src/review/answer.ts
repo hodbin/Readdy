@@ -17,9 +17,50 @@ export function isTypedCorrect(typed: string, surface: string): boolean {
 }
 
 /**
+ * Number of slips between two strings: a letter added, dropped or replaced, or
+ * two neighbouring letters swapped ("recieve"), each counted once.
+ */
+function editDistance(a: string, b: string): number {
+  const rows: number[][] = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(
+        rows[i - 1][j] + 1,
+        row[j - 1] + 1,
+        rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        row[j] = Math.min(row[j], rows[i - 2][j - 2] + 1);
+      }
+    }
+    rows.push(row);
+  }
+  return rows[a.length][b.length];
+}
+
+export type TypedVerdict = 'correct' | 'close' | 'wrong';
+
+/**
+ * Judges a typed answer. "close" is a slip of the finger: one slip in a word
+ * of five letters or more, two in one of nine or more. Short words get no
+ * tolerance, because "form" and "from" are different words.
+ */
+export function judgeTyped(typed: string, surface: string): TypedVerdict {
+  if (isTypedCorrect(typed, surface)) return 'correct';
+  const answer = simplify(typed);
+  const target = simplify(surface);
+  if (answer === '') return 'wrong';
+  const allowed = target.length >= 9 ? 2 : target.length >= 5 ? 1 : 0;
+  return allowed > 0 && editDistance(answer, target) <= allowed ? 'close' : 'wrong';
+}
+
+/**
  * Answer options for a meaning question: the right note and up to three
- * different notes from other entries, shuffled. Returns null when there are
- * fewer than two other notes, because a choice between two is a coin toss.
+ * different notes from other entries, shuffled. Options of the same shape as
+ * the answer (one word, or several) are preferred, so the answer does not
+ * stand out. Returns null when there are fewer than two other notes, because
+ * a choice between two is a coin toss.
  *
  * @param random returns a number in [0, 1); injected so tests are repeatable
  */
@@ -45,5 +86,9 @@ export function buildChoices(
     distinct.push(note);
   }
   if (distinct.length < 2) return null;
-  return shuffle([correct, ...shuffle(distinct).slice(0, 3)]);
+  const isPhrase = (text: string) => simplify(text).includes(' ');
+  const shuffled = shuffle(distinct);
+  const sameShape = shuffled.filter((note) => isPhrase(note) === isPhrase(correct));
+  const otherShape = shuffled.filter((note) => isPhrase(note) !== isPhrase(correct));
+  return shuffle([correct, ...[...sameShape, ...otherShape].slice(0, 3)]);
 }
