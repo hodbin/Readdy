@@ -190,3 +190,51 @@ export async function countWordsByText(db: DbDriver): Promise<Record<string, num
   );
   return Object.fromEntries(rows.map((row) => [row.source_text_id, row.n]));
 }
+
+export interface ImportResult {
+  added: number;
+  /** Entries that were already there (same word in the same sentence). */
+  alreadyThere: number;
+}
+
+/**
+ * Adds entries from a backup, all or none. Nothing existing is removed or
+ * overwritten; an existing entry only gains the backup's note if it has none.
+ */
+export async function importWords(
+  db: DbDriver,
+  words: Omit<SavedWord, 'id'>[],
+): Promise<ImportResult> {
+  let added = 0;
+  await db.transaction(async () => {
+    for (const word of words) {
+      const result = await db.run(
+        `INSERT INTO saved_words
+           (surface, normalized, sentence, spans, source_type, source_text_id, source_label, note, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (normalized, sentence) DO NOTHING`,
+        [
+          word.surface,
+          word.normalized,
+          word.sentence,
+          JSON.stringify(word.spans),
+          word.sourceType,
+          emptyToNull(word.sourceTextId),
+          emptyToNull(word.sourceLabel),
+          emptyToNull(word.note),
+          word.createdAt,
+        ],
+      );
+      if (result.changes > 0) {
+        added++;
+      } else if (emptyToNull(word.note)) {
+        await db.run(
+          `UPDATE saved_words SET note = ?
+           WHERE normalized = ? AND sentence = ? AND note IS NULL`,
+          [emptyToNull(word.note), word.normalized, word.sentence],
+        );
+      }
+    }
+  });
+  return { added, alreadyThere: words.length - added };
+}
