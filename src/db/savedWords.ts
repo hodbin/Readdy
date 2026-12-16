@@ -139,6 +139,17 @@ export async function listWordsForText(db: DbDriver, textId: string): Promise<Sa
   return rows.map(fromRow);
 }
 
+/** Book names the user has typed before, most recently used first. */
+export async function listSourceLabels(db: DbDriver): Promise<string[]> {
+  const rows = await db.getAll<{ source_label: string }>(
+    `SELECT source_label FROM saved_words
+     WHERE source_label IS NOT NULL
+     GROUP BY source_label
+     ORDER BY MAX(created_at) DESC, MAX(id) DESC`,
+  );
+  return rows.map((row) => row.source_label);
+}
+
 export async function countWords(db: DbDriver): Promise<number> {
   const row = await db.getFirst<{ n: number }>('SELECT COUNT(*) AS n FROM saved_words');
   return row?.n ?? 0;

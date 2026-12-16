@@ -3,6 +3,7 @@ import { migrate } from '../migrations';
 import {
   countWords,
   deleteWord,
+  listSourceLabels,
   listWords,
   listWordsForText,
   saveWord,
@@ -117,6 +118,15 @@ describe('saved words repository', () => {
     );
     expect(word.sourceLabel).toBeNull();
     expect(word.note).toBe('hafta');
+  });
+
+  it('lists distinct book names, most recently used first', async () => {
+    const manual = { sourceType: 'manual' as const, sourceTextId: null };
+    await saveWord(db, entry({ ...manual, sentence: 'One week.', sourceLabel: 'Old Book' }), 1);
+    await saveWord(db, entry({ ...manual, sentence: 'Two weeks.', sourceLabel: 'New Book' }), 2);
+    await saveWord(db, entry({ ...manual, sentence: 'A week.', sourceLabel: 'Old Book' }), 3);
+    await saveWord(db, entry(), 4);
+    expect(await listSourceLabels(db)).toEqual(['Old Book', 'New Book']);
   });
 
   it('rejects empty input', async () => {
