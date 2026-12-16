@@ -30,6 +30,19 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_saved_words_source_text ON saved_words (source_text_id);
     `,
   },
+  {
+    version: 2,
+    sql: `
+      CREATE TABLE settings (
+        key   TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+      );
+      CREATE TABLE text_progress (
+        text_id TEXT PRIMARY KEY,
+        read_at INTEGER NOT NULL
+      );
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

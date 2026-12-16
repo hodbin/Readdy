@@ -172,3 +172,21 @@ export async function deleteWords(db: DbDriver, ids: number[]): Promise<number> 
   });
   return deleted;
 }
+
+/** Sets or clears the user's own note on an entry. Returns true if the entry exists. */
+export async function updateNote(db: DbDriver, id: number, note: string | null): Promise<boolean> {
+  const result = await db.run('UPDATE saved_words SET note = ? WHERE id = ?', [
+    emptyToNull(note),
+    id,
+  ]);
+  return result.changes > 0;
+}
+
+/** Number of entries saved from each in-app text, by text id. */
+export async function countWordsByText(db: DbDriver): Promise<Record<string, number>> {
+  const rows = await db.getAll<{ source_text_id: string; n: number }>(
+    `SELECT source_text_id, COUNT(*) AS n FROM saved_words
+     WHERE source_text_id IS NOT NULL GROUP BY source_text_id`,
+  );
+  return Object.fromEntries(rows.map((row) => [row.source_text_id, row.n]));
+}

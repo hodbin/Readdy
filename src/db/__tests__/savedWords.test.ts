@@ -2,12 +2,14 @@ import type { DbDriver } from '../driver';
 import { migrate } from '../migrations';
 import {
   countWords,
+  countWordsByText,
   deleteWord,
   deleteWords,
   listSourceLabels,
   listWords,
   listWordsForText,
   saveWord,
+  updateNote,
   type NewSavedWord,
 } from '../savedWords';
 import { createMemoryDriver } from '../testing/memoryDriver';
@@ -151,5 +153,22 @@ describe('saved words repository', () => {
     expect(await deleteWords(db, [a.word.id, c.word.id, 9999])).toBe(2);
     expect((await listWords(db)).map((w) => w.id)).toEqual([b.word.id]);
     expect(await deleteWords(db, [])).toBe(0);
+  });
+
+  it('sets, trims and clears a note', async () => {
+    const { word } = await saveWord(db, entry());
+    expect(await updateNote(db, word.id, '  hafta ')).toBe(true);
+    expect((await listWords(db))[0].note).toBe('hafta');
+    expect(await updateNote(db, word.id, '   ')).toBe(true);
+    expect((await listWords(db))[0].note).toBeNull();
+    expect(await updateNote(db, 9999, 'x')).toBe(false);
+  });
+
+  it('counts entries per in-app text', async () => {
+    await saveWord(db, entry());
+    await saveWord(db, entry({ sentence: 'One week.' }));
+    await saveWord(db, entry({ sentence: 'Two weeks.', sourceTextId: 'other' }));
+    await saveWord(db, entry({ sentence: 'A week.', sourceType: 'manual', sourceTextId: null }));
+    expect(await countWordsByText(db)).toEqual({ 'sample-text': 2, other: 1 });
   });
 });
