@@ -6,196 +6,462 @@ correct those files (or tell what is wrong), not this page.
 
 **Title** The Map of Quiet Places
 
-_No explanation yet._
+> Sessiz Yerlerin Haritası
+
+The: (belirli tanımlık) · Map: harita (map: harita) · of: -in · Quiet: sessiz (quiet: sessiz) · Places: yerler (place: yer)
 
 **1.1** Most people who climb a hill before sunrise are hoping for a view.
 
-_No explanation yet._
+> Gün doğmadan önce bir tepeye tırmanan çoğu insan güzel bir manzara görmeyi umar.
+
+Most: çoğu · people: insanlar (people: insanlar) · who: (ilgi zamiri: -en) · climb: tırmanan (climb: tırmanmak) · a: bir · hill: tepe (hill: tepe) · before: -den önce · sunrise: gün doğumu (sunrise: gün doğumu) · are: (are hoping: umuyorlar) · hoping: umuyor (hope: ummak) · for: (hope for: ummak) · a: bir · view: manzara (view: manzara)
+
+- **are hoping** (grammar, be + -ing): umuyorlar (şu anda süren durum)
+- **hoping for** (phrasal-verb, hope for): ummak, beklemek
 
 **1.2** Daniel Reeve goes up for the opposite reason: he wants to find a place where there is nothing to hear.
 
-_No explanation yet._
+> Daniel Reeve ise tepeye tam tersi bir nedenle çıkar: duyulacak hiçbir şeyin olmadığı bir yer bulmak ister.
+
+Daniel: Daniel (erkek adı) · Reeve: Reeve (soyadı) · goes: (goes up: çıkar) (go: gitmek) · up: (goes up: çıkar) · for: için, -den dolayı · the: (belirli tanımlık) · opposite: tam tersi (opposite: zıt, karşıt) · reason: neden, sebep (reason: neden, sebep) · he: o (erkek) · wants: ister (want: istemek) · to: (mastar eki: -mek) · find: bulmak (find: bulmak) · a: bir · place: yer (place: yer) · where: (ilgi: -dığı yer) · there: (there is: var) · is: (there is: var) · nothing: hiçbir şey · to: (mastar eki: -ecek) · hear: duyulacak (hear: duymak)
+
+- **goes up** (phrasal-verb, go up): çıkmak, yukarı çıkmak
+- **there is** (grammar, there is + noun): var (bir şeyin varlığı)
 
 **1.3** For the past eleven years he has been drawing a map of the quietest spots in the country, and he admits that the map gets smaller every year.
 
-_No explanation yet._
+> Son on bir yıldır ülkenin en sessiz noktalarının haritasını çiziyor ve haritanın her yıl küçüldüğünü kabul ediyor.
+
+For: (for the past: son … -dir) · the: (for the past: son … -dir) · past: son, geçen (past: geçmiş, son) · eleven: on bir · years: yıl (year: yıl) · he: o (erkek) · has: (has been drawing: çiziyor) · been: (has been drawing: çiziyor) · drawing: çiziyor (draw: çizmek) · a: bir · map: harita (map: harita) · of: -in · the: (belirli tanımlık) · quietest: en sessiz (quiet: sessiz) · spots: noktalar, yerler (spot: nokta, yer) · in: -de · the: (belirli tanımlık) · country: ülke (country: ülke) · and: ve · he: o (erkek) · admits: kabul ediyor, itiraf ediyor (admit: kabul etmek, itiraf etmek) · that: (bağlaç: -dığını) · the: (belirli tanımlık) · map: harita (map: harita) · gets: (gets smaller: küçülür) (get: olmak, hale gelmek) · smaller: daha küçük (small: küçük) · every: her · year: yıl (year: yıl)
+
+- **For the past** (fixed-phrase, for the past): son … -dir, son … boyunca
+- **has been drawing** (grammar, have been + -ing): çiziyor (geçmişte başlayıp hâlâ süren eylem)
+- **gets smaller** (grammar, get + comparative adjective): küçülür (giderek değişme)
 
 **2.1** Reeve used to be a sound engineer for television.
 
-_No explanation yet._
+> Reeve eskiden televizyonda ses mühendisiydi.
+
+Reeve: Reeve (soyadı) · used: (used to be: eskiden … idi) · to: (used to be: eskiden … idi) · be: (used to be: eskiden … idi) · a: bir · sound: ses (sound: ses) · engineer: mühendis (engineer: mühendis) · for: için, -de · television: televizyon (television: televizyon)
+
+- **used to be** (grammar, used to + verb): eskiden … idi (artık değil)
+- **sound engineer** (collocation, sound engineer): ses mühendisi
 
 **2.2** His job was to record birdsong, wind and running water for nature programmes, and at first it seemed like the easiest work in the world.
 
-_No explanation yet._
+> İşi, doğa programları için kuş sesi, rüzgâr ve akan su kaydetmekti; başta bu, dünyanın en kolay işi gibi görünüyordu.
+
+His: onun (erkek) · job: iş (job: iş) · was: -di · to: (mastar eki: -mek) · record: kaydetmek (record: kaydetmek) · birdsong: kuş sesi, kuş ötüşü (birdsong: kuş ötüşü) · wind: rüzgâr (wind: rüzgâr) · and: ve · running: akan (running: akan) · water: su (water: su) · for: için · nature: doğa (nature: doğa) · programmes: programlar (programme: program) · and: ve · at: (at first: başta) · first: (at first: başta) · it: bu, o · seemed: görünüyordu (seem: görünmek) · like: gibi · the: (belirli tanımlık) · easiest: en kolay (easy: kolay) · work: iş (work: iş) · in: -de · the: (belirli tanımlık) · world: dünya (world: dünya)
+
+- **running water** (collocation, running water): akan su
+- **nature programmes** (collocation, nature programme): doğa programı, belgesel
+- **at first** (fixed-phrase, at first): başta, ilk başlarda
+- **seemed like** (phrasal-verb, seem like): gibi görünmek
 
 **2.3** Then he began to notice how often he had to stop.
 
-_No explanation yet._
+> Sonra ne kadar sık durmak zorunda kaldığını fark etmeye başladı.
+
+Then: sonra (then: sonra) · he: o (erkek) · began: başladı (begin: başlamak) · to: (mastar eki: -meye) · notice: fark etmek (notice: fark etmek) · how: ne kadar · often: sık (often: sık sık) · he: o (erkek) · had: (had to: zorunda kaldı) · to: (had to: zorunda kaldı) · stop: durmak (stop: durmak)
+
+- **how often** (fixed-phrase, how often): ne sıklıkla, ne kadar sık
+- **had to stop** (grammar, had to + verb): durmak zorunda kaldı (geçmişte zorunluluk)
 
 **2.4** A plane would pass overhead, or a motorbike would roar along a road several kilometres away, and the recording was ruined.
 
-_No explanation yet._
+> Ya bir uçak tepeden geçerdi ya da birkaç kilometre ötedeki bir yolda bir motosiklet gürleyerek giderdi ve kayıt mahvolurdu.
+
+A: bir · plane: uçak (plane: uçak) · would: (would pass: geçerdi) · pass: geçerdi (pass: geçmek) · overhead: tepeden, yukarıdan (overhead: tepeden, yukarıdan) · or: ya da · a: bir · motorbike: motosiklet (motorbike: motosiklet) · would: (would roar: gürleyerek giderdi) · roar: gürleyerek giderdi (roar: gürlemek, kükremek) · along: boyunca · a: bir · road: yol (road: yol) · several: birkaç · kilometres: kilometre (kilometre: kilometre) · away: ötede, uzakta (away: uzakta) · and: ve · the: (belirli tanımlık) · recording: kayıt (recording: kayıt) · was: (was ruined: mahvolurdu) · ruined: mahvolurdu (ruin: mahvetmek)
+
+- **would pass** (grammar, would + verb): geçerdi (geçmişte tekrarlanan eylem)
+- **would roar** (grammar, would + verb): gürleyerek giderdi (geçmişte tekrarlanan eylem)
+- **was ruined** (grammar, be + past participle): mahvolurdu (edilgen)
 
 **2.5** In his first year he could usually count on twenty clean minutes in a morning.
 
-_No explanation yet._
+> İlk yılında, bir sabahta genellikle yirmi dakikalık temiz kayıt alabileceğine güvenebiliyordu.
+
+In: -de · his: onun (erkek) · first: ilk (first: ilk) · year: yıl (year: yıl) · he: o (erkek) · could: (could count on: güvenebiliyordu) · usually: genellikle (usually: genellikle) · count: (count on: güvenmek) (count: saymak) · on: (count on: güvenmek) · twenty: yirmi · clean: temiz, gürültüsüz (clean: temiz) · minutes: dakika (minute: dakika) · in: -de · a: bir · morning: sabah (morning: sabah)
+
+- **could … count** (grammar, could + verb): güvenebiliyordu (geçmişte yapabilme)
+- **count on** (phrasal-verb, count on): -e güvenmek, -e bel bağlamak
 
 **2.6** By his tenth, he was lucky to get three.
 
-_No explanation yet._
+> Onuncu yılına gelindiğinde, üç dakika bulabilirse şanslıydı.
+
+By: -e gelindiğinde · his: onun (erkek) · tenth: onuncu (yıl) · he: o (erkek) · was: -di · lucky: şanslı (lucky: şanslı) · to: (mastar eki: -mek) · get: elde etmek, bulmak (get: elde etmek) · three: üç (dakika)
+
+- **was lucky to get** (fixed-phrase, be lucky to + verb): -ebilirse şanslı olmak (ancak zar zor)
 
 **2.7** "That was when it dawned on me," he says.
 
-_No explanation yet._
+> "İşte o zaman kafama dank etti," diyor.
+
+That: o, bu · was: -di · when: zaman, -diği an · it: (özne; çevrilmez) · dawned: (dawned on: dank etti) (dawn: şafak sökmek) · on: (dawned on: dank etti) · me: bana · he: o (erkek) · says: diyor (say: demek)
+
+- **That was when** (fixed-phrase, that was when): işte o zaman
+- **dawned on** (idiom, dawn on): (birinin) kafasına dank etmek, aklına gelmek
 
 **2.8** "The thing I was being paid to record was running out."
 
-_No explanation yet._
+> "Kaydetmem için bana para ödenen şey tükeniyordu."
+
+The: (belirli tanımlık) · thing: şey (thing: şey) · I: ben · was: (was being paid: para ödeniyordu) · being: (was being paid: para ödeniyordu) · paid: para ödeniyordu (pay: ödemek) · to: (amaç: -mek için) · record: kaydetmek (record: kaydetmek) · was: (was running out: tükeniyordu) · running: (running out: tükeniyor) (run: koşmak) · out: (running out: tükeniyor)
+
+- **was being paid** (grammar, was being + past participle): para ödeniyordu (geçmişte süren edilgen eylem)
+- **was running** (grammar, was + -ing): tükeniyordu (o sırada süren eylem)
+- **running out** (phrasal-verb, run out): tükenmek, bitmek
 
 **3.1** So he gave up his job, bought a second-hand van and set out to measure what was left.
 
-_No explanation yet._
+> Bu yüzden işini bıraktı, ikinci el bir minibüs aldı ve geriye ne kaldığını ölçmeye koyuldu.
+
+So: bu yüzden · he: o (erkek) · gave: (gave up: bıraktı) (give: vermek) · up: (gave up: bıraktı) · his: onun (erkek) · job: iş (job: iş) · bought: satın aldı (buy: satın almak) · a: bir · second-hand: ikinci el (second-hand: ikinci el) · van: minibüs, kamyonet (van: minibüs, kamyonet) · and: ve · set: (set out to: -meye koyuldu) (set: koymak) · out: (set out to: -meye koyuldu) · to: (set out to: -meye koyuldu) · measure: ölçmek (measure: ölçmek) · what: (-en şey: ne) · was: (was left: kaldı) · left: kalan (leave: bırakmak)
+
+- **gave up** (phrasal-verb, give up): bırakmak, vazgeçmek
+- **set out to** (phrasal-verb, set out to): -meye koyulmak, -meyi amaçlamak
+- **was left** (grammar, be left): kalmak (geriye kalan; edilgen)
 
 **3.2** His method is simple, though it demands patience.
 
-_No explanation yet._
+> Yöntemi basit, gerçi sabır gerektiriyor.
+
+His: onun (erkek) · method: yöntem (method: yöntem) · is: -dir · simple: basit (simple: basit) · though: gerçi, ama · it: o · demands: gerektiriyor, istiyor (demand: gerektirmek, talep etmek) · patience: sabır (patience: sabır)
+
+- **demands patience** (collocation, demand patience): sabır gerektirmek
 
 **3.3** He walks to a spot far from any road, sets up a microphone on a low stand, and sits without moving for an hour before dawn.
 
-_No explanation yet._
+> Herhangi bir yoldan uzak bir noktaya yürüyor, alçak bir ayaklığa mikrofon kuruyor ve şafaktan önce bir saat boyunca kıpırdamadan oturuyor.
+
+He: o (erkek) · walks: yürüyor (walk: yürümek) · to: -e · a: bir · spot: nokta, yer (spot: nokta, yer) · far: uzak (far: uzak) · from: -den · any: herhangi bir · road: yol (road: yol) · sets: (sets up: kuruyor) (set: koymak) · up: (sets up: kuruyor) · a: bir · microphone: mikrofon (microphone: mikrofon) · on: üstüne · a: bir · low: alçak (low: alçak) · stand: ayaklık, sehpa (stand: ayaklık, sehpa) · and: ve · sits: oturuyor (sit: oturmak) · without: -meden · moving: kıpırdamadan (move: kıpırdamak) · for: boyunca · an: bir · hour: saat (hour: saat) · before: -den önce · dawn: şafak (dawn: şafak)
+
+- **far from** (fixed-phrase, far from): -den uzak
+- **sets up** (phrasal-verb, set up): kurmak
 
 **3.4** If no human sound at all reaches the microphone for fifteen minutes in a row, the place goes on the map.
 
-_No explanation yet._
+> On beş dakika boyunca arka arkaya mikrofona hiçbir insan sesi ulaşmazsa, o yer haritaya girer.
+
+If: eğer, -se · no: (no … at all: hiçbir) · human: insan (human: insana ait) · sound: ses (sound: ses) · at: (no … at all: hiçbir) · all: (no … at all: hiçbir) · reaches: ulaşır (reach: ulaşmak) · the: (belirli tanımlık) · microphone: mikrofon (microphone: mikrofon) · for: boyunca · fifteen: on beş · minutes: dakika (minute: dakika) · in: (in a row: arka arkaya) · a: (in a row: arka arkaya) · row: (in a row: arka arkaya) (row: sıra) · the: (belirli tanımlık) · place: yer (place: yer) · goes: girer (go: gitmek) · on: -e · the: (belirli tanımlık) · map: harita (map: harita)
+
+- **no … at all** (fixed-phrase, no … at all): hiçbir, hiç … yok
+- **in a row** (fixed-phrase, in a row): arka arkaya, aralıksız
 
 **3.5** If a single engine breaks in, however faint, it does not.
 
-_No explanation yet._
+> Tek bir motor bile araya girerse, ne kadar hafif olursa olsun, o yer haritaya girmez.
+
+If: eğer, -se · a: bir · single: tek (single: tek) · engine: motor (engine: motor) · breaks: (breaks in: araya girer) (break: kırmak) · in: (breaks in: araya girer) · however: ne kadar … olursa olsun · faint: hafif, belli belirsiz (faint: hafif, belli belirsiz) · it: o (yer) · does: (does not: girmez) · not: -mez
+
+- **breaks in** (phrasal-verb, break in): araya girmek, bölmek
+- **however faint** (grammar, however + adjective): ne kadar hafif olursa olsun (ne olursa olsun)
 
 **3.6** He is strict about this.
 
-_No explanation yet._
+> Bu konuda katıdır.
+
+He: o (erkek) · is: -dir · strict: katı, tavizsiz (strict: katı, sıkı) · about: konusunda · this: bu
+
+- **strict about** (collocation, strict about): konusunda katı, -den taviz vermeyen
 
 **3.7** Friends have pointed out that one distant lorry hardly matters, but Reeve will not make exceptions, because he knows where exceptions lead.
 
-_No explanation yet._
+> Arkadaşları uzaktaki tek bir kamyonun pek önemli olmadığını belirtmişler, ama Reeve istisna yapmaya yanaşmıyor, çünkü istisnaların nereye varacağını biliyor.
+
+Friends: arkadaşlar (friend: arkadaş) · have: (have pointed out: belirtmişler) · pointed: (pointed out: belirtti) (point: işaret etmek) · out: (pointed out: belirtti) · that: (bağlaç: -dığını) · one: tek, bir · distant: uzaktaki (distant: uzak) · lorry: kamyon (lorry: kamyon) · hardly: pek … değil (hardly: neredeyse hiç) · matters: önemli (matter: önemli olmak) · but: ama · Reeve: Reeve (soyadı) · will: (will not make: yapmaya yanaşmaz) · not: (will not make: yapmaya yanaşmaz) · make: yapmak (make: yapmak) · exceptions: istisnalar (exception: istisna) · because: çünkü · he: o (erkek) · knows: biliyor (know: bilmek) · where: nereye · exceptions: istisnalar (exception: istisna) · lead: varır, götürür (lead: götürmek, varmak)
+
+- **have pointed** (grammar, have + past participle): belirtmişler (şimdiyi ilgilendiren geçmiş eylem)
+- **pointed out** (phrasal-verb, point out): belirtmek, dikkat çekmek
+- **will not make** (grammar, will not + verb): yapmaya yanaşmaz (ısrarla reddetme)
+- **make exceptions** (collocation, make an exception): istisna yapmak
 
 **4.1** It is worth being clear about what he means by quiet.
 
-_No explanation yet._
+> Onun sessizlikten ne kastettiğini netleştirmekte fayda var.
+
+It: (it is worth: -mekte fayda var) · is: (it is worth: -mekte fayda var) · worth: (it is worth: -mekte fayda var) (worth: değer) · being: (be clear about: netleştirmek) · clear: net, açık (clear: net, açık) · about: konusunda · what: (-diği şey: ne) · he: o (erkek) · means: kastediyor (mean: kastetmek) · by: (mean by: ile kastetmek) · quiet: sessizlik (quiet: sessizlik)
+
+- **It is worth** (fixed-phrase, it is worth + -ing): -mekte fayda var, -meye değer
+- **being clear about** (collocation, be clear about): netleştirmek, açıkça belirtmek
+- **means by** (phrasal-verb, mean by): ile kastetmek
 
 **4.2** The places on his map are not silent, and he would be disappointed if they were.
 
-_No explanation yet._
+> Haritasındaki yerler tamamen sessiz değil; öyle olsalardı hayal kırıklığına uğrardı.
+
+The: (belirli tanımlık) · places: yerler (place: yer) · on: -deki · his: onun (erkek) · map: harita (map: harita) · are: (are not: değil) · not: değil · silent: tamamen sessiz (silent: sessiz, sessiz sedasız) · and: ve · he: o (erkek) · would: (would be disappointed: hayal kırıklığına uğrardı) · be: (would be disappointed: hayal kırıklığına uğrardı) · disappointed: hayal kırıklığına uğramış (disappointed: hayal kırıklığına uğramış) · if: eğer, -se · they: onlar · were: (öyle) olsalardı
+
+- **would be disappointed** (grammar, would + verb): hayal kırıklığına uğrardı (gerçek dışı koşulun sonucu)
 
 **4.3** At one of them, a valley in the north that he refuses to name, the air is full of noise by five in the morning: a stream, sheep on the far slope, and a wren whose song is absurdly loud for a bird that weighs less than a coin.
 
-_No explanation yet._
+> Bunlardan birinde, kuzeyde adını vermeyi reddettiği bir vadide, sabahın beşinde hava çoktan seslerle doludur: bir dere, karşı yamaçta koyunlar ve bir madeni paradan hafif bir kuşa göre gülünç derecede yüksek sesle öten bir çıtkuşu.
+
+At: -de · one: biri · of: -den · them: onlar · a: bir · valley: vadi (valley: vadi) · in: -de · the: (belirli tanımlık) · north: kuzey (north: kuzey) · that: (ilgi zamiri: -diği) · he: o (erkek) · refuses: reddediyor (refuse: reddetmek) · to: (mastar eki: -meyi) · name: adını vermek (name: adını söylemek) · the: (belirli tanımlık) · air: hava (air: hava) · is: -dir · full: dolu (full: dolu) · of: (full of: ile dolu) · noise: ses, gürültü (noise: ses, gürültü) · by: -e kadar, çoktan · five: beş · in: (in the morning: sabah) · the: (in the morning: sabah) · morning: sabah (morning: sabah) · a: bir · stream: dere (stream: dere) · sheep: koyunlar (sheep: koyun) · on: -de · the: (belirli tanımlık) · far: karşı, öbür (far: uzak, öbür) · slope: yamaç (slope: yamaç) · and: ve · a: bir · wren: çıtkuşu (wren: çıtkuşu) · whose: (ilgi zamiri: -in … -i) · song: ötüş (song: şarkı, ötüş) · is: -dir · absurdly: gülünç derecede (absurdly: gülünç derecede) · loud: yüksek sesli (loud: yüksek sesli) · for: -e göre · a: bir · bird: kuş (bird: kuş) · that: (ilgi zamiri: -en) · weighs: ağırlığında olan (weigh: ağırlığında olmak) · less: (less than: -den az) (less: daha az) · than: (less than: -den az) · a: bir · coin: madeni para (coin: madeni para)
+
+- **full of** (fixed-phrase, full of): ile dolu
+- **in the morning** (fixed-phrase, in the morning): sabah, sabahleyin
+- **less than** (grammar, less than): -den az (karşılaştırma)
 
 **4.4** What is missing is us.
 
-_No explanation yet._
+> Eksik olan şey biziz.
+
+What: (-en şey) · is: (is missing: eksik) · missing: eksik, olmayan (missing: eksik, kayıp) · is: -dir · us: biz
 
 **4.5** Reeve argues that natural sound, even when it is loud, lets the mind rest, whereas the sound of machines keeps a small part of us on guard.
 
-_No explanation yet._
+> Reeve, doğal sesin yüksek olduğunda bile zihnin dinlenmesine izin verdiğini, makinelerin sesininse içimizdeki küçük bir parçayı tetikte tuttuğunu savunuyor.
+
+Reeve: Reeve (soyadı) · argues: savunuyor, ileri sürüyor (argue: savunmak, ileri sürmek) · that: (bağlaç: -dığını) · natural: doğal (natural: doğal) · sound: ses (sound: ses) · even: bile (even: bile, hatta) · when: -diğinde · it: o · is: -dir · loud: yüksek sesli (loud: yüksek sesli) · lets: izin verir (let: izin vermek) · the: (belirli tanımlık) · mind: zihin (mind: zihin) · rest: dinlenmek (rest: dinlenmek) · whereas: oysa, -ken · the: (belirli tanımlık) · sound: ses (sound: ses) · of: -in · machines: makineler (machine: makine) · keeps: tutar (keep: tutmak) · a: bir · small: küçük (small: küçük) · part: parça, kısım (part: parça) · of: -den · us: biz · on: (on guard: tetikte) · guard: (on guard: tetikte) (guard: nöbet, koruma)
+
+- **even when** (fixed-phrase, even when): -diğinde bile
+- **lets … rest** (grammar, let + object + verb): dinlenmesine izin verir (izin verme)
+- **on guard** (idiom, on guard): tetikte, teyakkuzda
 
 **4.6** Some researchers back him up.
 
-_No explanation yet._
+> Bazı araştırmacılar onu destekliyor.
+
+Some: bazı · researchers: araştırmacılar (researcher: araştırmacı) · back: (back up: destekliyor) (back: desteklemek) · him: onu · up: (back up: destekliyor)
+
+- **back … up** (phrasal-verb, back up): desteklemek, arka çıkmak
 
 **4.7** Studies of people living under flight paths have linked constant noise to poor sleep and higher blood pressure, and children in noisy schools tend to fall behind in reading.
 
-_No explanation yet._
+> Uçuş rotalarının altında yaşayan insanlar üzerine yapılan araştırmalar sürekli gürültüyü kötü uyku ve yüksek tansiyonla ilişkilendirmiştir; gürültülü okullardaki çocuklar da okumada geride kalma eğilimindedir.
+
+Studies: araştırmalar, çalışmalar (study: araştırma) · of: (üzerine yapılan) · people: insanlar (people: insanlar) · living: yaşayan (live: yaşamak) · under: altında · flight: uçuş (flight: uçuş) · paths: rotalar, yollar (path: yol, rota) · have: (have linked: ilişkilendirmiştir) · linked: ilişkilendirmiş (link: ilişkilendirmek) · constant: sürekli (constant: sürekli) · noise: gürültü (noise: gürültü) · to: (link to: ile ilişkilendirmek) · poor: kötü (poor: kötü, zayıf) · sleep: uyku (sleep: uyku) · and: ve · higher: daha yüksek (high: yüksek) · blood: kan (blood: kan) · pressure: basınç (pressure: basınç) · and: ve · children: çocuklar (child: çocuk) · in: -deki · noisy: gürültülü (noisy: gürültülü) · schools: okullar (school: okul) · tend: eğilimindedir (tend: eğiliminde olmak) · to: (tend to: -me eğiliminde olmak) · fall: (fall behind: geride kalmak) (fall: düşmek) · behind: (fall behind: geride kalmak) · in: -de · reading: okuma (reading: okuma)
+
+- **flight paths** (collocation, flight path): uçuş rotası
+- **have linked** (grammar, have + past participle): ilişkilendirmiştir (şimdiyi ilgilendiren geçmiş sonuç)
+- **linked … to** (phrasal-verb, link to): ile ilişkilendirmek
+- **poor sleep** (collocation, poor sleep): kötü uyku, uyku sorunu
+- **blood pressure** (collocation, blood pressure): tansiyon, kan basıncı
+- **tend to** (fixed-phrase, tend to + verb): -me eğiliminde olmak, genelde -mek
+- **fall behind** (phrasal-verb, fall behind): geride kalmak
 
 **5.1** Not everyone is convinced that the map is a good idea.
 
-_No explanation yet._
+> Herkes haritanın iyi bir fikir olduğuna ikna olmuş değil.
+
+Not: (not everyone: herkes değil) · everyone: herkes · is: -dir · convinced: ikna olmuş (convinced: ikna olmuş, emin) · that: (bağlaç: ki, -duğuna) · the: (belirli tanımlık) · map: harita (map: harita) · is: -dir · a: bir · good: iyi (good: iyi) · idea: fikir (idea: fikir)
+
+- **Not everyone** (fixed-phrase, not everyone): herkes değil
 
 **5.2** When a newspaper published two of his locations, visitors turned up within days, and they brought their cars, their dogs and their portable speakers with them.
 
-_No explanation yet._
+> Bir gazete onun bulduğu yerlerden ikisini yayımladığında birkaç gün içinde ziyaretçiler çıkageldi ve yanlarında arabalarını, köpeklerini ve taşınabilir hoparlörlerini getirdiler.
+
+When: (bağlaç: -diğinde) · a: bir · newspaper: gazete (newspaper: gazete) · published: yayımladı (publish: yayımlamak) · two: ikisi · of: -den · his: onun (erkek) · locations: yerler, konumlar (location: yer, konum) · visitors: ziyaretçiler (visitor: ziyaretçi) · turned: (turned up: çıkageldi) (turn: dönmek) · up: (turned up: çıkageldi) · within: içinde · days: gün (day: gün) · and: ve · they: onlar · brought: getirdiler (bring: getirmek) · their: onların · cars: arabalar (car: araba) · their: onların · dogs: köpekler (dog: köpek) · and: ve · their: onların · portable: taşınabilir (portable: taşınabilir) · speakers: hoparlörler (speaker: hoparlör) · with: (brought … with them: yanlarında getirdiler) · them: (brought … with them: yanlarında getirdiler)
+
+- **turned up** (phrasal-verb, turn up): çıkagelmek, ortaya çıkmak
+- **within days** (fixed-phrase, within days): birkaç gün içinde
+- **brought … with them** (collocation, bring something with you): yanında getirmek
 
 **5.3** One farmer complained that strangers were tramping across his fields at four in the morning in search of peace.
 
-_No explanation yet._
+> Bir çiftçi, yabancıların huzur aramak için sabahın dördünde tarlalarını çiğneyip geçtiğinden şikâyet etti.
+
+One: bir · farmer: çiftçi (farmer: çiftçi) · complained: şikâyet etti, yakındı (complain: şikâyet etmek) · that: (bağlaç: ki, -diğinden) · strangers: yabancılar (stranger: yabancı) · were: (were tramping: çiğneyip geçiyorlardı) · tramping: (were tramping: çiğneyip geçiyorlardı) (tramp: ağır adımlarla yürümek) · across: üzerinden, boydan boya · his: onun (erkek) · fields: tarlalar (field: tarla) · at: (saat: -de) · four: dört · in: (in the morning: sabah) · the: (in the morning: sabah) · morning: sabah (morning: sabah) · in: (in search of: arayarak) · search: (in search of: arayarak) (search: arama) · of: (in search of: arayarak) · peace: huzur, sükûnet (peace: huzur)
+
+- **were tramping** (grammar, were + -ing): çiğneyip geçiyorlardı (o sırada süren eylem)
+- **in the morning** (fixed-phrase, in the morning): sabah, sabahleyin
+- **in search of** (fixed-phrase, in search of): -i arayarak, -in peşinde
 
 **5.4** Reeve took the criticism to heart.
 
-_No explanation yet._
+> Reeve eleştiriyi ciddiye aldı.
+
+Reeve: Reeve (soyadı) · took: (took … to heart: ciddiye aldı) (take: almak) · the: (belirli tanımlık) · criticism: eleştiri (criticism: eleştiri) · to: (took … to heart: ciddiye aldı) · heart: (took … to heart: ciddiye aldı) (heart: kalp, yürek)
+
+- **took … to heart** (idiom, take something to heart): ciddiye almak, üzerine alınmak
 
 **5.5** Since then he has kept the exact positions to himself and shares them only with people who agree to arrive on foot.
 
-_No explanation yet._
+> O zamandan beri yerlerin tam konumunu kendine saklıyor ve yalnızca oraya yürüyerek gelmeyi kabul eden kişilerle paylaşıyor.
+
+Since: (since then: o zamandan beri) · then: (since then: o zamandan beri) (then: o zaman) · he: o (erkek) · has: (has kept: saklıyor) · kept: (kept … to himself: kendine saklıyor) (keep: tutmak, saklamak) · the: (belirli tanımlık) · exact: tam, kesin (exact: tam, kesin) · positions: konumlar, yerler (position: konum, yer) · to: (kept … to himself: kendine saklıyor) · himself: (kept … to himself: kendine saklıyor) · and: ve · shares: paylaşıyor (share: paylaşmak) · them: onları · only: yalnızca, sadece (only: yalnızca, sadece) · with: ile, -le · people: kişiler, insanlar (people: insanlar) · who: (ilgi zamiri: -en) · agree: kabul eden (agree: kabul etmek) · to: (mastar eki: -meyi) · arrive: gelmeyi, varmayı (arrive: varmak, gelmek) · on: (on foot: yürüyerek) · foot: (on foot: yürüyerek) (foot: ayak)
+
+- **Since then** (fixed-phrase, since then): o zamandan beri
+- **has kept** (grammar, have + past participle): saklıyor (geçmişte başlayıp hâlâ süren)
+- **kept … to himself** (idiom, keep something to yourself): kendine saklamak, kimseye söylememek
+- **agree to** (collocation, agree to do): -meyi kabul etmek
+- **on foot** (fixed-phrase, on foot): yürüyerek, yaya
 
 **5.6** He is aware of the irony.
 
-_No explanation yet._
+> Durumun ironisinin farkında.
+
+He: o (erkek) · is: -dir · aware: farkında (aware: farkında) · of: (aware of: -in farkında) · the: (belirli tanımlık) · irony: ironi, çelişki (irony: ironi)
+
+- **aware of** (collocation, be aware of): -in farkında olmak
 
 **5.7** "I spend my life looking for these places," he says, "and the best thing I can do for them is to keep my mouth shut."
 
-_No explanation yet._
+> "Hayatımı bu yerleri aramakla geçiriyorum," diyor, "ve onlar için yapabileceğim en iyi şey çenemi tutmak."
+
+I: ben · spend: geçiriyorum (spend: geçirmek) · my: benim · life: hayat (life: hayat) · looking: (looking for: aramakla) (look: bakmak) · for: (looking for: aramakla) · these: bu · places: yerler (place: yer) · he: o (erkek) · says: diyor (say: demek) · and: ve · the: (belirli tanımlık) · best: en iyi (good: iyi) · thing: şey (thing: şey) · I: ben · can: (can do: yapabileceğim) · do: (can do: yapabileceğim) (do: yapmak) · for: için · them: onlar · is: -dir · to: (mastar eki: -mek) · keep: (keep … mouth shut: çenemi tutmak) (keep: tutmak) · my: benim · mouth: (keep … mouth shut: çenemi tutmak) (mouth: ağız) · shut: (keep … mouth shut: çenemi tutmak) (shut: kapalı)
+
+- **spend my life looking** (collocation, spend one's life doing): hayatını bir şey yaparak geçirmek
+- **looking for** (phrasal-verb, look for): aramak
+- **can do** (grammar, can + verb): yapabileceğim (yapabilme)
+- **keep my mouth shut** (idiom, keep one's mouth shut): çenesini tutmak, kimseye söylememek
 
 **6.1** There is a more serious objection, too.
 
-_No explanation yet._
+> Daha ciddi bir itiraz da var.
+
+There: (there is: var) · is: (there is: var) · a: bir · more: daha · serious: ciddi (serious: ciddi) · objection: itiraz (objection: itiraz) · too: de, da (too: de, da)
+
+- **There is** (fixed-phrase, there is): var
 
 **6.2** A few critics see his project as a luxury, the hobby of a man with enough time and money to drive around the countryside while most people put up with traffic outside their bedroom windows.
 
-_No explanation yet._
+> Bazı eleştirmenler onun projesini bir lüks olarak görüyor: çoğu insan yatak odasının penceresinin önündeki trafiğe katlanırken kırlarda arabayla dolaşacak kadar zamanı ve parası olan bir adamın hobisi.
+
+A: (a few: birkaç) · few: (a few: birkaç) · critics: eleştirmenler (critic: eleştirmen) · see: (see … as: olarak görüyor) (see: görmek) · his: onun (erkek) · project: proje (project: proje) · as: (see … as: olarak görmek) · a: bir · luxury: lüks (luxury: lüks) · the: (belirli tanımlık) · hobby: hobi, uğraş (hobby: hobi) · of: -in · a: bir · man: adam (man: adam) · with: (-i olan) · enough: (enough … to: -ecek kadar) · time: zaman (time: zaman) · and: ve · money: para (money: para) · to: (enough … to: -ecek kadar) · drive: (drive around: arabayla dolaşmak) (drive: araba sürmek) · around: (drive around: arabayla dolaşmak) · the: (belirli tanımlık) · countryside: kırlar, kırsal kesim (countryside: kırsal kesim) · while: (bağlaç: -ken) · most: çoğu · people: insanlar (people: insanlar) · put: (put up with: katlanırken) (put: koymak) · up: (put up with: katlanırken) · with: (put up with: katlanırken) · traffic: trafik (traffic: trafik) · outside: dışındaki, önündeki · their: onların · bedroom: yatak odası (bedroom: yatak odası) · windows: pencereler (window: pencere)
+
+- **A few** (fixed-phrase, a few): birkaç, bazı
+- **see … as** (phrasal-verb, see something as): (bir şeyi) … olarak görmek
+- **enough … to** (grammar, enough + noun + to + verb): -ecek kadar (yeterlilik)
+- **drive around** (phrasal-verb, drive around): arabayla dolaşmak
+- **put up with** (phrasal-verb, put up with): -e katlanmak, -e tahammül etmek
 
 **6.3** Reeve does not brush this aside.
 
-_No explanation yet._
+> Reeve bunu geçiştirmiyor.
+
+Reeve: Reeve (soyadı) · does: (does not brush … aside: geçiştirmiyor) · not: (does not brush … aside: geçiştirmiyor) · brush: (brush … aside: geçiştirmek) (brush: fırçalamak) · this: bunu · aside: (brush … aside: geçiştirmek)
+
+- **brush … aside** (phrasal-verb, brush aside): geçiştirmek, önemsememek
 
 **6.4** In the last two years he has turned his attention to cities, where he measures small parks, courtyards and even libraries, and passes the results on to local councils.
 
-_No explanation yet._
+> Son iki yılda dikkatini şehirlere çevirdi; orada küçük parkları, avluları, hatta kütüphaneleri ölçüyor ve sonuçları yerel belediyelere iletiyor.
+
+In: (in the last … years: son … yılda) · the: (belirli tanımlık) · last: son (last: son) · two: iki · years: yıl (year: yıl) · he: o (erkek) · has: (has turned: çevirdi) · turned: (turned … attention to: dikkatini çevirdi) (turn: çevirmek) · his: onun (erkek) · attention: dikkat (attention: dikkat) · to: (turned … attention to: -e çevirdi) · cities: şehirler (city: şehir) · where: (orada, -diği yerde) · he: o (erkek) · measures: ölçüyor (measure: ölçmek) · small: küçük (small: küçük) · parks: parklar (park: park) · courtyards: avlular (courtyard: avlu) · and: ve · even: hatta, bile (even: hatta, bile) · libraries: kütüphaneler (library: kütüphane) · and: ve · passes: (passes … on to: iletiyor) (pass: geçirmek, vermek) · the: (belirli tanımlık) · results: sonuçlar (result: sonuç) · on: (passes … on to: iletiyor) · to: (passes … on to: iletiyor) · local: yerel (local: yerel) · councils: belediyeler (council: belediye meclisi, yerel yönetim)
+
+- **In the last two years** (fixed-phrase, in the last … years): son … yılda
+- **has turned** (grammar, have + past participle): çevirdi (geçmişte başlayıp şimdiye uzanan)
+- **turned his attention to** (collocation, turn one's attention to): dikkatini -e çevirmek
+- **passes … on to** (phrasal-verb, pass something on to): (birine) iletmek, aktarmak
+- **local councils** (collocation, local council): yerel yönetim, belediye
 
 **6.5** He does not expect to find silence there.
 
-_No explanation yet._
+> Orada sessizlik bulmayı beklemiyor.
+
+He: o (erkek) · does: (does not expect: beklemiyor) · not: (does not expect: beklemiyor) · expect: beklemiyor (expect: beklemek, ummak) · to: (mastar eki: -meyi) · find: bulmayı (find: bulmak) · silence: sessizlik (silence: sessizlik) · there: orada (there: orada)
 
 **6.6** He is looking for what he calls "a pause": somewhere a person can sit for ten minutes without being interrupted by an engine.
 
-_No explanation yet._
+> Kendi deyişiyle "bir soluklanma" arıyor: insanın on dakika boyunca bir motor sesiyle bölünmeden oturabileceği bir yer.
+
+He: o (erkek) · is: (is looking for: arıyor) · looking: (looking for: arıyor) (look: bakmak) · for: (looking for: arıyor) · what: (-diği şey) · he: o (erkek) · calls: dediği, adlandırdığı (call: adlandırmak, demek) · a: bir · pause: soluklanma, ara (pause: duraklama, ara) · somewhere: bir yer (somewhere: bir yer) · a: bir · person: kişi, insan (person: kişi) · can: (can sit: oturabileceği) · sit: (can sit: oturabileceği) (sit: oturmak) · for: (süre: boyunca) · ten: on · minutes: dakika (minute: dakika) · without: (without being interrupted: bölünmeden) · being: (without being interrupted: bölünmeden) · interrupted: (without being interrupted: bölünmeden) (interrupt: bölmek, kesmek) · by: (edilgende yapan: tarafından) · an: bir · engine: motor (engine: motor)
+
+- **is looking** (grammar, be + -ing): arıyor (şu anda süren eylem)
+- **looking for** (phrasal-verb, look for): aramak
+- **what he calls** (fixed-phrase, what someone calls): (birinin) … dediği şey
+- **can sit** (grammar, can + verb): oturabileceği (yapabilme)
+- **without being interrupted** (grammar, without being + past participle): bölünmeden (edilgen, -meden)
 
 **6.7** A council in the west has already closed one street to traffic on Sunday mornings on the strength of his figures.
 
-_No explanation yet._
+> Batıdaki bir belediye, onun rakamlarına dayanarak bir sokağı pazar sabahları trafiğe kapattı bile.
+
+A: bir · council: belediye (council: belediye meclisi, yerel yönetim) · in: -de · the: (belirli tanımlık) · west: batı (west: batı) · has: (has already closed: kapattı bile) · already: çoktan, şimdiden (already: zaten, çoktan) · closed: kapattı (close: kapatmak) · one: bir · street: sokak (street: sokak) · to: (closed … to traffic: trafiğe kapattı) · traffic: trafik (traffic: trafik) · on: (günler: -de) · Sunday: pazar · mornings: sabahları (morning: sabah) · on: (on the strength of: -e dayanarak) · the: (on the strength of: -e dayanarak) · strength: (on the strength of: -e dayanarak) (strength: güç) · of: (on the strength of: -e dayanarak) · his: onun (erkek) · figures: rakamlar, veriler (figure: rakam, sayı)
+
+- **has already closed** (grammar, have + past participle): kapattı bile (geçmişte olmuş, sonucu şimdi)
+- **closed one street to traffic** (collocation, close a street to traffic): bir sokağı trafiğe kapatmak
+- **on the strength of** (idiom, on the strength of): -e dayanarak, -e güvenerek
 
 **7.1** Whether any of this will make a difference in the long run is hard to say.
 
-_No explanation yet._
+> Bunlardan herhangi birinin uzun vadede bir fark yaratıp yaratmayacağını söylemek zor.
+
+Whether: (bağlaç: -ip -mayacağı) · any: herhangi biri · of: -den · this: bu, bunlar · will: (will make: yaratacak) · make: (make a difference: fark yaratmak) (make: yapmak, yaratmak) · a: (make a difference: fark yaratmak) · difference: (make a difference: fark yaratmak) (difference: fark) · in: (in the long run: uzun vadede) · the: (in the long run: uzun vadede) · long: (in the long run: uzun vadede) (long: uzun) · run: (in the long run: uzun vadede) (run: süre, dönem) · is: -dir · hard: zor (hard: zor) · to: (mastar eki: -mek) · say: söylemek (say: söylemek)
+
+- **will make** (grammar, will + verb): yaratacak (gelecekte olacak eylem)
+- **make a difference** (collocation, make a difference): fark yaratmak, bir şeyi değiştirmek
+- **in the long run** (idiom, in the long run): uzun vadede, sonunda
+- **hard to say** (fixed-phrase, hard to say): söylemesi zor, kestirmek güç
 
 **7.2** New roads are still being built, and the sky is busier than ever.
 
-_No explanation yet._
+> Hâlâ yeni yollar yapılıyor ve gökyüzü her zamankinden daha kalabalık.
+
+New: yeni (new: yeni) · roads: yollar (road: yol) · are: (are being built: yapılıyor) · still: hâlâ (still: hâlâ) · being: (are being built: yapılıyor) · built: (are being built: yapılıyor) (build: inşa etmek, yapmak) · and: ve · the: (belirli tanımlık) · sky: gökyüzü (sky: gökyüzü) · is: -dir · busier: daha kalabalık, daha yoğun (busy: yoğun, kalabalık) · than: (than ever: her zamankinden) · ever: (than ever: her zamankinden) (ever: hiç, her zaman)
+
+- **are still being built** (grammar, be + being + past participle): hâlâ yapılıyor (süren edilgen eylem)
+- **than ever** (fixed-phrase, than ever): her zamankinden (daha)
 
 **7.3** Reeve himself is far from optimistic; he expects that half the places on his map will have dropped off it by the time he retires.
 
-_No explanation yet._
+> Reeve'in kendisi de hiç iyimser değil; emekli olduğunda haritasındaki yerlerin yarısının haritadan düşmüş olacağını tahmin ediyor.
+
+Reeve: Reeve (soyadı) · himself: kendisi · is: -dir · far: (far from: hiç … değil) (far: uzak) · from: (far from: hiç … değil) · optimistic: iyimser (optimistic: iyimser) · he: o (erkek) · expects: tahmin ediyor, bekliyor (expect: beklemek, tahmin etmek) · that: (bağlaç: ki, -eceğini) · half: yarısı · the: (belirli tanımlık) · places: yerler (place: yer) · on: -de, üzerinde · his: onun (erkek) · map: harita (map: harita) · will: (will have dropped: düşmüş olacak) · have: (will have dropped: düşmüş olacak) · dropped: (dropped off: düşmüş) (drop: düşmek) · off: (dropped off: düşmüş, çıkmış) · it: ondan (haritadan) · by: (by the time: -diğinde) · the: (by the time: -diğinde) · time: (by the time: -diğinde) (time: zaman) · he: o (erkek) · retires: emekli olduğunda (retire: emekli olmak)
+
+- **far from** (idiom, far from): hiç … değil, … olmaktan uzak
+- **will have dropped** (grammar, will have + past participle): düşmüş olacak (gelecekteki bir ana kadar bitmiş)
+- **dropped off** (phrasal-verb, drop off): -den düşmek, listeden çıkmak
+- **by the time** (fixed-phrase, by the time): -diğinde, -diği zamana kadar
 
 **7.4** Yet he carries on, and when asked why, he gives an answer that has little to do with science.
 
-_No explanation yet._
+> Yine de devam ediyor ve nedeni sorulduğunda bilimle pek ilgisi olmayan bir cevap veriyor.
+
+Yet: yine de, ama · he: o (erkek) · carries: (carries on: devam ediyor) (carry: taşımak) · on: (carries on: devam ediyor) · and: ve · when: (when asked: sorulduğunda) · asked: sorulduğunda (ask: sormak) · why: neden · he: o (erkek) · gives: veriyor (give: vermek) · an: bir · answer: cevap, yanıt (answer: cevap, yanıt) · that: (ilgi zamiri: -an) · has: (has little to do with: pek ilgisi olmayan) (have: sahip olmak) · little: (has little to do with: pek ilgisi olmayan) · to: (has little to do with: pek ilgisi olmayan) · do: (has little to do with: pek ilgisi olmayan) (do: yapmak) · with: (has little to do with: ile pek ilgisi olmayan) · science: bilim (science: bilim)
+
+- **carries on** (phrasal-verb, carry on): devam etmek, sürdürmek
+- **when asked** (grammar, when + past participle): sorulduğunda (kısaltılmış edilgen yan cümle)
+- **gives an answer** (collocation, give an answer): cevap vermek
+- **has little to do with** (idiom, have little to do with): ile pek ilgisi olmamak
 
 **7.5** Last spring he took his teenage daughter to the northern valley.
 
-_No explanation yet._
+> Geçen bahar ergenlik çağındaki kızını kuzeydeki vadiye götürdü.
+
+Last: geçen (last: geçen, son) · spring: bahar, ilkbahar (spring: ilkbahar) · he: o (erkek) · took: götürdü (take: götürmek) · his: onun (erkek) · teenage: ergenlik çağındaki (teenage: ergen, ergenlik çağındaki) · daughter: kız (evlat) (daughter: kız evlat) · to: -e · the: (belirli tanımlık) · northern: kuzeydeki (northern: kuzey, kuzeydeki) · valley: vadi (valley: vadi)
+
+- **Last spring** (fixed-phrase, last spring): geçen bahar
 
 **7.6** She complained about the early start, the cold and the lack of a phone signal.
 
-_No explanation yet._
+> Erkenden yola çıkmaktan, soğuktan ve telefonun çekmemesinden şikâyet etti.
+
+She: o (kadın) · complained: (complained about: şikâyet etti) (complain: şikâyet etmek) · about: (complained about: -den şikâyet etti) · the: (belirli tanımlık) · early: erken (early: erken) · start: yola çıkış, başlangıç (start: başlangıç) · the: (belirli tanımlık) · cold: soğuk (cold: soğuk) · and: ve · the: (belirli tanımlık) · lack: yokluğu, olmaması (lack: eksiklik, yokluk) · of: (lack of: -in olmaması) · a: bir · phone: telefon (phone: telefon) · signal: sinyal, çekim (signal: sinyal)
+
+- **complained about** (phrasal-verb, complain about): -den şikâyet etmek
+- **early start** (collocation, early start): erkenden yola çıkma, erken kalkış
+- **lack of** (fixed-phrase, lack of): -in eksikliği, -in olmaması
+- **phone signal** (collocation, phone signal): telefon sinyali, çekim
 
 **7.7** Then the sun came up, the wren began, and she did not say a word for forty minutes.
 
-_No explanation yet._
+> Sonra güneş doğdu, çıtkuşu ötmeye başladı ve kız kırk dakika boyunca tek kelime etmedi.
+
+Then: sonra (then: sonra) · the: (belirli tanımlık) · sun: güneş (sun: güneş) · came: (came up: doğdu) (come: gelmek) · up: (came up: doğdu) · the: (belirli tanımlık) · wren: çıtkuşu (wren: çıtkuşu) · began: başladı (ötmeye) (begin: başlamak) · and: ve · she: o (kadın) · did: (did not say: söylemedi) · not: (not say a word: tek kelime etmemek) · say: (not say a word: tek kelime etmemek) (say: söylemek) · a: (not say a word: tek kelime etmemek) · word: (not say a word: tek kelime etmemek) (word: kelime) · for: (süre: boyunca) · forty: kırk · minutes: dakika (minute: dakika)
+
+- **came up** (phrasal-verb, come up): (güneş) doğmak
+- **not say a word** (idiom, not say a word): tek kelime etmemek, hiç konuşmamak
 
 **7.8** On the way down she asked whether they could come back.
 
-_No explanation yet._
+> Aşağı inerken tekrar gelip gelemeyeceklerini sordu.
+
+On: (on the way down: inerken) · the: (on the way down: inerken) · way: (on the way down: inerken) (way: yol) · down: (on the way down: inerken) · she: o (kadın) · asked: sordu (ask: sormak) · whether: (bağlaç: -ip -mediğini) · they: onlar · could: (could come back: tekrar gelebileceklerini) · come: (come back: geri gelmek) (come: gelmek) · back: (come back: geri gelmek)
+
+- **On the way down** (fixed-phrase, on the way down): aşağı inerken, dönüş yolunda
+- **could come** (grammar, could + verb): gelebileceklerini (olabilirlik)
+- **come back** (phrasal-verb, come back): geri gelmek, dönmek
 
 **7.9** "That," says Reeve, "is the whole point of the map."
 
-_No explanation yet._
+> "İşte haritanın asıl amacı bu," diyor Reeve.
+
+That: bu, işte bu · says: diyor (say: demek) · Reeve: Reeve (soyadı) · is: -dir · the: (the whole point: asıl amaç) · whole: (the whole point: asıl amaç) (whole: bütün) · point: (the whole point: asıl amaç) (point: amaç, nokta) · of: -in · the: (belirli tanımlık) · map: harita (map: harita)
+
+- **the whole point** (idiom, the whole point): asıl amaç, işin özü
