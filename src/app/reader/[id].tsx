@@ -63,7 +63,8 @@ const NOTICE_MS = 2500;
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
-const FADE_IN_MS = 120;
+const FADE_IN_MS = 160;
+const FADE_OUT_MS = 90;
 const WIDTHS_QUIET_MS = 30;
 /** A measured page width this close to the expected one is from the current orientation. */
 const SAME_ORIENTATION_PX = 40;
@@ -100,6 +101,10 @@ export default function ReaderScreen() {
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
+  /** The size asked for; `fontSize` follows once the page has faded out. */
+  const wantedFontSize = useRef(DEFAULT_FONT_SIZE);
+  const fadingOut = useRef(false);
+  const [fadeIns, setFadeIns] = useState(0);
   const [isRead, setIsRead] = useState(false);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const focusedEntry = useRef(false);
@@ -228,14 +233,14 @@ export default function ReaderScreen() {
     return result;
   };
 
-  // Until the words have been measured the page is hidden, then it fades in.
+  // The page fades in once its words have been measured, and again after
+  // every change of its lines: a rotation (the old lines are gone at once) or
+  // a new font size (which first fades the old page out, see changeFontSize).
   const [pageOpacity] = useState(() => new Animated.Value(0));
   useLayoutEffect(() => {
-    if (!pageSet) {
-      pageOpacity.stopAnimation();
-      pageOpacity.setValue(0);
-      return;
-    }
+    pageOpacity.stopAnimation();
+    pageOpacity.setValue(0);
+    if (!pageSet) return;
     const fade = Animated.timing(pageOpacity, {
       toValue: 1,
       duration: FADE_IN_MS,
@@ -243,7 +248,7 @@ export default function ReaderScreen() {
     });
     fade.start();
     return () => fade.stop();
-  }, [pageSet, pageOpacity]);
+  }, [pageSet, fadeIns, windowWidth, pageOpacity]);
 
   const savedIndexes = useMemo(
     () =>
@@ -310,7 +315,9 @@ export default function ReaderScreen() {
     let cancelled = false;
     getSetting(db, FONT_SIZE_SETTING)
       .then((stored) => {
-        if (!cancelled) setFontSize(parseFontSize(stored));
+        if (cancelled) return;
+        wantedFontSize.current = parseFontSize(stored);
+        setFontSize(wantedFontSize.current);
       })
       .catch(() => {});
     if (textId) {
@@ -527,9 +534,24 @@ export default function ReaderScreen() {
   };
 
   const changeFontSize = (direction: 1 | -1) => {
-    const next = stepFontSize(fontSize, direction);
-    setFontSize(next);
+    const next = stepFontSize(wantedFontSize.current, direction);
+    if (next === wantedFontSize.current) return;
+    wantedFontSize.current = next;
     setSetting(db, FONT_SIZE_SETTING, String(next)).catch(() => {});
+    // Fade the page out, change the size, and let it fade back in. Taps
+    // during the fade only move the size that will be shown.
+    if (fadingOut.current) return;
+    fadingOut.current = true;
+    Animated.timing(pageOpacity, {
+      toValue: 0,
+      duration: FADE_OUT_MS,
+      useNativeDriver: false,
+    }).start(() => {
+      fadingOut.current = false;
+      setFontSize(wantedFontSize.current);
+      // Fade in even when the size ended up where it started.
+      setFadeIns((count) => count + 1);
+    });
   };
 
   const toggleRead = () => {

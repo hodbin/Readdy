@@ -142,8 +142,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   the lines itself (`breakLines` in `src/reader/layout.ts`) and renders one
   row per line, with stretch boxes between the words of a justified line. A
   rotation or a font size change (widths scale with the font size) is
-  therefore a plain re-render: never hide the page or wait for a measurement
-  there.
+  therefore a plain re-render that waits for no measurement. Both are
+  softened with a short fade: a font size change fades the page out, switches
+  and fades in; a rotation fades the new page in.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
