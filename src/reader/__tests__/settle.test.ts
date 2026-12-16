@@ -22,9 +22,10 @@ describe('settle times', () => {
     expect(withMeasurement(first, 'size', 90)).toEqual({ rotation: 251, size: 90 });
   });
 
-  it('fades for as long as the slowest change, within limits', () => {
+  it('fades for the slowest change plus a margin, within limits', () => {
     expect(fadeInDuration(NO_SETTLE_TIMES)).toBe(MIN_FADE_IN_MS);
-    expect(fadeInDuration({ rotation: 450, size: 380 })).toBe(450);
+    expect(fadeInDuration({ rotation: 100, size: 80 })).toBe(MIN_FADE_IN_MS);
+    expect(fadeInDuration({ rotation: 258, size: 248 })).toBe(387);
     expect(fadeInDuration({ rotation: 5000, size: 0 })).toBe(MAX_FADE_IN_MS);
   });
 });

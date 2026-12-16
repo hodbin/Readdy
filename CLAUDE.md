@@ -148,8 +148,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   softened with a short fade: a font size change fades the page out, switches
   and fades in; a rotation fades the new page in. The reader measures on the
   phone how long such a change takes to settle (`src/reader/settle.ts`, kept
-  in the settings) and fades in for as long as the slowest one, between 320
-  and 800 ms; test builds show the measured times at the end of the settings
+  in the settings) and fades in for one and a half times the slowest one, between
+  320 and 800 ms; test builds show the measured times at the end of the settings
   screen.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.

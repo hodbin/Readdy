@@ -16,6 +16,8 @@ export const NO_SETTLE_TIMES: SettleTimes = { rotation: 0, size: 0 };
 
 /** The fade never gets shorter than this, however fast the phone is. */
 export const MIN_FADE_IN_MS = 320;
+/** The fade lasts this much longer than the slowest change, to be on the safe side. */
+export const FADE_MARGIN = 1.5;
 /** One slow moment (a busy phone) must not make every fade sluggish. */
 export const MAX_FADE_IN_MS = 800;
 
@@ -41,8 +43,8 @@ export function withMeasurement(
   return rounded > times[kind] ? { ...times, [kind]: rounded } : times;
 }
 
-/** How long the page takes to fade in: as long as its slowest change, within limits. */
+/** How long the page takes to fade in: its slowest change plus a margin, within limits. */
 export function fadeInDuration(times: SettleTimes): number {
   const worst = Math.max(times.rotation, times.size);
-  return Math.min(MAX_FADE_IN_MS, Math.max(MIN_FADE_IN_MS, worst));
+  return Math.min(MAX_FADE_IN_MS, Math.max(MIN_FADE_IN_MS, Math.round(worst * FADE_MARGIN)));
 }
