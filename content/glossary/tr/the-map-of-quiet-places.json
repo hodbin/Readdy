@@ -1206,5 +1206,691 @@
         "units": ["asıl amaç, işin özü"]
       }
     ]
+  ],
+  "examples": [
+    [
+      "Düğün günü havanın güzel olmasını umuyoruz.",
+      "Onca sıkı çalışmadan sonra daha iyi bir not bekliyordu."
+    ],
+    [
+      "Kamp alanından gün doğarken, gökyüzü hâlâ pembeyken ayrıldık.",
+      "Buradaki çiftçiler işe gün doğumunda başlar, hava kararınca bırakır."
+    ],
+    [
+      "Otel odamızın güzel bir deniz manzarası vardı.",
+      "En üst kattan bütün kasabaya bakan harika bir manzara var."
+    ],
+    [
+      "Asansör bozuktu, bu yüzden altı kat yürüyerek çıkmak zorunda kaldık.",
+      "Çamaşırları asmak için çatıya çıktı."
+    ],
+    [
+      "İlacın onu sakinleştirmesi gerekiyordu ama tam tersi bir etki yaptı.",
+      "Kız kardeşimle zevklerimiz birbirine zıt: o kışı seviyor, ben yazı."
+    ],
+    ["Son üç haftadır her hafta sonu çalışıyorum.", "Son on yıldır bu dairede yaşıyor."],
+    ["Son birkaç gün kış için bile çok soğuktu.", "Son iki yılda fiyatlar çok arttı."],
+    [
+      "Piknik için bir ağacın altında gölgeli bir yer bulduk.",
+      "Bu plaj, bölgede yüzmek için en iyi yerlerden biri."
+    ],
+    [
+      "Sonunda doğum günümü unuttuğunu itiraf etti.",
+      "Yeni mutfağın beklediğimden daha güzel göründüğünü kabul ediyorum."
+    ],
+    [
+      "Sonbaharda hava her akşam biraz daha erken kararıyor.",
+      "Büyükannem yaşlandıkça merdivenleri çıkmakta daha çok zorlanıyor."
+    ],
+    [
+      "Grubun ses mühendisi her enstrümanın net duyulmasını sağladı.",
+      "Ses mühendisi olarak eğitim aldı, şimdi bir kayıt stüdyosunda çalışıyor."
+    ],
+    [
+      "Sebzeleri pişirmeden önce akan suyun altında yıkayın.",
+      "Çadırın dışında akan suyun sesiyle çabucak uyuyakaldım."
+    ],
+    [
+      "Dedem her pazar akşamı balinalarla ilgili doğa belgeselleri izler.",
+      "Çocuklar televizyondaki bir doğa programından böcekler hakkında çok şey öğrendi."
+    ],
+    [
+      "Başta yeni patronumu sevmemiştim ama şimdi iyi anlaşıyoruz.",
+      "Şehir başta bana tuhaf gelmişti ama bir ay sonra evim gibi oldu."
+    ],
+    [
+      "Nemli duvarları görene kadar daire kelepir gibi görünüyordu.",
+      "Partide arkadaş canlısı, rahat biri gibi görünüyordu."
+    ],
+    [
+      "Sonra dinleyebilmem için toplantıyı kaydedebilir misin?",
+      "Büyükannesinin anlattığı eski aile hikâyelerini kaydetti."
+    ],
+    [
+      "Baharda yatak odamın penceresinin önündeki kuş ötüşleriyle uyanırım.",
+      "Park öyle sakindi ki duyulan tek ses kuş ötüşüydü."
+    ],
+    [
+      "Yorgun görünüyordu, bu yüzden uzun kalmadık.",
+      "Sınav başta kolay görünüyordu ama son sorular zordu."
+    ],
+    [
+      "Spor salonuna ne sıklıkla gidiyorsun?",
+      "Doktor bana ne sıklıkla baş ağrısı çektiğimi sordu."
+    ],
+    [
+      "Fırının açılış saatlerini değiştirdiğini fark ettin mi?",
+      "E-postayı gönderene kadar hatayı fark etmedim."
+    ],
+    [
+      "Çimenlere uzanıp tepemizden geçen bulutları izledik.",
+      "Kuşlar uzun bir sıra hâlinde tepemizden güneye doğru uçtu."
+    ],
+    [
+      "Kamyonlar bütün gece evimizin önünden gürleyerek geçiyor, bu yüzden pencereleri kapalı tutuyoruz.",
+      "Eski otobüs gürleyerek yokuşu tırmandı ve sokağı dumana boğdu."
+    ],
+    [
+      "Konser kaydı o kadar kötüydü ki şarkıcı duyulmuyordu.",
+      "Konuşmamın kaydını dinledim ve kendi sesimden nefret ettim."
+    ],
+    [
+      "Yağmur pikniğimizi mahvetti, biz de arabada yemek yedik.",
+      "Yeni gömleğime kahve döktüm ve onu mahvettim."
+    ],
+    [
+      "Annemin doğum gününü hatırlayacağına her zaman güvenebilirsin.",
+      "Bu kasabada otobüslerin zamanında gelmesine bel bağlayamazsın."
+    ],
+    [
+      "Bu kadar işin arasında beş saat uyuyabilirsem şanslıyım.",
+      "Yoğun günlerde garsonlar on dakika mola verebilirlerse kendilerini şanslı sayıyordu."
+    ],
+    [
+      "Yüzünü gördüm ve işte o zaman bir şeylerin ters gittiğini anladım.",
+      "Araba yine bozuldu ve işte o zaman onu satmaya karar verdik."
+    ],
+    [
+      "Otobüste anahtarlarımın evde kaldığı birden aklıma geldi.",
+      "Sonunda onun şaka yapmadığı kafasına dank etti."
+    ],
+    [
+      "Sütümüz bitmek üzere, eve dönerken biraz alırım.",
+      "Acele et, zaman tükeniyor ve dükkân altıda kapanıyor."
+    ],
+    ["Öğretmen olmak için bankadaki işini bıraktı.", "Babam ben doğduğumda sigarayı bıraktı."],
+    [
+      "Yılın başında her hafta bir kitap okumayı kendine hedef edindi.",
+      "Ekip daha ucuz ve daha güvenli bir araba yapmaya koyuldu."
+    ],
+    [
+      "Dairemizdeki mobilyaların çoğu ikinci el ama gayet iyi görünüyor.",
+      "Yenileri çok pahalı olduğu için ikinci el bir bisiklet aldı."
+    ],
+    [
+      "Bütün eşyalarımızı yeni daireye taşımak için bir kamyonet kiraladık.",
+      "Teslimat kamyoneti kapının önünde durdu ve bir adam yeni buzdolabımızı içeri taşıdı."
+    ],
+    ["Kanepeyi almadan önce oturma odanızdaki alanı ölçün.", "Hemşire çocuğun boyunu ölçtü."],
+    [
+      "Partiye vardığımda hiç pasta kalmamıştı.",
+      "Kirayı ödedikten sonra elimizde ne kadar para kalıyor?"
+    ],
+    [
+      "Keman çalmayı öğrenmek sabır ve her gün çalışma gerektirir.",
+      "Balık tutmak sabır gerektirir, çünkü saatlerce bekleyebilirsin."
+    ],
+    [
+      "Büyükannemin mükemmel ekmek yapmak için kendine özgü bir yöntemi var.",
+      "Bu yeni öğretim yöntemi öğrencilerin kelimeleri daha hızlı hatırlamasına yardım ediyor."
+    ],
+    [
+      "Bu iş çok fazla zaman ve enerji gerektiriyor.",
+      "Bir köpek yavrusuna bakmak çoğu insanın sandığından daha fazla ilgi gerektirir."
+    ],
+    [
+      "Otobüsü iki saat bekledikten sonra sabrım tükendi.",
+      "Sorunu çözerken gösterdiğiniz sabır için teşekkür ederiz."
+    ],
+    [
+      "Yeni evleri her türlü dükkândan uzak, bu yüzden arabaya ihtiyaçları var.",
+      "Okul buraya uzak değil; beş dakikada yürüyerek gidebilirsin."
+    ],
+    ["Yağmurda çadırı kurmamız bir saat sürdü.", "Yeni yazıcıyı kurmama yardım eder misin?"],
+    [
+      "Kemancı notalarını önündeki sehpaya koydu.",
+      "Yemek dersini çekmek için telefonunu küçük bir ayaklığa taktı."
+    ],
+    [
+      "Ben fotoğrafı çekerken lütfen hiç kıpırdamadan dur.",
+      "Araba yaklaşırken geyik yolun ortasında durdu ve hiç kıpırdamadı."
+    ],
+    [
+      "Balıkçılar limandan şafakta, güneş doğmadan önce ayrılır.",
+      "Bütün gece araba sürdük ve şafak söktükten hemen sonra vardık."
+    ],
+    [
+      "Bu sabah buzdolabında hiç süt yoktu.",
+      "Arabayı nereye park ettiği hakkında hiçbir fikri yoktu."
+    ],
+    [
+      "Takımımız arka arkaya beş maç kazandı.",
+      "On gün arka arkaya yağmur yağdı, bu yüzden çocuklar içeride kaldı."
+    ],
+    [
+      "Köpek boş evden gelen insan seslerini duyabiliyordu.",
+      "Bu orman yangınlarının çoğu insan hatasından kaynaklanıyor."
+    ],
+    [
+      "Mektubun büyükanneme ulaşması iki hafta sürdü.",
+      "Kaza haberi kısa sürede bütün köye ulaştı."
+    ],
+    [
+      "Planımı anlatıyordum ki kardeşim bir şakayla araya girdi.",
+      "Böldüğüm için kusura bakmayın ama taksiniz dışarıda bekliyor."
+    ],
+    ["Toplantıya tek bir kişi bile gelmedi.", "Bütün sınavda tek bir hata bile yapmadı."],
+    ["Arabanın aküsü bittiği için motor çalışmadı.", "Motoru kapattı ve arabadan indi."],
+    [
+      "Mutfakta hafif bir duman kokusu vardı.",
+      "Kapıda belli belirsiz bir tıkırtı duydum, az kalsın fark etmeyecektim."
+    ],
+    [
+      "Öğretmenimiz ödevlerin zamanında teslim edilmesi konusunda çok katıdır.",
+      "Ben küçükken annemle babam yatma saati konusunda katıydı."
+    ],
+    [
+      "Okulun derste telefon kullanımıyla ilgili katı kuralları var.",
+      "Babası çok katıydı ve geç saatte dışarı çıkmasına asla izin vermezdi."
+    ],
+    [
+      "Arkadaşım dükkânın pazartesileri kapalı olduğunu belirtti.",
+      "Öğretmen kompozisyonumdaki birkaç küçük hataya dikkat çekti."
+    ],
+    [
+      "Müdür, en iyi çalışanları için bile asla istisna yapmaz.",
+      "Ziyaretçilerin saat altıda çıkması gerekiyor ama bekçi bizim için bir istisna yaptı."
+    ],
+    [
+      "Pencereden karla kaplı uzak dağları görebiliyorduk.",
+      "Uzak bir kasabaya taşındı ve artık onu nadiren görüyoruz."
+    ],
+    [
+      "Sebze dolu bir kamyon dar sokağı kapatıyordu.",
+      "Amcam kamyon şoförü, sık sık günlerce evden uzak kalıyor."
+    ],
+    [
+      "O kadar yorgundum ki gözlerimi zar zor açık tutabiliyordum.",
+      "Yıllardır burada yaşıyoruz ama komşularımızı neredeyse hiç tanımıyoruz."
+    ],
+    [
+      "Biraz geç kalırsan önemli değil, seni bekleriz.",
+      "Asıl önemli olan, kazada kimsenin yaralanmamış olması."
+    ],
+    [
+      "Herkes istisnasız üniforma giymek zorunda.",
+      "Çoğu dükkân pazar günü kapalıdır ama fırın bir istisnadır."
+    ],
+    [
+      "Bu konuşmanın nereye varacağını bilmiyorum.",
+      "Küçük bir yalan, çok daha büyük yalanlara yol açabilir."
+    ],
+    [
+      "Masa ayırtmakta fayda var, çünkü restoran çok kalabalık oluyor.",
+      "Bir saatin boşsa eski kaleyi gezmeye değer."
+    ],
+    [
+      "İşe başlamadan önce ne kadar ücret alacağını netleştir.",
+      "Müdür yeni çalışanlardan ne beklediğini açıkça belirtti."
+    ],
+    [
+      "\"Sonra\" derken neyi kastediyorsun? Bu akşam mı, gelecek hafta mı?",
+      "Pardon, \"konuşmamız lazım\" derken ne demek istedin?"
+    ],
+    [
+      "Film uzun ama gerçekten izlemeye değer.",
+      "Bu eski saati tamir ettirmeye değer mi, yoksa yenisini mi almalıyım?"
+    ],
+    [
+      "\"Yakında\" dediğimde önümüzdeki birkaç günü kastetmiştim.",
+      "Tembel insanlardan bahsederken seni kastettiğini sanmıyorum."
+    ],
+    [
+      "Çocuklar yattıktan sonra huzurun ve sessizliğin tadını çıkardık.",
+      "Bu raporu okumayı bitirmek için biraz sessizliğe ihtiyacım var."
+    ],
+    [
+      "Müdür içeri girince sınıfta herkes sustu.",
+      "Lütfen film boyunca telefonlarınızı sessizde tutun."
+    ],
+    [
+      "Gezi iptal edilince çocuklar hayal kırıklığına uğradı.",
+      "Otel beni hayal kırıklığına uğrattı; internette çok daha güzel görünüyordu."
+    ],
+    ["Ekmeği yakınca mutfak dumanla doldu.", "Bavulu aile için hediyelerle doluydu."],
+    [
+      "Köy iki dağ arasındaki yeşil bir vadide yer alıyor.",
+      "Vadiye indik ve öğle yemeğini nehrin kenarında yedik."
+    ],
+    ["İyi pişmiş olsalar bile sebze yemeyi reddediyor.", "Banka bize kredi vermeyi reddetti."],
+    [
+      "Gazete tutuklanan adamın adını vermedi.",
+      "İki öğrenci camı kırdı ama kimse onların adını vermek istemedi."
+    ],
+    [
+      "Çocuklar ayakkabılarını çıkarıp dereden karşıya geçti.",
+      "Bahçemizin dibinden küçük bir dere akıyor."
+    ],
+    ["Otelimiz gölün öbür yakasındaydı.", "Gürültüden uzak durmak için masanın öbür ucuna oturdu."],
+    [
+      "Çocuklar okulun yakınındaki karlı bir yamaçtan kızakla kayıyordu.",
+      "Köyün üstündeki güneşli yamaçlarda üzüm iyi yetişir."
+    ],
+    [
+      "Küçük, kahverengi bir çıtkuşu kapımızın yanındaki çitte yuva yaptı.",
+      "Çıtkuşu, yukarı doğru kalkık kısa kuyruğu olan çok küçük bir kuştur."
+    ],
+    [
+      "Uzun ağaçların arasında bir yerde bir kuşun ötüşünü duyduk.",
+      "Her kuş türünün kendine özgü bir ötüşü vardır, bu yüzden onları birbirinden ayırt edebilirsiniz."
+    ],
+    [
+      "Biletler gülünç derecede pahalıydı, bu yüzden maçı evde izledik.",
+      "Bu kadar basit bir oyuncak için talimatlar gülünç derecede uzundu."
+    ],
+    [
+      "Bebek doğduğunda üç kiloydu.",
+      "Valizim yirmi kilodan ağır, bu yüzden fazladan ödeme yapmam gerekiyor."
+    ],
+    [
+      "Bahçeyi kazarken eski bir madeni para buldum.",
+      "Otopark makinesi kâğıt para ya da kart değil, sadece madeni para kabul ediyor."
+    ],
+    [
+      "Çorbanın tadı güzel ama bir şey eksik, belki tuz.",
+      "Bu kitapta iki sayfa eksik, bu yüzden hikâyeyi bitiremiyorum."
+    ],
+    [
+      "Kar yağarken bile şort giyiyor.",
+      "Müşteriler ona kaba davrandığında bile her zaman naziktir."
+    ],
+    [
+      "Kalabalık pazarda hırsızlara karşı tetikte ol.",
+      "Evimize hırsız girdikten sonra annem her gece tetikteydi."
+    ],
+    [
+      "Kardeşim kedilerin köpeklerden daha iyi evcil hayvan olduğunu savunuyor.",
+      "Bazı doktorlar çocukların okula daha geç başlaması gerektiğini ileri sürüyor."
+    ],
+    [
+      "Doğal ışığı tercih ediyoruz, bu yüzden ofisimizde büyük pencereler var.",
+      "Bu meyve suyuna şeker eklenmemiş; tamamen doğal."
+    ],
+    [
+      "Yeni bir dil öğrenmek, yaşlandıkça zihnini dinç tutar.",
+      "Zihnim endişelerle doluydu, bu yüzden uyuyamadım."
+    ],
+    [
+      "Doktor ameliyattan sonra birkaç gün dinlenmemi söyledi.",
+      "Uzun yürüyüşten sonra dinlenmek için bir banka oturduk."
+    ],
+    [
+      "Müdüre şikâyet ettiğimde iş arkadaşlarım bana arka çıktı.",
+      "Doğruyu söylersen seni desteklerim."
+    ],
+    [
+      "Hastanedeki araştırmacılar baş ağrısı için yeni bir ilacı test ediyor.",
+      "Araştırmacılar bin kişiye beslenme alışkanlıklarını sordu."
+    ],
+    [
+      "Velilerin çoğu yeni bir oyun alanı yapılması planını destekledi.",
+      "Ne yapmaya karar verirsen ver, kararını desteklerim."
+    ],
+    [
+      "Pilot bir fırtına yüzünden uçuş rotasını değiştirmek zorunda kaldı.",
+      "Havalimanlarının yakınında kuşlar bazen uçakların uçuş rotalarına giriyor."
+    ],
+    [
+      "Doktorlar fazla şeker tüketimini kalp hastalığıyla ilişkilendirdi.",
+      "Polis çalıntı arabayı geçen haftaki bir soygunla ilişkilendirdi."
+    ],
+    [
+      "Kötü uyku iş yerinde konsantre olmayı zorlaştırabilir.",
+      "Akşam geç saatte kahve içmek çoğu zaman kötü uykuya yol açar."
+    ],
+    [
+      "Hemşire ameliyattan önce tansiyonumu ölçtü.",
+      "Çok fazla tuz yemek tansiyonunu yükseltebilir."
+    ],
+    [
+      "İnsanlar aç karnına alışverişe gittiklerinde daha çok para harcama eğilimindedir.",
+      "Dedem genelde televizyonun karşısında uyuyakalır."
+    ],
+    [
+      "Hastanede geçen iki haftadan sonra Tom matematikte geride kalmaya başladı.",
+      "Derslere gelmezsen sınıfın geri kalanının gerisinde kalırsın."
+    ],
+    [
+      "Son araştırmalar, öğle yemeğinden sonra kısa bir yürüyüşün sindirime yardımcı olduğunu gösteriyor.",
+      "Bir araştırma bin öğrenciye kaç saat uyuduklarını sordu."
+    ],
+    [
+      "Gemi yaklaşan fırtınadan kaçınmak için rotasını değiştirdi.",
+      "Evimiz tam da yeni otoyolun güzergâhı üzerinde."
+    ],
+    [
+      "Doktorlar fazla şekeri bir dizi sağlık sorunuyla ilişkilendirdi.",
+      "Polis çalınan arabayı daha önceki bir soygunla ilişkilendirdi."
+    ],
+    [
+      "Bu ofiste telefonun sürekli çalmasıyla çalışamıyorum.",
+      "Bebeğin ilk birkaç ay boyunca sürekli bakıma ihtiyacı var."
+    ],
+    ["Yazım hataları yüzünden sınavda başarısız oldu.", "Maç kötü hava nedeniyle iptal edildi."],
+    [
+      "Doktora girmeden önce hemşire tansiyonumu ölçtü.",
+      "Fazla tuz zamanla tansiyonunuzu yükseltebilir."
+    ],
+    [
+      "İnsanlar aç karnına alışveriş yaptıklarında daha fazla para harcama eğilimindedir.",
+      "Kışın akşamları evde kalma eğilimindeyim."
+    ],
+    [
+      "Herkes acılı yemek sevmez, o yüzden hafif bir yemek de yap.",
+      "Herkesin her yıl yeni bir telefon almaya gücü yetmez."
+    ],
+    [
+      "Bu eski arabanın sürmek için güvenli olduğuna hâlâ ikna olmuş değilim.",
+      "Fırını açık bıraktığından emindi."
+    ],
+    [
+      "Bir saat bekledik ama tesisatçı hiç gelmedi.",
+      "Dün akşamki toplantıya yalnızca altı kişi geldi."
+    ],
+    [
+      "Yeni dükkân açıldı ve birkaç gün içinde müşteriyle doldu.",
+      "İlacı almaya başladıktan birkaç gün sonra öksürüğüm geçti."
+    ],
+    [
+      "Misafirler bahçe partisine kendi sandalyelerini yanlarında getirdi.",
+      "Yarın yanına şemsiye almayı unutma."
+    ],
+    ["Dergi son sayısında mektubumu yayımladı.", "İlk romanı daha yirmi yaşındayken yayımlandı."],
+    [
+      "Şirketin ülkenin dört bir yanında üç farklı yerde ofisi var.",
+      "Bana restoranın tam konumunu gönderebilir misin?"
+    ],
+    [
+      "Soğuk ofisim için küçük, taşınabilir bir ısıtıcı aldım.",
+      "Bu taşınabilir şarj cihazı ceketimin cebine rahatça sığıyor."
+    ],
+    [
+      "Müzik çok yüksekti, o yüzden hoparlörlerin sesini kıstım.",
+      "Dizüstü bilgisayarımın hoparlörlerinden biri çalışmıyor."
+    ],
+    [
+      "Birçok genç iş aramak için büyük şehirlere taşınıyor.",
+      "Ucuz bir kafe arayarak eski şehirde dolaştık."
+    ],
+    [
+      "Komşum dün gece müziğimizin çok yüksek olduğundan şikâyet etti.",
+      "Birkaç misafir kirli odalar hakkında müdüre şikâyette bulundu."
+    ],
+    [
+      "Çocuklar asla yabancılarla arabaya binmemeli.",
+      "Trende tanımadığım biri ağır çantamı taşımama yardım etmeyi teklif etti."
+    ],
+    [
+      "Çocuklar çamurlu botlarıyla ağır adımlarla mutfağa girdi.",
+      "Bütün öğleden sonrayı karlı tepede ağır adımlarla inip çıkarak geçirdik."
+    ],
+    [
+      "Kayıp çocuğu arama çalışmaları bütün gece sürdü.",
+      "Uzun bir aramadan sonra anahtarlarımı nihayet kanepenin altında buldum."
+    ],
+    [
+      "Yoğun bir iş gününden sonra sadece biraz huzur ve sessizlik istiyorum.",
+      "Biraz huzur bulmak için pazar günleri göle gidiyor."
+    ],
+    [
+      "Onun şakasını üzerine alma; seni kırmak istemedi.",
+      "Öğretmenin tavsiyesini ciddiye aldı ve her gün çalışmaya başladı."
+    ],
+    [
+      "Yemeklerine yapılan en ufak eleştiriye bile tahammül edemiyor.",
+      "Yeni otobüs saatleri yolculardan çok eleştiri aldı."
+    ],
+    [
+      "2019'da kayak yaparken bacağımı kırdım ve o zamandan beri pistlerden uzak duruyorum.",
+      "Yıllar önce bir düğünde tanıştık ve o zamandan beri arkadaşız."
+    ],
+    [
+      "Haberi tatil bitene kadar kendine sakladı.",
+      "Sana bir sır söylersem kimseye söylemez misin?"
+    ],
+    [
+      "Patronum sonunda cuma öğleden sonraları izin vermeyi kabul etti.",
+      "Ev sahibi bozuk kaloriferi bu hafta tamir etmeyi kabul etti."
+    ],
+    [
+      "İstasyon yürüyerek sadece on dakika uzaklıkta.",
+      "Otobüs gelmedi, biz de eve yürüyerek gittik."
+    ],
+    [
+      "Tam tarihi hatırlamıyorum ama mayıs başıydı.",
+      "Sipariş vermeden önce bana kesin fiyatı söyleyebilir misiniz?"
+    ],
+    [
+      "Masaların yerlerini bu oda planı üzerinde işaretle.",
+      "Uygulama her otobüsün konumunu anlık olarak gösteriyor."
+    ],
+    [
+      "Kız kardeşim tariflerini asla kimseyle paylaşmaz.",
+      "Lütfen telefon numaramı tanımadığın insanlarla paylaşma."
+    ],
+    [
+      "Uzun bir konuşmadan sonra babam arabasını bana ödünç vermeyi kabul etti.",
+      "Sana ekstra ödersek cumartesi çalışmayı kabul eder misin?"
+    ],
+    [
+      "Yeni yazılımdaki sorunların farkında mısın?",
+      "İstasyona gelene kadar saatlerdeki değişikliğin farkında değildim."
+    ],
+    [
+      "Odadaki herkesin ona baktığının farkındaydı.",
+      "Sürücüler okulun yakınında oynayan çocukların farkında olmalı."
+    ],
+    [
+      "İşin ironisi, itfaiye binasının kendisinin yanıp kül olması.",
+      "Karakolun önünde park cezası yemenin ironisine güldü."
+    ],
+    [
+      "Büyükannem hayatını başkalarına yardım ederek geçirdi.",
+      "Hayatımı para konusunda endişelenerek geçirmek istemiyorum."
+    ],
+    [
+      "Gözlüğümü arıyorum; herhangi bir yerde gördün mü?",
+      "Şehir merkezine yakın daha büyük bir daire arıyorlar."
+    ],
+    [
+      "Tartışmak istedim ama çenemi tutmaya karar verdim.",
+      "Lütfen sürpriz parti hakkında kimseye bir şey söyleme."
+    ],
+    [
+      "Köpek dışarı kaçamasın diye kapıyı kapalı tut.",
+      "Resmî tatil olduğu için bütün dükkânlar kapalıydı."
+    ],
+    ["Pencerenin açılmasına itirazı olan var mı?", "Plana tek itirazım maliyeti."],
+    [
+      "Birçok insan yemek yapmayı angarya olarak görüyor ama ben seviyorum.",
+      "Annemle babam müziği zaman kaybı olarak görüyordu."
+    ],
+    [
+      "Park yeri bulmak için yarım saat arabayla dolaştık.",
+      "Pazar günleri gölün yakınındaki köyleri arabayla dolaşmayı seviyorlar."
+    ],
+    [
+      "Onun yüksek sesli müziğine artık katlanamıyorum.",
+      "Her gün işe gitmek için iki saatlik yolculuğa katlanıyor."
+    ],
+    [
+      "Film seyirciler tarafından sevildi ama eleştirmenlerce hiç beğenilmedi.",
+      "Yemek eleştirmenleri yeni restorana çok iyi yorumlar yaptı."
+    ],
+    [
+      "Öğrenciler için her akşam dışarıda yemek yemek bir lüks.",
+      "Zor bir haftanın ardından uzun, sıcak bir banyo en sevdiğim lüks."
+    ],
+    [
+      "Gürültülü kasabadan ayrılıp kırsal kesimde bir eve taşındık.",
+      "Tren çiftlikler ve küçük köylerle dolu yeşil kırların arasından geçti."
+    ],
+    [
+      "Gecikmeyi sorduğumda müdür sorumu geçiştirdi.",
+      "Onun endişelerini önemsiz görme; gerçekten yardımına ihtiyacı var."
+    ],
+    [
+      "Son iki yılda ekmeğin fiyatı neredeyse iki katına çıktı.",
+      "Son iki yılda üç kez iş değiştirdi."
+    ],
+    [
+      "Bahçeyi bitirdikten sonra dikkatini mutfağa çevirdi.",
+      "Çocuklar uyuyunca dikkatimizi bulaşıklara verdik."
+    ],
+    ["Bu mesajı kardeşine iletebilir misin?", "Dükkân artan maliyetleri müşterilerine yansıtıyor."],
+    [
+      "Belediye okulumuzun yakınındaki yolları onarmaya karar verdi.",
+      "Garaj yapmadan önce belediyeden izin almalısın."
+    ],
+    [
+      "Makinenin nasıl çalıştığını anlatırken lütfen dikkatinizi verin.",
+      "Dışarıdaki tuhaf ses herkesin dikkatini çekti."
+    ],
+    [
+      "Eski otelin ortasında çeşme olan sessiz bir avlusu var.",
+      "Çocuklar apartmanların arkasındaki avluda futbol oynadı."
+    ],
+    [
+      "Sebzelerimizi kasabanın hemen dışındaki yerel bir çiftlikten alıyoruz.",
+      "Haber yerel haberlerde çıktı ama başka kimse vermedi."
+    ],
+    [
+      "Belediye parka daha fazla çöp kutusu koyacağına söz verdi.",
+      "Birkaç belediye çöpleri her hafta toplamayı bıraktı."
+    ],
+    ["Sınavın bu kadar kolay olmasını beklemiyordum.", "Düğüne yaklaşık elli misafir bekliyoruz."],
+    [
+      "Bize kötü haberi verdikten sonra uzun bir sessizlik oldu.",
+      "Öğretmen sınıf konuşmayı bırakana kadar sessizce bekledi."
+    ],
+    [
+      "Buzdolabında ne varsa ondan \"tembel çorbası\" dediği şeyi yapıyor.",
+      "Amcam yemekte \"telefon insanları\" dediği kişilerden nefret ediyor."
+    ],
+    ["Dedem eski bisikletine \"canavar\" diyor.", "Sizin ülkenizde bu tür ekmeğe ne diyorsunuz?"],
+    [
+      "Kısa bir duraklamadan sonra soruyu cevapladı.",
+      "Yağmur bir süre dindi, biz de arabaya koştuk."
+    ],
+    ["Lütfen ben konuşurken sözümü kesme.", "Akşam yemeğimiz işten gelen bir telefonla bölündü."],
+    [
+      "Kasaba yaz festivali için ana caddeyi trafiğe kapattı.",
+      "Fırtına hasar verdikten sonra köprüyü trafiğe kapattılar."
+    ],
+    [
+      "Kitabı arkadaşımın tavsiyesine güvenerek aldım.",
+      "İşi tek bir kısa mülakata dayanarak aldı."
+    ],
+    [
+      "Son rakamlar daha fazla insanın evden çalıştığını gösteriyor.",
+      "Aralık ayının satış rakamları yılın en iyisiydi."
+    ],
+    [
+      "Küçük bir hediye bile yalnız bir insan için fark yaratabilir.",
+      "Çıkarken ışıkları kapatmak gerçekten fark yaratıyor."
+    ],
+    [
+      "İyi ayakkabı almak uzun vadede sana para kazandırır.",
+      "Yemek yapmayı öğrenmek uzun vadede dışarıda yemekten daha ucuzdur."
+    ],
+    [
+      "Tamirin ne kadar süreceğini söylemek zor.",
+      "Maçı kim kazanacak? Bunu kestirmek gerçekten zor."
+    ],
+    [
+      "Tatilden sonra kendimi her zamankinden daha yorgun hissediyorum.",
+      "Bu kış gıda fiyatları her zamankinden yüksek."
+    ],
+    ["Cuma akşamları yollar her zaman yoğun olur.", "Plaj çok kalabalıklaşmadan erken gidelim."],
+    [
+      "Yemek mükemmel olmaktan çok uzaktı ama umursayamayacak kadar açtık.",
+      "İngilizcesi hiç de kötü değil; sadece biraz daha özgüvene ihtiyacı var."
+    ],
+    [
+      "Geçen haftadan beri misafir listesinden iki isim çıktı.",
+      "O kafe sahibi değiştiğinden beri en sevdiğim yerler listemden çıktı."
+    ],
+    ["Sinemaya vardığımızda film başlamıştı.", "Yemeğe oturduğumda çorba soğumuştu."],
+    [
+      "Doktor, babamın cumaya kadar evde olacağı konusunda iyimser.",
+      "İşler kötü gittiğinde bile her zaman iyimserdir."
+    ],
+    [
+      "Annem emekli olunca sahile taşınmak istiyor.",
+      "Kırk yıl otobüs şoförlüğü yaptıktan sonra altmış beş yaşında emekli oldu."
+    ],
+    [
+      "Bebek ağlıyordu ama o kitabını okumaya devam etti.",
+      "Böyle devam edersen işini kaybedeceksin."
+    ],
+    ["Soruma cevap vermesi uzun sürdü.", "Eşimle konuşana kadar sana bir cevap veremem."],
+    [
+      "Kötü ruh halinin seninle pek ilgisi yok; sadece yorgun.",
+      "Mutlu olmanın ne kadar para kazandığınla pek ilgisi yok."
+    ],
+    [
+      "Ergenlik çağındaki oğulları her hafta sonu öğlene kadar uyuyor.",
+      "Sınıfımdaki ergen kızların çoğu kendine ait bir telefon istiyordu."
+    ],
+    ["Ülkenin kuzey kesiminde çok daha fazla kar yağar.", "Evin kuzey cephesi çok az güneş alır."],
+    [
+      "Ofis yemekhanesindeki yemekten hep şikâyet ediyor.",
+      "Birkaç komşu yan evde havlayan köpekten şikâyet etti."
+    ],
+    [
+      "Yarın erkenden yola çıkacağız, o yüzden hemen yatalım.",
+      "Uçak saat altıda kalkıyor, yani yine erken kalkacağız."
+    ],
+    ["Uykusuzluk yüzünden işte konsantre olamadım.", "Biz yokken bitkiler susuzluktan öldü."],
+    [
+      "Dağlarda telefon çekmediği için seni arayamadım.",
+      "Pencereye doğru yürü; orada telefon daha iyi çekiyor."
+    ],
+    ["Proje para eksikliği yüzünden başarısız oldu.", "Deneyim eksikliği ilk haftayı zorlaştırdı."],
+    [
+      "Tünelden geçerken radyo sinyali zayıflıyor.",
+      "Dizüstü bilgisayarım yatak odasında sürekli wifi sinyalini kaybediyor."
+    ],
+    ["Sahilde oturup güneşin doğuşunu izledik.", "Kuşlar güneş doğmadan hemen önce ötmeye başlar."],
+    [
+      "O kadar kızgındı ki bütün akşam tek kelime etmedi.",
+      "Ona fiyatı söylediğimde tek kelime etmedi."
+    ],
+    [
+      "Tırmanış zordu ama aşağı inerken pek yorgunluk hissetmedik.",
+      "Merdivenlerden inerken dizimi incittim."
+    ],
+    [
+      "Tatilden ne zaman döneceksin?",
+      "Restoranı çok sevdik ve gelecek ay tekrar gelmek istiyoruz."
+    ],
+    [
+      "Tatilin asıl amacı dinlenmek, e-postalara bakmak değil.",
+      "Eğer öğrenirse sürpriz partinin bütün amacı boşa gider."
+    ],
+    [
+      "Hiç gitmeyeceksen spor salonu kartı almanın ne anlamı var?",
+      "Beklemenin anlamı yok; son otobüs gitti."
+    ]
   ]
 }

@@ -465,3 +465,1328 @@ On: (on the way down: inerken) · the: (on the way down: inerken) · way: (on th
 That: bu, işte bu · says: diyor (say: demek) · Reeve: Reeve (soyadı) · is: -dir · the: (the whole point: asıl amaç) · whole: (the whole point: asıl amaç) (whole: bütün) · point: (the whole point: asıl amaç) (point: amaç, nokta) · of: -in · the: (belirli tanımlık) · map: harita (map: harita)
 
 - **the whole point** (idiom, the whole point): asıl amaç, işin özü
+
+## Example sentences
+
+**hoping for** (1.1)
+
+- We are **hoping for** good weather on the day of the wedding.  
+  Düğün günü havanın güzel olmasını umuyoruz.
+- After all that hard work, she was **hoping for** a better mark.  
+  Onca sıkı çalışmadan sonra daha iyi bir not bekliyordu.
+
+**sunrise** (1.1)
+
+- We left the campsite at **sunrise**, while the sky was still pink.  
+  Kamp alanından gün doğarken, gökyüzü hâlâ pembeyken ayrıldık.
+- Farmers here start work at **sunrise** and stop when it gets dark.  
+  Buradaki çiftçiler işe gün doğumunda başlar, hava kararınca bırakır.
+
+**view** (1.1)
+
+- Our hotel room had a lovely **view** of the sea.  
+  Otel odamızın güzel bir deniz manzarası vardı.
+- From the top floor there is a wonderful **view** over the whole town.  
+  En üst kattan bütün kasabaya bakan harika bir manzara var.
+
+**goes up** (1.2)
+
+- The lift was broken, so we had to **go up** six floors on foot.  
+  Asansör bozuktu, bu yüzden altı kat yürüyerek çıkmak zorunda kaldık.
+- She **went up** to the roof to hang the washing.  
+  Çamaşırları asmak için çatıya çıktı.
+
+**opposite** (1.2)
+
+- The medicine was meant to calm him, but it had the **opposite** effect.  
+  İlacın onu sakinleştirmesi gerekiyordu ama tam tersi bir etki yaptı.
+- My sister and I have **opposite** tastes: she loves winter, I love summer.  
+  Kız kardeşimle zevklerimiz birbirine zıt: o kışı seviyor, ben yazı.
+
+**For the past** (1.3)
+
+- **For the past** three weeks I have been working every weekend.  
+  Son üç haftadır her hafta sonu çalışıyorum.
+- She has lived in this flat **for the past** ten years.  
+  Son on yıldır bu dairede yaşıyor.
+
+**past** (1.3)
+
+- The **past** few days have been very cold, even for winter.  
+  Son birkaç gün kış için bile çok soğuktu.
+- Prices have gone up a lot over the **past** two years.  
+  Son iki yılda fiyatlar çok arttı.
+
+**spots** (1.3)
+
+- We found a shady **spot** under a tree for our picnic.  
+  Piknik için bir ağacın altında gölgeli bir yer bulduk.
+- This beach is one of the best **spots** in the area for swimming.  
+  Bu plaj, bölgede yüzmek için en iyi yerlerden biri.
+
+**admits** (1.3)
+
+- He finally **admitted** that he had forgotten my birthday.  
+  Sonunda doğum günümü unuttuğunu itiraf etti.
+- I **admit** that the new kitchen looks better than I expected.  
+  Yeni mutfağın beklediğimden daha güzel göründüğünü kabul ediyorum.
+
+**gets** (1.3)
+
+- In autumn it **gets** dark a little earlier every evening.  
+  Sonbaharda hava her akşam biraz daha erken kararıyor.
+- As my grandmother **gets** older, she finds the stairs harder to climb.  
+  Büyükannem yaşlandıkça merdivenleri çıkmakta daha çok zorlanıyor.
+
+**sound engineer** (2.1)
+
+- The band's **sound engineer** made sure every instrument could be heard clearly.  
+  Grubun ses mühendisi her enstrümanın net duyulmasını sağladı.
+- She trained as a **sound engineer** and now works in a recording studio.  
+  Ses mühendisi olarak eğitim aldı, şimdi bir kayıt stüdyosunda çalışıyor.
+
+**running water** (2.2)
+
+- Wash the vegetables under **running water** before you cook them.  
+  Sebzeleri pişirmeden önce akan suyun altında yıkayın.
+- I fell asleep quickly to the sound of **running water** outside the tent.  
+  Çadırın dışında akan suyun sesiyle çabucak uyuyakaldım.
+
+**nature programmes** (2.2)
+
+- My grandfather watches **nature programmes** about whales every Sunday evening.  
+  Dedem her pazar akşamı balinalarla ilgili doğa belgeselleri izler.
+- The children learned a lot about insects from a **nature programme** on TV.  
+  Çocuklar televizyondaki bir doğa programından böcekler hakkında çok şey öğrendi.
+
+**at first** (2.2)
+
+- **At first** I didn't like my new boss, but now we get on well.  
+  Başta yeni patronumu sevmemiştim ama şimdi iyi anlaşıyoruz.
+- The city felt strange **at first**, but after a month it felt like home.  
+  Şehir başta bana tuhaf gelmişti ama bir ay sonra evim gibi oldu.
+
+**seemed like** (2.2)
+
+- The flat **seemed like** a bargain until we saw the damp walls.  
+  Nemli duvarları görene kadar daire kelepir gibi görünüyordu.
+- At the party he **seemed like** a friendly, relaxed person.  
+  Partide arkadaş canlısı, rahat biri gibi görünüyordu.
+
+**record** (2.2)
+
+- Could you **record** the meeting so that I can listen to it later?  
+  Sonra dinleyebilmem için toplantıyı kaydedebilir misin?
+- She **recorded** her grandmother telling old family stories.  
+  Büyükannesinin anlattığı eski aile hikâyelerini kaydetti.
+
+**birdsong** (2.2)
+
+- In spring I wake up to **birdsong** outside my bedroom window.  
+  Baharda yatak odamın penceresinin önündeki kuş ötüşleriyle uyanırım.
+- The park was so peaceful that the only sound was **birdsong**.  
+  Park öyle sakindi ki duyulan tek ses kuş ötüşüydü.
+
+**seemed** (2.2)
+
+- She **seemed** tired, so we didn't stay long.  
+  Yorgun görünüyordu, bu yüzden uzun kalmadık.
+- The exam **seemed** easy at the start, but the last questions were hard.  
+  Sınav başta kolay görünüyordu ama son sorular zordu.
+
+**how often** (2.3)
+
+- **How often** do you go to the gym?  
+  Spor salonuna ne sıklıkla gidiyorsun?
+- The doctor asked me **how often** I get headaches.  
+  Doktor bana ne sıklıkla baş ağrısı çektiğimi sordu.
+
+**notice** (2.3)
+
+- Did you **notice** that the bakery has changed its opening hours?  
+  Fırının açılış saatlerini değiştirdiğini fark ettin mi?
+- I didn't **notice** the mistake until I had already sent the email.  
+  E-postayı gönderene kadar hatayı fark etmedim.
+
+**overhead** (2.4)
+
+- We lay on the grass and watched the clouds moving **overhead**.  
+  Çimenlere uzanıp tepemizden geçen bulutları izledik.
+- Birds flew **overhead** in a long line, heading south.  
+  Kuşlar uzun bir sıra hâlinde tepemizden güneye doğru uçtu.
+
+**roar** (2.4)
+
+- Trucks **roar** past our house all night, so we keep the windows shut.  
+  Kamyonlar bütün gece evimizin önünden gürleyerek geçiyor, bu yüzden pencereleri kapalı tutuyoruz.
+- The old bus **roared** up the hill, filling the street with smoke.  
+  Eski otobüs gürleyerek yokuşu tırmandı ve sokağı dumana boğdu.
+
+**recording** (2.4)
+
+- The **recording** of the concert was so bad that you couldn't hear the singer.  
+  Konser kaydı o kadar kötüydü ki şarkıcı duyulmuyordu.
+- I listened to the **recording** of my speech and hated my own voice.  
+  Konuşmamın kaydını dinledim ve kendi sesimden nefret ettim.
+
+**ruined** (2.4)
+
+- The rain **ruined** our picnic, so we ate in the car.  
+  Yağmur pikniğimizi mahvetti, biz de arabada yemek yedik.
+- I spilled coffee on my new shirt and **ruined** it.  
+  Yeni gömleğime kahve döktüm ve onu mahvettim.
+
+**count on** (2.5)
+
+- You can always **count on** my mother to remember your birthday.  
+  Annemin doğum gününü hatırlayacağına her zaman güvenebilirsin.
+- In this town you can't **count on** the buses being on time.  
+  Bu kasabada otobüslerin zamanında gelmesine bel bağlayamazsın.
+
+**was lucky to get** (2.6)
+
+- With so much work, I **am lucky to get** five hours of sleep.  
+  Bu kadar işin arasında beş saat uyuyabilirsem şanslıyım.
+- On busy days the waiters **were lucky to get** a ten-minute break.  
+  Yoğun günlerde garsonlar on dakika mola verebilirlerse kendilerini şanslı sayıyordu.
+
+**That was when** (2.7)
+
+- I saw his face, and **that was when** I knew something was wrong.  
+  Yüzünü gördüm ve işte o zaman bir şeylerin ters gittiğini anladım.
+- The car broke down again, and **that was when** we decided to sell it.  
+  Araba yine bozuldu ve işte o zaman onu satmaya karar verdik.
+
+**dawned on** (2.7)
+
+- On the bus it suddenly **dawned on** me that my keys were at home.  
+  Otobüste anahtarlarımın evde kaldığı birden aklıma geldi.
+- It finally **dawned on** him that she wasn't joking.  
+  Sonunda onun şaka yapmadığı kafasına dank etti.
+
+**running out** (2.8)
+
+- We're **running out** of milk, so I'll buy some on the way home.  
+  Sütümüz bitmek üzere, eve dönerken biraz alırım.
+- Hurry up, time is **running out** and the shop closes at six.  
+  Acele et, zaman tükeniyor ve dükkân altıda kapanıyor.
+
+**gave up** (3.1)
+
+- She **gave up** her job at the bank to become a teacher.  
+  Öğretmen olmak için bankadaki işini bıraktı.
+- My father **gave up** smoking when I was born.  
+  Babam ben doğduğumda sigarayı bıraktı.
+
+**set out to** (3.1)
+
+- At the start of the year, she **set out to** read one book a week.  
+  Yılın başında her hafta bir kitap okumayı kendine hedef edindi.
+- The team **set out to** build a cheaper and safer car.  
+  Ekip daha ucuz ve daha güvenli bir araba yapmaya koyuldu.
+
+**second-hand** (3.1)
+
+- Most of the furniture in our flat is **second-hand**, but it looks fine.  
+  Dairemizdeki mobilyaların çoğu ikinci el ama gayet iyi görünüyor.
+- He bought a **second-hand** bike because new ones were too expensive.  
+  Yenileri çok pahalı olduğu için ikinci el bir bisiklet aldı.
+
+**van** (3.1)
+
+- We hired a **van** to move all our furniture to the new flat.  
+  Bütün eşyalarımızı yeni daireye taşımak için bir kamyonet kiraladık.
+- The delivery **van** stopped outside, and a man carried in our new fridge.  
+  Teslimat kamyoneti kapının önünde durdu ve bir adam yeni buzdolabımızı içeri taşıdı.
+
+**measure** (3.1)
+
+- Before buying the sofa, **measure** the space in your living room.  
+  Kanepeyi almadan önce oturma odanızdaki alanı ölçün.
+- The nurse **measured** how tall the child was.  
+  Hemşire çocuğun boyunu ölçtü.
+
+**left** (3.1)
+
+- There was no cake **left** when I got to the party.  
+  Partiye vardığımda hiç pasta kalmamıştı.
+- How much money do we have **left** after paying the rent?  
+  Kirayı ödedikten sonra elimizde ne kadar para kalıyor?
+
+**demands patience** (3.2)
+
+- Learning to play the violin **demands patience** and daily practice.  
+  Keman çalmayı öğrenmek sabır ve her gün çalışma gerektirir.
+- Fishing **demands patience**, because you might wait for hours.  
+  Balık tutmak sabır gerektirir, çünkü saatlerce bekleyebilirsin.
+
+**method** (3.2)
+
+- My grandmother has her own **method** for making perfect bread.  
+  Büyükannemin mükemmel ekmek yapmak için kendine özgü bir yöntemi var.
+- This new **method** of teaching helps students remember words faster.  
+  Bu yeni öğretim yöntemi öğrencilerin kelimeleri daha hızlı hatırlamasına yardım ediyor.
+
+**demands** (3.2)
+
+- This job **demands** a lot of time and energy.  
+  Bu iş çok fazla zaman ve enerji gerektiriyor.
+- Looking after a puppy **demands** more attention than most people expect.  
+  Bir köpek yavrusuna bakmak çoğu insanın sandığından daha fazla ilgi gerektirir.
+
+**patience** (3.2)
+
+- After waiting two hours for the bus, I lost my **patience**.  
+  Otobüsü iki saat bekledikten sonra sabrım tükendi.
+- Thank you for your **patience** while we fix the problem.  
+  Sorunu çözerken gösterdiğiniz sabır için teşekkür ederiz.
+
+**far from** (3.3)
+
+- Their new house is **far from** any shops, so they need a car.  
+  Yeni evleri her türlü dükkândan uzak, bu yüzden arabaya ihtiyaçları var.
+- The school is not **far from** here; you can walk there in five minutes.  
+  Okul buraya uzak değil; beş dakikada yürüyerek gidebilirsin.
+
+**sets up** (3.3)
+
+- It took us an hour to **set up** the tent in the rain.  
+  Yağmurda çadırı kurmamız bir saat sürdü.
+- Can you help me **set up** the new printer?  
+  Yeni yazıcıyı kurmama yardım eder misin?
+
+**stand** (3.3)
+
+- The violinist put her music on a **stand** in front of her.  
+  Kemancı notalarını önündeki sehpaya koydu.
+- He fixed his phone to a small **stand** to film the cooking lesson.  
+  Yemek dersini çekmek için telefonunu küçük bir ayaklığa taktı.
+
+**moving** (3.3)
+
+- Please stay still and don't **move** while I take the photo.  
+  Ben fotoğrafı çekerken lütfen hiç kıpırdamadan dur.
+- The deer stood in the road and didn't **move** as the car came closer.  
+  Araba yaklaşırken geyik yolun ortasında durdu ve hiç kıpırdamadı.
+
+**dawn** (3.3)
+
+- The fishermen leave the harbour at **dawn**, before the sun is up.  
+  Balıkçılar limandan şafakta, güneş doğmadan önce ayrılır.
+- We drove all night and arrived just after **dawn**.  
+  Bütün gece araba sürdük ve şafak söktükten hemen sonra vardık.
+
+**no at all** (3.4)
+
+- There was **no** milk **at all** in the fridge this morning.  
+  Bu sabah buzdolabında hiç süt yoktu.
+- He had **no** idea **at all** where he had parked the car.  
+  Arabayı nereye park ettiği hakkında hiçbir fikri yoktu.
+
+**in a row** (3.4)
+
+- Our team has won five matches **in a row**.  
+  Takımımız arka arkaya beş maç kazandı.
+- It rained for ten days **in a row**, so the children stayed inside.  
+  On gün arka arkaya yağmur yağdı, bu yüzden çocuklar içeride kaldı.
+
+**human** (3.4)
+
+- The dog could hear **human** voices coming from the empty house.  
+  Köpek boş evden gelen insan seslerini duyabiliyordu.
+- Most of these forest fires are caused by **human** mistakes.  
+  Bu orman yangınlarının çoğu insan hatasından kaynaklanıyor.
+
+**reaches** (3.4)
+
+- The letter took two weeks to **reach** my grandmother.  
+  Mektubun büyükanneme ulaşması iki hafta sürdü.
+- News of the accident soon **reached** the whole village.  
+  Kaza haberi kısa sürede bütün köye ulaştı.
+
+**breaks in** (3.5)
+
+- I was explaining my plan when my brother **broke in** with a joke.  
+  Planımı anlatıyordum ki kardeşim bir şakayla araya girdi.
+- Sorry to **break in**, but your taxi is waiting outside.  
+  Böldüğüm için kusura bakmayın ama taksiniz dışarıda bekliyor.
+
+**single** (3.5)
+
+- Not a **single** person came to the meeting.  
+  Toplantıya tek bir kişi bile gelmedi.
+- She didn't make a **single** mistake in the whole test.  
+  Bütün sınavda tek bir hata bile yapmadı.
+
+**engine** (3.5)
+
+- The **engine** wouldn't start because the car battery was flat.  
+  Arabanın aküsü bittiği için motor çalışmadı.
+- He turned off the **engine** and got out of the car.  
+  Motoru kapattı ve arabadan indi.
+
+**faint** (3.5)
+
+- There was a **faint** smell of smoke in the kitchen.  
+  Mutfakta hafif bir duman kokusu vardı.
+- I heard a **faint** knock at the door and nearly missed it.  
+  Kapıda belli belirsiz bir tıkırtı duydum, az kalsın fark etmeyecektim.
+
+**strict about** (3.6)
+
+- Our teacher is very **strict about** homework being handed in on time.  
+  Öğretmenimiz ödevlerin zamanında teslim edilmesi konusunda çok katıdır.
+- My parents were **strict about** bedtime when I was little.  
+  Ben küçükken annemle babam yatma saati konusunda katıydı.
+
+**strict** (3.6)
+
+- The school has **strict** rules about using phones in class.  
+  Okulun derste telefon kullanımıyla ilgili katı kuralları var.
+- Her father was very **strict** and never let her go out late.  
+  Babası çok katıydı ve geç saatte dışarı çıkmasına asla izin vermezdi.
+
+**pointed out** (3.7)
+
+- My friend **pointed out** that the shop was closed on Mondays.  
+  Arkadaşım dükkânın pazartesileri kapalı olduğunu belirtti.
+- The teacher **pointed out** a few small mistakes in my essay.  
+  Öğretmen kompozisyonumdaki birkaç küçük hataya dikkat çekti.
+
+**make exceptions** (3.7)
+
+- The manager never **makes exceptions**, even for her best workers.  
+  Müdür, en iyi çalışanları için bile asla istisna yapmaz.
+- Visitors must leave by six, but the guard **made an exception** for us.  
+  Ziyaretçilerin saat altıda çıkması gerekiyor ama bekçi bizim için bir istisna yaptı.
+
+**distant** (3.7)
+
+- From the window we could see **distant** mountains covered in snow.  
+  Pencereden karla kaplı uzak dağları görebiliyorduk.
+- She moved to a **distant** town, and we rarely see her now.  
+  Uzak bir kasabaya taşındı ve artık onu nadiren görüyoruz.
+
+**lorry** (3.7)
+
+- A **lorry** full of vegetables was blocking the narrow street.  
+  Sebze dolu bir kamyon dar sokağı kapatıyordu.
+- My uncle drives a **lorry** and is often away from home for days.  
+  Amcam kamyon şoförü, sık sık günlerce evden uzak kalıyor.
+
+**hardly** (3.7)
+
+- I was so tired that I could **hardly** keep my eyes open.  
+  O kadar yorgundum ki gözlerimi zar zor açık tutabiliyordum.
+- We **hardly** know our neighbours, although we've lived here for years.  
+  Yıllardır burada yaşıyoruz ama komşularımızı neredeyse hiç tanımıyoruz.
+
+**matters** (3.7)
+
+- It doesn't **matter** if you're a bit late; we'll wait for you.  
+  Biraz geç kalırsan önemli değil, seni bekleriz.
+- What really **matters** is that nobody was hurt in the accident.  
+  Asıl önemli olan, kazada kimsenin yaralanmamış olması.
+
+**exceptions** (3.7)
+
+- Everyone has to wear a uniform, with no **exceptions**.  
+  Herkes istisnasız üniforma giymek zorunda.
+- Most shops close on Sunday, but the baker's is an **exception**.  
+  Çoğu dükkân pazar günü kapalıdır ama fırın bir istisnadır.
+
+**lead** (3.7)
+
+- I don't know where this conversation is going to **lead**.  
+  Bu konuşmanın nereye varacağını bilmiyorum.
+- One small lie can **lead** to many bigger ones.  
+  Küçük bir yalan, çok daha büyük yalanlara yol açabilir.
+
+**It is worth** (4.1)
+
+- **It is worth** booking a table, because the restaurant gets very busy.  
+  Masa ayırtmakta fayda var, çünkü restoran çok kalabalık oluyor.
+- **It is worth** visiting the old castle if you have an hour free.  
+  Bir saatin boşsa eski kaleyi gezmeye değer.
+
+**being clear about** (4.1)
+
+- Before you start the job, **be clear about** how much you will be paid.  
+  İşe başlamadan önce ne kadar ücret alacağını netleştir.
+- The manager **was clear about** what she expected from the new staff.  
+  Müdür yeni çalışanlardan ne beklediğini açıkça belirtti.
+
+**means by** (4.1)
+
+- What do you **mean by** "later"? Tonight or next week?  
+  "Sonra" derken neyi kastediyorsun? Bu akşam mı, gelecek hafta mı?
+- Sorry, what did you **mean by** "we need to talk"?  
+  Pardon, "konuşmamız lazım" derken ne demek istedin?
+
+**worth** (4.1)
+
+- The film is long, but it's really **worth** watching.  
+  Film uzun ama gerçekten izlemeye değer.
+- Is this old watch **worth** repairing, or should I buy a new one?  
+  Bu eski saati tamir ettirmeye değer mi, yoksa yenisini mi almalıyım?
+
+**means** (4.1)
+
+- When I said "soon", I **meant** in the next few days.  
+  "Yakında" dediğimde önümüzdeki birkaç günü kastetmiştim.
+- I don't think she **meant** you when she talked about lazy people.  
+  Tembel insanlardan bahsederken seni kastettiğini sanmıyorum.
+
+**quiet** (4.1)
+
+- After the children went to bed, we enjoyed the peace and **quiet**.  
+  Çocuklar yattıktan sonra huzurun ve sessizliğin tadını çıkardık.
+- I need a bit of **quiet** to finish reading this report.  
+  Bu raporu okumayı bitirmek için biraz sessizliğe ihtiyacım var.
+
+**silent** (4.2)
+
+- The classroom went **silent** when the head teacher walked in.  
+  Müdür içeri girince sınıfta herkes sustu.
+- Please keep your phones **silent** during the film.  
+  Lütfen film boyunca telefonlarınızı sessizde tutun.
+
+**disappointed** (4.2)
+
+- The children were **disappointed** when the trip was cancelled.  
+  Gezi iptal edilince çocuklar hayal kırıklığına uğradı.
+- I was **disappointed** with the hotel; it looked much nicer online.  
+  Otel beni hayal kırıklığına uğrattı; internette çok daha güzel görünüyordu.
+
+**full of** (4.3)
+
+- The kitchen was **full of** smoke after I burned the toast.  
+  Ekmeği yakınca mutfak dumanla doldu.
+- Her suitcase was **full of** presents for the family.  
+  Bavulu aile için hediyelerle doluydu.
+
+**valley** (4.3)
+
+- The village lies in a green **valley** between two mountains.  
+  Köy iki dağ arasındaki yeşil bir vadide yer alıyor.
+- We walked down into the **valley** and had lunch by the river.  
+  Vadiye indik ve öğle yemeğini nehrin kenarında yedik.
+
+**refuses** (4.3)
+
+- He **refuses** to eat vegetables, even when they're cooked well.  
+  İyi pişmiş olsalar bile sebze yemeyi reddediyor.
+- The bank **refused** to give us a loan.  
+  Banka bize kredi vermeyi reddetti.
+
+**name** (4.3)
+
+- The newspaper did not **name** the man who was arrested.  
+  Gazete tutuklanan adamın adını vermedi.
+- Two students broke the window, but nobody would **name** them.  
+  İki öğrenci camı kırdı ama kimse onların adını vermek istemedi.
+
+**stream** (4.3)
+
+- The children took off their shoes and walked across the **stream**.  
+  Çocuklar ayakkabılarını çıkarıp dereden karşıya geçti.
+- A small **stream** runs through the bottom of our garden.  
+  Bahçemizin dibinden küçük bir dere akıyor.
+
+**far** (4.3)
+
+- Our hotel was on the **far** side of the lake.  
+  Otelimiz gölün öbür yakasındaydı.
+- She sat at the **far** end of the table, away from the noise.  
+  Gürültüden uzak durmak için masanın öbür ucuna oturdu.
+
+**slope** (4.3)
+
+- The children were sledging down a snowy **slope** near the school.  
+  Çocuklar okulun yakınındaki karlı bir yamaçtan kızakla kayıyordu.
+- Grapes grow well on the sunny **slopes** above the village.  
+  Köyün üstündeki güneşli yamaçlarda üzüm iyi yetişir.
+
+**wren** (4.3)
+
+- A tiny brown **wren** built its nest in the hedge by our door.  
+  Küçük, kahverengi bir çıtkuşu kapımızın yanındaki çitte yuva yaptı.
+- The **wren** is a very small bird with a short tail that points up.  
+  Çıtkuşu, yukarı doğru kalkık kısa kuyruğu olan çok küçük bir kuştur.
+
+**song** (4.3)
+
+- We heard the **song** of a bird somewhere in the tall trees.  
+  Uzun ağaçların arasında bir yerde bir kuşun ötüşünü duyduk.
+- Each kind of bird has its own **song**, so you can tell them apart.  
+  Her kuş türünün kendine özgü bir ötüşü vardır, bu yüzden onları birbirinden ayırt edebilirsiniz.
+
+**absurdly** (4.3)
+
+- The tickets were **absurdly** expensive, so we watched the match at home.  
+  Biletler gülünç derecede pahalıydı, bu yüzden maçı evde izledik.
+- The instructions were **absurdly** long for such a simple toy.  
+  Bu kadar basit bir oyuncak için talimatlar gülünç derecede uzundu.
+
+**weighs** (4.3)
+
+- The baby **weighed** three kilos when she was born.  
+  Bebek doğduğunda üç kiloydu.
+- My suitcase **weighs** more than twenty kilos, so I must pay extra.  
+  Valizim yirmi kilodan ağır, bu yüzden fazladan ödeme yapmam gerekiyor.
+
+**coin** (4.3)
+
+- I found an old **coin** in the garden while I was digging.  
+  Bahçeyi kazarken eski bir madeni para buldum.
+- The parking machine only takes **coins**, not notes or cards.  
+  Otopark makinesi kâğıt para ya da kart değil, sadece madeni para kabul ediyor.
+
+**missing** (4.4)
+
+- The soup tastes good, but something is **missing**, maybe salt.  
+  Çorbanın tadı güzel ama bir şey eksik, belki tuz.
+- Two pages are **missing** from this book, so I can't finish the story.  
+  Bu kitapta iki sayfa eksik, bu yüzden hikâyeyi bitiremiyorum.
+
+**even when** (4.5)
+
+- He wears shorts **even when** it is snowing.  
+  Kar yağarken bile şort giyiyor.
+- She is always polite, **even when** customers are rude to her.  
+  Müşteriler ona kaba davrandığında bile her zaman naziktir.
+
+**on guard** (4.5)
+
+- Be **on guard** against thieves in the busy market.  
+  Kalabalık pazarda hırsızlara karşı tetikte ol.
+- After the break-in, my mother was **on guard** every night.  
+  Evimize hırsız girdikten sonra annem her gece tetikteydi.
+
+**argues** (4.5)
+
+- My brother **argues** that cats are better pets than dogs.  
+  Kardeşim kedilerin köpeklerden daha iyi evcil hayvan olduğunu savunuyor.
+- Some doctors **argue** that children should start school later.  
+  Bazı doktorlar çocukların okula daha geç başlaması gerektiğini ileri sürüyor.
+
+**natural** (4.5)
+
+- We prefer **natural** light, so our office has big windows.  
+  Doğal ışığı tercih ediyoruz, bu yüzden ofisimizde büyük pencereler var.
+- This juice has no added sugar; it is completely **natural**.  
+  Bu meyve suyuna şeker eklenmemiş; tamamen doğal.
+
+**mind** (4.5)
+
+- Learning a new language keeps your **mind** active as you get older.  
+  Yeni bir dil öğrenmek, yaşlandıkça zihnini dinç tutar.
+- My **mind** was full of worries, so I couldn't sleep.  
+  Zihnim endişelerle doluydu, bu yüzden uyuyamadım.
+
+**rest** (4.5)
+
+- The doctor told me to **rest** for a few days after the operation.  
+  Doktor ameliyattan sonra birkaç gün dinlenmemi söyledi.
+- After the long walk, we sat on a bench to **rest**.  
+  Uzun yürüyüşten sonra dinlenmek için bir banka oturduk.
+
+**back up** (4.6)
+
+- When I complained to the manager, my colleagues **backed** me **up**.  
+  Müdüre şikâyet ettiğimde iş arkadaşlarım bana arka çıktı.
+- If you tell the truth, I'll **back** you **up**.  
+  Doğruyu söylersen seni desteklerim.
+
+**researchers** (4.6)
+
+- **Researchers** at the hospital are testing a new medicine for headaches.  
+  Hastanedeki araştırmacılar baş ağrısı için yeni bir ilacı test ediyor.
+- The **researchers** asked a thousand people about their eating habits.  
+  Araştırmacılar bin kişiye beslenme alışkanlıklarını sordu.
+
+**back** (4.6)
+
+- Most of the parents **backed** the plan to build a new playground.  
+  Velilerin çoğu yeni bir oyun alanı yapılması planını destekledi.
+- Whatever you decide to do, I'll **back** your decision.  
+  Ne yapmaya karar verirsen ver, kararını desteklerim.
+
+**flight paths** (4.7)
+
+- The pilot had to change his **flight path** because of a storm.  
+  Pilot bir fırtına yüzünden uçuş rotasını değiştirmek zorunda kaldı.
+- Near airports, birds sometimes fly into the **flight paths** of planes.  
+  Havalimanlarının yakınında kuşlar bazen uçakların uçuş rotalarına giriyor.
+
+**linked to** (4.7)
+
+- Doctors have **linked** eating too much sugar **to** heart disease.  
+  Doktorlar fazla şeker tüketimini kalp hastalığıyla ilişkilendirdi.
+- The police **linked** the stolen car **to** a robbery last week.  
+  Polis çalıntı arabayı geçen haftaki bir soygunla ilişkilendirdi.
+
+**poor sleep** (4.7)
+
+- **Poor sleep** can make it hard to concentrate at work.  
+  Kötü uyku iş yerinde konsantre olmayı zorlaştırabilir.
+- Drinking coffee late in the evening often leads to **poor sleep**.  
+  Akşam geç saatte kahve içmek çoğu zaman kötü uykuya yol açar.
+
+**blood pressure** (4.7)
+
+- The nurse checked my **blood pressure** before the operation.  
+  Hemşire ameliyattan önce tansiyonumu ölçtü.
+- Eating too much salt can raise your **blood pressure**.  
+  Çok fazla tuz yemek tansiyonunu yükseltebilir.
+
+**tend to** (4.7)
+
+- People **tend to** spend more money when they go shopping hungry.  
+  İnsanlar aç karnına alışverişe gittiklerinde daha çok para harcama eğilimindedir.
+- My grandfather **tends to** fall asleep in front of the TV.  
+  Dedem genelde televizyonun karşısında uyuyakalır.
+
+**fall behind** (4.7)
+
+- After two weeks in hospital, Tom started to **fall behind** in maths.  
+  Hastanede geçen iki haftadan sonra Tom matematikte geride kalmaya başladı.
+- If you miss lessons, you will **fall behind** the rest of the class.  
+  Derslere gelmezsen sınıfın geri kalanının gerisinde kalırsın.
+
+**Studies** (4.7)
+
+- Recent **studies** show that a short walk after lunch helps digestion.  
+  Son araştırmalar, öğle yemeğinden sonra kısa bir yürüyüşün sindirime yardımcı olduğunu gösteriyor.
+- One **study** asked a thousand students how many hours they slept.  
+  Bir araştırma bin öğrenciye kaç saat uyuduklarını sordu.
+
+**paths** (4.7)
+
+- The ship changed its **path** to avoid the coming storm.  
+  Gemi yaklaşan fırtınadan kaçınmak için rotasını değiştirdi.
+- Our house is right in the **path** of the new motorway.  
+  Evimiz tam da yeni otoyolun güzergâhı üzerinde.
+
+**linked** (4.7)
+
+- Doctors have **linked** too much sugar to a number of health problems.  
+  Doktorlar fazla şekeri bir dizi sağlık sorunuyla ilişkilendirdi.
+- The police **linked** the stolen car to an earlier robbery.  
+  Polis çalınan arabayı daha önceki bir soygunla ilişkilendirdi.
+
+**constant** (4.7)
+
+- I can't work with the **constant** ringing of the phone in this office.  
+  Bu ofiste telefonun sürekli çalmasıyla çalışamıyorum.
+- The baby needs **constant** care during the first few months.  
+  Bebeğin ilk birkaç ay boyunca sürekli bakıma ihtiyacı var.
+
+**poor** (4.7)
+
+- He failed the test because of his **poor** spelling.  
+  Yazım hataları yüzünden sınavda başarısız oldu.
+- The match was cancelled because of **poor** weather.  
+  Maç kötü hava nedeniyle iptal edildi.
+
+**pressure** (4.7)
+
+- The nurse checked my blood **pressure** before I saw the doctor.  
+  Doktora girmeden önce hemşire tansiyonumu ölçtü.
+- Too much salt can raise your blood **pressure** over time.  
+  Fazla tuz zamanla tansiyonunuzu yükseltebilir.
+
+**tend** (4.7)
+
+- People **tend** to spend more money when they shop while hungry.  
+  İnsanlar aç karnına alışveriş yaptıklarında daha fazla para harcama eğilimindedir.
+- In winter I **tend** to stay at home in the evenings.  
+  Kışın akşamları evde kalma eğilimindeyim.
+
+**Not everyone** (5.1)
+
+- **Not everyone** likes spicy food, so make a mild dish too.  
+  Herkes acılı yemek sevmez, o yüzden hafif bir yemek de yap.
+- **Not everyone** can afford a new phone every year.  
+  Herkesin her yıl yeni bir telefon almaya gücü yetmez.
+
+**convinced** (5.1)
+
+- I'm still not **convinced** that this old car is safe to drive.  
+  Bu eski arabanın sürmek için güvenli olduğuna hâlâ ikna olmuş değilim.
+- She was **convinced** that she had left the oven on.  
+  Fırını açık bıraktığından emindi.
+
+**turned up** (5.2)
+
+- We waited an hour, but the plumber never **turned up**.  
+  Bir saat bekledik ama tesisatçı hiç gelmedi.
+- Only six people **turned up** to the meeting last night.  
+  Dün akşamki toplantıya yalnızca altı kişi geldi.
+
+**within days** (5.2)
+
+- The new shop opened and was full of customers **within days**.  
+  Yeni dükkân açıldı ve birkaç gün içinde müşteriyle doldu.
+- My cough got better **within days** of starting the medicine.  
+  İlacı almaya başladıktan birkaç gün sonra öksürüğüm geçti.
+
+**brought with them** (5.2)
+
+- The guests **brought** their own chairs **with them** to the garden party.  
+  Misafirler bahçe partisine kendi sandalyelerini yanlarında getirdi.
+- Don't forget to **bring** an umbrella **with you** tomorrow.  
+  Yarın yanına şemsiye almayı unutma.
+
+**published** (5.2)
+
+- The magazine **published** my letter in its latest issue.  
+  Dergi son sayısında mektubumu yayımladı.
+- Her first novel was **published** when she was only twenty.  
+  İlk romanı daha yirmi yaşındayken yayımlandı.
+
+**locations** (5.2)
+
+- The company has offices in three different **locations** across the country.  
+  Şirketin ülkenin dört bir yanında üç farklı yerde ofisi var.
+- Can you send me the exact **location** of the restaurant?  
+  Bana restoranın tam konumunu gönderebilir misin?
+
+**portable** (5.2)
+
+- I bought a small **portable** heater for my cold office.  
+  Soğuk ofisim için küçük, taşınabilir bir ısıtıcı aldım.
+- This **portable** charger fits easily in my jacket pocket.  
+  Bu taşınabilir şarj cihazı ceketimin cebine rahatça sığıyor.
+
+**speakers** (5.2)
+
+- The music was too loud, so I turned down the **speakers**.  
+  Müzik çok yüksekti, o yüzden hoparlörlerin sesini kıstım.
+- One of the **speakers** on my laptop has stopped working.  
+  Dizüstü bilgisayarımın hoparlörlerinden biri çalışmıyor.
+
+**in search of** (5.3)
+
+- Many young people move to big towns **in search of** work.  
+  Birçok genç iş aramak için büyük şehirlere taşınıyor.
+- We walked around the old town **in search of** a cheap café.  
+  Ucuz bir kafe arayarak eski şehirde dolaştık.
+
+**complained** (5.3)
+
+- My neighbour **complained** that our music was too loud last night.  
+  Komşum dün gece müziğimizin çok yüksek olduğundan şikâyet etti.
+- Several guests **complained** to the manager about the dirty rooms.  
+  Birkaç misafir kirli odalar hakkında müdüre şikâyette bulundu.
+
+**strangers** (5.3)
+
+- Children should never get into a car with **strangers**.  
+  Çocuklar asla yabancılarla arabaya binmemeli.
+- On the train, a **stranger** offered to help me with my heavy bag.  
+  Trende tanımadığım biri ağır çantamı taşımama yardım etmeyi teklif etti.
+
+**tramping** (5.3)
+
+- The kids came **tramping** into the kitchen in their muddy boots.  
+  Çocuklar çamurlu botlarıyla ağır adımlarla mutfağa girdi.
+- We spent the whole afternoon **tramping** up and down the snowy hill.  
+  Bütün öğleden sonrayı karlı tepede ağır adımlarla inip çıkarak geçirdik.
+
+**search** (5.3)
+
+- The **search** for the missing child went on all night.  
+  Kayıp çocuğu arama çalışmaları bütün gece sürdü.
+- After a long **search**, I finally found my keys under the sofa.  
+  Uzun bir aramadan sonra anahtarlarımı nihayet kanepenin altında buldum.
+
+**peace** (5.3)
+
+- I just want some **peace** and quiet after a busy day at work.  
+  Yoğun bir iş gününden sonra sadece biraz huzur ve sessizlik istiyorum.
+- She goes to the lake on Sundays to find a little **peace**.  
+  Biraz huzur bulmak için pazar günleri göle gidiyor.
+
+**took to heart** (5.4)
+
+- Don't **take** his joke **to heart**; he didn't mean to hurt you.  
+  Onun şakasını üzerine alma; seni kırmak istemedi.
+- She **took** the teacher's advice **to heart** and started studying every day.  
+  Öğretmenin tavsiyesini ciddiye aldı ve her gün çalışmaya başladı.
+
+**criticism** (5.4)
+
+- He can't stand any **criticism** of his cooking.  
+  Yemeklerine yapılan en ufak eleştiriye bile tahammül edemiyor.
+- The new bus timetable has received a lot of **criticism** from passengers.  
+  Yeni otobüs saatleri yolculardan çok eleştiri aldı.
+
+**Since then** (5.5)
+
+- I broke my leg skiing in 2019, and **since then** I've stayed off the slopes.  
+  2019'da kayak yaparken bacağımı kırdım ve o zamandan beri pistlerden uzak duruyorum.
+- We met at a wedding years ago and have been friends **since then**.  
+  Yıllar önce bir düğünde tanıştık ve o zamandan beri arkadaşız.
+
+**kept to himself** (5.5)
+
+- She **kept** the news **to herself** until after the holiday.  
+  Haberi tatil bitene kadar kendine sakladı.
+- If I tell you a secret, will you **keep** it **to yourself**?  
+  Sana bir sır söylersem kimseye söylemez misin?
+
+**agree to** (5.5)
+
+- My boss finally **agreed to** give me Friday afternoons off.  
+  Patronum sonunda cuma öğleden sonraları izin vermeyi kabul etti.
+- The landlord **agreed to** fix the broken heater this week.  
+  Ev sahibi bozuk kaloriferi bu hafta tamir etmeyi kabul etti.
+
+**on foot** (5.5)
+
+- The station is only ten minutes away **on foot**.  
+  İstasyon yürüyerek sadece on dakika uzaklıkta.
+- The bus didn't come, so we went home **on foot**.  
+  Otobüs gelmedi, biz de eve yürüyerek gittik.
+
+**exact** (5.5)
+
+- I don't remember the **exact** date, but it was in early May.  
+  Tam tarihi hatırlamıyorum ama mayıs başıydı.
+- Can you tell me the **exact** price before I order?  
+  Sipariş vermeden önce bana kesin fiyatı söyleyebilir misiniz?
+
+**positions** (5.5)
+
+- Mark the **positions** of the tables on this plan of the room.  
+  Masaların yerlerini bu oda planı üzerinde işaretle.
+- The app shows the **position** of every bus in real time.  
+  Uygulama her otobüsün konumunu anlık olarak gösteriyor.
+
+**shares** (5.5)
+
+- My sister never **shares** her recipes with anyone.  
+  Kız kardeşim tariflerini asla kimseyle paylaşmaz.
+- Please don't **share** my phone number with people you don't know.  
+  Lütfen telefon numaramı tanımadığın insanlarla paylaşma.
+
+**agree** (5.5)
+
+- After a long talk, my father **agreed** to lend me his car.  
+  Uzun bir konuşmadan sonra babam arabasını bana ödünç vermeyi kabul etti.
+- Will you **agree** to work on Saturday if we pay you extra?  
+  Sana ekstra ödersek cumartesi çalışmayı kabul eder misin?
+
+**aware of** (5.6)
+
+- Are you **aware of** the problems with the new software?  
+  Yeni yazılımdaki sorunların farkında mısın?
+- I wasn't **aware of** the change to the timetable until I got to the station.  
+  İstasyona gelene kadar saatlerdeki değişikliğin farkında değildim.
+
+**aware** (5.6)
+
+- She was **aware** that everyone in the room was looking at her.  
+  Odadaki herkesin ona baktığının farkındaydı.
+- Drivers should be **aware** of children playing near the school.  
+  Sürücüler okulun yakınında oynayan çocukların farkında olmalı.
+
+**irony** (5.6)
+
+- The **irony** is that the fire station itself burned down.  
+  İşin ironisi, itfaiye binasının kendisinin yanıp kül olması.
+- He laughed at the **irony** of getting a parking ticket outside the police station.  
+  Karakolun önünde park cezası yemenin ironisine güldü.
+
+**spend my life looking** (5.7)
+
+- My grandmother **spent her life helping** other people.  
+  Büyükannem hayatını başkalarına yardım ederek geçirdi.
+- I don't want to **spend my life worrying** about money.  
+  Hayatımı para konusunda endişelenerek geçirmek istemiyorum.
+
+**looking for** (5.7)
+
+- I'm **looking for** my glasses; have you seen them anywhere?  
+  Gözlüğümü arıyorum; herhangi bir yerde gördün mü?
+- They are **looking for** a bigger flat near the city centre.  
+  Şehir merkezine yakın daha büyük bir daire arıyorlar.
+
+**keep my mouth shut** (5.7)
+
+- I wanted to argue, but I decided to **keep my mouth shut**.  
+  Tartışmak istedim ama çenemi tutmaya karar verdim.
+- Please **keep your mouth shut** about the surprise party.  
+  Lütfen sürpriz parti hakkında kimseye bir şey söyleme.
+
+**shut** (5.7)
+
+- Keep the gate **shut** so the dog can't run out.  
+  Köpek dışarı kaçamasın diye kapıyı kapalı tut.
+- All the shops were **shut** because it was a public holiday.  
+  Resmî tatil olduğu için bütün dükkânlar kapalıydı.
+
+**objection** (6.1)
+
+- Does anyone have an **objection** to opening the window?  
+  Pencerenin açılmasına itirazı olan var mı?
+- My only **objection** to the plan is the cost.  
+  Plana tek itirazım maliyeti.
+
+**see as** (6.2)
+
+- Many people **see** cooking **as** a chore, but I enjoy it.  
+  Birçok insan yemek yapmayı angarya olarak görüyor ama ben seviyorum.
+- My parents **saw** music **as** a waste of time.  
+  Annemle babam müziği zaman kaybı olarak görüyordu.
+
+**drive around** (6.2)
+
+- We **drove around** for half an hour looking for a parking space.  
+  Park yeri bulmak için yarım saat arabayla dolaştık.
+- On Sundays they like to **drive around** the villages near the lake.  
+  Pazar günleri gölün yakınındaki köyleri arabayla dolaşmayı seviyorlar.
+
+**put up with** (6.2)
+
+- I can't **put up with** his loud music any longer.  
+  Onun yüksek sesli müziğine artık katlanamıyorum.
+- She **puts up with** a two-hour journey to work every day.  
+  Her gün işe gitmek için iki saatlik yolculuğa katlanıyor.
+
+**critics** (6.2)
+
+- The film was loved by audiences but hated by **critics**.  
+  Film seyirciler tarafından sevildi ama eleştirmenlerce hiç beğenilmedi.
+- Food **critics** gave the new restaurant very good reviews.  
+  Yemek eleştirmenleri yeni restorana çok iyi yorumlar yaptı.
+
+**luxury** (6.2)
+
+- For students, eating out every night is a **luxury**.  
+  Öğrenciler için her akşam dışarıda yemek yemek bir lüks.
+- A long hot bath is my favourite **luxury** after a hard week.  
+  Zor bir haftanın ardından uzun, sıcak bir banyo en sevdiğim lüks.
+
+**countryside** (6.2)
+
+- We left the noisy town and moved to a house in the **countryside**.  
+  Gürültülü kasabadan ayrılıp kırsal kesimde bir eve taşındık.
+- The train passed through green **countryside** with farms and small villages.  
+  Tren çiftlikler ve küçük köylerle dolu yeşil kırların arasından geçti.
+
+**brush aside** (6.3)
+
+- When I asked about the delay, the manager **brushed** my question **aside**.  
+  Gecikmeyi sorduğumda müdür sorumu geçiştirdi.
+- Don't **brush** his worries **aside**; he really needs your help.  
+  Onun endişelerini önemsiz görme; gerçekten yardımına ihtiyacı var.
+
+**In the last two years** (6.4)
+
+- **In the last two years** the price of bread has nearly doubled.  
+  Son iki yılda ekmeğin fiyatı neredeyse iki katına çıktı.
+- She has changed jobs three times **in the last two years**.  
+  Son iki yılda üç kez iş değiştirdi.
+
+**turned his attention to** (6.4)
+
+- After finishing the garden, she **turned her attention to** the kitchen.  
+  Bahçeyi bitirdikten sonra dikkatini mutfağa çevirdi.
+- Once the kids were asleep, we **turned our attention to** the washing-up.  
+  Çocuklar uyuyunca dikkatimizi bulaşıklara verdik.
+
+**passes on to** (6.4)
+
+- Could you **pass** this message **on to** your brother?  
+  Bu mesajı kardeşine iletebilir misin?
+- The shop **passes** the higher costs **on to** its customers.  
+  Dükkân artan maliyetleri müşterilerine yansıtıyor.
+
+**local councils** (6.4)
+
+- The **local council** decided to repair the roads near our school.  
+  Belediye okulumuzun yakınındaki yolları onarmaya karar verdi.
+- You must ask the **local council** before you build a garage.  
+  Garaj yapmadan önce belediyeden izin almalısın.
+
+**attention** (6.4)
+
+- Please pay **attention** while I explain how the machine works.  
+  Makinenin nasıl çalıştığını anlatırken lütfen dikkatinizi verin.
+- The strange noise outside caught everyone's **attention**.  
+  Dışarıdaki tuhaf ses herkesin dikkatini çekti.
+
+**courtyards** (6.4)
+
+- The old hotel has a quiet **courtyard** with a fountain in the middle.  
+  Eski otelin ortasında çeşme olan sessiz bir avlusu var.
+- The children played football in the **courtyard** behind the flats.  
+  Çocuklar apartmanların arkasındaki avluda futbol oynadı.
+
+**local** (6.4)
+
+- We buy our vegetables from a **local** farm just outside town.  
+  Sebzelerimizi kasabanın hemen dışındaki yerel bir çiftlikten alıyoruz.
+- The story was on the **local** news, but nobody else reported it.  
+  Haber yerel haberlerde çıktı ama başka kimse vermedi.
+
+**councils** (6.4)
+
+- The **council** has promised to put more bins in the park.  
+  Belediye parka daha fazla çöp kutusu koyacağına söz verdi.
+- Several **councils** have stopped collecting rubbish every week.  
+  Birkaç belediye çöpleri her hafta toplamayı bıraktı.
+
+**expect** (6.5)
+
+- I didn't **expect** the exam to be so easy.  
+  Sınavın bu kadar kolay olmasını beklemiyordum.
+- We **expect** about fifty guests at the wedding.  
+  Düğüne yaklaşık elli misafir bekliyoruz.
+
+**silence** (6.5)
+
+- There was a long **silence** after she told us the bad news.  
+  Bize kötü haberi verdikten sonra uzun bir sessizlik oldu.
+- The teacher waited in **silence** until the class stopped talking.  
+  Öğretmen sınıf konuşmayı bırakana kadar sessizce bekledi.
+
+**what he calls** (6.6)
+
+- She makes **what she calls** "lazy soup" from whatever is in the fridge.  
+  Buzdolabında ne varsa ondan "tembel çorbası" dediği şeyi yapıyor.
+- My uncle hates **what he calls** "phone people" at dinner.  
+  Amcam yemekte "telefon insanları" dediği kişilerden nefret ediyor.
+
+**calls** (6.6)
+
+- My grandfather **calls** his old bicycle "the beast".  
+  Dedem eski bisikletine "canavar" diyor.
+- What do you **call** this kind of bread in your country?  
+  Sizin ülkenizde bu tür ekmeğe ne diyorsunuz?
+
+**pause** (6.6)
+
+- After a short **pause**, she answered the question.  
+  Kısa bir duraklamadan sonra soruyu cevapladı.
+- There was a **pause** in the rain, so we ran to the car.  
+  Yağmur bir süre dindi, biz de arabaya koştuk.
+
+**interrupted** (6.6)
+
+- Please don't **interrupt** me while I'm speaking.  
+  Lütfen ben konuşurken sözümü kesme.
+- Our dinner was **interrupted** by a phone call from work.  
+  Akşam yemeğimiz işten gelen bir telefonla bölündü.
+
+**closed one street to traffic** (6.7)
+
+- The town **closed the main street to traffic** for the summer festival.  
+  Kasaba yaz festivali için ana caddeyi trafiğe kapattı.
+- They **closed the bridge to traffic** after the storm damaged it.  
+  Fırtına hasar verdikten sonra köprüyü trafiğe kapattılar.
+
+**on the strength of** (6.7)
+
+- I bought the book **on the strength of** my friend's advice.  
+  Kitabı arkadaşımın tavsiyesine güvenerek aldım.
+- She got the job **on the strength of** one short interview.  
+  İşi tek bir kısa mülakata dayanarak aldı.
+
+**figures** (6.7)
+
+- The latest **figures** show that more people are working from home.  
+  Son rakamlar daha fazla insanın evden çalıştığını gösteriyor.
+- Sales **figures** for December were the best of the year.  
+  Aralık ayının satış rakamları yılın en iyisiydi.
+
+**make a difference** (7.1)
+
+- Even a small gift can **make a difference** to a lonely person.  
+  Küçük bir hediye bile yalnız bir insan için fark yaratabilir.
+- Turning off the lights when you leave really does **make a difference**.  
+  Çıkarken ışıkları kapatmak gerçekten fark yaratıyor.
+
+**in the long run** (7.1)
+
+- Buying good shoes will save you money **in the long run**.  
+  İyi ayakkabı almak uzun vadede sana para kazandırır.
+- Learning to cook is cheaper **in the long run** than eating out.  
+  Yemek yapmayı öğrenmek uzun vadede dışarıda yemekten daha ucuzdur.
+
+**hard to say** (7.1)
+
+- It's **hard to say** how long the repairs will take.  
+  Tamirin ne kadar süreceğini söylemek zor.
+- Who will win the match? It's really **hard to say**.  
+  Maçı kim kazanacak? Bunu kestirmek gerçekten zor.
+
+**than ever** (7.2)
+
+- After the holiday, I feel more tired **than ever**.  
+  Tatilden sonra kendimi her zamankinden daha yorgun hissediyorum.
+- Food prices are higher **than ever** this winter.  
+  Bu kış gıda fiyatları her zamankinden yüksek.
+
+**busier** (7.2)
+
+- The roads are always **busy** on Friday evenings.  
+  Cuma akşamları yollar her zaman yoğun olur.
+- Let's go early, before the beach gets too **busy**.  
+  Plaj çok kalabalıklaşmadan erken gidelim.
+
+**far from** (7.3)
+
+- The food was **far from** perfect, but we were too hungry to care.  
+  Yemek mükemmel olmaktan çok uzaktı ama umursayamayacak kadar açtık.
+- His English is **far from** bad; he just needs more confidence.  
+  İngilizcesi hiç de kötü değil; sadece biraz daha özgüvene ihtiyacı var.
+
+**dropped off** (7.3)
+
+- Two names have **dropped off** the guest list since last week.  
+  Geçen haftadan beri misafir listesinden iki isim çıktı.
+- That café has **dropped off** my list of favourite places since it changed owners.  
+  O kafe sahibi değiştiğinden beri en sevdiğim yerler listemden çıktı.
+
+**by the time** (7.3)
+
+- **By the time** we got to the cinema, the film had started.  
+  Sinemaya vardığımızda film başlamıştı.
+- The soup was cold **by the time** I sat down to eat.  
+  Yemeğe oturduğumda çorba soğumuştu.
+
+**optimistic** (7.3)
+
+- The doctor is **optimistic** that my father will be home by Friday.  
+  Doktor, babamın cumaya kadar evde olacağı konusunda iyimser.
+- She is always **optimistic**, even when things go badly.  
+  İşler kötü gittiğinde bile her zaman iyimserdir.
+
+**retires** (7.3)
+
+- My mother wants to move to the coast when she **retires**.  
+  Annem emekli olunca sahile taşınmak istiyor.
+- He **retired** at sixty-five after forty years as a bus driver.  
+  Kırk yıl otobüs şoförlüğü yaptıktan sonra altmış beş yaşında emekli oldu.
+
+**carries on** (7.4)
+
+- The baby was crying, but she **carried on** reading her book.  
+  Bebek ağlıyordu ama o kitabını okumaya devam etti.
+- If you **carry on** like this, you'll lose your job.  
+  Böyle devam edersen işini kaybedeceksin.
+
+**gives an answer** (7.4)
+
+- She took a long time to **give an answer** to my question.  
+  Soruma cevap vermesi uzun sürdü.
+- I can't **give you an answer** until I've talked to my wife.  
+  Eşimle konuşana kadar sana bir cevap veremem.
+
+**has little to do with** (7.4)
+
+- His bad mood **has little to do with** you; he's just tired.  
+  Kötü ruh halinin seninle pek ilgisi yok; sadece yorgun.
+- Being happy **has little to do with** how much money you earn.  
+  Mutlu olmanın ne kadar para kazandığınla pek ilgisi yok.
+
+**teenage** (7.5)
+
+- Their **teenage** son sleeps until noon every weekend.  
+  Ergenlik çağındaki oğulları her hafta sonu öğlene kadar uyuyor.
+- Most **teenage** girls in my class wanted a phone of their own.  
+  Sınıfımdaki ergen kızların çoğu kendine ait bir telefon istiyordu.
+
+**northern** (7.5)
+
+- It snows much more in the **northern** part of the country.  
+  Ülkenin kuzey kesiminde çok daha fazla kar yağar.
+- The **northern** side of the house gets very little sun.  
+  Evin kuzey cephesi çok az güneş alır.
+
+**complained about** (7.6)
+
+- He always **complains about** the food in the office canteen.  
+  Ofis yemekhanesindeki yemekten hep şikâyet ediyor.
+- Several neighbours **complained about** the barking dog next door.  
+  Birkaç komşu yan evde havlayan köpekten şikâyet etti.
+
+**early start** (7.6)
+
+- We have an **early start** tomorrow, so let's go to bed now.  
+  Yarın erkenden yola çıkacağız, o yüzden hemen yatalım.
+- The flight leaves at six, which means another **early start**.  
+  Uçak saat altıda kalkıyor, yani yine erken kalkacağız.
+
+**lack of** (7.6)
+
+- I couldn't concentrate at work because of a **lack of** sleep.  
+  Uykusuzluk yüzünden işte konsantre olamadım.
+- The plants died from **lack of** water while we were away.  
+  Biz yokken bitkiler susuzluktan öldü.
+
+**phone signal** (7.6)
+
+- I couldn't call you because there was no **phone signal** in the mountains.  
+  Dağlarda telefon çekmediği için seni arayamadım.
+- Walk to the window; the **phone signal** is better there.  
+  Pencereye doğru yürü; orada telefon daha iyi çekiyor.
+
+**lack** (7.6)
+
+- The project failed because of a **lack** of money.  
+  Proje para eksikliği yüzünden başarısız oldu.
+- Her **lack** of experience made the first week difficult.  
+  Deneyim eksikliği ilk haftayı zorlaştırdı.
+
+**signal** (7.6)
+
+- The radio **signal** gets weak when we drive through the tunnel.  
+  Tünelden geçerken radyo sinyali zayıflıyor.
+- My laptop keeps losing the wifi **signal** in the bedroom.  
+  Dizüstü bilgisayarım yatak odasında sürekli wifi sinyalini kaybediyor.
+
+**came up** (7.7)
+
+- We sat on the beach and watched the sun **come up**.  
+  Sahilde oturup güneşin doğuşunu izledik.
+- The birds start singing just before the sun **comes up**.  
+  Kuşlar güneş doğmadan hemen önce ötmeye başlar.
+
+**not say a word** (7.7)
+
+- He was so angry that he **didn't say a word** all evening.  
+  O kadar kızgındı ki bütün akşam tek kelime etmedi.
+- She **didn't say a word** when I told her the price.  
+  Ona fiyatı söylediğimde tek kelime etmedi.
+
+**On the way down** (7.8)
+
+- The climb was hard, but **on the way down** we hardly felt tired.  
+  Tırmanış zordu ama aşağı inerken pek yorgunluk hissetmedik.
+- I hurt my knee **on the way down** the stairs.  
+  Merdivenlerden inerken dizimi incittim.
+
+**come back** (7.8)
+
+- When will you **come back** from your holiday?  
+  Tatilden ne zaman döneceksin?
+- We loved the restaurant and want to **come back** next month.  
+  Restoranı çok sevdik ve gelecek ay tekrar gelmek istiyoruz.
+
+**the whole point** (7.9)
+
+- **The whole point** of a holiday is to relax, not to check emails.  
+  Tatilin asıl amacı dinlenmek, e-postalara bakmak değil.
+- If she finds out, **the whole point** of a surprise party is lost.  
+  Eğer öğrenirse sürpriz partinin bütün amacı boşa gider.
+
+**point** (7.9)
+
+- What's the **point** of buying a gym card if you never go?  
+  Hiç gitmeyeceksen spor salonu kartı almanın ne anlamı var?
+- There's no **point** in waiting; the last bus has gone.  
+  Beklemenin anlamı yok; son otobüs gitti.
