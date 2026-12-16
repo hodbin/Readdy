@@ -13,6 +13,7 @@ import {
 import type { SavedWord } from '@/db/savedWords';
 
 import { HighlightedSentence } from './HighlightedSentence';
+import { SpeakButton } from './SpeakButton';
 import { colors, spacing } from './theme';
 
 interface Props {
@@ -22,10 +23,22 @@ interface Props {
   onOpenText?: () => void;
   onSaveNote: (note: string) => void;
   onClose: () => void;
+  /** Review controls, shown when given: whether the word is currently not asked. */
+  suspended?: boolean;
+  onToggleSuspended?: () => void;
+  onReset?: () => void;
 }
 
 /** Bottom sheet for one saved word: its sentence, an editable note, a link to the text. */
-export function WordSheet({ word, onOpenText, onSaveNote, onClose }: Props) {
+export function WordSheet({
+  word,
+  onOpenText,
+  onSaveNote,
+  onClose,
+  suspended,
+  onToggleSuspended,
+  onReset,
+}: Props) {
   const { t } = useTranslation();
   const [note, setNote] = useState(word.note ?? '');
   const changed = note.trim() !== (word.note ?? '');
@@ -35,7 +48,10 @@ export function WordSheet({ word, onOpenText, onSaveNote, onClose }: Props) {
       <KeyboardAvoidingView style={styles.fill} behavior="padding">
         <Pressable style={styles.backdrop} onPress={onClose} />
         <View style={styles.sheet}>
-          <Text style={styles.word}>{word.surface}</Text>
+          <View style={styles.wordRow}>
+            <Text style={[styles.word, styles.flex]}>{word.surface}</Text>
+            <SpeakButton text={word.surface} />
+          </View>
           <HighlightedSentence
             sentence={word.sentence}
             spans={word.spans}
@@ -51,6 +67,23 @@ export function WordSheet({ word, onOpenText, onSaveNote, onClose }: Props) {
             placeholderTextColor={colors.muted}
             multiline
           />
+
+          {(onToggleSuspended || onReset) && (
+            <View style={styles.links}>
+              {onToggleSuspended && (
+                <Pressable onPress={onToggleSuspended} hitSlop={8}>
+                  <Text style={styles.link}>
+                    {t(suspended ? 'wordSheet.resume' : 'wordSheet.suspend')}
+                  </Text>
+                </Pressable>
+              )}
+              {onReset && (
+                <Pressable onPress={onReset} hitSlop={8}>
+                  <Text style={styles.link}>{t('wordSheet.reset')}</Text>
+                </Pressable>
+              )}
+            </View>
+          )}
 
           <View style={styles.buttons}>
             {onOpenText && (
@@ -90,6 +123,10 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     paddingBottom: spacing.lg + spacing.sm,
   },
+  wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flex: { flex: 1 },
+  links: { flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md },
+  link: { color: colors.primary, fontSize: 14 },
   word: { fontSize: 22, fontWeight: '700', color: colors.text },
   sentence: { marginTop: spacing.sm, fontSize: 17, lineHeight: 26, color: colors.text },
   label: { marginTop: spacing.md, fontSize: 14, fontWeight: '600', color: colors.text },

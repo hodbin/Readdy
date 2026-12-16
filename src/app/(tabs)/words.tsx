@@ -18,13 +18,18 @@ import { colors, spacing } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
+import { listWordProgress, resetWordProgress, setWordSuspended } from '@/db/reviewCards';
 import { deleteWord, deleteWords, listWords, updateNote, type SavedWord } from '@/db/savedWords';
+import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
 import { searchWords } from '@/words/search';
 
 function textTitle(textId: string): string | undefined {
   return ALL_TEXTS.find((text) => text.id === textId)?.title;
 }
+
+/** Filter key for words answered wrong more than once. */
+const DIFFICULT = 'difficult';
 
 function sourceName(word: SavedWord, manualLabel: string): string {
   if (word.sourceTextId) return textTitle(word.sourceTextId) ?? word.sourceTextId;
@@ -37,10 +42,12 @@ export default function WordsScreen() {
   const router = useRouter();
   const [words, setWords] = useState<SavedWord[]>([]);
   const [failed, setFailed] = useState(false);
+  const [progress, setProgress] = useState<Map<number, WordProgress>>(new Map());
 
   const reload = useCallback(async () => {
     try {
       setWords(await listWords(db));
+      setProgress(await listWordProgress(db));
       setFailed(false);
     } catch {
       setFailed(true);
@@ -57,17 +64,64 @@ export default function WordsScreen() {
   const [filterKey, setFilterKey] = useState<string | null>(null);
   const [toDelete, setToDelete] = useState<SavedWord | null>(null);
 
-  const filters = useMemo(() => sourceFilters(words, textTitle), [words]);
-  // If the last word of the chosen source is deleted, fall back to everything.
+  const difficult = useMemo(
+    () => words.filter((word) => progress.get(word.id)?.difficult),
+    [words, progress],
+  );
+  const filters = useMemo(
+    () => [
+      ...(difficult.length > 0
+        ? [{ key: DIFFICULT, label: t('words.filterDifficult'), count: difficult.length }]
+        : []),
+      ...sourceFilters(words, textTitle),
+    ],
+    [words, difficult, t],
+  );
+  // If the last word of the chosen filter is gone, fall back to everything.
   const activeKey = filters.some((filter) => filter.key === filterKey) ? filterKey : null;
   const [query, setQuery] = useState('');
   const shown = useMemo(
-    () => searchWords(filterWords(words, activeKey), query),
-    [words, activeKey, query],
+    () => searchWords(activeKey === DIFFICULT ? difficult : filterWords(words, activeKey), query),
+    [words, difficult, activeKey, query],
   );
+  const [toReset, setToReset] = useState<SavedWord | null>(null);
 
   const [opened, setOpened] = useState<SavedWord | null>(null);
   const openedText = opened?.sourceTextId ? findText(opened.sourceTextId, SHOW_DRAFTS) : null;
+
+  const onToggleSuspended = async () => {
+    const word = opened;
+    setOpened(null);
+    if (!word) return;
+    try {
+      await setWordSuspended(db, word.id, progress.get(word.id)?.status !== 'suspended');
+    } finally {
+      await reload();
+    }
+  };
+
+  const onConfirmReset = async () => {
+    const word = toReset;
+    setToReset(null);
+    if (!word) return;
+    try {
+      await resetWordProgress(db, word.id);
+    } finally {
+      await reload();
+    }
+  };
+
+  const statusLine = (word: SavedWord) => {
+    const state = progress.get(word.id);
+    if (!state) return '';
+    const label = t(`words.status.${state.status}`);
+    if (state.nextDue === null) return ` · ${label}`;
+    const date = new Date(state.nextDue).toLocaleDateString(i18n.language, {
+      day: 'numeric',
+      month: 'short',
+    });
+    return ` · ${label}, ${t('words.nextDue', { date })}`;
+  };
 
   const onSaveNote = async (note: string) => {
     const word = opened;
@@ -146,7 +200,7 @@ export default function WordsScreen() {
           clearButtonMode="while-editing"
         />
       )}
-      {filters.length > 1 && (
+      {(filters.length > 1 || difficult.length > 0) && (
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -236,6 +290,7 @@ export default function WordsScreen() {
               <Text style={styles.meta}>
                 {sourceName(item, t('words.sourceManual'))} ·{' '}
                 {new Date(item.createdAt).toLocaleDateString(i18n.language)}
+                {statusLine(item)}
               </Text>
             </Pressable>
           );
@@ -259,8 +314,27 @@ export default function WordsScreen() {
           }
           onSaveNote={onSaveNote}
           onClose={() => setOpened(null)}
+          suspended={progress.get(opened.id)?.status === 'suspended'}
+          onToggleSuspended={() => void onToggleSuspended()}
+          onReset={
+            progress.get(opened.id)?.status === 'new'
+              ? undefined
+              : () => {
+                  setToReset(opened);
+                  setOpened(null);
+                }
+          }
         />
       )}
+      <ConfirmDialog
+        visible={toReset !== null}
+        title={t('wordSheet.resetTitle')}
+        message={t('wordSheet.resetMessage')}
+        confirmLabel={t('wordSheet.resetConfirm')}
+        cancelLabel={t('words.cancel')}
+        onConfirm={() => void onConfirmReset()}
+        onCancel={() => setToReset(null)}
+      />
       <ConfirmDialog
         visible={toDelete !== null}
         title={t('words.deleteTitle')}

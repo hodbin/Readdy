@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SpeakButton } from '@/components/SpeakButton';
 import { colors, spacing } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
@@ -526,9 +527,12 @@ export default function ReaderScreen() {
       <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
         {selection ? (
           <>
-            <Text style={styles.barWord} numberOfLines={2}>
-              {selection.surface}
-            </Text>
+            <View style={styles.barWordRow}>
+              <Text style={[styles.barWord, styles.barWordText]} numberOfLines={2}>
+                {selection.surface}
+              </Text>
+              <SpeakButton text={selection.surface} />
+            </View>
             <Text style={styles.barHint}>
               {t(savedEntry ? 'reader.savedHint' : 'reader.phraseHint')}
             </Text>
@@ -604,6 +608,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingTop: spacing.md,
   },
+  barWordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  barWordText: { flex: 1 },
   barWord: { fontSize: 20, fontWeight: '700', color: colors.text },
   barHint: { fontSize: 14, color: colors.muted, marginTop: 2 },
   notice: { fontSize: 15, fontWeight: '600', color: colors.text, marginTop: 2 },
