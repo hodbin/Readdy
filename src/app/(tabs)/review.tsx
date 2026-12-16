@@ -13,23 +13,45 @@ import {
 } from 'react-native';
 
 import { HighlightedSentence } from '@/components/HighlightedSentence';
+import { SpeakButton } from '@/components/SpeakButton';
 import { colors, spacing } from '@/components/theme';
+import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import {
   getPracticeItems,
   getReviewQueue,
+  getTodayStats,
+  listWordProgress,
   nextDueTime,
   recordReview,
+  undoReview,
   type ReviewItem,
+  type TodayStats,
 } from '@/db/reviewCards';
-import { listWords } from '@/db/savedWords';
-import { buildChoices, isTypedCorrect } from '@/review/answer';
+import {
+  DEFAULT_REVIEW_SETTINGS,
+  loadReviewSettings,
+  type ReviewSettings,
+} from '@/db/reviewSettings';
+import { listWords, updateNote, type SavedWord } from '@/db/savedWords';
+import { answerFeedback } from '@/device/haptics';
+import { syncReminders } from '@/device/reminders';
+import { buildChoices, judgeTyped } from '@/review/answer';
 import type { Grade } from '@/review/cards';
 import { setDueCount } from '@/review/dueStore';
 import { clozeSentence, describeInterval } from '@/review/present';
 import { LEARN_AHEAD_MS } from '@/review/queue';
 import { createScheduler } from '@/review/scheduler';
+import type { WordProgress } from '@/review/stats';
+import { filterWords, sourceFilters } from '@/words/filters';
+
+/** Practice scope for the words answered wrong more than once. */
+const DIFFICULT = 'difficult';
+
+function textTitle(textId: string): string | undefined {
+  return ALL_TEXTS.find((text) => text.id === textId)?.title;
+}
 
 const GRADE_KEYS = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' } as const;
 
@@ -82,6 +104,8 @@ type Mode = 'due' | 'practice';
  */
 interface Result {
   correct: boolean | null;
+  /** Typed with a slip: counted as right, but "easy" is not offered. */
+  close?: boolean;
   at: number;
   due: Record<Grade, number>;
 }
@@ -99,6 +123,24 @@ export default function ReviewScreen() {
   const [answered, setAnswered] = useState(0);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [settings, setSettings] = useState<ReviewSettings>(DEFAULT_REVIEW_SETTINGS);
+  const [stats, setStats] = useState<TodayStats | null>(null);
+  const [words, setWords] = useState<SavedWord[]>([]);
+  const [progress, setProgress] = useState<Map<number, WordProgress>>(new Map());
+  /** What free practice draws from: null for everything, DIFFICULT, or a source key. */
+  const [scope, setScope] = useState<string | null>(null);
+  /** The last answer, kept so it can be taken back. */
+  const [last, setLast] = useState<{ before: Item; logId: number } | null>(null);
+  const [editing, setEditing] = useState(false);
+
+  const reminderText = useMemo(
+    () => ({
+      title: t('reminder.title'),
+      body: t('reminder.body'),
+      channelName: t('reminder.channel'),
+    }),
+    [t],
+  );
 
   const resetCard = () => {
     setResult(null);
@@ -107,25 +149,45 @@ export default function ReviewScreen() {
   };
 
   const load = useCallback(
-    async (wanted: Mode) => {
+    async (wanted: Mode, practiceScope: string | null = null) => {
       try {
-        const due = await getReviewQueue(db);
+        const prefs = await loadReviewSettings(db);
+        const due = await getReviewQueue(db, timeNow(), prefs.newPerDay);
         setDueCount(due.length);
+        const allWords = await listWords(db);
+        const allProgress = await listWordProgress(db);
         // Scheduled cards always come first; practice is only for when none are left.
         const next: Mode = due.length > 0 ? 'due' : wanted;
-        const items = next === 'due' ? due : await getPracticeItems(db);
-        const words = await listWords(db);
+        let items = due;
+        if (next === 'practice') {
+          const chosen =
+            practiceScope === null
+              ? undefined
+              : practiceScope === DIFFICULT
+                ? allWords.filter((word) => allProgress.get(word.id)?.difficult)
+                : filterWords(allWords, practiceScope);
+          items = await getPracticeItems(
+            db,
+            prefs.practiceSize,
+            chosen && new Set(chosen.map((word) => word.id)),
+          );
+        }
         setQueue(
           items.map((item) => ({
             ...item,
             choice: makeChoice(
               item,
-              words.filter((word) => word.id !== item.word.id),
+              allWords.filter((word) => word.id !== item.word.id),
             ),
           })),
         );
         setMode(next);
+        setSettings(prefs);
+        setWords(allWords);
+        setProgress(allProgress);
+        setStats(await getTodayStats(db));
         setNextDue(await nextDueTime(db));
+        setLast(null);
         setResult(null);
         setTyped('');
         setPicked(null);
@@ -145,10 +207,17 @@ export default function ReviewScreen() {
 
   const current = queue?.[0];
 
-  const open = (correct: boolean | null) => {
+  const open = (correct: boolean | null, close = false) => {
     if (!current) return;
     const at = timeNow();
-    setResult({ correct, at, due: scheduler.preview(current.card.state, at) });
+    setResult({ correct, close, at, due: scheduler.preview(current.card.state, at) });
+    if (correct !== null && settings.haptics) answerFeedback(correct);
+  };
+
+  const checkTyped = () => {
+    if (!current || !typed.trim()) return;
+    const verdict = judgeTyped(typed, current.word.surface);
+    open(verdict !== 'wrong', verdict === 'close');
   };
 
   /** Moves on; `again` puts the card at the end of this session. */
@@ -172,7 +241,8 @@ export default function ReviewScreen() {
     const next = scheduler.rate(current.card.state, grade, now);
     setSaving(true);
     try {
-      await recordReview(db, current.card, grade, next, now);
+      const logId = await recordReview(db, current.card, grade, next, now);
+      setLast({ before: current, logId });
       // A card still being learned comes back at the end of this session.
       const again =
         next.due - now <= LEARN_AHEAD_MS
@@ -180,12 +250,53 @@ export default function ReviewScreen() {
           : null;
       const rest = advance(again) ?? [];
       setDueCount(rest.length);
-      if (rest.length === 0) setNextDue(await nextDueTime(db));
+      if (rest.length === 0) {
+        setNextDue(await nextDueTime(db));
+        setStats(await getTodayStats(db));
+        setProgress(await listWordProgress(db));
+        // Today is done: no reminder needed until tomorrow.
+        void syncReminders(db, reminderText);
+      }
     } catch {
       // The card or its word was removed meanwhile; start from what is there now.
       await load('due');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const onUndo = async () => {
+    if (!last || !queue || saving) return;
+    setSaving(true);
+    try {
+      await undoReview(db, last.before.card, last.logId);
+      const rest = [last.before, ...queue.filter((item) => item.card.id !== last.before.card.id)];
+      setQueue(rest);
+      setDueCount(rest.length);
+      setAnswered((n) => Math.max(0, n - 1));
+      setLast(null);
+      resetCard();
+    } catch {
+      await load('due');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const onSaveNote = async (text: string) => {
+    if (!current || !queue) return;
+    const wordId = current.word.id;
+    setEditing(false);
+    try {
+      await updateNote(db, wordId, text);
+      const note = text.trim() || null;
+      setQueue(
+        queue.map((item) =>
+          item.word.id === wordId ? { ...item, word: { ...item.word, note } } : item,
+        ),
+      );
+    } catch {
+      await load(mode);
     }
   };
 
@@ -198,8 +309,23 @@ export default function ReviewScreen() {
   if (!queue) return null;
 
   if (!current) {
+    const sources = sourceFilters(words, textTitle);
+    const difficultCount = words.filter((word) => progress.get(word.id)?.difficult).length;
+    const scopes: { key: string | null; label: string }[] = [
+      { key: null, label: t('review.scopeAll') },
+      ...(difficultCount > 0
+        ? [{ key: DIFFICULT, label: `${t('words.filterDifficult')} · ${difficultCount}` }]
+        : []),
+      ...(sources.length > 1
+        ? sources.map((source) => ({
+            key: source.key,
+            label: `${source.label ?? t('words.filterNoSource')} · ${source.count}`,
+          }))
+        : []),
+    ];
+    const activeScope = scopes.some((option) => option.key === scope) ? scope : null;
     return (
-      <View style={styles.done}>
+      <ScrollView contentContainerStyle={styles.done}>
         <Text style={styles.doneTitle}>
           {answered > 0 ? t('review.doneTitle') : t('review.nothingTitle')}
         </Text>
@@ -211,21 +337,46 @@ export default function ReviewScreen() {
                   day: 'numeric',
                   month: 'long',
                 }),
-                time: new Date(nextDue).toLocaleTimeString('tr-TR', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                }),
               })}
         </Text>
-        {nextDue !== null && (
+        {stats && stats.answered > 0 && (
+          <Text style={styles.stats}>
+            {t('review.today', { n: stats.answered, correct: stats.correct })}
+            {stats.streak > 1 ? ` · ${t('review.streak', { n: stats.streak })}` : ''}
+          </Text>
+        )}
+        {last && mode === 'due' && (
+          <Pressable style={styles.override} onPress={() => void onUndo()} hitSlop={8}>
+            <Text style={styles.link}>{t('review.undo')}</Text>
+          </Pressable>
+        )}
+        {words.length > 0 && (
           <>
-            <Pressable style={styles.primary} onPress={() => void load('practice')}>
+            <Pressable style={styles.primary} onPress={() => void load('practice', activeScope)}>
               <Text style={styles.primaryLabel}>{t('review.practice')}</Text>
             </Pressable>
+            {scopes.length > 1 && (
+              <View style={styles.scopes}>
+                {scopes.map((option) => {
+                  const active = option.key === activeScope;
+                  return (
+                    <Pressable
+                      key={option.key ?? 'all'}
+                      style={[styles.scope, active && styles.scopeActive]}
+                      onPress={() => setScope(option.key)}
+                    >
+                      <Text style={[styles.scopeText, active && styles.scopeTextActive]}>
+                        {option.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
             <Text style={styles.practiceNote}>{t('review.practiceNote')}</Text>
           </>
         )}
-      </View>
+      </ScrollView>
     );
   }
 
@@ -243,7 +394,9 @@ export default function ReviewScreen() {
       ? []
       : result.correct === null
         ? [1, 2, 3, 4]
-        : [2, 3, 4];
+        : result.close
+          ? [1, 2, 3]
+          : [2, 3, 4];
 
   return (
     <KeyboardAvoidingView
@@ -254,10 +407,17 @@ export default function ReviewScreen() {
         <Text style={styles.remaining}>
           {t(practice ? 'review.practiceRemaining' : 'review.remaining', { n: queue.length })}
         </Text>
-        {practice && (
+        {practice ? (
           <Pressable onPress={() => void load('due')} hitSlop={12}>
             <Text style={styles.link}>{t('review.finish')}</Text>
           </Pressable>
+        ) : (
+          last &&
+          !result && (
+            <Pressable onPress={() => void onUndo()} hitSlop={12} disabled={saving}>
+              <Text style={styles.link}>{t('review.undo')}</Text>
+            </Pressable>
+          )
         )}
       </View>
 
@@ -281,11 +441,14 @@ export default function ReviewScreen() {
               style={styles.sentence}
             />
           ) : (
-            <HighlightedSentence
-              sentence={word.sentence}
-              spans={word.spans}
-              style={styles.sentence}
-            />
+            <View style={styles.sentenceRow}>
+              <HighlightedSentence
+                sentence={word.sentence}
+                spans={word.spans}
+                style={[styles.sentence, styles.flex]}
+              />
+              <SpeakButton text={word.sentence} />
+            </View>
           )}
           {recall && word.note && <Text style={styles.hint}>{word.note}</Text>}
 
@@ -300,7 +463,7 @@ export default function ReviewScreen() {
               autoCorrect={false}
               spellCheck={false}
               returnKeyType="done"
-              onSubmitEditing={() => typed.trim() && open(isTypedCorrect(typed, word.surface))}
+              onSubmitEditing={checkTyped}
             />
           )}
 
@@ -333,19 +496,33 @@ export default function ReviewScreen() {
           {result && (
             <View style={styles.answer}>
               {result.correct !== null && (
-                <Text style={result.correct ? styles.right : styles.wrong}>
-                  {t(result.correct ? 'review.correct' : 'review.incorrect')}
-                  {recall && !result.correct && typed.trim() ? `  “${typed.trim()}”` : ''}
+                <Text
+                  style={result.close ? styles.close : result.correct ? styles.right : styles.wrong}
+                >
+                  {t(
+                    result.close
+                      ? 'review.almost'
+                      : result.correct
+                        ? 'review.correct'
+                        : 'review.incorrect',
+                  )}
+                  {recall && (result.close || !result.correct) && typed.trim()
+                    ? `  “${typed.trim()}”`
+                    : ''}
                 </Text>
               )}
-              <Text style={styles.answerWord}>{word.surface}</Text>
-              {choice?.kind !== 'meaning' &&
-                !(recall && word.note) &&
-                (word.note ? (
-                  <Text style={styles.answerNote}>{word.note}</Text>
-                ) : (
-                  <Text style={styles.noNote}>{t('review.noNote')}</Text>
-                ))}
+              <View style={styles.wordRow}>
+                <Text style={[styles.answerWord, styles.flex]}>{word.surface}</Text>
+                <SpeakButton text={word.surface} />
+              </View>
+              {choice?.kind !== 'meaning' && !(recall && word.note) && word.note && (
+                <Text style={styles.answerNote}>{word.note}</Text>
+              )}
+              <Pressable style={styles.noteLink} onPress={() => setEditing(true)} hitSlop={8}>
+                <Text style={styles.link}>
+                  {t(word.note ? 'review.editNote' : 'review.addNote')}
+                </Text>
+              </Pressable>
               {source && <Text style={styles.source}>{source}</Text>}
             </View>
           )}
@@ -360,7 +537,7 @@ export default function ReviewScreen() {
           <Pressable
             style={[styles.primary, styles.flex2, !typed.trim() && styles.off]}
             disabled={!typed.trim()}
-            onPress={() => open(isTypedCorrect(typed, word.surface))}
+            onPress={checkTyped}
           >
             <Text style={styles.primaryLabel}>{t('review.check')}</Text>
           </Pressable>
@@ -425,6 +602,14 @@ export default function ReviewScreen() {
           </View>
         </>
       )}
+      {editing && (
+        <WordSheet
+          key={word.id}
+          word={word}
+          onSaveNote={(text) => void onSaveNote(text)}
+          onClose={() => setEditing(false)}
+        />
+      )}
     </KeyboardAvoidingView>
   );
 }
@@ -474,11 +659,14 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.border,
   },
+  close: { color: colors.badgeText, fontSize: 15, fontWeight: '600', marginBottom: spacing.xs },
   right: { color: colors.success, fontSize: 15, fontWeight: '600', marginBottom: spacing.xs },
   wrong: { color: colors.danger, fontSize: 15, fontWeight: '600', marginBottom: spacing.xs },
   answerWord: { fontSize: 20, fontWeight: '700', color: colors.text },
   answerNote: { marginTop: spacing.xs, fontSize: 18, color: colors.primary },
-  noNote: { marginTop: spacing.xs, fontSize: 14, lineHeight: 20, color: colors.muted },
+  sentenceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  noteLink: { marginTop: spacing.md, alignSelf: 'flex-start' },
   source: { marginTop: spacing.md, fontSize: 12, color: colors.muted },
   row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
   flex: { flex: 1 },
@@ -518,7 +706,26 @@ const styles = StyleSheet.create({
   gradeAgainLabel: { color: colors.danger },
   gradeInterval: { marginTop: 2, fontSize: 12, color: colors.muted },
   off: { opacity: 0.5 },
-  done: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+  done: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+  stats: { marginTop: spacing.md, fontSize: 15, fontWeight: '600', color: colors.success },
+  scopes: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+  },
+  scope: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  scopeActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  scopeText: { fontSize: 13, color: colors.text },
+  scopeTextActive: { color: colors.onPrimary, fontWeight: '600' },
   doneTitle: { fontSize: 22, fontWeight: '700', color: colors.text, textAlign: 'center' },
   doneText: {
     marginTop: spacing.sm,
