@@ -3,3 +3,6 @@ node_modules
 dist
 package-lock.json
 assets
+docs/review
+eval/report.md
+eval/runs

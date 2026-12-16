@@ -35,5 +35,694 @@
       "That is true, but it misses what these places are really for.",
       "They are less a solution than a reminder that owning something used to mean knowing how to look after it."
     ]
+  ],
+  "titleGloss": {
+    "words": [
+      ["The", "(belirli tanımlık)"],
+      ["Repair", "tamir, onarım"],
+      ["Café", "kafe"]
+    ]
+  },
+  "glossary": [
+    [
+      {
+        "words": [
+          ["On", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["first", "ilk"],
+          ["Saturday", "cumartesi"],
+          ["of", "-in"],
+          ["every", "her"],
+          ["month", "ay"],
+          ["a", "bir"],
+          ["community", "mahalle, topluluk"],
+          ["hall", "salon"],
+          ["on", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["edge", "kenar"],
+          ["of", "-in"],
+          ["town", "kasaba, şehir"],
+          ["fills", "(fills up with: -le dolar)"],
+          ["up", "(fills up with: -le dolar)"],
+          ["with", "(fills up with: -le dolar)"],
+          ["broken", "bozuk, kırık"],
+          ["things", "eşyalar, şeyler"]
+        ],
+        "units": [
+          {
+            "words": [15, 16, 17],
+            "kind": "phrasal-verb",
+            "tr": "-le dolmak"
+          },
+          {
+            "words": [8, 9],
+            "kind": "collocation",
+            "tr": "mahalle salonu, halk salonu"
+          },
+          {
+            "words": [10, 11, 12, 13],
+            "kind": "fixed-phrase",
+            "tr": "-in kenarında, -in ucunda"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["People", "insanlar"],
+          ["queue", "kuyruğa girer, sıra bekler"],
+          ["at", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["door", "kapı"],
+          ["holding", "tutarak, elinde taşıyarak"],
+          ["toasters", "ekmek kızartma makineleri"],
+          ["that", "(ilgi zamiri: ki, -en)"],
+          ["no", "(no longer: artık … değil)"],
+          ["longer", "(no longer: artık … değil)"],
+          ["heat", "ısıtır"],
+          ["lamps", "lambalar"],
+          ["that", "(ilgi zamiri: ki, -en)"],
+          ["flicker", "titrer, yanıp söner"],
+          ["and", "ve"],
+          ["jackets", "ceketler"],
+          ["with", "-li, … olan"],
+          ["torn", "yırtık"],
+          ["pockets", "cepler"]
+        ],
+        "units": [
+          {
+            "words": [8, 9],
+            "kind": "fixed-phrase",
+            "tr": "artık … değil, artık … -mez"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Inside", "içeride"],
+          ["a", "bir"],
+          ["dozen", "düzine, on iki"],
+          ["volunteers", "gönüllüler"],
+          ["sit", "oturur"],
+          ["behind", "arkasında"],
+          ["long", "uzun"],
+          ["tables", "masalar"],
+          ["covered", "kaplı, dolu"],
+          ["in", "-le"],
+          ["screwdrivers", "tornavidalar"],
+          ["sewing", "dikiş"],
+          ["machines", "makineler"],
+          ["and", "ve"],
+          ["spare", "yedek"],
+          ["parts", "parçalar"]
+        ],
+        "units": [
+          {
+            "words": [11, 12],
+            "kind": "collocation",
+            "tr": "dikiş makineleri"
+          },
+          {
+            "words": [14, 15],
+            "kind": "collocation",
+            "tr": "yedek parçalar"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Nobody", "hiç kimse"],
+          ["is", "(is selling: satıyor)"],
+          ["selling", "satıyor"],
+          ["anything", "hiçbir şey"]
+        ]
+      },
+      {
+        "words": [
+          ["The", "(belirli tanımlık)"],
+          ["idea", "fikir, düşünce"],
+          ["is", "-dir"],
+          ["simply", "sadece, basitçe"],
+          ["that", "(-diği: cümle bağlayıcısı)"],
+          ["whatever", "ne olursa, her ne"],
+          ["you", "sen, siz"],
+          ["bring", "getirirsen"],
+          ["in", "(bring in: getirmek)"],
+          ["somebody", "biri"],
+          ["will", "(will try: deneyecek)"],
+          ["try", "deneyecek, çalışacak"],
+          ["to", "(mastar eki: -mek)"],
+          ["fix", "tamir etmek, onarmak"],
+          ["it", "onu"],
+          ["with", "-le birlikte"],
+          ["you", "sen, siz"]
+        ],
+        "units": [
+          {
+            "words": [7, 8],
+            "kind": "phrasal-verb",
+            "tr": "(içeri) getirmek"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["The", "(belirli tanımlık)"],
+          ["hall", "salon"],
+          ["is", "-dir"],
+          ["one", "biri"],
+          ["of", "-in"],
+          ["thousands", "binlerce"],
+          ["of", "-in"],
+          ["so-called", "sözde, denilen"],
+          ["repair", "tamir"],
+          ["cafés", "kafeler"],
+          ["that", "(ilgi zamiri: ki, -en)"],
+          ["have", "(have sprung up: ortaya çıktı)"],
+          ["sprung", "(have sprung up: ortaya çıktı)"],
+          ["up", "(have sprung up: ortaya çıktı)"],
+          ["over", "boyunca"],
+          ["the", "(belirli tanımlık)"],
+          ["past", "geçen"],
+          ["fifteen", "on beş"],
+          ["years", "yıl"]
+        ],
+        "units": [
+          {
+            "words": [12, 13],
+            "kind": "phrasal-verb",
+            "tr": "birdenbire ortaya çıkmak, mantar gibi çoğalmak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["They", "onlar"],
+          ["grew", "(grew out of: -den doğdu)"],
+          ["out", "(grew out of: -den doğdu)"],
+          ["of", "(grew out of: -den doğdu)"],
+          ["a", "bir"],
+          ["frustration", "hayal kırıklığı, bıkkınlık"],
+          ["that", "(ilgi zamiri: ki, -en)"],
+          ["most", "çoğu"],
+          ["of", "-in"],
+          ["us", "biz"],
+          ["share", "paylaşır"]
+        ],
+        "units": [
+          {
+            "words": [1, 2, 3],
+            "kind": "phrasal-verb",
+            "tr": "-den doğmak, -den kaynaklanmak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["When", "-diğinde"],
+          ["a", "bir"],
+          ["kettle", "çaydanlık, su ısıtıcısı"],
+          ["breaks", "(breaks down: bozulur)"],
+          ["down", "(breaks down: bozulur)"],
+          ["it", "(özne; çevrilmez)"],
+          ["is", "-dir"],
+          ["usually", "genellikle"],
+          ["cheaper", "daha ucuz"],
+          ["to", "(mastar eki: -mek)"],
+          ["throw", "(throw away: atmak)"],
+          ["it", "onu"],
+          ["away", "(throw away: atmak)"],
+          ["and", "ve"],
+          ["buy", "satın almak"],
+          ["a", "bir"],
+          ["new", "yeni"],
+          ["one", "(yerine geçen sözcük: yenisi)"],
+          ["than", "-den"],
+          ["to", "(mastar eki: -mek)"],
+          ["have", "(have it repaired: tamir ettirmek)"],
+          ["it", "onu"],
+          ["repaired", "tamir edilmiş"],
+          ["assuming", "varsayarsak, tabii eğer"],
+          ["you", "sen, siz"],
+          ["can", "-ebilir"],
+          ["find", "bulmak"],
+          ["anyone", "herhangi biri"],
+          ["willing", "istekli"],
+          ["to", "(mastar eki: -mek)"],
+          ["repair", "tamir etmek"],
+          ["it", "onu"],
+          ["at", "(at all: hiç, bile)"],
+          ["all", "(at all: hiç, bile)"]
+        ],
+        "units": [
+          {
+            "words": [3, 4],
+            "kind": "phrasal-verb",
+            "tr": "bozulmak, arızalanmak"
+          },
+          {
+            "words": [10, 12],
+            "kind": "phrasal-verb",
+            "tr": "atmak, çöpe atmak"
+          },
+          {
+            "words": [32, 33],
+            "kind": "idiom",
+            "tr": "hiç, hiçbir şekilde"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Manufacturers", "üreticiler"],
+          ["have", "sahiptir"],
+          ["little", "çok az"],
+          ["reason", "sebep, neden"],
+          ["to", "(mastar eki: -mek)"],
+          ["make", "yapmak"],
+          ["things", "şeyler, ürünler"],
+          ["easy", "kolay"],
+          ["to", "(mastar eki: -mek)"],
+          ["open", "açmak"],
+          ["and", "ve"],
+          ["many", "birçok"],
+          ["products", "ürünler"],
+          ["are", "(are glued: yapıştırılmıştır)"],
+          ["glued", "yapıştırılmış"],
+          ["shut", "kapalı"],
+          ["rather", "(rather than: -mek yerine)"],
+          ["than", "(rather than: -mek yerine)"],
+          ["screwed", "vidalanmış"],
+          ["together", "birlikte"]
+        ],
+        "units": [
+          {
+            "words": [16, 17],
+            "kind": "fixed-phrase",
+            "tr": "-mek yerine, -den ziyade"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["The", "(belirli tanımlık)"],
+          ["volunteers", "gönüllüler"],
+          ["are", "-dir"],
+          ["an", "bir"],
+          ["unusual", "sıra dışı, alışılmadık"],
+          ["mixture", "karışım"]
+        ]
+      },
+      {
+        "words": [
+          ["Some", "bazıları"],
+          ["are", "-dir"],
+          ["retired", "emekli"],
+          ["engineers", "mühendisler"],
+          ["who", "(ilgi zamiri: -en)"],
+          ["miss", "özler, özlem duyar"],
+          ["having", "sahip olmayı"],
+          ["problems", "sorunlar"],
+          ["to", "(mastar eki: -mek)"],
+          ["solve", "çözmek"]
+        ]
+      },
+      {
+        "words": [
+          ["Others", "diğerleri"],
+          ["are", "-dir"],
+          ["teenagers", "ergenler, gençler"],
+          ["who", "(ilgi zamiri: -en)"],
+          ["taught", "(taught themselves: öğrendi)"],
+          ["themselves", "kendi kendilerine"],
+          ["electronics", "elektronik"],
+          ["from", "-den"],
+          ["online", "çevrimiçi"],
+          ["videos", "videolar"]
+        ],
+        "units": [
+          {
+            "words": [4, 5],
+            "kind": "collocation",
+            "tr": "kendi kendine öğrenmek"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["What", "(-en şey: ortak yanları)"],
+          ["they", "onlar"],
+          ["have", "(have in common: ortak olmak)"],
+          ["in", "(in common: ortak)"],
+          ["common", "(in common: ortak)"],
+          ["is", "-dir"],
+          ["a", "bir"],
+          ["certain", "belli bir"],
+          ["stubbornness", "inatçılık, ısrarcılık"],
+          ["a", "bir"],
+          ["refusal", "reddetme, direnme"],
+          ["to", "(mastar eki: -mek)"],
+          ["accept", "kabul etmek"],
+          ["that", "(-diğini: cümle bağlayıcısı)"],
+          ["an", "bir"],
+          ["object", "nesne"],
+          ["is", "-dir"],
+          ["finished", "bitmiş, işe yaramaz"],
+          ["merely", "sadece"],
+          ["because", "çünkü"],
+          ["one", "bir"],
+          ["small", "küçük"],
+          ["part", "parça"],
+          ["has", "(has failed: bozuldu)"],
+          ["failed", "bozuldu, arızalandı"]
+        ],
+        "units": [
+          {
+            "words": [3, 4],
+            "kind": "idiom",
+            "tr": "ortak olarak, ortak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["More", "(more often than not: çoğu zaman)"],
+          ["often", "(more often than not: çoğu zaman)"],
+          ["than", "(more often than not: çoğu zaman)"],
+          ["not", "(more often than not: çoğu zaman)"],
+          ["the", "(belirli tanımlık)"],
+          ["fault", "arıza, kusur"],
+          ["turns", "(turns out to be: çıkar)"],
+          ["out", "(turns out to be: çıkar)"],
+          ["to", "(turns out to be: çıkar)"],
+          ["be", "(turns out to be: çıkar)"],
+          ["something", "bir şey"],
+          ["trivial", "önemsiz, basit"],
+          ["such", "(such as: gibi)"],
+          ["as", "(such as: gibi)"],
+          ["a", "bir"],
+          ["loose", "gevşek"],
+          ["wire", "tel, kablo"],
+          ["or", "veya"],
+          ["a", "bir"],
+          ["worn-out", "yıpranmış, aşınmış"],
+          ["switch", "düğme, anahtar"],
+          ["that", "(ilgi zamiri: ki, -en)"],
+          ["costs", "tutar, maliyeti olur"],
+          ["less", "daha az"],
+          ["than", "-den"],
+          ["a", "bir"],
+          ["cup", "fincan"],
+          ["of", "-in"],
+          ["coffee", "kahve"]
+        ],
+        "units": [
+          {
+            "words": [0, 1, 2, 3],
+            "kind": "idiom",
+            "tr": "çoğu zaman, çoğunlukla"
+          },
+          {
+            "words": [6, 7, 8, 9],
+            "kind": "phrasal-verb",
+            "tr": "(sonunda) … çıkmak"
+          },
+          {
+            "words": [6, 7],
+            "kind": "phrasal-verb",
+            "tr": "ortaya çıkmak, anlaşılmak"
+          },
+          {
+            "words": [12, 13],
+            "kind": "fixed-phrase",
+            "tr": "gibi, örneğin"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["Yet", "yine de, ama"],
+          ["the", "(belirli tanımlık)"],
+          ["organisers", "organizatörler, düzenleyenler"],
+          ["insist", "ısrar eder"],
+          ["that", "(-diğini: cümle bağlayıcısı)"],
+          ["the", "(belirli tanımlık)"],
+          ["repairs", "tamirler"],
+          ["themselves", "kendileri"],
+          ["are", "-dir"],
+          ["almost", "neredeyse"],
+          ["beside", "(beside the point: konu dışı)"],
+          ["the", "(beside the point: konu dışı)"],
+          ["point", "(beside the point: konu dışı)"]
+        ],
+        "units": [
+          {
+            "words": [10, 11, 12],
+            "kind": "idiom",
+            "tr": "konu dışı, asıl mesele olmayan"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Visitors", "ziyaretçiler"],
+          ["are", "(are expected: beklenir)"],
+          ["expected", "beklenir"],
+          ["to", "(mastar eki: -mek)"],
+          ["sit", "oturmak"],
+          ["down", "(sit down: oturmak)"],
+          ["and", "ve"],
+          ["take", "(take part: katılmak)"],
+          ["part", "(take part: katılmak)"],
+          ["rather", "(rather than: -mek yerine)"],
+          ["than", "(rather than: -mek yerine)"],
+          ["drop", "(drop off: bırakıp gitmek)"],
+          ["off", "(drop off: bırakıp gitmek)"],
+          ["their", "onların"],
+          ["things", "eşyalar"],
+          ["and", "ve"],
+          ["come", "gelmek"],
+          ["back", "geri"],
+          ["later", "daha sonra"]
+        ],
+        "units": [
+          {
+            "words": [4, 5],
+            "kind": "phrasal-verb",
+            "tr": "oturmak"
+          },
+          {
+            "words": [7, 8],
+            "kind": "phrasal-verb",
+            "tr": "katılmak"
+          },
+          {
+            "words": [9, 10],
+            "kind": "fixed-phrase",
+            "tr": "-mek yerine"
+          },
+          {
+            "words": [11, 12],
+            "kind": "phrasal-verb",
+            "tr": "bırakıp gitmek, teslim etmek"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["In", "(in doing so: bunu yaparken)"],
+          ["doing", "(in doing so: bunu yaparken)"],
+          ["so", "(in doing so: bunu yaparken)"],
+          ["they", "onlar"],
+          ["find", "(find out: öğrenmek)"],
+          ["out", "(find out: öğrenmek)"],
+          ["how", "nasıl"],
+          ["the", "(belirli tanımlık)"],
+          ["objects", "nesneler"],
+          ["around", "etrafındaki"],
+          ["them", "onlar"],
+          ["actually", "aslında"],
+          ["work", "çalışır"],
+          ["and", "ve"],
+          ["they", "onlar"],
+          ["tend", "(tend to: -me eğiliminde olmak)"],
+          ["to", "(tend to: -me eğiliminde olmak)"],
+          ["leave", "ayrılmak"],
+          ["with", "-le"],
+          ["a", "bir"],
+          ["different", "farklı"],
+          ["attitude", "tutum, bakış açısı"],
+          ["towards", "-e karşı"],
+          ["what", "(-diği şey)"],
+          ["they", "onlar"],
+          ["own", "sahiptir"]
+        ],
+        "units": [
+          {
+            "words": [4, 5],
+            "kind": "phrasal-verb",
+            "tr": "öğrenmek, keşfetmek"
+          },
+          {
+            "words": [15, 16],
+            "kind": "phrasal-verb",
+            "tr": "-me eğiliminde olmak, -meye meyilli olmak"
+          },
+          {
+            "words": [0, 1, 2],
+            "kind": "fixed-phrase",
+            "tr": "bunu yaparken, böylece"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Someone", "biri"],
+          ["who", "(ilgi zamiri: -en)"],
+          ["has", "(has spent: harcadı)"],
+          ["spent", "harcamış, geçirmiş"],
+          ["an", "bir"],
+          ["hour", "saat"],
+          ["bringing", "(bringing back to life: hayata döndürmek)"],
+          ["an", "bir"],
+          ["old", "eski"],
+          ["radio", "radyo"],
+          ["back", "(bring back to life: hayata döndürmek)"],
+          ["to", "(bring back to life: hayata döndürmek)"],
+          ["life", "hayat"],
+          ["is", "-dir"],
+          ["unlikely", "olası değil, pek olası olmayan"],
+          ["to", "(mastar eki: -mek)"],
+          ["throw", "(throw out: atmak)"],
+          ["it", "onu"],
+          ["out", "(throw out: atmak)"],
+          ["the", "(belirli tanımlık)"],
+          ["next", "gelecek, sonraki"],
+          ["time", "sefer, kez"],
+          ["it", "o"],
+          ["crackles", "cızırdar"]
+        ],
+        "units": [
+          {
+            "words": [6, 10, 11, 12],
+            "kind": "idiom",
+            "tr": "hayata döndürmek, yeniden çalışır hale getirmek"
+          },
+          {
+            "words": [16, 18],
+            "kind": "phrasal-verb",
+            "tr": "atmak, çöpe atmak"
+          },
+          {
+            "words": [19, 20, 21],
+            "kind": "collocation",
+            "tr": "bir sonraki sefer, bir daha"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["Critics", "eleştirmenler"],
+          ["point", "(point out: belirtmek)"],
+          ["out", "(point out: belirtmek)"],
+          ["that", "(-diğini: cümle bağlayıcısı)"],
+          ["a", "bir"],
+          ["few", "birkaç"],
+          ["hundred", "yüz"],
+          ["mended", "tamir edilmiş"],
+          ["toasters", "ekmek kızartma makineleri"],
+          ["will", "(will make: yapacak)"],
+          ["hardly", "pek … -mez, neredeyse hiç"],
+          ["make", "(make a dent in: etkilemek)"],
+          ["a", "(make a dent in: etkilemek)"],
+          ["dent", "(make a dent in: etkilemek)"],
+          ["in", "(make a dent in: etkilemek)"],
+          ["the", "(belirli tanımlık)"],
+          ["mountains", "dağlar, yığınlar"],
+          ["of", "-in"],
+          ["electronic", "elektronik"],
+          ["waste", "atık"],
+          ["produced", "üretilen"],
+          ["each", "her"],
+          ["year", "yıl"]
+        ],
+        "units": [
+          {
+            "words": [1, 2],
+            "kind": "phrasal-verb",
+            "tr": "belirtmek, dikkat çekmek"
+          },
+          {
+            "words": [11, 12, 13, 14],
+            "kind": "idiom",
+            "tr": "gözle görülür etki yapmak, azaltmak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["That", "bu"],
+          ["is", "-dir"],
+          ["true", "doğru"],
+          ["but", "ama"],
+          ["it", "o"],
+          ["misses", "gözden kaçırır"],
+          ["what", "(-diği şey)"],
+          ["these", "bu"],
+          ["places", "yerler"],
+          ["are", "-dir"],
+          ["really", "gerçekten"],
+          ["for", "için"]
+        ]
+      },
+      {
+        "words": [
+          ["They", "onlar"],
+          ["are", "-dir"],
+          ["less", "(less … than: -den çok)"],
+          ["a", "bir"],
+          ["solution", "çözüm"],
+          ["than", "(less … than: -den çok)"],
+          ["a", "bir"],
+          ["reminder", "hatırlatma"],
+          ["that", "(-diğini: cümle bağlayıcısı)"],
+          ["owning", "sahip olmak"],
+          ["something", "bir şey"],
+          ["used", "(used to mean: eskiden … anlamına gelirdi)"],
+          ["to", "(used to mean: eskiden … anlamına gelirdi)"],
+          ["mean", "anlamına gelmek"],
+          ["knowing", "bilmek"],
+          ["how", "nasıl"],
+          ["to", "(mastar eki: -mek)"],
+          ["look", "(look after: bakmak)"],
+          ["after", "(look after: bakmak)"],
+          ["it", "onu"]
+        ],
+        "units": [
+          {
+            "words": [17, 18],
+            "kind": "phrasal-verb",
+            "tr": "-e bakmak, -in bakımını yapmak"
+          },
+          {
+            "words": [2, 5],
+            "kind": "fixed-phrase",
+            "tr": "-den çok, -den ziyade"
+          },
+          {
+            "words": [11, 12],
+            "kind": "fixed-phrase",
+            "tr": "eskiden -erdi (artık değil)"
+          }
+        ]
+      }
+    ]
   ]
 }

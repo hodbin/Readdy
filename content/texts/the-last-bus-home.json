@@ -38,5 +38,654 @@
       "She knew she would catch the bus tomorrow.",
       "But she also knew that one evening soon, she would miss it on purpose."
     ]
+  ],
+  "titleGloss": {
+    "words": [
+      ["The", "(belirli tanımlık)"],
+      ["Last", "son"],
+      ["Bus", "otobüs"],
+      ["Home", "eve"]
+    ],
+    "units": [
+      {
+        "words": [1, 2],
+        "kind": "collocation",
+        "tr": "son otobüs"
+      }
+    ]
+  },
+  "glossary": [
+    [
+      {
+        "words": [
+          ["Elif", "Elif (kadın adı)"],
+          ["had", "(had been working: çalışıyordu)"],
+          ["been", "(had been working: çalışıyordu)"],
+          ["working", "çalışıyor"],
+          ["at", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["bakery", "fırın, pastane"],
+          ["for", "-dir, boyunca (süre)"],
+          ["only", "yalnızca, daha"],
+          ["three", "üç"],
+          ["weeks", "hafta"],
+          ["when", "-diğinde"],
+          ["she", "o (kadın)"],
+          ["missed", "kaçırdı"],
+          ["the", "(belirli tanımlık)"],
+          ["last", "son"],
+          ["bus", "otobüs"],
+          ["home", "eve"]
+        ],
+        "units": [
+          {
+            "words": [13, 16],
+            "kind": "collocation",
+            "tr": "otobüsü kaçırmak"
+          },
+          {
+            "words": [15, 16],
+            "kind": "collocation",
+            "tr": "son otobüs"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["It", "bu, o"],
+          ["was", "-di (be)"],
+          ["not", "değil, -me-"],
+          ["really", "aslında, gerçekten"],
+          ["her", "onun (kadın)"],
+          ["fault", "suç, kabahat"]
+        ]
+      },
+      {
+        "words": [
+          ["A", "bir"],
+          ["customer", "müşteri"],
+          ["had", "(had come in: içeri girmişti)"],
+          ["come", "gelmiş (come)"],
+          ["in", "içeri"],
+          ["two", "iki"],
+          ["minutes", "dakika"],
+          ["before", "-den önce"],
+          ["closing", "kapanış"],
+          ["time", "saat, vakit"],
+          ["and", "ve"],
+          ["could", "(could not decide: karar veremedi)"],
+          ["not", "değil, -me-"],
+          ["decide", "karar vermek"],
+          ["between", "arasında"],
+          ["two", "iki"],
+          ["cakes", "pastalar"]
+        ],
+        "units": [
+          {
+            "words": [3, 4],
+            "kind": "phrasal-verb",
+            "tr": "içeri girmek"
+          },
+          {
+            "words": [8, 9],
+            "kind": "collocation",
+            "tr": "kapanış saati"
+          },
+          {
+            "words": [13, 14],
+            "kind": "collocation",
+            "tr": "(ikisi) arasında karar vermek"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["By", "(by the time: -diğinde)"],
+          ["the", "(by the time: -diğinde)"],
+          ["time", "zaman, an"],
+          ["Elif", "Elif (kadın adı)"],
+          ["locked", "kilitledi"],
+          ["the", "(belirli tanımlık)"],
+          ["door", "kapı"],
+          ["the", "(belirli tanımlık)"],
+          ["bus", "otobüs"],
+          ["was", "(was turning: dönüyordu)"],
+          ["already", "çoktan"],
+          ["turning", "dönüyor"],
+          ["the", "(belirli tanımlık)"],
+          ["corner", "köşe"],
+          ["at", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["end", "son, uç"],
+          ["of", "-in"],
+          ["the", "(belirli tanımlık)"],
+          ["street", "sokak"]
+        ],
+        "units": [
+          {
+            "words": [0, 1, 2],
+            "kind": "fixed-phrase",
+            "tr": "-diğinde, -diği sırada"
+          },
+          {
+            "words": [11, 12, 13],
+            "kind": "collocation",
+            "tr": "köşeyi dönmek"
+          },
+          {
+            "words": [14, 15, 16, 17],
+            "kind": "fixed-phrase",
+            "tr": "-in sonunda, -in ucunda"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["She", "o (kadın)"],
+          ["stood", "durdu, ayakta bekledi (stand)"],
+          ["at", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["empty", "boş"],
+          ["stop", "durak"],
+          ["and", "ve"],
+          ["looked", "baktı"],
+          ["at", "-e"],
+          ["her", "onun (kadın)"],
+          ["phone", "telefon"]
+        ],
+        "units": [
+          {
+            "words": [7, 8],
+            "kind": "phrasal-verb",
+            "tr": "-e bakmak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["The", "(belirli tanımlık)"],
+          ["battery", "pil, şarj"],
+          ["was", "-di (be)"],
+          ["at", "-de (düzeyinde)"],
+          ["four", "dört"],
+          ["percent", "yüzde"]
+        ]
+      },
+      {
+        "words": [
+          ["Her", "onun (kadın)"],
+          ["flat", "daire, ev"],
+          ["was", "-di (be)"],
+          ["on", "-de"],
+          ["the", "(belirli tanımlık)"],
+          ["other", "diğer, öbür"],
+          ["side", "taraf, yaka"],
+          ["of", "-in"],
+          ["the", "(belirli tanımlık)"],
+          ["city", "şehir"],
+          ["about", "yaklaşık"],
+          ["an", "bir"],
+          ["hour", "saat"],
+          ["away", "uzakta"],
+          ["on", "(on foot: yürüyerek)"],
+          ["foot", "ayak"],
+          ["and", "ve"],
+          ["it", "(hava durumu için özne; çevrilmez)"],
+          ["had", "(had started: başlamıştı)"],
+          ["started", "başlamış"],
+          ["to", "(mastar eki: -mek)"],
+          ["rain", "yağmur yağmak"]
+        ],
+        "units": [
+          {
+            "words": [3, 4, 5, 6, 7],
+            "kind": "fixed-phrase",
+            "tr": "-in öbür tarafında"
+          },
+          {
+            "words": [14, 15],
+            "kind": "fixed-phrase",
+            "tr": "yürüyerek, yaya"
+          },
+          {
+            "words": [19, 20, 21],
+            "kind": "collocation",
+            "tr": "yağmur yağmaya başlamak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["She", "o (kadın)"],
+          ["thought", "düşündü (think)"],
+          ["about", "hakkında, -i"],
+          ["calling", "(telefonla) aramak"],
+          ["her", "onun (kadın)"],
+          ["brother", "erkek kardeş"],
+          ["but", "ama"],
+          ["he", "o (erkek)"],
+          ["would", "(would be: -dir, olmalı; tahmin)"],
+          ["be", "olmak"],
+          ["asleep", "uykuda, uyuyor"],
+          ["by", "(by now: artık, şimdiye kadar)"],
+          ["now", "şimdi"],
+          ["and", "ve"],
+          ["she", "o (kadın)"],
+          ["did", "(did not want: istemedi)"],
+          ["not", "değil, -me-"],
+          ["want", "istemek"],
+          ["to", "(mastar eki: -mek)"],
+          ["wake", "uyandırmak"],
+          ["him", "onu (erkek)"],
+          ["up", "(wake up: uyandırmak)"]
+        ],
+        "units": [
+          {
+            "words": [1, 2],
+            "kind": "phrasal-verb",
+            "tr": "-i düşünmek, aklından geçirmek"
+          },
+          {
+            "words": [11, 12],
+            "kind": "fixed-phrase",
+            "tr": "artık, şimdiye kadar"
+          },
+          {
+            "words": [19, 21],
+            "kind": "phrasal-verb",
+            "tr": "uyandırmak"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["So", "bu yüzden, böylece"],
+          ["she", "o (kadın)"],
+          ["began", "başladı (begin)"],
+          ["to", "(mastar eki: -mek)"],
+          ["walk", "yürümek"]
+        ]
+      },
+      {
+        "words": [
+          ["At", "(at first: başta)"],
+          ["first", "ilk"],
+          ["she", "o (kadın)"],
+          ["was", "-di (be)"],
+          ["annoyed", "sinirli, canı sıkkın"]
+        ],
+        "units": [
+          {
+            "words": [0, 1],
+            "kind": "fixed-phrase",
+            "tr": "başta, ilk başta"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Her", "onun (kadın)"],
+          ["shoes", "ayakkabılar"],
+          ["were", "-di (be)"],
+          ["wet", "ıslak"],
+          ["her", "onun (kadın)"],
+          ["bag", "çanta"],
+          ["was", "-di (be)"],
+          ["heavy", "ağır"],
+          ["and", "ve"],
+          ["she", "o (kadın)"],
+          ["was", "-di (be)"],
+          ["tired", "yorgun"],
+          ["after", "-den sonra"],
+          ["ten", "on"],
+          ["hours", "saat"],
+          ["on", "üzerinde"],
+          ["her", "onun (kadın)"],
+          ["feet", "ayaklar (foot)"]
+        ],
+        "units": [
+          {
+            "words": [15, 16, 17],
+            "kind": "idiom",
+            "tr": "ayakta"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["But", "ama"],
+          ["after", "sonra"],
+          ["a", "bir"],
+          ["while", "süre"],
+          ["she", "o (kadın)"],
+          ["noticed", "fark etti"],
+          ["something", "bir şey"],
+          ["strange", "tuhaf"],
+          ["she", "o (kadın)"],
+          ["had", "(had lived: yaşamıştı)"],
+          ["lived", "yaşamış"],
+          ["in", "-de"],
+          ["this", "bu"],
+          ["city", "şehir"],
+          ["for", "-dir, boyunca (süre)"],
+          ["two", "iki"],
+          ["years", "yıl"],
+          ["and", "ve"],
+          ["had", "(had never seen: hiç görmemişti)"],
+          ["never", "hiç, asla"],
+          ["seen", "görmüş (see)"],
+          ["it", "onu"],
+          ["at", "(at night: geceleyin)"],
+          ["night", "gece"]
+        ],
+        "units": [
+          {
+            "words": [1, 2, 3],
+            "kind": "fixed-phrase",
+            "tr": "bir süre sonra"
+          },
+          {
+            "words": [22, 23],
+            "kind": "fixed-phrase",
+            "tr": "geceleyin, gece vakti"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["The", "(belirli tanımlık)"],
+          ["streets", "sokaklar"],
+          ["she", "o (kadın)"],
+          ["knew", "biliyordu, tanıyordu (know)"],
+          ["from", "-den"],
+          ["the", "(belirli tanımlık)"],
+          ["bus", "otobüs"],
+          ["window", "pencere, cam"],
+          ["looked", "görünüyordu"],
+          ["completely", "tamamen"],
+          ["different", "farklı"]
+        ],
+        "units": [
+          {
+            "words": [9, 10],
+            "kind": "collocation",
+            "tr": "bambaşka, tamamen farklı"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["A", "bir"],
+          ["small", "küçük"],
+          ["bookshop", "kitapçı"],
+          ["she", "o (kadın)"],
+          ["had", "(had never noticed: hiç fark etmemişti)"],
+          ["never", "hiç"],
+          ["noticed", "fark etmiş"],
+          ["still", "hâlâ"],
+          ["had", "(had its lights on: ışıkları açıktı)"],
+          ["its", "onun (cansız)"],
+          ["lights", "ışıklar"],
+          ["on", "açık, yanık"]
+        ],
+        "units": [
+          {
+            "words": [8, 9, 10, 11],
+            "kind": "collocation",
+            "tr": "ışıkları açık olmak"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["A", "bir"],
+          ["man", "adam"],
+          ["was", "(was painting: boyuyordu)"],
+          ["painting", "boyuyor"],
+          ["the", "(belirli tanımlık)"],
+          ["front", "ön taraf, ön cephe"],
+          ["of", "-in"],
+          ["a", "bir"],
+          ["cafe", "kafe"],
+          ["and", "ve"],
+          ["he", "o (erkek)"],
+          ["waved", "el salladı"],
+          ["at", "-e"],
+          ["her", "ona (kadın)"],
+          ["as", "-ken"],
+          ["she", "o (kadın)"],
+          ["passed", "geçti"]
+        ],
+        "units": [
+          {
+            "words": [11, 12],
+            "kind": "phrasal-verb",
+            "tr": "-e el sallamak"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["Near", "yakınında"],
+          ["the", "(belirli tanımlık)"],
+          ["river", "nehir"],
+          ["she", "o (kadın)"],
+          ["stopped", "durdu"],
+          ["under", "altında"],
+          ["a", "bir"],
+          ["bridge", "köprü"],
+          ["to", "(amaç: -mek için)"],
+          ["get", "(get out of: -den çıkmak, kurtulmak)"],
+          ["out", "dışarı"],
+          ["of", "-den"],
+          ["the", "(belirli tanımlık)"],
+          ["rain", "yağmur"]
+        ],
+        "units": [
+          {
+            "words": [9, 10, 11],
+            "kind": "phrasal-verb",
+            "tr": "-den çıkmak, -den kurtulmak (burada: yağmurdan kaçmak)"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["An", "bir"],
+          ["old", "yaşlı"],
+          ["woman", "kadın"],
+          ["was", "(was standing: duruyordu)"],
+          ["already", "zaten, çoktan"],
+          ["standing", "duruyor, ayakta bekliyor"],
+          ["there", "orada"],
+          ["with", "ile"],
+          ["a", "bir"],
+          ["small", "küçük"],
+          ["dog", "köpek"]
+        ]
+      },
+      {
+        "words": [
+          ["They", "onlar"],
+          ["started", "başladılar"],
+          ["talking", "konuşmak"],
+          ["as", "gibi"],
+          ["people", "insanlar"],
+          ["do", "yapar (burada: konuşur)"],
+          ["when", "-ken, -diğinde"],
+          ["they", "onlar"],
+          ["are", "(are waiting: bekliyorlar)"],
+          ["waiting", "bekliyor"],
+          ["for", "-i, için"],
+          ["the", "(belirli tanımlık)"],
+          ["weather", "hava"],
+          ["to", "(mastar eki: -mek)"],
+          ["change", "değişmek"]
+        ],
+        "units": [
+          {
+            "words": [1, 2],
+            "kind": "collocation",
+            "tr": "konuşmaya başlamak"
+          },
+          {
+            "words": [9, 10],
+            "kind": "phrasal-verb",
+            "tr": "-i beklemek"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["The", "(belirli tanımlık)"],
+          ["woman", "kadın"],
+          ["said", "söyledi (say)"],
+          ["she", "o (kadın)"],
+          ["walked", "yürürdü"],
+          ["here", "burada"],
+          ["every", "her"],
+          ["night", "gece"],
+          ["because", "çünkü"],
+          ["she", "o (kadın)"],
+          ["could", "(could not sleep: uyuyamıyordu)"],
+          ["not", "değil, -me-"],
+          ["sleep", "uyumak"],
+          ["and", "ve"],
+          ["that", "ki, -diğini"],
+          ["the", "(belirli tanımlık)"],
+          ["city", "şehir"],
+          ["belonged", "aitti"],
+          ["to", "-e"],
+          ["different", "farklı, başka"],
+          ["people", "insanlar"],
+          ["after", "-den sonra"],
+          ["midnight", "gece yarısı"]
+        ],
+        "units": [
+          {
+            "words": [17, 18],
+            "kind": "phrasal-verb",
+            "tr": "-e ait olmak"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "words": [
+          ["When", "-diğinde"],
+          ["Elif", "Elif (kadın adı)"],
+          ["finally", "sonunda"],
+          ["got", "vardı, ulaştı (get)"],
+          ["home", "eve"],
+          ["it", "(saat için özne; çevrilmez)"],
+          ["was", "-di (be)"],
+          ["almost", "neredeyse"],
+          ["one", "bir"],
+          ["o'clock", "saat (tam saatlerde)"]
+        ],
+        "units": [
+          {
+            "words": [3, 4],
+            "kind": "collocation",
+            "tr": "eve varmak"
+          },
+          {
+            "words": [8, 9],
+            "kind": "fixed-phrase",
+            "tr": "saat bir"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["Her", "onun (kadın)"],
+          ["feet", "ayaklar (foot)"],
+          ["hurt", "ağrıyordu (hurt)"],
+          ["and", "ve"],
+          ["her", "onun (kadın)"],
+          ["hair", "saç"],
+          ["was", "-di (be)"],
+          ["wet", "ıslak"]
+        ]
+      },
+      {
+        "words": [
+          ["She", "o (kadın)"],
+          ["made", "yaptı, hazırladı (make)"],
+          ["a", "bir"],
+          ["cup", "fincan"],
+          ["of", "(a cup of: bir fincan …)"],
+          ["tea", "çay"],
+          ["and", "ve"],
+          ["sat", "oturdu (sit)"],
+          ["by", "yanında"],
+          ["the", "(belirli tanımlık)"],
+          ["window", "pencere"]
+        ],
+        "units": [
+          {
+            "words": [1, 5],
+            "kind": "collocation",
+            "tr": "çay yapmak, çay demlemek"
+          },
+          {
+            "words": [2, 3, 4],
+            "kind": "fixed-phrase",
+            "tr": "bir fincan …"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["She", "o (kadın)"],
+          ["knew", "biliyordu (know)"],
+          ["she", "o (kadın)"],
+          ["would", "-ecekti (will)"],
+          ["catch", "yetişmek, yakalamak"],
+          ["the", "(belirli tanımlık)"],
+          ["bus", "otobüs"],
+          ["tomorrow", "yarın"]
+        ],
+        "units": [
+          {
+            "words": [4, 5, 6],
+            "kind": "collocation",
+            "tr": "otobüse yetişmek"
+          }
+        ]
+      },
+      {
+        "words": [
+          ["But", "ama"],
+          ["she", "o (kadın)"],
+          ["also", "ayrıca, de"],
+          ["knew", "biliyordu (know)"],
+          ["that", "ki, -diğini"],
+          ["one", "bir"],
+          ["evening", "akşam"],
+          ["soon", "yakında"],
+          ["she", "o (kadın)"],
+          ["would", "-ecekti (will)"],
+          ["miss", "kaçırmak"],
+          ["it", "onu"],
+          ["on", "(on purpose: bilerek)"],
+          ["purpose", "amaç, kasıt"]
+        ],
+        "units": [
+          {
+            "words": [12, 13],
+            "kind": "idiom",
+            "tr": "bilerek, kasten"
+          }
+        ]
+      }
+    ]
   ]
 }
