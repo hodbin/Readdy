@@ -119,7 +119,8 @@
     "hereMeans": "Bu cümlede “{{word}}”: {{meaning}}",
     "tapWords": "Cümledeki bir kelimeye dokunursan anlamını görürsün.",
     "showLetters": "İlk harfleri göster",
-    "missedToday": "Bugün zorlandıkların"
+    "missedToday": "Bugün zorlandıkların",
+    "inText": "Metindeki cümle"
   },
   "wordSheet": {
     "meaning": "Bu cümledeki anlamı",

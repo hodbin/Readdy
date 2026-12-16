@@ -18,7 +18,14 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
-import { explainEntry, glossOf, meaningOf, meaningPool, quizMeaning } from '@/content/meaning';
+import {
+  examplesOf,
+  explainEntry,
+  glossOf,
+  meaningOf,
+  meaningPool,
+  quizMeaning,
+} from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import {
   getPracticeItems,
@@ -45,6 +52,7 @@ import type { Grade } from '@/review/cards';
 import { setDueCount } from '@/review/dueStore';
 import { clozeSentence, describeInterval } from '@/review/present';
 import { LEARN_AHEAD_MS } from '@/review/queue';
+import { pickContext, type CardContext } from '@/review/context';
 import { createScheduler } from '@/review/scheduler';
 import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
@@ -78,7 +86,7 @@ interface Choice {
 }
 
 /** A card with its answer options, if it is asked as a multiple choice. */
-type Item = ReviewItem & { choice: Choice | null };
+type Item = ReviewItem & { choice: Choice | null; context: CardContext };
 
 /** A saved word with what it is asked by. */
 interface Asked {
@@ -96,9 +104,23 @@ function asked(word: ReviewItem['word']): Asked {
   };
 }
 
-function makeChoice(item: ReviewItem, others: Asked[]): Choice | null {
+/** Picks the sentence a card is asked in and builds its question for that sentence. */
+function inContext(item: ReviewItem, firstTime: boolean, everything: Asked[]): Item {
+  const context = pickContext(item.word, examplesOf(item.word), firstTime);
+  return {
+    ...item,
+    context,
+    choice: makeChoice(
+      item,
+      context,
+      everything.filter((other) => other.word.id !== item.word.id),
+    ),
+  };
+}
+
+function makeChoice(item: ReviewItem, context: CardContext, others: Asked[]): Choice | null {
   if (item.card.direction !== 'recognize') return null;
-  const { surface } = item.word;
+  const { surface } = context;
   const { meaning, category } = asked(item.word);
   if (meaning) {
     const all = others.map((other) => other.meaning ?? '');
@@ -206,15 +228,8 @@ export default function ReviewScreen() {
           );
         }
         const everything = allWords.map(asked);
-        setQueue(
-          items.map((item) => ({
-            ...item,
-            choice: makeChoice(
-              item,
-              everything.filter((other) => other.word.id !== item.word.id),
-            ),
-          })),
-        );
+        // A card asked for the first time keeps the sentence it was saved from.
+        setQueue(items.map((item) => inContext(item, item.card.state.reps === 0, everything)));
         setMissed(await listMissedToday(db));
         setMode(next);
         setSettings(prefs);
@@ -252,15 +267,16 @@ export default function ReviewScreen() {
 
   const checkTyped = () => {
     if (!current || !typed.trim()) return;
-    const verdict = judgeTyped(typed, current.word.surface);
+    const verdict = judgeTyped(typed, current.context.surface);
     open(verdict !== 'wrong', verdict === 'close');
   };
 
   /** Moves on; `again` puts the card at the end of this session. */
-  const advance = (again: Item | null) => {
+  const advance = (again: ReviewItem | null) => {
     if (!queue) return;
     const rest = queue.slice(1);
-    if (again) rest.push(again);
+    // It returns in another sentence when there is one, so the word is recalled, not the sentence.
+    if (again) rest.push(inContext(again, false, words.map(asked)));
     setQueue(rest);
     setAnswered((n) => n + 1);
     resetCard();
@@ -443,13 +459,14 @@ export default function ReviewScreen() {
     );
   }
 
-  const { word, card, choice } = current;
+  const { word, card, choice, context } = current;
   const choices = choice?.options;
   const recall = card.direction === 'recall';
   const hint = quizMeaning(word);
   const explained = explainEntry(word);
   const gloss = glossOf(word);
-  const cloze = recall || choice?.kind === 'word' ? clozeSentence(word.sentence, word.spans) : null;
+  const cloze =
+    recall || choice?.kind === 'word' ? clozeSentence(context.sentence, context.spans) : null;
   const source = sourceName(current);
   const practice = mode === 'practice';
 
@@ -519,7 +536,7 @@ export default function ReviewScreen() {
           ) : (
             <View style={styles.sentenceRow}>
               <View style={styles.flex}>
-                {result && gloss ? (
+                {result && gloss && context.original ? (
                   <GlossedSentence
                     sentence={word.sentence}
                     spans={word.spans}
@@ -528,18 +545,18 @@ export default function ReviewScreen() {
                   />
                 ) : (
                   <HighlightedSentence
-                    sentence={word.sentence}
-                    spans={word.spans}
+                    sentence={context.sentence}
+                    spans={context.spans}
                     style={styles.sentence}
                   />
                 )}
               </View>
-              <SpeakButton text={word.sentence} />
+              <SpeakButton text={context.sentence} />
             </View>
           )}
           {recall && hint && !result && <Text style={styles.hint}>{hint}</Text>}
           {recall && !result && hinted && (
-            <Text style={styles.letters}>{letterHint(word.surface)}</Text>
+            <Text style={styles.letters}>{letterHint(context.surface)}</Text>
           )}
 
           {recall && !result && (
@@ -621,9 +638,21 @@ export default function ReviewScreen() {
                   {explained ? t('reader.yourNote', { note: word.note }) : word.note}
                 </Text>
               )}
+              {context.translation && <Text style={styles.translation}>{context.translation}</Text>}
+              {gloss && !context.original && (
+                <>
+                  <Text style={styles.fromText}>{t('review.inText')}</Text>
+                  <GlossedSentence
+                    sentence={word.sentence}
+                    spans={word.spans}
+                    gloss={gloss}
+                    style={styles.textSentence}
+                  />
+                </>
+              )}
               {gloss && (
                 <>
-                  <Text style={styles.translation}>{gloss.translation}</Text>
+                  {context.original && <Text style={styles.translation}>{gloss.translation}</Text>}
                   <Text style={styles.source}>{t('review.tapWords')}</Text>
                 </>
               )}
@@ -817,6 +846,21 @@ const makeStyles = (colors: Palette) =>
       marginBottom: spacing.xs,
     },
     answerWord: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },
+    fromText: {
+      marginTop: spacing.md,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+      color: colors.muted,
+    },
+    textSentence: {
+      marginTop: spacing.xs,
+      fontFamily: readingFont,
+      fontSize: 17,
+      lineHeight: 26,
+      color: colors.text,
+    },
     answerDetail: { marginTop: spacing.xs, fontSize: 14, color: colors.muted },
     translation: { marginTop: spacing.md, fontSize: 15, fontStyle: 'italic', color: colors.text },
     letters: {
