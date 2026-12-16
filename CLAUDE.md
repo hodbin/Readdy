@@ -21,8 +21,9 @@ the owner to start the next.
   meanings):** prepared explanations (analysis in the text file, meanings per
   language), reader and review use them, annotation prompt, evaluation set and
   script; review reworked (options of the same kind of word, teaching answer
-  side, one-tap continue, letter hint, list of today's misses). No model call
-  at run time.
+  side, one-tap continue, letter hint, list of today's misses, prepared
+  example sentences so that a word is not always asked in the same sentence).
+  No model call at run time.
 - M4: add words by camera (on-device OCR).
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
@@ -51,6 +52,8 @@ npm run check        # typecheck + lint + format:check + test
 npm run eval         # rerun the evaluation set, write eval/report.md
 npm run review-pages # regenerate docs/review/<id>.md from the texts
 TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text
+TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can be written for
+TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
 ```
 
 Run `npm run check` at the end of every step and show the output.
@@ -80,7 +83,7 @@ src/i18n/        i18next setup and tr.json
 src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
 content/texts/   in-app texts as JSON (status, level, sentences, analysis)
 content/glossary/<language>/  meanings of each text in one language (tr for now)
-prompts/         the fixed annotation prompt
+prompts/         the fixed prompts: annotate.md (explanations), examples.md (example sentences)
 eval/            evaluation items, runs and the latest report
 scripts/         *.run.ts scripts, run through Jest (it already loads the TypeScript)
 docs/review/     generated page per text for the owner's read-through
@@ -140,6 +143,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   sentence, the user's note, the sentence translated, and every word of the
   sentence can be tapped for its meaning (`GlossedSentence`). The end of a
   session lists the words missed today (`listMissedToday`).
+- A card is asked in a sentence picked by `pickContext`
+  (`src/review/context.ts`): the first time in the sentence it was saved
+  from, later in that or one of the prepared examples at random. A typed
+  answer is checked against the form in the sentence shown; the answer side
+  of an example also shows the sentence from the text.
 - When nothing is due the user can start free practice (`getPracticeItems`),
   which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
@@ -216,6 +224,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`src/content/meaning.ts`) finds it through the entry's text id, sentence
   and spans, and `meaningOf` puts the user's note first. Excel and PDF export
   use `meaningOf`; the backup file holds only the user's own notes.
+- **Example sentences** (`src/content/examples.ts`, asked by the owner
+  2026-12-16 because review kept showing the same sentence): for the content
+  words and lexical units of a text worth practising, two original sentences
+  with the same meaning are written with `prompts/examples.md` when the text
+  is prepared. The English is in the text file (`examples`), the translations
+  in the glossary file. `examplesOf` finds them by text, dictionary form,
+  category and meaning, so the same word saved from another sentence in the
+  same sense gets them too. Words any A2 learner knows, function words,
+  grammar units and the user's own-book words have none and keep their one
+  sentence.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
