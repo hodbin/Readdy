@@ -11,6 +11,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { colors, spacing } from '@/components/theme';
 import { ALL_TEXTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
+import { listCardsByWord } from '@/db/reviewCards';
 import { importWords, listWords } from '@/db/savedWords';
 import { listReadTextIds, setTextRead } from '@/db/textProgress';
 
@@ -100,7 +101,7 @@ export default function BackupScreen() {
       const read = [...(await listReadTextIds(db))];
       await shareFile(
         `readdy-yedek-${fileDate(now)}.readdy`,
-        createBackup(words, read, now),
+        createBackup(words, read, now, await listCardsByWord(db)),
         'application/octet-stream',
         t('backup.backup'),
       );

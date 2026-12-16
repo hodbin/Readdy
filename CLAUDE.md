@@ -58,6 +58,7 @@ src/app/         Expo Router screens only; no business logic
 src/db/          driver interface, migrations, repositories
 src/reader/      tokenizer, selection and normalisation (pure TS)
 src/content/     text types, registry, visibility rules
+src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI
@@ -79,6 +80,24 @@ docs/checklists/ step-by-step lists for first-time tasks
 - `spans` is a JSON list of `[start, end)` offsets into `sentence`. A phrase may
   be discontinuous ("gave … up"), so there can be more than one span.
 - In-app texts are not stored in the database. Entries point to them by id.
+- Transactions on one connection are queued (`src/db/serialize.ts`): the tab bar
+  and a screen may start one at the same moment. Keep new transactions on
+  `DbDriver.transaction`; never nest them.
+
+### Review
+
+- Scheduling is `ts-fsrs` (MIT), pinned to 5.x: 6.x needs Node 24 and pulls a
+  second package. Only `src/review/scheduler.ts` imports it.
+- Each entry has up to two cards (`review_cards`, one schedule each):
+  `recognize` (sentence shown, recall the meaning) and `recall` (word blanked
+  out, note shown as the question). A `recall` card exists only when the entry
+  has a note. Cards are created lazily by `ensureCards`.
+- Session rules live in `buildQueue` (`src/review/queue.ts`): the two directions
+  of one word never appear on the same day; at most 20 new cards a day; order is
+  learning, reviews, new. A card due again within 20 minutes returns in the
+  same session.
+- Every answer is logged in `review_log` (kept for the weekly summary and for
+  tuning later). Deleting a word deletes its cards, because row ids are reused.
 - Backup is a versioned JSON file (`BACKUP_FORMAT` in `src/backup/backupFile.ts`).
   Restoring merges: it never deletes or overwrites existing entries. Bump the
   format number when the file shape changes and keep reading older formats.

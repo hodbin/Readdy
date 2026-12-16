@@ -1,7 +1,8 @@
 {
   "tabs": {
     "texts": "Metinler",
-    "words": "Kelimeler"
+    "words": "Kelimeler",
+    "review": "Tekrar"
   },
   "texts": {
     "title": "Metinler",
@@ -52,6 +53,30 @@
     "filterNoSource": "Kaynaksız",
     "loadFailed": "Kelimeler yüklenemedi.",
     "backup": "Yedek / Dışa aktar"
+  },
+  "review": {
+    "remaining": "Kalan: {{n}} kart",
+    "promptRecognize": "Vurgulu kelime bu cümlede ne demek?",
+    "promptRecall": "Boşluğa hangi kelime gelir?",
+    "show": "Cevabı göster",
+    "again": "Tekrar",
+    "hard": "Zor",
+    "good": "İyi",
+    "easy": "Kolay",
+    "interval": {
+      "minute": "{{n}} dk",
+      "hour": "{{n}} sa",
+      "day": "{{n}} gün",
+      "month": "{{n}} ay",
+      "year": "{{n}} yıl"
+    },
+    "noNote": "Bu kayıt için not yazmamışsın. Kelimeler sekmesinde karta dokunup ekleyebilirsin.",
+    "doneTitle": "Bugünlük bu kadar",
+    "nothingTitle": "Şu an tekrar edilecek kart yok",
+    "nothingText": "Bir metin aç ve bilmediğin kelimeleri kaydet; burada tekrar etmeye başlarsın.",
+    "nextDue": "Sıradaki tekrar: {{date}}, {{time}}",
+    "answeredCount": "Bu oturumda {{n}} kart cevapladın.",
+    "loadFailed": "Kartlar yüklenemedi."
   },
   "wordSheet": {
     "note": "Türkçe karşılık / not",
