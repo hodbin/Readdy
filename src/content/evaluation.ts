@@ -43,13 +43,15 @@ export function selectedWords(sentence: string, phrase: string): number[] | null
 export function describeLookup(found: Lookup): string {
   switch (found.kind) {
     case 'word':
-      return found.unit ? `${found.tr} [${found.unit.text}: ${found.unit.tr}]` : found.tr;
+      return found.unit
+        ? `${found.word.meaning} [${found.unit.text}: ${found.unit.meaning}]`
+        : found.word.meaning;
     case 'unit':
-      return `${found.unit.tr} (${found.unit.kind})`;
+      return `${found.unit.meaning} (${found.unit.kind})`;
     case 'part':
-      return `part of "${found.unit.text}": ${found.unit.tr}`;
+      return `part of "${found.unit.text}": ${found.unit.meaning}`;
     case 'loose':
-      return found.pieces.map((piece) => `${piece.text}: ${piece.tr}`).join('; ');
+      return found.pieces.map((piece) => `${piece.text}: ${piece.meaning}`).join('; ');
   }
 }
 

@@ -66,9 +66,9 @@ describe('the evaluation set', () => {
   const dir = path.join(__dirname, '../../../eval');
   const set = JSON.parse(fs.readFileSync(path.join(dir, 'items.json'), 'utf8')) as EvalItem[];
 
-  it('has 50 items with unique ids whose selections are in their sentences', () => {
-    expect(set).toHaveLength(50);
-    expect(new Set(set.map((item) => item.id)).size).toBe(50);
+  it('has at least 50 items with unique ids whose selections are in their sentences', () => {
+    expect(set.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(set.map((item) => item.id)).size).toBe(set.length);
     for (const item of set) {
       expect(selectedWords(item.sentence, item.select)).not.toBeNull();
       if (item.unit) expect(selectedWords(item.sentence, item.unit)).not.toBeNull();
@@ -81,10 +81,12 @@ describe('the evaluation set', () => {
     expect(set.filter((item) => item.expect === 'loose').length).toBeGreaterThanOrEqual(5);
   });
 
-  it('every stored run can be read', () => {
+  it('every stored run can be evaluated; a fault in a run is a result, not an error', () => {
     for (const name of fs.readdirSync(path.join(dir, 'runs'))) {
       const run = fs.readFileSync(path.join(dir, 'runs', name), 'utf8');
-      for (const result of evaluate(set, run)) expect(result.output).not.toBeNull();
+      for (const result of evaluate(set, run)) {
+        if (result.output === null) expect(result.problems).not.toEqual([]);
+      }
     }
   });
 });

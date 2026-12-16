@@ -1,8 +1,10 @@
 import {
-  validateGlossary,
-  validateSentenceGloss,
+  mergeGloss,
+  validateTextAnalysis,
   type Glossary,
+  type GlossaryFile,
   type SentenceGloss,
+  type TextAnalysis,
 } from './glossary';
 
 export type Level = 'B1' | 'B2';
@@ -20,11 +22,17 @@ export interface ReadingText {
   /** Paragraphs, each a list of sentences. */
   paragraphs: string[][];
   /**
-   * Prepared explanations, one per sentence. A draft may still lack them; a
-   * reviewed text never does.
+   * What is true of the sentences in any language: kind of word, dictionary
+   * form, multiword units. A draft may still lack it; a reviewed text never
+   * does.
+   */
+  analysis?: TextAnalysis;
+  /**
+   * The analysis joined with the meanings in the app's language. Not in the
+   * text file: `withExplanations` adds it when the texts are loaded.
    */
   glossary?: Glossary;
-  /** Explanation of the title, which can be selected like any sentence. */
+  /** The same for the title, which can be selected like any sentence. */
   titleGloss?: SentenceGloss;
 }
 
@@ -58,19 +66,18 @@ export function validateText(value: unknown): string[] {
         }
       });
     });
-    if (text.glossary !== undefined) {
+    if (text.analysis !== undefined) {
       const sound = text.paragraphs.every(
         (paragraph) =>
           Array.isArray(paragraph) && paragraph.every((sentence) => typeof sentence === 'string'),
       );
-      if (sound) problems.push(...validateGlossary(text.paragraphs as string[][], text.glossary));
-      if (typeof text.title === 'string') {
-        for (const problem of validateSentenceGloss(text.title, text.titleGloss)) {
-          problems.push(`title: ${problem}`);
-        }
+      if (sound && typeof text.title === 'string') {
+        problems.push(
+          ...validateTextAnalysis(text.title, text.paragraphs as string[][], text.analysis),
+        );
       }
     } else if (text.status === 'reviewed') {
-      problems.push('a reviewed text needs a glossary');
+      problems.push('a reviewed text needs an analysis');
     }
   }
   return problems;
@@ -80,4 +87,17 @@ export function wordCount(text: ReadingText): number {
   return text.paragraphs
     .flat()
     .reduce((total, sentence) => total + sentence.split(/\s+/).filter(Boolean).length, 0);
+}
+
+/** Joins a text with one language's meanings; the file is checked by the tests. */
+export function withExplanations(text: ReadingText, file: GlossaryFile | undefined): ReadingText {
+  const { analysis } = text;
+  if (!analysis || !file) return text;
+  return {
+    ...text,
+    titleGloss: mergeGloss(analysis.title, file.title),
+    glossary: analysis.paragraphs.map((paragraph, p) =>
+      paragraph.map((sentence, s) => mergeGloss(sentence, file.paragraphs[p][s])),
+    ),
+  };
 }

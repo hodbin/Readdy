@@ -1,7 +1,22 @@
+import { GLOSSARY_FILES } from '../../content/glossary';
 import { TEXT_FILES } from '../../content/texts';
-import { LEVELS, type Level, type ReadingText } from './types';
+import type { GlossaryFile } from './glossary';
+import { LEVELS, withExplanations, type Level, type ReadingText } from './types';
 
-export const ALL_TEXTS: ReadingText[] = TEXT_FILES as ReadingText[];
+/**
+ * The language words are explained in. One for now; other native languages
+ * (M7) add a folder under content/glossary/ and a choice in the settings.
+ */
+export const EXPLANATION_LANGUAGE = 'tr';
+
+const meanings = (GLOSSARY_FILES[EXPLANATION_LANGUAGE] ?? []) as GlossaryFile[];
+
+export const ALL_TEXTS: ReadingText[] = (TEXT_FILES as ReadingText[]).map((text) =>
+  withExplanations(
+    text,
+    meanings.find((file) => file.id === text.id),
+  ),
+);
 
 /**
  * Whether this build shows draft texts: always in development, and in test

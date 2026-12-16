@@ -37,545 +37,591 @@
       "Go back to the sentence, read it again, and give your brain one more reason to keep the word."
     ]
   ],
-  "titleGloss": {
-    "words": [
-      ["Why", "neden, niçin"],
-      ["We", "biz"],
-      ["Forget", "unutmak"],
-      ["New", "yeni"],
-      ["Words", "kelimeler"]
+  "analysis": {
+    "title": {
+      "words": [
+        ["Why", "function"],
+        ["We", "function"],
+        ["Forget", "verb", "forget"],
+        ["New", "adjective", "new"],
+        ["Words", "noun", "word"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["You", "function"],
+            ["learn", "verb", "learn"],
+            ["a", "function"],
+            ["new", "adjective", "new"],
+            ["word", "noun", "word"],
+            ["on", "function"],
+            ["Monday", "name"]
+          ]
+        },
+        {
+          "words": [
+            ["You", "function"],
+            ["understand", "verb", "understand"],
+            ["it", "function"],
+            ["you", "function"],
+            ["write", "verb", "write"],
+            ["it", "function"],
+            ["down", "function"],
+            ["and", "function"],
+            ["you", "function"],
+            ["feel", "verb", "feel"],
+            ["sure", "adjective", "sure"],
+            ["that", "function"],
+            ["you", "function"],
+            ["will", "function"],
+            ["remember", "verb", "remember"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 6],
+              "kind": "phrasal-verb",
+              "base": "write down"
+            },
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "feel sure"
+            },
+            {
+              "words": [13, 14],
+              "kind": "grammar",
+              "base": "will + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["On", "function"],
+            ["Friday", "name"],
+            ["you", "function"],
+            ["see", "verb", "see"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["word", "noun", "word"],
+            ["again", "adverb", "again"],
+            ["and", "function"],
+            ["it", "function"],
+            ["looks", "verb", "look"],
+            ["like", "function"],
+            ["a", "function"],
+            ["stranger", "noun", "stranger"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "phrasal-verb",
+              "base": "look like"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["happens", "verb", "happen"],
+            ["to", "function"],
+            ["everyone", "function"],
+            ["and", "function"],
+            ["it", "function"],
+            ["does", "function"],
+            ["not", "function"],
+            ["mean", "verb", "mean"],
+            ["that", "function"],
+            ["you", "function"],
+            ["have", "verb", "have"],
+            ["a", "function"],
+            ["bad", "adjective", "bad"],
+            ["memory", "noun", "memory"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "phrasal-verb",
+              "base": "happen to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["means", "verb", "mean"],
+            ["that", "function"],
+            ["your", "function"],
+            ["brain", "noun", "brain"],
+            ["is", "function"],
+            ["doing", "verb", "do"],
+            ["its", "function"],
+            ["job", "noun", "job"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8],
+              "kind": "collocation",
+              "base": "do its job"
+            },
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "be + -ing"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Your", "function"],
+            ["brain", "noun", "brain"],
+            ["receives", "verb", "receive"],
+            ["a", "function"],
+            ["huge", "adjective", "huge"],
+            ["amount", "noun", "amount"],
+            ["of", "function"],
+            ["information", "noun", "information"],
+            ["every", "function"],
+            ["day", "noun", "day"],
+            ["and", "function"],
+            ["most", "function"],
+            ["of", "function"],
+            ["it", "function"],
+            ["is", "function"],
+            ["not", "function"],
+            ["important", "adjective", "important"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5, 6],
+              "kind": "fixed-phrase",
+              "base": "a huge amount of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["You", "function"],
+            ["do", "function"],
+            ["not", "function"],
+            ["need", "verb", "need"],
+            ["to", "function"],
+            ["remember", "verb", "remember"],
+            ["the", "function"],
+            ["colour", "noun", "colour"],
+            ["of", "function"],
+            ["every", "function"],
+            ["car", "noun", "car"],
+            ["you", "function"],
+            ["passed", "verb", "pass"],
+            ["this", "function"],
+            ["morning", "noun", "morning"]
+          ]
+        },
+        {
+          "words": [
+            ["So", "function"],
+            ["the", "function"],
+            ["brain", "noun", "brain"],
+            ["has", "verb", "have"],
+            ["a", "function"],
+            ["simple", "adjective", "simple"],
+            ["rule", "noun", "rule"],
+            ["if", "function"],
+            ["something", "function"],
+            ["is", "function"],
+            ["not", "function"],
+            ["used", "verb", "use"],
+            ["it", "function"],
+            ["can", "function"],
+            ["be", "function"],
+            ["thrown", "verb", "throw"],
+            ["away", "function"]
+          ],
+          "units": [
+            {
+              "words": [15, 16],
+              "kind": "phrasal-verb",
+              "base": "throw away"
+            },
+            {
+              "words": [9, 10, 11],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "can + be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["word", "noun", "word"],
+            ["that", "function"],
+            ["you", "function"],
+            ["meet", "verb", "meet"],
+            ["only", "adverb", "only"],
+            ["once", "adverb", "once"],
+            ["looks", "verb", "look"],
+            ["to", "function"],
+            ["your", "function"],
+            ["brain", "noun", "brain"],
+            ["like", "function"],
+            ["one", "number"],
+            ["of", "function"],
+            ["those", "function"],
+            ["cars", "noun", "car"]
+          ],
+          "units": [
+            {
+              "words": [12, 13],
+              "kind": "fixed-phrase",
+              "base": "one of"
+            },
+            {
+              "words": [7, 11],
+              "kind": "phrasal-verb",
+              "base": "look like"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["good", "adjective", "good"],
+            ["news", "noun", "news"],
+            ["is", "function"],
+            ["that", "function"],
+            ["this", "function"],
+            ["rule", "noun", "rule"],
+            ["also", "adverb", "also"],
+            ["works", "verb", "work"],
+            ["in", "function"],
+            ["the", "function"],
+            ["other", "adjective", "other"],
+            ["direction", "noun", "direction"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "the good news is"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Every", "function"],
+            ["time", "noun", "time"],
+            ["you", "function"],
+            ["meet", "verb", "meet"],
+            ["a", "function"],
+            ["word", "noun", "word"],
+            ["again", "adverb", "again"],
+            ["your", "function"],
+            ["brain", "noun", "brain"],
+            ["decides", "verb", "decide"],
+            ["that", "function"],
+            ["it", "function"],
+            ["might", "function"],
+            ["be", "function"],
+            ["useful", "adjective", "useful"],
+            ["after", "function"],
+            ["all", "function"]
+          ],
+          "units": [
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "after all"
+            },
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "every time"
+            },
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "might + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["memory", "noun", "memory"],
+            ["becomes", "verb", "become"],
+            ["a", "function"],
+            ["little", "adverb", "little"],
+            ["stronger", "adjective", "strong"],
+            ["and", "function"],
+            ["it", "function"],
+            ["takes", "verb", "take"],
+            ["longer", "adverb", "long"],
+            ["to", "function"],
+            ["disappear", "verb", "disappear"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "fixed-phrase",
+              "base": "a little"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["After", "function"],
+            ["several", "function"],
+            ["meetings", "noun", "meeting"],
+            ["the", "function"],
+            ["word", "noun", "word"],
+            ["stays", "verb", "stay"],
+            ["with", "function"],
+            ["you", "function"],
+            ["for", "function"],
+            ["months", "noun", "month"],
+            ["or", "function"],
+            ["even", "adverb", "even"],
+            ["years", "noun", "year"]
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["timing", "noun", "timing"],
+            ["of", "function"],
+            ["these", "function"],
+            ["meetings", "noun", "meeting"],
+            ["matters", "verb", "matter"]
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["you", "function"],
+            ["repeat", "verb", "repeat"],
+            ["a", "function"],
+            ["word", "noun", "word"],
+            ["ten", "number"],
+            ["times", "noun", "time"],
+            ["in", "function"],
+            ["one", "number"],
+            ["evening", "noun", "evening"],
+            ["you", "function"],
+            ["will", "function"],
+            ["probably", "adverb", "probably"],
+            ["forget", "verb", "forget"],
+            ["it", "function"],
+            ["by", "function"],
+            ["next", "adjective", "next"],
+            ["week", "noun", "week"]
+          ],
+          "units": [
+            {
+              "words": [11, 13],
+              "kind": "grammar",
+              "base": "will + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["you", "function"],
+            ["repeat", "verb", "repeat"],
+            ["it", "function"],
+            ["once", "adverb", "once"],
+            ["today", "adverb", "today"],
+            ["once", "adverb", "once"],
+            ["in", "function"],
+            ["three", "number"],
+            ["days", "noun", "day"],
+            ["and", "function"],
+            ["once", "adverb", "once"],
+            ["in", "function"],
+            ["two", "number"],
+            ["weeks", "noun", "week"],
+            ["you", "function"],
+            ["will", "function"],
+            ["remember", "verb", "remember"],
+            ["it", "function"],
+            ["much", "adverb", "much"],
+            ["better", "adverb", "well"],
+            ["although", "function"],
+            ["you", "function"],
+            ["spent", "verb", "spend"],
+            ["less", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "will + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["best", "adjective", "good"],
+            ["moment", "noun", "moment"],
+            ["to", "function"],
+            ["look", "verb", "look"],
+            ["at", "function"],
+            ["a", "function"],
+            ["word", "noun", "word"],
+            ["again", "adverb", "again"],
+            ["is", "function"],
+            ["just", "adverb", "just"],
+            ["before", "function"],
+            ["you", "function"],
+            ["forget", "verb", "forget"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "look at"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["It", "function"],
+            ["also", "adverb", "also"],
+            ["helps", "verb", "help"],
+            ["to", "function"],
+            ["remember", "verb", "remember"],
+            ["where", "function"],
+            ["you", "function"],
+            ["found", "verb", "find"],
+            ["the", "function"],
+            ["word", "noun", "word"]
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["word", "noun", "word"],
+            ["in", "function"],
+            ["a", "function"],
+            ["list", "noun", "list"],
+            ["is", "function"],
+            ["difficult", "adjective", "difficult"],
+            ["to", "function"],
+            ["keep", "verb", "keep"],
+            ["because", "function"],
+            ["it", "function"],
+            ["is", "function"],
+            ["not", "function"],
+            ["connected", "verb", "connect"],
+            ["to", "function"],
+            ["anything", "function"]
+          ],
+          "units": [
+            {
+              "words": [13, 14],
+              "kind": "collocation",
+              "base": "be connected to"
+            },
+            {
+              "words": [11, 12, 13],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["word", "noun", "word"],
+            ["in", "function"],
+            ["a", "function"],
+            ["sentence", "noun", "sentence"],
+            ["from", "function"],
+            ["a", "function"],
+            ["story", "noun", "story"],
+            ["you", "function"],
+            ["enjoyed", "verb", "enjoy"],
+            ["comes", "verb", "come"],
+            ["with", "function"],
+            ["a", "function"],
+            ["picture", "noun", "picture"],
+            ["a", "function"],
+            ["feeling", "noun", "feeling"],
+            ["and", "function"],
+            ["a", "function"],
+            ["reason", "noun", "reason"],
+            ["to", "function"],
+            ["exist", "verb", "exist"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "phrasal-verb",
+              "base": "come with"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["So", "function"],
+            ["do", "function"],
+            ["not", "function"],
+            ["worry", "verb", "worry"],
+            ["when", "function"],
+            ["you", "function"],
+            ["forget", "verb", "forget"]
+          ]
+        },
+        {
+          "words": [
+            ["Go", "verb", "go"],
+            ["back", "function"],
+            ["to", "function"],
+            ["the", "function"],
+            ["sentence", "noun", "sentence"],
+            ["read", "verb", "read"],
+            ["it", "function"],
+            ["again", "adverb", "again"],
+            ["and", "function"],
+            ["give", "verb", "give"],
+            ["your", "function"],
+            ["brain", "noun", "brain"],
+            ["one", "number"],
+            ["more", "function"],
+            ["reason", "noun", "reason"],
+            ["to", "function"],
+            ["keep", "verb", "keep"],
+            ["the", "function"],
+            ["word", "noun", "word"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "phrasal-verb",
+              "base": "go back to"
+            }
+          ]
+        }
+      ]
     ]
-  },
-  "glossary": [
-    [
-      {
-        "words": [
-          ["You", "sen, siz"],
-          ["learn", "öğrenirsin"],
-          ["a", "bir"],
-          ["new", "yeni"],
-          ["word", "kelime"],
-          ["on", "-de"],
-          ["Monday", "pazartesi"]
-        ]
-      },
-      {
-        "words": [
-          ["You", "sen, siz"],
-          ["understand", "anlarsın"],
-          ["it", "onu"],
-          ["you", "sen, siz"],
-          ["write", "(write down: not almak, yazmak)"],
-          ["it", "onu"],
-          ["down", "(write down: not almak, yazmak)"],
-          ["and", "ve"],
-          ["you", "sen, siz"],
-          ["feel", "(feel sure: emin olmak)"],
-          ["sure", "(feel sure: emin olmak)"],
-          ["that", "(bağlaç: ki, -eceğinden)"],
-          ["you", "sen, siz"],
-          ["will", "(will remember: hatırlayacaksın)"],
-          ["remember", "(will remember: hatırlayacaksın)"],
-          ["it", "onu"]
-        ],
-        "units": [
-          {
-            "words": [4, 6],
-            "kind": "phrasal-verb",
-            "tr": "not almak, yazmak"
-          },
-          {
-            "words": [9, 10],
-            "kind": "collocation",
-            "tr": "emin olmak, emin hissetmek"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["On", "-de"],
-          ["Friday", "cuma"],
-          ["you", "sen, siz"],
-          ["see", "görürsün"],
-          ["the", "(belirli tanımlık)"],
-          ["same", "aynı"],
-          ["word", "kelime"],
-          ["again", "yeniden, tekrar"],
-          ["and", "ve"],
-          ["it", "o"],
-          ["looks", "(looks like: gibi görünür)"],
-          ["like", "(looks like: gibi görünür)"],
-          ["a", "bir"],
-          ["stranger", "yabancı"]
-        ],
-        "units": [
-          {
-            "words": [10, 11],
-            "kind": "phrasal-verb",
-            "tr": "-e benzemek, gibi görünmek"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["This", "bu"],
-          ["happens", "(happens to: başına gelir)"],
-          ["to", "(happens to: başına gelir)"],
-          ["everyone", "herkes"],
-          ["and", "ve"],
-          ["it", "o, bu"],
-          ["does", "(does not mean: anlamına gelmez)"],
-          ["not", "(does not mean: anlamına gelmez)"],
-          ["mean", "(does not mean: anlamına gelmez)"],
-          ["that", "(bağlaç: ki, -diği)"],
-          ["you", "sen, siz"],
-          ["have", "sahipsin"],
-          ["a", "bir"],
-          ["bad", "kötü"],
-          ["memory", "hafıza, bellek"]
-        ],
-        "units": [
-          {
-            "words": [1, 2],
-            "kind": "phrasal-verb",
-            "tr": "(birinin) başına gelmek"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["It", "bu, o"],
-          ["means", "anlamına gelir (mean)"],
-          ["that", "(bağlaç: ki, -diği)"],
-          ["your", "senin, sizin"],
-          ["brain", "beyin"],
-          ["is", "(is doing: yapıyor)"],
-          ["doing", "(doing its job: görevini yapıyor)"],
-          ["its", "onun (nesne için)"],
-          ["job", "(doing its job: görevini yapıyor)"]
-        ],
-        "units": [
-          {
-            "words": [6, 7, 8],
-            "kind": "collocation",
-            "tr": "görevini yapmak"
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "words": [
-          ["Your", "senin, sizin"],
-          ["brain", "beyin"],
-          ["receives", "alır, kabul eder"],
-          ["a", "(a huge amount of: çok büyük miktarda)"],
-          ["huge", "(a huge amount of: çok büyük miktarda)"],
-          ["amount", "(a huge amount of: çok büyük miktarda)"],
-          ["of", "(a huge amount of: çok büyük miktarda)"],
-          ["information", "bilgi"],
-          ["every", "her"],
-          ["day", "gün"],
-          ["and", "ve"],
-          ["most", "çoğu"],
-          ["of", "-in"],
-          ["it", "o"],
-          ["is", "-dir"],
-          ["not", "değil"],
-          ["important", "önemli"]
-        ],
-        "units": [
-          {
-            "words": [3, 4, 5, 6],
-            "kind": "fixed-phrase",
-            "tr": "çok büyük miktarda"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["You", "sen, siz"],
-          ["do", "(do not need: gerek yok)"],
-          ["not", "(do not need: gerek yok)"],
-          ["need", "(do not need: gerek yok)"],
-          ["to", "(mastar eki: -mek)"],
-          ["remember", "hatırlamak"],
-          ["the", "(belirli tanımlık)"],
-          ["colour", "renk"],
-          ["of", "-in"],
-          ["every", "her"],
-          ["car", "araba"],
-          ["you", "sen, siz"],
-          ["passed", "yanından geçtin"],
-          ["this", "bu"],
-          ["morning", "sabah"]
-        ]
-      },
-      {
-        "words": [
-          ["So", "bu yüzden, o halde"],
-          ["the", "(belirli tanımlık)"],
-          ["brain", "beyin"],
-          ["has", "sahiptir"],
-          ["a", "bir"],
-          ["simple", "basit"],
-          ["rule", "kural"],
-          ["if", "eğer"],
-          ["something", "bir şey"],
-          ["is", "(is not used: kullanılmaz)"],
-          ["not", "(is not used: kullanılmaz)"],
-          ["used", "(is not used: kullanılmaz)"],
-          ["it", "o"],
-          ["can", "(can be thrown: atılabilir)"],
-          ["be", "(can be thrown: atılabilir)"],
-          ["thrown", "atılmış (throw)"],
-          ["away", "(thrown away: atılmak, çöpe gitmek)"]
-        ],
-        "units": [
-          {
-            "words": [15, 16],
-            "kind": "phrasal-verb",
-            "tr": "atılmak, çöpe atılmak"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["A", "bir"],
-          ["word", "kelime"],
-          ["that", "(ilgi zamiri: -en)"],
-          ["you", "sen, siz"],
-          ["meet", "karşılaşırsın"],
-          ["only", "yalnızca"],
-          ["once", "bir kez"],
-          ["looks", "(looks like: gibi görünür)"],
-          ["to", "-e göre"],
-          ["your", "senin, sizin"],
-          ["brain", "beyin"],
-          ["like", "gibi"],
-          ["one", "(one of: -den biri)"],
-          ["of", "(one of: -den biri)"],
-          ["those", "şu, o"],
-          ["cars", "arabalar"]
-        ],
-        "units": [
-          {
-            "words": [12, 13],
-            "kind": "fixed-phrase",
-            "tr": "-den biri"
-          },
-          {
-            "words": [7, 11],
-            "kind": "phrasal-verb",
-            "tr": "gibi görünmek, -e benzemek"
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "words": [
-          ["The", "(belirli tanımlık)"],
-          ["good", "iyi"],
-          ["news", "haber"],
-          ["is", "(the good news is: iyi haber şu ki)"],
-          ["that", "(bağlaç: ki, -diği)"],
-          ["this", "bu"],
-          ["rule", "kural"],
-          ["also", "de, ayrıca"],
-          ["works", "işler, çalışır"],
-          ["in", "-de"],
-          ["the", "(belirli tanımlık)"],
-          ["other", "diğer, öbür"],
-          ["direction", "yön"]
-        ],
-        "units": [
-          {
-            "words": [0, 1, 2, 3],
-            "kind": "fixed-phrase",
-            "tr": "iyi haber şu ki"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["Every", "(every time: her … -diğinde)"],
-          ["time", "(every time: her … -diğinde)"],
-          ["you", "sen, siz"],
-          ["meet", "karşılaşırsın"],
-          ["a", "bir"],
-          ["word", "kelime"],
-          ["again", "yeniden, tekrar"],
-          ["your", "senin, sizin"],
-          ["brain", "beyin"],
-          ["decides", "karar verir"],
-          ["that", "(bağlaç: ki, -diğine)"],
-          ["it", "o"],
-          ["might", "(might be: olabilir)"],
-          ["be", "(might be: olabilir)"],
-          ["useful", "yararlı, işe yarar"],
-          ["after", "(after all: sonuçta, nihayetinde)"],
-          ["all", "(after all: sonuçta, nihayetinde)"]
-        ],
-        "units": [
-          {
-            "words": [15, 16],
-            "kind": "fixed-phrase",
-            "tr": "sonuçta, ne de olsa"
-          },
-          {
-            "words": [0, 1],
-            "kind": "fixed-phrase",
-            "tr": "her … -diğinde, her seferinde"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["The", "(belirli tanımlık)"],
-          ["memory", "anı, bellekteki iz"],
-          ["becomes", "olur, haline gelir"],
-          ["a", "(a little: biraz)"],
-          ["little", "(a little: biraz)"],
-          ["stronger", "daha güçlü"],
-          ["and", "ve"],
-          ["it", "o"],
-          ["takes", "(takes longer: daha uzun sürer)"],
-          ["longer", "(takes longer: daha uzun sürer)"],
-          ["to", "(mastar eki: -mek)"],
-          ["disappear", "kaybolmak, yok olmak"]
-        ],
-        "units": [
-          {
-            "words": [3, 4],
-            "kind": "fixed-phrase",
-            "tr": "biraz"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["After", "-den sonra"],
-          ["several", "birkaç"],
-          ["meetings", "karşılaşmalar, tekrarlar"],
-          ["the", "(belirli tanımlık)"],
-          ["word", "kelime"],
-          ["stays", "kalır"],
-          ["with", "-le"],
-          ["you", "sen, siz"],
-          ["for", "-dir, boyunca (süre)"],
-          ["months", "aylar"],
-          ["or", "ya da"],
-          ["even", "hatta"],
-          ["years", "yıllar"]
-        ]
-      }
-    ],
-    [
-      {
-        "words": [
-          ["The", "(belirli tanımlık)"],
-          ["timing", "zamanlama"],
-          ["of", "-in"],
-          ["these", "bu (çoğul)"],
-          ["meetings", "karşılaşmalar, tekrarlar"],
-          ["matters", "önemlidir"]
-        ]
-      },
-      {
-        "words": [
-          ["If", "eğer"],
-          ["you", "sen, siz"],
-          ["repeat", "tekrar edersin"],
-          ["a", "bir"],
-          ["word", "kelime"],
-          ["ten", "on"],
-          ["times", "kez"],
-          ["in", "-de"],
-          ["one", "bir"],
-          ["evening", "akşam"],
-          ["you", "sen, siz"],
-          ["will", "(will forget: unutacaksın)"],
-          ["probably", "muhtemelen"],
-          ["forget", "(will forget: unutacaksın)"],
-          ["it", "onu"],
-          ["by", "-e kadar"],
-          ["next", "gelecek, önümüzdeki"],
-          ["week", "hafta"]
-        ]
-      },
-      {
-        "words": [
-          ["If", "eğer"],
-          ["you", "sen, siz"],
-          ["repeat", "tekrar edersin"],
-          ["it", "onu"],
-          ["once", "bir kez"],
-          ["today", "bugün"],
-          ["once", "bir kez"],
-          ["in", "-den sonra"],
-          ["three", "üç"],
-          ["days", "gün"],
-          ["and", "ve"],
-          ["once", "bir kez"],
-          ["in", "-den sonra"],
-          ["two", "iki"],
-          ["weeks", "hafta"],
-          ["you", "sen, siz"],
-          ["will", "(will remember: hatırlayacaksın)"],
-          ["remember", "(will remember: hatırlayacaksın)"],
-          ["it", "onu"],
-          ["much", "çok daha"],
-          ["better", "daha iyi"],
-          ["although", "-diği halde, gerçi"],
-          ["you", "sen, siz"],
-          ["spent", "harcadın (spend)"],
-          ["less", "daha az"],
-          ["time", "zaman"]
-        ]
-      },
-      {
-        "words": [
-          ["The", "(belirli tanımlık)"],
-          ["best", "en iyi"],
-          ["moment", "an, zaman"],
-          ["to", "(mastar eki: -mek)"],
-          ["look", "(look at: -e bakmak)"],
-          ["at", "(look at: -e bakmak)"],
-          ["a", "bir"],
-          ["word", "kelime"],
-          ["again", "yeniden, tekrar"],
-          ["is", "-dir"],
-          ["just", "tam, hemen"],
-          ["before", "-den önce"],
-          ["you", "sen, siz"],
-          ["forget", "unutursun"],
-          ["it", "onu"]
-        ],
-        "units": [
-          {
-            "words": [4, 5],
-            "kind": "phrasal-verb",
-            "tr": "-e bakmak"
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "words": [
-          ["It", "(it helps: bu yardımcı olur; çevrilmez)"],
-          ["also", "de, ayrıca"],
-          ["helps", "yardımcı olur"],
-          ["to", "(mastar eki: -mek)"],
-          ["remember", "hatırlamak"],
-          ["where", "nerede"],
-          ["you", "sen, siz"],
-          ["found", "buldun (find)"],
-          ["the", "(belirli tanımlık)"],
-          ["word", "kelime"]
-        ]
-      },
-      {
-        "words": [
-          ["A", "bir"],
-          ["word", "kelime"],
-          ["in", "-de"],
-          ["a", "bir"],
-          ["list", "liste"],
-          ["is", "-dir"],
-          ["difficult", "zor"],
-          ["to", "(mastar eki: -mek)"],
-          ["keep", "akılda tutmak, saklamak"],
-          ["because", "çünkü"],
-          ["it", "o"],
-          ["is", "(is connected: bağlantılıdır)"],
-          ["not", "değil"],
-          ["connected", "(connected to: -e bağlı)"],
-          ["to", "(connected to: -e bağlı)"],
-          ["anything", "hiçbir şey"]
-        ],
-        "units": [
-          {
-            "words": [13, 14],
-            "kind": "collocation",
-            "tr": "-e bağlı olmak"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["A", "bir"],
-          ["word", "kelime"],
-          ["in", "-de"],
-          ["a", "bir"],
-          ["sentence", "cümle"],
-          ["from", "-den"],
-          ["a", "bir"],
-          ["story", "hikâye"],
-          ["you", "sen, siz"],
-          ["enjoyed", "keyif aldın (enjoy)"],
-          ["comes", "(comes with: ile birlikte gelir)"],
-          ["with", "(comes with: ile birlikte gelir)"],
-          ["a", "bir"],
-          ["picture", "resim, görüntü"],
-          ["a", "bir"],
-          ["feeling", "duygu"],
-          ["and", "ve"],
-          ["a", "bir"],
-          ["reason", "neden, sebep"],
-          ["to", "(mastar eki: -mek)"],
-          ["exist", "var olmak"]
-        ],
-        "units": [
-          {
-            "words": [10, 11],
-            "kind": "phrasal-verb",
-            "tr": "ile birlikte gelmek, beraberinde getirmek"
-          }
-        ]
-      },
-      {
-        "words": [
-          ["So", "bu yüzden"],
-          ["do", "(do not worry: endişelenme)"],
-          ["not", "(do not worry: endişelenme)"],
-          ["worry", "(do not worry: endişelenme)"],
-          ["when", "-diğinde"],
-          ["you", "sen, siz"],
-          ["forget", "unutursun"]
-        ]
-      },
-      {
-        "words": [
-          ["Go", "(go back to: -e geri dönmek)"],
-          ["back", "(go back to: -e geri dönmek)"],
-          ["to", "(go back to: -e geri dönmek)"],
-          ["the", "(belirli tanımlık)"],
-          ["sentence", "cümle"],
-          ["read", "oku"],
-          ["it", "onu"],
-          ["again", "yeniden, tekrar"],
-          ["and", "ve"],
-          ["give", "ver"],
-          ["your", "senin, sizin"],
-          ["brain", "beyin"],
-          ["one", "bir"],
-          ["more", "daha (one more: bir … daha)"],
-          ["reason", "neden, sebep"],
-          ["to", "(mastar eki: -mek)"],
-          ["keep", "tutmak, korumak"],
-          ["the", "(belirli tanımlık)"],
-          ["word", "kelime"]
-        ],
-        "units": [
-          {
-            "words": [0, 1, 2],
-            "kind": "phrasal-verb",
-            "tr": "-e geri dönmek"
-          }
-        ]
-      }
-    ]
-  ]
+  }
 }

@@ -122,6 +122,8 @@ export default function ReaderScreen() {
   const [picked, setPicked] = useState<Picked | null>(null);
   const [saved, setSaved] = useState<SavedWord[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  /** The sentence whose translation the user asked to see. */
+  const [translatedFor, setTranslatedFor] = useState<string | null>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
@@ -686,6 +688,8 @@ export default function ReaderScreen() {
       ? text.titleGloss
       : text.glossary?.[picked.paragraph - 1]?.[picked.sentence];
   const found = picked && pickedGloss ? lookupSelection(pickedGloss, picked.wordIndexes) : null;
+  const pickedKey = picked ? `${picked.paragraph}.${picked.sentence}` : null;
+  const translated = pickedKey !== null && translatedFor === pickedKey;
   // The unit this selection is only a part of, offered as a whole.
   const widerUnit = found?.kind === 'part' || found?.kind === 'word' ? found.unit : null;
 
@@ -934,11 +938,24 @@ export default function ReaderScreen() {
                 </Text>
                 <SpeakButton text={selection.surface} />
               </View>
-              {found?.kind === 'word' && <Text style={styles.meaning}>{found.tr}</Text>}
+              {found?.kind === 'word' && (
+                <>
+                  <Text style={styles.meaning}>{found.word.meaning}</Text>
+                  {found.word.lemma &&
+                    (found.word.baseMeaning !== found.word.meaning ||
+                      found.word.lemma !== found.word.text.toLowerCase()) && (
+                      <Text style={styles.barHint}>
+                        {`${found.word.lemma}: ${found.word.baseMeaning}`}
+                      </Text>
+                    )}
+                </>
+              )}
               {found?.kind === 'unit' && (
                 <>
-                  <Text style={styles.meaning}>{found.unit.tr}</Text>
-                  <Text style={styles.barHint}>{t(`reader.kinds.${found.unit.kind}`)}</Text>
+                  <Text style={styles.meaning}>{found.unit.meaning}</Text>
+                  <Text style={styles.barHint}>
+                    {`${t(`reader.kinds.${found.unit.kind}`)} · ${found.unit.base}`}
+                  </Text>
                 </>
               )}
               {found?.kind === 'loose' && (
@@ -948,7 +965,7 @@ export default function ReaderScreen() {
                     {found.pieces.map((piece, index) => (
                       <Text key={index} style={styles.piece}>
                         <Text style={styles.pieceWord}>{piece.text}</Text>
-                        {`  ${piece.tr}`}
+                        {`  ${piece.meaning}`}
                       </Text>
                     ))}
                   </ScrollView>
@@ -959,13 +976,21 @@ export default function ReaderScreen() {
                   <Text style={styles.barHint}>{t('reader.partOf')}</Text>
                   <Text style={styles.piece}>
                     <Text style={styles.pieceWord}>{widerUnit.text}</Text>
-                    {`  ${widerUnit.tr}`}
+                    {`  ${widerUnit.meaning}`}
                   </Text>
                   <Pressable onPress={() => onSaveUnit(widerUnit)} hitSlop={6}>
                     <Text style={styles.unitLink}>{t('reader.saveUnit')}</Text>
                   </Pressable>
                 </View>
               )}
+              {pickedGloss?.translation &&
+                (translated ? (
+                  <Text style={styles.translation}>{pickedGloss.translation}</Text>
+                ) : (
+                  <Pressable onPress={() => setTranslatedFor(pickedKey)} hitSlop={6}>
+                    <Text style={styles.unitLink}>{t('reader.showTranslation')}</Text>
+                  </Pressable>
+                ))}
               {savedEntry?.note && (
                 <Text style={styles.barHint}>
                   {t('reader.yourNote', { note: savedEntry.note })}
@@ -1070,6 +1095,7 @@ const makeStyles = (colors: Palette) =>
     barHint: { fontSize: 13, color: colors.muted, marginTop: 2 },
     meaning: { fontSize: 17, color: colors.text, marginTop: spacing.xs },
     pieces: { maxHeight: 132, marginTop: spacing.xs },
+    translation: { fontSize: 15, color: colors.muted, marginTop: spacing.sm, fontStyle: 'italic' },
     piece: { fontSize: 15, color: colors.text, marginTop: 2 },
     pieceWord: { fontFamily: readingFont, fontWeight: '700' },
     unitBox: {

@@ -1,0 +1,556 @@
+{
+  "id": "the-repair-cafe",
+  "language": "tr",
+  "title": {
+    "text": "Tamir Kafesi",
+    "words": [["(belirli tanımlık)"], ["tamir, onarım", "tamir"], ["kafe", "kafe"]]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Her ayın ilk cumartesisi, kasabanın kenarındaki bir mahalle salonu bozuk eşyalarla dolar.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk"],
+          ["cumartesi", "cumartesi"],
+          ["-in"],
+          ["her"],
+          ["ay", "ay"],
+          ["bir"],
+          ["mahalle, topluluk", "topluluk"],
+          ["salon", "salon"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kenar", "kenar"],
+          ["-in"],
+          ["kasaba, şehir", "kasaba"],
+          ["(fills up with: -le dolar)", "dolmak"],
+          ["(fills up with: -le dolar)"],
+          ["(fills up with: -le dolar)"],
+          ["bozuk, kırık", "bozuk, kırık"],
+          ["eşyalar, şeyler", "şey"]
+        ],
+        "units": ["-le dolmak", "mahalle salonu, halk salonu", "-in kenarında, -in ucunda"]
+      },
+      {
+        "text": "İnsanlar, artık ısınmayan ekmek kızartma makineleri, yanıp sönen lambalar ve cepleri yırtık ceketler tutarak kapıda kuyruğa girer.",
+        "words": [
+          ["insanlar", "insanlar"],
+          ["kuyruğa girer, sıra bekler", "kuyruğa girmek"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["tutarak, elinde taşıyarak", "tutmak"],
+          ["ekmek kızartma makineleri", "ekmek kızartma makinesi"],
+          ["(ilgi zamiri: ki, -en)"],
+          ["(no longer: artık … değil)"],
+          ["(no longer: artık … değil)", "uzun süre"],
+          ["ısınır", "ısınmak"],
+          ["lambalar", "lamba"],
+          ["(ilgi zamiri: ki, -en)"],
+          ["titrer, yanıp söner", "titremek, yanıp sönmek"],
+          ["ve"],
+          ["ceketler", "ceket"],
+          ["-li, … olan"],
+          ["yırtık", "yırtık"],
+          ["cepler", "cep"]
+        ],
+        "units": ["artık … değil, artık … -mez"]
+      },
+      {
+        "text": "İçeride, bir düzine gönüllü; tornavidalar, dikiş makineleri ve yedek parçalarla kaplı uzun masaların arkasında oturur.",
+        "words": [
+          ["içeride", "içeride"],
+          ["bir"],
+          ["düzine, on iki"],
+          ["gönüllüler", "gönüllü"],
+          ["oturur", "oturmak"],
+          ["arkasında"],
+          ["uzun", "uzun"],
+          ["masalar", "masa"],
+          ["kaplı, dolu", "kaplamak"],
+          ["-le"],
+          ["tornavidalar", "tornavida"],
+          ["dikiş", "dikiş"],
+          ["makineler", "makine"],
+          ["ve"],
+          ["yedek", "yedek"],
+          ["parçalar", "parça"]
+        ],
+        "units": ["dikiş makineleri", "yedek parçalar"]
+      },
+      {
+        "text": "Kimse hiçbir şey satmıyor.",
+        "words": [["hiç kimse"], ["(is selling: satıyor)"], ["satıyor", "satmak"], ["hiçbir şey"]],
+        "units": ["satıyor (şu anda süren eylem)"]
+      },
+      {
+        "text": "Fikir basitçe şu: ne getirirseniz getirin, birisi sizinle birlikte onu tamir etmeye çalışacak.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fikir, düşünce", "fikir"],
+          ["-dir"],
+          ["sadece, basitçe", "sadece"],
+          ["(-diği: cümle bağlayıcısı)"],
+          ["ne olursa, her ne"],
+          ["sen, siz"],
+          ["getirirsen", "getirmek"],
+          ["(bring in: getirmek)"],
+          ["biri"],
+          ["(will try: deneyecek)"],
+          ["deneyecek, çalışacak", "denemek, çalışmak"],
+          ["(mastar eki: -mek)"],
+          ["tamir etmek, onarmak", "tamir etmek, onarmak"],
+          ["onu"],
+          ["-le birlikte"],
+          ["sen, siz"]
+        ],
+        "units": ["(içeri) getirmek", "deneyecek, çalışacak (gelecekteki eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "Salon, son on beş yıl içinde ortaya çıkan ve tamir kafesi olarak adlandırılan binlerce mekândan biri.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["salon", "salon"],
+          ["-dir"],
+          ["biri"],
+          ["-in"],
+          ["binlerce", "bin"],
+          ["-in"],
+          ["sözde, denilen", "sözde"],
+          ["tamir", "tamir"],
+          ["kafeler", "kafe"],
+          ["(ilgi zamiri: ki, -en)"],
+          ["(have sprung up: ortaya çıktı)"],
+          ["(have sprung up: ortaya çıktı)", "fışkırmak, ortaya çıkmak"],
+          ["(have sprung up: ortaya çıktı)"],
+          ["boyunca"],
+          ["(belirli tanımlık)"],
+          ["geçen", "geçmiş"],
+          ["on beş"],
+          ["yıl", "yıl"]
+        ],
+        "units": [
+          "birdenbire ortaya çıkmak, mantar gibi çoğalmak",
+          "ortaya çıktı (geçmişte başlayıp şimdiyi ilgilendiren eylem)"
+        ]
+      },
+      {
+        "text": "Çoğumuzun paylaştığı bir hayal kırıklığından doğdular.",
+        "words": [
+          ["onlar"],
+          ["(grew out of: -den doğdu)", "büyümek"],
+          ["(grew out of: -den doğdu)"],
+          ["(grew out of: -den doğdu)"],
+          ["bir"],
+          ["hayal kırıklığı, bıkkınlık", "hayal kırıklığı"],
+          ["(ilgi zamiri: ki, -en)"],
+          ["çoğu"],
+          ["-in"],
+          ["biz"],
+          ["paylaşır", "paylaşmak"]
+        ],
+        "units": ["-den doğmak, -den kaynaklanmak"]
+      },
+      {
+        "text": "Bir su ısıtıcısı bozulduğunda, onu tamir ettirmektense atıp yenisini almak genellikle daha ucuzdur; tabii tamir etmeye istekli birini bulabilirseniz.",
+        "words": [
+          ["-diğinde"],
+          ["bir"],
+          ["çaydanlık, su ısıtıcısı", "su ısıtıcısı"],
+          ["(breaks down: bozulur)", "bozulmak"],
+          ["(breaks down: bozulur)"],
+          ["(özne; çevrilmez)"],
+          ["-dir"],
+          ["genellikle", "genellikle"],
+          ["daha ucuz", "ucuz"],
+          ["(mastar eki: -mek)"],
+          ["(throw away: atmak)", "atmak"],
+          ["onu"],
+          ["(throw away: atmak)"],
+          ["ve"],
+          ["satın almak", "satın almak"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["(yerine geçen sözcük: yenisi)"],
+          ["-den"],
+          ["(mastar eki: -mek)"],
+          ["(have it repaired: tamir ettirmek)"],
+          ["onu"],
+          ["tamir edilmiş", "tamir etmek"],
+          ["varsayarsak, tabii eğer", "varsaymak"],
+          ["sen, siz"],
+          ["-ebilir"],
+          ["bulmak", "bulmak"],
+          ["herhangi biri"],
+          ["istekli", "istekli"],
+          ["(mastar eki: -mek)"],
+          ["tamir etmek", "tamir etmek"],
+          ["onu"],
+          ["(at all: hiç, bile)"],
+          ["(at all: hiç, bile)"]
+        ],
+        "units": [
+          "bozulmak, arızalanmak",
+          "atmak, çöpe atmak",
+          "hiç, hiçbir şekilde",
+          "tamir ettirmek (işi başkasına yaptırma)",
+          "-den daha ucuz (karşılaştırma)"
+        ]
+      },
+      {
+        "text": "Üreticilerin eşyaları kolay açılır yapmak için pek nedeni yok; birçok ürün de vidalanmak yerine yapıştırılarak kapatılmış.",
+        "words": [
+          ["üreticiler", "üretici"],
+          ["sahiptir", "sahip olmak"],
+          ["çok az", "çok az"],
+          ["sebep, neden", "neden"],
+          ["(mastar eki: -mek)"],
+          ["yapmak", "yapmak"],
+          ["şeyler, ürünler", "şey"],
+          ["kolay", "kolay"],
+          ["(mastar eki: -mek)"],
+          ["açmak", "açmak"],
+          ["ve"],
+          ["birçok"],
+          ["ürünler", "ürün"],
+          ["(are glued: yapıştırılmıştır)"],
+          ["yapıştırılmış", "yapıştırmak"],
+          ["kapalı", "kapalı"],
+          ["(rather than: -mek yerine)"],
+          ["(rather than: -mek yerine)"],
+          ["vidalanmış", "vidalamak"],
+          ["birlikte", "birlikte"]
+        ],
+        "units": ["-mek yerine, -den ziyade", "yapıştırılmıştır (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Gönüllüler sıra dışı bir karışım.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["gönüllüler", "gönüllü"],
+          ["-dir"],
+          ["bir"],
+          ["sıra dışı, alışılmadık", "sıra dışı"],
+          ["karışım", "karışım"]
+        ]
+      },
+      {
+        "text": "Bazıları, çözecek sorunları olmasını özleyen emekli mühendisler.",
+        "words": [
+          ["bazıları"],
+          ["-dir"],
+          ["emekli", "emekli"],
+          ["mühendisler", "mühendis"],
+          ["(ilgi zamiri: -en)"],
+          ["özler, özlem duyar", "özlemek"],
+          ["sahip olmayı", "sahip olmak"],
+          ["sorunlar", "sorun"],
+          ["(mastar eki: -mek)"],
+          ["çözmek", "çözmek"]
+        ]
+      },
+      {
+        "text": "Diğerleri ise elektroniği internetteki videolardan kendi kendine öğrenmiş gençler.",
+        "words": [
+          ["diğerleri"],
+          ["-dir"],
+          ["ergenler, gençler", "genç"],
+          ["(ilgi zamiri: -en)"],
+          ["(taught themselves: öğrendi)", "öğretmek"],
+          ["kendi kendilerine"],
+          ["elektronik", "elektronik"],
+          ["-den"],
+          ["çevrimiçi", "çevrimiçi"],
+          ["videolar", "video"]
+        ],
+        "units": ["kendi kendine öğrenmek"]
+      },
+      {
+        "text": "Ortak noktaları belli bir inatçılık: tek bir küçük parça bozuldu diye bir eşyanın artık bittiğini kabul etmeyi reddetmek.",
+        "words": [
+          ["(-en şey: ortak yanları)"],
+          ["onlar"],
+          ["(have in common: ortak olmak)", "sahip olmak"],
+          ["(in common: ortak)"],
+          ["(in common: ortak)", "ortak"],
+          ["-dir"],
+          ["bir"],
+          ["belli bir", "belli"],
+          ["inatçılık, ısrarcılık", "inatçılık"],
+          ["bir"],
+          ["reddetme, direnme", "reddetme"],
+          ["(mastar eki: -mek)"],
+          ["kabul etmek", "kabul etmek"],
+          ["(-diğini: cümle bağlayıcısı)"],
+          ["bir"],
+          ["nesne", "nesne"],
+          ["-dir"],
+          ["bitmiş, işe yaramaz", "bitmiş"],
+          ["sadece", "sadece"],
+          ["çünkü"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["parça", "parça"],
+          ["(has failed: bozuldu)"],
+          ["bozuldu, arızalandı", "bozulmak, arızalanmak"]
+        ],
+        "units": [
+          "ortak olarak, ortak",
+          "ortak noktası olmak",
+          "bozuldu (şimdiki durumu etkileyen geçmiş eylem)"
+        ]
+      },
+      {
+        "text": "Çoğu zaman arıza, gevşek bir tel ya da bir fincan kahveden daha ucuza mal olan aşınmış bir düğme gibi önemsiz bir şeydir.",
+        "words": [
+          ["(more often than not: çoğu zaman)", "daha çok"],
+          ["(more often than not: çoğu zaman)", "sık sık"],
+          ["(more often than not: çoğu zaman)"],
+          ["(more often than not: çoğu zaman)", "değil"],
+          ["(belirli tanımlık)"],
+          ["arıza, kusur", "arıza"],
+          ["(turns out to be: çıkar)", "dönmek"],
+          ["(turns out to be: çıkar)"],
+          ["(turns out to be: çıkar)"],
+          ["(turns out to be: çıkar)"],
+          ["bir şey"],
+          ["önemsiz, basit", "önemsiz"],
+          ["(such as: gibi)"],
+          ["(such as: gibi)"],
+          ["bir"],
+          ["gevşek", "gevşek"],
+          ["tel, kablo", "kablo"],
+          ["veya"],
+          ["bir"],
+          ["yıpranmış, aşınmış", "yıpranmış"],
+          ["düğme, anahtar", "anahtar"],
+          ["(ilgi zamiri: ki, -en)"],
+          ["tutar, maliyeti olur", "mal olmak"],
+          ["daha az", "daha az"],
+          ["-den"],
+          ["bir"],
+          ["fincan", "fincan"],
+          ["-in"],
+          ["kahve", "kahve"]
+        ],
+        "units": [
+          "çoğu zaman, çoğunlukla",
+          "(sonunda) … çıkmak",
+          "ortaya çıkmak, anlaşılmak",
+          "gibi, örneğin"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Yine de organizatörler, tamirlerin kendisinin neredeyse asıl mesele olmadığında ısrar ediyor.",
+        "words": [
+          ["yine de, ama"],
+          ["(belirli tanımlık)"],
+          ["organizatörler, düzenleyenler", "organizatör"],
+          ["ısrar eder", "ısrar etmek"],
+          ["(-diğini: cümle bağlayıcısı)"],
+          ["(belirli tanımlık)"],
+          ["tamirler", "tamir"],
+          ["kendileri"],
+          ["-dir"],
+          ["neredeyse", "neredeyse"],
+          ["(beside the point: konu dışı)"],
+          ["(beside the point: konu dışı)"],
+          ["(beside the point: konu dışı)", "konu, mesele"]
+        ],
+        "units": ["konu dışı, asıl mesele olmayan"]
+      },
+      {
+        "text": "Ziyaretçilerden, eşyalarını bırakıp daha sonra geri gelmek yerine oturup etkinliğe katılmaları beklenir.",
+        "words": [
+          ["ziyaretçiler", "ziyaretçi"],
+          ["(are expected: beklenir)"],
+          ["beklenir", "beklemek"],
+          ["(mastar eki: -mek)"],
+          ["oturmak", "oturmak"],
+          ["(sit down: oturmak)"],
+          ["ve"],
+          ["(take part: katılmak)", "almak"],
+          ["(take part: katılmak)", "parça, pay"],
+          ["(rather than: -mek yerine)"],
+          ["(rather than: -mek yerine)"],
+          ["(drop off: bırakıp gitmek)", "bırakmak"],
+          ["(drop off: bırakıp gitmek)"],
+          ["onların"],
+          ["eşyalar", "eşya"],
+          ["ve"],
+          ["gelmek", "gelmek"],
+          ["geri", "geri"],
+          ["daha sonra", "daha sonra"]
+        ],
+        "units": [
+          "oturmak",
+          "katılmak",
+          "-mek yerine",
+          "bırakıp gitmek, teslim etmek",
+          "beklenir (edilgen)"
+        ]
+      },
+      {
+        "text": "Bunu yaparken, çevrelerindeki nesnelerin aslında nasıl çalıştığını öğrenirler ve sahip oldukları şeylere karşı farklı bir tutumla ayrılma eğilimi gösterirler.",
+        "words": [
+          ["(in doing so: bunu yaparken)"],
+          ["(in doing so: bunu yaparken)", "yapmak"],
+          ["(in doing so: bunu yaparken)", "böyle"],
+          ["onlar"],
+          ["(find out: öğrenmek)", "bulmak"],
+          ["(find out: öğrenmek)"],
+          ["nasıl"],
+          ["(belirli tanımlık)"],
+          ["nesneler", "nesne"],
+          ["etrafındaki"],
+          ["onlar"],
+          ["aslında", "aslında"],
+          ["çalışır", "çalışmak"],
+          ["ve"],
+          ["onlar"],
+          ["(tend to: -me eğiliminde olmak)", "eğilimli olmak"],
+          ["(tend to: -me eğiliminde olmak)"],
+          ["ayrılmak", "ayrılmak"],
+          ["-le"],
+          ["bir"],
+          ["farklı", "farklı"],
+          ["tutum, bakış açısı", "tutum"],
+          ["-e karşı"],
+          ["(-diği şey)"],
+          ["onlar"],
+          ["sahiptir", "sahip olmak"]
+        ],
+        "units": [
+          "öğrenmek, keşfetmek",
+          "-me eğiliminde olmak, -meye meyilli olmak",
+          "bunu yaparken, böylece"
+        ]
+      },
+      {
+        "text": "Eski bir radyoyu yeniden çalıştırmak için bir saat harcamış birinin, radyo bir dahaki sefere cızırdadığında onu atması pek olası değildir.",
+        "words": [
+          ["biri"],
+          ["(ilgi zamiri: -en)"],
+          ["(has spent: harcadı)"],
+          ["harcamış, geçirmiş", "harcamak, geçirmek"],
+          ["bir"],
+          ["saat", "saat"],
+          ["(bringing back to life: hayata döndürmek)", "getirmek"],
+          ["bir"],
+          ["eski", "eski"],
+          ["radyo", "radyo"],
+          ["(bring back to life: hayata döndürmek)", "geri"],
+          ["(bring back to life: hayata döndürmek)"],
+          ["hayat", "hayat"],
+          ["-dir"],
+          ["olası değil, pek olası olmayan", "olası olmayan"],
+          ["(mastar eki: -mek)"],
+          ["(throw out: atmak)", "atmak"],
+          ["onu"],
+          ["(throw out: atmak)"],
+          ["(belirli tanımlık)"],
+          ["gelecek, sonraki", "sonraki"],
+          ["sefer, kez", "kez"],
+          ["o"],
+          ["cızırdar", "cızırdamak"]
+        ],
+        "units": [
+          "hayata döndürmek, yeniden çalışır hale getirmek",
+          "atmak, çöpe atmak",
+          "bir sonraki sefer, bir daha",
+          "harcamış (şimdiye kadar süren sonuç)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Eleştirmenler, birkaç yüz tamir edilmiş ekmek kızartma makinesinin her yıl üretilen elektronik atık dağlarında pek bir iz bırakmayacağına dikkat çekiyor.",
+        "words": [
+          ["eleştirmenler", "eleştirmen"],
+          ["(point out: belirtmek)", "işaret etmek"],
+          ["(point out: belirtmek)"],
+          ["(-diğini: cümle bağlayıcısı)"],
+          ["bir"],
+          ["birkaç"],
+          ["yüz"],
+          ["tamir edilmiş", "tamir etmek"],
+          ["ekmek kızartma makineleri", "ekmek kızartma makinesi"],
+          ["(will make: yapacak)"],
+          ["pek … -mez, neredeyse hiç", "neredeyse hiç"],
+          ["(make a dent in: etkilemek)", "yapmak"],
+          ["(make a dent in: etkilemek)"],
+          ["(make a dent in: etkilemek)", "çentik, iz"],
+          ["(make a dent in: etkilemek)"],
+          ["(belirli tanımlık)"],
+          ["dağlar, yığınlar", "dağ"],
+          ["-in"],
+          ["elektronik", "elektronik"],
+          ["atık", "atık"],
+          ["üretilen", "üretmek"],
+          ["her"],
+          ["yıl", "yıl"]
+        ],
+        "units": [
+          "belirtmek, dikkat çekmek",
+          "gözle görülür etki yapmak, azaltmak",
+          "yapacak (gelecekteki eylem)"
+        ]
+      },
+      {
+        "text": "Bu doğru, ama bu yerlerin gerçekte ne için var olduğunu gözden kaçırıyor.",
+        "words": [
+          ["bu"],
+          ["-dir"],
+          ["doğru", "doğru"],
+          ["ama"],
+          ["o"],
+          ["gözden kaçırır", "gözden kaçırmak"],
+          ["(-diği şey)"],
+          ["bu"],
+          ["yerler", "yer"],
+          ["-dir"],
+          ["gerçekten", "gerçekten"],
+          ["için"]
+        ]
+      },
+      {
+        "text": "Onlar bir çözümden çok, bir şeye sahip olmanın eskiden onun bakımını nasıl yapacağını bilmek anlamına geldiğinin hatırlatıcısıdır.",
+        "words": [
+          ["onlar"],
+          ["-dir"],
+          ["(less … than: -den çok)", "daha az"],
+          ["bir"],
+          ["çözüm", "çözüm"],
+          ["(less … than: -den çok)"],
+          ["bir"],
+          ["hatırlatma", "hatırlatma"],
+          ["(-diğini: cümle bağlayıcısı)"],
+          ["sahip olmak", "sahip olmak"],
+          ["bir şey"],
+          ["(used to mean: eskiden … anlamına gelirdi)"],
+          ["(used to mean: eskiden … anlamına gelirdi)"],
+          ["anlamına gelmek", "anlamına gelmek"],
+          ["bilmek", "bilmek"],
+          ["nasıl"],
+          ["(mastar eki: -mek)"],
+          ["(look after: bakmak)", "bakmak"],
+          ["(look after: bakmak)"],
+          ["onu"]
+        ],
+        "units": [
+          "-e bakmak, -in bakımını yapmak",
+          "-den çok, -den ziyade (karşılaştırma)",
+          "eskiden -erdi (artık değil)"
+        ]
+      }
+    ]
+  ]
+}

@@ -2,13 +2,13 @@
 import fs from 'fs';
 import path from 'path';
 
-import { ALL_TEXTS } from '../src/content';
+import { ALL_TEXTS, EXPLANATION_LANGUAGE } from '../src/content';
 import { buildReviewPage } from '../src/content/reviewPage';
 
 it('writes the pages', () => {
   const dir = path.join(__dirname, '../docs/review');
   fs.mkdirSync(dir, { recursive: true });
   for (const text of ALL_TEXTS) {
-    fs.writeFileSync(path.join(dir, `${text.id}.md`), buildReviewPage(text));
+    fs.writeFileSync(path.join(dir, `${text.id}.md`), buildReviewPage(text, EXPLANATION_LANGUAGE));
   }
 });

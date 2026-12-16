@@ -26,11 +26,13 @@
     "partOf": "Bir öbeğin parçası:",
     "saveUnit": "Öbeğin tamamını kaydet",
     "yourNote": "Notun: {{note}}",
+    "showTranslation": "Cümlenin çevirisini göster",
     "kinds": {
       "phrasal-verb": "öbek fiil",
       "idiom": "deyim",
       "fixed-phrase": "kalıp ifade",
-      "collocation": "birlikte kullanılan kelimeler"
+      "collocation": "birlikte kullanılan kelimeler",
+      "grammar": "dilbilgisi kalıbı"
     },
     "deleted": "Silindi: {{word}}",
     "deleteFailed": "Silinemedi. Tekrar dene.",
@@ -73,8 +75,8 @@
   },
   "review": {
     "remaining": "Kalan: {{n}} kart",
-    "promptRecognize": "Vurgulu kelime bu cümlede ne demek? Aklından cevapla, sonra kontrol et.",
-    "promptRecall": "Boşluğa gelen kelimeyi yaz.",
+    "promptRecognize": "Ne demek? Aklından cevapla",
+    "promptRecall": "Boşluğu doldur",
     "show": "Cevabı göster",
     "again": "Tekrar",
     "hard": "Zor",
@@ -92,7 +94,7 @@
     "nothingText": "Bir metin aç ve bilmediğin kelimeleri kaydet; burada tekrar etmeye başlarsın.",
     "nextDue": "Sıradaki tekrar: {{date}}",
     "loadFailed": "Kartlar yüklenemedi.",
-    "promptChoose": "Vurgulu kelime bu cümlede ne demek?",
+    "promptChoose": "Ne demek?",
     "typeHere": "Kelimeyi yaz",
     "check": "Kontrol et",
     "dontKnow": "Bilmiyorum",
@@ -106,14 +108,18 @@
     "practiceNote": "Serbest çalışma: istediğin kadar tekrar edebilirsin, kartların zamanlamasını değiştirmez.",
     "practiceRemaining": "Serbest çalışma · kalan {{n}} kart",
     "finish": "Bitir",
-    "promptChooseWord": "Boşluğa hangi kelime gelir?",
+    "promptChooseWord": "Boşluğa hangisi gelir?",
     "undo": "Son cevabı geri al",
     "almost": "Neredeyse doğru; yazımına bak",
     "addNote": "Not ekle",
     "editNote": "Notu düzelt",
     "today": "Bugün {{n}} cevap, {{correct}} doğru",
     "streak": "{{n}} gündür aralıksız",
-    "scopeAll": "Tüm kelimeler"
+    "scopeAll": "Tüm kelimeler",
+    "hereMeans": "Bu cümlede “{{word}}”: {{meaning}}",
+    "tapWords": "Cümledeki bir kelimeye dokunursan anlamını görürsün.",
+    "showLetters": "İlk harfleri göster",
+    "missedToday": "Bugün zorlandıkların"
   },
   "wordSheet": {
     "meaning": "Bu cümledeki anlamı",

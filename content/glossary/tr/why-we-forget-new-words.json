@@ -1,0 +1,479 @@
+{
+  "id": "why-we-forget-new-words",
+  "language": "tr",
+  "title": {
+    "text": "Yeni Kelimeleri Neden Unutuyoruz",
+    "words": [
+      ["neden, niçin"],
+      ["biz"],
+      ["unutuyoruz", "unutmak"],
+      ["yeni", "yeni"],
+      ["kelimeleri", "kelime"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Pazartesi günü yeni bir kelime öğrenirsin.",
+        "words": [
+          ["sen, siz"],
+          ["öğrenirsin", "öğrenmek"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["kelime", "kelime"],
+          ["-de"],
+          ["pazartesi"]
+        ]
+      },
+      {
+        "text": "Onu anlarsın, yazıp not alırsın ve onu hatırlayacağından emin olursun.",
+        "words": [
+          ["sen, siz"],
+          ["anlarsın", "anlamak"],
+          ["onu"],
+          ["sen, siz"],
+          ["(write down: not almak, yazmak)", "yazmak"],
+          ["onu"],
+          ["(write down: not almak, yazmak)"],
+          ["ve"],
+          ["sen, siz"],
+          ["(feel sure: emin olmak)", "hissetmek"],
+          ["(feel sure: emin olmak)", "emin"],
+          ["(bağlaç: ki, -eceğinden)"],
+          ["sen, siz"],
+          ["(will remember: hatırlayacaksın)"],
+          ["(will remember: hatırlayacaksın)", "hatırlamak"],
+          ["onu"]
+        ],
+        "units": [
+          "not almak, yazmak",
+          "emin olmak, emin hissetmek",
+          "hatırlayacaksın (gelecekte olacak eylem)"
+        ]
+      },
+      {
+        "text": "Cuma günü aynı kelimeyi yeniden görürsün ve sana bir yabancı gibi gelir.",
+        "words": [
+          ["-de"],
+          ["cuma"],
+          ["sen, siz"],
+          ["görürsün", "görmek"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["kelime", "kelime"],
+          ["yeniden, tekrar", "yeniden"],
+          ["ve"],
+          ["o"],
+          ["(looks like: gibi görünür)", "görünmek"],
+          ["(looks like: gibi görünür)"],
+          ["bir"],
+          ["yabancı", "yabancı"]
+        ],
+        "units": ["-e benzemek, gibi görünmek"]
+      },
+      {
+        "text": "Bu herkesin başına gelir ve kötü bir hafızan olduğu anlamına gelmez.",
+        "words": [
+          ["bu"],
+          ["(happens to: başına gelir)", "olmak, başına gelmek"],
+          ["(happens to: başına gelir)"],
+          ["herkes"],
+          ["ve"],
+          ["o, bu"],
+          ["(does not mean: anlamına gelmez)"],
+          ["(does not mean: anlamına gelmez)"],
+          ["(does not mean: anlamına gelmez)", "anlamına gelmek"],
+          ["(bağlaç: ki, -diği)"],
+          ["sen, siz"],
+          ["sahipsin", "sahip olmak"],
+          ["bir"],
+          ["kötü", "kötü"],
+          ["hafıza, bellek", "hafıza, bellek"]
+        ],
+        "units": ["(birinin) başına gelmek"]
+      },
+      {
+        "text": "Bu, beyninin işini yaptığı anlamına gelir.",
+        "words": [
+          ["bu, o"],
+          ["anlamına gelir", "anlamına gelmek"],
+          ["(bağlaç: ki, -diği)"],
+          ["senin, sizin"],
+          ["beyin", "beyin"],
+          ["(is doing: yapıyor)"],
+          ["(doing its job: görevini yapıyor)", "yapmak"],
+          ["onun (nesne için)"],
+          ["(doing its job: görevini yapıyor)", "görev, iş"]
+        ],
+        "units": ["görevini yapmak", "yapıyor (şu anda süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "Beynin her gün çok büyük miktarda bilgi alır ve bunun çoğu önemli değildir.",
+        "words": [
+          ["senin, sizin"],
+          ["beyin", "beyin"],
+          ["alır, kabul eder", "almak"],
+          ["(a huge amount of: çok büyük miktarda)"],
+          ["(a huge amount of: çok büyük miktarda)", "büyük"],
+          ["(a huge amount of: çok büyük miktarda)", "miktar"],
+          ["(a huge amount of: çok büyük miktarda)"],
+          ["bilgi", "bilgi"],
+          ["her"],
+          ["gün", "gün"],
+          ["ve"],
+          ["çoğu"],
+          ["-in"],
+          ["o"],
+          ["-dir"],
+          ["değil"],
+          ["önemli", "önemli"]
+        ],
+        "units": ["çok büyük miktarda"]
+      },
+      {
+        "text": "Bu sabah yanından geçtiğin her arabanın rengini hatırlamana gerek yok.",
+        "words": [
+          ["sen, siz"],
+          ["(do not need: gerek yok)"],
+          ["(do not need: gerek yok)"],
+          ["(do not need: gerek yok)", "gerek duymak"],
+          ["(mastar eki: -mek)"],
+          ["hatırlamak", "hatırlamak"],
+          ["(belirli tanımlık)"],
+          ["renk", "renk"],
+          ["-in"],
+          ["her"],
+          ["araba", "araba"],
+          ["sen, siz"],
+          ["yanından geçtin", "yanından geçmek"],
+          ["bu"],
+          ["sabah", "sabah"]
+        ]
+      },
+      {
+        "text": "Bu yüzden beynin basit bir kurala sahiptir: bir şey kullanılmıyorsa atılabilir.",
+        "words": [
+          ["bu yüzden, o halde"],
+          ["(belirli tanımlık)"],
+          ["beyin", "beyin"],
+          ["sahiptir", "sahip olmak"],
+          ["bir"],
+          ["basit", "basit"],
+          ["kural", "kural"],
+          ["eğer"],
+          ["bir şey"],
+          ["(is not used: kullanılmaz)"],
+          ["(is not used: kullanılmaz)"],
+          ["(is not used: kullanılmaz)", "kullanmak"],
+          ["o"],
+          ["(can be thrown: atılabilir)"],
+          ["(can be thrown: atılabilir)"],
+          ["atılmış", "atmak"],
+          ["(thrown away: atılmak, çöpe gitmek)"]
+        ],
+        "units": [
+          "atılmak, çöpe atılmak",
+          "kullanılmaz (edilgen yapı)",
+          "atılabilir (olabilirlik, edilgen)"
+        ]
+      },
+      {
+        "text": "Yalnızca bir kez karşılaştığın bir kelime, beyninin gözünde o arabalardan biri gibidir.",
+        "words": [
+          ["bir"],
+          ["kelime", "kelime"],
+          ["(ilgi zamiri: -en)"],
+          ["sen, siz"],
+          ["karşılaşırsın", "karşılaşmak"],
+          ["yalnızca", "yalnızca"],
+          ["bir kez", "bir kez"],
+          ["(looks like: gibi görünür)", "görünmek"],
+          ["-e göre"],
+          ["senin, sizin"],
+          ["beyin", "beyin"],
+          ["gibi"],
+          ["(one of: -den biri)"],
+          ["(one of: -den biri)"],
+          ["şu, o"],
+          ["arabalar", "araba"]
+        ],
+        "units": ["-den biri", "gibi görünmek, -e benzemek"]
+      }
+    ],
+    [
+      {
+        "text": "İyi haber şu ki bu kural öbür yönde de işler.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iyi", "iyi"],
+          ["haber", "haber"],
+          ["(the good news is: iyi haber şu ki)"],
+          ["(bağlaç: ki, -diği)"],
+          ["bu"],
+          ["kural", "kural"],
+          ["de, ayrıca", "ayrıca"],
+          ["işler, çalışır", "işlemek"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["diğer, öbür", "diğer"],
+          ["yön", "yön"]
+        ],
+        "units": ["iyi haber şu ki"]
+      },
+      {
+        "text": "Bir kelimeyle her yeniden karşılaştığında beynin onun sonuçta işe yarayabileceğine karar verir.",
+        "words": [
+          ["(every time: her … -diğinde)"],
+          ["(every time: her … -diğinde)", "kez, defa"],
+          ["sen, siz"],
+          ["karşılaşırsın", "karşılaşmak"],
+          ["bir"],
+          ["kelime", "kelime"],
+          ["yeniden, tekrar", "yeniden"],
+          ["senin, sizin"],
+          ["beyin", "beyin"],
+          ["karar verir", "karar vermek"],
+          ["(bağlaç: ki, -diğine)"],
+          ["o"],
+          ["(might be: olabilir)"],
+          ["(might be: olabilir)"],
+          ["yararlı, işe yarar", "yararlı"],
+          ["(after all: sonuçta, nihayetinde)"],
+          ["(after all: sonuçta, nihayetinde)"]
+        ],
+        "units": ["sonuçta, ne de olsa", "her … -diğinde, her seferinde", "olabilir (olasılık)"]
+      },
+      {
+        "text": "Bellekteki iz biraz daha güçlenir ve kaybolması daha uzun sürer.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["bellekteki iz", "bellek"],
+          ["olur, haline gelir", "olmak"],
+          ["(a little: biraz)"],
+          ["(a little: biraz)", "az, biraz"],
+          ["daha güçlü", "güçlü"],
+          ["ve"],
+          ["o"],
+          ["(takes longer: daha uzun sürer)", "sürmek"],
+          ["(takes longer: daha uzun sürer)", "uzun süre"],
+          ["(mastar eki: -mek)"],
+          ["kaybolmak, yok olmak", "kaybolmak"]
+        ],
+        "units": ["biraz"]
+      },
+      {
+        "text": "Birkaç karşılaşmadan sonra kelime aylarca, hatta yıllarca seninle kalır.",
+        "words": [
+          ["-den sonra"],
+          ["birkaç"],
+          ["karşılaşmalar, tekrarlar", "karşılaşma"],
+          ["(belirli tanımlık)"],
+          ["kelime", "kelime"],
+          ["kalır", "kalmak"],
+          ["-le"],
+          ["sen, siz"],
+          ["-dir, boyunca (süre)"],
+          ["aylar", "ay"],
+          ["ya da"],
+          ["hatta", "hatta"],
+          ["yıllar", "yıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bu karşılaşmaların zamanlaması önemlidir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["zamanlama", "zamanlama"],
+          ["-in"],
+          ["bu (çoğul)"],
+          ["karşılaşmalar, tekrarlar", "karşılaşma"],
+          ["önemlidir", "önemli olmak"]
+        ]
+      },
+      {
+        "text": "Bir kelimeyi bir akşamda on kez tekrar edersen, büyük olasılıkla gelecek haftaya kadar unutursun.",
+        "words": [
+          ["eğer"],
+          ["sen, siz"],
+          ["tekrar edersin", "tekrar etmek"],
+          ["bir"],
+          ["kelime", "kelime"],
+          ["on"],
+          ["kez", "kez, defa"],
+          ["-de"],
+          ["bir"],
+          ["akşam", "akşam"],
+          ["sen, siz"],
+          ["(will forget: unutacaksın)"],
+          ["muhtemelen", "muhtemelen"],
+          ["(will forget: unutacaksın)", "unutmak"],
+          ["onu"],
+          ["-e kadar"],
+          ["gelecek, önümüzdeki", "gelecek"],
+          ["hafta", "hafta"]
+        ],
+        "units": ["unutacaksın (gelecekte olacak eylem)"]
+      },
+      {
+        "text": "Onu bugün bir kez, üç gün sonra bir kez ve iki hafta sonra bir kez tekrar edersen, daha az zaman harcamana rağmen çok daha iyi hatırlarsın.",
+        "words": [
+          ["eğer"],
+          ["sen, siz"],
+          ["tekrar edersin", "tekrar etmek"],
+          ["onu"],
+          ["bir kez", "bir kez"],
+          ["bugün", "bugün"],
+          ["bir kez", "bir kez"],
+          ["-den sonra"],
+          ["üç"],
+          ["gün", "gün"],
+          ["ve"],
+          ["bir kez", "bir kez"],
+          ["-den sonra"],
+          ["iki"],
+          ["hafta", "hafta"],
+          ["sen, siz"],
+          ["(will remember: hatırlayacaksın)"],
+          ["(will remember: hatırlayacaksın)", "hatırlamak"],
+          ["onu"],
+          ["çok daha", "çok"],
+          ["daha iyi", "iyi"],
+          ["-diği halde, gerçi"],
+          ["sen, siz"],
+          ["harcadın", "harcamak"],
+          ["daha az"],
+          ["zaman", "zaman"]
+        ],
+        "units": ["hatırlayacaksın (gelecekte olacak eylem)"]
+      },
+      {
+        "text": "Bir kelimeye yeniden bakmak için en iyi an, onu unutmadan hemen öncesidir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["en iyi", "iyi"],
+          ["an, zaman", "an"],
+          ["(mastar eki: -mek)"],
+          ["(look at: -e bakmak)", "bakmak"],
+          ["(look at: -e bakmak)"],
+          ["bir"],
+          ["kelime", "kelime"],
+          ["yeniden, tekrar", "yeniden"],
+          ["-dir"],
+          ["tam, hemen", "tam, hemen"],
+          ["-den önce"],
+          ["sen, siz"],
+          ["unutursun", "unutmak"],
+          ["onu"]
+        ],
+        "units": ["-e bakmak"]
+      }
+    ],
+    [
+      {
+        "text": "Kelimeyi nerede bulduğunu hatırlamak da yardımcı olur.",
+        "words": [
+          ["(it helps: bu yardımcı olur; çevrilmez)"],
+          ["de, ayrıca", "ayrıca"],
+          ["yardımcı olur", "yardımcı olmak"],
+          ["(mastar eki: -mek)"],
+          ["hatırlamak", "hatırlamak"],
+          ["nerede"],
+          ["sen, siz"],
+          ["buldun", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["kelime", "kelime"]
+        ]
+      },
+      {
+        "text": "Bir listedeki kelimeyi akılda tutmak zordur, çünkü hiçbir şeye bağlı değildir.",
+        "words": [
+          ["bir"],
+          ["kelime", "kelime"],
+          ["-de"],
+          ["bir"],
+          ["liste", "liste"],
+          ["-dir"],
+          ["zor", "zor"],
+          ["(mastar eki: -mek)"],
+          ["akılda tutmak, saklamak", "tutmak, saklamak"],
+          ["çünkü"],
+          ["o"],
+          ["(is not connected: bağlı değildir)"],
+          ["(is not connected: bağlı değildir)"],
+          ["(connected to: -e bağlı)", "bağlamak"],
+          ["(connected to: -e bağlı)"],
+          ["hiçbir şey"]
+        ],
+        "units": ["-e bağlı olmak", "bağlı değildir (edilgen yapı)"]
+      },
+      {
+        "text": "Keyif aldığın bir hikâyedeki cümlenin içinde geçen kelime, bir görüntü, bir duygu ve var olmak için bir nedenle birlikte gelir.",
+        "words": [
+          ["bir"],
+          ["kelime", "kelime"],
+          ["-de"],
+          ["bir"],
+          ["cümle", "cümle"],
+          ["-den"],
+          ["bir"],
+          ["hikâye", "hikâye"],
+          ["sen, siz"],
+          ["keyif aldın", "keyif almak"],
+          ["(comes with: ile birlikte gelir)", "gelmek"],
+          ["(comes with: ile birlikte gelir)"],
+          ["bir"],
+          ["resim, görüntü", "resim, görüntü"],
+          ["bir"],
+          ["duygu", "duygu"],
+          ["ve"],
+          ["bir"],
+          ["neden, sebep", "neden, sebep"],
+          ["(mastar eki: -mek)"],
+          ["var olmak", "var olmak"]
+        ],
+        "units": ["ile birlikte gelmek, beraberinde getirmek"]
+      },
+      {
+        "text": "O yüzden unuttuğunda endişelenme.",
+        "words": [
+          ["bu yüzden"],
+          ["(do not worry: endişelenme)"],
+          ["(do not worry: endişelenme)"],
+          ["(do not worry: endişelenme)", "endişelenmek"],
+          ["-diğinde"],
+          ["sen, siz"],
+          ["unutursun", "unutmak"]
+        ]
+      },
+      {
+        "text": "Cümleye geri dön, onu yeniden oku ve beynine kelimeyi saklaması için bir neden daha ver.",
+        "words": [
+          ["(go back to: -e geri dönmek)", "gitmek"],
+          ["(go back to: -e geri dönmek)"],
+          ["(go back to: -e geri dönmek)"],
+          ["(belirli tanımlık)"],
+          ["cümle", "cümle"],
+          ["oku", "okumak"],
+          ["onu"],
+          ["yeniden, tekrar", "yeniden"],
+          ["ve"],
+          ["ver", "vermek"],
+          ["senin, sizin"],
+          ["beyin", "beyin"],
+          ["bir"],
+          ["daha (one more: bir … daha)"],
+          ["neden, sebep", "neden, sebep"],
+          ["(mastar eki: -mek)"],
+          ["tutmak, korumak", "tutmak, saklamak"],
+          ["(belirli tanımlık)"],
+          ["kelime", "kelime"]
+        ],
+        "units": ["-e geri dönmek"]
+      }
+    ]
+  ]
+}

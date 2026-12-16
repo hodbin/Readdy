@@ -1,7 +1,15 @@
 import fs from 'fs';
 import path from 'path';
 
-import { ALL_TEXTS, findText, isVisible, visibleTextsByLevel } from '../index';
+import { GLOSSARY_FILES } from '../../../content/glossary';
+import { validateGlossaryFile } from '../glossary';
+import {
+  ALL_TEXTS,
+  EXPLANATION_LANGUAGE,
+  findText,
+  isVisible,
+  visibleTextsByLevel,
+} from '../index';
 import { buildReviewPage } from '../reviewPage';
 import { validateText, wordCount, type ReadingText } from '../types';
 
@@ -24,7 +32,24 @@ describe('text files', () => {
   it('have an up-to-date review page (npm run review-pages)', () => {
     for (const text of ALL_TEXTS) {
       const page = path.join(__dirname, '../../../docs/review', `${text.id}.md`);
-      expect(fs.readFileSync(page, 'utf8')).toBe(buildReviewPage(text));
+      expect(fs.readFileSync(page, 'utf8')).toBe(buildReviewPage(text, EXPLANATION_LANGUAGE));
+    }
+  });
+
+  it('have their explanations in every language folder, registered and fitting', () => {
+    const root = path.join(__dirname, '../../../content/glossary');
+    const languages = fs.readdirSync(root).filter((name) => !name.includes('.'));
+    expect(Object.keys(GLOSSARY_FILES).sort()).toEqual(languages.sort());
+    for (const language of languages) {
+      const names = fs.readdirSync(path.join(root, language)).sort();
+      expect(names).toEqual(files.slice().sort());
+      const registered = GLOSSARY_FILES[language] as { id: string; language: string }[];
+      expect(registered.map((file) => `${file.id}.json`).sort()).toEqual(names);
+      for (const file of registered) {
+        const text = ALL_TEXTS.find((candidate) => candidate.id === file.id);
+        expect(file.language).toBe(language);
+        expect(validateGlossaryFile(file.id, text!.analysis!, file)).toEqual([]);
+      }
     }
   });
 

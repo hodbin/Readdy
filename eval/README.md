@@ -1,11 +1,13 @@
 # Evaluation set
 
-`items.json` holds 50 fixed cases: an original sentence, the words a reader
+`items.json` holds the fixed cases (56 so far): an original sentence, the words a reader
 would select in it, what the app should say about that selection (`word`,
 `unit`, `part` of a unit, or `loose` words that form no unit) and a reference
 meaning written by hand. It includes split phrasal verbs, parts of units and
 selections that are no unit. Do not change an item once runs exist; add new
-ones instead.
+ones instead (an older run then simply has no output for them). A fault in a
+run, such as a unit written without its gap, stays in the run and counts
+against it.
 
 A **run** is the output of the annotation prompt (`prompts/annotate.md`) for
 the 50 sentences, kept as `runs/NNN.txt` in the prompt's own line format. Its

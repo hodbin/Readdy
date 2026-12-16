@@ -350,5 +350,46 @@
     "sentence": "I turned on the radio and opened the window.",
     "select": "radio and opened",
     "expect": "loose"
+  },
+  {
+    "id": "e51",
+    "sentence": "She had been waiting for an hour when the train arrived.",
+    "select": "had been waiting",
+    "expect": "unit",
+    "reference": "bekliyordu (o ana kadar süren eylem)"
+  },
+  {
+    "id": "e52",
+    "sentence": "The bridge was built in 1900.",
+    "select": "was built",
+    "expect": "unit",
+    "reference": "inşa edildi (edilgen)"
+  },
+  {
+    "id": "e53",
+    "sentence": "I used to play football every weekend.",
+    "select": "used to",
+    "expect": "unit",
+    "reference": "eskiden -erdi"
+  },
+  {
+    "id": "e54",
+    "sentence": "You should have called me.",
+    "select": "should have called",
+    "expect": "unit",
+    "reference": "aramalıydın (yapılmamış olana sitem)"
+  },
+  {
+    "id": "e55",
+    "sentence": "He might be late.",
+    "select": "might be",
+    "expect": "unit",
+    "reference": "olabilir (olasılık)"
+  },
+  {
+    "id": "e56",
+    "sentence": "The window was open and the room was cold.",
+    "select": "was open",
+    "expect": "loose"
   }
 ]

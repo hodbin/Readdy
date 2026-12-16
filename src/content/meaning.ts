@@ -2,7 +2,7 @@ import type { SavedWord } from '@/db/savedWords';
 import { wordIndexesOfEntry } from '@/reader/saved';
 import { tokenize } from '@/reader/tokenize';
 
-import { lookupSelection, type SentenceGloss } from './glossary';
+import { lookupSelection, type Lookup, type SentenceGloss } from './glossary';
 import { ALL_TEXTS } from './index';
 import type { ReadingText } from './types';
 
@@ -28,39 +28,85 @@ function buildIndex(texts: ReadingText[]): GlossIndex {
 let appIndex: GlossIndex | null = null;
 
 type Entry = Pick<SavedWord, 'sentence' | 'spans' | 'sourceTextId'>;
+type Noted = Entry & Pick<SavedWord, 'note'>;
 
-/**
- * The prepared Turkish meaning of a saved entry: set when it was saved from an
- * in-app text and is exactly one word or one marked unit of its sentence.
- * Anything else has no prepared meaning; the app does not make one up.
- */
-export function preparedMeaning(entry: Entry, texts?: ReadingText[]): string | null {
+/** The prepared explanation of an entry's sentence, if it comes from an in-app text. */
+export function glossOf(entry: Entry, texts?: ReadingText[]): SentenceGloss | null {
   if (!entry.sourceTextId) return null;
   const index = texts ? buildIndex(texts) : (appIndex ??= buildIndex(ALL_TEXTS));
-  const gloss = index.get(entry.sourceTextId)?.get(entry.sentence);
-  if (!gloss) return null;
-  const found = lookupSelection(
-    gloss,
-    wordIndexesOfEntry(entry as SavedWord, tokenize(entry.sentence)),
-  );
-  if (found?.kind === 'word') return found.tr;
-  if (found?.kind === 'unit') return found.unit.tr;
+  return index.get(entry.sourceTextId)?.get(entry.sentence) ?? null;
+}
+
+/** What a saved entry is known to be, for showing and for asking. */
+export interface Explained {
+  /** Dictionary form: "miss", "wake up". */
+  headword: string;
+  /** Meaning of the dictionary form. */
+  meaning: string;
+  /** Meaning in the sentence, when that reads differently ("kaçırdı"). */
+  here: string | null;
+  /** Entries of one category can stand in for each other as wrong answers. */
+  category: string;
+}
+
+/** A unit built on a verb is asked among such units, a noun phrase among noun phrases. */
+function shapeOf(words: number[], gloss: SentenceGloss): string {
+  const kinds = words.map((word) => gloss.words[word].pos);
+  return kinds.includes('verb') ? 'verb' : kinds.includes('noun') ? 'noun' : 'other';
+}
+
+function explain(found: Lookup | null, gloss: SentenceGloss): Explained | null {
+  if (found?.kind === 'word') {
+    const { word } = found;
+    const meaning = word.baseMeaning ?? word.meaning;
+    return {
+      headword: word.lemma ?? word.text,
+      meaning,
+      here: word.meaning !== meaning ? word.meaning : null,
+      category: word.pos,
+    };
+  }
+  if (found?.kind === 'unit') {
+    const { unit } = found;
+    return {
+      headword: unit.base,
+      meaning: unit.meaning,
+      here: null,
+      category: unit.kind === 'grammar' ? 'grammar' : `unit:${shapeOf(unit.words, gloss)}`,
+    };
+  }
   return null;
 }
 
 /**
- * A prepared meaning as it may be shown while the word is still being asked.
- * Bracketed remarks can name the English word ("durdu (stand)"), so they are
- * dropped; a meaning that is nothing but a remark keeps it with the
- * sentence's own words blanked ("(… …: uyandırmak)").
+ * The prepared explanation of a saved entry: set when it was saved from an
+ * in-app text and is exactly one word or one marked unit of its sentence.
+ * Anything else has none; the app does not make one up.
+ */
+export function explainEntry(entry: Entry, texts?: ReadingText[]): Explained | null {
+  const gloss = glossOf(entry, texts);
+  if (!gloss) return null;
+  return explain(
+    lookupSelection(gloss, wordIndexesOfEntry(entry as SavedWord, tokenize(entry.sentence))),
+    gloss,
+  );
+}
+
+export function preparedMeaning(entry: Entry, texts?: ReadingText[]): string | null {
+  return explainEntry(entry, texts)?.meaning ?? null;
+}
+
+/** What the entry means to the user: their own note first, else the prepared meaning. */
+export function meaningOf(entry: Noted): string | null {
+  return entry.note?.trim() ? entry.note : preparedMeaning(entry);
+}
+
+/**
+ * A prepared meaning as it may be shown while the word is still being asked:
+ * a remark that names the sentence's own words ("(wake up: uyandırmak)") has
+ * them blanked.
  */
 export function withoutAnswer(meaning: string, sentence: string): string {
-  const plain = meaning
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/\s+,/g, ',')
-    .trim();
-  if (plain) return plain;
   const words = new Set(
     tokenize(sentence)
       .filter((token) => token.isWord)
@@ -72,13 +118,36 @@ export function withoutAnswer(meaning: string, sentence: string): string {
 }
 
 /** The meaning to ask with: the user's note as it is, else the prepared one made safe. */
-export function quizMeaning(entry: Entry & Pick<SavedWord, 'note'>): string | null {
+export function quizMeaning(entry: Noted): string | null {
   if (entry.note?.trim()) return entry.note;
   const prepared = preparedMeaning(entry);
   return prepared ? withoutAnswer(prepared, entry.sentence) : null;
 }
 
-/** What the entry means to the user: their own note first, else the prepared meaning. */
-export function meaningOf(entry: Entry & Pick<SavedWord, 'note'>): string | null {
-  return entry.note?.trim() ? entry.note : preparedMeaning(entry);
+let appPools: Map<string, string[]> | null = null;
+
+/**
+ * Every prepared meaning of one category in the texts: the stock of wrong
+ * answers, so that a noun is asked among nouns and a phrase among phrases
+ * however few words the user has saved.
+ */
+export function meaningPool(category: string, texts?: ReadingText[]): string[] {
+  if (!texts && appPools) return appPools.get(category) ?? [];
+  const pools = new Map<string, Set<string>>();
+  const add = (found: Lookup | null, gloss: SentenceGloss) => {
+    const explained = explain(found, gloss);
+    if (!explained) return;
+    const pool = pools.get(explained.category) ?? new Set<string>();
+    pool.add(explained.meaning);
+    pools.set(explained.category, pool);
+  };
+  for (const bySentence of buildIndex(texts ?? ALL_TEXTS).values()) {
+    for (const gloss of bySentence.values()) {
+      gloss.words.forEach((_, index) => add(lookupSelection(gloss, [index]), gloss));
+      gloss.units.forEach((unit) => add(lookupSelection(gloss, unit.words), gloss));
+    }
+  }
+  const lists = new Map([...pools].map(([key, pool]) => [key, [...pool]]));
+  if (!texts) appPools = lists;
+  return lists.get(category) ?? [];
 }

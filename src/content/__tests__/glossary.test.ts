@@ -1,24 +1,41 @@
 import { parseDraft, resolveDraft } from '../draft';
-import { lookupSelection, validateGlossary, validateSentenceGloss } from '../glossary';
-import { meaningOf, preparedMeaning, quizMeaning, withoutAnswer } from '../meaning';
-import type { ReadingText } from '../types';
-import { validateText } from '../types';
+import {
+  lookupSelection,
+  mergeGloss,
+  splitGloss,
+  validateAnalysis,
+  validateGlossaryFile,
+  validateMeanings,
+  validateTextAnalysis,
+} from '../glossary';
+import {
+  explainEntry,
+  meaningOf,
+  meaningPool,
+  preparedMeaning,
+  quizMeaning,
+  withoutAnswer,
+} from '../meaning';
+import { validateText, withExplanations, type ReadingText } from '../types';
 
-const SENTENCE = 'In spite of the rain, she gave the plan up.';
+const SENTENCE = 'In spite of the rain, she had given the plan up.';
 const DRAFT = `
 ## 0.0
-In | (in spite of: -e rağmen)
-spite | (in spite of: -e rağmen)
-of | (in spite of: -e rağmen)
-the | (belirli tanımlık)
-rain | yağmur
-she | o
-gave | (gave up: vazgeçti)
-the | (belirli tanımlık)
-plan | plan
-up | (gave up: vazgeçti)
-+ fixed-phrase | in spite of | -e rağmen
-+ phrasal-verb | gave … up | vazgeçmek
+= Yağmura rağmen plandan vazgeçmişti.
+In | function | (in spite of: -e rağmen)
+spite | function | (in spite of: -e rağmen)
+of | function | (in spite of: -e rağmen)
+the | function | (belirli tanımlık)
+rain | noun | yağmur | rain: yağmur
+she | function | o
+had | function | (had given up: vazgeçmişti)
+given | verb | (given up: vazgeçmiş) | give: vermek
+the | function | (belirli tanımlık)
+plan | noun | plan | plan: plan
+up | function | (given up: vazgeçmiş)
++ fixed-phrase | in spite of | in spite of | -e rağmen
++ phrasal-verb | given … up | give up | vazgeçmek
++ grammar | had given | had + past participle | -mişti
 `;
 
 function gloss() {
@@ -30,10 +47,32 @@ function gloss() {
 }
 
 describe('draft format', () => {
-  it('finds the words of a unit, also when they are apart', () => {
-    expect(gloss().units).toEqual([
-      { words: [0, 1, 2], kind: 'fixed-phrase', tr: '-e rağmen' },
-      { words: [6, 9], kind: 'phrasal-verb', tr: 'vazgeçmek' },
+  it('reads the translation, the words and the units, also when their words are apart', () => {
+    const read = gloss();
+    expect(read.translation).toBe('Yağmura rağmen plandan vazgeçmişti.');
+    expect(read.words[7]).toEqual({
+      text: 'given',
+      pos: 'verb',
+      lemma: 'give',
+      meaning: '(given up: vazgeçmiş)',
+      baseMeaning: 'vermek',
+    });
+    expect(read.words[0]).toMatchObject({ pos: 'function', lemma: null, baseMeaning: null });
+    expect(read.units).toEqual([
+      { words: [0, 1, 2], kind: 'fixed-phrase', base: 'in spite of', meaning: '-e rağmen' },
+      { words: [7, 10], kind: 'phrasal-verb', base: 'give up', meaning: 'vazgeçmek' },
+      { words: [6, 7], kind: 'grammar', base: 'had + past participle', meaning: '-mişti' },
+    ]);
+  });
+
+  it('still reads a run written with version 1 of the prompt', () => {
+    const parsed = parseDraft(
+      '## x\nShe | o\nran | koştu\naway | uzağa\n+ phrasal-verb | ran away | kaçmak',
+    );
+    const { gloss: old, problems } = resolveDraft('She ran away.', parsed.sentences.get('x')!);
+    expect(problems).toEqual([]);
+    expect(old.units).toEqual([
+      { words: [1, 2], kind: 'phrasal-verb', base: 'ran away', meaning: 'kaçmak' },
     ]);
   });
 
@@ -42,75 +81,115 @@ describe('draft format', () => {
     expect(parsed.problems).toHaveLength(4);
   });
 
-  it('reports a unit that is not in the sentence, an unknown kind and a wrong word', () => {
+  it('reports what does not fit the sentence', () => {
     const parsed = parseDraft(
-      '## x\nShe | o\nran | koştu\n+ idiom | run away | kaçmak\n+ verb | she ran | koştu',
+      [
+        '## x',
+        'She | function | o',
+        'ran | verp | koştu | run',
+        '+ idiom | run away | run away | kaçmak',
+        '+ verb | she ran | x | koştu',
+        '+ idiom | She | she | o',
+      ].join('\n'),
     );
     const { problems } = resolveDraft('She sang.', parsed.sentences.get('x')!);
     expect(problems).toEqual([
+      'word 1 is "ran" but the sentence has "sang"',
+      'word 1 ("ran") has unknown kind "verp"',
+      'word 1 ("ran") needs "dictionary form: meaning"',
       'unit "run away" is not in the sentence',
       'unit "she ran" is not in the sentence',
-      'word 1 is "ran" but the sentence has "sang"',
+      'unit "She" is a single word',
     ]);
   });
 });
 
-describe('validateSentenceGloss', () => {
-  it('accepts a matching explanation', () => {
-    expect(validateSentenceGloss(SENTENCE, gloss())).toEqual([]);
+describe('stored forms', () => {
+  it('split into analysis and meanings and join again', () => {
+    const { analysis, meanings } = splitGloss(gloss());
+    expect(analysis.words[4]).toEqual(['rain', 'noun', 'rain']);
+    expect(analysis.words[5]).toEqual(['she', 'function']);
+    expect(analysis.units?.[1]).toEqual({ words: [7, 10], kind: 'phrasal-verb', base: 'give up' });
+    expect(meanings.words[7]).toEqual(['(given up: vazgeçmiş)', 'vermek']);
+    expect(meanings.units).toEqual(['-e rağmen', 'vazgeçmek', '-mişti']);
+    expect(validateAnalysis(SENTENCE, analysis)).toEqual([]);
+    expect(validateMeanings(analysis, meanings)).toEqual([]);
+    expect(mergeGloss(analysis, meanings)).toEqual(gloss());
   });
 
-  it('reports a wrong word count, empty meanings and bad units', () => {
-    expect(validateSentenceGloss('Go home.', null)).toEqual(['explanation is missing']);
-    expect(validateSentenceGloss('Go home.', { words: [['Go', 'git']] })).toEqual([
-      'has 1 explained words for 2 words',
+  it('report a bad analysis', () => {
+    expect(validateAnalysis('Go home.', null)).toEqual(['analysis is missing']);
+    expect(validateAnalysis('Go home.', { words: [['Go', 'verb', 'go']] })).toEqual([
+      'has 1 analysed words for 2 words',
     ]);
-    const problems = validateSentenceGloss('Go home now.', {
-      words: [['Go', 'git'], ['home', ' '], 'now'],
+    const problems = validateAnalysis('Go home now.', {
+      words: [['Go', 'verb'], ['home', 'function', 'home'], 'now'],
       units: [
-        { words: [1, 0], kind: 'idiom', tr: 'x' },
-        { words: [0, 1], kind: 'verb', tr: '' },
-        { words: [0, 1], kind: 'idiom', tr: 'eve git' },
-        { words: [0, 5], kind: 'idiom', tr: 'x' },
+        { words: [1, 0], kind: 'idiom', base: 'x' },
+        { words: [0, 1], kind: 'verb', base: '' },
+        { words: [0, 1], kind: 'idiom', base: 'go home' },
+        { words: [0, 5], kind: 'idiom', base: 'x' },
       ],
     });
     expect(problems).toEqual([
-      'word 1 ("home") has no meaning',
-      'word 2 is not a [word, meaning] pair',
+      'word 0 ("Go") needs a dictionary form',
+      'word 1 ("home") must not have a dictionary form',
+      'word 2 is not [word, kind of word, dictionary form]',
       'unit 0 needs two or more ascending word positions',
       'unit 1 has no kind',
-      'unit 1 has no meaning',
+      'unit 1 has no dictionary form',
       'unit 2 repeats an earlier unit',
       'unit 3 needs two or more ascending word positions',
     ]);
   });
 
-  it('checks the shape of a whole glossary', () => {
-    expect(validateGlossary([['Go home.']], [])).toHaveLength(1);
-    expect(validateGlossary([['Go home.']], [[]])).toHaveLength(1);
-    expect(validateGlossary([['Go.']], [[{ words: [['Go', 'git']] }]])).toEqual([]);
+  it('report meanings that do not fit the analysis', () => {
+    const { analysis } = splitGloss(gloss());
+    expect(validateMeanings(analysis, { text: 'x', words: [['a']] })).toEqual([
+      'needs 11 word meanings',
+    ]);
+    const { meanings } = splitGloss(gloss());
+    const broken = {
+      text: ' ',
+      words: meanings.words.map((word, index) => (index === 4 ? ['yağmur'] : word)),
+      units: ['a'],
+    };
+    expect(validateMeanings(analysis, broken)).toEqual([
+      'the sentence has no translation',
+      'word 4 ("rain") needs the meaning of its dictionary form',
+      'needs 3 unit meanings',
+    ]);
   });
 });
 
 describe('lookupSelection', () => {
   it('explains a single word', () => {
-    expect(lookupSelection(gloss(), [4])).toEqual({ kind: 'word', tr: 'yağmur', unit: null });
+    expect(lookupSelection(gloss(), [4])).toMatchObject({
+      kind: 'word',
+      word: { meaning: 'yağmur', lemma: 'rain' },
+      unit: null,
+    });
   });
 
-  it('tells that a single word belongs to a unit', () => {
-    const found = lookupSelection(gloss(), [1]);
-    expect(found).toMatchObject({ kind: 'word', unit: { text: 'In spite of', tr: '-e rağmen' } });
+  it('tells that a single word belongs to a unit, a lexical one before a grammar one', () => {
+    expect(lookupSelection(gloss(), [1])).toMatchObject({
+      kind: 'word',
+      unit: { text: 'In spite of', meaning: '-e rağmen' },
+    });
+    expect(lookupSelection(gloss(), [7])).toMatchObject({ unit: { base: 'give up' } });
+    expect(lookupSelection(gloss(), [6])).toMatchObject({ unit: { kind: 'grammar' } });
   });
 
-  it('recognises a unit, also a split one', () => {
+  it('recognises a unit, also a split one and a grammar one', () => {
     expect(lookupSelection(gloss(), [2, 0, 1])).toMatchObject({
       kind: 'unit',
       unit: { kind: 'fixed-phrase', text: 'In spite of' },
     });
-    expect(lookupSelection(gloss(), [6, 9])).toMatchObject({
+    expect(lookupSelection(gloss(), [7, 10])).toMatchObject({
       kind: 'unit',
-      unit: { text: 'gave … up', tr: 'vazgeçmek' },
+      unit: { text: 'given … up', meaning: 'vazgeçmek' },
     });
+    expect(lookupSelection(gloss(), [6, 7])).toMatchObject({ unit: { text: 'had given' } });
   });
 
   it('offers the whole unit for a part of it', () => {
@@ -124,41 +203,16 @@ describe('lookupSelection', () => {
     expect(lookupSelection(gloss(), [3, 4, 5])).toEqual({
       kind: 'loose',
       pieces: [
-        { text: 'the', tr: '(belirli tanımlık)' },
-        { text: 'rain', tr: 'yağmur' },
-        { text: 'she', tr: 'o' },
+        { text: 'the', meaning: '(belirli tanımlık)' },
+        { text: 'rain', meaning: 'yağmur' },
+        { text: 'she', meaning: 'o' },
       ],
     });
-    expect(lookupSelection(gloss(), [0, 1, 2, 3, 4])).toEqual({
-      kind: 'loose',
-      pieces: [
-        { text: 'In spite of', tr: '-e rağmen' },
-        { text: 'the', tr: '(belirli tanımlık)' },
-        { text: 'rain', tr: 'yağmur' },
-      ],
+    expect(lookupSelection(gloss(), [0, 1, 2, 3, 4])).toMatchObject({
+      pieces: [{ text: 'In spite of', meaning: '-e rağmen' }, { text: 'the' }, { text: 'rain' }],
     });
     // A part of a unit together with a word outside it is not a unit either.
     expect(lookupSelection(gloss(), [2, 3])).toMatchObject({ kind: 'loose' });
-  });
-
-  it('prefers the tighter of two units around a word', () => {
-    const nested = {
-      words: [
-        ['turns', 'a'],
-        ['out', 'b'],
-        ['to', 'c'],
-        ['be', 'd'],
-      ] as [string, string][],
-      units: [
-        { words: [0, 1, 2, 3], kind: 'fixed-phrase' as const, tr: 'wide' },
-        { words: [0, 1], kind: 'phrasal-verb' as const, tr: 'tight' },
-      ],
-    };
-    expect(lookupSelection(nested, [1])).toMatchObject({ unit: { tr: 'tight' } });
-    expect(lookupSelection(nested, [0, 1, 2])).toMatchObject({
-      kind: 'part',
-      unit: { tr: 'wide' },
-    });
   });
 
   it('returns null for nothing or for a position outside the sentence', () => {
@@ -167,68 +221,108 @@ describe('lookupSelection', () => {
   });
 });
 
-describe('prepared meanings of saved entries', () => {
-  const text: ReadingText = {
+describe('a text with explanations', () => {
+  const split = splitGloss(gloss());
+  const title = { words: [['Sample', 'noun', 'sample']] as [string, 'noun', string][] };
+  const file: ReadingText = {
     id: 'sample',
     title: 'Sample',
     level: 'B1',
     status: 'draft',
     paragraphs: [[SENTENCE]],
-    glossary: [[gloss()]],
-    titleGloss: { words: [['Sample', 'örnek']] },
+    analysis: { title, paragraphs: [[split.analysis]] },
   };
+  const meanings = {
+    id: 'sample',
+    language: 'tr',
+    title: { text: 'Örnek', words: [['örnek', 'örnek']] as [string, string][] },
+    paragraphs: [[split.meanings]],
+  };
+  const text = withExplanations(file, meanings);
   const entry = (spans: [number, number][], sourceTextId: string | null = 'sample') => ({
     sentence: SENTENCE,
     spans,
     sourceTextId,
     note: null,
   });
+  const RAIN: [number, number][] = [[16, 20]];
+  const GIVEN_UP: [number, number][] = [
+    [30, 35],
+    [45, 47],
+  ];
 
-  it('accepts a text with a glossary and wants one for a reviewed text', () => {
-    expect(validateText(text)).toEqual([]);
-    expect(validateText({ ...text, status: 'reviewed', glossary: undefined })).toEqual([
-      'a reviewed text needs a glossary',
+  it('is checked against its sentences, and a reviewed text needs an analysis', () => {
+    expect(validateText(file)).toEqual([]);
+    expect(validateText({ ...file, status: 'reviewed', analysis: undefined })).toEqual([
+      'a reviewed text needs an analysis',
     ]);
-    expect(validateText({ ...text, paragraphs: [['Another sentence.']] })).not.toEqual([]);
-    expect(validateText({ ...text, titleGloss: undefined })).toEqual([
-      'title: explanation is missing',
+    expect(validateText({ ...file, paragraphs: [['Another sentence.']] })).not.toEqual([]);
+    expect(validateTextAnalysis('Sample', [[SENTENCE]], { title })).toEqual([
+      'analysis does not have one entry per paragraph',
     ]);
   });
 
-  it('gives the meaning of a word and of a unit', () => {
-    expect(preparedMeaning(entry([[16, 20]]), [text])).toBe('yağmur');
+  it('has its glossary file checked against the analysis', () => {
+    expect(validateGlossaryFile('sample', file.analysis!, meanings)).toEqual([]);
     expect(
-      preparedMeaning(
-        entry([
-          [26, 30],
-          [40, 42],
-        ]),
-        [text],
-      ),
-    ).toBe('vazgeçmek');
+      validateGlossaryFile('other', file.analysis!, { ...meanings, language: '', paragraphs: [] }),
+    ).toEqual([
+      'glossary is for "sample", not "other"',
+      'glossary has no language',
+      'glossary does not have one entry per paragraph',
+    ]);
+  });
+
+  it('is joined with its meanings when loaded', () => {
+    expect(text.glossary?.[0][0]).toEqual(gloss());
+    expect(text.titleGloss?.translation).toBe('Örnek');
+    expect(withExplanations(file, undefined).glossary).toBeUndefined();
+  });
+
+  it('explains a saved word by its dictionary form and a unit as a whole', () => {
+    expect(explainEntry(entry(RAIN), [text])).toEqual({
+      headword: 'rain',
+      meaning: 'yağmur',
+      here: null,
+      category: 'noun',
+    });
+    expect(explainEntry(entry([[30, 35]]), [text])).toEqual({
+      headword: 'give',
+      meaning: 'vermek',
+      here: '(given up: vazgeçmiş)',
+      category: 'verb',
+    });
+    expect(explainEntry(entry(GIVEN_UP), [text])).toMatchObject({
+      headword: 'give up',
+      meaning: 'vazgeçmek',
+      category: 'unit:verb',
+    });
+    expect(explainEntry(entry([[26, 35]]), [text])).toMatchObject({ category: 'grammar' });
   });
 
   it('gives nothing for a part, for loose words or for another source', () => {
     expect(preparedMeaning(entry([[3, 11]]), [text])).toBeNull();
     expect(preparedMeaning(entry([[12, 20]]), [text])).toBeNull();
-    expect(preparedMeaning(entry([[16, 20]], null), [text])).toBeNull();
-    expect(preparedMeaning(entry([[16, 20]], 'other'), [text])).toBeNull();
+    expect(preparedMeaning(entry(RAIN, null), [text])).toBeNull();
+    expect(preparedMeaning(entry(RAIN, 'other'), [text])).toBeNull();
   });
 
   it("puts the user's own note first", () => {
-    expect(meaningOf({ ...entry([[16, 20]], null), note: 'kendi notum' })).toBe('kendi notum');
-    expect(meaningOf({ ...entry([[16, 20]], null), note: '  ' })).toBeNull();
-    expect(quizMeaning({ ...entry([[16, 20]], null), note: 'yağmur (rain)' })).toBe(
-      'yağmur (rain)',
-    );
+    expect(meaningOf({ ...entry(RAIN, null), note: 'kendi notum' })).toBe('kendi notum');
+    expect(meaningOf({ ...entry(RAIN, null), note: '  ' })).toBeNull();
+    expect(quizMeaning({ ...entry(RAIN, null), note: 'yağmur (rain)' })).toBe('yağmur (rain)');
   });
 
   it('does not give the answer away while the word is being asked', () => {
-    expect(withoutAnswer('durdu, ayakta bekledi (stand)', 'She stood there.')).toBe(
-      'durdu, ayakta bekledi',
-    );
-    expect(withoutAnswer('(telefonla) aramak', 'Call me.')).toBe('aramak');
     expect(withoutAnswer('(wake up: uyandırmak)', 'Wake him up.')).toBe('(… …: uyandırmak)');
     expect(withoutAnswer('(belirli tanımlık)', 'The end.')).toBe('(belirli tanımlık)');
+  });
+
+  it('collects the meanings of one category as wrong answers', () => {
+    expect(meaningPool('noun', [text]).sort()).toEqual(['plan', 'yağmur', 'örnek']);
+    expect(meaningPool('unit:verb', [text])).toEqual(['vazgeçmek']);
+    expect(meaningPool('unit:other', [text])).toEqual(['-e rağmen']);
+    expect(meaningPool('grammar', [text])).toEqual(['-mişti']);
+    expect(meaningPool('adverb', [text])).toEqual([]);
   });
 });
