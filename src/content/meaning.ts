@@ -189,3 +189,88 @@ export function examplesOf(entry: Entry, texts?: ReadingText[]): Example[] {
   const index = texts ? buildExamples(texts) : (appExamples ??= buildExamples(ALL_TEXTS));
   return index.get(exampleKey(entry.sourceTextId, explained)) ?? [];
 }
+
+/** One line shown when a word of a sentence is tapped. */
+export interface Peek {
+  /** The word as tapped, or its dictionary form. */
+  word: string;
+  meaning: string;
+  /** Dictionary form and its meaning, when that says more: "miss: kaçırmak". */
+  base: string | null;
+}
+
+/** A meaning that only points at a phrase ("(wake up: uyandırmak)") says nothing on its own. */
+const isPointer = (meaning: string) => /\([^)]*:[^)]*\)/.test(meaning);
+
+type FormIndex = Map<string, Peek[]>;
+let appForms: FormIndex | null = null;
+
+function buildForms(texts: ReadingText[]): FormIndex {
+  const index: FormIndex = new Map();
+  for (const bySentence of buildIndex(texts).values()) {
+    for (const gloss of bySentence.values()) {
+      for (const word of gloss.words) {
+        const meaning = word.baseMeaning ?? word.meaning;
+        if (word.pos === 'name' || isPointer(meaning)) continue;
+        const key = word.text.toLowerCase();
+        const list = index.get(key) ?? [];
+        const headword = word.lemma ?? word.text.toLowerCase();
+        if (!list.some((peek) => peek.word === headword && peek.meaning === meaning)) {
+          list.push({ word: headword, meaning, base: null });
+        }
+        index.set(key, list);
+      }
+    }
+  }
+  return index;
+}
+
+const MAX_FORM_MEANINGS = 3;
+
+/**
+ * What a word form means somewhere in the texts: for a sentence that has no
+ * explanation of its own (a prepared example). These are meanings prepared
+ * for other sentences, so the screen says so; nothing is made up. Empty when
+ * the form occurs in no text.
+ */
+export function peekByForm(text: string, texts?: ReadingText[]): Peek[] {
+  const index = texts ? buildForms(texts) : (appForms ??= buildForms(ALL_TEXTS));
+  return (index.get(text.toLowerCase()) ?? []).slice(0, MAX_FORM_MEANINGS);
+}
+
+/**
+ * What a word of an explained sentence means there.
+ *
+ * While a card is still being asked, `asked` holds the positions of its
+ * words: a word that shares a phrase with them is not explained (null),
+ * because its explanation would be the answer, and the asked words are
+ * blanked in any other explanation.
+ */
+export function peekInGloss(
+  gloss: SentenceGloss,
+  wordIndex: number,
+  asked: number[] | null,
+): Peek | null {
+  const word = gloss.words[wordIndex];
+  if (!word) return null;
+  let meaning = word.meaning;
+  if (asked) {
+    if (asked.includes(wordIndex)) return null;
+    const shared = gloss.units.some(
+      (unit) => unit.words.includes(wordIndex) && unit.words.some((at) => asked.includes(at)),
+    );
+    if (shared) return null;
+    const hidden = new Set(asked.map((at) => gloss.words[at]?.text.toLowerCase()));
+    meaning = tokenize(meaning)
+      .map((token) => (token.isWord && hidden.has(token.text.toLowerCase()) ? '…' : token.text))
+      .join('');
+  }
+  return {
+    word: word.text,
+    meaning,
+    base:
+      word.lemma && word.baseMeaning && word.baseMeaning !== word.meaning
+        ? `${word.lemma}: ${word.baseMeaning}`
+        : null,
+  };
+}

@@ -1,39 +1,68 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
 
-import type { SentenceGloss } from '@/content/glossary';
+import type { Peek } from '@/content/meaning';
 import type { Span } from '@/reader/selection';
 import { tokenize } from '@/reader/tokenize';
+import { BLANK } from '@/review/present';
 
 import { readingFont, spacing, useThemed, type Palette } from './theme';
 
 interface Props {
   sentence: string;
+  /** The saved word or phrase: marked. */
   spans: Span[];
-  gloss: SentenceGloss;
+  /** Parts shown as a blank instead of their words. */
+  blanks?: Span[];
+  /**
+   * What a tapped word means: lines to show, an empty list when nothing is
+   * known, or null when the word must not be explained now.
+   */
+  lookup: (wordIndex: number, text: string) => Peek[] | null;
+  /** The meanings come from other sentences; say so under them. */
+  elsewhere?: boolean;
   style?: StyleProp<TextStyle>;
 }
 
+const within = (start: number, end: number, spans: Span[]) =>
+  spans.find(([from, to]) => start >= from && end <= to);
+
 /**
- * A sentence with the saved word marked, in which every word can be tapped
- * for its meaning. Shown once a card is answered, when the other words of
- * the sentence may be the ones in the way.
+ * A sentence with the saved word marked, in which the other words can be
+ * tapped for their meaning: one of them may be the word in the way.
  */
-export function GlossedSentence({ sentence, spans, gloss, style }: Props) {
+export function GlossedSentence({ sentence, spans, blanks = [], lookup, elsewhere, style }: Props) {
   const { styles } = useThemed(makeStyles);
-  const [peek, setPeek] = useState<number | null>(null);
-  const word = peek === null ? null : gloss.words[peek];
+  const { t } = useTranslation();
+  const [peek, setPeek] = useState<{ at: number; lines: Peek[] } | null>(null);
+  const drawn = new Set<Span>();
   return (
     <>
       <Text style={style}>
         {tokenize(sentence).map((token, index) => {
+          const blank = within(token.start, token.end, blanks);
+          if (blank) {
+            // One blank for the whole part, however many words it hides.
+            if (!token.isWord || drawn.has(blank)) return null;
+            drawn.add(blank);
+            return (
+              <Text key={index} style={styles.highlight}>
+                {BLANK}
+              </Text>
+            );
+          }
           if (!token.isWord) return token.text;
-          const marked = spans.some(([start, end]) => token.start >= start && token.end <= end);
+          const marked = within(token.start, token.end, spans) !== undefined;
           return (
             <Text
               key={index}
-              style={[marked && styles.highlight, peek === token.wordIndex && styles.peeked]}
-              onPress={() => setPeek(peek === token.wordIndex ? null : token.wordIndex)}
+              style={[marked && styles.highlight, peek?.at === token.wordIndex && styles.peeked]}
+              onPress={() => {
+                if (peek?.at === token.wordIndex) return setPeek(null);
+                const lines = lookup(token.wordIndex, token.text);
+                if (lines) setPeek({ at: token.wordIndex, lines });
+              }}
               suppressHighlighting
             >
               {token.text}
@@ -41,14 +70,16 @@ export function GlossedSentence({ sentence, spans, gloss, style }: Props) {
           );
         })}
       </Text>
-      {word && (
-        <Text style={styles.meaning}>
-          <Text style={styles.word}>{word.text}</Text>
-          {`  ${word.meaning}`}
-          {word.lemma && word.baseMeaning !== word.meaning
-            ? `  (${word.lemma}: ${word.baseMeaning})`
-            : ''}
+      {peek?.lines.map((line, index) => (
+        <Text key={index} style={styles.meaning}>
+          <Text style={styles.word}>{line.word}</Text>
+          {`  ${line.meaning}`}
+          {line.base ? `  (${line.base})` : ''}
         </Text>
+      ))}
+      {peek && peek.lines.length === 0 && <Text style={styles.note}>{t('review.peekNone')}</Text>}
+      {peek && peek.lines.length > 0 && elsewhere && (
+        <Text style={styles.note}>{t('review.peekElsewhere')}</Text>
       )}
     </>
   );
@@ -60,4 +91,5 @@ const makeStyles = (colors: Palette) =>
     peeked: { textDecorationLine: 'underline' },
     meaning: { marginTop: spacing.sm, fontSize: 15, color: colors.text },
     word: { fontFamily: readingFont, fontWeight: '700' },
+    note: { marginTop: spacing.xs, fontSize: 13, color: colors.muted },
   });

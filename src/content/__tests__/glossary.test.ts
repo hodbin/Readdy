@@ -12,6 +12,8 @@ import {
   explainEntry,
   meaningOf,
   meaningPool,
+  peekByForm,
+  peekInGloss,
   preparedMeaning,
   quizMeaning,
   withoutAnswer,
@@ -324,5 +326,33 @@ describe('a text with explanations', () => {
     expect(meaningPool('unit:other', [text])).toEqual(['-e rağmen']);
     expect(meaningPool('grammar', [text])).toEqual(['-mişti']);
     expect(meaningPool('adverb', [text])).toEqual([]);
+  });
+
+  it('explains a tapped word of its sentence', () => {
+    expect(peekInGloss(gloss(), 4, null)).toEqual({ word: 'rain', meaning: 'yağmur', base: null });
+    expect(peekInGloss(gloss(), 7, null)).toEqual({
+      word: 'given',
+      meaning: '(given up: vazgeçmiş)',
+      base: 'give: vermek',
+    });
+  });
+
+  it('keeps the answer back while the word is being asked', () => {
+    // "given … up" is asked: its own words and "had", which shares "had given", stay shut.
+    const asked = [7, 10];
+    expect(peekInGloss(gloss(), 7, asked)).toBeNull();
+    expect(peekInGloss(gloss(), 10, asked)).toBeNull();
+    expect(peekInGloss(gloss(), 6, asked)).toBeNull();
+    expect(peekInGloss(gloss(), 4, asked)?.meaning).toBe('yağmur');
+    // "rain" is asked: other words are open.
+    expect(peekInGloss(gloss(), 7, [4])?.meaning).toBe('(given up: vazgeçmiş)');
+  });
+
+  it('finds what a word form means elsewhere in the texts', () => {
+    expect(peekByForm('Rain', [text])).toEqual([{ word: 'rain', meaning: 'yağmur', base: null }]);
+    expect(peekByForm('given', [text])).toEqual([{ word: 'give', meaning: 'vermek', base: null }]);
+    // Only a pointer to its phrase: says nothing on its own.
+    expect(peekByForm('spite', [text])).toEqual([]);
+    expect(peekByForm('umbrella', [text])).toEqual([]);
   });
 });
