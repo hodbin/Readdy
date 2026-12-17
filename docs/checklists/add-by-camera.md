@@ -27,6 +27,14 @@ Bu özellik yeni bir yerel (native) parça içerir; eski APK'da çalışmaz.
 4. İstersen notunu yaz, **Kaydet**'e dokun.
 5. Kelimeler sekmesinde kaydın "kitap adı" ile göründüğünü kontrol et.
 
+## 4. Saklanan sayfa
+
+1. Metinler sekmesini aç, üstte **Sayfalarım**'a dokun: okuttuğun sayfa listede durur.
+2. Sayfaya dokun: metin yeniden açılır, fotoğraf çekmeden başka kelime kaydedebilirsin.
+3. Çöp kutusu sayfayı siler; o sayfadan kaydettiğin kelimeler kalır.
+
+Sayfalar yalnızca telefonda durur, yedek dosyasına girmez.
+
 ## Bana bildirmeni istediklerim
 
 - İlk taramada model indirme ne kadar sürdü, hata verdi mi?

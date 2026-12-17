@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -16,6 +17,7 @@ import { toPageText, type PageText } from '@/capture/pageText';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
+import { addScannedPage, getScannedPage, setScannedPageLabel } from '@/db/scannedPages';
 import { scanPage } from '@/device/pageScan';
 import { buildSelection, findPhrase } from '@/reader/selection';
 import { tokenize } from '@/reader/tokenize';
@@ -33,15 +35,21 @@ type Stage = 'start' | 'working' | 'page';
 /**
  * Adds words from the user's own printed book with the camera: a photo of
  * the page is read on the device, the user taps a word, and the word is saved
- * with its one sentence. Nothing else of the page is kept.
+ * with its one sentence. The recognised text of the page is kept on the
+ * device (never the picture), so it can be opened again from the texts tab:
+ * `?page=<id>` opens such a page.
  */
 export default function CaptureScreen() {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
   const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<{ page?: string }>();
+  const openId = params.page ? Number(params.page) : null;
 
-  const [stage, setStage] = useState<Stage>('start');
+  const [stage, setStage] = useState<Stage>(openId === null ? 'start' : 'working');
+  /** The row this page is kept in; null when it could not be stored. */
+  const [pageId, setPageId] = useState<number | null>(null);
   const [page, setPage] = useState<PageText>([]);
   const [problem, setProblem] = useState<string | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -70,6 +78,26 @@ export default function CaptureScreen() {
     };
   }, [db]);
 
+  useEffect(() => {
+    if (openId === null) return;
+    let cancelled = false;
+    getScannedPage(db, openId)
+      .then((stored) => {
+        if (cancelled) return;
+        if (!stored) return setStage('start');
+        setPage(stored.page);
+        setPageId(stored.id);
+        setSource(stored.label);
+        setStage('page');
+      })
+      .catch(() => {
+        if (!cancelled) setStage('start');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [db, openId]);
+
   const suggestions = useMemo(
     () => (sourceFocused ? suggestSources(source, usedLabels) : []),
     [sourceFocused, source, usedLabels],
@@ -89,6 +117,8 @@ export default function CaptureScreen() {
       const text = toPageText(result.blocks);
       if (text.length > 0) {
         setPage(text);
+        // Keeping the page is an extra: words can be saved without it.
+        setPageId(await addScannedPage(db, text, source).catch(() => null));
         setPicked(null);
         setLastSaved(null);
         setSavedCount(0);
@@ -100,6 +130,10 @@ export default function CaptureScreen() {
       setProblem(t(result.kind === 'denied' ? 'capture.denied' : 'capture.failed'));
     }
     setStage(page.length > 0 ? 'page' : 'start');
+  };
+
+  const renamePage = (label: string) => {
+    if (pageId !== null) void setScannedPageLabel(db, pageId, label).catch(() => undefined);
   };
 
   const onWord = (paragraph: number, at: number, word: number) => {
@@ -187,7 +221,10 @@ export default function CaptureScreen() {
           onChangeText={setSource}
           onFocus={() => setSourceFocused(true)}
           // Hide a moment later, so a tap on a suggestion still lands on it.
-          onBlur={() => setTimeout(() => setSourceFocused(false), 150)}
+          onBlur={() => {
+            setTimeout(() => setSourceFocused(false), 150);
+            renamePage(source);
+          }}
           placeholderTextColor={colors.muted}
         />
         {suggestions.length > 0 && (
@@ -199,6 +236,7 @@ export default function CaptureScreen() {
                 onPress={() => {
                   setSource(name);
                   setSourceFocused(false);
+                  renamePage(name);
                 }}
               >
                 <Text style={styles.suggestionText}>{name}</Text>
@@ -206,7 +244,10 @@ export default function CaptureScreen() {
             ))}
           </View>
         )}
-        <Text style={styles.help}>{t('capture.tapHint')}</Text>
+        <Text style={styles.help}>
+          {t('capture.tapHint')}
+          {pageId !== null && ` ${t('capture.kept')}`}
+        </Text>
         {problem && <Text style={styles.error}>{problem}</Text>}
 
         {page.map((paragraph, p) => (

@@ -80,6 +80,20 @@ export const MIGRATIONS: Migration[] = [
       ALTER TABLE review_cards ADD COLUMN suspended INTEGER NOT NULL DEFAULT 0;
     `,
   },
+  {
+    // Pages of the user's own book read by the camera; content is the JSON
+    // list of paragraphs, each a list of sentences.
+    version: 5,
+    sql: `
+      CREATE TABLE scanned_pages (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        label      TEXT NOT NULL DEFAULT '',
+        content    TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+      CREATE INDEX idx_scanned_pages_created_at ON scanned_pages (created_at);
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

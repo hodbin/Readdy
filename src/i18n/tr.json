@@ -12,7 +12,17 @@
     "read": "✓ Okundu",
     "draft": "Taslak",
     "empty": "Henüz okunacak metin yok.",
-    "notFound": "Metin bulunamadı."
+    "notFound": "Metin bulunamadı.",
+    "tabTexts": "Metinler",
+    "tabPages": "Sayfalarım",
+    "pagesEmpty": "Kamerayla okuttuğun kitap sayfaları burada durur. Sayfalar yalnızca bu telefonda saklanır; yedek dosyasına girmez.",
+    "addPage": "Kamerayla sayfa ekle",
+    "pageNoLabel": "Kitap adı yok",
+    "deletePage": "Sayfayı sil",
+    "deletePageTitle": "Sayfa silinsin mi?",
+    "deletePageMessage": "Sayfanın metni silinir; bu sayfadan kaydettiğin kelimeler kalır.",
+    "delete": "Sil",
+    "cancel": "Vazgeç"
   },
   "reader": {
     "save": "Kaydet",
@@ -150,7 +160,7 @@
   },
   "capture": {
     "title": "Kamerayla ekle",
-    "intro": "Kitabındaki sayfanın fotoğrafını çek ve ilgili paragrafı kırp. Metin telefonda okunur; fotoğraf hiçbir yere gönderilmez ve hemen silinir. Yalnızca seçtiğin kelime ve cümlesi kaydedilir.",
+    "intro": "Kitabındaki sayfanın fotoğrafını çek ve ilgili paragrafı kırp. Metin telefonda okunur; fotoğraf hiçbir yere gönderilmez ve hemen silinir. Okunan metin yalnızca bu telefonda, Metinler sekmesindeki \"Sayfalarım\" bölümünde saklanır.",
     "takePhoto": "Fotoğraf çek",
     "choosePhoto": "Galeriden seç",
     "another": "Başka fotoğraf",
@@ -160,6 +170,7 @@
     "empty": "Fotoğrafta metin bulunamadı. Daha yakından, düz ve aydınlık bir fotoğraf dene.",
     "tapHint": "Kaydetmek istediğin kelimeye dokun. Öbek için aynı cümlede birden çok kelimeye dokunabilirsin.",
     "source": "Kitap adı (isteğe bağlı)",
+    "kept": "Bu sayfa Metinler sekmesinde, Sayfalarım bölümünde duruyor.",
     "sentence": "Cümle (yanlış okunan yeri düzeltebilirsin)",
     "note": "Notun (isteğe bağlı)",
     "save": "Kaydet",

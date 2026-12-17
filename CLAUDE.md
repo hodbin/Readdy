@@ -189,8 +189,13 @@ docs/checklists/ step-by-step lists for first-time tasks
 - `toPageText` (`src/capture/pageText.ts`) joins the recognised lines, mends
   words hyphenated over a line break and splits sentences. The user taps one
   or more words of one sentence and may correct the sentence before saving;
-  only the word, that sentence and the book name are stored
-  (`sourceType: 'camera'`), never the page.
+  the entry holds the word, that sentence and the book name
+  (`sourceType: 'camera'`).
+- The recognised text of a page is kept too (asked by the owner 2026-12-17):
+  table `scanned_pages` (`src/db/scannedPages.ts`), listed under "Sayfalarım"
+  in the texts tab and reopened with `/capture?page=<id>`. It stays on the
+  device: never the picture, and the pages are not in the backup file or any
+  export. Deleting a page keeps the words saved from it.
 
 ### Look and feel
 
@@ -337,7 +342,8 @@ Never add a paid service without asking.
 
 - **Copyright:** text from publishers' graded readers never enters the app or
   the repository. In-app texts are original. From their own book the user adds
-  only a word and a one-sentence context. Show the owner the licence before
+  only a word and a one-sentence context; a scanned page of it is kept only
+  on their own device and is never exported, shared or sent anywhere. Show the owner the licence before
   adding any word list or dictionary data. Evaluation-set sentences are
   original too.
 - **Secrets:** no API key in the app bundle or the repository. In release,
