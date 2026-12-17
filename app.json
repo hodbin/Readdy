@@ -2,7 +2,7 @@
   "expo": {
     "name": "Readdy",
     "slug": "hasan-cengiz",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -21,7 +21,15 @@
       "expo-sqlite",
       "expo-localization",
       "expo-sharing",
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Kitap sayfasındaki kelimeleri eklemek için kamerayı kullanır. Fotoğraf cihazdan çıkmaz.",
+          "photosPermission": "Kitap sayfasının fotoğrafını seçmek için kullanılır. Fotoğraf cihazdan çıkmaz.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "readdy",
     "runtimeVersion": {
