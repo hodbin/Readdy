@@ -634,14 +634,66 @@
           "spans": [
             [7, 12],
             [26, 30]
-          ]
+          ],
+          "analysis": {
+            "words": [
+              ["Let", "verb", "let"],
+              ["me", "function"],
+              ["write", "verb", "write"],
+              ["your", "function"],
+              ["address", "noun", "address"],
+              ["down", "function"],
+              ["before", "function"],
+              ["I", "function"],
+              ["forget", "verb", "forget"],
+              ["it", "function"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "let me + verb"
+              },
+              {
+                "words": [2, 5],
+                "kind": "phrasal-verb",
+                "base": "write down"
+              }
+            ]
+          }
         },
         {
           "text": "She wrote the recipe down while her aunt was talking.",
           "spans": [
             [4, 9],
             [21, 25]
-          ]
+          ],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["wrote", "verb", "write"],
+              ["the", "function"],
+              ["recipe", "noun", "recipe"],
+              ["down", "function"],
+              ["while", "function"],
+              ["her", "function"],
+              ["aunt", "noun", "aunt"],
+              ["was", "function"],
+              ["talking", "verb", "talk"]
+            ],
+            "units": [
+              {
+                "words": [1, 4],
+                "kind": "phrasal-verb",
+                "base": "write down"
+              },
+              {
+                "words": [8, 9],
+                "kind": "grammar",
+                "base": "was + -ing"
+              }
+            ]
+          }
         }
       ]
     },
@@ -651,11 +703,71 @@
       "sentences": [
         {
           "text": "I feel sure that he will pass the exam this time.",
-          "spans": [[2, 11]]
+          "spans": [[2, 11]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["feel", "verb", "feel"],
+              ["sure", "adjective", "sure"],
+              ["that", "function"],
+              ["he", "function"],
+              ["will", "function"],
+              ["pass", "verb", "pass"],
+              ["the", "function"],
+              ["exam", "noun", "exam"],
+              ["this", "function"],
+              ["time", "noun", "time"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "collocation",
+                "base": "feel sure"
+              },
+              {
+                "words": [5, 6],
+                "kind": "grammar",
+                "base": "will + verb"
+              },
+              {
+                "words": [6, 7, 8],
+                "kind": "collocation",
+                "base": "pass an exam"
+              },
+              {
+                "words": [9, 10],
+                "kind": "fixed-phrase",
+                "base": "this time"
+              }
+            ]
+          }
         },
         {
           "text": "She did not feel sure that the shop was open on Sundays.",
-          "spans": [[12, 21]]
+          "spans": [[12, 21]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["did", "function"],
+              ["not", "function"],
+              ["feel", "verb", "feel"],
+              ["sure", "adjective", "sure"],
+              ["that", "function"],
+              ["the", "function"],
+              ["shop", "noun", "shop"],
+              ["was", "function"],
+              ["open", "adjective", "open"],
+              ["on", "function"],
+              ["Sundays", "noun", "Sunday"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "collocation",
+                "base": "feel sure"
+              }
+            ]
+          }
         }
       ]
     },
@@ -665,11 +777,63 @@
       "sentences": [
         {
           "text": "That big cloud looks like a dog with long ears.",
-          "spans": [[15, 25]]
+          "spans": [[15, 25]],
+          "analysis": {
+            "words": [
+              ["That", "function"],
+              ["big", "adjective", "big"],
+              ["cloud", "noun", "cloud"],
+              ["looks", "verb", "look"],
+              ["like", "function"],
+              ["a", "function"],
+              ["dog", "noun", "dog"],
+              ["with", "function"],
+              ["long", "adjective", "long"],
+              ["ears", "noun", "ear"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "phrasal-verb",
+                "base": "look like"
+              }
+            ]
+          }
         },
         {
           "text": "It looks like rain, so take your umbrella with you.",
-          "spans": [[3, 13]]
+          "spans": [[3, 13]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["looks", "verb", "look"],
+              ["like", "function"],
+              ["rain", "noun", "rain"],
+              ["so", "function"],
+              ["take", "verb", "take"],
+              ["your", "function"],
+              ["umbrella", "noun", "umbrella"],
+              ["with", "function"],
+              ["you", "function"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "look like"
+              },
+              {
+                "words": [0, 1, 2, 3],
+                "kind": "fixed-phrase",
+                "base": "it looks like rain"
+              },
+              {
+                "words": [5, 8, 9],
+                "kind": "collocation",
+                "base": "take something with you"
+              }
+            ]
+          }
         }
       ]
     },
@@ -679,11 +843,67 @@
       "sentences": [
         {
           "text": "My mother told me never to talk to strangers in the street.",
-          "spans": [[35, 44]]
+          "spans": [[35, 44]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["mother", "noun", "mother"],
+              ["told", "verb", "tell"],
+              ["me", "function"],
+              ["never", "adverb", "never"],
+              ["to", "function"],
+              ["talk", "verb", "talk"],
+              ["to", "function"],
+              ["strangers", "noun", "stranger"],
+              ["in", "function"],
+              ["the", "function"],
+              ["street", "noun", "street"]
+            ],
+            "units": [
+              {
+                "words": [2, 3, 4, 5, 6],
+                "kind": "grammar",
+                "base": "tell someone (not) to + verb"
+              },
+              {
+                "words": [6, 7],
+                "kind": "phrasal-verb",
+                "base": "talk to"
+              }
+            ]
+          }
         },
         {
           "text": "He felt like a stranger in the village where he grew up.",
-          "spans": [[15, 23]]
+          "spans": [[15, 23]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["felt", "verb", "feel"],
+              ["like", "function"],
+              ["a", "function"],
+              ["stranger", "noun", "stranger"],
+              ["in", "function"],
+              ["the", "function"],
+              ["village", "noun", "village"],
+              ["where", "function"],
+              ["he", "function"],
+              ["grew", "verb", "grow"],
+              ["up", "function"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "feel like"
+              },
+              {
+                "words": [10, 11],
+                "kind": "phrasal-verb",
+                "base": "grow up"
+              }
+            ]
+          }
         }
       ]
     },
@@ -693,11 +913,64 @@
       "sentences": [
         {
           "text": "Something strange happened to me on the way home yesterday.",
-          "spans": [[18, 29]]
+          "spans": [[18, 29]],
+          "analysis": {
+            "words": [
+              ["Something", "function"],
+              ["strange", "adjective", "strange"],
+              ["happened", "verb", "happen"],
+              ["to", "function"],
+              ["me", "function"],
+              ["on", "function"],
+              ["the", "function"],
+              ["way", "noun", "way"],
+              ["home", "adverb", "home"],
+              ["yesterday", "adverb", "yesterday"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "happen to"
+              },
+              {
+                "words": [5, 6, 7, 8],
+                "kind": "fixed-phrase",
+                "base": "on the way home"
+              }
+            ]
+          }
         },
         {
           "text": "I wonder what happened to our old neighbour; he moved away.",
-          "spans": [[14, 25]]
+          "spans": [[14, 25]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["wonder", "verb", "wonder"],
+              ["what", "function"],
+              ["happened", "verb", "happen"],
+              ["to", "function"],
+              ["our", "function"],
+              ["old", "adjective", "old"],
+              ["neighbour", "noun", "neighbour"],
+              ["he", "function"],
+              ["moved", "verb", "move"],
+              ["away", "function"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "phrasal-verb",
+                "base": "happen to"
+              },
+              {
+                "words": [9, 10],
+                "kind": "phrasal-verb",
+                "base": "move away"
+              }
+            ]
+          }
         }
       ]
     },
@@ -707,11 +980,69 @@
       "sentences": [
         {
           "text": "Do not worry, accidents like this happen all the time.",
-          "spans": [[34, 40]]
+          "spans": [[34, 40]],
+          "analysis": {
+            "words": [
+              ["Do", "function"],
+              ["not", "function"],
+              ["worry", "verb", "worry"],
+              ["accidents", "noun", "accident"],
+              ["like", "function"],
+              ["this", "function"],
+              ["happen", "verb", "happen"],
+              ["all", "function"],
+              ["the", "function"],
+              ["time", "noun", "time"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2],
+                "kind": "fixed-phrase",
+                "base": "do not worry"
+              },
+              {
+                "words": [4, 5],
+                "kind": "fixed-phrase",
+                "base": "like this"
+              },
+              {
+                "words": [7, 8, 9],
+                "kind": "fixed-phrase",
+                "base": "all the time"
+              }
+            ]
+          }
         },
         {
           "text": "What happened to your arm? Did you fall off your bike?",
-          "spans": [[5, 13]]
+          "spans": [[5, 13]],
+          "analysis": {
+            "words": [
+              ["What", "function"],
+              ["happened", "verb", "happen"],
+              ["to", "function"],
+              ["your", "function"],
+              ["arm", "noun", "arm"],
+              ["Did", "function"],
+              ["you", "function"],
+              ["fall", "verb", "fall"],
+              ["off", "function"],
+              ["your", "function"],
+              ["bike", "noun", "bike"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "happen to"
+              },
+              {
+                "words": [7, 8],
+                "kind": "phrasal-verb",
+                "base": "fall off"
+              }
+            ]
+          }
         }
       ]
     },
@@ -721,11 +1052,62 @@
       "sentences": [
         {
           "text": "My grandfather has a very good memory for names and faces.",
-          "spans": [[31, 37]]
+          "spans": [[31, 37]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["grandfather", "noun", "grandfather"],
+              ["has", "verb", "have"],
+              ["a", "function"],
+              ["very", "adverb", "very"],
+              ["good", "adjective", "good"],
+              ["memory", "noun", "memory"],
+              ["for", "function"],
+              ["names", "noun", "name"],
+              ["and", "function"],
+              ["faces", "noun", "face"]
+            ],
+            "units": [
+              {
+                "words": [2, 5, 6, 7],
+                "kind": "collocation",
+                "base": "have a good memory for"
+              }
+            ]
+          }
         },
         {
           "text": "I cannot take more photos because the memory of my phone is full.",
-          "spans": [[38, 44]]
+          "spans": [[38, 44]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["cannot", "function"],
+              ["take", "verb", "take"],
+              ["more", "function"],
+              ["photos", "noun", "photo"],
+              ["because", "function"],
+              ["the", "function"],
+              ["memory", "noun", "memory"],
+              ["of", "function"],
+              ["my", "function"],
+              ["phone", "noun", "phone"],
+              ["is", "function"],
+              ["full", "adjective", "full"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "grammar",
+                "base": "cannot + verb"
+              },
+              {
+                "words": [2, 4],
+                "kind": "collocation",
+                "base": "take a photo"
+              }
+            ]
+          }
         }
       ]
     },
@@ -735,11 +1117,82 @@
       "sentences": [
         {
           "text": "The smoke alarm did its job and woke everyone up in time.",
-          "spans": [[16, 27]]
+          "spans": [[16, 27]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["smoke", "noun", "smoke"],
+              ["alarm", "noun", "alarm"],
+              ["did", "verb", "do"],
+              ["its", "function"],
+              ["job", "noun", "job"],
+              ["and", "function"],
+              ["woke", "verb", "wake"],
+              ["everyone", "function"],
+              ["up", "function"],
+              ["in", "function"],
+              ["time", "noun", "time"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "collocation",
+                "base": "smoke alarm"
+              },
+              {
+                "words": [3, 4, 5],
+                "kind": "collocation",
+                "base": "do one's job"
+              },
+              {
+                "words": [7, 9],
+                "kind": "phrasal-verb",
+                "base": "wake up"
+              },
+              {
+                "words": [10, 11],
+                "kind": "fixed-phrase",
+                "base": "in time"
+              }
+            ]
+          }
         },
         {
           "text": "Do not shout at the referee; he is just doing his job.",
-          "spans": [[40, 53]]
+          "spans": [[40, 53]],
+          "analysis": {
+            "words": [
+              ["Do", "function"],
+              ["not", "function"],
+              ["shout", "verb", "shout"],
+              ["at", "function"],
+              ["the", "function"],
+              ["referee", "noun", "referee"],
+              ["he", "function"],
+              ["is", "function"],
+              ["just", "adverb", "just"],
+              ["doing", "verb", "do"],
+              ["his", "function"],
+              ["job", "noun", "job"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "shout at"
+              },
+              {
+                "words": [7, 9],
+                "kind": "grammar",
+                "base": "is + -ing"
+              },
+              {
+                "words": [9, 10, 11],
+                "kind": "collocation",
+                "base": "do one's job"
+              }
+            ]
+          }
         }
       ]
     },
@@ -749,11 +1202,49 @@
       "sentences": [
         {
           "text": "A child's brain grows very fast in the first years of life.",
-          "spans": [[10, 15]]
+          "spans": [[10, 15]],
+          "analysis": {
+            "words": [
+              ["A", "function"],
+              ["child's", "noun", "child"],
+              ["brain", "noun", "brain"],
+              ["grows", "verb", "grow"],
+              ["very", "adverb", "very"],
+              ["fast", "adverb", "fast"],
+              ["in", "function"],
+              ["the", "function"],
+              ["first", "adjective", "first"],
+              ["years", "noun", "year"],
+              ["of", "function"],
+              ["life", "noun", "life"]
+            ]
+          }
         },
         {
           "text": "He used his brain and solved the puzzle in one minute.",
-          "spans": [[12, 17]]
+          "spans": [[12, 17]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["used", "verb", "use"],
+              ["his", "function"],
+              ["brain", "noun", "brain"],
+              ["and", "function"],
+              ["solved", "verb", "solve"],
+              ["the", "function"],
+              ["puzzle", "noun", "puzzle"],
+              ["in", "function"],
+              ["one", "number"],
+              ["minute", "noun", "minute"]
+            ],
+            "units": [
+              {
+                "words": [1, 2, 3],
+                "kind": "collocation",
+                "base": "use one's brain"
+              }
+            ]
+          }
         }
       ]
     },
@@ -763,11 +1254,64 @@
       "sentences": [
         {
           "text": "Whose job is it to take out the rubbish today?",
-          "spans": [[6, 9]]
+          "spans": [[6, 9]],
+          "analysis": {
+            "words": [
+              ["Whose", "function"],
+              ["job", "noun", "job"],
+              ["is", "function"],
+              ["it", "function"],
+              ["to", "function"],
+              ["take", "verb", "take"],
+              ["out", "function"],
+              ["the", "function"],
+              ["rubbish", "noun", "rubbish"],
+              ["today", "adverb", "today"]
+            ],
+            "units": [
+              {
+                "words": [1, 2, 3, 4],
+                "kind": "grammar",
+                "base": "it is someone's job to + verb"
+              },
+              {
+                "words": [5, 6],
+                "kind": "phrasal-verb",
+                "base": "take out"
+              },
+              {
+                "words": [5, 6, 7, 8],
+                "kind": "collocation",
+                "base": "take out the rubbish"
+              }
+            ]
+          }
         },
         {
           "text": "It is my job to lock all the doors every night.",
-          "spans": [[9, 12]]
+          "spans": [[9, 12]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["is", "function"],
+              ["my", "function"],
+              ["job", "noun", "job"],
+              ["to", "function"],
+              ["lock", "verb", "lock"],
+              ["all", "function"],
+              ["the", "function"],
+              ["doors", "noun", "door"],
+              ["every", "function"],
+              ["night", "noun", "night"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2, 3, 4],
+                "kind": "grammar",
+                "base": "it is someone's job to + verb"
+              }
+            ]
+          }
         }
       ]
     },
@@ -777,11 +1321,71 @@
       "sentences": [
         {
           "text": "She spent a huge amount of money on her wedding last year.",
-          "spans": [[10, 26]]
+          "spans": [[10, 26]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["spent", "verb", "spend"],
+              ["a", "function"],
+              ["huge", "adjective", "huge"],
+              ["amount", "noun", "amount"],
+              ["of", "function"],
+              ["money", "noun", "money"],
+              ["on", "function"],
+              ["her", "function"],
+              ["wedding", "noun", "wedding"],
+              ["last", "adjective", "last"],
+              ["year", "noun", "year"]
+            ],
+            "units": [
+              {
+                "words": [1, 7],
+                "kind": "phrasal-verb",
+                "base": "spend on"
+              },
+              {
+                "words": [2, 3, 4, 5],
+                "kind": "fixed-phrase",
+                "base": "a huge amount of"
+              },
+              {
+                "words": [10, 11],
+                "kind": "fixed-phrase",
+                "base": "last year"
+              }
+            ]
+          }
         },
         {
           "text": "There is a huge amount of work to finish before Friday.",
-          "spans": [[9, 25]]
+          "spans": [[9, 25]],
+          "analysis": {
+            "words": [
+              ["There", "function"],
+              ["is", "function"],
+              ["a", "function"],
+              ["huge", "adjective", "huge"],
+              ["amount", "noun", "amount"],
+              ["of", "function"],
+              ["work", "noun", "work"],
+              ["to", "function"],
+              ["finish", "verb", "finish"],
+              ["before", "function"],
+              ["Friday", "name"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "there is"
+              },
+              {
+                "words": [2, 3, 4, 5],
+                "kind": "fixed-phrase",
+                "base": "a huge amount of"
+              }
+            ]
+          }
         }
       ]
     },
@@ -791,11 +1395,37 @@
       "sentences": [
         {
           "text": "She receives about fifty emails every morning before breakfast.",
-          "spans": [[4, 12]]
+          "spans": [[4, 12]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["receives", "verb", "receive"],
+              ["about", "adverb", "about"],
+              ["fifty", "number"],
+              ["emails", "noun", "email"],
+              ["every", "function"],
+              ["morning", "noun", "morning"],
+              ["before", "function"],
+              ["breakfast", "noun", "breakfast"]
+            ]
+          }
         },
         {
           "text": "He received a long letter from the bank yesterday.",
-          "spans": [[3, 11]]
+          "spans": [[3, 11]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["received", "verb", "receive"],
+              ["a", "function"],
+              ["long", "adjective", "long"],
+              ["letter", "noun", "letter"],
+              ["from", "function"],
+              ["the", "function"],
+              ["bank", "noun", "bank"],
+              ["yesterday", "adverb", "yesterday"]
+            ]
+          }
         }
       ]
     },
@@ -805,11 +1435,46 @@
       "sentences": [
         {
           "text": "They live in a huge house with twelve bedrooms.",
-          "spans": [[15, 19]]
+          "spans": [[15, 19]],
+          "analysis": {
+            "words": [
+              ["They", "function"],
+              ["live", "verb", "live"],
+              ["in", "function"],
+              ["a", "function"],
+              ["huge", "adjective", "huge"],
+              ["house", "noun", "house"],
+              ["with", "function"],
+              ["twelve", "number"],
+              ["bedrooms", "noun", "bedroom"]
+            ]
+          }
         },
         {
           "text": "A huge wave hit the small boat and everyone got wet.",
-          "spans": [[2, 6]]
+          "spans": [[2, 6]],
+          "analysis": {
+            "words": [
+              ["A", "function"],
+              ["huge", "adjective", "huge"],
+              ["wave", "noun", "wave"],
+              ["hit", "verb", "hit"],
+              ["the", "function"],
+              ["small", "adjective", "small"],
+              ["boat", "noun", "boat"],
+              ["and", "function"],
+              ["everyone", "function"],
+              ["got", "verb", "get"],
+              ["wet", "adjective", "wet"]
+            ],
+            "units": [
+              {
+                "words": [9, 10],
+                "kind": "collocation",
+                "base": "get wet"
+              }
+            ]
+          }
         }
       ]
     },
@@ -819,11 +1484,46 @@
       "sentences": [
         {
           "text": "Please add a small amount of salt to the soup.",
-          "spans": [[19, 25]]
+          "spans": [[19, 25]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["add", "verb", "add"],
+              ["a", "function"],
+              ["small", "adjective", "small"],
+              ["amount", "noun", "amount"],
+              ["of", "function"],
+              ["salt", "noun", "salt"],
+              ["to", "function"],
+              ["the", "function"],
+              ["soup", "noun", "soup"]
+            ],
+            "units": [
+              {
+                "words": [2, 3, 4, 5],
+                "kind": "fixed-phrase",
+                "base": "a small amount of"
+              }
+            ]
+          }
         },
         {
           "text": "The amount of rain this month was a big surprise.",
-          "spans": [[4, 10]]
+          "spans": [[4, 10]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["amount", "noun", "amount"],
+              ["of", "function"],
+              ["rain", "noun", "rain"],
+              ["this", "function"],
+              ["month", "noun", "month"],
+              ["was", "function"],
+              ["a", "function"],
+              ["big", "adjective", "big"],
+              ["surprise", "noun", "surprise"]
+            ]
+          }
         }
       ]
     },
@@ -833,11 +1533,54 @@
       "sentences": [
         {
           "text": "We passed a small bakery on our way to school.",
-          "spans": [[3, 9]]
+          "spans": [[3, 9]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["passed", "verb", "pass"],
+              ["a", "function"],
+              ["small", "adjective", "small"],
+              ["bakery", "noun", "bakery"],
+              ["on", "function"],
+              ["our", "function"],
+              ["way", "noun", "way"],
+              ["to", "function"],
+              ["school", "noun", "school"]
+            ],
+            "units": [
+              {
+                "words": [5, 6, 7, 8],
+                "kind": "fixed-phrase",
+                "base": "on one's way to"
+              }
+            ]
+          }
         },
         {
           "text": "She passed me in the street but did not say hello.",
-          "spans": [[4, 10]]
+          "spans": [[4, 10]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["passed", "verb", "pass"],
+              ["me", "function"],
+              ["in", "function"],
+              ["the", "function"],
+              ["street", "noun", "street"],
+              ["but", "function"],
+              ["did", "function"],
+              ["not", "function"],
+              ["say", "verb", "say"],
+              ["hello", "noun", "hello"]
+            ],
+            "units": [
+              {
+                "words": [9, 10],
+                "kind": "collocation",
+                "base": "say hello"
+              }
+            ]
+          }
         }
       ]
     },
@@ -847,11 +1590,68 @@
       "sentences": [
         {
           "text": "Old food should be thrown away before it goes bad.",
-          "spans": [[19, 30]]
+          "spans": [[19, 30]],
+          "analysis": {
+            "words": [
+              ["Old", "adjective", "old"],
+              ["food", "noun", "food"],
+              ["should", "function"],
+              ["be", "function"],
+              ["thrown", "verb", "throw"],
+              ["away", "function"],
+              ["before", "function"],
+              ["it", "function"],
+              ["goes", "verb", "go"],
+              ["bad", "adjective", "bad"]
+            ],
+            "units": [
+              {
+                "words": [2, 3, 4],
+                "kind": "grammar",
+                "base": "should be + past participle"
+              },
+              {
+                "words": [4, 5],
+                "kind": "phrasal-verb",
+                "base": "throw away"
+              },
+              {
+                "words": [8, 9],
+                "kind": "collocation",
+                "base": "go bad"
+              }
+            ]
+          }
         },
         {
           "text": "Why was this box thrown away? It was still useful.",
-          "spans": [[17, 28]]
+          "spans": [[17, 28]],
+          "analysis": {
+            "words": [
+              ["Why", "function"],
+              ["was", "function"],
+              ["this", "function"],
+              ["box", "noun", "box"],
+              ["thrown", "verb", "throw"],
+              ["away", "function"],
+              ["It", "function"],
+              ["was", "function"],
+              ["still", "adverb", "still"],
+              ["useful", "adjective", "useful"]
+            ],
+            "units": [
+              {
+                "words": [1, 4],
+                "kind": "grammar",
+                "base": "was + past participle"
+              },
+              {
+                "words": [4, 5],
+                "kind": "phrasal-verb",
+                "base": "throw away"
+              }
+            ]
+          }
         }
       ]
     },
@@ -861,11 +1661,53 @@
       "sentences": [
         {
           "text": "She is one of my oldest friends from school.",
-          "spans": [[7, 13]]
+          "spans": [[7, 13]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["is", "function"],
+              ["one", "number"],
+              ["of", "function"],
+              ["my", "function"],
+              ["oldest", "adjective", "old"],
+              ["friends", "noun", "friend"],
+              ["from", "function"],
+              ["school", "noun", "school"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "one of"
+              }
+            ]
+          }
         },
         {
           "text": "I only ate one of the three cakes on the table.",
-          "spans": [[11, 17]]
+          "spans": [[11, 17]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["only", "adverb", "only"],
+              ["ate", "verb", "eat"],
+              ["one", "number"],
+              ["of", "function"],
+              ["the", "function"],
+              ["three", "number"],
+              ["cakes", "noun", "cake"],
+              ["on", "function"],
+              ["the", "function"],
+              ["table", "noun", "table"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "fixed-phrase",
+                "base": "one of"
+              }
+            ]
+          }
         }
       ]
     },
@@ -875,11 +1717,69 @@
       "sentences": [
         {
           "text": "You never know who you will meet on a long train journey.",
-          "spans": [[28, 32]]
+          "spans": [[28, 32]],
+          "analysis": {
+            "words": [
+              ["You", "function"],
+              ["never", "adverb", "never"],
+              ["know", "verb", "know"],
+              ["who", "function"],
+              ["you", "function"],
+              ["will", "function"],
+              ["meet", "verb", "meet"],
+              ["on", "function"],
+              ["a", "function"],
+              ["long", "adjective", "long"],
+              ["train", "noun", "train"],
+              ["journey", "noun", "journey"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2],
+                "kind": "fixed-phrase",
+                "base": "you never know"
+              },
+              {
+                "words": [5, 6],
+                "kind": "grammar",
+                "base": "will + verb"
+              },
+              {
+                "words": [10, 11],
+                "kind": "collocation",
+                "base": "train journey"
+              }
+            ]
+          }
         },
         {
           "text": "We met by chance in the supermarket last week.",
-          "spans": [[3, 6]]
+          "spans": [[3, 6]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["met", "verb", "meet"],
+              ["by", "function"],
+              ["chance", "noun", "chance"],
+              ["in", "function"],
+              ["the", "function"],
+              ["supermarket", "noun", "supermarket"],
+              ["last", "adjective", "last"],
+              ["week", "noun", "week"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "by chance"
+              },
+              {
+                "words": [7, 8],
+                "kind": "fixed-phrase",
+                "base": "last week"
+              }
+            ]
+          }
         }
       ]
     },
@@ -889,11 +1789,60 @@
       "sentences": [
         {
           "text": "The good news is that our flight is only one hour late.",
-          "spans": [[0, 16]]
+          "spans": [[0, 16]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["good", "adjective", "good"],
+              ["news", "noun", "news"],
+              ["is", "function"],
+              ["that", "function"],
+              ["our", "function"],
+              ["flight", "noun", "flight"],
+              ["is", "function"],
+              ["only", "adverb", "only"],
+              ["one", "number"],
+              ["hour", "noun", "hour"],
+              ["late", "adjective", "late"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2, 3, 4],
+                "kind": "fixed-phrase",
+                "base": "the good news is (that)"
+              }
+            ]
+          }
         },
         {
           "text": "I lost my keys, but the good news is that my sister has another set.",
-          "spans": [[20, 36]]
+          "spans": [[20, 36]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["lost", "verb", "lose"],
+              ["my", "function"],
+              ["keys", "noun", "key"],
+              ["but", "function"],
+              ["the", "function"],
+              ["good", "adjective", "good"],
+              ["news", "noun", "news"],
+              ["is", "function"],
+              ["that", "function"],
+              ["my", "function"],
+              ["sister", "noun", "sister"],
+              ["has", "verb", "have"],
+              ["another", "function"],
+              ["set", "noun", "set"]
+            ],
+            "units": [
+              {
+                "words": [5, 6, 7, 8, 9],
+                "kind": "fixed-phrase",
+                "base": "the good news is (that)"
+              }
+            ]
+          }
         }
       ]
     },
@@ -903,11 +1852,45 @@
       "sentences": [
         {
           "text": "The same rule works for most regular verbs in English.",
-          "spans": [[14, 19]]
+          "spans": [[14, 19]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["same", "adjective", "same"],
+              ["rule", "noun", "rule"],
+              ["works", "verb", "work"],
+              ["for", "function"],
+              ["most", "function"],
+              ["regular", "adjective", "regular"],
+              ["verbs", "noun", "verb"],
+              ["in", "function"],
+              ["English", "name"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "collocation",
+                "base": "regular verb"
+              }
+            ]
+          }
         },
         {
           "text": "The key does not work in this old lock.",
-          "spans": [[17, 21]]
+          "spans": [[17, 21]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["key", "noun", "key"],
+              ["does", "function"],
+              ["not", "function"],
+              ["work", "verb", "work"],
+              ["in", "function"],
+              ["this", "function"],
+              ["old", "adjective", "old"],
+              ["lock", "noun", "lock"]
+            ]
+          }
         }
       ]
     },
@@ -917,11 +1900,60 @@
       "sentences": [
         {
           "text": "We decided to go to the beach after all.",
-          "spans": [[30, 39]]
+          "spans": [[30, 39]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["decided", "verb", "decide"],
+              ["to", "function"],
+              ["go", "verb", "go"],
+              ["to", "function"],
+              ["the", "function"],
+              ["beach", "noun", "beach"],
+              ["after", "function"],
+              ["all", "function"]
+            ],
+            "units": [
+              {
+                "words": [7, 8],
+                "kind": "fixed-phrase",
+                "base": "after all"
+              }
+            ]
+          }
         },
         {
           "text": "He did not need an umbrella after all; it stayed dry all day.",
-          "spans": [[28, 37]]
+          "spans": [[28, 37]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["did", "function"],
+              ["not", "function"],
+              ["need", "verb", "need"],
+              ["an", "function"],
+              ["umbrella", "noun", "umbrella"],
+              ["after", "function"],
+              ["all", "function"],
+              ["it", "function"],
+              ["stayed", "verb", "stay"],
+              ["dry", "adjective", "dry"],
+              ["all", "function"],
+              ["day", "noun", "day"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "fixed-phrase",
+                "base": "after all"
+              },
+              {
+                "words": [11, 12],
+                "kind": "fixed-phrase",
+                "base": "all day"
+              }
+            ]
+          }
         }
       ]
     },
@@ -931,11 +1963,58 @@
       "sentences": [
         {
           "text": "Every time I call her, the phone is busy.",
-          "spans": [[0, 10]]
+          "spans": [[0, 10]],
+          "analysis": {
+            "words": [
+              ["Every", "function"],
+              ["time", "noun", "time"],
+              ["I", "function"],
+              ["call", "verb", "call"],
+              ["her", "function"],
+              ["the", "function"],
+              ["phone", "noun", "phone"],
+              ["is", "function"],
+              ["busy", "adjective", "busy"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "every time"
+              }
+            ]
+          }
         },
         {
           "text": "Every time it rains, the basement of our house gets wet.",
-          "spans": [[0, 10]]
+          "spans": [[0, 10]],
+          "analysis": {
+            "words": [
+              ["Every", "function"],
+              ["time", "noun", "time"],
+              ["it", "function"],
+              ["rains", "verb", "rain"],
+              ["the", "function"],
+              ["basement", "noun", "basement"],
+              ["of", "function"],
+              ["our", "function"],
+              ["house", "noun", "house"],
+              ["gets", "verb", "get"],
+              ["wet", "adjective", "wet"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "every time"
+              },
+              {
+                "words": [9, 10],
+                "kind": "collocation",
+                "base": "get wet"
+              }
+            ]
+          }
         }
       ]
     },
@@ -945,11 +2024,53 @@
       "sentences": [
         {
           "text": "I have seen that film three times with my brother.",
-          "spans": [[28, 33]]
+          "spans": [[28, 33]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["have", "function"],
+              ["seen", "verb", "see"],
+              ["that", "function"],
+              ["film", "noun", "film"],
+              ["three", "number"],
+              ["times", "noun", "time"],
+              ["with", "function"],
+              ["my", "function"],
+              ["brother", "noun", "brother"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "grammar",
+                "base": "have + past participle"
+              }
+            ]
+          }
         },
         {
           "text": "Please read the instructions one more time before you start.",
-          "spans": [[38, 42]]
+          "spans": [[38, 42]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["read", "verb", "read"],
+              ["the", "function"],
+              ["instructions", "noun", "instruction"],
+              ["one", "number"],
+              ["more", "function"],
+              ["time", "noun", "time"],
+              ["before", "function"],
+              ["you", "function"],
+              ["start", "verb", "start"]
+            ],
+            "units": [
+              {
+                "words": [4, 5, 6],
+                "kind": "fixed-phrase",
+                "base": "one more time"
+              }
+            ]
+          }
         }
       ]
     },
@@ -959,11 +2080,56 @@
       "sentences": [
         {
           "text": "Could you speak a little more slowly, please?",
-          "spans": [[16, 24]]
+          "spans": [[16, 24]],
+          "analysis": {
+            "words": [
+              ["Could", "function"],
+              ["you", "function"],
+              ["speak", "verb", "speak"],
+              ["a", "function"],
+              ["little", "function"],
+              ["more", "adverb", "more"],
+              ["slowly", "adverb", "slowly"],
+              ["please", "adverb", "please"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "fixed-phrase",
+                "base": "a little"
+              },
+              {
+                "words": [0, 1, 2],
+                "kind": "grammar",
+                "base": "could you + verb"
+              }
+            ]
+          }
         },
         {
           "text": "I felt a little tired after the long walk home.",
-          "spans": [[7, 15]]
+          "spans": [[7, 15]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["felt", "verb", "feel"],
+              ["a", "function"],
+              ["little", "function"],
+              ["tired", "adjective", "tired"],
+              ["after", "function"],
+              ["the", "function"],
+              ["long", "adjective", "long"],
+              ["walk", "noun", "walk"],
+              ["home", "adverb", "home"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "a little"
+              }
+            ]
+          }
         }
       ]
     },
@@ -973,11 +2139,52 @@
       "sentences": [
         {
           "text": "After months of training, her legs are much stronger.",
-          "spans": [[44, 52]]
+          "spans": [[44, 52]],
+          "analysis": {
+            "words": [
+              ["After", "function"],
+              ["months", "noun", "month"],
+              ["of", "function"],
+              ["training", "noun", "training"],
+              ["her", "function"],
+              ["legs", "noun", "leg"],
+              ["are", "function"],
+              ["much", "adverb", "much"],
+              ["stronger", "adjective", "strong"]
+            ],
+            "units": [
+              {
+                "words": [7, 8],
+                "kind": "grammar",
+                "base": "much + comparative"
+              }
+            ]
+          }
         },
         {
           "text": "This tea is stronger than the one I usually drink.",
-          "spans": [[12, 20]]
+          "spans": [[12, 20]],
+          "analysis": {
+            "words": [
+              ["This", "function"],
+              ["tea", "noun", "tea"],
+              ["is", "function"],
+              ["stronger", "adjective", "strong"],
+              ["than", "function"],
+              ["the", "function"],
+              ["one", "function"],
+              ["I", "function"],
+              ["usually", "adverb", "usually"],
+              ["drink", "verb", "drink"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "grammar",
+                "base": "comparative + than"
+              }
+            ]
+          }
         }
       ]
     },
@@ -987,11 +2194,59 @@
       "sentences": [
         {
           "text": "The trip to the airport takes about forty minutes by bus.",
-          "spans": [[24, 29]]
+          "spans": [[24, 29]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["trip", "noun", "trip"],
+              ["to", "function"],
+              ["the", "function"],
+              ["airport", "noun", "airport"],
+              ["takes", "verb", "take"],
+              ["about", "function"],
+              ["forty", "number"],
+              ["minutes", "noun", "minute"],
+              ["by", "function"],
+              ["bus", "noun", "bus"]
+            ],
+            "units": [
+              {
+                "words": [9, 10],
+                "kind": "fixed-phrase",
+                "base": "by bus"
+              }
+            ]
+          }
         },
         {
           "text": "It takes time to get used to a new city.",
-          "spans": [[3, 8]]
+          "spans": [[3, 8]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["takes", "verb", "take"],
+              ["time", "noun", "time"],
+              ["to", "function"],
+              ["get", "verb", "get"],
+              ["used", "adjective", "used"],
+              ["to", "function"],
+              ["a", "function"],
+              ["new", "adjective", "new"],
+              ["city", "noun", "city"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "collocation",
+                "base": "take time"
+              },
+              {
+                "words": [4, 5, 6],
+                "kind": "fixed-phrase",
+                "base": "get used to"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1001,11 +2256,64 @@
       "sentences": [
         {
           "text": "The bus is cheaper, but it takes longer than the train.",
-          "spans": [[33, 39]]
+          "spans": [[33, 39]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["bus", "noun", "bus"],
+              ["is", "function"],
+              ["cheaper", "adjective", "cheap"],
+              ["but", "function"],
+              ["it", "function"],
+              ["takes", "verb", "take"],
+              ["longer", "adverb", "long"],
+              ["than", "function"],
+              ["the", "function"],
+              ["train", "noun", "train"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "collocation",
+                "base": "take longer"
+              },
+              {
+                "words": [7, 8],
+                "kind": "grammar",
+                "base": "comparative + than"
+              }
+            ]
+          }
         },
         {
           "text": "Please stay a little longer; the party is just starting.",
-          "spans": [[21, 27]]
+          "spans": [[21, 27]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["stay", "verb", "stay"],
+              ["a", "function"],
+              ["little", "function"],
+              ["longer", "adverb", "long"],
+              ["the", "function"],
+              ["party", "noun", "party"],
+              ["is", "function"],
+              ["just", "adverb", "just"],
+              ["starting", "verb", "start"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "a little"
+              },
+              {
+                "words": [7, 9],
+                "kind": "grammar",
+                "base": "be + -ing"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1015,11 +2323,70 @@
       "sentences": [
         {
           "text": "The snow will disappear as soon as the weather gets warm.",
-          "spans": [[14, 23]]
+          "spans": [[14, 23]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["snow", "noun", "snow"],
+              ["will", "function"],
+              ["disappear", "verb", "disappear"],
+              ["as", "function"],
+              ["soon", "function"],
+              ["as", "function"],
+              ["the", "function"],
+              ["weather", "noun", "weather"],
+              ["gets", "verb", "get"],
+              ["warm", "adjective", "warm"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "grammar",
+                "base": "will + verb"
+              },
+              {
+                "words": [4, 5, 6],
+                "kind": "fixed-phrase",
+                "base": "as soon as"
+              },
+              {
+                "words": [9, 10],
+                "kind": "collocation",
+                "base": "get warm"
+              }
+            ]
+          }
         },
         {
           "text": "My pens seem to disappear every time I leave the room.",
-          "spans": [[16, 25]]
+          "spans": [[16, 25]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["pens", "noun", "pen"],
+              ["seem", "verb", "seem"],
+              ["to", "function"],
+              ["disappear", "verb", "disappear"],
+              ["every", "function"],
+              ["time", "noun", "time"],
+              ["I", "function"],
+              ["leave", "verb", "leave"],
+              ["the", "function"],
+              ["room", "noun", "room"]
+            ],
+            "units": [
+              {
+                "words": [2, 3, 4],
+                "kind": "grammar",
+                "base": "seem to + verb"
+              },
+              {
+                "words": [5, 6],
+                "kind": "fixed-phrase",
+                "base": "every time"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1029,11 +2396,58 @@
       "sentences": [
         {
           "text": "After a few meetings in the park, they started to talk.",
-          "spans": [[12, 20]]
+          "spans": [[12, 20]],
+          "analysis": {
+            "words": [
+              ["After", "function"],
+              ["a", "function"],
+              ["few", "function"],
+              ["meetings", "noun", "meeting"],
+              ["in", "function"],
+              ["the", "function"],
+              ["park", "noun", "park"],
+              ["they", "function"],
+              ["started", "verb", "start"],
+              ["to", "function"],
+              ["talk", "verb", "talk"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "fixed-phrase",
+                "base": "a few"
+              }
+            ]
+          }
         },
         {
           "text": "Their meetings were always by chance and never planned.",
-          "spans": [[6, 14]]
+          "spans": [[6, 14]],
+          "analysis": {
+            "words": [
+              ["Their", "function"],
+              ["meetings", "noun", "meeting"],
+              ["were", "function"],
+              ["always", "adverb", "always"],
+              ["by", "function"],
+              ["chance", "function"],
+              ["and", "function"],
+              ["never", "adverb", "never"],
+              ["planned", "verb", "plan"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "idiom",
+                "base": "by chance"
+              },
+              {
+                "words": [2, 7, 8],
+                "kind": "grammar",
+                "base": "be + past participle"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1043,11 +2457,59 @@
       "sentences": [
         {
           "text": "It will take days, or even weeks, to repair the road.",
-          "spans": [[22, 26]]
+          "spans": [[22, 26]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["will", "function"],
+              ["take", "verb", "take"],
+              ["days", "noun", "day"],
+              ["or", "function"],
+              ["even", "adverb", "even"],
+              ["weeks", "noun", "week"],
+              ["to", "function"],
+              ["repair", "verb", "repair"],
+              ["the", "function"],
+              ["road", "noun", "road"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "grammar",
+                "base": "will + verb"
+              },
+              {
+                "words": [4, 5],
+                "kind": "fixed-phrase",
+                "base": "or even"
+              }
+            ]
+          }
         },
         {
           "text": "He is kind to his friends, and even to strangers.",
-          "spans": [[31, 35]]
+          "spans": [[31, 35]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["is", "function"],
+              ["kind", "adjective", "kind"],
+              ["to", "function"],
+              ["his", "function"],
+              ["friends", "noun", "friend"],
+              ["and", "function"],
+              ["even", "adverb", "even"],
+              ["to", "function"],
+              ["strangers", "noun", "stranger"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "collocation",
+                "base": "be kind to"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1057,11 +2519,59 @@
       "sentences": [
         {
           "text": "The timing of her call was perfect; I had just got home.",
-          "spans": [[4, 10]]
+          "spans": [[4, 10]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["timing", "noun", "timing"],
+              ["of", "function"],
+              ["her", "function"],
+              ["call", "noun", "call"],
+              ["was", "function"],
+              ["perfect", "adjective", "perfect"],
+              ["I", "function"],
+              ["had", "function"],
+              ["just", "adverb", "just"],
+              ["got", "verb", "get"],
+              ["home", "adverb", "home"]
+            ],
+            "units": [
+              {
+                "words": [8, 9, 10],
+                "kind": "grammar",
+                "base": "had + past participle"
+              },
+              {
+                "words": [10, 11],
+                "kind": "collocation",
+                "base": "get home"
+              }
+            ]
+          }
         },
         {
           "text": "Good timing is important when you tell a joke.",
-          "spans": [[5, 11]]
+          "spans": [[5, 11]],
+          "analysis": {
+            "words": [
+              ["Good", "adjective", "good"],
+              ["timing", "noun", "timing"],
+              ["is", "function"],
+              ["important", "adjective", "important"],
+              ["when", "function"],
+              ["you", "function"],
+              ["tell", "verb", "tell"],
+              ["a", "function"],
+              ["joke", "noun", "joke"]
+            ],
+            "units": [
+              {
+                "words": [6, 7, 8],
+                "kind": "collocation",
+                "base": "tell a joke"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1071,11 +2581,55 @@
       "sentences": [
         {
           "text": "It does not matter if you make a small mistake.",
-          "spans": [[12, 18]]
+          "spans": [[12, 18]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["does", "function"],
+              ["not", "function"],
+              ["matter", "verb", "matter"],
+              ["if", "function"],
+              ["you", "function"],
+              ["make", "verb", "make"],
+              ["a", "function"],
+              ["small", "adjective", "small"],
+              ["mistake", "noun", "mistake"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2, 3],
+                "kind": "fixed-phrase",
+                "base": "it does not matter"
+              },
+              {
+                "words": [6, 7, 9],
+                "kind": "collocation",
+                "base": "make a mistake"
+              }
+            ]
+          }
         },
         {
           "text": "Your health matters more than your work.",
-          "spans": [[12, 19]]
+          "spans": [[12, 19]],
+          "analysis": {
+            "words": [
+              ["Your", "function"],
+              ["health", "noun", "health"],
+              ["matters", "verb", "matter"],
+              ["more", "adverb", "more"],
+              ["than", "function"],
+              ["your", "function"],
+              ["work", "noun", "work"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "grammar",
+                "base": "more + than"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1085,11 +2639,54 @@
       "sentences": [
         {
           "text": "Could you repeat the question, please? I did not hear it.",
-          "spans": [[10, 16]]
+          "spans": [[10, 16]],
+          "analysis": {
+            "words": [
+              ["Could", "function"],
+              ["you", "function"],
+              ["repeat", "verb", "repeat"],
+              ["the", "function"],
+              ["question", "noun", "question"],
+              ["please", "adverb", "please"],
+              ["I", "function"],
+              ["did", "function"],
+              ["not", "function"],
+              ["hear", "verb", "hear"],
+              ["it", "function"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2],
+                "kind": "grammar",
+                "base": "could you + verb"
+              }
+            ]
+          }
         },
         {
           "text": "Children like to repeat the songs they learn at school.",
-          "spans": [[17, 23]]
+          "spans": [[17, 23]],
+          "analysis": {
+            "words": [
+              ["Children", "noun", "child"],
+              ["like", "verb", "like"],
+              ["to", "function"],
+              ["repeat", "verb", "repeat"],
+              ["the", "function"],
+              ["songs", "noun", "song"],
+              ["they", "function"],
+              ["learn", "verb", "learn"],
+              ["at", "function"],
+              ["school", "noun", "school"]
+            ],
+            "units": [
+              {
+                "words": [8, 9],
+                "kind": "fixed-phrase",
+                "base": "at school"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1099,11 +2696,67 @@
       "sentences": [
         {
           "text": "He spent too much money on clothes last month.",
-          "spans": [[3, 8]]
+          "spans": [[3, 8]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["spent", "verb", "spend"],
+              ["too", "function"],
+              ["much", "function"],
+              ["money", "noun", "money"],
+              ["on", "function"],
+              ["clothes", "noun", "clothes"],
+              ["last", "adjective", "last"],
+              ["month", "noun", "month"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "too much"
+              },
+              {
+                "words": [1, 4, 5],
+                "kind": "collocation",
+                "base": "spend money on"
+              },
+              {
+                "words": [7, 8],
+                "kind": "fixed-phrase",
+                "base": "last month"
+              }
+            ]
+          }
         },
         {
           "text": "I spent two hours looking for my keys this morning.",
-          "spans": [[2, 7]]
+          "spans": [[2, 7]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["spent", "verb", "spend"],
+              ["two", "number"],
+              ["hours", "noun", "hour"],
+              ["looking", "verb", "look"],
+              ["for", "function"],
+              ["my", "function"],
+              ["keys", "noun", "key"],
+              ["this", "function"],
+              ["morning", "noun", "morning"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "phrasal-verb",
+                "base": "look for"
+              },
+              {
+                "words": [1, 4],
+                "kind": "grammar",
+                "base": "spend + time + -ing"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1113,11 +2766,52 @@
       "sentences": [
         {
           "text": "Please look at the board and copy the sentence.",
-          "spans": [[7, 14]]
+          "spans": [[7, 14]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["look", "verb", "look"],
+              ["at", "function"],
+              ["the", "function"],
+              ["board", "noun", "board"],
+              ["and", "function"],
+              ["copy", "verb", "copy"],
+              ["the", "function"],
+              ["sentence", "noun", "sentence"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "look at"
+              }
+            ]
+          }
         },
         {
           "text": "He did not even look at the menu before ordering.",
-          "spans": [[16, 23]]
+          "spans": [[16, 23]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["did", "function"],
+              ["not", "function"],
+              ["even", "adverb", "even"],
+              ["look", "verb", "look"],
+              ["at", "function"],
+              ["the", "function"],
+              ["menu", "noun", "menu"],
+              ["before", "function"],
+              ["ordering", "verb", "order"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "phrasal-verb",
+                "base": "look at"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1127,11 +2821,54 @@
       "sentences": [
         {
           "text": "This is the perfect moment to ask your boss for a day off.",
-          "spans": [[20, 26]]
+          "spans": [[20, 26]],
+          "analysis": {
+            "words": [
+              ["This", "function"],
+              ["is", "function"],
+              ["the", "function"],
+              ["perfect", "adjective", "perfect"],
+              ["moment", "noun", "moment"],
+              ["to", "function"],
+              ["ask", "verb", "ask"],
+              ["your", "function"],
+              ["boss", "noun", "boss"],
+              ["for", "function"],
+              ["a", "function"],
+              ["day", "noun", "day"],
+              ["off", "function"]
+            ],
+            "units": [
+              {
+                "words": [6, 9],
+                "kind": "phrasal-verb",
+                "base": "ask for"
+              },
+              {
+                "words": [11, 12],
+                "kind": "collocation",
+                "base": "day off"
+              }
+            ]
+          }
         },
         {
           "text": "She remembers the moment when she first saw the sea.",
-          "spans": [[18, 24]]
+          "spans": [[18, 24]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["remembers", "verb", "remember"],
+              ["the", "function"],
+              ["moment", "noun", "moment"],
+              ["when", "function"],
+              ["she", "function"],
+              ["first", "adverb", "first"],
+              ["saw", "verb", "see"],
+              ["the", "function"],
+              ["sea", "noun", "sea"]
+            ]
+          }
         }
       ]
     },
@@ -1141,11 +2878,55 @@
       "sentences": [
         {
           "text": "He arrived just before the train left the station.",
-          "spans": [[11, 15]]
+          "spans": [[11, 15]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["arrived", "verb", "arrive"],
+              ["just", "adverb", "just"],
+              ["before", "function"],
+              ["the", "function"],
+              ["train", "noun", "train"],
+              ["left", "verb", "leave"],
+              ["the", "function"],
+              ["station", "noun", "station"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "just before"
+              }
+            ]
+          }
         },
         {
           "text": "She sat down just after the lesson began.",
-          "spans": [[13, 17]]
+          "spans": [[13, 17]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["sat", "verb", "sit"],
+              ["down", "function"],
+              ["just", "adverb", "just"],
+              ["after", "function"],
+              ["the", "function"],
+              ["lesson", "noun", "lesson"],
+              ["began", "verb", "begin"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "sit down"
+              },
+              {
+                "words": [3, 4],
+                "kind": "fixed-phrase",
+                "base": "just after"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1155,11 +2936,55 @@
       "sentences": [
         {
           "text": "It helps to write a short list before you go shopping.",
-          "spans": [[3, 8]]
+          "spans": [[3, 8]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["helps", "verb", "help"],
+              ["to", "function"],
+              ["write", "verb", "write"],
+              ["a", "function"],
+              ["short", "adjective", "short"],
+              ["list", "noun", "list"],
+              ["before", "function"],
+              ["you", "function"],
+              ["go", "verb", "go"],
+              ["shopping", "noun", "shopping"]
+            ],
+            "units": [
+              {
+                "words": [9, 10],
+                "kind": "collocation",
+                "base": "go shopping"
+              }
+            ]
+          }
         },
         {
           "text": "A cup of hot tea always helps when I feel stressed.",
-          "spans": [[24, 29]]
+          "spans": [[24, 29]],
+          "analysis": {
+            "words": [
+              ["A", "function"],
+              ["cup", "noun", "cup"],
+              ["of", "function"],
+              ["hot", "adjective", "hot"],
+              ["tea", "noun", "tea"],
+              ["always", "adverb", "always"],
+              ["helps", "verb", "help"],
+              ["when", "function"],
+              ["I", "function"],
+              ["feel", "verb", "feel"],
+              ["stressed", "adjective", "stressed"]
+            ],
+            "units": [
+              {
+                "words": [0, 1, 2],
+                "kind": "fixed-phrase",
+                "base": "a cup of"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1169,11 +2994,63 @@
       "sentences": [
         {
           "text": "The printer is connected to the laptop with a cable.",
-          "spans": [[15, 27]]
+          "spans": [[15, 27]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["printer", "noun", "printer"],
+              ["is", "function"],
+              ["connected", "verb", "connect"],
+              ["to", "function"],
+              ["the", "function"],
+              ["laptop", "noun", "laptop"],
+              ["with", "function"],
+              ["a", "function"],
+              ["cable", "noun", "cable"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "grammar",
+                "base": "be + past participle"
+              },
+              {
+                "words": [3, 4],
+                "kind": "phrasal-verb",
+                "base": "connect to"
+              }
+            ]
+          }
         },
         {
           "text": "Many illnesses are connected to what we eat and drink.",
-          "spans": [[19, 31]]
+          "spans": [[19, 31]],
+          "analysis": {
+            "words": [
+              ["Many", "function"],
+              ["illnesses", "noun", "illness"],
+              ["are", "function"],
+              ["connected", "verb", "connect"],
+              ["to", "function"],
+              ["what", "function"],
+              ["we", "function"],
+              ["eat", "verb", "eat"],
+              ["and", "function"],
+              ["drink", "verb", "drink"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "grammar",
+                "base": "be + past participle"
+              },
+              {
+                "words": [3, 4],
+                "kind": "phrasal-verb",
+                "base": "connect to"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1183,11 +3060,46 @@
       "sentences": [
         {
           "text": "Please keep the receipt in case you want to return it.",
-          "spans": [[7, 11]]
+          "spans": [[7, 11]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["keep", "verb", "keep"],
+              ["the", "function"],
+              ["receipt", "noun", "receipt"],
+              ["in", "function"],
+              ["case", "function"],
+              ["you", "function"],
+              ["want", "verb", "want"],
+              ["to", "function"],
+              ["return", "verb", "return"],
+              ["it", "function"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "fixed-phrase",
+                "base": "in case"
+              }
+            ]
+          }
         },
         {
           "text": "She wants to keep her grandmother's old ring forever.",
-          "spans": [[13, 17]]
+          "spans": [[13, 17]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["wants", "verb", "want"],
+              ["to", "function"],
+              ["keep", "verb", "keep"],
+              ["her", "function"],
+              ["grandmother's", "noun", "grandmother"],
+              ["old", "adjective", "old"],
+              ["ring", "noun", "ring"],
+              ["forever", "adverb", "forever"]
+            ]
+          }
         }
       ]
     },
@@ -1197,11 +3109,57 @@
       "sentences": [
         {
           "text": "The two towns are connected by a new bridge.",
-          "spans": [[18, 27]]
+          "spans": [[18, 27]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["two", "number"],
+              ["towns", "noun", "town"],
+              ["are", "function"],
+              ["connected", "verb", "connect"],
+              ["by", "function"],
+              ["a", "function"],
+              ["new", "adjective", "new"],
+              ["bridge", "noun", "bridge"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "grammar",
+                "base": "be + past participle"
+              }
+            ]
+          }
         },
         {
           "text": "He connected the speakers to his phone and played music.",
-          "spans": [[3, 12]]
+          "spans": [[3, 12]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["connected", "verb", "connect"],
+              ["the", "function"],
+              ["speakers", "noun", "speaker"],
+              ["to", "function"],
+              ["his", "function"],
+              ["phone", "noun", "phone"],
+              ["and", "function"],
+              ["played", "verb", "play"],
+              ["music", "noun", "music"]
+            ],
+            "units": [
+              {
+                "words": [1, 4],
+                "kind": "phrasal-verb",
+                "base": "connect to"
+              },
+              {
+                "words": [8, 9],
+                "kind": "collocation",
+                "base": "play music"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1211,11 +3169,60 @@
       "sentences": [
         {
           "text": "The phone comes with a case and a charger.",
-          "spans": [[10, 20]]
+          "spans": [[10, 20]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["phone", "noun", "phone"],
+              ["comes", "verb", "come"],
+              ["with", "function"],
+              ["a", "function"],
+              ["case", "noun", "case"],
+              ["and", "function"],
+              ["a", "function"],
+              ["charger", "noun", "charger"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "come with"
+              }
+            ]
+          }
         },
         {
           "text": "Living in a big city comes with a lot of noise and stress.",
-          "spans": [[21, 31]]
+          "spans": [[21, 31]],
+          "analysis": {
+            "words": [
+              ["Living", "verb", "live"],
+              ["in", "function"],
+              ["a", "function"],
+              ["big", "adjective", "big"],
+              ["city", "noun", "city"],
+              ["comes", "verb", "come"],
+              ["with", "function"],
+              ["a", "function"],
+              ["lot", "function"],
+              ["of", "function"],
+              ["noise", "noun", "noise"],
+              ["and", "function"],
+              ["stress", "noun", "stress"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "phrasal-verb",
+                "base": "come with"
+              },
+              {
+                "words": [7, 8, 9],
+                "kind": "fixed-phrase",
+                "base": "a lot of"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1225,11 +3232,47 @@
       "sentences": [
         {
           "text": "We really enjoyed the concert last night.",
-          "spans": [[10, 17]]
+          "spans": [[10, 17]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["really", "adverb", "really"],
+              ["enjoyed", "verb", "enjoy"],
+              ["the", "function"],
+              ["concert", "noun", "concert"],
+              ["last", "adjective", "last"],
+              ["night", "noun", "night"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "fixed-phrase",
+                "base": "last night"
+              }
+            ]
+          }
         },
         {
           "text": "My father enjoys fishing at the weekend.",
-          "spans": [[10, 16]]
+          "spans": [[10, 16]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["father", "noun", "father"],
+              ["enjoys", "verb", "enjoy"],
+              ["fishing", "noun", "fishing"],
+              ["at", "function"],
+              ["the", "function"],
+              ["weekend", "noun", "weekend"]
+            ],
+            "units": [
+              {
+                "words": [4, 5, 6],
+                "kind": "fixed-phrase",
+                "base": "at the weekend"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1239,11 +3282,45 @@
       "sentences": [
         {
           "text": "Does life exist on other planets in space?",
-          "spans": [[10, 15]]
+          "spans": [[10, 15]],
+          "analysis": {
+            "words": [
+              ["Does", "function"],
+              ["life", "noun", "life"],
+              ["exist", "verb", "exist"],
+              ["on", "function"],
+              ["other", "function"],
+              ["planets", "noun", "planet"],
+              ["in", "function"],
+              ["space", "noun", "space"]
+            ]
+          }
         },
         {
           "text": "That shop does not exist any more; it closed years ago.",
-          "spans": [[19, 24]]
+          "spans": [[19, 24]],
+          "analysis": {
+            "words": [
+              ["That", "function"],
+              ["shop", "noun", "shop"],
+              ["does", "function"],
+              ["not", "function"],
+              ["exist", "verb", "exist"],
+              ["any", "function"],
+              ["more", "function"],
+              ["it", "function"],
+              ["closed", "verb", "close"],
+              ["years", "noun", "year"],
+              ["ago", "adverb", "ago"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "fixed-phrase",
+                "base": "any more"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1253,11 +3330,57 @@
       "sentences": [
         {
           "text": "Do not worry; I will be there on time.",
-          "spans": [[7, 12]]
+          "spans": [[7, 12]],
+          "analysis": {
+            "words": [
+              ["Do", "function"],
+              ["not", "function"],
+              ["worry", "verb", "worry"],
+              ["I", "function"],
+              ["will", "function"],
+              ["be", "verb", "be"],
+              ["there", "adverb", "there"],
+              ["on", "function"],
+              ["time", "function"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "grammar",
+                "base": "will + verb"
+              },
+              {
+                "words": [7, 8],
+                "kind": "fixed-phrase",
+                "base": "on time"
+              }
+            ]
+          }
         },
         {
           "text": "She always starts to worry when her son is late.",
-          "spans": [[21, 26]]
+          "spans": [[21, 26]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["always", "adverb", "always"],
+              ["starts", "verb", "start"],
+              ["to", "function"],
+              ["worry", "verb", "worry"],
+              ["when", "function"],
+              ["her", "function"],
+              ["son", "noun", "son"],
+              ["is", "function"],
+              ["late", "adjective", "late"]
+            ],
+            "units": [
+              {
+                "words": [8, 9],
+                "kind": "collocation",
+                "base": "be late"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1267,11 +3390,63 @@
       "sentences": [
         {
           "text": "Go back to your seats; the film is starting.",
-          "spans": [[0, 10]]
+          "spans": [[0, 10]],
+          "analysis": {
+            "words": [
+              ["Go", "verb", "go"],
+              ["back", "function"],
+              ["to", "function"],
+              ["your", "function"],
+              ["seats", "noun", "seat"],
+              ["the", "function"],
+              ["film", "noun", "film"],
+              ["is", "function"],
+              ["starting", "verb", "start"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "phrasal-verb",
+                "base": "go back"
+              },
+              {
+                "words": [7, 8],
+                "kind": "grammar",
+                "base": "be + -ing"
+              }
+            ]
+          }
         },
         {
           "text": "I want to go back to my home town next summer.",
-          "spans": [[10, 20]]
+          "spans": [[10, 20]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["want", "verb", "want"],
+              ["to", "function"],
+              ["go", "verb", "go"],
+              ["back", "function"],
+              ["to", "function"],
+              ["my", "function"],
+              ["home", "noun", "home"],
+              ["town", "noun", "town"],
+              ["next", "adjective", "next"],
+              ["summer", "noun", "summer"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "phrasal-verb",
+                "base": "go back"
+              },
+              {
+                "words": [7, 8],
+                "kind": "collocation",
+                "base": "home town"
+              }
+            ]
+          }
         }
       ]
     }
