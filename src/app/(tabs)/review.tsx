@@ -1,5 +1,6 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
@@ -13,7 +14,6 @@ import {
 } from 'react-native';
 
 import { GlossedSentence } from '@/components/GlossedSentence';
-import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
@@ -24,7 +24,10 @@ import {
   glossOf,
   meaningOf,
   meaningPool,
+  peekByForm,
+  peekInGloss,
   quizMeaning,
+  type Peek,
 } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import {
@@ -47,12 +50,24 @@ import {
 import { listWords, updateNote, type SavedWord } from '@/db/savedWords';
 import { answerFeedback } from '@/device/haptics';
 import { syncReminders } from '@/device/reminders';
+import { speakEnglish } from '@/device/speech';
+import type { Span } from '@/reader/selection';
+import { tokenize } from '@/reader/tokenize';
 import { buildChoices, buildMeaningChoices, judgeTyped, letterHint } from '@/review/answer';
 import type { Grade } from '@/review/cards';
 import { setDueCount } from '@/review/dueStore';
-import { clozeSentence, describeInterval } from '@/review/present';
+import { describeInterval } from '@/review/present';
 import { LEARN_AHEAD_MS } from '@/review/queue';
 import { pickContext, type CardContext } from '@/review/context';
+import {
+  buildQuestion,
+  isBuiltCorrect,
+  partQuestion,
+  pickFormat,
+  type BuildQuestion,
+  type Format,
+  type PartQuestion,
+} from '@/review/formats';
 import { createScheduler } from '@/review/scheduler';
 import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
@@ -85,8 +100,15 @@ interface Choice {
   options: string[];
 }
 
-/** A card with its answer options, if it is asked as a multiple choice. */
-type Item = ReviewItem & { choice: Choice | null; context: CardContext };
+/** A card with the sentence and the kind of question it is asked with this time. */
+type Item = ReviewItem & {
+  /** Answer options, if the usual question is a multiple choice. */
+  choice: Choice | null;
+  context: CardContext;
+  format: Format;
+  part: PartQuestion | null;
+  build: BuildQuestion | null;
+};
 
 /** A saved word with what it is asked by. */
 interface Asked {
@@ -105,17 +127,38 @@ function asked(word: ReviewItem['word']): Asked {
 }
 
 /** Picks the sentence a card is asked in and builds its question for that sentence. */
-function inContext(item: ReviewItem, firstTime: boolean, everything: Asked[]): Item {
+function inContext(
+  item: ReviewItem,
+  firstTime: boolean,
+  everything: Asked[],
+  listening: boolean,
+): Item {
   const context = pickContext(item.word, examplesOf(item.word), firstTime);
-  return {
-    ...item,
+  const choice = makeChoice(
+    item,
     context,
-    choice: makeChoice(
-      item,
-      context,
-      everything.filter((other) => other.word.id !== item.word.id),
-    ),
-  };
+    everything.filter((other) => other.word.id !== item.word.id),
+  );
+  // The other formats stand in for typing the word; listening also for choosing a meaning.
+  const recall = item.card.direction === 'recall';
+  const part = recall ? partQuestion(context.sentence, context.spans) : null;
+  const build = recall && translationOf(item, context) ? buildQuestion(context.sentence) : null;
+  const available: Format[] = [];
+  if (part) available.push('part');
+  if (build) available.push('build');
+  if (listening && (recall || choice?.kind === 'meaning')) available.push('listen');
+  return { ...item, context, choice, part, build, format: pickFormat(available, firstTime) };
+}
+
+/** The sentence of a card in the user's language, when a prepared one exists. */
+function translationOf(item: ReviewItem, context: CardContext): string | null {
+  return context.translation ?? (context.original ? glossOf(item.word)?.translation : null) ?? null;
+}
+
+/** What is read aloud for a listening question: for a meaning, the word first. */
+function spokenFor(item: Item): string {
+  const { sentence, surface } = item.context;
+  return item.card.direction === 'recall' ? sentence : `${surface}. ${sentence}`;
 }
 
 function makeChoice(item: ReviewItem, context: CardContext, others: Asked[]): Choice | null {
@@ -183,6 +226,10 @@ export default function ReviewScreen() {
   const [last, setLast] = useState<{ before: Item; logId: number } | null>(null);
   const [editing, setEditing] = useState(false);
   const [hinted, setHinted] = useState(false);
+  /** Positions of the tiles put down so far in a sentence being built. */
+  const [built, setBuilt] = useState<number[]>([]);
+  /** The user cannot listen now: this card is asked the usual way. */
+  const [plain, setPlain] = useState(false);
   /** Ids of the words answered wrong today, for the end of the session. */
   const [missed, setMissed] = useState<number[]>([]);
   const router = useRouter();
@@ -201,6 +248,8 @@ export default function ReviewScreen() {
     setTyped('');
     setPicked(null);
     setHinted(false);
+    setBuilt([]);
+    setPlain(false);
   };
 
   const load = useCallback(
@@ -229,7 +278,11 @@ export default function ReviewScreen() {
         }
         const everything = allWords.map(asked);
         // A card asked for the first time keeps the sentence it was saved from.
-        setQueue(items.map((item) => inContext(item, item.card.state.reps === 0, everything)));
+        setQueue(
+          items.map((item) =>
+            inContext(item, item.card.state.reps === 0, everything, prefs.listening),
+          ),
+        );
         setMissed(await listMissedToday(db));
         setMode(next);
         setSettings(prefs);
@@ -257,11 +310,26 @@ export default function ReviewScreen() {
   );
 
   const current = queue?.[0];
+  const format: Format = current ? (plain ? 'base' : current.format) : 'base';
+
+  // A listening question is read aloud as soon as it comes up.
+  const spoken = current && format === 'listen' && !result ? spokenFor(current) : null;
+  useEffect(() => {
+    if (spoken) speakEnglish(spoken);
+  }, [spoken, answered]);
 
   const open = (correct: boolean | null, close = false) => {
     if (!current) return;
     const at = timeNow();
-    setResult({ correct, close, hinted, at, due: scheduler.preview(current.card.state, at) });
+    // Writing down a word that was just heard is easier than recalling it: "hard" at best.
+    const helped = hinted || (format === 'listen' && current.card.direction === 'recall');
+    setResult({
+      correct,
+      close,
+      hinted: helped,
+      at,
+      due: scheduler.preview(current.card.state, at),
+    });
     if (correct !== null && settings.haptics) answerFeedback(correct);
   };
 
@@ -276,7 +344,7 @@ export default function ReviewScreen() {
     if (!queue) return;
     const rest = queue.slice(1);
     // It returns in another sentence when there is one, so the word is recalled, not the sentence.
-    if (again) rest.push(inContext(again, false, words.map(asked)));
+    if (again) rest.push(inContext(again, false, words.map(asked), settings.listening));
     setQueue(rest);
     setAnswered((n) => n + 1);
     resetCard();
@@ -460,13 +528,49 @@ export default function ReviewScreen() {
   }
 
   const { word, card, choice, context } = current;
-  const choices = choice?.options;
   const recall = card.direction === 'recall';
+  const listen = format === 'listen';
+  const part = format === 'part' ? current.part : null;
+  const building = format === 'build' ? current.build : null;
+  const typing = recall && !part && !building;
+  /** The multiple choice on screen, if any: the missing particle or the usual options. */
+  const asking = part ?? (building ? null : choice);
+  const choices = asking?.options;
   const hint = quizMeaning(word);
   const explained = explainEntry(word);
   const gloss = glossOf(word);
-  const cloze =
-    recall || choice?.kind === 'word' ? clozeSentence(context.sentence, context.spans) : null;
+  const translation = translationOf(current, context);
+  const blanks: Span[] = part
+    ? [part.hole]
+    : typing || choice?.kind === 'word'
+      ? context.spans
+      : [];
+  // Any other word of the sentence can be tapped for its meaning, before the
+  // answer too; only what would give the answer away stays shut until then.
+  const contextGloss = context.original ? gloss : null;
+  const askedAt = tokenize(context.sentence)
+    .filter(
+      (token) =>
+        token.isWord &&
+        context.spans.some(([start, end]) => token.start >= start && token.end <= end),
+    )
+    .map((token) => token.wordIndex);
+  const lookup = (at: number, text: string): Peek[] | null => {
+    if (contextGloss) {
+      const peek = peekInGloss(contextGloss, at, result ? null : askedAt);
+      return peek ? [peek] : null;
+    }
+    return !result && askedAt.includes(at) ? null : peekByForm(text);
+  };
+  const checkBuilt = () => {
+    if (!building) return;
+    open(
+      isBuiltCorrect(
+        built.map((at) => building.tiles[at]),
+        building.answer,
+      ),
+    );
+  };
   const source = sourceName(current);
   const practice = mode === 'practice';
 
@@ -518,48 +622,80 @@ export default function ReviewScreen() {
         <View style={styles.card}>
           <Text style={styles.prompt}>
             {t(
-              recall
-                ? 'review.promptRecall'
-                : choice?.kind === 'meaning'
-                  ? 'review.promptChoose'
-                  : choice
-                    ? 'review.promptChooseWord'
-                    : 'review.promptRecognize',
+              part
+                ? 'review.promptPart'
+                : building
+                  ? 'review.promptBuild'
+                  : listen
+                    ? recall
+                      ? 'review.promptListenType'
+                      : 'review.promptListenChoose'
+                    : recall
+                      ? 'review.promptRecall'
+                      : choice?.kind === 'meaning'
+                        ? 'review.promptChoose'
+                        : choice
+                          ? 'review.promptChooseWord'
+                          : 'review.promptRecognize',
             )}
           </Text>
-          {cloze && !result ? (
-            <HighlightedSentence
-              sentence={cloze.sentence}
-              spans={cloze.spans}
-              style={styles.sentence}
-            />
+          {building && !result ? (
+            <>
+              <Text style={styles.buildPrompt}>{translation}</Text>
+              <View style={styles.builtLine}>
+                {built.length === 0 && (
+                  <Text style={styles.buildHelp}>{t('review.buildHere')}</Text>
+                )}
+                {built.map((at) => (
+                  <Pressable
+                    key={at}
+                    style={styles.tile}
+                    onPress={() => setBuilt(built.filter((other) => other !== at))}
+                  >
+                    <Text style={styles.tileLabel}>{building.tiles[at]}</Text>
+                  </Pressable>
+                ))}
+              </View>
+              <View style={styles.tiles}>
+                {building.tiles.map((tile, at) => (
+                  <Pressable
+                    key={at}
+                    style={[styles.tile, built.includes(at) && styles.tileUsed]}
+                    disabled={built.includes(at)}
+                    onPress={() => setBuilt([...built, at])}
+                  >
+                    <Text style={styles.tileLabel}>{tile}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            </>
+          ) : listen && !recall && !result ? (
+            <Pressable style={styles.play} onPress={() => speakEnglish(spokenFor(current))}>
+              <Ionicons name="volume-high-outline" size={28} color={colors.text} />
+              <Text style={styles.playLabel}>{t('review.playAgain')}</Text>
+            </Pressable>
           ) : (
             <View style={styles.sentenceRow}>
               <View style={styles.flex}>
-                {result && gloss && context.original ? (
-                  <GlossedSentence
-                    sentence={word.sentence}
-                    spans={word.spans}
-                    gloss={gloss}
-                    style={styles.sentence}
-                  />
-                ) : (
-                  <HighlightedSentence
-                    sentence={context.sentence}
-                    spans={context.spans}
-                    style={styles.sentence}
-                  />
-                )}
+                <GlossedSentence
+                  key={`${card.id}-${result ? 'answer' : 'question'}`}
+                  sentence={context.sentence}
+                  spans={context.spans}
+                  blanks={result ? [] : blanks}
+                  lookup={lookup}
+                  elsewhere={!contextGloss}
+                  style={styles.sentence}
+                />
               </View>
-              <SpeakButton text={context.sentence} />
+              {(result || blanks.length === 0 || listen) && <SpeakButton text={context.sentence} />}
             </View>
           )}
-          {recall && hint && !result && <Text style={styles.hint}>{hint}</Text>}
-          {recall && !result && hinted && (
+          {recall && !building && hint && !result && <Text style={styles.hint}>{hint}</Text>}
+          {typing && !result && hinted && (
             <Text style={styles.letters}>{letterHint(context.surface)}</Text>
           )}
 
-          {recall && !result && (
+          {typing && !result && (
             <TextInput
               style={styles.input}
               value={typed}
@@ -577,7 +713,7 @@ export default function ReviewScreen() {
           {choices && (
             <View style={styles.choices}>
               {choices.map((option) => {
-                const right = result !== null && option === choice?.answer;
+                const right = result !== null && option === asking?.answer;
                 const wrong = result !== null && option === picked && !right;
                 // Once answered, only the right option and the one picked stay,
                 // to leave room for the explanation.
@@ -593,7 +729,7 @@ export default function ReviewScreen() {
                     disabled={result !== null}
                     onPress={() => {
                       setPicked(option);
-                      open(option === choice?.answer);
+                      open(option === asking?.answer);
                     }}
                   >
                     <Text style={styles.choiceLabel}>{option}</Text>
@@ -621,6 +757,13 @@ export default function ReviewScreen() {
                     : ''}
                 </Text>
               )}
+              {building && result.correct === false && built.length > 0 && (
+                <Text style={styles.answerDetail}>
+                  {t('review.yourSentence', {
+                    sentence: built.map((at) => building.tiles[at]).join(' '),
+                  })}
+                </Text>
+              )}
               <View style={styles.wordRow}>
                 <Text style={[styles.answerWord, styles.flex]}>
                   {explained?.headword ?? word.surface}
@@ -645,17 +788,16 @@ export default function ReviewScreen() {
                   <GlossedSentence
                     sentence={word.sentence}
                     spans={word.spans}
-                    gloss={gloss}
+                    lookup={(at) => {
+                      const peek = peekInGloss(gloss, at, null);
+                      return peek ? [peek] : [];
+                    }}
                     style={styles.textSentence}
                   />
                 </>
               )}
-              {gloss && (
-                <>
-                  {context.original && <Text style={styles.translation}>{gloss.translation}</Text>}
-                  <Text style={styles.source}>{t('review.tapWords')}</Text>
-                </>
-              )}
+              {contextGloss && <Text style={styles.translation}>{contextGloss.translation}</Text>}
+              <Text style={styles.source}>{t('review.tapWords')}</Text>
               <Pressable style={styles.noteLink} onPress={() => setEditing(true)} hitSlop={8}>
                 <Text style={styles.link}>
                   {t(word.note ? 'review.editNote' : 'review.addNote')}
@@ -667,12 +809,35 @@ export default function ReviewScreen() {
         </View>
       </ScrollView>
 
-      {!result && recall && !hinted && (
+      {!result && listen && (
+        <Pressable style={styles.override} onPress={() => setPlain(true)} hitSlop={8}>
+          <Text style={styles.link}>{t('review.cannotListen')}</Text>
+        </Pressable>
+      )}
+      {!result && typing && !listen && !hinted && (
         <Pressable style={styles.override} onPress={() => setHinted(true)} hitSlop={8}>
           <Text style={styles.link}>{t('review.showLetters')}</Text>
         </Pressable>
       )}
-      {!result && recall && (
+      {!result && building && (
+        <View style={styles.row}>
+          <Pressable style={[styles.secondary, styles.flex]} onPress={() => open(false)}>
+            <Text style={styles.secondaryLabel}>{t('review.dontKnow')}</Text>
+          </Pressable>
+          <Pressable
+            style={[
+              styles.primary,
+              styles.flex2,
+              built.length < building.tiles.length && styles.off,
+            ]}
+            disabled={built.length < building.tiles.length}
+            onPress={checkBuilt}
+          >
+            <Text style={styles.primaryLabel}>{t('review.check')}</Text>
+          </Pressable>
+        </View>
+      )}
+      {!result && typing && (
         <View style={styles.row}>
           <Pressable style={[styles.secondary, styles.flex]} onPress={() => open(false)}>
             <Text style={styles.secondaryLabel}>{t('review.dontKnow')}</Text>
@@ -686,7 +851,7 @@ export default function ReviewScreen() {
           </Pressable>
         </View>
       )}
-      {!result && !recall && (
+      {!result && !typing && !building && (
         <Pressable
           style={choices ? styles.secondary : styles.primary}
           onPress={() => open(choices ? false : null)}
@@ -889,6 +1054,41 @@ const makeStyles = (colors: Palette) =>
     missedMeaning: { flex: 1, fontSize: 14, color: colors.muted },
     answerNote: { marginTop: spacing.xs, fontSize: 17, fontStyle: 'italic', color: colors.text },
     sentenceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+    buildPrompt: { fontSize: 18, lineHeight: 26, color: colors.text },
+    buildHelp: { fontSize: 15, color: colors.muted },
+    builtLine: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: spacing.sm,
+      minHeight: 96,
+      marginTop: spacing.md,
+      paddingVertical: spacing.sm,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.lg },
+    tile: {
+      paddingVertical: spacing.sm,
+      paddingHorizontal: spacing.md,
+      borderRadius: radius.md,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+    tileUsed: { opacity: 0.25 },
+    tileLabel: { fontFamily: readingFont, fontSize: 18, color: colors.text },
+    play: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.sm,
+      paddingVertical: spacing.lg,
+      borderRadius: radius.md,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
+    },
+    playLabel: { fontSize: 16, color: colors.text },
     wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     noteLink: { marginTop: spacing.md, alignSelf: 'flex-start' },
     source: { marginTop: spacing.md, fontSize: 12, color: colors.muted },

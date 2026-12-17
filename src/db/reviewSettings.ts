@@ -10,6 +10,8 @@ export interface ReviewSettings {
   reminderHour: number;
   reminderMinute: number;
   haptics: boolean;
+  /** Whether review may ask by reading a sentence aloud. */
+  listening: boolean;
 }
 
 export const NEW_PER_DAY_OPTIONS = [5, 10, 20, 30, 50];
@@ -22,6 +24,7 @@ export const DEFAULT_REVIEW_SETTINGS: ReviewSettings = {
   reminderHour: 20,
   reminderMinute: 0,
   haptics: true,
+  listening: true,
 };
 
 const KEYS: Record<keyof ReviewSettings, string> = {
@@ -31,6 +34,7 @@ const KEYS: Record<keyof ReviewSettings, string> = {
   reminderHour: 'reminder.hour',
   reminderMinute: 'reminder.minute',
   haptics: 'review.haptics',
+  listening: 'review.listening',
 };
 
 /** A stored whole number within range, or the fallback if missing or damaged. */
@@ -51,6 +55,7 @@ export async function loadReviewSettings(db: DbDriver): Promise<ReviewSettings> 
     reminderHour: numberIn(await read('reminderHour'), 0, 23, d.reminderHour),
     reminderMinute: numberIn(await read('reminderMinute'), 0, 59, d.reminderMinute),
     haptics: flag(await read('haptics'), d.haptics),
+    listening: flag(await read('listening'), d.listening),
   };
 }
 

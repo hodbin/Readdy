@@ -130,6 +130,15 @@ export default function SettingsScreen() {
           onValueChange={(v) => void change({ haptics: v })}
         />
       </View>
+      <View style={[styles.card, styles.row]}>
+        <Text style={[styles.label, styles.flex]}>{t('settings.listening')}</Text>
+        <Switch
+          trackColor={{ false: colors.border, true: colors.text }}
+          thumbColor={settings.listening ? colors.background : colors.muted}
+          value={settings.listening}
+          onValueChange={(v) => void change({ listening: v })}
+        />
+      </View>
 
       <Text style={styles.heading}>{t('settings.appearance')}</Text>
       <View style={styles.card}>

@@ -120,7 +120,17 @@
     "tapWords": "Cümledeki bir kelimeye dokunursan anlamını görürsün.",
     "showLetters": "İlk harfleri göster",
     "missedToday": "Bugün zorlandıkların",
-    "inText": "Metindeki cümle"
+    "inText": "Metindeki cümle",
+    "peekNone": "Bu kelime için hazır bir anlam yok.",
+    "peekElsewhere": "Metinlerdeki anlamı; bu cümlede farklı olabilir.",
+    "promptPart": "Eksik parçayı seç",
+    "promptListenChoose": "Dinle: söylenen kelime ne demek?",
+    "promptListenType": "Dinle ve boşluğu yaz",
+    "promptBuild": "Cümleyi kur",
+    "playAgain": "Tekrar dinle",
+    "cannotListen": "Şimdi dinleyemiyorum",
+    "buildHere": "Kelimelere dokunarak sırala",
+    "yourSentence": "Senin sıran: {{sentence}}"
   },
   "wordSheet": {
     "meaning": "Bu cümledeki anlamı",
@@ -188,6 +198,7 @@
     "newPerDayHelp": "Her gün ilk kez sorulacak en fazla kart sayısı. Vakti gelen tekrarlar bu sınıra girmez.",
     "practiceSize": "Serbest çalışmada tur boyu",
     "haptics": "Doğru/yanlışta titreşim",
+    "listening": "Dinleme soruları",
     "reminder": "Hatırlatma",
     "reminderOn": "Günlük hatırlatma",
     "reminderHelp": "Seçtiğin saatte bildirim gelir. O gün kartlarını bitirdiysen gelmez.",

@@ -148,6 +148,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   from, later in that or one of the prepared examples at random. A typed
   answer is checked against the form in the sentence shown; the answer side
   of an example also shows the sentence from the text.
+- A card keeps its one schedule, but after the first time it is asked in
+  different ways (`src/review/formats.ts`, asked by the owner 2026-12-17):
+  besides its usual question a `recall` card may hide only the particle of a
+  phrase (`part`), have the sentence built from shuffled words (`build`, for
+  sentences of 4–12 words with a translation) or be read aloud (`listen`,
+  capped at "hard" like a hint); a `recognize` card with meaning options may
+  be read aloud instead of shown. Listening can be turned off in settings and
+  skipped for one card.
+- Any other word of the sentence on a card can be tapped for its meaning,
+  before answering too (`GlossedSentence`). In a text's own sentence
+  `peekInGloss` keeps shut whatever shares a phrase with the asked word; in an
+  example sentence, which has no analysis, `peekByForm` shows what that word
+  form means in the texts and the screen says it may differ here.
 - When nothing is due the user can start free practice (`getPracticeItems`),
   which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
