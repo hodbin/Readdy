@@ -17,14 +17,15 @@ the owner to start the next.
 - M2 (done): FSRS scheduling, daily review with typed and multiple-choice
   answers, free practice, settings, daily reminder, pronunciation, unit tests,
   standalone APK, e-reader look, justified reader that rotates.
-- **M3 (current, awaiting the owner's check on the phone and of the Turkish
-  meanings):** prepared explanations (analysis in the text file, meanings per
+- M3 (done; the Turkish meanings still await the owner's read-through): prepared explanations (analysis in the text file, meanings per
   language), reader and review use them, annotation prompt, evaluation set and
   script; review reworked (options of the same kind of word, teaching answer
   side, one-tap continue, letter hint, list of today's misses, prepared
   example sentences so that a word is not always asked in the same sentence).
   No model call at run time.
-- M4: add words by camera (on-device OCR).
+- **M4 (current, awaiting the owner's check on the phone):** add words by
+  camera: photo of a book page, text read on the device, tap a word, save it
+  with its one sentence (`src/app/capture.tsx`). Needs APK 1.5.0.
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
   checklist; paid or quota-limited automatic explanations for the user's own
@@ -79,7 +80,8 @@ src/db/          driver interface, migrations, repositories
 src/reader/      tokenizer, selection and normalisation (pure TS)
 src/content/     text types, registry, visibility rules, explanations (glossary, lookup, draft format, evaluation)
 src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
-src/device/      thin wrappers around native modules: speech, haptics, reminders
+src/capture/     recognised page text into paragraphs and sentences (pure TS)
+src/device/      thin wrappers around native modules: speech, haptics, reminders, page scan
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
@@ -172,6 +174,23 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Backup is a versioned JSON file (`BACKUP_FORMAT` in `src/backup/backupFile.ts`).
   Restoring merges: it never deletes or overwrites existing entries. Bump the
   format number when the file shape changes and keep reading older formats.
+
+### Camera add
+
+- Chosen with the owner 2026-12-17: `expo-image-picker` opens the phone's own
+  camera (or the gallery) with its crop screen; `expo-text-extractor` reads
+  the text with Google ML Kit on Android (Apple Vision on iOS later). Both are
+  used only in `src/device/pageScan.ts`, which deletes the picture as soon as
+  the text is back and never throws.
+- The recogniser's model is fetched by Google Play services on first use, so
+  the very first scan needs a connection and may fail once; the screen says
+  so. ML Kit runs on the device; check its data disclosure for the store
+  form in M6.
+- `toPageText` (`src/capture/pageText.ts`) joins the recognised lines, mends
+  words hyphenated over a line break and splits sentences. The user taps one
+  or more words of one sentence and may correct the sentence before saving;
+  only the word, that sentence and the book name are stored
+  (`sourceType: 'camera'`), never the page.
 
 ### Look and feel
 

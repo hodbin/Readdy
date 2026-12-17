@@ -290,8 +290,11 @@ export default function WordsScreen() {
               />
               {meaningOf(item) && <Text style={styles.note}>{meaningOf(item)}</Text>}
               <Text style={styles.meta}>
-                {sourceName(item, t('words.sourceManual'))} ·{' '}
-                {new Date(item.createdAt).toLocaleDateString(i18n.language)}
+                {sourceName(
+                  item,
+                  t(item.sourceType === 'camera' ? 'words.sourceCamera' : 'words.sourceManual'),
+                )}{' '}
+                · {new Date(item.createdAt).toLocaleDateString(i18n.language)}
                 {statusLine(item)}
               </Text>
             </Pressable>
@@ -368,11 +371,18 @@ export default function WordsScreen() {
           </Text>
         </Pressable>
       ) : (
-        <Link href="/add-word" asChild>
-          <Pressable style={styles.addButton} android_ripple={{ color: colors.selected }}>
-            <Text style={styles.addButtonText}>+ {t('words.add')}</Text>
-          </Pressable>
-        </Link>
+        <View style={styles.addRow}>
+          <Link href="/capture" asChild>
+            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+              <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
+            </Pressable>
+          </Link>
+          <Link href="/add-word" asChild>
+            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+              <Text style={styles.addButtonText}>+ {t('words.add')}</Text>
+            </Pressable>
+          </Link>
+        </View>
       )}
     </View>
   );
@@ -462,6 +472,21 @@ const makeStyles = (colors: Palette) =>
       position: 'absolute',
       right: spacing.lg,
       bottom: spacing.md,
+      backgroundColor: colors.primary,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: 12,
+      elevation: 2,
+    },
+    addRow: {
+      position: 'absolute',
+      right: spacing.lg,
+      bottom: spacing.md,
+      flexDirection: 'row',
+      gap: spacing.sm,
+    },
+    // A link's child takes one style, not a list; the row places these buttons.
+    addInRow: {
       backgroundColor: colors.primary,
       borderRadius: radius.pill,
       paddingHorizontal: spacing.lg,
