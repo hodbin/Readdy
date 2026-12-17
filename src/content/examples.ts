@@ -1,6 +1,13 @@
 import { GAP, type Span } from '@/reader/selection';
 
-import { isContent, type TextAnalysis } from './glossary';
+import {
+  isContent,
+  validateAnalysis,
+  validateMeanings,
+  type SentenceAnalysis,
+  type SentenceGloss,
+  type TextAnalysis,
+} from './glossary';
 
 /**
  * Extra sentences for one word or unit of a text, written when the text is
@@ -13,7 +20,17 @@ export interface ExampleSet {
   at: [paragraph: number, sentence: number];
   /** Its word positions there: one content word, or exactly a unit. */
   words: number[];
-  sentences: { text: string; spans: Span[] }[];
+  sentences: ExampleSentence[];
+}
+
+export interface ExampleSentence {
+  text: string;
+  spans: Span[];
+  /**
+   * Kind and dictionary form of every word, and the units, as for a sentence
+   * of the text; with it the words of the example can be explained too.
+   */
+  analysis?: SentenceAnalysis;
 }
 
 /** An example as review shows it. */
@@ -21,6 +38,8 @@ export interface Example {
   sentence: string;
   spans: Span[];
   translation: string;
+  /** The explanation of every word, when the example has been analysed. */
+  gloss: SentenceGloss | null;
 }
 
 /** The marked words of an example as one string: "woke … up". */
@@ -133,6 +152,11 @@ export function validateExamples(
           return fine && end <= text.length && text.slice(start, end).trim() !== '';
         });
       if (!sound) problems.push(`${where}.${at}: the marked words are not inside the sentence`);
+      if (example.analysis !== undefined) {
+        for (const problem of validateAnalysis(text, example.analysis)) {
+          problems.push(`${where}.${at}: ${problem}`);
+        }
+      }
     });
   });
   return problems;
@@ -146,11 +170,22 @@ export function validateExampleMeanings(sets: ExampleSet[], value: unknown): str
   const problems: string[] = [];
   sets.forEach((set, index) => {
     const given: unknown = value[index];
-    const sound =
-      Array.isArray(given) &&
-      given.length === set.sentences.length &&
-      given.every((text) => typeof text === 'string' && text.trim() !== '');
-    if (!sound) problems.push(`examples ${index}: needs ${set.sentences.length} translations`);
+    if (!Array.isArray(given) || given.length !== set.sentences.length) {
+      problems.push(`examples ${index}: needs ${set.sentences.length} translations`);
+      return;
+    }
+    given.forEach((meaning: unknown, at) => {
+      if (typeof meaning === 'string') {
+        if (!meaning.trim()) problems.push(`examples ${index}.${at}: needs a translation`);
+        return;
+      }
+      // Word meanings can only be checked against an analysis of the sentence.
+      const { analysis } = set.sentences[at];
+      const found = analysis
+        ? validateMeanings(analysis, meaning)
+        : ['has word meanings but the sentence has no analysis'];
+      found.forEach((problem) => problems.push(`examples ${index}.${at}: ${problem}`));
+    });
   });
   return problems;
 }

@@ -2,6 +2,7 @@ import { validateExamples, type ExampleSet } from './examples';
 import {
   mergeGloss,
   validateTextAnalysis,
+  type ExampleMeaning,
   type Glossary,
   type GlossaryFile,
   type SentenceGloss,
@@ -31,7 +32,7 @@ export interface ReadingText {
   /** Extra sentences for words and units of the text, used by review. */
   examples?: ExampleSet[];
   /** Their translations in the app's language; added when the texts are loaded. */
-  exampleMeanings?: string[][];
+  exampleMeanings?: ExampleMeaning[][];
   /**
    * The analysis joined with the meanings in the app's language. Not in the
    * text file: `withExplanations` adds it when the texts are loaded.

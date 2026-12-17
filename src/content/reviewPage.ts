@@ -1,6 +1,6 @@
 import { GAP } from '@/reader/selection';
 
-import type { SentenceGloss } from './glossary';
+import { exampleTranslation, type SentenceGloss } from './glossary';
 import type { ReadingText } from './types';
 
 function block(key: string, sentence: string, gloss: SentenceGloss | undefined): string[] {
@@ -61,7 +61,7 @@ export function buildReviewPage(text: ReadingText, language: string): string {
         cursor = end;
       }
       marked += example.text.slice(cursor);
-      lines.push(`- ${marked}  `, `  ${text.exampleMeanings?.[index]?.[n] ?? ''}`);
+      lines.push(`- ${marked}  `, `  ${exampleTranslation(text.exampleMeanings?.[index]?.[n])}`);
     });
     lines.push('');
   });

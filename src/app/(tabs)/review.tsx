@@ -547,7 +547,7 @@ export default function ReviewScreen() {
       : [];
   // Any other word of the sentence can be tapped for its meaning, before the
   // answer too; only what would give the answer away stays shut until then.
-  const contextGloss = context.original ? gloss : null;
+  const contextGloss = context.original ? gloss : context.gloss;
   const askedAt = tokenize(context.sentence)
     .filter(
       (token) =>
@@ -796,7 +796,9 @@ export default function ReviewScreen() {
                   />
                 </>
               )}
-              {contextGloss && <Text style={styles.translation}>{contextGloss.translation}</Text>}
+              {context.original && gloss && (
+                <Text style={styles.translation}>{gloss.translation}</Text>
+              )}
               <Text style={styles.source}>{t('review.tapWords')}</Text>
               <Pressable style={styles.noteLink} onPress={() => setEditing(true)} hitSlop={8}>
                 <Text style={styles.link}>

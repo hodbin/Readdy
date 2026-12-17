@@ -3,7 +3,13 @@ import { wordIndexesOfEntry } from '@/reader/saved';
 import { tokenize } from '@/reader/tokenize';
 
 import type { Example } from './examples';
-import { lookupSelection, type Lookup, type SentenceGloss } from './glossary';
+import {
+  exampleTranslation,
+  lookupSelection,
+  mergeGloss,
+  type Lookup,
+  type SentenceGloss,
+} from './glossary';
 import { ALL_TEXTS } from './index';
 import type { ReadingText } from './types';
 
@@ -169,9 +175,18 @@ function buildExamples(texts: ReadingText[]): ExampleIndex {
       if (!explained || !translations) return;
       const key = exampleKey(text.id, explained);
       const list = index.get(key) ?? [];
-      set.sentences.forEach((example, n) =>
-        list.push({ sentence: example.text, spans: example.spans, translation: translations[n] }),
-      );
+      set.sentences.forEach((example, n) => {
+        const meaning = translations[n];
+        list.push({
+          sentence: example.text,
+          spans: example.spans,
+          translation: exampleTranslation(meaning),
+          gloss:
+            example.analysis && typeof meaning === 'object'
+              ? mergeGloss(example.analysis, meaning)
+              : null,
+        });
+      });
       index.set(key, list);
     });
   }

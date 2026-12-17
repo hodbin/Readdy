@@ -16,11 +16,13 @@ const examples = [
       [18, 20],
     ] as [number, number][],
     translation: 'Gürültü beni beşte uyandırdı.',
+    gloss: null,
   },
   {
     sentence: 'Wake up, it is late.',
     spans: [[0, 7]] as [number, number][],
     translation: 'Uyan, geç oldu.',
+    gloss: null,
   },
 ];
 
@@ -36,7 +38,7 @@ describe('pickContext', () => {
 
   it('later picks among the original and the examples', () => {
     expect(pickContext(word, examples, false, () => 0).original).toBe(true);
-    expect(pickContext(word, examples, false, () => 0.5)).toEqual({
+    expect(pickContext(word, examples, false, () => 0.5)).toMatchObject({
       sentence: 'The noise woke me up at five.',
       spans: [
         [10, 14],

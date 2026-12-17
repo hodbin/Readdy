@@ -62,13 +62,23 @@ export interface SentenceMeanings {
 }
 
 /** One language's explanations of one text (content/glossary/<language>/<id>.json). */
+/**
+ * An example sentence in one language: its translation alone, or, once the
+ * sentence has an analysis, the translation with the meaning of every word.
+ */
+export type ExampleMeaning = string | SentenceMeanings;
+
+/** The translation of an example, whichever way it is stored. */
+export const exampleTranslation = (meaning: ExampleMeaning | undefined): string =>
+  typeof meaning === 'string' ? meaning : (meaning?.text ?? '');
+
 export interface GlossaryFile {
   id: string;
   language: string;
   title: SentenceMeanings;
   paragraphs: SentenceMeanings[][];
   /** Translations of the text's example sentences, set by set (see examples.ts). */
-  examples?: string[][];
+  examples?: ExampleMeaning[][];
 }
 
 // --- What the app works with --------------------------------------------------

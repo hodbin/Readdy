@@ -1,4 +1,5 @@
 import type { Example } from '@/content/examples';
+import type { SentenceGloss } from '@/content/glossary';
 import { surfaceOf } from '@/content/examples';
 import type { Span } from '@/reader/selection';
 
@@ -10,6 +11,8 @@ export interface CardContext {
   surface: string;
   /** Set for a prepared example; the text's own sentence has a full explanation instead. */
   translation: string | null;
+  /** The explanation of every word of a prepared example, when it has one. */
+  gloss: SentenceGloss | null;
   /** Whether this is the sentence the word was saved from. */
   original: boolean;
 }
@@ -36,6 +39,7 @@ export function pickContext(
       spans: word.spans,
       surface: word.surface,
       translation: null,
+      gloss: null,
       original: true,
     };
   }
@@ -44,6 +48,7 @@ export function pickContext(
     spans: example.spans,
     surface: surfaceOf(example.sentence, example.spans),
     translation: example.translation,
+    gloss: example.gloss,
     original: false,
   };
 }

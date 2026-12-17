@@ -54,6 +54,8 @@ npm run review-pages # regenerate docs/review/<id>.md from the texts
 TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text
 TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can be written for
 TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
+TEXT=<id> OUT=<file> npm run annotate-examples    # list the example sentences without an explanation
+TEXT=<id> DRAFT=<file> npm run annotate-examples  # put drafted explanations of example sentences in
 ```
 
 Run `npm run check` at the end of every step and show the output.
@@ -158,9 +160,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   skipped for one card.
 - Any other word of the sentence on a card can be tapped for its meaning,
   before answering too (`GlossedSentence`). In a text's own sentence
-  `peekInGloss` keeps shut whatever shares a phrase with the asked word; in an
-  example sentence, which has no analysis, `peekByForm` shows what that word
-  form means in the texts and the screen says it may differ here.
+  `peekInGloss` keeps shut whatever shares a phrase with the asked word; an
+  explained example sentence works the same way. In a sentence without an
+  analysis (an unexplained example, the user's own book) `peekByForm` shows
+  what that word form means in the texts and the screen says it may differ
+  here.
 - When nothing is due the user can start free practice (`getPracticeItems`),
   which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
@@ -247,6 +251,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   same sense gets them too. Words any A2 learner knows, function words,
   grammar units and the user's own-book words have none and keep their one
   sentence.
+- An example sentence may be explained word by word like a sentence of the
+  text (asked by the owner 2026-12-17): its `analysis` sits beside it in the
+  text file and the glossary file holds, in place of the bare translation,
+  the translation with the word meanings (`ExampleMeaning`). They are written
+  with the same `prompts/annotate.md` and applied with
+  `npm run annotate-examples` (keys `e<set>.<sentence>`). Applying
+  `npm run examples` again replaces the sets and drops these explanations.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.

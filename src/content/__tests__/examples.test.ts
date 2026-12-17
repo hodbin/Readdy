@@ -126,6 +126,67 @@ describe('a text with examples', () => {
     expect(examplesOf({ ...entry([[20, 24]]), sourceTextId: null }, [text])).toEqual([]);
   });
 
+  it('explains the words of an example once it has an analysis', () => {
+    const example = "Please don't wake the baby up.";
+    const explained = splitGloss(
+      resolveDraft(
+        example,
+        parseDraft(`## e0.0
+= Lütfen bebeği uyandırma.
+Please | adverb | lütfen | please: lütfen
+don't | function | (olumsuz emir: -me)
+wake | verb | uyandır | wake: uyandırmak
+the | function | (belirli tanımlık)
+baby | noun | bebeği | baby: bebek
+up | function | (wake up: uyandırmak)
++ phrasal-verb | wake … up | wake up | uyandırmak`).sentences.get('e0.0')!,
+      ).gloss,
+    );
+    const analysed: ExampleSet = {
+      ...set,
+      sentences: [{ ...set.sentences[0], analysis: explained.analysis }, set.sentences[1]],
+    };
+    const translations = [[explained.meanings, 'Gürültü beni beşte uyandırdı.']];
+    expect(validateExamples([[SENTENCE]], file.analysis!, [analysed])).toEqual([]);
+    expect(validateExampleMeanings([analysed], translations)).toEqual([]);
+    // Word meanings need an analysis to stand on, and must fit it.
+    expect(validateExampleMeanings([set], translations)).toEqual([
+      'examples 0.0: has word meanings but the sentence has no analysis',
+    ]);
+    expect(
+      validateExampleMeanings([analysed], [[{ ...explained.meanings, words: [] }, 'x']]),
+    ).not.toEqual([]);
+    const broken = { ...analysed.sentences[0], analysis: { words: [] } };
+    expect(
+      validateExamples([[SENTENCE]], file.analysis!, [{ ...analysed, sentences: [broken] }]),
+    ).not.toEqual([]);
+
+    const joined = withExplanations(
+      { ...file, examples: [analysed] },
+      {
+        id: 'sample',
+        language: 'tr',
+        title: { text: 'Örnek', words: [['örnek', 'örnek']] },
+        paragraphs: [[meanings]],
+        examples: translations,
+      },
+    );
+    const [first, second] = examplesOf(
+      {
+        sentence: SENTENCE,
+        spans: [
+          [20, 24],
+          [29, 31],
+        ],
+        sourceTextId: 'sample',
+      },
+      [joined],
+    );
+    expect(first.translation).toBe('Lütfen bebeği uyandırma.');
+    expect(first.gloss?.words[4]).toMatchObject({ text: 'baby', lemma: 'baby', meaning: 'bebeği' });
+    expect(second.gloss).toBeNull();
+  });
+
   it('lists what examples can be written for: units and content words, once each', () => {
     expect(exampleTargets(file.analysis!)).toEqual([
       { key: '0.0', phrase: 'wake … up', kind: 'phrasal-verb', base: 'wake up' },
