@@ -95,6 +95,12 @@ export default function TabsLayout() {
           title: t('tabs.review'),
           tabBarIcon: tabIcon('layers-outline'),
           tabBarBadge: dueCount > 0 ? dueCount : undefined,
+          headerRight: () => (
+            <View style={{ flexDirection: 'row' }}>
+              <HeaderLink href="/summary" icon="stats-chart-outline" label={t('summary.title')} />
+              {settingsLink()}
+            </View>
+          ),
         }}
       />
       <Tabs.Screen

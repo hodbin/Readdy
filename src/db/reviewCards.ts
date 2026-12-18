@@ -7,6 +7,7 @@ import {
 } from '@/review/cards';
 import { buildQueue, endOfStudyDay, NEW_CARDS_PER_DAY, startOfStudyDay } from '@/review/queue';
 import { streakDays, summariseWord, type WordProgress } from '@/review/stats';
+import type { WeekAnswer } from '@/review/summary';
 
 import type { DbDriver } from './driver';
 import { listWords, type SavedWord } from './savedWords';
@@ -346,4 +347,35 @@ export async function nextDueTime(db: DbDriver): Promise<number | null> {
     'SELECT MIN(due) AS due FROM review_cards WHERE state <> 0 AND suspended = 0',
   );
   return row?.due ?? null;
+}
+
+/** What happened from `from` up to `to`: the answers, and when words were added and texts read. */
+export async function getActivity(
+  db: DbDriver,
+  from: number,
+  to: number,
+): Promise<{ answers: WeekAnswer[]; addedAt: number[]; readAt: number[] }> {
+  const answers = await db.getAll<{ reviewed_at: number; grade: number; word_id: number | null }>(
+    `SELECT l.reviewed_at, l.grade, c.word_id FROM review_log l
+     LEFT JOIN review_cards c ON c.id = l.card_id
+     WHERE l.reviewed_at >= ? AND l.reviewed_at < ? ORDER BY l.reviewed_at`,
+    [from, to],
+  );
+  const added = await db.getAll<{ created_at: number }>(
+    'SELECT created_at FROM saved_words WHERE created_at >= ? AND created_at < ?',
+    [from, to],
+  );
+  const read = await db.getAll<{ read_at: number }>(
+    'SELECT read_at FROM text_progress WHERE read_at >= ? AND read_at < ?',
+    [from, to],
+  );
+  return {
+    answers: answers.map((row) => ({
+      reviewedAt: row.reviewed_at,
+      grade: row.grade,
+      wordId: row.word_id,
+    })),
+    addedAt: added.map((row) => row.created_at),
+    readAt: read.map((row) => row.read_at),
+  };
 }

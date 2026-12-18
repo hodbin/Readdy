@@ -4,6 +4,7 @@ import { createScheduler } from '@/review/scheduler';
 import type { DbDriver } from '../driver';
 import { migrate } from '../migrations';
 import {
+  getActivity,
   getPracticeItems,
   getReviewQueue,
   getTodayStats,
@@ -17,9 +18,10 @@ import {
   undoReview,
 } from '../reviewCards';
 import { DEFAULT_REVIEW_SETTINGS, loadReviewSettings, saveReviewSettings } from '../reviewSettings';
-import { importWords, listWords, saveWord } from '../savedWords';
+import { deleteWord, importWords, listWords, saveWord } from '../savedWords';
 import { setSetting } from '../settings';
 import { createMemoryDriver } from '../testing/memoryDriver';
+import { setTextRead } from '../textProgress';
 
 const scheduler = createScheduler({ fuzz: false });
 const DAY = 86_400_000;
@@ -56,6 +58,26 @@ describe('review extras', () => {
   beforeEach(async () => {
     db = createMemoryDriver();
     await migrate(db);
+  });
+
+  it('reports the activity of a period for the weekly summary', async () => {
+    const kept = await add(db, 'week', morning - 10);
+    const gone = await add(db, 'moon', morning - 5);
+    await add(db, 'old', morning - 30 * DAY);
+    await setTextRead(db, 'a', true, morning + 1);
+    await answer(db, 'week', 1, morning);
+    await answer(db, 'moon', 3, morning + 1000);
+    await deleteWord(db, gone.id);
+
+    const activity = await getActivity(db, morning - DAY, morning + DAY);
+    expect(activity.answers).toEqual([
+      { reviewedAt: morning, grade: 1, wordId: kept.id },
+      // The answer still counts after its word was deleted.
+      { reviewedAt: morning + 1000, grade: 3, wordId: null },
+    ]);
+    expect(activity.addedAt).toEqual([morning - 10]);
+    expect(activity.readAt).toEqual([morning + 1]);
+    expect((await getActivity(db, morning + DAY, morning + 2 * DAY)).answers).toEqual([]);
   });
 
   it('undoes an answer completely', async () => {

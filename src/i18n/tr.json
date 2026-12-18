@@ -158,6 +158,21 @@
     "resetMessage": "Bu kelime yeni eklenmiş gibi baştan sorulacak.",
     "resetConfirm": "Baştan başlat"
   },
+  "summary": {
+    "title": "Haftalık özet",
+    "thisWeek": "Bu hafta",
+    "lastWeek": "Geçen hafta",
+    "days": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+    "activeDays": "7 günün {{n}} gününde tekrar yaptın",
+    "answers": "Cevaplanan kart",
+    "correct": "Doğru oranı",
+    "wordsAdded": "Eklenen kelime",
+    "textsRead": "Okunan metin",
+    "hardest": "En çok zorlayanlar",
+    "misses": "{{n}} kez",
+    "noMisses": "Bu hafta hiçbir kelimeyi kaçırmadın.",
+    "nothing": "Bu hafta henüz tekrar yapılmadı."
+  },
   "capture": {
     "title": "Kamerayla ekle",
     "intro": "Kitabındaki sayfanın fotoğrafını çek ve ilgili paragrafı kırp. Metin telefonda okunur; fotoğraf hiçbir yere gönderilmez ve hemen silinir. Okunan metin yalnızca bu telefonda, Metinler sekmesindeki \"Sayfalarım\" bölümünde saklanır.",
