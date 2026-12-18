@@ -1,0 +1,623 @@
+% run 005, 2026-12-18, prompts/annotate.md version 2, annotator: Claude Opus (subagent)
+## e01
+= Nehrin kıyısı kır çiçekleriyle kaplıydı.
+The | function | (belirli tanımlık)
+bank | noun | kıyı | bank: kıyı
+of | function | -in
+the | function | (belirli tanımlık)
+river | noun | nehir | river: nehir
+was | function | (was covered: kaplıydı)
+covered | verb | kaplı | cover: kaplamak
+in | function | (covered in: ile kaplı)
+wild | adjective | yabani | wild: yabani
+flowers | noun | çiçekler | flower: çiçek
++ grammar | was covered | be + past participle | kaplıydı (edilgen yapı)
++ collocation | covered in | be covered in | ile kaplı olmak
++ collocation | wild flowers | wild flower | kır çiçeği
+## e02
+= Gürültüye artık dayanamıyordu.
+She | function | o (kadın)
+could | function | (could not bear: dayanamıyordu)
+not | function | (could not bear: dayanamıyordu)
+bear | verb | dayanmak | bear: katlanmak, dayanmak
+the | function | (belirli tanımlık)
+noise | noun | gürültü | noise: gürültü
+any | function | (any longer: artık)
+longer | adverb | (any longer: artık) | long: uzun süre
++ grammar | could not bear | could not + verb | dayanamıyordu (geçmişte yapamama)
++ fixed-phrase | any longer | not … any longer | artık (değil)
+## e03
+= Sahilin yakınında küçük bir otel işletiyor.
+He | function | o (erkek)
+runs | verb | işletiyor | run: işletmek, yönetmek
+a | function | bir
+small | adjective | küçük | small: küçük
+hotel | noun | otel | hotel: otel
+near | function | yakınında
+the | function | (belirli tanımlık)
+coast | noun | sahil | coast: sahil, kıyı
+## e04
+= Toplantı yaklaşık iki saat sürecek.
+The | function | (belirli tanımlık)
+meeting | noun | toplantı | meeting: toplantı
+will | function | (will last: sürecek)
+last | verb | sürecek | last: sürmek
+about | function | yaklaşık
+two | number | iki
+hours | noun | saat | hour: saat
++ grammar | will last | will + verb | sürecek (gelecek zaman)
+## e05
+= Lütfen içeri girerken basamağa dikkat edin.
+Please | function | lütfen
+mind | verb | dikkat edin | mind: dikkat etmek
+the | function | (belirli tanımlık)
+step | noun | basamak | step: basamak
+when | function | -dığında, -ken
+you | function | siz
+come | verb | (come in: içeri girmek) | come: gelmek
+in | function | (come in: içeri girmek)
++ fixed-phrase | mind the step | mind the step | basamağa dikkat etmek
++ phrasal-verb | come in | come in | içeri girmek
+## e06
+= Şirket elli işçiyi işten çıkaracak.
+The | function | (belirli tanımlık)
+company | noun | şirket | company: şirket
+is | function | (is going to fire: işten çıkaracak)
+going | function | (is going to fire: işten çıkaracak)
+to | function | (is going to fire: işten çıkaracak)
+fire | verb | işten çıkarmak | fire: işten çıkarmak, kovmak
+fifty | number | elli
+workers | noun | işçi | worker: işçi
++ grammar | is going to fire | be going to + verb | işten çıkaracak (plan, niyet)
+## e07
+= Adil bir karardı ve kimse şikâyet etmedi.
+It | function | o
+was | function | -di (idi)
+a | function | bir
+fair | adjective | adil | fair: adil
+decision | noun | karar | decision: karar
+and | function | ve
+nobody | function | kimse
+complained | verb | şikâyet etti | complain: şikâyet etmek
+## e08
+= Hâlâ bir cevap bekliyor.
+She | function | o (kadın)
+is | function | (is waiting: bekliyor)
+still | adverb | hâlâ | still: hâlâ
+waiting | verb | bekliyor | wait: beklemek
+for | function | (wait for: beklemek)
+an | function | bir
+answer | noun | cevap | answer: cevap
++ grammar | is … waiting | be + -ing | bekliyor (şu anda süren eylem)
++ phrasal-verb | waiting for | wait for | -i beklemek
+## e09
+= Saçını keserken kıpırdamadan otur.
+Sit | verb | otur | sit: oturmak
+still | adjective | kıpırdamadan | still: hareketsiz
+while | function | -ken
+I | function | ben
+cut | verb | keserken | cut: kesmek
+your | function | senin
+hair | noun | saç | hair: saç
++ collocation | Sit still | sit still | kıpırdamadan oturmak
+## e10
+= Kitap oldukça uzundu ama keyifle okudum.
+The | function | (belirli tanımlık)
+book | noun | kitap | book: kitap
+was | function | -di (idi)
+rather | adverb | oldukça | rather: oldukça
+long | adjective | uzun | long: uzun
+but | function | ama
+I | function | ben
+enjoyed | verb | keyif aldım, beğendim | enjoy: keyif almak
+it | function | onu
+## e11
+= Dün gece neredeyse hiç uyumadı.
+He | function | o (erkek)
+hardly | adverb | neredeyse hiç | hardly: neredeyse hiç
+slept | verb | uyudu | sleep: uyumak
+last | adjective | (last night: dün gece) | last: geçen, son
+night | noun | (last night: dün gece) | night: gece
++ fixed-phrase | last night | last night | dün gece
+## e12
+= Dağlarda şirin bir köyde yaşıyorlar.
+They | function | onlar
+live | verb | yaşıyorlar | live: yaşamak
+in | function | -de
+a | function | bir
+pretty | adjective | şirin, güzel | pretty: güzel, şirin
+village | noun | köy | village: köy
+in | function | -de
+the | function | (belirli tanımlık)
+mountains | noun | dağlar | mountain: dağ
+## e13
+= Sınav oldukça zordu.
+The | function | (belirli tanımlık)
+test | noun | sınav | test: sınav
+was | function | -di (idi)
+pretty | adverb | oldukça | pretty: oldukça
+difficult | adjective | zor | difficult: zor
+## e14
+= Aslında Londra'ya hiç gitmedim.
+Actually | adverb | aslında | actually: aslında
+I | function | ben
+have | function | (have never been: hiç gitmedim)
+never | adverb | hiç | never: asla, hiç
+been | verb | gitmiş, bulunmuş | be: bulunmak
+to | function | -e
+London | name | Londra (şehir)
++ grammar | have … been | have + past participle | hiç gitmedim (şimdiye kadarki deneyim)
++ fixed-phrase | been to | have been to | -e gitmiş olmak
+## e15
+= Teklifi düşünmeden reddetti.
+She | function | o (kadın)
+turned | verb | (turned down: reddetti) | turn: çevirmek
+the | function | (belirli tanımlık)
+offer | noun | teklif | offer: teklif
+down | function | (turned down: reddetti)
+without | function | -meden
+thinking | verb | düşünmeden | think: düşünmek
++ phrasal-verb | turned … down | turn down | reddetmek
+## e16
+= Beni saat altıda istasyondan alabilir misin?
+Could | function | (could you: -ebilir misin)
+you | function | sen
+pick | verb | (pick up: arabayla almak) | pick: seçmek, toplamak
+me | function | beni
+up | function | (pick up: arabayla almak)
+from | function | -den
+the | function | (belirli tanımlık)
+station | noun | istasyon | station: istasyon
+at | function | (saat) -de
+six | number | altı
++ grammar | Could you pick | could you + verb | alabilir misin (kibar rica)
++ phrasal-verb | pick … up | pick up | (birini) arabayla almak
+## e17
+= Toplantıyı cumaya kadar erteledi.
+He | function | o (erkek)
+put | verb | (put off: erteledi) | put: koymak
+the | function | (belirli tanımlık)
+meeting | noun | toplantı | meeting: toplantı
+off | function | (put off: erteledi)
+until | function | -e kadar
+Friday | name | cuma (gün adı)
++ phrasal-verb | put … off | put off | ertelemek
+## e18
+= Kelimeyi sözlükte aradım.
+I | function | ben
+looked | verb | (looked up: aradım) | look: bakmak
+the | function | (belirli tanımlık)
+word | noun | kelime | word: kelime
+up | function | (looked up: aradım)
+in | function | -de
+a | function | bir
+dictionary | noun | sözlük | dictionary: sözlük
++ phrasal-verb | looked … up | look up | (sözlükte) aramak, bakmak
+## e19
+= Fırtına yüzünden konseri iptal ettiler.
+They | function | onlar
+called | verb | (called off: iptal ettiler) | call: çağırmak
+the | function | (belirli tanımlık)
+concert | noun | konser | concert: konser
+off | function | (called off: iptal ettiler)
+because | function | (because of: yüzünden)
+of | function | (because of: yüzünden)
+the | function | (belirli tanımlık)
+storm | noun | fırtına | storm: fırtına
++ phrasal-verb | called … off | call off | iptal etmek
++ fixed-phrase | because of | because of | yüzünden, -den dolayı
+## e20
+= Lütfen içeri girmeden önce ayakkabılarınızı çıkarın.
+Please | function | lütfen
+take | verb | (take off: çıkarın) | take: almak
+your | function | sizin
+shoes | noun | ayakkabılar | shoe: ayakkabı
+off | function | (take off: çıkarın)
+before | function | -meden önce
+you | function | siz
+come | verb | (come in: içeri girmek) | come: gelmek
+in | function | (come in: içeri girmek)
++ phrasal-verb | take … off | take off | (giysi, ayakkabı) çıkarmak
++ phrasal-verb | come in | come in | içeri girmek
+## e21
+= Bu sabah sütümüz bitti.
+We | function | biz
+ran | verb | (ran out of: bitti) | run: koşmak
+out | function | (ran out of: bitti)
+of | function | (ran out of: bitti)
+milk | noun | süt | milk: süt
+this | function | bu
+morning | noun | sabah | morning: sabah
++ phrasal-verb | ran out of | run out of | (bir şey) bitmek, tükenmek
+## e22
+= Büyükannesine çekmiş.
+She | function | o (kadın)
+takes | verb | (takes after: çekmiş, benziyor) | take: almak
+after | function | (takes after: çekmiş, benziyor)
+her | function | onun (kadın)
+grandmother | noun | büyükanne | grandmother: büyükanne
++ phrasal-verb | takes after | take after | (aileden birine) çekmek, benzemek
+## e23
+= Uçak bir saat geç kalktı.
+The | function | (belirli tanımlık)
+plane | noun | uçak | plane: uçak
+took | verb | (took off: kalktı) | take: almak
+off | function | (took off: kalktı)
+an | function | bir
+hour | noun | saat | hour: saat
+late | adverb | geç | late: geç
++ phrasal-verb | took off | take off | (uçak) kalkmak, havalanmak
+## e24
+= Temizlik yaparken eski bir fotoğrafa rastladım.
+I | function | ben
+came | verb | (came across: rastladım) | come: gelmek
+across | function | (came across: rastladım)
+an | function | bir
+old | adjective | eski | old: eski
+photo | noun | fotoğraf | photo: fotoğraf
+while | function | -ken
+cleaning | verb | temizlik yaparken | clean: temizlemek
++ phrasal-verb | came across | come across | -e rastlamak, tesadüfen bulmak
+## e25
+= Sınav çocuk oyuncağıydı.
+The | function | (belirli tanımlık)
+exam | noun | sınav | exam: sınav
+was | function | -di (idi)
+a | function | (a piece of cake: çocuk oyuncağı)
+piece | noun | (a piece of cake: çocuk oyuncağı) | piece: parça
+of | function | (a piece of cake: çocuk oyuncağı)
+cake | noun | (a piece of cake: çocuk oyuncağı) | cake: kek, pasta
++ idiom | a piece of cake | a piece of cake | çocuk oyuncağı, çok kolay
+## e26
+= Kuzenlerimi kırk yılda bir görüyorum.
+I | function | ben
+see | verb | görüyorum | see: görmek
+my | function | benim
+cousins | noun | kuzenler | cousin: kuzen
+once | adverb | (once in a blue moon: kırk yılda bir) | once: bir kez
+in | function | (once in a blue moon: kırk yılda bir)
+a | function | (once in a blue moon: kırk yılda bir)
+blue | adjective | (once in a blue moon: kırk yılda bir) | blue: mavi
+moon | noun | (once in a blue moon: kırk yılda bir) | moon: ay
++ idiom | once in a blue moon | once in a blue moon | kırk yılda bir, çok nadiren
+## e27
+= Kendini pek iyi hissetmiyordu, bu yüzden yatakta kaldı.
+He | function | o (erkek)
+was | function | (was feeling: hissediyordu)
+feeling | verb | hissediyordu | feel: hissetmek
+under | function | (under the weather: keyifsiz, hafif hasta)
+the | function | (under the weather: keyifsiz, hafif hasta)
+weather | noun | (under the weather: keyifsiz, hafif hasta) | weather: hava
+so | function | bu yüzden
+he | function | o (erkek)
+stayed | verb | kaldı | stay: kalmak
+in | function | -de
+bed | noun | yatak | bed: yatak
++ grammar | was feeling | was + -ing | hissediyordu (geçmişte süren durum)
++ idiom | under the weather | under the weather | keyifsiz, hafif hasta
++ collocation | stayed in bed | stay in bed | yatakta kalmak
+## e28
+= Bugünlük bu kadar yeter, eve gidelim.
+Let's | function | (öneri: -elim)
+call | verb | (call it a day: bugünlük bırakmak) | call: demek, adlandırmak
+it | function | (call it a day: bugünlük bırakmak)
+a | function | (call it a day: bugünlük bırakmak)
+day | noun | (call it a day: bugünlük bırakmak) | day: gün
+and | function | ve
+go | verb | gidelim | go: gitmek
+home | adverb | eve | home: eve
++ idiom | call it a day | call it a day | (işi) bugünlük bırakmak, paydos etmek
++ collocation | go home | go home | eve gitmek
+## e29
+= Onlar yüzerken çocuklara göz kulak oldu.
+She | function | o (kadın)
+kept | verb | (kept an eye on: göz kulak oldu) | keep: tutmak
+an | function | (kept an eye on: göz kulak oldu)
+eye | noun | (kept an eye on: göz kulak oldu) | eye: göz
+on | function | (kept an eye on: göz kulak oldu)
+the | function | (belirli tanımlık)
+children | noun | çocuklar | child: çocuk
+while | function | -ken
+they | function | onlar
+swam | verb | yüzerken | swim: yüzmek
++ idiom | kept an eye on | keep an eye on | -e göz kulak olmak
+## e30
+= Soğuğa rağmen yürüyüşe çıktılar.
+In | function | (in spite of: -e rağmen)
+spite | function | (in spite of: -e rağmen)
+of | function | (in spite of: -e rağmen)
+the | function | (belirli tanımlık)
+cold | noun | soğuk | cold: soğuk
+they | function | onlar
+went | verb | (went for a walk: yürüyüşe çıktılar) | go: gitmek
+for | function | (went for a walk: yürüyüşe çıktılar)
+a | function | bir
+walk | noun | yürüyüş | walk: yürüyüş
++ fixed-phrase | In spite of | in spite of | -e rağmen
++ collocation | went for a walk | go for a walk | yürüyüşe çıkmak
+## e31
+= Bildiğim kadarıyla dükkân pazar günleri kapalı.
+As | function | (as far as I know: bildiğim kadarıyla)
+far | function | (as far as I know: bildiğim kadarıyla)
+as | function | (as far as I know: bildiğim kadarıyla)
+I | function | ben
+know | verb | bildiğim | know: bilmek
+the | function | (belirli tanımlık)
+shop | noun | dükkân | shop: dükkân
+is | function | -dir
+closed | adjective | kapalı | closed: kapalı
+on | function | -de
+Sundays | name | pazar günleri (gün adı)
++ fixed-phrase | As far as I know | as far as I know | bildiğim kadarıyla
+## e32
+= Öte yandan daire çok ucuz.
+On | function | (on the other hand: öte yandan)
+the | function | (on the other hand: öte yandan)
+other | function | (on the other hand: öte yandan)
+hand | noun | (on the other hand: öte yandan) | hand: el
+the | function | (belirli tanımlık)
+flat | noun | daire | flat: daire
+is | function | -dir
+very | adverb | çok | very: çok
+cheap | adjective | ucuz | cheap: ucuz
++ fixed-phrase | On the other hand | on the other hand | öte yandan, diğer taraftan
+## e33
+= Trene yetişmek için erken çıktı.
+He | function | o (erkek)
+left | verb | çıktı, ayrıldı | leave: ayrılmak
+early | adverb | erken | early: erken
+in | function | (in order to: -mek için)
+order | function | (in order to: -mek için)
+to | function | (in order to: -mek için)
+catch | verb | yetişmek | catch: yakalamak, yetişmek
+the | function | (belirli tanımlık)
+train | noun | tren | train: tren
++ fixed-phrase | in order to | in order to | -mek için
++ collocation | catch the train | catch the train | trene yetişmek
+## e34
+= Zil çalar çalmaz çocuklar dışarı koştu.
+As | function | (as soon as: -ir -mez)
+soon | function | (as soon as: -ir -mez)
+as | function | (as soon as: -ir -mez)
+the | function | (belirli tanımlık)
+bell | noun | zil | bell: zil
+rang | verb | çaldı | ring: çalmak
+the | function | (belirli tanımlık)
+children | noun | çocuklar | child: çocuk
+ran | verb | koştu | run: koşmak
+outside | adverb | dışarı | outside: dışarı
++ fixed-phrase | As soon as | as soon as | -ir -mez
+## e35
+= İlk satırda bir hata yaptı.
+She | function | o (kadın)
+made | verb | yaptı | make: yapmak
+a | function | bir
+mistake | noun | hata | mistake: hata
+in | function | -de
+the | function | (belirli tanımlık)
+first | adjective | ilk | first: ilk, birinci
+line | noun | satır | line: satır
++ collocation | made a mistake | make a mistake | hata yapmak
+## e36
+= Bir dili iyi öğrenmek zaman alır.
+It | function | (öznenin yerini tutar)
+takes | verb | alır | take: almak, gerektirmek
+time | noun | zaman | time: zaman
+to | function | (mastar eki: -mek)
+learn | verb | öğrenmek | learn: öğrenmek
+a | function | bir
+language | noun | dil | language: dil
+well | adverb | iyi | well: iyi
++ collocation | takes time | take time | zaman almak
+## e37
+= Her ayrıntıya dikkat etti.
+He | function | o (erkek)
+paid | verb | (paid attention: dikkat etti) | pay: ödemek
+attention | noun | dikkat | attention: dikkat
+to | function | -e
+every | function | her
+detail | noun | ayrıntı | detail: ayrıntı
++ collocation | paid attention to | pay attention to | -e dikkat etmek
+## e38
+= Yarın kuzeyde şiddetli yağmur bekleniyor.
+Heavy | adjective | şiddetli | heavy: şiddetli, yoğun
+rain | noun | yağmur | rain: yağmur
+is | function | (is expected: bekleniyor)
+expected | verb | bekleniyor | expect: beklemek
+in | function | -de
+the | function | (belirli tanımlık)
+north | noun | kuzey | north: kuzey
+tomorrow | adverb | yarın | tomorrow: yarın
++ collocation | Heavy rain | heavy rain | şiddetli yağmur
++ grammar | is expected | be + past participle | bekleniyor (edilgen yapı)
+## e39
+= Trafiğe rağmen zamanında vardık.
+In | function | (in spite of: -e rağmen)
+spite | function | (in spite of: -e rağmen)
+of | function | (in spite of: -e rağmen)
+the | function | (belirli tanımlık)
+traffic | noun | trafik | traffic: trafik
+we | function | biz
+arrived | verb | vardık | arrive: varmak
+on | function | (on time: zamanında)
+time | noun | (on time: zamanında) | time: zaman
++ fixed-phrase | In spite of | in spite of | -e rağmen
++ fixed-phrase | on time | on time | zamanında
+## e40
+= Tatili dört gözle bekliyor.
+She | function | o (kadın)
+is | function | (is looking: bekliyor)
+looking | verb | (looking forward to: dört gözle bekliyor) | look: bakmak
+forward | adverb | (looking forward to: dört gözle bekliyor) | forward: ileri
+to | function | (looking forward to: dört gözle bekliyor)
+the | function | (belirli tanımlık)
+holiday | noun | tatil | holiday: tatil
++ grammar | is looking | be + -ing | bekliyor (şu anda süren durum)
++ phrasal-verb | looking forward to | look forward to | -i dört gözle beklemek
+## e41
+= Bir hafta sonra bu fikirden vazgeçti.
+He | function | o (erkek)
+gave | verb | (gave up: vazgeçti) | give: vermek
+the | function | (belirli tanımlık)
+idea | noun | fikir | idea: fikir
+up | function | (gave up: vazgeçti)
+after | function | sonra
+a | function | bir
+week | noun | hafta | week: hafta
++ phrasal-verb | gave … up | give up | vazgeçmek, bırakmak
+## e42
+= Aslına bakarsan sana katılıyorum.
+As | function | (as a matter of fact: aslına bakarsan)
+a | function | (as a matter of fact: aslına bakarsan)
+matter | noun | (as a matter of fact: aslına bakarsan) | matter: mesele
+of | function | (as a matter of fact: aslına bakarsan)
+fact | noun | (as a matter of fact: aslına bakarsan) | fact: gerçek
+I | function | ben
+agree | verb | katılıyorum | agree: katılmak
+with | function | (agree with: -e katılmak)
+you | function | sana
++ fixed-phrase | As a matter of fact | as a matter of fact | aslına bakarsan, aslında
++ phrasal-verb | agree with | agree with | -e katılmak, ile aynı fikirde olmak
+## e43
+= Otoyolda benzinimiz bitti.
+We | function | biz
+ran | verb | (ran out of: bitti) | run: koşmak
+out | function | (ran out of: bitti)
+of | function | (ran out of: bitti)
+petrol | noun | benzin | petrol: benzin
+on | function | -de
+the | function | (belirli tanımlık)
+motorway | noun | otoyol | motorway: otoyol
++ phrasal-verb | ran out of | run out of | (bir şey) bitmek, tükenmek
+## e44
+= Hasta komşusuna baktı.
+She | function | o (kadın)
+took | verb | (took care of: baktı) | take: almak
+care | noun | (took care of: baktı) | care: bakım, ilgi
+of | function | (took care of: baktı)
+her | function | onun (kadın)
+sick | adjective | hasta | sick: hasta
+neighbour | noun | komşu | neighbour: komşu
++ phrasal-verb | took care of | take care of | -e bakmak, ilgilenmek
+## e45
+= Bu arada, kız kardeşin bu sabah aradı.
+By | function | (by the way: bu arada)
+the | function | (by the way: bu arada)
+way | noun | (by the way: bu arada) | way: yol
+your | function | senin
+sister | noun | kız kardeş | sister: kız kardeş
+called | verb | aradı | call: telefonla aramak
+this | function | bu
+morning | noun | sabah | morning: sabah
++ fixed-phrase | By the way | by the way | bu arada
+## e46
+= Yaşlı adam meydanı yavaşça yürüyerek geçti.
+The | function | (belirli tanımlık)
+old | adjective | yaşlı | old: yaşlı
+man | noun | adam | man: adam
+walked | verb | yürüdü | walk: yürümek
+slowly | adverb | yavaşça | slowly: yavaşça
+across | function | bir ucundan öbür ucuna
+the | function | (belirli tanımlık)
+square | noun | meydan | square: meydan
+## e47
+= Taze ekmek ve biraz peynir aldı.
+She | function | o (kadın)
+bought | verb | aldı | buy: satın almak
+fresh | adjective | taze | fresh: taze
+bread | noun | ekmek | bread: ekmek
+and | function | ve
+some | function | biraz
+cheese | noun | peynir | cheese: peynir
+## e48
+= Tepeyi tırmanıp eski kiliseye yürüdü.
+She | function | o (kadın)
+walked | verb | yürüdü | walk: yürümek
+up | function | yukarı
+the | function | (belirli tanımlık)
+hill | noun | tepe | hill: tepe
+to | function | -e
+the | function | (belirli tanımlık)
+old | adjective | eski | old: eski
+church | noun | kilise | church: kilise
+## e49
+= Mutfağı parlak bir sarıya boyadılar.
+They | function | onlar
+painted | verb | boyadılar | paint: boyamak
+the | function | (belirli tanımlık)
+kitchen | noun | mutfak | kitchen: mutfak
+a | function | bir
+bright | adjective | parlak, canlı | bright: parlak
+yellow | noun | sarı | yellow: sarı
+## e50
+= Radyoyu açtım ve pencereyi açtım.
+I | function | ben
+turned | verb | (turned on: açtım) | turn: çevirmek
+on | function | (turned on: açtım)
+the | function | (belirli tanımlık)
+radio | noun | radyo | radio: radyo
+and | function | ve
+opened | verb | açtım | open: açmak
+the | function | (belirli tanımlık)
+window | noun | pencere | window: pencere
++ phrasal-verb | turned on | turn on | (cihazı) açmak
+## e51
+= Tren geldiğinde bir saattir bekliyordu.
+She | function | o (kadın)
+had | function | (had been waiting: bekliyordu)
+been | function | (had been waiting: bekliyordu)
+waiting | verb | bekliyordu | wait: beklemek
+for | function | (süre) -dir
+an | function | bir
+hour | noun | saat | hour: saat
+when | function | -dığında
+the | function | (belirli tanımlık)
+train | noun | tren | train: tren
+arrived | verb | geldi | arrive: varmak, gelmek
++ grammar | had been waiting | had been + -ing | bekliyordu (o ana kadar süren eylem)
+## e52
+= Köprü 1900'de yapıldı.
+The | function | (belirli tanımlık)
+bridge | noun | köprü | bridge: köprü
+was | function | (was built: yapıldı)
+built | verb | yapıldı | build: inşa etmek
+in | function | -de
+1900 | number | 1900
++ grammar | was built | be + past participle | yapıldı (edilgen yapı)
+## e53
+= Eskiden her hafta sonu futbol oynardım.
+I | function | ben
+used | function | (used to: eskiden -erdim)
+to | function | (used to: eskiden -erdim)
+play | verb | oynardım | play: oynamak
+football | noun | futbol | football: futbol
+every | function | her
+weekend | noun | hafta sonu | weekend: hafta sonu
++ grammar | used to play | used to + verb | eskiden oynardım (geçmişteki alışkanlık)
+## e54
+= Beni aramalıydın.
+You | function | sen
+should | function | (should have called: aramalıydın)
+have | function | (should have called: aramalıydın)
+called | verb | aramalıydın | call: telefonla aramak
+me | function | beni
++ grammar | should have called | should have + past participle | aramalıydın (yapılmamış olana pişmanlık, eleştiri)
+## e55
+= Geç kalabilir.
+He | function | o (erkek)
+might | function | (might be: olabilir)
+be | function | (might be late: geç kalabilir)
+late | adjective | geç | late: geç
++ grammar | might be | might + verb | olabilir (olasılık)
++ collocation | be late | be late | geç kalmak
+## e56
+= Pencere açıktı ve oda soğuktu.
+The | function | (belirli tanımlık)
+window | noun | pencere | window: pencere
+was | function | -di (idi)
+open | adjective | açık | open: açık
+and | function | ve
+the | function | (belirli tanımlık)
+room | noun | oda | room: oda
+was | function | -di (idi)
+cold | adjective | soğuk | cold: soğuk
