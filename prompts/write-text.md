@@ -28,7 +28,16 @@ never does.
   25; everyday words, a harder word only when the sentence makes it clear.
 - B2: 600–900 words, about 16–20 words a sentence on average and none over
   35; phrasal verbs, collocations and a few idioms used naturally.
+- A long text (asked by the owner 2026-12-18) is about twice that: B1
+  700–900 words, B2 1,200–1,500, with the same sentence limits.
 - British spelling. No headings, lists or footnotes inside the text.
+
+## Stories
+
+A story is invented and has no `sources`: its people and places are made up,
+and nothing in it claims to be fact. B1 about 500–600 words, B2 about
+800–1,000, with the sentence limits above. A line of speech is a sentence of
+its own.
 
 ## The file
 

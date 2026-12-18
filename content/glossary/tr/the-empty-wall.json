@@ -1,0 +1,2305 @@
+{
+  "id": "the-empty-wall",
+  "language": "tr",
+  "title": {
+    "text": "Boş Duvar",
+    "words": [["(belirli tanımlık)"], ["boş", "boş"], ["duvar", "duvar"]]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "22 Ağustos 1911 Salı sabahı, Louis Béroud adında bir ressam, Mona Lisa'nın önünde çalışmak niyetiyle Louvre'un salonlarından birine girdi.",
+        "words": [
+          ["(on the morning of: ... sabahı)"],
+          ["(on the morning of: ... sabahı)"],
+          ["sabah", "sabah"],
+          ["(on the morning of: ... sabahı)"],
+          ["salı"],
+          ["yirmi iki"],
+          ["ağustos"],
+          ["bin dokuz yüz on bir"],
+          ["bir"],
+          ["ressam", "ressam"],
+          ["adında, adlı", "adlandırmak"],
+          ["Louis (erkek adı)"],
+          ["Béroud (soyadı)"],
+          ["girdi", "yürümek"],
+          ["-e (içine)"],
+          ["biri"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["salonlar", "oda, salon"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Louvre (Paris'teki müze)"],
+          ["niyetiyle", "niyetinde olmak"],
+          ["(mastar eki: -mek)"],
+          ["çalışmak", "çalışmak"],
+          ["(in front of: -in önünde)"],
+          ["(in front of: -in önünde)"],
+          ["(in front of: -in önünde)"],
+          ["(belirli tanımlık)"],
+          ["Mona Lisa (tablonun adı)"],
+          ["Mona Lisa (tablonun adı)"]
+        ],
+        "units": ["... günü sabahı", "-in önünde"]
+      },
+      {
+        "text": "Tablonun olması gereken yerde dört demir çengel buldu.",
+        "words": [
+          ["-dığı yerde"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo, resim"],
+          ["(should have been: olması gerekirdi)"],
+          ["(should have been: olması gerekirdi)"],
+          ["(should have been: olması gerekirdi)", "olmak, bulunmak"],
+          ["o (erkek)"],
+          ["buldu", "bulmak"],
+          ["dört"],
+          ["demir", "demir"],
+          ["çengeller", "çengel, kanca"]
+        ],
+        "units": ["olması gerekirdi (olması gereken ama olmayan durum)"]
+      },
+      {
+        "text": "Pek de endişeli değildi.",
+        "words": [
+          ["o (erkek)"],
+          ["(was not: değildi)"],
+          ["değil"],
+          ["pek, özellikle", "özellikle"],
+          ["endişeli", "endişeli, kaygılı"]
+        ]
+      },
+      {
+        "text": "Tablolar fotoğraflanmak ya da temizlenmek üzere sık sık indirilirdi ve duvardaki boş bir yer kimseyi telaşlandırmazdı.",
+        "words": [
+          ["tablolar, resimler", "resim, tablo"],
+          ["(were taken down: indirilirdi)"],
+          ["sık sık", "sık sık"],
+          ["(taken down: indirilmiş)", "almak"],
+          ["(taken down: indirilmiş)"],
+          ["(amaç: -mek için)"],
+          ["(be photographed: fotoğraflanmak)"],
+          ["fotoğraflanmak", "fotoğrafını çekmek"],
+          ["ya da"],
+          ["temizlenmek", "temizlemek"],
+          ["ve"],
+          ["bir"],
+          ["boş", "boş"],
+          ["yer, boşluk", "boşluk, yer"],
+          ["-de (üzerinde)"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"],
+          ["telaşlandırdı", "telaşlandırmak, endişelendirmek"],
+          ["kimseyi"]
+        ],
+        "units": [
+          "(asılı bir şeyi) indirmek",
+          "indirilirdi (edilgen)",
+          "fotoğraflanmak (edilgen mastar)"
+        ]
+      },
+      {
+        "text": "Ama öğleye doğru tablo hâlâ geri gelmemişti ve o da sormak için bir bekçi gönderdi.",
+        "words": [
+          ["ama"],
+          ["-e kadar, -e doğru"],
+          ["geç", "geç"],
+          ["sabah", "sabah"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo, resim"],
+          ["(had not come back: geri gelmemişti)"],
+          ["hâlâ", "hâlâ"],
+          ["(had not come back: geri gelmemişti)"],
+          ["(come back: geri gelmek)", "gelmek"],
+          ["(come back: geri gelmek)"],
+          ["ve"],
+          ["o (erkek)"],
+          ["gönderdi", "göndermek"],
+          ["bir"],
+          ["bekçi, görevli", "bekçi, güvenlik görevlisi"],
+          ["(amaç: -mek için)"],
+          ["sormak", "sormak"]
+        ],
+        "units": [
+          "sabahın geç saatleri, öğleye yakın",
+          "geri gelmek, dönmek",
+          "hâlâ geri gelmemişti (o ana kadar olmamış)"
+        ]
+      },
+      {
+        "text": "Tablo fotoğrafçılarda da değildi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fotoğrafçılar", "fotoğrafçı"],
+          ["(did not have: elinde değildi)"],
+          ["değil"],
+          ["elinde bulundurmak", "sahip olmak"],
+          ["onu (tabloyu)"]
+        ]
+      },
+      {
+        "text": "Öğle saatlerinde alarm verildi ve çok geçmeden çerçeve ile cam muhafazası bir servis merdiveninde ortaya çıktı.",
+        "words": [
+          ["sularında, civarında"],
+          ["öğle", "öğle vakti"],
+          ["(belirli tanımlık)"],
+          ["(raise the alarm: alarm vermek)", "alarm, tehlike işareti"],
+          ["(was raised: verildi)"],
+          ["(raise the alarm: alarm vermek)", "kaldırmak, yükseltmek"],
+          ["ve"],
+          ["(before long: çok geçmeden)"],
+          ["(before long: çok geçmeden)", "uzun süre"],
+          ["(belirli tanımlık)"],
+          ["çerçeve", "çerçeve"],
+          ["ile, ve"],
+          ["onun (tablonun)"],
+          ["cam", "cam"],
+          ["muhafaza, kasa", "kutu, muhafaza"],
+          ["(turned up: ortaya çıktı)", "dönmek"],
+          ["(turned up: ortaya çıktı)"],
+          ["-de"],
+          ["bir"],
+          ["servis", "hizmet, servis"],
+          ["merdiven", "merdiven"]
+        ],
+        "units": [
+          "alarm vermek, tehlikeyi duyurmak",
+          "verildi (edilgen)",
+          "çok geçmeden, kısa süre sonra",
+          "cam muhafaza, vitrin",
+          "(kayıp bir şey) ortaya çıkmak, bulunmak"
+        ]
+      },
+      {
+        "text": "O zamana kadar tablo bir günden uzun süredir ortada yoktu.",
+        "words": [
+          ["(by then: o zamana kadar)"],
+          ["(by then: o zamana kadar)"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo, resim"],
+          ["(had been gone: ortada yoktu)"],
+          ["(had been gone: ortada yoktu)"],
+          ["yok, kayıp", "gitmiş, kaybolmuş"],
+          ["(süre) -dir"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["bir"],
+          ["gün", "gün"]
+        ],
+        "units": [
+          "o zamana kadar, o sırada",
+          "ortada yoktu (o ana kadar süren durum)",
+          "-den fazla"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Tablo, müzenin halka kapalı olduğu pazartesi günü alınmıştı.",
+        "words": [
+          ["o (tablo)"],
+          ["(had been taken: alınmıştı)"],
+          ["(had been taken: alınmıştı)"],
+          ["alınmış, çalınmış", "almak"],
+          ["(gün) -de"],
+          ["(belirli tanımlık: o pazartesi)"],
+          ["pazartesi"],
+          ["-dığı (zaman)"],
+          ["(belirli tanımlık)"],
+          ["müze", "müze"],
+          ["-di"],
+          ["kapalı", "kapalı"],
+          ["(closed to the public: halka kapalı)"],
+          ["(closed to the public: halka kapalı)"],
+          ["halk, ziyaretçiler", "halk, kamu"]
+        ],
+        "units": ["alınmıştı (daha önce olmuş, edilgen)", "halka kapalı, ziyaretçilere kapalı"]
+      },
+      {
+        "text": "Hırsız, Kuzey İtalyalı bir boyacı ve camcı olan Vincenzo Peruggia'ydı; Paris'te yaşıyordu ve çalıştığı firma daha önce Louvre için iş yapmıştı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["hırsız", "hırsız"],
+          ["-di (idi)"],
+          ["Vincenzo (erkek adı)"],
+          ["Peruggia (soyadı)"],
+          ["bir"],
+          ["(house painter: boyacı)", "ev"],
+          ["(house painter: boyacı)", "boyacı, ressam"],
+          ["ve"],
+          ["camcı", "camcı"],
+          ["-den, -li"],
+          ["kuzey", "kuzey"],
+          ["İtalya"],
+          ["(ilgi zamiri: -an)"],
+          ["yaşayan", "yaşamak"],
+          ["-de"],
+          ["Paris"],
+          ["ve"],
+          ["(ilgi: -in, kimin)"],
+          ["firma, şirket", "firma"],
+          ["(had done: yapmıştı)"],
+          ["(had done: yapmıştı)", "yapmak"],
+          ["iş", "iş"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["Louvre (müze)"]
+        ],
+        "units": ["boya badana ustası, boyacı", "yapmıştı (daha önce olmuş)", "için iş yapmak"]
+      },
+      {
+        "text": "Hatta Mona Lisa'yı koruyan cam muhafazanın yapımına bile yardım etmişti.",
+        "words": [
+          ["o (erkek)"],
+          ["(had helped: yardım etmişti)"],
+          ["hatta, bile", "hatta, bile"],
+          ["yardım etmiş", "yardım etmek"],
+          ["(mastar eki: -mek)"],
+          ["yapmak", "yapmak"],
+          ["(belirli tanımlık)"],
+          ["cam", "cam"],
+          ["muhafaza", "kutu, muhafaza"],
+          ["(ilgi zamiri: -an)"],
+          ["koruyan", "korumak"],
+          ["(belirli tanımlık)"],
+          ["Mona Lisa (tablonun adı)"],
+          ["Mona Lisa (tablonun adı)"]
+        ],
+        "units": ["yardım bile etmişti (daha önce olmuş)", "cam muhafaza, vitrin"]
+      },
+      {
+        "text": "Müze işçilerinin giydiği beyaz önlüklerden giymişti, bu yüzden kimse ona dönüp bir daha bakmadı.",
+        "words": [
+          ["o (erkek)"],
+          ["(was wearing: giyiyordu)"],
+          ["giyiyordu", "giymek"],
+          ["(belirli tanımlık)"],
+          ["beyaz", "beyaz"],
+          ["önlük, iş gömleği", "önlük"],
+          ["(ilgi zamiri: -dığı)"],
+          ["(belirli tanımlık)"],
+          ["müzenin", "müze"],
+          ["işçiler", "işçi"],
+          ["giydiği", "giymek"],
+          ["bu yüzden"],
+          ["kimse"],
+          ["(give a second glance: dönüp bakmak)", "vermek"],
+          ["ona"],
+          ["(give a second glance: dönüp bakmak)"],
+          ["(give a second glance: dönüp bakmak)", "ikinci"],
+          ["(give a second glance: dönüp bakmak)", "bakış, göz atma"]
+        ],
+        "units": ["giyiyordu (süren eylem)", "birine dönüp bir daha bakmak, dikkat etmek"]
+      },
+      {
+        "text": "Kendi anlattığına göre sabah yedi sularında öylece içeri girmişti; ancak bazıları geceyi bir dolapta saklanarak geçirdiğine inanıyor.",
+        "words": [
+          ["(by his own account: kendi anlattığına göre)"],
+          ["(by his own account: kendi anlattığına göre)"],
+          ["kendi", "kendi"],
+          ["anlatım, ifade", "anlatım, açıklama"],
+          ["o (erkek)"],
+          ["öylece, basitçe", "sadece, basitçe"],
+          ["(walked in: içeri girdi)", "yürümek"],
+          ["(walked in: içeri girdi)"],
+          ["(saat) -de"],
+          ["yaklaşık, sularında"],
+          ["yedi"],
+          ["(in the morning: sabah)"],
+          ["(in the morning: sabah)"],
+          ["sabah", "sabah"],
+          ["-se de, oysa"],
+          ["bazıları"],
+          ["inanıyor", "inanmak"],
+          ["o (erkek)"],
+          ["(had spent: geçirmişti)"],
+          ["geçirmiş", "(zaman) geçirmek"],
+          ["(belirli tanımlık)"],
+          ["gece", "gece"],
+          ["saklanmış halde", "saklanmak, gizlenmek"],
+          ["-de (içinde)"],
+          ["bir"],
+          ["dolap", "dolap"]
+        ],
+        "units": [
+          "kendi anlattığına göre",
+          "içeri girmek",
+          "sabah, sabahleyin",
+          "geçirmişti (daha önce olmuş)",
+          "geceyi geçirmek"
+        ]
+      },
+      {
+        "text": "Salon boşalana kadar bekledi, tabloyu çengellerinden kaldırıp merdivene taşıdı ve orada onu çerçevesinden çıkardı.",
+        "words": [
+          ["o (erkek)"],
+          ["bekledi", "beklemek"],
+          ["-e kadar"],
+          ["(belirli tanımlık)"],
+          ["salon, oda", "oda"],
+          ["-di"],
+          ["boş", "boş"],
+          ["kaldırdı", "kaldırmak"],
+          ["(belirli tanımlık)"],
+          ["tablo", "resim, tablo"],
+          ["-den (üzerinden)"],
+          ["onun (tablonun)"],
+          ["çengeller", "çengel, kanca"],
+          ["ve"],
+          ["taşıdı", "taşımak"],
+          ["onu"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["merdiven", "merdiven"],
+          ["orada"],
+          ["o (erkek)"],
+          ["(took out of: -den çıkardı)", "almak"],
+          ["onu"],
+          ["(took out of: -den çıkardı)"],
+          ["(took out of: -den çıkardı)"],
+          ["onun (tablonun)"],
+          ["çerçeve", "çerçeve"]
+        ],
+        "units": ["bir şeyi -den kaldırıp almak", "bir şeyi -den çıkarmak"]
+      },
+      {
+        "text": "Tablo küçüktür ve tuval yerine ahşap bir pano üzerine yapılmıştır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["-dir"],
+          ["küçük", "küçük"],
+          ["ve"],
+          ["o"],
+          ["(is done: yapılmıştır)"],
+          ["yapılmış", "yapmak"],
+          ["üzerine"],
+          ["bir"],
+          ["ahşap", "tahta, ahşap"],
+          ["pano, levha", "pano, levha"],
+          ["(rather than: yerine)"],
+          ["(rather than: yerine)"],
+          ["üzerine"],
+          ["tuval", "tuval, kanvas"]
+        ],
+        "units": ["yapılmıştır (edilgen)", "yerine, -den ziyade"]
+      }
+    ],
+    [
+      {
+        "text": "Merdivenlerin dibinde başı derde girdi: avluya açılan kapı kilitliydi.",
+        "words": [
+          ["(at the bottom of: -in dibinde)"],
+          ["(at the bottom of: -in dibinde)"],
+          ["dip, alt", "dip, alt kısım"],
+          ["(at the bottom of: -in dibinde)"],
+          ["(belirli tanımlık)"],
+          ["merdivenler", "merdiven"],
+          ["o (erkek)"],
+          ["(ran into trouble: başı derde girdi)", "koşmak"],
+          ["(ran into trouble: başı derde girdi)"],
+          ["dert, sorun", "sorun, dert"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["-e açılan"],
+          ["(belirli tanımlık)"],
+          ["avlu", "avlu"],
+          ["-di"],
+          ["kilitli", "kilitli"]
+        ],
+        "units": ["-in dibinde, -in en altında", "başı derde girmek, bir sorunla karşılaşmak"]
+      },
+      {
+        "text": "Kapı tokmağını tornavidayla sökmeye başlamıştı ki müzede çalışan bir tesisatçı çıkageldi.",
+        "words": [
+          ["o (erkek)"],
+          ["(had started: başlamıştı)"],
+          ["başlamış", "başlamak"],
+          ["(taking off: sökmek)", "almak"],
+          ["(taking off: sökmek)"],
+          ["(belirli tanımlık)"],
+          ["kapı tokmağı", "kapı tokmağı, kapı kolu"],
+          ["ile"],
+          ["bir"],
+          ["tornavida", "tornavida"],
+          ["(o sırada) ki"],
+          ["bir"],
+          ["tesisatçı", "tesisatçı"],
+          ["(ilgi zamiri: -an)"],
+          ["çalışan", "çalışmak"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["müze", "müze"],
+          ["(came along: çıkageldi)", "gelmek"],
+          ["(came along: çıkageldi)"]
+        ],
+        "units": [
+          "başlamıştı (daha önce olmuş)",
+          "(bir parçayı) sökmek, çıkarmak",
+          "çıkagelmek, oraya gelmek"
+        ]
+      },
+      {
+        "text": "Tesisatçı onu bir iş arkadaşı sandı ve onun için kapıyı açtı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["tesisatçı", "tesisatçı"],
+          ["(took him for: sandı)", "almak"],
+          ["onu"],
+          ["(took him for: sandı)"],
+          ["bir"],
+          ["iş arkadaşı", "iş arkadaşı, meslektaş"],
+          ["ve"],
+          ["açtı", "açmak"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["için"],
+          ["onun"]
+        ],
+        "units": ["birini ... sanmak"]
+      },
+      {
+        "text": "Peruggia, Leonardo'nun portresiyle Paris sokaklarına çıktı ve ortadan kayboldu.",
+        "words": [
+          ["Peruggia"],
+          ["(stepped out: dışarı çıktı)", "adım atmak"],
+          ["(stepped out: dışarı çıktı)"],
+          ["-e (içine)"],
+          ["Paris"],
+          ["ile"],
+          ["Leonardo'nun (Leonardo da Vinci)"],
+          ["portre", "portre"],
+          ["ve"],
+          ["ortadan kayboldu", "ortadan kaybolmak"]
+        ],
+        "units": ["dışarı çıkmak"]
+      }
+    ],
+    [
+      {
+        "text": "O günlerde Louvre soyulması zor bir yer değildi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Louvre (müze)"],
+          ["(was not: değildi)"],
+          ["değil"],
+          ["(in those days: o günlerde)"],
+          ["(in those days: o günlerde)"],
+          ["(in those days: o günlerde)", "gün"],
+          ["bir"],
+          ["zor", "zor"],
+          ["yer", "yer"],
+          ["(mastar eki: soyulması)"],
+          ["soymak", "soymak"]
+        ],
+        "units": ["o günlerde, o zamanlar"]
+      },
+      {
+        "text": "Giriş ücretsizdi, o büyüklükte bir bina için bekçi sayısı azdı ve tablolar duvarlara sabitlenmemişti.",
+        "words": [
+          ["giriş", "giriş"],
+          ["-di"],
+          ["ücretsiz, bedava", "ücretsiz"],
+          ["(there were: vardı)"],
+          ["(there were: vardı)"],
+          ["az"],
+          ["bekçiler", "bekçi, güvenlik görevlisi"],
+          ["için"],
+          ["bir"],
+          ["bina", "bina"],
+          ["(of its size: o büyüklükte)"],
+          ["onun"],
+          ["büyüklük, boyut", "boyut, büyüklük"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["tablolar", "tablo"],
+          ["(were not fixed: sabitlenmemişti)"],
+          ["değil"],
+          ["sabitlenmiş", "sabitlemek, tutturmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["duvarlar", "duvar"]
+        ],
+        "units": ["sabitlenmemişti (edilgen)", "bir şeyi -e sabitlemek, tutturmak"]
+      },
+      {
+        "text": "Kısa bir süre önce ulusal müzeler müdürü, Louvre'dan bir şey çalmanın Notre-Dame'ın kulelerini çalmak kadar akıl almaz olduğunu söylemişti.",
+        "words": [
+          ["(not long before: kısa süre önce)"],
+          ["(not long before: kısa süre önce)", "uzun süre"],
+          ["(not long before: kısa süre önce)"],
+          ["(belirli tanımlık)"],
+          ["müdür", "müdür, yönetici"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ulusal", "ulusal"],
+          ["müzeler", "müze"],
+          ["(had declared: söylemişti)"],
+          ["ilan etmiş, söylemiş", "ilan etmek, açıkça söylemek"],
+          ["(bağlaç: -dığını)"],
+          ["çalmak", "çalmak"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["Louvre"],
+          ["-di"],
+          ["(as … as: kadar)"],
+          ["akıl almaz, düşünülemez", "düşünülemez, akla gelmez"],
+          ["(as … as: kadar)"],
+          ["çalmak", "çalmak"],
+          ["(belirli tanımlık)"],
+          ["kuleler", "kule"],
+          ["-in"],
+          ["Notre-Dame (Paris'teki katedral)"]
+        ],
+        "units": [
+          "kısa süre önce",
+          "söylemişti (daha önce olmuş)",
+          "... kadar akıl almaz (eşitlik karşılaştırması)"
+        ]
+      },
+      {
+        "text": "Bu skandal yüzünden işini kaybetti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["skandal", "skandal"],
+          ["(cost him his job: işine mal oldu)", "mal olmak"],
+          ["ona"],
+          ["onun"],
+          ["iş", "iş"]
+        ],
+        "units": ["birinin işini kaybetmesine yol açmak, işine mal olmak"]
+      }
+    ],
+    [
+      {
+        "text": "Soruşturma çok büyüktü ama hiçbir sonuca varamadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["soruşturma", "soruşturma"],
+          ["-di"],
+          ["devasa, çok büyük", "devasa"],
+          ["ve (ama)"],
+          ["o"],
+          ["(got nowhere: sonuca varamadı)", "varmak, ulaşmak"],
+          ["(got nowhere: sonuca varamadı)"]
+        ],
+        "units": ["hiçbir sonuca varmamak, ilerleme kaydedememek"]
+      },
+      {
+        "text": "Davaya altmış kadar dedektif görevlendirildi, müze bir hafta kapalı tutuldu; sınırlar, gemiler ve trenler gözetim altına alındı.",
+        "words": [
+          ["yaklaşık, kadar"],
+          ["altmış"],
+          ["dedektifler", "dedektif"],
+          ["(were put on the case: davaya görevlendirildi)"],
+          ["(put on the case: davaya görevlendirildi)", "koymak"],
+          ["(put on the case: davaya görevlendirildi)"],
+          ["(put on the case: davaya görevlendirildi)"],
+          ["dava, olay", "dava, olay"],
+          ["(belirli tanımlık)"],
+          ["müze", "müze"],
+          ["(was shut: kapatıldı)"],
+          ["kapatıldı", "kapatmak"],
+          ["(süre) boyunca"],
+          ["bir"],
+          ["hafta", "hafta"],
+          ["ve"],
+          ["sınırlar", "sınır"],
+          ["gemiler", "gemi"],
+          ["ve"],
+          ["trenler", "tren"],
+          ["(were watched: gözetlendi)"],
+          ["gözetlendi", "gözetlemek, izlemek"]
+        ],
+        "units": [
+          "birini bir olayın soruşturmasında görevlendirmek",
+          "görevlendirildi (edilgen)",
+          "kapatıldı (edilgen)",
+          "gözetlendi (edilgen)"
+        ]
+      },
+      {
+        "text": "Geride bir parmak izi kalmıştı ve 257 müze çalışanının parmak izleri alındı, ama hiçbiri uyuşmadı.",
+        "words": [
+          ["bir"],
+          ["parmak izi", "parmak izi"],
+          ["(had been left behind: geride bırakılmıştı)"],
+          ["(had been left behind: geride bırakılmıştı)"],
+          ["(left behind: geride bırakılmış)", "bırakmak"],
+          ["(left behind: geride bırakılmış)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["parmak izleri", "iz, parmak izi"],
+          ["-in"],
+          ["iki yüz elli yedi"],
+          ["müze", "müze"],
+          ["çalışanlar", "çalışan, personel"],
+          ["(were taken: alındı)"],
+          ["alındı", "almak"],
+          ["ama"],
+          ["hiçbiri"],
+          ["-den"],
+          ["onlar"],
+          ["uyuştu, eşleşti", "eşleşmek, uyuşmak"]
+        ],
+        "units": [
+          "geride bırakmak",
+          "bırakılmıştı (daha önce olmuş, edilgen)",
+          "alındı (edilgen)",
+          "birinin parmak izini almak",
+          "hiçbiri"
+        ]
+      },
+      {
+        "text": "Peruggia'nın kendisi de eski bir çalışan olarak sorgulandı, hatta polis onun odasına bile gitti.",
+        "words": [
+          ["Peruggia"],
+          ["kendisi"],
+          ["(was questioned: sorgulandı)"],
+          ["sorgulandı", "sorgulamak"],
+          ["olarak"],
+          ["bir"],
+          ["eski", "eski, önceki"],
+          ["çalışan, işçi", "işçi, çalışan"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["hatta, bile", "hatta, bile"],
+          ["gitti, ziyaret etti", "ziyaret etmek"],
+          ["onun"],
+          ["oda", "oda"]
+        ],
+        "units": ["sorgulandı (edilgen)"]
+      },
+      {
+        "text": "O sabah başka bir yerde çalıştığı yönündeki ifadesini kabul ettiler ve tabloyu bulamadılar.",
+        "words": [
+          ["onlar"],
+          ["kabul ettiler", "kabul etmek"],
+          ["onun"],
+          ["ifade, anlattıkları", "hikâye, anlatılan"],
+          ["(bağlaç: -dığı)"],
+          ["o (erkek)"],
+          ["(had been working: çalışıyormuş)"],
+          ["(had been working: çalışıyormuş)"],
+          ["çalışıyormuş", "çalışmak"],
+          ["(somewhere else: başka bir yerde)"],
+          ["(somewhere else: başka bir yerde)"],
+          ["o"],
+          ["sabah", "sabah"],
+          ["ve"],
+          ["onlar"],
+          ["(did not find: bulmadılar)"],
+          ["(olumsuzluk: -me)"],
+          ["bulmak", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"]
+        ],
+        "units": ["çalışıyormuş (o ana kadar süren eylem)", "başka bir yer(de)"]
+      },
+      {
+        "text": "Boşluğu söylentiler doldurdu: İnsanlar işin arkasında Amerikalı bankacı J. P. Morgan'ın, ya da Fransa'yı küçük düşürmek için Almanya'nın olduğunu söylüyordu.",
+        "words": [
+          ["söylenti", "söylenti, dedikodu"],
+          ["doldurdu", "doldurmak"],
+          ["(belirli tanımlık)"],
+          ["boşluk", "boşluk, açık"],
+          ["(belirli tanımlık)"],
+          ["Amerikalı"],
+          ["bankacı", "bankacı"],
+          ["J. P. Morgan (bankacı)"],
+          ["J. P. Morgan (bankacı)"],
+          ["J. P. Morgan (bankacı)"],
+          ["(was behind it: arkasındaydı)"],
+          ["(be behind: arkasında olmak)"],
+          ["o (hırsızlık)"],
+          ["insanlar", "insanlar"],
+          ["söylüyordu", "söylemek"],
+          ["(or else: ya da)"],
+          ["(or else: ya da)"],
+          ["Almanya"],
+          ["(was behind it: arkasındaydı)"],
+          ["(in order to: -mek için)"],
+          ["(in order to: -mek için)"],
+          ["(in order to: -mek için)"],
+          ["küçük düşürmek", "küçük düşürmek, aşağılamak"],
+          ["Fransa"]
+        ],
+        "units": [
+          "boşluğu doldurmak",
+          "bir şeyin arkasında olmak, onu düzenlemiş olmak",
+          "ya da, yoksa",
+          "-mek için, -mek amacıyla"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Polis gerçekten de bir kişiyi tutukladı ama bu bir hataydı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["(vurgu: gerçekten de)"],
+          ["(make an arrest: tutuklamak)", "yapmak"],
+          ["bir"],
+          ["tutuklama", "tutuklama"],
+          ["ve (ama)"],
+          ["o (bu)"],
+          ["-di"],
+          ["bir"],
+          ["hata", "hata"]
+        ],
+        "units": ["gerçekten de yaptı (vurgulu olumlu)", "birini tutuklamak, tutuklama yapmak"]
+      },
+      {
+        "text": "Bir zamanlar şair Guillaume Apollinaire'in sekreterliğini yapmış bir Belçikalı, bir Paris gazetesine birkaç yıl önce Louvre'dan küçük heykeller çaldığını anlattı.",
+        "words": [
+          ["bir"],
+          ["Belçikalı"],
+          ["(ilgi zamiri: -an)"],
+          ["(had once been: bir zamanlar olmuştu)"],
+          ["bir zamanlar", "bir zamanlar"],
+          ["(had once been: bir zamanlar olmuştu)"],
+          ["sekreter", "sekreter"],
+          ["-in (yanında)"],
+          ["(belirli tanımlık)"],
+          ["şair", "şair"],
+          ["Guillaume (erkek adı)"],
+          ["Apollinaire (soyadı)"],
+          ["anlattı, söyledi", "anlatmak, söylemek"],
+          ["bir"],
+          ["Paris"],
+          ["gazete", "gazete"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["(had stolen: çalmıştı)"],
+          ["çalmış", "çalmak"],
+          ["küçük", "küçük"],
+          ["heykeller", "heykel"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["Louvre"],
+          ["birkaç"],
+          ["yıl", "yıl"],
+          ["önce", "daha önce"]
+        ],
+        "units": ["bir zamanlar olmuştu (daha önce olmuş)", "çalmıştı (daha önce olmuş)"]
+      },
+      {
+        "text": "Bunlardan ikisi sonunda şairin bir arkadaşının, Pablo Picasso adında 29 yaşında bir ressamın eline geçmişti.",
+        "words": [
+          ["iki"],
+          ["-den"],
+          ["onlar"],
+          ["(had ended up: sonunda eline geçmişti)"],
+          ["(ended up: sonunda eline geçmişti)", "bitmek, sonlanmak"],
+          ["(ended up: sonunda eline geçmişti)"],
+          ["-de (elinde)"],
+          ["(a friend of the poet's: şairin bir arkadaşı)"],
+          ["arkadaş", "arkadaş"],
+          ["(a friend of the poet's: şairin bir arkadaşı)"],
+          ["(belirli tanımlık)"],
+          ["şairin", "şair"],
+          ["bir"],
+          ["29 yaşında", "29 yaşında"],
+          ["ressam", "ressam"],
+          ["adında, adlı", "adlandırmak"],
+          ["Pablo (erkek adı)"],
+          ["Picasso (soyadı; ünlü ressam)"]
+        ],
+        "units": [
+          "sonunda bir yere varmak, bir yerde kalmak",
+          "sonunda eline geçmişti (daha önce olmuş)",
+          "şairin bir arkadaşı (birinin arkadaşlarından biri)"
+        ]
+      },
+      {
+        "text": "Panik içinde iki arkadaş, Seine Nehri'ne atmak niyetiyle heykelleri bir gece bir bavulun içinde Paris'in öbür ucuna taşıdılar, ama bunu yapmaya elleri varmadı.",
+        "words": [
+          ["(in a panic: panik içinde)"],
+          ["(in a panic: panik içinde)"],
+          ["panik", "panik"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["arkadaşlar", "arkadaş"],
+          ["taşıdılar", "taşımak"],
+          ["(belirli tanımlık)"],
+          ["heykeller", "heykel"],
+          ["(bir uçtan öbür uca) boyunca"],
+          ["Paris"],
+          ["bir"],
+          ["gece", "gece"],
+          ["-in içinde"],
+          ["bir"],
+          ["bavul", "bavul"],
+          ["niyetiyle", "niyetinde olmak"],
+          ["(mastar eki: -mek)"],
+          ["atmak", "atmak, fırlatmak"],
+          ["onları"],
+          ["-e (içine)"],
+          ["(belirli tanımlık)"],
+          ["Seine (Paris'ten geçen nehir)"],
+          ["ve (ama)"],
+          ["(could not bring: -emediler)"],
+          ["(could not bring: -emediler)"],
+          ["(bring oneself to: kendini -meye razı etmek)", "getirmek"],
+          ["(bring oneself to: kendini -meye razı etmek)"],
+          ["(bring oneself to: kendini -meye razı etmek)"],
+          ["yapmak", "yapmak"],
+          ["onu (bunu)"]
+        ],
+        "units": [
+          "panik içinde",
+          "bir şeyi yapmak niyetinde olmak",
+          "-emediler (geçmişte yapamama)",
+          "bir şeyi yapmaya kendini razı edebilmek, eli varmak"
+        ]
+      },
+      {
+        "text": "Apollinaire tutuklandı ve birkaç gün hapiste kaldı.",
+        "words": [
+          ["Apollinaire (şair)"],
+          ["(was arrested: tutuklandı)"],
+          ["tutuklandı", "tutuklamak"],
+          ["ve"],
+          ["geçirdi", "(zaman) geçirmek"],
+          ["birkaç"],
+          ["gün", "gün"],
+          ["(in prison: hapiste)"],
+          ["(in prison: hapiste)", "hapishane, cezaevi"]
+        ],
+        "units": ["tutuklandı (edilgen)", "hapiste, cezaevinde"]
+      },
+      {
+        "text": "Picasso bir sulh yargıcı tarafından sorgulandı ve o kadar korktu ki Apollinaire'i daha önce hiç görmediğini iddia etti.",
+        "words": [
+          ["Picasso (ressam)"],
+          ["(was questioned: sorgulandı)"],
+          ["sorgulandı", "sorgulamak"],
+          ["tarafından"],
+          ["bir"],
+          ["sulh yargıcı", "sulh yargıcı"],
+          ["ve"],
+          ["-di"],
+          ["(so … that: o kadar … ki)"],
+          ["korkmuş", "korkmuş"],
+          ["(so … that: o kadar … ki)"],
+          ["o (erkek)"],
+          ["iddia etti", "iddia etmek"],
+          ["o (erkek)"],
+          ["(had never seen: hiç görmemişti)"],
+          ["hiç", "asla, hiç"],
+          ["görmüş", "görmek"],
+          ["Apollinaire (şair)"],
+          ["daha önce", "daha önce"]
+        ],
+        "units": [
+          "sorgulandı (edilgen)",
+          "o kadar korkmuştu ki (sonuç)",
+          "hiç görmemişti (daha önce olmamış)"
+        ]
+      },
+      {
+        "text": "İkisinin de Mona Lisa ile hiçbir ilgisi yoktu ve ikisi de serbest bırakıldı.",
+        "words": [
+          ["(neither of them: ikisinden hiçbiri)"],
+          ["(neither of them: ikisinden hiçbiri)"],
+          ["(neither of them: ikisinden hiçbiri)"],
+          ["(have anything to do with: ilgisi olmak)"],
+          ["(have anything to do with: ilgisi olmak)"],
+          ["(have anything to do with: ilgisi olmak)"],
+          ["(have anything to do with: ilgisi olmak)", "yapmak"],
+          ["(have anything to do with: ilgisi olmak)"],
+          ["(belirli tanımlık)"],
+          ["Mona Lisa (tablonun adı)"],
+          ["Mona Lisa (tablonun adı)"],
+          ["ve"],
+          ["ikisi de"],
+          ["(were let go: serbest bırakıldı)"],
+          ["(let go: serbest bırakmak)", "bırakmak, izin vermek"],
+          ["(let go: serbest bırakmak)", "gitmek"]
+        ],
+        "units": [
+          "ikisinden hiçbiri, ikisi de ... değil",
+          "ile ilgisi olmak (olumsuzda: hiçbir ilgisi olmamak)",
+          "serbest bırakmak, salıvermek",
+          "serbest bırakıldı (edilgen)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bu arada tuhaf bir şey oluyordu.",
+        "words": [
+          ["bu arada", "bu arada, o sırada"],
+          ["bir şey"],
+          ["tuhaf, garip", "tuhaf, garip"],
+          ["(was happening: oluyordu)"],
+          ["oluyordu", "olmak"]
+        ],
+        "units": ["oluyordu (süren eylem)"]
+      },
+      {
+        "text": "Sanatseverler tabloya uzun zamandır hayrandı ve on dokuzuncu yüzyılda eleştirmenler onu zamanla eşsiz bir başyapıt saymaya başlamıştı, ama henüz herkesin tanıdığı bir yüz değildi.",
+        "words": [
+          ["(art lovers: sanatseverler)", "sanat"],
+          ["(art lovers: sanatseverler)", "seven, meraklı"],
+          ["(had long admired: uzun zamandır hayrandı)"],
+          ["uzun zamandır", "uzun süre"],
+          ["hayran olmuş", "hayran olmak, beğenmek"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["ve"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["on dokuzuncu"],
+          ["yüzyıl", "yüzyıl"],
+          ["eleştirmenler", "eleştirmen"],
+          ["(had come to rank: saymaya başlamıştı)"],
+          ["(come to rank: zamanla saymaya başlamış)", "gelmek"],
+          ["(come to + verb: zamanla -meye başlamak)"],
+          ["saymak", "(bir sıraya) koymak, saymak"],
+          ["onu"],
+          ["olarak"],
+          ["bir"],
+          ["eşsiz, en yüce", "en üstün, yüce"],
+          ["başyapıt", "başyapıt, şaheser"],
+          ["ama"],
+          ["o"],
+          ["(was not: değildi)"],
+          ["değil"],
+          ["henüz", "henüz"],
+          ["bir"],
+          ["yüz", "yüz"],
+          ["(ilgi zamiri: -dığı)"],
+          ["herkes"],
+          ["tanıdığı", "tanımak, bilmek"]
+        ],
+        "units": [
+          "sanatsever",
+          "uzun zamandır hayrandı (o ana kadar süren durum)",
+          "zamanla saymaya başlamıştı (yavaş yavaş değişen durum)",
+          "bir şeyi ... olarak görmek, saymak"
+        ]
+      },
+      {
+        "text": "Artık dünyanın dört bir yanındaki gazeteler onu ön sayfalarına taşıdı ve tabloyu hiç görmemiş milyonlarca insan onun neye benzediğini öğrendi.",
+        "words": [
+          ["artık, şimdi", "şimdi"],
+          ["gazeteler", "gazete"],
+          ["(all over the world: dünyanın her yerinde)"],
+          ["(all over the world: dünyanın her yerinde)"],
+          ["(all over the world: dünyanın her yerinde)"],
+          ["dünya", "dünya"],
+          ["koydu, taşıdı", "koymak"],
+          ["onu"],
+          ["-e (üzerine)"],
+          ["onların"],
+          ["(front page: ön sayfa, birinci sayfa)", "ön"],
+          ["sayfalar", "sayfa"],
+          ["ve"],
+          ["milyonlarca", "milyon"],
+          ["(millions of: milyonlarca)"],
+          ["insan", "insanlar"],
+          ["(ilgi zamiri: -an)"],
+          ["(had never seen: hiç görmemiş)"],
+          ["hiç", "asla, hiç"],
+          ["görmüş", "görmek"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["öğrendi", "öğrenmek"],
+          ["(what she looked like: neye benzediği)"],
+          ["o (tablodaki kadın)"],
+          ["(look like: benzemek)", "görünmek"],
+          ["(look like: benzemek)"]
+        ],
+        "units": [
+          "dünyanın her yerinde, dünyanın dört bir yanında",
+          "(gazetenin) ön sayfası, birinci sayfa",
+          "milyonlarca",
+          "hiç görmemiş (daha önce olmamış)",
+          "(görünüşte) benzemek"
+        ]
+      },
+      {
+        "text": "Louvre yeniden açıldığında dışarıda kuyruklar oluştu ve binlerce ziyaretçi duvardaki boş yere bakmaya geldi.",
+        "words": [
+          ["-dığında"],
+          ["(belirli tanımlık)"],
+          ["Louvre"],
+          ["yeniden açıldı", "yeniden açılmak"],
+          ["kuyruklar", "kuyruk, sıra"],
+          ["oluştu", "oluşmak"],
+          ["dışarıda", "dışarıda"],
+          ["ve"],
+          ["binlerce", "bin"],
+          ["(thousands of: binlerce)"],
+          ["ziyaretçiler", "ziyaretçi"],
+          ["geldi", "gelmek"],
+          ["(amaç: -mek için)"],
+          ["bakmak", "dik dik bakmak, gözünü dikip bakmak"],
+          ["(stare at: -e bakmak)"],
+          ["(belirli tanımlık)"],
+          ["boş", "boş"],
+          ["yer, boşluk", "boşluk, yer"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"]
+        ],
+        "units": ["kuyruk oluşmak", "binlerce", "-e dik dik bakmak, gözünü dikip bakmak"]
+      },
+      {
+        "text": "Aralarında Prag'dan ziyarete gelmiş olan yazarlar Franz Kafka ve Max Brod da vardı.",
+        "words": [
+          ["arasında"],
+          ["onlar"],
+          ["(vardı) -di"],
+          ["(belirli tanımlık)"],
+          ["yazarlar", "yazar"],
+          ["Franz (erkek adı)"],
+          ["Kafka (soyadı; ünlü yazar)"],
+          ["ve"],
+          ["Max (erkek adı)"],
+          ["Brod (soyadı)"],
+          ["(ilgi zamiri: -an)"],
+          ["(were visiting: ziyaret ediyorlardı)"],
+          ["ziyaret eden", "ziyaret etmek"],
+          ["-den"],
+          ["Prag"]
+        ],
+        "units": ["ziyaret ediyorlardı (süren eylem)"]
+      },
+      {
+        "text": "Yüzü şarkılarda, kartpostallarda ve reklamlarda boy gösterdi.",
+        "words": [
+          ["onun (kadın)"],
+          ["yüz", "yüz"],
+          ["(turned up: ortaya çıktı)", "dönmek"],
+          ["(turned up: ortaya çıktı)"],
+          ["-de"],
+          ["şarkılar", "şarkı"],
+          ["-de (üzerinde)"],
+          ["kartpostallar", "kartpostal"],
+          ["ve"],
+          ["-de"],
+          ["reklamlar", "reklam"]
+        ],
+        "units": ["(bir yerde) ortaya çıkmak, belirmek"]
+      }
+    ],
+    [
+      {
+        "text": "Bütün bu süre boyunca tablo, Peruggia'nın Paris'in doğusunda yaşadığı tek odadaydı.",
+        "words": [
+          ["(all this time: bütün bu süre boyunca)"],
+          ["(all this time: bütün bu süre boyunca)"],
+          ["(all this time: bütün bu süre boyunca)", "zaman, süre"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["-di (bulunuyordu)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["tek", "tek"],
+          ["oda", "oda"],
+          ["(in the east of: -in doğusunda)"],
+          ["(in the east of: -in doğusunda)"],
+          ["doğu", "doğu"],
+          ["(in the east of: -in doğusunda)"],
+          ["Paris"],
+          ["-dığı (yer)"],
+          ["Peruggia"],
+          ["yaşadığı", "yaşamak"]
+        ],
+        "units": ["bütün bu süre boyunca", "-in doğusunda"]
+      },
+      {
+        "text": "Tablo orada iki yıldan uzun süre kaldı ve çoğu kaynağa göre Peruggia onu çift dipli tahta bir sandıkta sakladı.",
+        "words": [
+          ["o (tablo)"],
+          ["kaldı", "kalmak"],
+          ["orada"],
+          ["(süre) boyunca"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["iki"],
+          ["yıl", "yıl"],
+          ["ve"],
+          ["çoğu"],
+          ["anlatımlar, kaynaklar", "anlatım, açıklama"],
+          ["söylüyor", "söylemek"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["sakladı", "saklamak, tutmak"],
+          ["onu"],
+          ["-de (içinde)"],
+          ["bir"],
+          ["tahta, ahşap", "tahta, ahşap"],
+          ["sandık", "sandık"],
+          ["-li, ile"],
+          ["bir"],
+          ["(false bottom: gizli bölmeli çift dip)", "sahte"],
+          ["(false bottom: gizli bölmeli çift dip)", "dip, alt"]
+        ],
+        "units": ["-den fazla", "çift dip, gizli bölme"]
+      },
+      {
+        "text": "Daha sonra ona âşık olduğunu söyledi.",
+        "words": [
+          ["o (erkek)"],
+          ["söyledi", "söylemek"],
+          ["daha sonra", "daha sonra"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["(had fallen in love: âşık olmuştu)"],
+          ["(fall in love: âşık olmak)", "düşmek"],
+          ["(fall in love: âşık olmak)"],
+          ["(fall in love: âşık olmak)", "aşk"],
+          ["(fall in love with: -e âşık olmak)"],
+          ["ona (tablodaki kadına)"]
+        ],
+        "units": ["-e âşık olmak", "olmuştu (daha önce olmuş)"]
+      }
+    ],
+    [
+      {
+        "text": "1913'ün sonlarında, sanat eseri satın aldığını ilan etmiş olan Floransalı antikacı Alfredo Geri, Paris'ten bir mektup aldı.",
+        "words": [
+          ["-de"],
+          ["(in late 1913: 1913'ün sonlarında)", "(bir dönemin) sonları"],
+          ["bin dokuz yüz on üç"],
+          ["Alfredo (erkek adı)"],
+          ["Geri (soyadı)"],
+          ["bir"],
+          ["(antiques dealer: antikacı)", "antika"],
+          ["(antiques dealer: antikacı)", "satıcı, tüccar"],
+          ["-de"],
+          ["Floransa"],
+          ["(ilgi zamiri: -an)"],
+          ["(had advertised: ilan etmişti)"],
+          ["ilan etmiş", "ilan vermek, duyurmak"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["(was buying: satın alıyordu)"],
+          ["satın alıyor", "satın almak"],
+          ["(works of art: sanat eserleri)", "eser"],
+          ["(works of art: sanat eserleri)"],
+          ["(works of art: sanat eserleri)", "sanat"],
+          ["aldı", "almak"],
+          ["bir"],
+          ["mektup", "mektup"],
+          ["-den"],
+          ["Paris"]
+        ],
+        "units": [
+          "antikacı, antika satıcısı",
+          "ilan etmişti (daha önce olmuş)",
+          "satın alıyordu (süren eylem)",
+          "sanat eseri",
+          "mektup almak"
+        ]
+      },
+      {
+        "text": "Kendine \"Leonardo\" diye imza atan mektubun yazarı, Mona Lisa'nın kendisinde olduğunu ve tablonun asıl yerinin İtalya olduğunu söylüyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["(mektubu) yazan kişi", "yazar, yazan kişi"],
+          ["(ilgi zamiri: -an)"],
+          ["imza attı", "imzalamak, imza atmak"],
+          ["kendine"],
+          ["Leonardo (Leonardo da Vinci'nin adı)"],
+          ["söyledi", "söylemek"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["elinde olmak", "sahip olmak"],
+          ["(belirli tanımlık)"],
+          ["Mona Lisa (tablonun adı)"],
+          ["Mona Lisa (tablonun adı)"],
+          ["ve"],
+          ["(bağlaç: -dığını)"],
+          ["o (tablo)"],
+          ["(belong in: asıl yeri ... olmak)", "ait olmak"],
+          ["(belong in: asıl yeri ... olmak)"],
+          ["İtalya"]
+        ],
+        "units": ["kendine ... diye imza atmak", "asıl yeri ... olmak, -e ait olmak"]
+      },
+      {
+        "text": "Geri mektubu Uffizi Galerisi'nin müdürü Giovanni Poggi'ye gösterdi.",
+        "words": [
+          ["Geri"],
+          ["gösterdi", "göstermek"],
+          ["(belirli tanımlık)"],
+          ["mektup", "mektup"],
+          ["-e"],
+          ["Giovanni (erkek adı)"],
+          ["Poggi (soyadı)"],
+          ["(belirli tanımlık)"],
+          ["müdür", "müdür, yönetici"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Uffizi (Floransa'daki müze)"],
+          ["Galerisi"]
+        ]
+      },
+      {
+        "text": "10 Aralık'ta Peruggia, Geri'nin dükkânına girdi ve 500.000 liret istedi.",
+        "words": [
+          ["(tarih) -de"],
+          ["on"],
+          ["aralık"],
+          ["Peruggia"],
+          ["girdi", "yürümek"],
+          ["-e (içine)"],
+          ["Geri'nin"],
+          ["dükkân", "dükkân"],
+          ["ve"],
+          ["(asked for: istedi)", "istemek"],
+          ["(asked for: istedi)"],
+          ["(500,000: beş yüz bin)"],
+          ["(500,000: beş yüz bin)"],
+          ["liret", "liret (İtalyan parası)"]
+        ],
+        "units": ["istemek, talep etmek"]
+      },
+      {
+        "text": "Kısa süre sonra iki adam onun otel odasına gitti; orada Peruggia paketlenmiş tabloyu bavulundan çıkardı.",
+        "words": [
+          ["(soon afterwards: kısa süre sonra)", "kısa sürede, yakında"],
+          ["(soon afterwards: kısa süre sonra)", "sonra, ardından"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["adamlar", "adam"],
+          ["gitti", "gitmek"],
+          ["-e"],
+          ["onun"],
+          ["(hotel room: otel odası)", "otel"],
+          ["oda", "oda"],
+          ["orada"],
+          ["o (erkek)"],
+          ["(pulled out of: -den çıkardı)", "çekmek"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["(wrapped up: paketlenmiş)", "sarmak, paketlemek"],
+          ["(wrapped up: paketlenmiş)"],
+          ["(pulled out of: -den çıkardı)"],
+          ["(pulled out of: -den çıkardı)"],
+          ["onun"],
+          ["bavul, bagaj", "bagaj, valiz"]
+        ],
+        "units": [
+          "kısa süre sonra",
+          "otel odası",
+          "bir şeyi -den çekip çıkarmak",
+          "sarıp paketlemek"
+        ]
+      },
+      {
+        "text": "Tabloyu incelenmesi için Uffizi'ye götürmelerine izin vermesi için onu ikna ettiler.",
+        "words": [
+          ["onlar"],
+          ["(talked him into: ikna ettiler)", "konuşmak"],
+          ["onu"],
+          ["(talk somebody into: ikna etmek)"],
+          ["izin vermeye", "izin vermek"],
+          ["onlara"],
+          ["götürmek", "götürmek"],
+          ["onu"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Uffizi (Floransa'daki müze)"],
+          ["(amaç: -mek için)"],
+          ["(be examined: incelenmek)"],
+          ["incelenmek", "incelemek"]
+        ],
+        "units": [
+          "birini bir şeye ikna etmek",
+          "götürmelerine izin vermek (izin)",
+          "incelenmek (edilgen mastar)"
+        ]
+      },
+      {
+        "text": "Sonra polis otele geldi ve onu tutukladı; oysa o bir ödül bekliyordu.",
+        "words": [
+          ["sonra"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["geldi", "gelmek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["otel", "otel"],
+          ["ve"],
+          ["tutukladı", "tutuklamak"],
+          ["onu"],
+          ["o (erkek)"],
+          ["(had been expecting: bekliyordu)"],
+          ["(had been expecting: bekliyordu)"],
+          ["bekliyordu", "beklemek, ummak"],
+          ["bir"],
+          ["ödül", "ödül"]
+        ],
+        "units": ["bekliyordu (o ana kadar süren beklenti)"]
+      }
+    ],
+    [
+      {
+        "text": "1914'te Floransa'daki duruşmasında Peruggia, vatanseverlik duygusuyla hareket ettiğini söyledi.",
+        "words": [
+          ["-de"],
+          ["onun"],
+          ["duruşma, yargılama", "duruşma, yargılama"],
+          ["-de"],
+          ["Floransa"],
+          ["-de"],
+          ["bin dokuz yüz on dört"],
+          ["Peruggia"],
+          ["söyledi", "söylemek"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["(had acted: hareket etmişti)"],
+          ["hareket etmiş, davranmış", "davranmak, hareket etmek"],
+          ["(act out of: -den dolayı davranmak)"],
+          ["(act out of: -den dolayı davranmak)"],
+          ["vatanseverlik", "vatanseverlik, yurtseverlik"]
+        ],
+        "units": [
+          "hareket etmişti (daha önce olmuş)",
+          "(bir duyguyla) hareket etmek, -den dolayı davranmak"
+        ]
+      },
+      {
+        "text": "Yanlış olarak, tabloyu Napolyon'un İtalya'dan çaldığına inanıyordu.",
+        "words": [
+          ["o (erkek)"],
+          ["inanıyordu", "inanmak"],
+          ["yanlış olarak", "yanlışlıkla, hatalı olarak"],
+          ["(bağlaç: -dığına)"],
+          ["Napolyon"],
+          ["(had stolen: çalmıştı)"],
+          ["çalmış", "çalmak"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["-den"],
+          ["İtalya"]
+        ],
+        "units": ["çalmıştı (daha önce olmuş)"]
+      },
+      {
+        "text": "Aslında tablo Fransa'ya Leonardo daha hayattayken, Kral I. François'nın saltanatı döneminde gelmişti.",
+        "words": [
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["o (tablo)"],
+          ["(had come: gelmişti)"],
+          ["gelmiş", "gelmek"],
+          ["-e"],
+          ["Fransa"],
+          ["sırasında"],
+          ["Leonardo'nun"],
+          ["kendi", "kendi"],
+          ["ömür, hayatı", "ömür, yaşam süresi"],
+          ["(in the reign of: ... saltanatı döneminde)"],
+          ["(in the reign of: ... saltanatı döneminde)"],
+          ["saltanat, hükümdarlık", "saltanat, hükümdarlık dönemi"],
+          ["(in the reign of: ... saltanatı döneminde)"],
+          ["kral", "kral"],
+          ["François (Fransız kralı)"],
+          ["birinci (I. François)"]
+        ],
+        "units": ["aslında, gerçekte", "gelmişti (daha önce olmuş)", "... saltanatı döneminde"]
+      },
+      {
+        "text": "Bu vatanseverin anlattıklarından şüphe etmek için başka nedenler de vardı.",
+        "words": [
+          ["(there were: vardı)"],
+          ["(there were: vardı)"],
+          ["başka, diğer"],
+          ["nedenler", "neden, sebep"],
+          ["(mastar eki: -mek için)"],
+          ["şüphe etmek", "şüphe etmek, kuşkulanmak"],
+          ["(belirli tanımlık)"],
+          ["vatanseverin", "vatansever"],
+          ["anlattıkları, hikâye", "hikâye"]
+        ]
+      },
+      {
+        "text": "Para istemişti ve hırsızlıktan dört ay sonra babasına, servet yapmak üzere olduğunu yazmıştı.",
+        "words": [
+          ["o (erkek)"],
+          ["(had asked for: istemişti)"],
+          ["(asked for: istemişti)", "istemek"],
+          ["(asked for: istemişti)"],
+          ["para", "para"],
+          ["ve"],
+          ["dört"],
+          ["ay", "ay"],
+          ["sonra"],
+          ["(belirli tanımlık)"],
+          ["hırsızlık", "hırsızlık"],
+          ["o (erkek)"],
+          ["(had written: yazmıştı)"],
+          ["yazmış", "yazmak"],
+          ["-e"],
+          ["onun"],
+          ["baba", "baba"],
+          ["(bağlaç: -dığını)"],
+          ["o (erkek)"],
+          ["(was about to: üzereydi)"],
+          ["(be about to: -mek üzere olmak)"],
+          ["(be about to: -mek üzere olmak)"],
+          ["(make one's fortune: servet yapmak)", "yapmak"],
+          ["(make one's fortune: servet yapmak)"],
+          ["servet", "servet"]
+        ],
+        "units": [
+          "istemişti (daha önce olmuş)",
+          "istemek, talep etmek",
+          "yazmıştı (daha önce olmuş)",
+          "-mek üzereydi (çok yakında olacak)",
+          "servet yapmak, zengin olmak"
+        ]
+      },
+      {
+        "text": "Mahkeme yine de hoşgörülü davrandı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["mahkeme", "mahkeme"],
+          ["-di"],
+          ["hoşgörülü, yumuşak", "hoşgörülü, merhametli"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"]
+        ],
+        "units": ["yine de, buna rağmen"]
+      },
+      {
+        "text": "Bir yıl on beş gün hapis cezasına çarptırıldı, ceza itiraz üzerine yaklaşık yedi aya indirildi ve bu süreyi zaten yatmış olduğu için serbest kaldı.",
+        "words": [
+          ["o (erkek)"],
+          ["(was sentenced: çarptırıldı)"],
+          ["(cezaya) çarptırıldı", "cezaya çarptırmak"],
+          ["-e"],
+          ["bir"],
+          ["yıl", "yıl"],
+          ["ve"],
+          ["on beş"],
+          ["gün", "gün"],
+          ["(belirli tanımlık)"],
+          ["ceza", "ceza, hüküm"],
+          ["(was cut: indirildi)"],
+          ["indirildi, kısaltıldı", "kısaltmak, azaltmak"],
+          ["(on appeal: itiraz üzerine)"],
+          ["(on appeal: itiraz üzerine)", "temyiz, itiraz"],
+          ["-e"],
+          ["yaklaşık"],
+          ["yedi"],
+          ["ay", "ay"],
+          ["ve"],
+          ["-dığı için"],
+          ["o (erkek)"],
+          ["(had already served: zaten yatmıştı)"],
+          ["zaten", "zaten, çoktan"],
+          ["(cezasını) yatmış", "(hapis cezası) çekmek, yatmak"],
+          ["o kadar"],
+          ["uzun süre", "uzun süre"],
+          ["o (erkek)"],
+          ["(walked free: serbest kaldı)", "yürümek"],
+          ["(walked free: serbest kaldı)", "serbest, özgür"]
+        ],
+        "units": [
+          "çarptırıldı (edilgen)",
+          "... cezasına çarptırılmak",
+          "indirildi (edilgen)",
+          "itiraz üzerine, temyizde",
+          "zaten yatmıştı (daha önce olmuş)",
+          "o kadar uzun süre",
+          "serbest kalmak, cezasız kurtulmak"
+        ]
+      },
+      {
+        "text": "Pek çok İtalyan, en azından başlangıçta, ona bir kahraman gibi davrandı.",
+        "words": [
+          ["pek çok"],
+          ["İtalyanlar"],
+          ["davrandı", "davranmak"],
+          ["ona"],
+          ["gibi, olarak"],
+          ["bir"],
+          ["kahraman", "kahraman"],
+          ["(at least: en azından)"],
+          ["(at least: en azından)"],
+          ["(to begin with: başlangıçta)"],
+          ["(to begin with: başlangıçta)", "başlamak"],
+          ["(to begin with: başlangıçta)"]
+        ],
+        "units": ["birine ... gibi davranmak", "en azından", "başlangıçta, ilk başta"]
+      }
+    ],
+    [
+      {
+        "text": "Uzun zaman sonra hikâyeye beklenmedik bir gelişme daha eklendi.",
+        "words": [
+          ["bir"],
+          ["daha"],
+          ["beklenmedik gelişme", "beklenmedik gelişme, sürpriz"],
+          ["(was added: eklendi)"],
+          ["eklendi", "eklemek"],
+          ["(long afterwards: uzun zaman sonra)", "uzun süre"],
+          ["(long afterwards: uzun zaman sonra)", "sonra, ardından"]
+        ],
+        "units": ["bir ... daha", "eklendi (edilgen)", "uzun zaman sonra"]
+      },
+      {
+        "text": "1932'de Amerikalı gazeteci Karl Decker, hırsızlığın kendine Marqués de Valfierno adını veren Arjantinli bir dolandırıcı tarafından planlandığını iddia etti.",
+        "words": [
+          ["-de"],
+          ["bin dokuz yüz otuz iki"],
+          ["bir"],
+          ["Amerikalı"],
+          ["gazeteci", "gazeteci"],
+          ["Karl (erkek adı)"],
+          ["Decker (soyadı)"],
+          ["iddia etti", "iddia etmek"],
+          ["(bağlaç: -dığını)"],
+          ["(belirli tanımlık)"],
+          ["hırsızlık", "hırsızlık"],
+          ["(had been planned: planlanmıştı)"],
+          ["(had been planned: planlanmıştı)"],
+          ["planlanmış", "planlamak"],
+          ["tarafından"],
+          ["bir"],
+          ["Arjantinli"],
+          ["dolandırıcı", "dolandırıcı"],
+          ["(ilgi zamiri: -an)"],
+          ["(called himself: kendine ... adını veren)", "adlandırmak, demek"],
+          ["kendine"],
+          ["(unvanın önündeki tanımlık)"],
+          ["Marqués (İspanyolca: marki)"],
+          ["(Marqués de Valfierno: Valfierno Markisi)"],
+          ["Valfierno"]
+        ],
+        "units": [
+          "planlanmıştı (daha önce olmuş, edilgen)",
+          "kendine ... demek, ... adını kullanmak"
+        ]
+      },
+      {
+        "text": "Bu hikâyeye göre bir sahtekâr altı kopya yapmıştı ve asıl tablo ortadan kaybolunca bu kopyaların her biri zengin bir Amerikalıya çalınan tablo diye satıldı.",
+        "words": [
+          ["(according to: -e göre)"],
+          ["(according to: -e göre)"],
+          ["bu"],
+          ["hikâye", "hikâye"],
+          ["bir"],
+          ["sahtekâr, sahte eser yapan", "sahteci, taklitçi"],
+          ["(had made: yapmıştı)"],
+          ["yapmış", "yapmak"],
+          ["altı"],
+          ["kopyalar", "kopya"],
+          ["ve"],
+          ["-ince, -dıktan sonra"],
+          ["(belirli tanımlık)"],
+          ["asıl, orijinal", "asıl, orijinal"],
+          ["(had vanished: ortadan kaybolmuştu)"],
+          ["ortadan kaybolmuş", "ortadan kaybolmak"],
+          ["her biri"],
+          ["-den"],
+          ["onlar"],
+          ["(was sold: satıldı)"],
+          ["satıldı", "satmak"],
+          ["-e"],
+          ["bir"],
+          ["zengin", "zengin"],
+          ["Amerikalı"],
+          ["olarak, diye"],
+          ["(belirli tanımlık)"],
+          ["çalınmış", "çalıntı, çalınmış"],
+          ["tablo", "tablo"]
+        ],
+        "units": [
+          "-e göre",
+          "yapmıştı (daha önce olmuş)",
+          "ortadan kaybolmuştu (daha önce olmuş)",
+          "her biri",
+          "satıldı (edilgen)"
+        ]
+      },
+      {
+        "text": "Harika bir hikâye ama büyük olasılıkla doğru değil.",
+        "words": [
+          ["o (bu)"],
+          ["-dir"],
+          ["bir"],
+          ["harika", "harika"],
+          ["hikâye, masal", "hikâye, masal"],
+          ["ve (ama)"],
+          ["o"],
+          ["(is not: değil)"],
+          ["büyük olasılıkla", "muhtemelen"],
+          ["değil"],
+          ["doğru, gerçek", "doğru"]
+        ]
+      },
+      {
+        "text": "Bu hikâyenin tek kaynağı Decker'dır, Valfierno'nun gerçekten yaşadığını doğrulayan hiçbir şey yoktur ve kopyaların hiçbiri bugüne dek ortaya çıkmamıştır.",
+        "words": [
+          ["Decker"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["tek", "tek, yegâne"],
+          ["kaynak", "kaynak"],
+          ["için"],
+          ["onun (bu hikâyenin)"],
+          ["hiçbir şey"],
+          ["doğruluyor", "doğrulamak"],
+          ["(bağlaç: -dığını)"],
+          ["Valfierno"],
+          ["gerçekten, hiç", "hiç, herhangi bir zaman"],
+          ["var olduğu, yaşadığı", "var olmak"],
+          ["ve"],
+          ["hiçbiri"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["kopyalar", "kopya"],
+          ["(has ever come to light: hiç ortaya çıkmamıştır)"],
+          ["şimdiye dek", "hiç, şimdiye kadar"],
+          ["(come to light: ortaya çıkmak)", "gelmek"],
+          ["(come to light: ortaya çıkmak)"],
+          ["(come to light: ortaya çıkmak)", "ışık"]
+        ],
+        "units": [
+          "(hiç) ortaya çıkmamıştır (şimdiye kadarki durum)",
+          "ortaya çıkmak, gün ışığına çıkmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Tablo evine gönderilmeden önce İtalya'da büyük kalabalıklara gösterildi ve 4 Ocak 1914'te Louvre'a geri döndü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["(was shown: gösterildi)"],
+          ["gösterildi, sergilendi", "göstermek, sergilemek"],
+          ["-e"],
+          ["büyük", "büyük"],
+          ["kalabalıklar", "kalabalık"],
+          ["-de"],
+          ["İtalya"],
+          ["-meden önce"],
+          ["o (tablo)"],
+          ["(was sent: gönderildi)"],
+          ["gönderildi", "göndermek"],
+          ["evine, yuvasına", "eve"],
+          ["ve"],
+          ["o (tablo)"],
+          ["(went back: geri döndü)", "gitmek"],
+          ["(went back: geri döndü)"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Louvre"],
+          ["(tarih) -de"],
+          ["dört"],
+          ["ocak"],
+          ["bin dokuz yüz on dört"]
+        ],
+        "units": ["gösterildi (edilgen)", "büyük kalabalık", "gönderildi (edilgen)", "geri dönmek"]
+      },
+      {
+        "text": "Bugün müzenin en büyük salonunda kurşun geçirmez camın arkasında tek başına asılı duruyor ve her yıl milyonlarca insan onu görmeye geliyor.",
+        "words": [
+          ["bugün", "bugün"],
+          ["o (tablo)"],
+          ["asılı duruyor", "asılı durmak"],
+          ["tek başına", "yalnız, tek başına"],
+          ["arkasında"],
+          ["kurşun geçirmez", "kurşun geçirmez"],
+          ["cam", "cam"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["müzenin", "müze"],
+          ["en büyük", "büyük"],
+          ["salon, oda", "oda"],
+          ["ve"],
+          ["milyonlarca", "milyon"],
+          ["(millions of: milyonlarca)"],
+          ["insan", "insanlar"],
+          ["geliyor", "gelmek"],
+          ["(amaç: -mek için)"],
+          ["görmek", "görmek"],
+          ["onu"],
+          ["her"],
+          ["yıl", "yıl"]
+        ],
+        "units": ["kurşun geçirmez cam", "milyonlarca"]
+      },
+      {
+        "text": "Yazar Dianne Hales bunu çok yerinde bir biçimde ifade etmiştir: Tablo Louvre'dan bir sanat eseri olarak ayrıldı ve ilk kitlesel sanat ikonu olarak geri döndü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yazar", "yazar"],
+          ["Dianne (kadın adı)"],
+          ["Hales (soyadı)"],
+          ["(has put: ifade etmiştir)"],
+          ["(put it: ifade etmek)", "ifade etmek, söylemek"],
+          ["(put it: ifade etmek)"],
+          ["yerinde bir biçimde, güzelce", "düzgünce, yerinde bir biçimde"],
+          ["(belirli tanımlık)"],
+          ["tablo", "tablo"],
+          ["ayrıldı", "ayrılmak, terk etmek"],
+          ["(belirli tanımlık)"],
+          ["Louvre"],
+          ["bir"],
+          ["(work of art: sanat eseri)", "eser"],
+          ["(work of art: sanat eseri)"],
+          ["(work of art: sanat eseri)", "sanat"],
+          ["ve"],
+          ["(came back: geri döndü)", "gelmek"],
+          ["(came back: geri döndü)"],
+          ["olarak"],
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk, birinci"],
+          ["kitlesel", "kitlesel"],
+          ["sanat", "sanat"],
+          ["ikon, simge", "simge, ikon"]
+        ],
+        "units": [
+          "ifade etmiştir (geçmişte olup etkisi süren)",
+          "(bir şeyi) ... biçimde ifade etmek",
+          "sanat eseri",
+          "geri dönmek"
+        ]
+      },
+      {
+        "text": "Peruggia 1925'te, kırk dördüncü doğum gününde öldü.",
+        "words": [
+          ["Peruggia"],
+          ["öldü", "ölmek"],
+          ["-de"],
+          ["bin dokuz yüz yirmi beş"],
+          ["-de"],
+          ["onun"],
+          ["kırk dördüncü"],
+          ["doğum günü", "doğum günü"]
+        ]
+      },
+      {
+        "text": "Onu memleketine götürmek istediğini söylemişti; onun yerine yaptığı şey ise onu dünyaya tanıtmak oldu.",
+        "words": [
+          ["o (erkek)"],
+          ["(had said: söylemişti)"],
+          ["söylemiş", "söylemek"],
+          ["o (erkek)"],
+          ["istediğini", "istemek"],
+          ["(mastar eki: -mek)"],
+          ["götürmek", "götürmek"],
+          ["onu (tablodaki kadını)"],
+          ["memleketine, evine", "eve, yurda"],
+          ["ve (ama)"],
+          ["-dığı şey"],
+          ["o (erkek)"],
+          ["yaptı", "yapmak"],
+          ["onun yerine", "bunun yerine"],
+          ["-di (oldu)"],
+          ["tanıtmak", "tanıtmak"],
+          ["onu"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"]
+        ],
+        "units": [
+          "söylemişti (daha önce olmuş)",
+          "birini eve (memleketine) götürmek",
+          "birini -e tanıtmak"
+        ]
+      }
+    ]
+  ],
+  "examples": [
+    ["Düğün günü sabahı bir saat yağmur yağdı.", "Ayın beşinde sabah otelden ayrıldık."],
+    ["Arabayı fırının önüne park ettim.", "Bütün sınıfın önünde konuşmak konusunda gergindi."],
+    [
+      "Bütün öğleden sonra ders çalışmak niyetiyle kütüphaneye gitti.",
+      "Mutfağı kıştan önce bitirmeye niyetliyiz."
+    ],
+    [
+      "Paltonu kapının arkasındaki çengellerden birine as.",
+      "Çengel duvardan çıkınca ağır ayna düştü."
+    ],
+    [
+      "Partiden sonra bütün kâğıt süsleri indirdik.",
+      "Duvarlar boyanırken eski fotoğraflar indirildi."
+    ],
+    [
+      "Mutfaktan gelen ani ses çocukları telaşlandırdı.",
+      "Işıklar bir dakikalığına söndüğünde kimse telaşlanmadı."
+    ],
+    [
+      "Pazar, ilk kalabalıktan sonra, öğleye doğru en sakin halindedir.",
+      "Genellikle öğleye doğru bir kahve molası veririz."
+    ],
+    [
+      "Kız kardeşim markete gitti ve henüz geri gelmedi.",
+      "Lütfen hava kararmadan geri gel, yol güvenli değil."
+    ],
+    ["Çocuk eve gelmeyince ailesi alarm verdi.", "Bir komşu dumanı gördü ve herkesi uyardı."],
+    [
+      "Yağmur başladı ve çok geçmeden sokaklar boşaldı.",
+      "Merak etme, kısa süre içinde burada kendini evinde hissedeceksin."
+    ],
+    [
+      "Eski saat, vitrinde cam bir muhafaza içinde duruyor.",
+      "Çocuklar burunlarını pastalarla dolu cam vitrine dayadı."
+    ],
+    [
+      "Gözlüklerini küçük deri bir kılıfta saklıyor.",
+      "Fotoğraf makinesi sert plastik bir kutuyla geldi."
+    ],
+    [
+      "Büyükannemin fotoğrafı için ahşap bir çerçeve aldım.",
+      "Resim düştü ve çerçevenin camı kırıldı."
+    ],
+    [
+      "Evlerinde çatıya çıkan dar bir merdiven var.",
+      "Asansör bozuktu, bu yüzden merdiveni kullandık."
+    ],
+    [
+      "Kayıp anahtarlarım kışlık montumun cebinden çıktı.",
+      "Kayıp kedi üç gün sonra bahçede ortaya çıktı."
+    ],
+    [
+      "Dokuzda vardık ama o zamana kadar film başlamıştı.",
+      "Beni altıda ara, o saate kadar evde olurum."
+    ],
+    ["Kar yüzünden yolculuk dört saatten fazla sürdü.", "On yıldan fazladır bu dairede yaşıyor."],
+    ["Kale kış boyunca ziyaretçilere kapalıdır.", "Fırtınadan sonra plaj halka kapatıldı."],
+    [
+      "Yatak odasının duvarlarını yapması için bir boyacı tuttuk.",
+      "Amcam otuz yıl boyunca boya badana ustası olarak çalıştı."
+    ],
+    [
+      "Şirketi şehirdeki birkaç hastane için iş yaptı.",
+      "Küçük mahalle dükkânları için çok iş yapıyor."
+    ],
+    [
+      "Camcı, kırık mutfak penceresini değiştirmeye geldi.",
+      "Top camdan geçince bir camcı çağırdık."
+    ],
+    [
+      "Bahçe tasarlayan küçük bir firmada çalışıyor.",
+      "Babam kırk yaşında kendi inşaat firmasını kurdu."
+    ],
+    [
+      "Eski arabanın yanından ona dönüp bakmadan geçti.",
+      "O kalabalıkta kimse bana dönüp bir daha bakmadı."
+    ],
+    [
+      "Saatine hızlıca bir göz attı ve ayağa kalktı.",
+      "Yüzüne bir bakışta bir şeylerin ters gittiğini anladım."
+    ],
+    [
+      "Resim öğretmeni boyaya bulanmış uzun bir önlük giyiyordu.",
+      "Çocuklar resim dersinden önce eski önlükler giydi."
+    ],
+    [
+      "İşçiler dışarıdaki yolu onarmak için erkenden geldi.",
+      "Çatımızı onaran işçilere çay yaptık."
+    ],
+    [
+      "Kendi anlattığına göre okulda tembel bir öğrenciydi.",
+      "Kendi söylediğine göre hayatında hiç yemek pişirmemiş."
+    ],
+    ["Kazayı anlatışı şoförünkinden farklıydı.", "Polise olanları açık bir şekilde anlattı."],
+    ["Öğretmen içeri girince herkes konuşmayı kesti.", "Kapı açıktı, ben de öylece içeri girdim."],
+    ["Sabahları hep bir bardak su içerim.", "Dükkân sabah sekizde açılıyor."],
+    [
+      "Uçuşumuz iptal edildi, bu yüzden geceyi havalimanında geçirdik.",
+      "Çocuklar geceyi büyükanne ve büyükbabalarının evinde geçirdi."
+    ],
+    ["Ağır tencereyi ocağın üzerinden kaldırdı.", "Kediyi masadan kaldırıp yere bıraktı."],
+    ["Telefonunu çantasından çıkardı ve bir taksi çağırdı.", "Lütfen sütü buzdolabından çıkar."],
+    ["Otobüsü beklemek yerine yürüyelim.", "Bu akşam kahve yerine çay isterim."],
+    [
+      "Kapının üst kısmında küçük bir cam levha var.",
+      "Çiçekleri ince bir tahta levhanın üzerine resmetti."
+    ],
+    [
+      "Büyük bir tuval ve birkaç yağlı boya aldı.",
+      "Ressam tuvali ahşap bir çerçevenin üzerine gerdi."
+    ],
+    ["Anahtarlar çantamın en dibindeydi.", "Tepenin eteğinde küçük bir bahçe var."],
+    ["Para bitince proje sıkıntıya girdi.", "Eve dönerken araba durunca başımız derde girdi."],
+    [
+      "Çocuklar okulun avlusunda futbol oynadı.",
+      "Dairenin bütün pencereleri sakin bir avluya bakıyor."
+    ],
+    [
+      "Patlak lastiği tamir etmek için tekerleği söktü.",
+      "Kapağı sökmek için bozuk paraya ihtiyacın var."
+    ],
+    [
+      "Yağmurda bekliyorduk ki nazik bir şoför çıkageldi.",
+      "Tam pes etmek üzereydim ki ağabeyim yardıma geldi."
+    ],
+    [
+      "Kapıyı çektiğimde kapı tokmağı elimde kaldı.",
+      "Kimseyi uyandırmamak için kapı tokmağını yavaşça çevirdi."
+    ],
+    [
+      "Mutfak lavabosu su sızdırıyor, bu yüzden bir tesisatçı çağırdım.",
+      "Tesisatçı sıcak suyu bir saatten kısa sürede tamir etti."
+    ],
+    [
+      "Radyonun arkasını açmak için küçük bir tornavidaya ihtiyacım var.",
+      "Gevşek kulpu sıkıştırmak için tornavida kullandı."
+    ],
+    ["O önlükle onu doktor sandım.", "Garson bizi turist sandı ve İngilizce konuştu."],
+    [
+      "Satış ekibinden bir iş arkadaşımla öğle yemeği yedim.",
+      "İş arkadaşlarım işteki son günümde bana çiçek verdi."
+    ],
+    ["Evden dışarı çıktı ve gökyüzüne baktı.", "Paltosuz soğuk havaya çıktı."],
+    [
+      "Dedemin portresi şöminenin üstünde asılı duruyor.",
+      "Ressam genç kraliçenin portresini yaptı."
+    ],
+    ["O günlerde evde telefonumuz yoktu.", "O zamanlar ekmek çok daha ucuzdu."],
+    ["Raflar duvara uzun vidalarla sabitlenmiş.", "Kapının iç tarafına küçük bir ayna tutturdu."],
+    ["Kısa süre önce yeni bir daireye taşınmıştı.", "Düğünden kısa süre önce işini kaybetmişti."],
+    [
+      "Belediye başkanı köprünün yeniden güvenli olduğunu açıkladı.",
+      "Bir daha asla et yemeyeceğini ilan etti."
+    ],
+    [
+      "Yirmi yıl önce evden çalışmak çoğu insan için düşünülemezdi.",
+      "Büyükannem için yemek atmak akıl almaz bir şeydi."
+    ],
+    [
+      "Tek bir öfkeli e-posta yüzünden işini kaybetti.",
+      "Her gün geç gelmek sonunda işine mal oldu."
+    ],
+    [
+      "Kayıp parayla ilgili skandal her gazetedeydi.",
+      "Bakan skandalın ardından görevinden ayrıldı."
+    ],
+    [
+      "Saatlerce konuştuk ama hiçbir sonuca varamadık.",
+      "Yazıcıyı kendisi tamir etmeye çalıştı ama hiç ilerleme kaydedemedi."
+    ],
+    [
+      "Polis yangınla ilgili bir soruşturma başlattı.",
+      "Uzun bir soruşturmanın ardından şirket hatasını kabul etti."
+    ],
+    [
+      "Polis en iyi memurunu bu olaya görevlendirdi.",
+      "Geçen hafta davaya iki yeni dedektif görevlendirildi."
+    ],
+    ["Şemsiyemi trende unuttum.", "Misafirler geride bir sürü boş şişe bıraktı."],
+    [
+      "Karakolda parmak izleri alındı ve kontrol edildi.",
+      "Polis çalıntı çantayı bulduktan sonra onun parmak izlerini aldı."
+    ],
+    [
+      "Beş ceket denedim ama hiçbiri üstüme olmadı.",
+      "Üç erkek kardeşi var ve hiçbiri yemek yapamıyor."
+    ],
+    ["Hırsız pencerenin camında bir parmak izi bıraktı.", "Yeni telefonum parmak izimle açılıyor."],
+    [
+      "Soygundan sonra üç kişi polis tarafından sorgulandı.",
+      "Öğretmen kırık pencere hakkında her öğrenciyi sorguladı."
+    ],
+    [
+      "Dün süpermarkette eski patronumla karşılaştım.",
+      "Müze eskiden tren istasyonu olan bir binada."
+    ],
+    [
+      "Bu kafe çok gürültülü, başka bir yere gidelim.",
+      "Anahtarlarım burada değil, başka bir yerde bırakmış olmalıyım."
+    ],
+    [
+      "Eski sinema kapanınca küçük bir tiyatro o boşluğu doldurdu.",
+      "Sonbahara kadar aradaki boşluğu doldurmak için yarı zamanlı bir işe girdi."
+    ],
+    [
+      "Garip mesajların arkasında kimin olduğunu kimse bilmiyor.",
+      "Polis, soygunların arkasında yerel bir çetenin olduğunu düşünüyor."
+    ],
+    ["Şemsiye al, yoksa ıslanırsın.", "Evde yiyebiliriz ya da yeni restoranı deneyebiliriz."],
+    ["İlk treni yakalamak için erken kalktı.", "Bisiklet almak amacıyla aylarca para biriktirdi."],
+    [
+      "Söylentiye göre fabrika gelecek yıl kapanacak.",
+      "Öğretmenimizin okuldan ayrılacağına dair bir söylenti var."
+    ],
+    [
+      "Onu arkadaşlarının önünde küçük düşürmek istemedi.",
+      "Antrenör herkesin önünde oyuncuya bağırarak onu aşağıladı."
+    ],
+    ["Polis soygundan iki gün sonra bir kişiyi tutukladı.", "Henüz kimse tutuklanmadı."],
+    [
+      "Yolumuzu kaybettik ve sonunda küçücük bir köye düştük.",
+      "Eski kanepe sonunda ağabeyimin garajında kaldı."
+    ],
+    [
+      "Pasaportumu kaybedince panik içinde annemi aradım.",
+      "Duman kokusunu alınca panik içinde evden dışarı koştu."
+    ],
+    ["Bütün hafta seni aramak niyetindeydim.", "Ekmek almak niyetiyle çıktı ama çiçekle döndü."],
+    ["Babasının saatini satmaya eli varmadı.", "Ona kötü haberi vermeye dilim varmıyor."],
+    ["Araba çaldığı için iki yıl hapis yattı.", "Amcası cezaevindeyken çok mektup yazdı."],
+    [
+      "Sulh yargıcı karar vermeden önce iki tarafı da dinledi.",
+      "Aşırı hız yaptığı için sulh yargıcının karşısına çıkmak zorunda kaldı."
+    ],
+    ["Mektubu hiç almadığını iddia etti.", "Köyün yakınında bir kurt gördüğünü iddia ediyor."],
+    [
+      "İki oğluma da sordum ama ikisi de cevabı bilmiyordu.",
+      "İki daireye baktık ve hiçbirinin bahçesi yoktu."
+    ],
+    [
+      "Kazanın havayla bir ilgisi olduğunu sanmıyorum.",
+      "Kırık pencereyle hiçbir ilgisi olmadığını söyledi."
+    ],
+    [
+      "Polis ona birkaç soru sordu ve sonra serbest bıraktı.",
+      "İki çocuk, aileleri geldikten sonra serbest bırakıldı."
+    ],
+    ["Beni geri aramamış olması tuhaf.", "Eski fotoğrafta tuhaf bir şey fark etti."],
+    [
+      "Küçük galeri sanatseverler arasında çok seviliyor.",
+      "Her yaz sanatseverler festival için kasabaya geliyor."
+    ],
+    [
+      "Pek çok okur bu kitabı onun en iyisi sayıyor.",
+      "Şehir ülkenin en güvenli şehirlerinden biri olarak görülüyor."
+    ],
+    [
+      "Eleştirmenler filmi çok beğendi ama az kişi gidip izledi.",
+      "Çoğu yemek eleştirmeni bunun şehrin en iyi çorbası olduğunu söylüyor."
+    ],
+    [
+      "Onu bugüne kadarki en iyi öğretmenlerimden biri sayarım.",
+      "Bu kasabayı güzel sayacak pek az kişi vardır."
+    ],
+    [
+      "Onun için deniz, doğanın en yüce güzelliğiydi.",
+      "Finali kazanmak kariyerinin en büyük anıydı."
+    ],
+    [
+      "Pek çok kişi bu romanın onun başyapıtı olduğunu düşünüyor.",
+      "Eski kilise taş ve camdan bir şaheser."
+    ],
+    ["Dünyanın dört bir yanında insanlar finali izledi.", "Dünyanın her yerinde arkadaşları var."],
+    [
+      "Kaybolan köpeğin hikâyesi yerel gazetenin birinci sayfasına çıktı.",
+      "Seçim sonuçları bütün gazetelerin ön sayfalarındaydı."
+    ],
+    [
+      "Her yıl milyonlarca insan bu tren hattını kullanıyor.",
+      "Video bir haftada milyonlarca kişi tarafından izlendi."
+    ],
+    ["Hırsızın neye benzediğini söyleyebilir misin?", "Bebek babasına benziyor."],
+    [
+      "Dükkân açılmadan önce önünde uzun kuyruklar oluştu.",
+      "Saat yediye kadar otobüs durağında bir kuyruk oluşmuştu."
+    ],
+    [
+      "Her sonbahar gölün üzerinden binlerce kuş uçar.",
+      "Konser ücretsizdi ve binlerce kişi geldi."
+    ],
+    [
+      "Otobüste insanlara dik dik bakmak kabalıktır.",
+      "Oturup uzun süre mektuba gözünü dikip baktı."
+    ],
+    [
+      "Bunca zamandır bana kızgın olduğunu sanıyordum.",
+      "Anahtarlar bütün bu süre boyunca cebimdeymiş."
+    ],
+    ["Ailem ülkenin doğusundaki küçük bir kasabada yaşıyor.", "Yeni hastane şehrin doğusunda."],
+    [
+      "Sihirbazın kutusunun gizli bir çift dibi vardı.",
+      "Para çekmecedeki gizli bölmenin altına saklanmıştı."
+    ],
+    [
+      "Tavan arasındaki bir sandıkta eski mektuplar bulduk.",
+      "Kışlık giysilerini büyük, ahşap bir sandığa yerleştirdi."
+    ],
+    ["İlk karşılaştıklarında ona âşık oldu.", "Bu küçük eve görür görmez âşık oldum."],
+    [
+      "Antikacı eski saat için bize iyi bir fiyat teklif etti.",
+      "Teyzem aynayı eski şehirdeki bir antikacıdan aldı."
+    ],
+    [
+      "Müzede iki binden fazla sanat eseri var.",
+      "Çocukların bazı resimleri gerçek birer sanat eseri."
+    ],
+    ["Geçen hafta eski öğretmenimden bir mektup aldım.", "İşi aldığını bildiren bir mektup aldı."],
+    [
+      "Otoyolun yakınında dükkânı olan bir araba satıcısı.",
+      "Satıcı eski tabloları dedemden satın aldı."
+    ],
+    [
+      "Bize yazdığı mektuplarda kendine hep \"Teyze\" diye imza atardı.",
+      "Notu yazan kişi kendine \"Bir dost\" diye imza atmıştı."
+    ],
+    ["Bu eski oyuncakların yeri müze.", "Büyük şehre ait olmadığını hissetti."],
+    ["Bir bardak su istedi.", "Yardıma ihtiyacın olursa istemen yeterli."],
+    [
+      "Yemeği yedik, kısa süre sonra da misafirler evlerine gitti.",
+      "Şehre taşındı ve kısa süre sonra bir iş buldu."
+    ],
+    ["Otel odamızın deniz manzarası vardı.", "Şarj aletimi otel odasında unuttum."],
+    ["Cebinden küçük bir anahtar çıkardı.", "Pastayı tam zamanında fırından çıkardı."],
+    ["Hediye kırmızı kâğıda sarılmıştı.", "Taşınmadan önce bardakları gazete kâğıdına sardı."],
+    ["Arkadaşım beni koşu kulübüne katılmaya ikna etti.", "Gelmek istemedi ama onu ikna ettik."],
+    [
+      "Doktor dizimi muayene etti ve bir şey olmadığını söyledi.",
+      "Uzmanlar eski paranın gerçek olup olmadığını anlamak için onu inceledi."
+    ],
+    ["Aile kayıp köpekleri için ödül koydu.", "Kayıp cüzdanı bulduğu için küçük bir ödül aldı."],
+    [
+      "Bence öfkeyle değil, korkuyla hareket etti.",
+      "Yemeğimizin parasını öderken iyi niyetle davrandı."
+    ],
+    ["Duruşma üç hafta sürdü.", "Komşusunun yargılandığı davada tanıktı."],
+    [
+      "Yaşlı asker vatanseverlikten ve yurt sevgisinden söz etti.",
+      "Her evdeki bayraklar kasabanın vatanseverliğini gösteriyordu."
+    ],
+    [
+      "Haksız yere camı kırmakla suçlandı.",
+      "Yanlışlıkla dükkânın pazar günleri kapalı olduğunu sanmıştım."
+    ],
+    [
+      "Sınavın zor olacağını düşünmüştüm, aslında kolaydı.",
+      "Meşgul olduğunu söylüyor ama aslında televizyon izliyor."
+    ],
+    [
+      "Köprü genç bir kraliçenin saltanatı döneminde yapıldı.",
+      "O kralın saltanatı döneminde pek çok yeni yol yapıldı."
+    ],
+    [
+      "Büyükannem ömrü boyunca pek çok değişiklik gördü.",
+      "Ressam hayattayken yalnızca bir tablo sattı."
+    ],
+    ["Kale yaşlı kralın saltanatı sırasında yapıldı.", "Hükümdarlığı kırk yıldan fazla sürdü."],
+    [
+      "Doğruyu söylediğinden şüphem yok.",
+      "Arkadaşının kayıp parayla ilgili anlattıklarından şüphe etmeye başladı."
+    ],
+    ["Ülkesini seven gerçek bir vatanseverdi.", "Köydeki her vatansever ulusal kutlamaya geldi."],
+    ["Servet yapma umuduyla şehre gitti.", "Ev yapımı sabun satarak servet yaptı."],
+    [
+      "Film uzundu ama yine de keyif aldım.",
+      "Meşgul olduğunu biliyorum, yine de lütfen anneni ara."
+    ],
+    [
+      "Öğretmen hoşgörülü davrandı ve ödevi geç teslim etmemize izin verdi.",
+      "Bazı ebeveynler çocuklarına karşı fazla yumuşak."
+    ],
+    [
+      "Mahkeme sürücünün suçsuz olduğuna karar verdi.",
+      "Araba kazasından sonra mahkemeye gitmek zorunda kaldı."
+    ],
+    [
+      "Hırsız üç yıl hapis cezasına çarptırıldı.",
+      "Hâkim onu iki ay kamu hizmeti cezasına çarptırdı."
+    ],
+    ["Cezası itiraz üzerine indirildi.", "Karar bir yıl sonra itiraz üzerine değiştirildi."],
+    [
+      "Yürüyüşün o kadar uzun süreceğini bilmiyordum.",
+      "Bir cevap için o kadar uzun süre bekleyemez."
+    ],
+    [
+      "Yeterli kanıt olmadığı için adam serbest kaldı.",
+      "On yıl hapis yattıktan sonra sonunda serbest kaldı."
+    ],
+    [
+      "Genç olduğu için hâkim ona kısa bir ceza verdi.",
+      "Cezasını tamamladı ve geçen bahar cezaevinden çıktı."
+    ],
+    [
+      "Soygun yüzünden beş yıl hapis yattı.",
+      "Cezasının yarısını çektikten sonra serbest bırakıldı."
+    ],
+    [
+      "Büyükannemle büyükbabam bana hep bir yetişkin gibi davrandı.",
+      "Takım yeni oyuncuya ilk günden bir arkadaş gibi davrandı."
+    ],
+    ["Yolculuk en az üç saat sürecek.", "Yemek pek iyi değildi ama en azından ucuzdu."],
+    ["İlk başta şehirde yaşamayı sevmiyordum.", "İş başlangıçta zordu ama sonra kolaylaştı."],
+    ["Bir fincan çay daha alabilir miyim, lütfen?", "Takım için bir oyuncu daha lazım."],
+    [
+      "Mektubu uzun zaman sonra eski bir kitabın içinde buldu.",
+      "Uzun zaman sonra bile o yazı hâlâ hatırlıyordu."
+    ],
+    [
+      "Hikâyenin sonunda şaşırtıcı bir sürpriz var.",
+      "Tuhaf bir gelişmeyle kayıp yüzük pastanın içinde bulundu."
+    ],
+    [
+      "Şarkıcı gençken kendine \"Mavi\" diyordu.",
+      "Kendine doktor diyen bir adam onlara işe yaramaz haplar sattı."
+    ],
+    [
+      "Dolandırıcı yaşlı kadına sahte bir altın yüzük sattı.",
+      "Cana yakın yabancının bir dolandırıcı olduğu ortaya çıktı."
+    ],
+    [
+      "Hava durumuna göre yarın kar yağacak.",
+      "Annemin dediğine göre çok erken yürümeye başlamışım."
+    ],
+    [
+      "Çocuklara her birine bir tane olmak üzere üç elma verdim.",
+      "Dört kedimiz var ve her birinin kendi yatağı var."
+    ],
+    [
+      "Sahteci küçük bir dairede sahte pasaportlar yapıyordu.",
+      "Tablo gerçek değildi, usta bir sahtecinin işiydi."
+    ],
+    ["Orijinali bir müzede, bu sadece bir kopya.", "Aslını sakla, onlara bir fotokopi gönder."],
+    [
+      "Güneş bulutların arkasında kayboldu.",
+      "Bisikletim dükkânın önünden iki dakikada ortadan kayboldu."
+    ],
+    [
+      "Dedem bize bir kurt ve akıllı bir kız hakkında bir masal anlattı.",
+      "Köydeki herkes kayıp çanın hikâyesini bilir."
+    ],
+    [
+      "Kazayla ilgili yeni gerçekler ortaya çıktı.",
+      "Tavan arasını temizlediklerinde eski mektuplar gün ışığına çıktı."
+    ],
+    [
+      "Otel rezervasyonumuzu doğrulamak için bir e-posta gönderdi.",
+      "Test, kolunun kırık olduğunu doğruladı."
+    ],
+    [
+      "Yeni park hafta sonları büyük kalabalıkları çekiyor.",
+      "Büyük kalabalıklar saatlerce stadyumun önünde bekledi."
+    ],
+    ["Tatilden sonra işe geri döndük.", "Şemsiyesini almak için dükkâna geri döndü."],
+    [
+      "Banka çalışanları kurşun geçirmez camın arkasında oturuyor.",
+      "Arabanın kapıları ve camları kurşun geçirmez camdan."
+    ],
+    [
+      "Öğretmenimin yerinde bir biçimde dediği gibi, \"Az, çoktur.\"",
+      "Bunu çok güzel ifade etti: İş kolaydı ama sıkıcıydı."
+    ],
+    [
+      "Eski kırmızı otobüs şehrin simgesi hâline geldi.",
+      "Pek çok genç kadın için bir moda ikonuydu."
+    ],
+    [
+      "Televizyon kitlesel eğlenceyi her eve taşıdı.",
+      "Fabrika geniş kitlelere yönelik ucuz ayakkabı üretiyor."
+    ],
+    [
+      "Sorunu sadece iki cümlede yerinde bir biçimde açıkladı.",
+      "Kısa konuşması hepimizin hissettiklerini yerinde bir biçimde anlattı."
+    ],
+    ["Yorgunum, beni eve götürebilir misin?", "Partiden sonra ağabeyi onu arabayla eve götürdü."],
+    ["Seni ailemle tanıştırayım.", "Amcam on yaşındayken beni cazla tanıştırdı."]
+  ]
+}

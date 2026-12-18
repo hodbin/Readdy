@@ -1,20 +1,32 @@
 // One folder per explanation language, one file per text. Metro needs static
 // imports, so every file is listed here by hand; a unit test fails if a JSON
 // file in these folders is missing from the list.
+import trATownOnTheMove from './tr/a-town-on-the-move.json';
 import trAForestOnTheSand from './tr/a-forest-on-the-sand.json';
 import trTheLastBusHome from './tr/the-last-bus-home.json';
 import trTheMapOfQuietPlaces from './tr/the-map-of-quiet-places.json';
+import trThePianoUpstairs from './tr/the-piano-upstairs.json';
 import trTheRepairCafe from './tr/the-repair-cafe.json';
 import trTheSlowestDrop from './tr/the-slowest-drop.json';
+import trTheWrongSuitcase from './tr/the-wrong-suitcase.json';
+import trTheWindmillFromTheScrapyard from './tr/the-windmill-from-the-scrapyard.json';
+import trTheValleyUnderTheAtlantic from './tr/the-valley-under-the-atlantic.json';
 import trWhyWeForgetNewWords from './tr/why-we-forget-new-words.json';
+import trTheEmptyWall from './tr/the-empty-wall.json';
 
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
+    trATownOnTheMove,
     trTheLastBusHome,
     trTheRepairCafe,
     trWhyWeForgetNewWords,
     trTheMapOfQuietPlaces,
     trAForestOnTheSand,
     trTheSlowestDrop,
+    trTheWrongSuitcase,
+    trThePianoUpstairs,
+    trTheWindmillFromTheScrapyard,
+    trTheValleyUnderTheAtlantic,
+    trTheEmptyWall,
   ],
 };
