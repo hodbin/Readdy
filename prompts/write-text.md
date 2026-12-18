@@ -1,0 +1,39 @@
+# Writing an in-app text (version 1)
+
+A text retells something real in our own words, for adults whose English is
+B1 or B2. The facts come from sources that were opened and read; the wording
+never does.
+
+## Before writing
+
+1. Open at least two independent sources for the topic (an encyclopedia
+   article counts as one; a news report or the institution's own page as
+   another). A search result's summary is not a source.
+2. Write a fact sheet: one fact a line, in your own words, each with the
+   source it is in. Where sources disagree, keep both versions and say so.
+3. Leave out whatever only one weak source says.
+
+## Writing
+
+- Work from the fact sheet, with the sources closed. Never keep a sentence, a
+  striking phrase or the order of paragraphs of a source. No quotations
+  longer than a few words, and only when the words themselves are the point.
+- Every statement of fact must be on the fact sheet. Do not add colour that
+  sounds like fact (a number, a date, what somebody said or felt).
+- Where sources disagree, either leave the detail out or say that accounts
+  differ.
+- Tell it as a story with a beginning and an end, not as an encyclopedia
+  entry: one person or one question the reader can follow.
+- B1: 300–450 words, sentences of about 12–15 words on average and none over
+  25; everyday words, a harder word only when the sentence makes it clear.
+- B2: 600–900 words, about 16–20 words a sentence on average and none over
+  35; phrasal verbs, collocations and a few idioms used naturally.
+- British spelling. No headings, lists or footnotes inside the text.
+
+## The file
+
+`content/texts/<id>.json` with `"status": "draft"`, the paragraphs split into
+sentences, and `sources`: title, publisher and https address of every page
+the facts were taken from. Then the explanations (`prompts/annotate.md`), the
+example sentences (`prompts/examples.md`) and `npm run review-pages`. Only
+the owner sets `"reviewed"`.

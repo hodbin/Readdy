@@ -30,9 +30,11 @@ the owner to start the next.
 - **M5 (current, started 2026-12-18):** done so far: weekly summary
   (`src/app/summary.tsx`), long texts measured in portions, the annotation
   prompt run with Haiku, Sonnet and Opus on the evaluation set (runs
-  003–005). Open: the content pipeline and the 30 texts (B1 and B2), which
-  wait for the owner's decision on where texts come from (fact-based
-  rewrites with the source noted and a paid native editor were proposed).
+  003–005). Open: the 30 texts (B1 and B2), from sources (fact-based
+  rewrites with the source noted, approved 2026-12-18; a paid native editor
+  is still only proposed). Texts can carry `sources`, shown under the text.
+  Blocked: the session's network does not allow the source sites, so no
+  text has been written yet.
 - M6 (set by the owner 2026-12-18): the user's own texts. Import a text
   (paste, .txt, EPUB; PDF later) and have it analysed by a model like an
   in-app text, through the proxy server, first for the owner only; price and
@@ -97,7 +99,7 @@ src/i18n/        i18next setup and tr.json
 src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
 content/texts/   in-app texts as JSON (status, level, sentences, analysis)
 content/glossary/<language>/  meanings of each text in one language (tr for now)
-prompts/         the fixed prompts: annotate.md (explanations), examples.md (example sentences)
+prompts/         the fixed prompts: write-text.md (texts), annotate.md (explanations), examples.md (example sentences)
 eval/            evaluation items, runs and the latest report
 scripts/         *.run.ts scripts, run through Jest (it already loads the TypeScript)
 docs/review/     generated page per text for the owner's read-through
@@ -389,7 +391,11 @@ Never add a paid service without asking.
 ## Rules
 
 - **Copyright:** text from publishers' graded readers never enters the app or
-  the repository. In-app texts are original. From their own book the user adds
+  the repository. In-app texts are original: since 2026-12-18 (the owner's
+  decision) a text retells something real from sources that were opened and
+  read, in our own words, and names them in `sources`
+  (`prompts/write-text.md`; topics to choose from in `docs/content/topics.md`).
+  Never write such a text from memory or from search summaries. From their own book the user adds
   only a word and a one-sentence context; a scanned page of it is kept only
   on their own device and is never exported, shared or sent anywhere. Show the owner the licence before
   adding any word list or dictionary data. Evaluation-set sentences are
