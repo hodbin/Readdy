@@ -94,6 +94,21 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_scanned_pages_created_at ON scanned_pages (created_at);
     `,
   },
+  {
+    // Texts the user brought in (pasted, .txt, a chapter of an EPUB). Ids are
+    // never reused (AUTOINCREMENT): saved words point to a text as "own-<id>".
+    version: 6,
+    sql: `
+      CREATE TABLE own_texts (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        title      TEXT NOT NULL,
+        origin     TEXT NOT NULL CHECK (origin IN ('paste', 'txt', 'epub')),
+        content    TEXT NOT NULL,
+        word_count INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

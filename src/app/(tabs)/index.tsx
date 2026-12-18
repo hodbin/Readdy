@@ -10,6 +10,7 @@ import { radius, readingFont, spacing, useThemed, type Palette } from '@/compone
 import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { wordCount } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
+import { deleteOwnText, listOwnTexts, ownTextId, type OwnTextSummary } from '@/db/ownTexts';
 import {
   deleteScannedPage,
   listScannedPages,
@@ -25,20 +26,28 @@ export default function TextsScreen() {
   const db = useDb();
   const [savedCounts, setSavedCounts] = useState<Record<string, number>>({});
   const [readIds, setReadIds] = useState<ReadonlySet<string>>(new Set());
-  const [tab, setTab] = useState<'texts' | 'pages'>('texts');
+  const [tab, setTab] = useState<'texts' | 'own' | 'pages'>('texts');
   const [pages, setPages] = useState<ScannedPage[]>([]);
   const [toDelete, setToDelete] = useState<ScannedPage | null>(null);
+  const [ownTexts, setOwnTexts] = useState<OwnTextSummary[]>([]);
+  const [ownToDelete, setOwnToDelete] = useState<OwnTextSummary | null>(null);
 
   // Refresh whenever the tab comes back into view, e.g. after reading a text.
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      Promise.all([countWordsByText(db), listReadTextIds(db), listScannedPages(db)])
-        .then(([counts, read, scanned]) => {
+      Promise.all([
+        countWordsByText(db),
+        listReadTextIds(db),
+        listScannedPages(db),
+        listOwnTexts(db),
+      ])
+        .then(([counts, read, scanned, own]) => {
           if (cancelled) return;
           setSavedCounts(counts);
           setReadIds(read);
           setPages(scanned);
+          setOwnTexts(own);
         })
         .catch(() => {
           // The list is still usable without these extras.
@@ -68,22 +77,101 @@ export default function TextsScreen() {
       });
   };
 
+  const onConfirmDeleteOwn = () => {
+    const text = ownToDelete;
+    setOwnToDelete(null);
+    if (!text) return;
+    deleteOwnText(db, text.id)
+      .then(() => setOwnTexts((all) => all.filter((other) => other.id !== text.id)))
+      .catch(() => {
+        // The text stays in the list.
+      });
+  };
+
+  const tabLabels = {
+    texts: t('texts.tabTexts'),
+    own: t('texts.tabOwn'),
+    pages: t('texts.tabPages'),
+  };
+  const tabCounts = { texts: 0, own: ownTexts.length, pages: pages.length };
+
   const tabs = (
     <View style={styles.tabs}>
-      {(['texts', 'pages'] as const).map((key) => (
+      {(['texts', 'own', 'pages'] as const).map((key) => (
         <Pressable
           key={key}
           style={[styles.chip, tab === key && styles.chipActive]}
           onPress={() => setTab(key)}
         >
           <Text style={[styles.chipText, tab === key && styles.chipTextActive]}>
-            {key === 'texts' ? t('texts.tabTexts') : t('texts.tabPages')}
-            {key === 'pages' && pages.length > 0 ? ` · ${pages.length}` : ''}
+            {tabLabels[key]}
+            {tabCounts[key] > 0 ? ` · ${tabCounts[key]}` : ''}
           </Text>
         </Pressable>
       ))}
     </View>
   );
+
+  if (tab === 'own') {
+    return (
+      <>
+        <FlatList
+          data={ownTexts}
+          keyExtractor={(text) => String(text.id)}
+          extraData={[savedCounts, readIds]}
+          contentContainerStyle={styles.list}
+          ListHeaderComponent={tabs}
+          ListEmptyComponent={<Text style={styles.empty}>{t('texts.ownEmpty')}</Text>}
+          ListFooterComponent={
+            <Link href="/import" asChild>
+              <Pressable style={styles.add}>
+                <Text style={styles.addLabel}>{t('texts.addOwn')}</Text>
+              </Pressable>
+            </Link>
+          }
+          renderItem={({ item }) => {
+            const textId = ownTextId(item.id);
+            return (
+              <View style={styles.pageRow}>
+                <Link href={{ pathname: '/reader/[id]', params: { id: textId } }} asChild>
+                  <Pressable style={styles.pageBody} android_ripple={{ color: colors.border }}>
+                    <Text style={styles.title} numberOfLines={2}>
+                      {item.title}
+                    </Text>
+                    <Text style={styles.meta}>
+                      {t('texts.wordCount', { n: item.wordCount })}
+                      {savedCounts[textId]
+                        ? ` · ${t('texts.savedCount', { n: savedCounts[textId] })}`
+                        : ''}
+                      {readIds.has(textId) && <Text style={styles.read}> · {t('texts.read')}</Text>}
+                    </Text>
+                  </Pressable>
+                </Link>
+                <Pressable
+                  style={styles.trash}
+                  hitSlop={8}
+                  accessibilityLabel={t('texts.deleteOwn')}
+                  onPress={() => setOwnToDelete(item)}
+                >
+                  <Ionicons name="trash-outline" size={20} color={colors.muted} />
+                </Pressable>
+              </View>
+            );
+          }}
+        />
+        <ConfirmDialog
+          visible={ownToDelete !== null}
+          title={t('texts.deleteOwnTitle')}
+          message={t('texts.deleteOwnMessage')}
+          confirmLabel={t('texts.delete')}
+          cancelLabel={t('texts.cancel')}
+          destructive
+          onConfirm={onConfirmDeleteOwn}
+          onCancel={() => setOwnToDelete(null)}
+        />
+      </>
+    );
+  }
 
   if (tab === 'pages') {
     return (
@@ -172,7 +260,7 @@ export default function TextsScreen() {
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
-    tabs: { flexDirection: 'row', gap: spacing.sm, paddingTop: spacing.md },
+    tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingTop: spacing.md },
     chip: {
       borderWidth: 1,
       borderColor: colors.border,

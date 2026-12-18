@@ -25,7 +25,8 @@ export interface ReadingText {
   /** Stable id; saved words refer to it, so never rename a published text. */
   id: string;
   title: string;
-  level: Level;
+  /** An in-app text always has one; a text the user brought in has none. */
+  level?: Level;
   /** Texts start as drafts; only the owner marks them reviewed. */
   status: TextStatus;
   /** Paragraphs, each a list of sentences. */

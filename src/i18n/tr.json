@@ -22,7 +22,13 @@
     "deletePageTitle": "Sayfa silinsin mi?",
     "deletePageMessage": "Sayfanın metni silinir; bu sayfadan kaydettiğin kelimeler kalır.",
     "delete": "Sil",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "tabOwn": "Kendi metinlerim",
+    "ownEmpty": "Okumak istediğin bir metni buraya ekleyebilirsin: yapıştır ya da .txt / .epub dosyası seç. Metinler yalnızca bu telefonda saklanır; yedek dosyasına girmez.",
+    "addOwn": "Metin ekle",
+    "deleteOwn": "Metni sil",
+    "deleteOwnTitle": "Metin silinsin mi?",
+    "deleteOwnMessage": "Metin silinir; bu metinden kaydettiğin kelimeler kalır."
   },
   "reader": {
     "save": "Kaydet",
@@ -50,7 +56,8 @@
     "cancel": "Vazgeç",
     "saved": "Kaydedildi: {{word}}",
     "alreadySaved": "Zaten kayıtlı: {{word}}",
-    "saveFailed": "Kaydedilemedi. Tekrar dene."
+    "saveFailed": "Kaydedilemedi. Tekrar dene.",
+    "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin."
   },
   "words": {
     "title": "Kelimeler",
@@ -282,5 +289,29 @@
   },
   "app": {
     "dbError": "Veritabanı açılamadı."
+  },
+  "import": {
+    "title": "Metin ekle",
+    "intro": "Kendi metnini ekle: aşağıya yapıştır ya da bir dosya seç. Metin yalnızca bu telefonda saklanır.",
+    "pickFile": "Dosya seç (.txt, .epub)",
+    "paste": "Metin",
+    "pastePlaceholder": "İngilizce metni buraya yapıştır",
+    "name": "Başlık",
+    "file": "Dosya: {{name}}",
+    "removeFile": "Dosyayı kaldır",
+    "chapters": "Bölüm seç",
+    "chapterNoTitle": "Bölüm {{n}}",
+    "summary": "{{words}} kelime · {{paragraphs}} paragraf",
+    "tooLong": "Bu metin çok uzun: en fazla {{max}} kelime eklenebilir. Metni bölerek ekle.",
+    "chapterTooLong": "çok uzun",
+    "analysisTitle": "Otomatik açıklama (henüz açık değil)",
+    "analysis": "Bu metnin kelime kelime açıklanması yaklaşık {{minutes}} dakika sürer; tahmini maliyeti {{usd}} $ (kesin fiyat değildir). Bu özellik açılana kadar metni açıklamasız okuyabilir, kelimeleri kendi notunla kaydedebilirsin.",
+    "save": "Kaydet ve oku",
+    "errorEmpty": "Önce bir metin yapıştır ya da dosya seç.",
+    "errorUnsupported": "Bu dosya türü desteklenmiyor. .txt ya da .epub seç.",
+    "errorDrm": "Bu kitap kopya korumalı (DRM); okunamıyor.",
+    "errorEpub": "Bu EPUB dosyası okunamadı.",
+    "errorFile": "Dosya okunamadı. Tekrar dene.",
+    "errorSave": "Kaydedilemedi. Tekrar dene."
   }
 }

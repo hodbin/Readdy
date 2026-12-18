@@ -30,10 +30,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
+import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
+import { peekByForm } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
+import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
 import { isTextRead, setTextRead } from '@/db/textProgress';
 import {
   DEFAULT_FONT_SIZE,
@@ -112,14 +115,50 @@ interface Drag {
   anchor: number;
 }
 
+/** Finds the text: an in-app one at once, one of the user's own from the database. */
 export default function ReaderScreen() {
   const { styles } = useThemed(makeStyles);
   // `entry` is the id of a saved word to scroll to and select on opening.
-  const { id, entry: entryParam } = useLocalSearchParams<{ id: string; entry?: string }>();
+  const { id, entry } = useLocalSearchParams<{ id: string; entry?: string }>();
+  const db = useDb();
+  const ownId = parseOwnTextId(id);
+  // undefined while an own text is still being read from the database.
+  const [own, setOwn] = useState<{ id: number; text: ReadingText | null } | undefined>();
+
+  useEffect(() => {
+    if (ownId === null) return;
+    let cancelled = false;
+    getOwnText(db, ownId)
+      .then((found) => {
+        if (!cancelled) setOwn({ id: ownId, text: found ? toReadingText(found) : null });
+      })
+      .catch(() => {
+        if (!cancelled) setOwn({ id: ownId, text: null });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [db, ownId]);
+
+  if (ownId === null) {
+    return <Reader key={id} text={findText(id, SHOW_DRAFTS)} entryParam={entry} />;
+  }
+  if (own?.id !== ownId) return <View style={styles.center} />;
+  return <Reader key={id} text={own.text} entryParam={entry} own />;
+}
+
+interface ReaderProps {
+  text: ReadingText | null;
+  entryParam: string | undefined;
+  /** A text the user brought in: no level, no prepared explanations. */
+  own?: boolean;
+}
+
+function Reader({ text, entryParam, own = false }: ReaderProps) {
+  const { styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
   const insets = useSafeAreaInsets();
-  const text = findText(id, SHOW_DRAFTS);
 
   const [picked, setPicked] = useState<Picked | null>(null);
   const [saved, setSaved] = useState<SavedWord[]>([]);
@@ -737,6 +776,9 @@ export default function ReaderScreen() {
       ? text.titleGloss
       : text.glossary?.[picked.paragraph - 1]?.[picked.sentence];
   const found = picked && pickedGloss ? lookupSelection(pickedGloss, picked.wordIndexes) : null;
+  // An own text has no explanations: show what a single word means in the app's texts.
+  const ownPeeks =
+    own && selection && picked?.wordIndexes.length === 1 ? peekByForm(selection.surface) : [];
   const pickedKey = picked ? `${picked.paragraph}.${picked.sentence}` : null;
   const translated = pickedKey !== null && translatedFor === pickedKey;
   // The unit this selection is only a part of, offered as a whole.
@@ -790,6 +832,8 @@ export default function ReaderScreen() {
         sentence: pickedSentence,
         sourceType: 'text',
         sourceTextId: text.id,
+        // The title goes along: the word list cannot look an own text up.
+        ...(own ? { sourceLabel: text.title } : {}),
       });
       setPicked(null);
       showNotice(
@@ -857,7 +901,9 @@ export default function ReaderScreen() {
           onTouchEnd={onTouchEnd}
           onTouchCancel={onTouchCancel}
         >
-          <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+          {text.level && (
+            <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+          )}
           {paragraphChunks.map((chunks, p) => {
             const renderChunk = (c: number, stretch: boolean) => {
               const chunk = chunks[c];
@@ -1013,6 +1059,17 @@ export default function ReaderScreen() {
                 </Text>
                 <SpeakButton text={selection.surface} />
               </View>
+              {ownPeeks.map((peek, index) => (
+                <Text key={index} style={styles.piece}>
+                  <Text style={styles.pieceWord}>{peek.word}</Text>
+                  {`  ${peek.meaning}`}
+                </Text>
+              ))}
+              {own && (
+                <Text style={styles.barHint}>
+                  {t(ownPeeks.length > 0 ? 'review.peekElsewhere' : 'reader.ownHint')}
+                </Text>
+              )}
               {found?.kind === 'word' && (
                 <>
                   <Text style={styles.meaning}>{found.word.meaning}</Text>

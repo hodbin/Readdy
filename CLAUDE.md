@@ -27,19 +27,34 @@ the owner to start the next.
   camera: photo of a book page, text read on the device, tap a word, save it
   with its one sentence (`src/app/capture.tsx`); scanned pages kept on the
   device; on-device automatic translation as a trial. Needs APK 1.6.0.
-- **M5 (current, started 2026-12-18):** done so far: weekly summary
-  (`src/app/summary.tsx`), long texts measured in portions, the annotation
-  prompt run with Haiku, Sonnet and Opus on the evaluation set (runs
-  003–005). Open: the 30 texts (B1 and B2), from sources (fact-based
-  rewrites with the source noted, approved 2026-12-18; a paid native editor
-  is still only proposed). Texts can carry `sources`, shown under the text.
-  The first two are written and await the owner's opinion before the rest:
-  `a-forest-on-the-sand` (B1) and `the-slowest-drop` (B2). Some news sites
-  refuse automated reading (NPR, Mongabay, HuffPost); use other sources.
-- M6 (set by the owner 2026-12-18): the user's own texts. Import a text
-  (paste, .txt, EPUB; PDF later) and have it analysed by a model like an
-  in-app text, through the proxy server, first for the owner only; price and
-  estimated time shown before anything starts. See "Agreed designs for later
+- M5 (done 2026-12-18; the eight new texts await the owner's opinion and
+  read-through): weekly summary (`src/app/summary.tsx`), long texts measured
+  in portions, the annotation prompt run with Haiku, Sonnet and Opus on the
+  evaluation set (runs 003–005), and texts written from sources (fact-based
+  rewrites with the source noted; a paid native editor is still only
+  proposed). Texts can carry `sources`, shown under the text. The owner cut
+  the plan from 30 texts to these for now: B1 `a-forest-on-the-sand`,
+  `the-windmill-from-the-scrapyard`, `a-town-on-the-move` and the story
+  `the-wrong-suitcase`; B2 `the-slowest-drop`,
+  `the-valley-under-the-atlantic`, `the-empty-wall` and the story
+  `the-piano-upstairs`. Many news sites refuse automated reading (NPR,
+  Mongabay, HuffPost, Guardian, BBC, NYT, AP, Reuters); use other sources.
+  How a text is prepared quickly: one Opus agent writes the explanations and
+  the example sets (only for units and words above the level), then the
+  unexplained example sentences are split into parts of about 60, one agent
+  per part in parallel, and the drafts are applied one after another. Haiku
+  on a whole text (2026-12-18) found far fewer units (28 against 46) and
+  gave plainer, sometimes wrong meanings: the owner keeps Opus.
+- **M6 (current, started 2026-12-18):** the user's own texts. Done so far,
+  all on the device: import by paste, .txt or one chapter of an EPUB without
+  DRM (`src/app/import.tsx`, `src/import/`), at most 20,000 words, kept in
+  SQLite (`own_texts`, `src/db/ownTexts.ts`), listed under "Kendi
+  metinlerim" in the texts tab and opened in the same reader without
+  explanations. The import screen shows a provisional estimate of minutes
+  and model cost (`src/import/estimate.ts`), labelled as not a price. Open,
+  each needs the owner's decision first: the proxy server and paid API
+  account, the analysis itself (through a provider interface, labelled
+  automatic), the price and credits, PDF. See "Agreed designs for later
   milestones".
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
@@ -94,6 +109,7 @@ src/reader/      tokenizer, selection and normalisation (pure TS)
 src/content/     text types, registry, visibility rules, explanations (glossary, lookup, draft format, evaluation)
 src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
 src/capture/     recognised page text into paragraphs and sentences (pure TS)
+src/import/      the user's own texts: plain text and EPUB into paragraphs, estimate (pure TS)
 src/device/      thin wrappers around native modules: speech, haptics, reminders, page scan
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
@@ -222,6 +238,27 @@ docs/checklists/ step-by-step lists for first-time tasks
   their note; it is never saved by itself and does not replace the prepared
   explanations. Needs APK 1.6.0. Not an Expo module: check that it still
   builds when the SDK is upgraded.
+
+### The user's own texts
+
+- An own text is a row of `own_texts` (title, origin, paragraphs of
+  sentences as JSON, word count); its text id is `own-<row id>`
+  (`ownTextId`, `parseOwnTextId`), and row ids are never reused. Saved words
+  and the "read" mark point to that id like to an in-app text; a saved word
+  also carries the title as `sourceLabel`, because lists cannot look an own
+  text up. Deleting a text keeps its words.
+- Own texts stay on the device: not in the backup file or any export.
+- The reader's screen component only finds the text (in-app: at once; own:
+  from the database) and hands it to `Reader`. An own text has no level and
+  no glossary; a tapped word shows what that form means in the app's texts
+  (`peekByForm`), marked as possibly different here.
+- `src/import/plainText.ts` turns raw text into paragraphs (hand-wrapped
+  text is split at empty lines, otherwise every line is a paragraph) and
+  reuses the sentence splitter of the camera add. `src/import/epub.ts` reads
+  an EPUB with `fflate` and regular expressions (no XML parser): reading
+  order from the OPF spine, one chapter per page, pictures left out, a book
+  with `encryption.xml` (other than scrambled fonts) or `rights.xml` refused.
+  The file is picked in `src/device/importFile.ts`.
 
 ### Look and feel
 

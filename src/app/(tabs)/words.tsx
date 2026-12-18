@@ -19,6 +19,7 @@ import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
 import { meaningOf } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
+import { parseOwnTextId } from '@/db/ownTexts';
 import { listWordProgress, resetWordProgress, setWordSuspended } from '@/db/reviewCards';
 import { deleteWord, deleteWords, listWords, updateNote, type SavedWord } from '@/db/savedWords';
 import type { WordProgress } from '@/review/stats';
@@ -33,7 +34,8 @@ function textTitle(textId: string): string | undefined {
 const DIFFICULT = 'difficult';
 
 function sourceName(word: SavedWord, manualLabel: string): string {
-  if (word.sourceTextId) return textTitle(word.sourceTextId) ?? word.sourceTextId;
+  if (word.sourceTextId)
+    return textTitle(word.sourceTextId) ?? word.sourceLabel ?? word.sourceTextId;
   return word.sourceLabel ?? manualLabel;
 }
 
@@ -89,7 +91,12 @@ export default function WordsScreen() {
   const [toReset, setToReset] = useState<SavedWord | null>(null);
 
   const [opened, setOpened] = useState<SavedWord | null>(null);
-  const openedText = opened?.sourceTextId ? findText(opened.sourceTextId, SHOW_DRAFTS) : null;
+  // An in-app text that is visible, or one of the user's own.
+  const openedTextId =
+    opened?.sourceTextId &&
+    (parseOwnTextId(opened.sourceTextId) !== null || findText(opened.sourceTextId, SHOW_DRAFTS))
+      ? opened.sourceTextId
+      : null;
 
   const onToggleSuspended = async () => {
     const word = opened;
@@ -306,13 +313,13 @@ export default function WordsScreen() {
           key={opened.id}
           word={opened}
           onOpenText={
-            openedText
+            openedTextId
               ? () => {
                   const target = opened;
                   setOpened(null);
                   router.push({
                     pathname: '/reader/[id]',
-                    params: { id: openedText.id, entry: String(target.id) },
+                    params: { id: openedTextId, entry: String(target.id) },
                   });
                 }
               : undefined

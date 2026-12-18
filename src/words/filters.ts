@@ -36,7 +36,7 @@ export function sourceFilters(
       continue;
     }
     const label = word.sourceTextId
-      ? (titleOf(word.sourceTextId) ?? word.sourceTextId)
+      ? (titleOf(word.sourceTextId) ?? word.sourceLabel ?? word.sourceTextId)
       : word.sourceLabel;
     filters.set(key, { key, label, count: 1 });
   }

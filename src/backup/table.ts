@@ -16,7 +16,7 @@ export function fileDate(ms: number): string {
 }
 
 export function sourceOf(word: SavedWord, titleOf: (textId: string) => string | undefined): string {
-  if (word.sourceTextId) return titleOf(word.sourceTextId) ?? word.sourceTextId;
+  if (word.sourceTextId) return titleOf(word.sourceTextId) ?? word.sourceLabel ?? word.sourceTextId;
   return word.sourceLabel ?? '';
 }
 

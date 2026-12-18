@@ -86,7 +86,7 @@ const timeNow = () => Date.now();
 
 function sourceName(item: ReviewItem): string | null {
   const { sourceTextId, sourceLabel } = item.word;
-  if (sourceTextId) return ALL_TEXTS.find((text) => text.id === sourceTextId)?.title ?? null;
+  if (sourceTextId) return ALL_TEXTS.find((text) => text.id === sourceTextId)?.title ?? sourceLabel;
   return sourceLabel;
 }
 
