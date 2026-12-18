@@ -42,6 +42,13 @@ describe('buildSelection', () => {
 });
 
 describe('findPhrase', () => {
+  it('prefers the word written the same way to an earlier one in another case', () => {
+    const sentence = 'Guinness World Records lists the oldest in the world.';
+    expect(findPhrase(sentence, 'world')?.spans).toEqual([[47, 52]]);
+    expect(findPhrase(sentence, 'World')?.spans).toEqual([[9, 14]]);
+    expect(findPhrase(sentence, 'GUINNESS')?.spans).toEqual([[0, 8]]);
+  });
+
   it('finds a word regardless of case and takes the surface from the sentence', () => {
     expect(findPhrase(SENTENCE, 'gave')).toEqual({
       surface: 'Gave',

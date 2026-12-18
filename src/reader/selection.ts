@@ -44,7 +44,8 @@ export function buildSelection(
 }
 
 /**
- * Finds a typed word or phrase inside a sentence, ignoring case. A gap can be
+ * Finds a typed word or phrase inside a sentence, ignoring case unless the
+ * sentence has it in both forms. A gap can be
  * typed as "…" or "..." ("gave ... up"). Returns null when the phrase does not
  * occur in the sentence in that form.
  */
@@ -56,7 +57,7 @@ export function findPhrase(sentence: string, phrase: string): Selection | null {
     .map((part) =>
       tokenize(part)
         .filter((token) => token.isWord)
-        .map((token) => normalize(token.text)),
+        .map((token) => ({ text: token.text, normalized: normalize(token.text) })),
     )
     .filter((part) => part.length > 0);
   if (parts.length === 0) return null;
@@ -64,11 +65,16 @@ export function findPhrase(sentence: string, phrase: string): Selection | null {
   const picked: number[] = [];
   let from = 0;
   for (const part of parts) {
+    // Written the same way wins over an earlier match that differs in case:
+    // "world" is not the "World" of a name earlier in the sentence.
     let found = -1;
-    for (let i = from; i + part.length <= sentenceWords.length; i++) {
-      if (part.every((word, offset) => normalize(sentenceWords[i + offset].text) === word)) {
-        found = i;
-        break;
+    for (const exact of [true, false]) {
+      for (let i = from; found === -1 && i + part.length <= sentenceWords.length; i++) {
+        const same = part.every((word, offset) => {
+          const text = sentenceWords[i + offset].text;
+          return exact ? text === word.text : normalize(text) === word.normalized;
+        });
+        if (same) found = i;
       }
     }
     if (found === -1) return null;
