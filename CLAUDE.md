@@ -28,9 +28,13 @@ the owner to start the next.
   with its one sentence (`src/app/capture.tsx`); scanned pages kept on the
   device; on-device automatic translation as a trial. Needs APK 1.6.0.
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
-- M6: closed beta prep: privacy-respecting usage metrics, paywall, store
-  checklist; paid or quota-limited automatic explanations for the user's own
-  words, with the proxy server design.
+- M6 (set by the owner 2026-12-18): the user's own texts. Import a text
+  (paste, .txt, EPUB; PDF later) and have it analysed by a model like an
+  in-app text, through the proxy server; price and estimated time shown
+  before anything starts. See "Agreed designs for later milestones". The
+  closed beta prep that was planned here (usage metrics, paywall, store
+  checklist) follows it; whether as part of M6 or as its own milestone is
+  not decided.
 - M7: other native languages besides Turkish (asked by the owner 2026-12-16;
   the app still teaches English only): interface strings and prepared
   explanations per language, chosen in settings. The explanation files are
@@ -330,6 +334,25 @@ docs/checklists/ step-by-step lists for first-time tasks
   widths measured in portions. If a rotation still feels slow, place each
   word at a computed position instead of in per-line rows, so that words are
   moved rather than recreated.
+- **Importing and analysing the user's own texts (M6, asked by the owner
+  2026-12-18; proposal, the open points are not decided):** the only run-time
+  model use. The phone reads the file and splits sentences, counts the words
+  and shows a fixed price and the estimated minutes; nothing is sent before
+  the user agrees. The proxy sends the sentences to the model with
+  `prompts/annotate.md` and keeps nothing; the phone runs the existing checks
+  and stores the result in SQLite; reader and review are the same code. Such
+  explanations are labelled automatic (the owner has not read them).
+  Proposed: a cap of about 20,000 words per job, books chapter by chapter,
+  failed sentences retried and never charged, credits through Google Play,
+  example sentences only for saved words on demand. Rough cost per 1,000
+  words (estimate, not measured): Opus 5.5 $0.45, Sonnet 5.5 $0.22, Haiku 5.5
+  $0.012; so first measure the cheaper models on the evaluation set. Formats:
+  paste and .txt, EPUB without DRM, web article; PDF later (scanned ones
+  through the OCR); no MOBI. Images: EPUB inline later, for PDF a "show the
+  original page" button. Scientific papers need their own mode. Open: chapters
+  or whole book, PDF in the first version or not, the paid API account and
+  server. This changes "importing whole texts is not in the MVP" and the
+  one-sentence rule; settle the wording with the owner when it starts.
 - **The user's own content:** a word and one sentence from their own book stay
   free with the user's own note. Automatic explanation for those is the only
   run-time model use: paid or quota-limited, behind the proxy server, decided
