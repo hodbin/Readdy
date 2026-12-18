@@ -33,8 +33,9 @@ the owner to start the next.
   003–005). Open: the 30 texts (B1 and B2), from sources (fact-based
   rewrites with the source noted, approved 2026-12-18; a paid native editor
   is still only proposed). Texts can carry `sources`, shown under the text.
-  Blocked: the session's network does not allow the source sites, so no
-  text has been written yet.
+  The first two are written and await the owner's opinion before the rest:
+  `a-forest-on-the-sand` (B1) and `the-slowest-drop` (B2). Some news sites
+  refuse automated reading (NPR, Mongabay, HuffPost); use other sources.
 - M6 (set by the owner 2026-12-18): the user's own texts. Import a text
   (paste, .txt, EPUB; PDF later) and have it analysed by a model like an
   in-app text, through the proxy server, first for the owner only; price and
