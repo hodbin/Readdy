@@ -154,3 +154,28 @@ export function breakLines(widths: number[], width: number, fontSize: number): L
   if (widths.length > 0) close(widths.length, true);
   return lines;
 }
+
+/** About this many words are measured at a time when a text is opened. */
+export const PORTION_WORDS = 400;
+
+/**
+ * Where the next portion to measure ends: the block (inclusive) at which at
+ * least `size` words have been gathered since `from`, or the last block.
+ * A long text is measured portion by portion, so that it opens as fast as a
+ * short one; `counts` holds the number of words of each block.
+ */
+export function portionEnd(counts: number[], from: number, size = PORTION_WORDS): number {
+  let words = 0;
+  for (let block = from; block < counts.length; block++) {
+    words += counts[block];
+    if (words >= size) return block;
+  }
+  return counts.length - 1;
+}
+
+/** How many lines a block of `chars` characters will need, before its words are measured. */
+export function estimateLineCount(chars: number, width: number, fontSize: number): number {
+  // An average character of a serif face is a little under half the font size wide.
+  const perLine = Math.max(1, Math.floor(width / (fontSize * 0.45)));
+  return Math.max(1, Math.ceil(chars / perLine));
+}

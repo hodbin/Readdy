@@ -23,19 +23,24 @@ the owner to start the next.
   side, one-tap continue, letter hint, list of today's misses, prepared
   example sentences so that a word is not always asked in the same sentence).
   No model call at run time.
-- **M4 (current, awaiting the owner's check on the phone):** add words by
+- M4 (done in code, still awaiting the owner's check on the phone): add words by
   camera: photo of a book page, text read on the device, tap a word, save it
   with its one sentence (`src/app/capture.tsx`); scanned pages kept on the
   device; on-device automatic translation as a trial. Needs APK 1.6.0.
-- M5: content pipeline, 30 texts (B1 and B2), weekly summary.
+- **M5 (current, started 2026-12-18):** done so far: weekly summary
+  (`src/app/summary.tsx`), long texts measured in portions, the annotation
+  prompt run with Haiku, Sonnet and Opus on the evaluation set (runs
+  003–005). Open: the content pipeline and the 30 texts (B1 and B2), which
+  wait for the owner's decision on where texts come from (fact-based
+  rewrites with the source noted and a paid native editor were proposed).
 - M6 (set by the owner 2026-12-18): the user's own texts. Import a text
   (paste, .txt, EPUB; PDF later) and have it analysed by a model like an
-  in-app text, through the proxy server; price and estimated time shown
-  before anything starts. See "Agreed designs for later milestones". The
-  closed beta prep that was planned here (usage metrics, paywall, store
-  checklist) follows it; whether as part of M6 or as its own milestone is
-  not decided.
-- M7: other native languages besides Turkish (asked by the owner 2026-12-16;
+  in-app text, through the proxy server, first for the owner only; price and
+  estimated time shown before anything starts. See "Agreed designs for later
+  milestones".
+- M7: closed beta prep: privacy-respecting usage metrics, payment, store
+  checklist (ML Kit data disclosure included).
+- M8: other native languages besides Turkish (asked by the owner 2026-12-16;
   the app still teaches English only): interface strings and prepared
   explanations per language, chosen in settings. The explanation files are
   already per language (see Content); first candidates are Spanish and
@@ -172,6 +177,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   analysis (an unexplained example, the user's own book) `peekByForm` shows
   what that word form means in the texts and the screen says it may differ
   here.
+- The weekly summary (`src/review/summary.ts`, opened from the review tab's
+  header) shows this week and the one before: answers, share right, days
+  studied, words added, texts read and the words missed most. A week starts
+  on Monday at the hour the study day starts.
 - When nothing is due the user can start free practice (`getPracticeItems`),
   which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
@@ -245,6 +254,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   of the right height (lines times line height). While a changed page is
   still hidden only what will be seen is drawn, and the rest follows after
   the fade.
+- A long text is measured in portions of about 400 words (`portionEnd` in
+  `src/reader/layout.ts`): the page is shown when the first portion is set;
+  the others are measured one after another behind it, and until then a
+  paragraph is an empty box of an estimated height. Opening a saved word far
+  down has its paragraph measured with the first portion.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
@@ -329,11 +343,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   words are reported as "not a unit" with each word explained separately. The
   app never invents a translation. The evaluation set must include
   discontinuous phrasal verbs, partial selections and non-units.
-- **Long texts (for M5):** the reader measures every word of a text when it
-  is opened, which is fine for the short texts so far; a long text needs the
-  widths measured in portions. If a rotation still feels slow, place each
-  word at a computed position instead of in per-line rows, so that words are
-  moved rather than recreated.
+- **Long texts:** if a rotation still feels slow, place each word at a
+  computed position instead of in per-line rows, so that words are moved
+  rather than recreated.
 - **Importing and analysing the user's own texts (M6, asked by the owner
   2026-12-18; proposal, the open points are not decided):** the only run-time
   model use. The phone reads the file and splits sentences, counts the words
@@ -346,7 +358,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   failed sentences retried and never charged, credits through Google Play,
   example sentences only for saved words on demand. Rough cost per 1,000
   words (estimate, not measured): Opus 5.5 $0.45, Sonnet 5.5 $0.22, Haiku 5.5
-  $0.012; so first measure the cheaper models on the evaluation set. Formats:
+  $0.012. Measured 2026-12-18 on the evaluation set (runs 003–005, kind of
+  selection right): Haiku 54, Sonnet 54, Opus 55 of 56; Haiku's meanings
+  were right but plainer. The set is short single sentences, so check Haiku
+  on a whole text before choosing it. Formats:
   paste and .txt, EPUB without DRM, web article; PDF later (scanned ones
   through the OCR); no MOBI. Images: EPUB inline later, for PDF a "show the
   original page" button. Scientific papers need their own mode. Open: chapters

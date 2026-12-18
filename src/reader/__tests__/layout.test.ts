@@ -1,4 +1,12 @@
-import { chunkTokens, isInsideRun, nearestRect, wordAtFraction, wordRange } from '../layout';
+import {
+  chunkTokens,
+  estimateLineCount,
+  isInsideRun,
+  nearestRect,
+  portionEnd,
+  wordAtFraction,
+  wordRange,
+} from '../layout';
 import { tokenize } from '../tokenize';
 
 describe('chunkTokens', () => {
@@ -111,5 +119,31 @@ describe('wordAtFraction', () => {
 
   it('returns -1 for punctuation-only chunks', () => {
     expect(wordAtFraction(dash, 0.5)).toBe(-1);
+  });
+});
+
+describe('portionEnd', () => {
+  const counts = [3, 100, 250, 200, 50, 600, 10];
+
+  it('ends a portion at the block that fills it', () => {
+    expect(portionEnd(counts, 1, 400)).toBe(3);
+    expect(portionEnd(counts, 4, 400)).toBe(5);
+  });
+
+  it('takes a block longer than a portion whole', () => {
+    expect(portionEnd(counts, 5, 400)).toBe(5);
+  });
+
+  it('ends at the last block when the text runs out', () => {
+    expect(portionEnd(counts, 6, 400)).toBe(6);
+    expect(portionEnd([3, 20, 30], 1, 400)).toBe(2);
+  });
+});
+
+describe('estimateLineCount', () => {
+  it('grows with the text and shrinks with the width', () => {
+    expect(estimateLineCount(10, 300, 20)).toBe(1);
+    expect(estimateLineCount(330, 300, 20)).toBe(10);
+    expect(estimateLineCount(330, 600, 20)).toBe(5);
   });
 });

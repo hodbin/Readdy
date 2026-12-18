@@ -49,7 +49,8 @@ import {
   wordRange,
   type Rect,
   breakLines,
-  type Line,
+  estimateLineCount,
+  portionEnd,
 } from '@/reader/layout';
 import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
@@ -234,27 +235,57 @@ export default function ReaderScreen() {
       ? measuredPageWidth
       : expectedPageWidth;
 
-  // Lines of each paragraph; null for the title and until every width is known.
-  const lines = useMemo(() => {
-    const all = paragraphChunks.map((chunks, p) => {
-      if (p === 0) return null;
-      const widths: number[] = [];
-      for (let c = 0; c < chunks.length; c++) {
-        const measured = chunkWidths[p]?.[c];
-        if (!measured) return undefined;
-        widths.push((measured.width * fontSize) / measured.fontSize);
-      }
-      return breakLines(widths, pageWidth, fontSize);
-    });
-    return all.includes(undefined) ? null : (all as (Line[] | null)[]);
-  }, [paragraphChunks, chunkWidths, fontSize, pageWidth]);
-  const pageSet = lines !== null;
+  // A long text is measured in portions: the first one before the page is
+  // shown, the others one after another once it is up. Paragraphs up to
+  // `measureUpTo` have their words laid out to be measured; those after it
+  // are empty boxes of an estimated height until their turn comes.
+  const chunkCounts = useMemo(
+    () => paragraphChunks.map((chunks) => chunks.length),
+    [paragraphChunks],
+  );
+  const firstPortionEnd = useMemo(() => portionEnd(chunkCounts, 1), [chunkCounts]);
+  const [measureUpTo, setMeasureUpTo] = useState(0);
+  const measuring = Math.max(measureUpTo, firstPortionEnd);
+
+  // Lines of each paragraph: null for the title, undefined until every width
+  // of the paragraph is known.
+  const lines = useMemo(
+    () =>
+      paragraphChunks.map((chunks, p) => {
+        if (p === 0) return null;
+        const widths: number[] = [];
+        for (let c = 0; c < chunks.length; c++) {
+          const measured = chunkWidths[p]?.[c];
+          if (!measured) return undefined;
+          widths.push((measured.width * fontSize) / measured.fontSize);
+        }
+        return breakLines(widths, pageWidth, fontSize);
+      }),
+    [paragraphChunks, chunkWidths, fontSize, pageWidth],
+  );
+  /** The first paragraph that still has to be measured; past the end when none is left. */
+  const firstUnset = useMemo(() => {
+    const index = lines.findIndex((blockLines) => blockLines === undefined);
+    return index < 0 ? lines.length : index;
+  }, [lines]);
+  // The page can be shown as soon as its first portion is set.
+  const pageSet = firstUnset > firstPortionEnd;
+  /** Height of a paragraph that has not been measured yet. */
+  const estimatedHeight = (p: number) =>
+    estimateLineCount(
+      paragraphChunks[p].reduce(
+        (sum, chunk) => sum + chunk.pieces.reduce((n, piece) => n + piece.text.length, 1),
+        0,
+      ),
+      pageWidth,
+      fontSize,
+    ) * lineHeight;
 
   // Only the paragraphs near the screen are drawn; the others keep their
   // height (lines times line height) and are filled in when they come close.
   // A rotation or a new font size then sets a screenful of words, not a text.
   const drawn = useMemo(() => {
-    if (!lines) return null;
+    if (!pageSet) return null;
     // While a changed page is still hidden only what will be seen is drawn,
     // so that it comes back sooner; the rest follows once it is back.
     const margin = settledFor === layoutKey ? Math.max(DRAW_AHEAD_MIN_PX, windowHeight / 2) : 0;
@@ -262,14 +293,23 @@ export default function ReaderScreen() {
     const to = (scrollBand + 1) * SCROLL_BAND_PX + windowHeight + margin;
     let top = firstParagraphTop;
     return lines.map((blockLines, p) => {
-      if (!blockLines) return true;
+      if (blockLines === null) return true;
+      if (!blockLines) {
+        top += estimatedHeight(p) + PARAGRAPH_GAP;
+        return true;
+      }
       const bottom = top + blockLines.length * lineHeight;
       const near = bottom >= from && top <= to;
       top = bottom + PARAGRAPH_GAP;
       return near || picked?.paragraph === p;
     });
+    // estimatedHeight depends only on what is listed here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     lines,
+    pageSet,
+    pageWidth,
+    fontSize,
     lineHeight,
     scrollBand,
     windowHeight,
@@ -278,6 +318,12 @@ export default function ReaderScreen() {
     settledFor,
     layoutKey,
   ]);
+  // Once the page is up and a portion is done, the next one is measured.
+  useEffect(() => {
+    if (settledFor !== layoutKey || firstUnset <= measuring || firstUnset >= lines.length) return;
+    const timer = setTimeout(() => setMeasureUpTo(portionEnd(chunkCounts, firstUnset)), 0);
+    return () => clearTimeout(timer);
+  }, [settledFor, layoutKey, firstUnset, measuring, lines.length, chunkCounts]);
   /** For code that runs later than the render it was created in. */
   const latestLayout = useRef({ lines, lineHeight, layoutKey });
   useEffect(() => {
@@ -287,7 +333,7 @@ export default function ReaderScreen() {
   /** Boxes of a block's chunks, relative to the block. */
   const rectsOf = (p: number): (Rect | undefined)[] => {
     const rects = chunkRects.current[p] ?? [];
-    const blockLines = lines?.[p];
+    const blockLines = lines[p];
     if (!blockLines) return rects;
     const result: (Rect | undefined)[] = [];
     blockLines.forEach((line, l) => {
@@ -419,6 +465,8 @@ export default function ReaderScreen() {
       const wordIndexes = wordIndexesOfEntry(entry, tokens[p][s]);
       if (wordIndexes.length === 0) return;
       setPicked({ paragraph: p, sentence: s, wordIndexes });
+      // A word far down a long text: have its paragraph measured with the first portion.
+      setMeasureUpTo((previous) => Math.max(previous, p));
       // The layout is measured asynchronously; retry briefly until it is known.
       let attempts = 0;
       const scroll = () => {
@@ -428,13 +476,13 @@ export default function ReaderScreen() {
         );
         // The paragraph may not be drawn yet: its line is enough to know where it is.
         const layout = latestLayout.current;
-        const line = layout.lines?.[p]?.findIndex((l) => chunk >= l.start && chunk < l.end) ?? -1;
+        const line = layout.lines[p]?.findIndex((l) => chunk >= l.start && chunk < l.end) ?? -1;
         if (offset && line >= 0) {
           scrollRef.current?.scrollTo({
             y: Math.max(offset.y + line * layout.lineHeight - 96, 0),
             animated: true,
           });
-        } else if (attempts++ < 15) {
+        } else if (attempts++ < 40) {
           setTimeout(scroll, 100);
         }
       };
@@ -863,7 +911,7 @@ export default function ReaderScreen() {
                 </Fragment>
               );
             };
-            const blockLines = lines?.[p];
+            const blockLines = lines[p];
             return (
               <View
                 key={p}
@@ -872,7 +920,10 @@ export default function ReaderScreen() {
                     ? styles.titleBlock
                     : blockLines
                       ? [styles.paragraph, { height: blockLines.length * lineHeight }]
-                      : styles.unset
+                      : p > measuring
+                        ? [styles.paragraph, { height: estimatedHeight(p) }]
+                        : // Measured behind the page once it is up: not for the eye.
+                          [styles.unset, pageSet && styles.unseen]
                 }
                 onLayout={(event) => {
                   const { x, y, width } = event.nativeEvent.layout;
@@ -904,7 +955,7 @@ export default function ReaderScreen() {
                           )}
                       </View>
                     ))
-                  : chunks.map((_, c) => renderChunk(c, false))}
+                  : p <= measuring && chunks.map((_, c) => renderChunk(c, false))}
               </View>
             );
           })}
@@ -1078,6 +1129,7 @@ const makeStyles = (colors: Palette) =>
     paragraph: { marginBottom: PARAGRAPH_GAP },
     /** A paragraph whose words are still being measured. */
     unset: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: PARAGRAPH_GAP },
+    unseen: { opacity: 0 },
     line: { flexDirection: 'row' },
     stretch: { flexGrow: 1, marginHorizontal: -SEAM },
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
