@@ -19,6 +19,7 @@ import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
 import { addScannedPage, getScannedPage, setScannedPageLabel } from '@/db/scannedPages';
 import { scanPage } from '@/device/pageScan';
+import { translateFromEnglish } from '@/device/translate';
 import { buildSelection, findPhrase } from '@/reader/selection';
 import { tokenize } from '@/reader/tokenize';
 import { suggestSources } from '@/words/suggest';
@@ -63,6 +64,10 @@ export default function CaptureScreen() {
   const [saving, setSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [savedCount, setSavedCount] = useState(0);
+  /** The automatic translation of the picked words and their sentence. */
+  const [auto, setAuto] = useState<
+    'working' | 'failed' | { word: string | null; sentence: string | null } | null
+  >(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -136,8 +141,20 @@ export default function CaptureScreen() {
     if (pageId !== null) void setScannedPageLabel(db, pageId, label).catch(() => undefined);
   };
 
+  const onTranslate = async () => {
+    if (!selection) return;
+    setAuto('working');
+    const words = selection.surface.replace(/\s*…\s*/g, ' ');
+    const [word, whole] = await Promise.all([
+      translateFromEnglish(words),
+      translateFromEnglish(sentence),
+    ]);
+    setAuto(word || whole ? { word, sentence: whole } : 'failed');
+  };
+
   const onWord = (paragraph: number, at: number, word: number) => {
     setError(null);
+    setAuto(null);
     setLastSaved(null);
     const same = picked && picked.paragraph === paragraph && picked.sentence === at;
     const words = same
@@ -173,6 +190,7 @@ export default function CaptureScreen() {
       setLastSaved(found.surface);
       setSavedCount((n) => n + 1);
       setPicked(null);
+      setAuto(null);
       setError(null);
     } catch {
       setError(t('capture.saveFailed'));
@@ -306,9 +324,34 @@ export default function CaptureScreen() {
           />
           <Text style={styles.label}>{t('capture.note')}</Text>
           <TextInput style={styles.input} value={note} onChangeText={setNote} />
+          {(auto === null || auto === 'failed') && (
+            <Pressable hitSlop={8} onPress={() => void onTranslate()}>
+              <Text style={styles.link}>{t('capture.translate')}</Text>
+            </Pressable>
+          )}
+          {auto === 'working' && <Text style={styles.help}>{t('capture.translating')}</Text>}
+          {auto === 'failed' && <Text style={styles.error}>{t('capture.translateFailed')}</Text>}
+          {auto !== null && typeof auto === 'object' && (
+            <View style={styles.auto}>
+              <Text style={styles.autoLabel}>{t('capture.autoLabel')}</Text>
+              {auto.word && <Text style={styles.autoWord}>{auto.word}</Text>}
+              {auto.sentence && <Text style={styles.autoSentence}>{auto.sentence}</Text>}
+              {auto.word && note.trim() !== auto.word && (
+                <Pressable hitSlop={8} onPress={() => setNote(auto.word ?? '')}>
+                  <Text style={styles.link}>{t('capture.useAsNote')}</Text>
+                </Pressable>
+              )}
+            </View>
+          )}
           {error && <Text style={styles.error}>{error}</Text>}
           <View style={styles.row}>
-            <Pressable style={[styles.secondary, styles.flex]} onPress={() => setPicked(null)}>
+            <Pressable
+              style={[styles.secondary, styles.flex]}
+              onPress={() => {
+                setPicked(null);
+                setAuto(null);
+              }}
+            >
               <Text style={styles.secondaryLabel}>{t('capture.cancel')}</Text>
             </Pressable>
             <Pressable
@@ -370,6 +413,21 @@ const makeStyles = (colors: Palette) =>
       borderTopColor: colors.border,
       backgroundColor: colors.background,
     },
+    link: {
+      marginTop: spacing.sm,
+      fontSize: 14,
+      color: colors.text,
+      textDecorationLine: 'underline',
+    },
+    auto: {
+      marginTop: spacing.sm,
+      paddingTop: spacing.sm,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    autoLabel: { fontSize: 12, color: colors.muted },
+    autoWord: { marginTop: 2, fontSize: 16, fontWeight: '600', color: colors.text },
+    autoSentence: { marginTop: 2, fontSize: 14, lineHeight: 20, color: colors.text },
     word: { fontFamily: readingFont, fontSize: 20, fontWeight: '700', color: colors.text },
     savedLine: { fontSize: 15, color: colors.text },
     row: { flexDirection: 'row', gap: spacing.sm },

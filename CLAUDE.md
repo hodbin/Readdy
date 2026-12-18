@@ -25,7 +25,8 @@ the owner to start the next.
   No model call at run time.
 - **M4 (current, awaiting the owner's check on the phone):** add words by
   camera: photo of a book page, text read on the device, tap a word, save it
-  with its one sentence (`src/app/capture.tsx`). Needs APK 1.5.0.
+  with its one sentence (`src/app/capture.tsx`); scanned pages kept on the
+  device; on-device automatic translation as a trial. Needs APK 1.6.0.
 - M5: content pipeline, 30 texts (B1 and B2), weekly summary.
 - M6: closed beta prep: privacy-respecting usage metrics, paywall, store
   checklist; paid or quota-limited automatic explanations for the user's own
@@ -196,6 +197,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   in the texts tab and reopened with `/capture?page=<id>`. It stays on the
   device: never the picture, and the pages are not in the backup file or any
   export. Deleting a page keeps the words saved from it.
+
+- Automatic translation (trial, approved by the owner 2026-12-18):
+  `@react-native-ml-kit/translate-text` (MIT) runs Google ML Kit translation
+  on the device, used only in `src/device/translate.ts`; no key, no server,
+  the language model (about 30 MB) is fetched on first use. The capture screen
+  shows it on request, labelled as automatic, and the user may take it as
+  their note; it is never saved by itself and does not replace the prepared
+  explanations. Needs APK 1.6.0. Not an Expo module: check that it still
+  builds when the SDK is upgraded.
 
 ### Look and feel
 
