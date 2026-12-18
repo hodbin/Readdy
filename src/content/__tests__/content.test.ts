@@ -12,7 +12,7 @@ import {
   visibleTextsByLevel,
 } from '../index';
 import { buildReviewPage } from '../reviewPage';
-import { validateText, wordCount, type ReadingText } from '../types';
+import { textStats, validateText, wordCount, type ReadingText } from '../types';
 
 const TEXT_DIR = path.join(__dirname, '../../../content/texts');
 
@@ -74,6 +74,34 @@ describe('validateText', () => {
       paragraphs: [[], ['ok', ' padded ']],
     });
     expect(problems).toHaveLength(6);
+  });
+
+  it('checks the sources of a text', () => {
+    const text = {
+      id: 'a-text',
+      title: 'A',
+      level: 'B1',
+      status: 'draft',
+      paragraphs: [['One two three.', 'Four five.']],
+    };
+    const source = { title: 'A page', publisher: 'A paper', url: 'https://example.org/a' };
+    expect(validateText({ ...text, sources: [source] })).toEqual([]);
+    expect(validateText({ ...text, sources: [] })).toHaveLength(1);
+    expect(
+      validateText({ ...text, sources: [{ ...source, publisher: ' ', url: 'example.org' }] }),
+    ).toEqual(['source 0 needs a title and a publisher', 'source 0 needs an https address']);
+  });
+
+  it('measures a text', () => {
+    expect(
+      textStats({
+        id: 'a-text',
+        title: 'A',
+        level: 'B1',
+        status: 'draft',
+        paragraphs: [['One two three.', 'Four five.'], ['Six seven eight nine ten.']],
+      }),
+    ).toEqual({ words: 10, sentences: 3, averageSentence: 3.3, longestSentence: 5 });
   });
 });
 

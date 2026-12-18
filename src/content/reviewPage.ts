@@ -1,7 +1,7 @@
 import { GAP } from '@/reader/selection';
 
 import { exampleTranslation, type SentenceGloss } from './glossary';
-import type { ReadingText } from './types';
+import { textStats, type ReadingText } from './types';
 
 function block(key: string, sentence: string, gloss: SentenceGloss | undefined): string[] {
   const lines = [`**${key}** ${sentence}`, ''];
@@ -32,6 +32,7 @@ function block(key: string, sentence: string, gloss: SentenceGloss | undefined):
 
 /** A text and its explanations as one page the owner can read through. */
 export function buildReviewPage(text: ReadingText, language: string): string {
+  const stats = textStats(text);
   const lines = [
     `# ${text.title}`,
     '',
@@ -39,6 +40,16 @@ export function buildReviewPage(text: ReadingText, language: string): string {
     `content/texts/${text.id}.json and content/glossary/${language}/${text.id}.json;`,
     'correct those files (or tell what is wrong), not this page.',
     '',
+    `${stats.words} words in ${stats.sentences} sentences; ${stats.averageSentence} words a sentence on average, the longest has ${stats.longestSentence}.`,
+    '',
+    ...(text.sources
+      ? [
+          'The facts come from these pages; the wording is our own:',
+          '',
+          ...text.sources.map((source) => `- ${source.title}, ${source.publisher}: ${source.url}`),
+          '',
+        ]
+      : []),
     ...block('Title', text.title, text.titleGloss),
   ];
   text.paragraphs.forEach((paragraph, p) =>

@@ -15,6 +15,7 @@ import {
   Animated,
   Dimensions,
   Easing,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -960,6 +961,29 @@ export default function ReaderScreen() {
             );
           })}
         </Animated.View>
+        {text.sources && pageSet && (
+          <View
+            style={[
+              styles.sources,
+              { marginLeft: paddingLeft, marginRight: spacing.md + insets.right },
+            ]}
+          >
+            <Text style={styles.sourcesNote}>{t('reader.sources')}</Text>
+            {text.sources.map((source) => (
+              <Pressable
+                key={source.url}
+                hitSlop={4}
+                accessibilityRole="link"
+                onPress={() => void Linking.openURL(source.url).catch(() => undefined)}
+              >
+                <Text style={styles.source}>
+                  {source.title}
+                  <Text style={styles.sourcePublisher}> · {source.publisher}</Text>
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
         <Pressable
           style={[styles.readButton, isRead && styles.readButtonDone]}
           onPress={toggleRead}
@@ -1089,6 +1113,16 @@ const makeStyles = (colors: Palette) =>
     },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
+    sources: {
+      marginBottom: spacing.lg,
+      paddingTop: spacing.md,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+      gap: spacing.sm,
+    },
+    sourcesNote: { fontSize: 13, lineHeight: 19, color: colors.muted },
+    source: { fontSize: 14, lineHeight: 20, color: colors.text, textDecorationLine: 'underline' },
+    sourcePublisher: { color: colors.muted },
     readButton: {
       marginHorizontal: spacing.md,
       marginBottom: spacing.lg,

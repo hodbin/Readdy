@@ -14,6 +14,13 @@ export const LEVELS: Level[] = ['B1', 'B2'];
 
 export type TextStatus = 'draft' | 'reviewed';
 
+/** Where the facts of a text come from. The wording of a text is always our own. */
+export interface TextSource {
+  title: string;
+  publisher: string;
+  url: string;
+}
+
 export interface ReadingText {
   /** Stable id; saved words refer to it, so never rename a published text. */
   id: string;
@@ -23,6 +30,11 @@ export interface ReadingText {
   status: TextStatus;
   /** Paragraphs, each a list of sentences. */
   paragraphs: string[][];
+  /**
+   * The pages the facts were taken from, for a text that retells something
+   * real; shown under the text. A made-up story has none.
+   */
+  sources?: TextSource[];
   /**
    * What is true of the sentences in any language: kind of word, dictionary
    * form, multiword units. A draft may still lack it; a reviewed text never
@@ -55,6 +67,22 @@ export function validateText(value: unknown): string[] {
   if (!LEVELS.includes(text.level as Level)) problems.push('level must be B1 or B2');
   if (text.status !== 'draft' && text.status !== 'reviewed') {
     problems.push('status must be draft or reviewed');
+  }
+  if (text.sources !== undefined) {
+    if (!Array.isArray(text.sources) || text.sources.length === 0) {
+      problems.push('sources must be a list with at least one source');
+    } else {
+      text.sources.forEach((source: unknown, index) => {
+        const { title, publisher, url } = (source ?? {}) as Record<string, unknown>;
+        const filled = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+        if (!filled(title) || !filled(publisher)) {
+          problems.push(`source ${index} needs a title and a publisher`);
+        }
+        if (typeof url !== 'string' || !/^https:\/\/\S+$/.test(url)) {
+          problems.push(`source ${index} needs an https address`);
+        }
+      });
+    }
   }
   if (!Array.isArray(text.paragraphs) || text.paragraphs.length === 0) {
     problems.push('paragraphs are missing');
@@ -98,6 +126,28 @@ export function wordCount(text: ReadingText): number {
   return text.paragraphs
     .flat()
     .reduce((total, sentence) => total + sentence.split(/\s+/).filter(Boolean).length, 0);
+}
+
+export interface TextStats {
+  words: number;
+  sentences: number;
+  /** Words per sentence, to one decimal. */
+  averageSentence: number;
+  longestSentence: number;
+}
+
+/** Plain measures of how hard a text is to read, for whoever sets its level. */
+export function textStats(text: ReadingText): TextStats {
+  const lengths = text.paragraphs
+    .flat()
+    .map((sentence) => sentence.split(/\s+/).filter(Boolean).length);
+  const words = lengths.reduce((total, length) => total + length, 0);
+  return {
+    words,
+    sentences: lengths.length,
+    averageSentence: lengths.length ? Math.round((10 * words) / lengths.length) / 10 : 0,
+    longestSentence: Math.max(0, ...lengths),
+  };
 }
 
 /** Joins a text with one language's meanings; the file is checked by the tests. */
