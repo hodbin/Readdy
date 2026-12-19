@@ -1,7 +1,7 @@
 import { strFromU8, strToU8, zlibSync } from 'fflate';
 
 import { pagesToBook } from '../book';
-import { parseToUnicode, readPdf, tidyPages } from '../pdf';
+import { parseToUnicode, readPdf, tidyPages, toLines } from '../pdf';
 import { glyphToText, MAC_ROMAN, STANDARD, WIN_ANSI } from '../pdfEncodings';
 
 /** Bytes of a string that has one character per byte. */
@@ -103,6 +103,46 @@ describe('readPdf', () => {
   });
 });
 
+describe('toLines', () => {
+  /** Runs of one line: each word at `size`, `gap` apart. */
+  const words = (texts: string[], gap: number, x = 40, y = 500, size = 10) =>
+    texts.map((text) => {
+      const run = { text, x, y, endX: x + text.length * 5, size };
+      x = run.endX + gap;
+      return run;
+    });
+
+  it('finds the narrow spaces of a line set tight', () => {
+    const tight = words(
+      ['candidate', 'characters', 'in', 'the', 'screen', 'are', 'localized'],
+      1.5,
+    );
+    expect(toLines(tight)[0].text).toBe('candidate characters in the screen are localized');
+    // Pieces of words that only just do not touch stay together.
+    const pieces = words(['inf', 'ormation', 'a', 'nd'], 0.3);
+    expect(toLines(pieces)[0].text).toBe('informationand');
+    // Letters spread out one by one are one word.
+    expect(toLines(words([...'CONTENTS'], 1.2))[0].text).toBe('CONTENTS');
+  });
+
+  it('joins a drop capital to its word and starts the line after it', () => {
+    const cap = { text: 'T', x: 300, y: 576, endX: 320, size: 30 };
+    const lines = toLines([
+      cap,
+      ...words(['HE', 'cockpit', 'of', 'modern', 'airplanes'], 3.3, 323, 590),
+      ...words(['screens', 'displaying', 'information'], 3.3, 323, 578),
+    ]);
+    expect(lines.map((line) => line.text)).toEqual([
+      'THE cockpit of modern airplanes',
+      'screens displaying information',
+    ]);
+    expect(lines.map((line) => [line.x, line.size])).toEqual([
+      [323, 10],
+      [323, 10],
+    ]);
+  });
+});
+
 describe('tidyPages', () => {
   it('drops running titles and page numbers and joins a paragraph over a page break', () => {
     const pages = [
@@ -117,6 +157,36 @@ describe('tidyPages', () => {
     ]);
     const longer = [...pages, ['My Book', 'More.', 'Page 4 of 4']];
     expect(tidyPages(longer)[3]).toEqual(['More.']);
+  });
+});
+
+describe('tidyPages over asides', () => {
+  const licence = `Authorized licensed use limited to: ${'SOME UNIVERSITY LIBRARY '.repeat(4)}Restrictions apply.`;
+  const half = 'Finally, the complexity constraints of such applications make the design of';
+
+  it('drops a long line that repeats and joins a paragraph past a footnote and a caption', () => {
+    const pages = [
+      ['Title', half, '© 2019 Somebody. Personal use is permitted.', licence],
+      ['Fig. 1. Example of screens.', 'any scheme particularly challenging.', 'Next.', licence],
+      ['The end.', licence],
+    ];
+    expect(tidyPages(pages)).toEqual([
+      [
+        'Title',
+        `${half}\nany scheme particularly challenging.`,
+        '© 2019 Somebody. Personal use is permitted.',
+      ],
+      ['Fig. 1. Example of screens.', 'Next.'],
+      ['The end.'],
+    ]);
+  });
+
+  it('does not join a short heading to a later page', () => {
+    const pages = [
+      ['Contents', 'A note.'],
+      ['Fig. 2. A map.', 'and so on.'],
+    ];
+    expect(tidyPages(pages)).toEqual(pages);
   });
 });
 

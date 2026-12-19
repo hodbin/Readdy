@@ -296,7 +296,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   dropped. It refuses an encrypted file and one without readable text (a
   scan). Checked 2026-12-19 against pdf.js on a LaTeX paper, a two-column
   government guide, a brochure and Chromium and LibreOffice output: word
-  counts within 2%. A long PDF is offered in parts of whole pages
+  counts within 2%. After an IEEE paper of the owner's (2026-12-19): a line
+  set tight takes its word gap from its own spaces, a drop capital joins its
+  word, a repeated block up to 240 characters (a licence line) is dropped,
+  and a paragraph is joined over a page break past a footnote or a caption.
+  A long PDF is offered in parts of whole pages
   (`pagesToBook` in `src/import/book.ts`). Not handled: right-to-left text,
   LZW-compressed streams, tables as tables.
 

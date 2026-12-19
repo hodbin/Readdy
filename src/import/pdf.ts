@@ -765,9 +765,29 @@ interface Line {
   size: number;
 }
 
+/** The gap, in ems, from which two runs of a line are two words. */
+const WORD_GAP = 0.16;
+
+/**
+ * The same for one line. A line set tight to fit its column has narrower
+ * spaces than that: there the gap is taken from the line's own spaces. Text
+ * set letter by letter is left alone, its letters may simply be spread out.
+ */
+function wordGapOf(runs: Run[], size: number): number {
+  const gaps: number[] = [];
+  let letters = 0;
+  runs.forEach((run, k) => {
+    letters += run.text.trim().length;
+    if (k > 0) gaps.push((run.x - runs[k - 1].endX) / size);
+  });
+  const wide = gaps.filter((gap) => gap > 0.08).sort((a, b) => a - b);
+  if (wide.length < 3 || letters < 2.5 * runs.length) return WORD_GAP;
+  return Math.max(0.08, Math.min(WORD_GAP, 0.6 * wide[Math.floor(wide.length / 2)]));
+}
+
 export function toLines(runs: Run[]): Line[] {
-  const lines: Line[] = [];
-  let line: Line | null = null;
+  const groups: { runs: Run[]; y: number; endX: number; size: number; dropCap: boolean }[] = [];
+  let line: (typeof groups)[number] | null = null;
   for (const run of runs) {
     const size = Math.max(run.size, 1);
     const sameHeight = line !== null && Math.abs(run.y - line.y) < 0.4 * Math.max(size, line.size);
@@ -775,18 +795,42 @@ export function toLines(runs: Run[]): Line[] {
     const raised =
       line !== null && run.size < 0.85 * line.size && Math.abs(run.y - line.y) < 0.7 * line.size;
     if (line && (sameHeight || raised) && run.x > line.endX - 1.5 * line.size) {
-      const gap = run.x - line.endX;
-      const spaced = line.text.endsWith(' ') || run.text.startsWith(' ');
-      if (gap > 0.16 * line.size && !spaced) line.text += ' ';
-      line.text += run.text;
+      // A large first letter (a drop capital): the line is the text after it.
+      const first = line.runs[0];
+      if (line.runs.length === 1 && first.text.trim().length === 1 && size < 0.6 * line.size) {
+        line.size = size;
+        line.y = run.y;
+        line.dropCap = true;
+      }
+      line.runs.push(run);
       line.endX = Math.max(line.endX, run.endX);
       continue;
     }
-    line = { text: run.text, x: run.x, y: run.y, endX: run.endX, size };
-    lines.push(line);
+    line = { runs: [run], y: run.y, endX: run.endX, size, dropCap: false };
+    groups.push(line);
   }
-  return lines
-    .map((one) => ({ ...one, text: one.text.replace(/\s+/g, ' ').trim() }))
+  return groups
+    .map((group) => {
+      // The capital belongs to the word that follows it, and the lines beside
+      // it start where that word does.
+      const body = group.dropCap ? group.runs.slice(1) : group.runs;
+      const wordGap = wordGapOf(body, group.size) * group.size;
+      let text = group.dropCap ? group.runs[0].text.trim() : '';
+      let endX = body[0].x;
+      for (const run of body) {
+        const spaced = text.endsWith(' ') || run.text.startsWith(' ');
+        if (run !== body[0] && run.x - endX > wordGap && !spaced) text += ' ';
+        text += run.text;
+        endX = Math.max(endX, run.endX);
+      }
+      return {
+        text: text.replace(/\s+/g, ' ').trim(),
+        x: body[0].x,
+        y: group.y,
+        endX: group.endX,
+        size: group.size,
+      };
+    })
     .filter((one) => one.text !== '');
 }
 
@@ -828,6 +872,11 @@ export function toParagraphBlocks(lines: Line[]): string[] {
   return blocks.map((block) => block.join('\n'));
 }
 
+/** A block that repeats on the pages is dropped when it is shorter than this (a licence line is long). */
+const REPEAT = 240;
+/** How many blocks at the end and the start of a page may stand between the halves of a paragraph. */
+const ASIDE = 3;
+
 const digitless = (text: string) => text.replace(/\d+/g, '#').toLowerCase();
 
 /**
@@ -837,7 +886,7 @@ const digitless = (text: string) => text.replace(/\d+/g, '#').toLowerCase();
 export function tidyPages(pages: string[][]): string[][] {
   const seen = new Map<string, number>();
   for (const page of pages) {
-    for (const key of new Set(page.filter((block) => block.length < 90).map(digitless))) {
+    for (const key of new Set(page.filter((block) => block.length < REPEAT).map(digitless))) {
       seen.set(key, (seen.get(key) ?? 0) + 1);
     }
   }
@@ -846,19 +895,30 @@ export function tidyPages(pages: string[][]): string[][] {
     page.filter(
       (block) =>
         !/^[^\p{L}]*$/u.test(block) &&
-        !(block.length < 90 && (seen.get(digitless(block)) ?? 0) >= often),
+        !(block.length < REPEAT && (seen.get(digitless(block)) ?? 0) >= often),
     ),
   );
   for (let p = 1; p < kept.length; p++) {
     let from = p - 1;
     while (from >= 0 && kept[from].length === 0) from--;
     if (from < 0 || kept[p].length === 0) continue;
-    const last = kept[from][kept[from].length - 1];
-    const first = kept[p][0];
-    if (/[\p{L},;-]$/u.test(last) && /^\p{Ll}/u.test(first)) {
-      kept[from][kept[from].length - 1] = `${last}\n${first}`;
-      kept[p].shift();
+    // A footnote under the first half or a caption above the second may stand
+    // between them: then the first half must be a real piece of text.
+    const before = kept[from];
+    const after = kept[p];
+    const head = after.slice(0, ASIDE).findIndex((block) => /^\p{Ll}/u.test(block));
+    if (head < 0) continue;
+    let tail = -1;
+    for (let k = before.length - 1; k >= Math.max(0, before.length - ASIDE); k--) {
+      const adjacent = k === before.length - 1 && head === 0;
+      if (/[\p{L},;-]$/u.test(before[k]) && (adjacent || before[k].length > 60)) {
+        tail = k;
+        break;
+      }
     }
+    if (tail < 0) continue;
+    before[tail] = `${before[tail]}\n${after[head]}`;
+    after.splice(head, 1);
   }
   return kept;
 }
