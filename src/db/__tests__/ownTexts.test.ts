@@ -7,8 +7,12 @@ import {
   listOwnTexts,
   ownTextId,
   parseOwnTextId,
+  loadOwnExplanations,
   toReadingText,
 } from '../ownTexts';
+import { buildAnnotatedText, readAnnotatedText } from '@/content/annotated';
+import { explainEntry } from '@/content/meaning';
+
 import { listWordsForText, saveWord } from '../savedWords';
 import { createMemoryDriver } from '../testing/memoryDriver';
 import { isTextRead, setTextRead } from '../textProgress';
@@ -35,7 +39,9 @@ describe('own texts', () => {
       origin: 'paste',
       wordCount: 11,
       createdAt: 1000,
+      explained: false,
       paragraphs: PARAGRAPHS,
+      explanations: null,
     });
     expect(await getOwnText(db, id + 1)).toBeNull();
   });
@@ -115,5 +121,56 @@ describe('own texts', () => {
       status: 'reviewed',
       paragraphs: PARAGRAPHS,
     });
+  });
+
+  it('keeps explanations and lets a saved word find them', async () => {
+    const draft = `
+## title
+= Hikâyem
+My | function | benim
+story | noun | hikâye | story: hikâye
+
+## 0.0
+= Onu bıraktı.
+She | function | o (kadın)
+gave | verb | (gave up: bıraktı) | give: vermek
+it | function | onu
+up | function | (gave up: bıraktı)
++ phrasal-verb | gave … up | give up | bırakmak
+`;
+    const built = buildAnnotatedText('My story', [['She gave it up.']], draft, 'tr');
+    expect(built.problems).toEqual([]);
+    const read = readAnnotatedText(built.json, 'tr');
+    if (!read.ok) throw new Error(read.problem);
+    const id = await addOwnText(db, { ...read.text, origin: 'annotated' });
+    expect((await listOwnTexts(db))[0].explained).toBe(true);
+
+    const own = await getOwnText(db, id);
+    const text = toReadingText(own!);
+    expect(text.glossary?.[0][0].translation).toBe('Onu bıraktı.');
+    expect(text.titleGloss?.words[1].meaning).toBe('hikâye');
+
+    const entry = {
+      sentence: 'She gave it up.',
+      spans: [
+        [4, 8],
+        [12, 14],
+      ] as [number, number][],
+    };
+    const saved = { ...entry, sourceTextId: ownTextId(id) };
+    // Nothing was saved from the text yet, so it is not read at the start.
+    await loadOwnExplanations(db);
+    expect(explainEntry(saved)).toBeNull();
+    await saveWord(db, {
+      surface: 'gave up',
+      normalized: 'gave up',
+      ...entry,
+      sourceType: 'text',
+      sourceTextId: ownTextId(id),
+    });
+    await loadOwnExplanations(db);
+    expect(explainEntry(saved)).toMatchObject({ headword: 'give up', meaning: 'bırakmak' });
+    await deleteOwnText(db, id);
+    expect(explainEntry(saved)).toBeNull();
   });
 });

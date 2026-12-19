@@ -53,7 +53,12 @@ the owner to start the next.
   SQLite (`own_texts`, `src/db/ownTexts.ts`), listed under "Kendi
   metinlerim" in the texts tab and opened in the same reader without
   explanations. The import screen shows a provisional estimate of minutes
-  and model cost (`src/import/estimate.ts`), labelled as not a price. Open,
+  and model cost (`src/import/estimate.ts`), labelled as not a price. An own
+  text can carry explanations (2026-12-19): until there is a server the owner
+  hands a text over in a Claude Code session, it is annotated there and comes
+  back as an annotated text file that the import screen reads. The owner
+  decided 2026-12-19 to open no API account yet; a claude.ai subscription is
+  never used to serve the app's users (Anthropic does not permit it). Open,
   each needs the owner's decision first: the proxy server and paid API
   account (options and costs shown to the owner 2026-12-19, no choice made
   yet), the analysis itself (through a provider interface, labelled
@@ -88,6 +93,8 @@ TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can
 TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
 TEXT=<id> OUT=<file> npm run annotate-examples    # list the example sentences without an explanation
 TEXT=<id> DRAFT=<file> npm run annotate-examples  # put drafted explanations of example sentences in
+OWN=<txt> OUT=<file> npm run own-text             # list the sentences of a text of the user's own
+OWN=<txt> DRAFT=<file> OUT=<json> npm run own-text  # build its annotated text file (TITLE names it)
 ```
 
 Run `npm run check` at the end of every step and show the output.
@@ -250,10 +257,26 @@ docs/checklists/ step-by-step lists for first-time tasks
   and the "read" mark point to that id like to an in-app text; a saved word
   also carries the title as `sourceLabel`, because lists cannot look an own
   text up. Deleting a text keeps its words.
-- Own texts stay on the device: not in the backup file or any export.
+- Own texts stay on the device: not in the backup file or any export. The
+  owner's texts and their annotated files never enter the repository either
+  (it is public): work on them in the scratchpad and send the file.
+- Explanations of an own text (`OwnExplanations` in
+  `src/content/annotated.ts`: analysis plus meanings in one language) are
+  JSON in `own_texts.explanations`. They arrive as an annotated text file
+  (`readdy-annotated-text`, a `.json` picked in the import screen, origin
+  `annotated`), checked on the phone with the same validators as the in-app
+  texts; its title cannot be changed, because the title is explained too.
+  `toReadingText` joins them, so reader and review use the same code as for
+  an in-app text. They are labelled automatic (`reader.automatic`) in the
+  reader and on the answer side. No example sentences.
+- Saved words find such explanations through `registerOwnText`
+  (`src/content/meaning.ts`): at start `loadOwnExplanations` registers the
+  explained own texts a word was saved from, the reader registers a text when
+  the first word is saved. Only the entry's own meaning comes from them; the
+  stock of wrong answers and `peekByForm` stay the app's texts.
 - The reader's screen component only finds the text (in-app: at once; own:
-  from the database) and hands it to `Reader`. An own text has no level and
-  no glossary; a tapped word shows what that form means in the app's texts
+  from the database) and hands it to `Reader`. An own text has no level;
+  without explanations a tapped word shows what that form means in the app's texts
   (`peekByForm`), marked as possibly different here.
 - `src/import/plainText.ts` turns raw text into paragraphs (hand-wrapped
   text is split at empty lines, otherwise every line is a paragraph) and

@@ -4,10 +4,11 @@ import { File } from 'expo-file-system';
 /** A file the user picked to read in the app; the copy made for reading is deleted at once. */
 export type ImportedFile =
   | { kind: 'txt'; name: string; text: string }
+  | { kind: 'annotated'; name: string; text: string }
   | { kind: 'epub' | 'docx' | 'pdf'; name: string; bytes: Uint8Array }
   | { kind: 'unsupported'; name: string };
 
-/** Lets the user pick a .txt, .epub, .docx or .pdf file; null if they cancelled. */
+/** Lets the user pick a .txt, .epub, .docx, .pdf or annotated .json file; null if they cancelled. */
 export async function pickImportFile(): Promise<ImportedFile | null> {
   // Any type: file managers label .epub files inconsistently.
   const result = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true });
@@ -24,6 +25,8 @@ export async function pickImportFile(): Promise<ImportedFile | null> {
     if (/\.txt$/i.test(name) || asset.mimeType === 'text/plain') {
       return { kind: 'txt', name, text: await copy.text() };
     }
+    // A text with its explanations, made for this app.
+    if (/\.json$/i.test(name)) return { kind: 'annotated', name, text: await copy.text() };
     return { kind: 'unsupported', name };
   } finally {
     if (copy.exists) copy.delete();

@@ -18,6 +18,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
+import { parseOwnTextId } from '@/db/ownTexts';
 import {
   examplesOf,
   explainEntry,
@@ -771,6 +772,9 @@ export default function ReviewScreen() {
                 <SpeakButton text={explained?.headword ?? word.surface} />
               </View>
               {explained && <Text style={styles.answerNote}>{explained.meaning}</Text>}
+              {explained && parseOwnTextId(word.sourceTextId ?? undefined) !== null && (
+                <Text style={styles.answerDetail}>{t('reader.automatic')}</Text>
+              )}
               {explained?.here && (
                 <Text style={styles.answerDetail}>
                   {t('review.hereMeans', { word: word.surface, meaning: explained.here })}

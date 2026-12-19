@@ -4,11 +4,15 @@ import { useMemo, type ReactNode } from 'react';
 import type { DbDriver } from './driver';
 import { createExpoDriver } from './expoDriver';
 import { migrate } from './migrations';
+import { loadOwnExplanations } from './ownTexts';
 
 const DATABASE_NAME = 'readdy.db';
 
 async function initialise(db: SQLiteDatabase): Promise<void> {
-  await migrate(createExpoDriver(db));
+  const driver = createExpoDriver(db);
+  await migrate(driver);
+  // Never keeps the app from starting: without them a word only lacks its meaning.
+  await loadOwnExplanations(driver).catch(() => undefined);
 }
 
 /** Opens the on-device database and applies migrations before rendering children. */

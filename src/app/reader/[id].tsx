@@ -32,7 +32,7 @@ import { spacing, useThemed, type Palette, radius, readingFont } from '@/compone
 import { findText, SHOW_DRAFTS } from '@/content';
 import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
-import { peekByForm } from '@/content/meaning';
+import { peekByForm, registerOwnText } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
@@ -776,9 +776,12 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
       ? text.titleGloss
       : text.glossary?.[picked.paragraph - 1]?.[picked.sentence];
   const found = picked && pickedGloss ? lookupSelection(pickedGloss, picked.wordIndexes) : null;
-  // An own text has no explanations: show what a single word means in the app's texts.
+  // An own text without explanations: show what a single word means in the app's texts.
+  const unexplained = own && !text.glossary;
   const ownPeeks =
-    own && selection && picked?.wordIndexes.length === 1 ? peekByForm(selection.surface) : [];
+    unexplained && selection && picked?.wordIndexes.length === 1
+      ? peekByForm(selection.surface)
+      : [];
   const pickedKey = picked ? `${picked.paragraph}.${picked.sentence}` : null;
   const translated = pickedKey !== null && translatedFor === pickedKey;
   // The unit this selection is only a part of, offered as a whole.
@@ -840,6 +843,8 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
         t(result.created ? 'reader.saved' : 'reader.alreadySaved', { word: wanted.surface }),
       );
       if (result.created) setSaved((current) => [result.word, ...current]);
+      // From now on review and the word list need this text's explanations.
+      if (own && text.glossary) registerOwnText(text);
     } catch {
       showNotice(t('reader.saveFailed'));
     }
@@ -904,6 +909,7 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
           {text.level && (
             <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
           )}
+          {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
           {paragraphChunks.map((chunks, p) => {
             const renderChunk = (c: number, stretch: boolean) => {
               const chunk = chunks[c];
@@ -1065,7 +1071,7 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
                   {`  ${peek.meaning}`}
                 </Text>
               ))}
-              {own && (
+              {unexplained && (
                 <Text style={styles.barHint}>
                   {t(ownPeeks.length > 0 ? 'review.peekElsewhere' : 'reader.ownHint')}
                 </Text>

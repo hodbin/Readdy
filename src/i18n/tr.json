@@ -24,6 +24,7 @@
     "delete": "Sil",
     "cancel": "Vazgeç",
     "tabOwn": "Kendi metinlerim",
+    "explained": "açıklamalı",
     "ownEmpty": "Okumak istediğin bir metni buraya ekleyebilirsin: yapıştır ya da dosya seç (.txt, .epub, .docx, .pdf). Metinler yalnızca bu telefonda saklanır; yedek dosyasına girmez.",
     "addOwn": "Metin ekle",
     "deleteOwn": "Metni sil",
@@ -57,6 +58,7 @@
     "saved": "Kaydedildi: {{word}}",
     "alreadySaved": "Zaten kayıtlı: {{word}}",
     "saveFailed": "Kaydedilemedi. Tekrar dene.",
+    "automatic": "Otomatik açıklama · kontrol edilmedi",
     "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin."
   },
   "words": {
@@ -313,6 +315,10 @@
     "errorEpub": "Bu EPUB dosyası okunamadı.",
     "errorFile": "Dosya okunamadı. Tekrar dene.",
     "errorSave": "Kaydedilemedi. Tekrar dene.",
+    "annotatedTitle": "Açıklamalı metin",
+    "annotated": "Bu dosya açıklamalarıyla birlikte geliyor: kelimelere dokununca anlamlarını görürsün. Açıklamalar otomatik hazırlandı, kimse kontrol etmedi.",
+    "errorAnnotated": "Bu dosya okunamadı. Readdy için hazırlanmış bir açıklamalı metin dosyası olmalı.",
+    "errorAnnotatedVersion": "Bu dosya uygulamanın daha yeni bir sürümü için. Uygulamayı güncelle.",
     "reading": "Dosya okunuyor…",
     "pages": "Sayfa {{from}}–{{to}}",
     "errorDocx": "Bu Word dosyası okunamadı. Eski .doc dosyaları desteklenmiyor; .docx olarak kaydedip dene.",

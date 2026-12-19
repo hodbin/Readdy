@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { EXPLANATION_LANGUAGE } from '@/content';
+import { readAnnotatedText, type AnnotatedText } from '@/content/annotated';
 import { useDb } from '@/db/DbProvider';
 import { addOwnText, ownTextId, type OwnTextOrigin } from '@/db/ownTexts';
 import { pickImportFile } from '@/device/importFile';
@@ -57,6 +59,8 @@ export default function ImportScreen() {
   const [title, setTitle] = useState('');
   const [pasted, setPasted] = useState('');
   const [file, setFile] = useState<{ name: string; text: string } | null>(null);
+  /** A text that came with its explanations; shown and saved as it is. */
+  const [annotated, setAnnotated] = useState<{ name: string; text: AnnotatedText } | null>(null);
   const [book, setBook] = useState<{ name: string; kind: BookKind; epub: Book } | null>(null);
   const [chapter, setChapter] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -68,8 +72,12 @@ export default function ImportScreen() {
   );
   const paragraphs = useMemo(
     () =>
-      book ? (book.epub.chapters[chapter]?.paragraphs ?? []) : toParagraphs(file?.text ?? pasted),
-    [book, chapter, file, pasted],
+      annotated
+        ? annotated.text.paragraphs
+        : book
+          ? (book.epub.chapters[chapter]?.paragraphs ?? [])
+          : toParagraphs(file?.text ?? pasted),
+    [annotated, book, chapter, file, pasted],
   );
   const words = useMemo(() => countWords(paragraphs), [paragraphs]);
   const tooLong = words > MAX_IMPORT_WORDS;
@@ -82,14 +90,16 @@ export default function ImportScreen() {
     return t('import.chapterNoTitle', { n: index + 1 });
   };
   const single = book?.epub.chapters.length === 1;
-  const suggested = book
-    ? [
-        book.epub.title || withoutExtension(book.name),
-        ...(single ? [] : [chapterTitle(chapter)]),
-      ].join(' · ')
-    : file
-      ? withoutExtension(file.name)
-      : suggestTitle(paragraphs);
+  const suggested = annotated
+    ? annotated.text.title
+    : book
+      ? [
+          book.epub.title || withoutExtension(book.name),
+          ...(single ? [] : [chapterTitle(chapter)]),
+        ].join(' · ')
+      : file
+        ? withoutExtension(file.name)
+        : suggestTitle(paragraphs);
 
   const onPick = async () => {
     setError(null);
@@ -98,6 +108,23 @@ export default function ImportScreen() {
       const picked = await pickImportFile();
       if (!picked) return;
       if (picked.kind === 'unsupported') return setError(t('import.errorUnsupported'));
+      if (picked.kind === 'annotated') {
+        const result = readAnnotatedText(picked.text, EXPLANATION_LANGUAGE);
+        if (!result.ok) {
+          return setError(
+            t(
+              result.problem === 'version'
+                ? 'import.errorAnnotatedVersion'
+                : 'import.errorAnnotated',
+            ),
+          );
+        }
+        setBook(null);
+        setFile(null);
+        setAnnotated({ name: picked.name, text: result.text });
+        return;
+      }
+      setAnnotated(null);
       if (picked.kind === 'txt') {
         setBook(null);
         setFile({ name: picked.name, text: picked.text });
@@ -120,10 +147,24 @@ export default function ImportScreen() {
   const onSave = async () => {
     if (paragraphs.length === 0) return setError(t('import.errorEmpty'));
     if (tooLong) return;
-    const origin: OwnTextOrigin = book ? book.kind : file ? 'txt' : 'paste';
+    const origin: OwnTextOrigin = annotated
+      ? 'annotated'
+      : book
+        ? book.kind
+        : file
+          ? 'txt'
+          : 'paste';
     setBusy(true);
     try {
-      const id = await addOwnText(db, { title: title.trim() || suggested, origin, paragraphs });
+      const id = await addOwnText(db, {
+        title: title.trim() || suggested,
+        origin,
+        paragraphs,
+        // The explanation of the title belongs to the title in the file.
+        ...(annotated
+          ? { title: annotated.text.title, explanations: annotated.text.explanations }
+          : {}),
+      });
       router.replace({ pathname: '/reader/[id]', params: { id: ownTextId(id) } });
     } catch {
       setError(t('import.errorSave'));
@@ -140,16 +181,17 @@ export default function ImportScreen() {
           <Text style={styles.secondaryText}>{t(busy ? 'import.reading' : 'import.pickFile')}</Text>
         </Pressable>
 
-        {(file || book) && (
+        {(file || book || annotated) && (
           <View style={styles.fileRow}>
             <Text style={styles.fileName} numberOfLines={1}>
-              {t('import.file', { name: (file ?? book)?.name })}
+              {t('import.file', { name: (file ?? book ?? annotated)?.name })}
             </Text>
             <Pressable
               hitSlop={8}
               onPress={() => {
                 setFile(null);
                 setBook(null);
+                setAnnotated(null);
                 setError(null);
               }}
             >
@@ -185,7 +227,7 @@ export default function ImportScreen() {
           </>
         )}
 
-        {!file && !book && (
+        {!file && !book && !annotated && (
           <>
             <Text style={styles.label}>{t('import.paste')}</Text>
             <TextInput
@@ -205,13 +247,17 @@ export default function ImportScreen() {
         )}
 
         <Text style={styles.label}>{t('import.name')}</Text>
-        <TextInput
-          style={styles.input}
-          value={title}
-          onChangeText={setTitle}
-          placeholder={suggested}
-          placeholderTextColor={colors.muted}
-        />
+        {annotated ? (
+          <Text style={styles.fixedTitle}>{annotated.text.title}</Text>
+        ) : (
+          <TextInput
+            style={styles.input}
+            value={title}
+            onChangeText={setTitle}
+            placeholder={suggested}
+            placeholderTextColor={colors.muted}
+          />
+        )}
 
         {paragraphs.length > 0 && (
           <>
@@ -220,6 +266,11 @@ export default function ImportScreen() {
             </Text>
             {tooLong ? (
               <Text style={styles.error}>{t('import.tooLong', { max: MAX_IMPORT_WORDS })}</Text>
+            ) : annotated ? (
+              <View style={styles.box}>
+                <Text style={styles.boxTitle}>{t('import.annotatedTitle')}</Text>
+                <Text style={styles.boxText}>{t('import.annotated')}</Text>
+              </View>
             ) : (
               <View style={styles.box}>
                 <Text style={styles.boxTitle}>{t('import.analysisTitle')}</Text>
@@ -268,6 +319,12 @@ const makeStyles = (colors: Palette) =>
       paddingHorizontal: 12,
       paddingVertical: 11,
       fontSize: 16,
+      color: colors.text,
+    },
+    fixedTitle: {
+      marginTop: spacing.sm,
+      fontFamily: readingFont,
+      fontSize: 18,
       color: colors.text,
     },
     multiline: { minHeight: 140, maxHeight: 280, textAlignVertical: 'top' },

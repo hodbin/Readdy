@@ -34,13 +34,32 @@ function buildIndex(texts: ReadingText[]): GlossIndex {
 
 let appIndex: GlossIndex | null = null;
 
+/** Own texts with explanations: known only while the app runs, read from the database. */
+const ownTexts = new Map<string, ReadingText>();
+
+/**
+ * Lets saved words of an own text find its explanations. Only the meaning of
+ * the saved entry itself comes from them: the stock of wrong answers and the
+ * meanings shown for other sentences stay those of the app's texts.
+ */
+export function registerOwnText(text: ReadingText): void {
+  ownTexts.set(text.id, text);
+  appIndex = null;
+}
+
+export function forgetOwnText(textId: string): void {
+  if (ownTexts.delete(textId)) appIndex = null;
+}
+
+const indexedTexts = () => [...ALL_TEXTS, ...ownTexts.values()];
+
 type Entry = Pick<SavedWord, 'sentence' | 'spans' | 'sourceTextId'>;
 type Noted = Entry & Pick<SavedWord, 'note'>;
 
 /** The prepared explanation of an entry's sentence, if it comes from an in-app text. */
 export function glossOf(entry: Entry, texts?: ReadingText[]): SentenceGloss | null {
   if (!entry.sourceTextId) return null;
-  const index = texts ? buildIndex(texts) : (appIndex ??= buildIndex(ALL_TEXTS));
+  const index = texts ? buildIndex(texts) : (appIndex ??= buildIndex(indexedTexts()));
   return index.get(entry.sourceTextId)?.get(entry.sentence) ?? null;
 }
 

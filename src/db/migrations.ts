@@ -132,6 +132,31 @@ export const MIGRATIONS: Migration[] = [
       ALTER TABLE own_texts_new RENAME TO own_texts;
     `,
   },
+  {
+    // An own text may carry explanations (analysis and meanings, as JSON),
+    // and one that arrives with them is a kind of its own. The table is
+    // rebuilt once more, now without a CHECK on the kind (the repository
+    // guards it), and the id counter is carried over as before.
+    version: 8,
+    sql: `
+      CREATE TABLE own_texts_new (
+        id           INTEGER PRIMARY KEY AUTOINCREMENT,
+        title        TEXT NOT NULL,
+        origin       TEXT NOT NULL,
+        content      TEXT NOT NULL,
+        word_count   INTEGER NOT NULL,
+        created_at   INTEGER NOT NULL,
+        explanations TEXT
+      );
+      INSERT INTO own_texts_new (id, title, origin, content, word_count, created_at)
+        SELECT id, title, origin, content, word_count, created_at FROM own_texts;
+      DELETE FROM sqlite_sequence WHERE name = 'own_texts_new';
+      INSERT INTO sqlite_sequence (name, seq)
+        SELECT 'own_texts_new', seq FROM sqlite_sequence WHERE name = 'own_texts';
+      DROP TABLE own_texts;
+      ALTER TABLE own_texts_new RENAME TO own_texts;
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

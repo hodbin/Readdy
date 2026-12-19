@@ -140,6 +140,7 @@ export default function TextsScreen() {
                     </Text>
                     <Text style={styles.meta}>
                       {t('texts.wordCount', { n: item.wordCount })}
+                      {item.explained ? ` · ${t('texts.explained')}` : ''}
                       {savedCounts[textId]
                         ? ` · ${t('texts.savedCount', { n: savedCounts[textId] })}`
                         : ''}
