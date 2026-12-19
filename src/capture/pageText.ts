@@ -8,7 +8,11 @@
 export type PageText = string[][];
 
 // Short forms whose dot does not end a sentence.
-const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'st', 'vs', 'etc', 'e.g', 'i.e']);
+const ABBREVIATIONS = new Set([
+  ...['mr', 'mrs', 'ms', 'dr', 'prof', 'st', 'vs', 'etc', 'e.g', 'i.e'],
+  // Papers: "Fig. 1", "Eq. 2", "Sec. 3", "Mitrica et al. propose", "cf. [4]".
+  ...['fig', 'figs', 'eq', 'eqs', 'sec', 'ref', 'refs', 'al', 'cf'],
+]);
 
 /**
  * One recognised block as running text: line breaks become spaces, a word

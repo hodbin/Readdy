@@ -32,6 +32,9 @@ describe('splitSentences', () => {
   });
 
   it('does not split after an abbreviation, an initial or inside a number', () => {
+    expect(
+      splitSentences('It is shown in Fig. 1 and by Hall et al. in Sec. 2. See Eq. 3.'),
+    ).toEqual(['It is shown in Fig. 1 and by Hall et al. in Sec. 2.', 'See Eq. 3.']);
     expect(splitSentences('Mr. Reeve met Dr. Hall at 3.30 p.m. on Monday.')).toEqual([
       'Mr. Reeve met Dr. Hall at 3.30 p.m. on Monday.',
     ]);
