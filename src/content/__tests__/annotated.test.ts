@@ -52,6 +52,12 @@ describe('annotated own text', () => {
     expect(readAnnotatedText(built.json, 'es')).toEqual({ ok: false, problem: 'language' });
   });
 
+  it('takes a sentence without its translation', () => {
+    const file = JSON.parse(built.json);
+    file.explanations.paragraphs[0][0].text = '';
+    expect(readAnnotatedText(JSON.stringify(file), 'tr').ok).toBe(true);
+  });
+
   it('refuses explanations that do not fit the sentences', () => {
     const file = JSON.parse(built.json);
     file.paragraphs[1][0] = 'Nobody asked why.';

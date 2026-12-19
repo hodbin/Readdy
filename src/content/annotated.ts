@@ -17,6 +17,8 @@ import { withExplanations, type ReadingText } from './types';
 export const ANNOTATED_FORMAT = 'readdy-annotated-text';
 export const ANNOTATED_VERSION = 1;
 
+const NO_TRANSLATION = 'the sentence has no translation';
+
 /** The explanations of an own text in one language; kept beside the text. */
 export interface OwnExplanations {
   language: string;
@@ -46,7 +48,10 @@ export function validateExplanations(
   const { analysis } = value as Record<string, unknown>;
   const problems = validateTextAnalysis(title, paragraphs, analysis);
   if (problems.length > 0) return problems;
-  return validateGlossaryFile('own', analysis as TextAnalysis, { ...value, id: 'own' });
+  // A sentence may come without its translation: the phone then translates it on request.
+  return validateGlossaryFile('own', analysis as TextAnalysis, { ...value, id: 'own' }).filter(
+    (problem) => !problem.endsWith(NO_TRANSLATION),
+  );
 }
 
 /** Joins a text with its explanations, like an in-app text with its glossary file. */

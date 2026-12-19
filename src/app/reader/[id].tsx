@@ -37,6 +37,7 @@ import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
 import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
+import { translateFromEnglish } from '@/device/translate';
 import { isTextRead, setTextRead } from '@/db/textProgress';
 import {
   DEFAULT_FONT_SIZE,
@@ -165,6 +166,11 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
   const [notice, setNotice] = useState<string | null>(null);
   /** The sentence whose translation the user asked to see. */
   const [translatedFor, setTranslatedFor] = useState<string | null>(null);
+  /**
+   * Sentences translated on the phone, by key: for a text of the user's own
+   * whose explanations came without sentence translations. Null: it failed.
+   */
+  const [autoTranslations, setAutoTranslations] = useState<Record<string, string | null>>({});
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
@@ -787,6 +793,15 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
   // The unit this selection is only a part of, offered as a whole.
   const widerUnit = found?.kind === 'part' || found?.kind === 'word' ? found.unit : null;
 
+  const onAutoTranslate = (key: string, sentence: string) => {
+    setTranslatedFor(key);
+    if (autoTranslations[key]) return;
+    setAutoTranslations(({ [key]: _failed, ...rest }) => rest);
+    translateFromEnglish(sentence).then((result) =>
+      setAutoTranslations((current) => ({ ...current, [key]: result })),
+    );
+  };
+
   const onDelete = async () => {
     if (!savedEntry) return;
     try {
@@ -1129,6 +1144,30 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
                     <Text style={styles.unitLink}>{t('reader.showTranslation')}</Text>
                   </Pressable>
                 ))}
+              {pickedGloss && !pickedGloss.translation && pickedKey !== null && pickedSentence && (
+                <>
+                  {!translated && (
+                    <Pressable
+                      onPress={() => onAutoTranslate(pickedKey, pickedSentence)}
+                      hitSlop={6}
+                    >
+                      <Text style={styles.unitLink}>{t('capture.translate')}</Text>
+                    </Pressable>
+                  )}
+                  {translated && autoTranslations[pickedKey] === undefined && (
+                    <Text style={styles.barHint}>{t('capture.translating')}</Text>
+                  )}
+                  {translated && autoTranslations[pickedKey] === null && (
+                    <Text style={styles.barHint}>{t('capture.translateFailed')}</Text>
+                  )}
+                  {translated && autoTranslations[pickedKey] && (
+                    <>
+                      <Text style={styles.translation}>{autoTranslations[pickedKey]}</Text>
+                      <Text style={styles.barHint}>{t('capture.autoLabel')}</Text>
+                    </>
+                  )}
+                </>
+              )}
               {savedEntry?.note && (
                 <Text style={styles.barHint}>
                   {t('reader.yourNote', { note: savedEntry.note })}
