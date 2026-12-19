@@ -46,16 +46,19 @@ the owner to start the next.
   on a whole text (2026-12-18) found far fewer units (28 against 46) and
   gave plainer, sometimes wrong meanings: the owner keeps Opus.
 - **M6 (current, started 2026-12-18):** the user's own texts. Done so far,
-  all on the device: import by paste, .txt or one chapter of an EPUB without
-  DRM (`src/app/import.tsx`, `src/import/`), at most 20,000 words, kept in
+  all on the device: import by paste, .txt, or a part of an EPUB without DRM,
+  a Word .docx or a PDF with text in it (added at the owner's request
+  2026-12-19; `src/app/import.tsx`, `src/import/`), at most 20,000 words,
+  kept in
   SQLite (`own_texts`, `src/db/ownTexts.ts`), listed under "Kendi
   metinlerim" in the texts tab and opened in the same reader without
   explanations. The import screen shows a provisional estimate of minutes
   and model cost (`src/import/estimate.ts`), labelled as not a price. Open,
   each needs the owner's decision first: the proxy server and paid API
-  account, the analysis itself (through a provider interface, labelled
-  automatic), the price and credits, PDF. See "Agreed designs for later
-  milestones".
+  account (options and costs shown to the owner 2026-12-19, no choice made
+  yet), the analysis itself (through a provider interface, labelled
+  automatic), the price and credits. Not tried on the phone yet: picking
+  files. See "Agreed designs for later milestones".
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
@@ -109,7 +112,7 @@ src/reader/      tokenizer, selection and normalisation (pure TS)
 src/content/     text types, registry, visibility rules, explanations (glossary, lookup, draft format, evaluation)
 src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
 src/capture/     recognised page text into paragraphs and sentences (pure TS)
-src/import/      the user's own texts: plain text and EPUB into paragraphs, estimate (pure TS)
+src/import/      the user's own texts: plain text, EPUB, DOCX and PDF into paragraphs, estimate (pure TS)
 src/device/      thin wrappers around native modules: speech, haptics, reminders, page scan
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
@@ -258,7 +261,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   an EPUB with `fflate` and regular expressions (no XML parser): reading
   order from the OPF spine, one chapter per page, pictures left out, a book
   with `encryption.xml` (other than scrambled fonts) or `rights.xml` refused.
-  The file is picked in `src/device/importFile.ts`.
+  `src/import/docx.ts` reads `word/document.xml` the same way and cuts at
+  top-level headings when there are several. The file is picked in
+  `src/device/importFile.ts`.
+- `src/import/pdf.ts` is our own small PDF text reader (no dependency:
+  pdf.js is about 2 MB and is not known to run on the phone's JavaScript
+  engine). It finds every object by scanning the file, follows the text
+  operators, turns glyph codes into characters (the font's ToUnicode table,
+  else its encoding and glyph names in `pdfEncodings.ts`) and rebuilds lines
+  and paragraphs from positions; running titles and page numbers are
+  dropped. It refuses an encrypted file and one without readable text (a
+  scan). Checked 2026-12-19 against pdf.js on a LaTeX paper, a two-column
+  government guide, a brochure and Chromium and LibreOffice output: word
+  counts within 2%. A long PDF is offered in parts of whole pages
+  (`pagesToBook` in `src/import/book.ts`). Not handled: right-to-left text,
+  LZW-compressed streams, tables as tables.
 
 ### Look and feel
 

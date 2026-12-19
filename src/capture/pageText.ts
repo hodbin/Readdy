@@ -19,7 +19,7 @@ export function joinLines(block: string): string {
   return (
     block
       // "exam-\nple" is one word; "well-\nKnown" (a capital follows) keeps its hyphen.
-      .replace(/(\p{L})-\s*\n\s*(\p{Ll})/gu, '$1$2')
+      .replace(/(\p{L})[-\u2010]\s*\n\s*(\p{Ll})/gu, '$1$2')
       .replace(/\s+/g, ' ')
       .trim()
   );

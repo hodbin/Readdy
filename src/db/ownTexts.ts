@@ -4,7 +4,7 @@ import { countWords } from '@/import/plainText';
 
 import type { DbDriver } from './driver';
 
-export type OwnTextOrigin = 'paste' | 'txt' | 'epub';
+export type OwnTextOrigin = 'paste' | 'txt' | 'epub' | 'docx' | 'pdf';
 
 /** A text the user brought in, without its content: enough for a list. */
 export interface OwnTextSummary {

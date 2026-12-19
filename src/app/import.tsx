@@ -15,13 +15,39 @@ import { radius, readingFont, spacing, useThemed, type Palette } from '@/compone
 import { useDb } from '@/db/DbProvider';
 import { addOwnText, ownTextId, type OwnTextOrigin } from '@/db/ownTexts';
 import { pickImportFile } from '@/device/importFile';
-import { readEpub, type EpubBook } from '@/import/epub';
+import { pagesToBook, type Book } from '@/import/book';
+import { readDocx } from '@/import/docx';
+import { readEpub } from '@/import/epub';
 import { estimateAnalysis } from '@/import/estimate';
+import { readPdf } from '@/import/pdf';
 import { countWords, MAX_IMPORT_WORDS, suggestTitle, toParagraphs } from '@/import/plainText';
 
 const withoutExtension = (name: string) => name.replace(/\.\w+$/, '');
 
-/** Brings in a text of the user's own: pasted, a .txt file or a chapter of an EPUB. */
+type BookKind = 'epub' | 'docx' | 'pdf';
+
+/** Reads a picked book or document; the error is an i18n key. */
+function readBook(kind: BookKind, bytes: Uint8Array): { book: Book } | { error: string } {
+  if (kind === 'epub') {
+    const result = readEpub(bytes);
+    if (result.ok) return { book: result.book };
+    return { error: result.problem === 'drm' ? 'import.errorDrm' : 'import.errorEpub' };
+  }
+  if (kind === 'docx') {
+    const result = readDocx(bytes);
+    return result.ok ? { book: result.book } : { error: 'import.errorDocx' };
+  }
+  const result = readPdf(bytes);
+  if (result.ok) return { book: pagesToBook(result.pages) };
+  const errors = {
+    encrypted: 'import.errorPdfLocked',
+    noText: 'import.errorPdfNoText',
+    invalid: 'import.errorPdf',
+  };
+  return { error: errors[result.problem] };
+}
+
+/** Brings in a text of the user's own: pasted, a .txt file, or a part of a book or document. */
 export default function ImportScreen() {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
@@ -31,7 +57,7 @@ export default function ImportScreen() {
   const [title, setTitle] = useState('');
   const [pasted, setPasted] = useState('');
   const [file, setFile] = useState<{ name: string; text: string } | null>(null);
-  const [book, setBook] = useState<{ name: string; epub: EpubBook } | null>(null);
+  const [book, setBook] = useState<{ name: string; kind: BookKind; epub: Book } | null>(null);
   const [chapter, setChapter] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -49,10 +75,18 @@ export default function ImportScreen() {
   const tooLong = words > MAX_IMPORT_WORDS;
   const estimate = estimateAnalysis(words);
 
-  const chapterTitle = (index: number) =>
-    book?.epub.chapters[index]?.title || t('import.chapterNoTitle', { n: index + 1 });
+  const chapterTitle = (index: number) => {
+    const one = book?.epub.chapters[index];
+    if (one?.title) return one.title;
+    if (one?.pages) return t('import.pages', { from: one.pages[0], to: one.pages[1] });
+    return t('import.chapterNoTitle', { n: index + 1 });
+  };
+  const single = book?.epub.chapters.length === 1;
   const suggested = book
-    ? [book.epub.title || withoutExtension(book.name), chapterTitle(chapter)].join(' · ')
+    ? [
+        book.epub.title || withoutExtension(book.name),
+        ...(single ? [] : [chapterTitle(chapter)]),
+      ].join(' · ')
     : file
       ? withoutExtension(file.name)
       : suggestTitle(paragraphs);
@@ -69,13 +103,13 @@ export default function ImportScreen() {
         setFile({ name: picked.name, text: picked.text });
         return;
       }
-      const result = readEpub(picked.bytes);
-      if (!result.ok) {
-        return setError(t(result.problem === 'drm' ? 'import.errorDrm' : 'import.errorEpub'));
-      }
+      // Let the "busy" state reach the screen before a long file is read.
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      const result = readBook(picked.kind, picked.bytes);
+      if ('error' in result) return setError(t(result.error));
       setFile(null);
       setChapter(0);
-      setBook({ name: picked.name, epub: result.book });
+      setBook({ name: picked.name, kind: picked.kind, epub: result.book });
     } catch {
       setError(t('import.errorFile'));
     } finally {
@@ -86,7 +120,7 @@ export default function ImportScreen() {
   const onSave = async () => {
     if (paragraphs.length === 0) return setError(t('import.errorEmpty'));
     if (tooLong) return;
-    const origin: OwnTextOrigin = book ? 'epub' : file ? 'txt' : 'paste';
+    const origin: OwnTextOrigin = book ? book.kind : file ? 'txt' : 'paste';
     setBusy(true);
     try {
       const id = await addOwnText(db, { title: title.trim() || suggested, origin, paragraphs });
@@ -103,7 +137,7 @@ export default function ImportScreen() {
         <Text style={styles.intro}>{t('import.intro')}</Text>
 
         <Pressable style={styles.secondary} onPress={onPick} disabled={busy}>
-          <Text style={styles.secondaryText}>{t('import.pickFile')}</Text>
+          <Text style={styles.secondaryText}>{t(busy ? 'import.reading' : 'import.pickFile')}</Text>
         </Pressable>
 
         {(file || book) && (
@@ -124,7 +158,7 @@ export default function ImportScreen() {
           </View>
         )}
 
-        {book && (
+        {book && !single && (
           <>
             <Text style={styles.label}>{t('import.chapters')}</Text>
             {book.epub.chapters.map((one, index) => (

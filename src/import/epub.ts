@@ -5,22 +5,14 @@
  */
 import { strFromU8, unzipSync } from 'fflate';
 
-import { toPageText, type PageText } from '@/capture/pageText';
+import { toPageText } from '@/capture/pageText';
 
-export interface EpubChapter {
-  title: string;
-  paragraphs: PageText;
-}
-
-export interface EpubBook {
-  title: string;
-  chapters: EpubChapter[];
-}
+import type { Book, Chapter } from './book';
 
 /** `drm`: the book is locked by its seller; `invalid`: not a readable EPUB. */
 export type EpubProblem = 'drm' | 'invalid';
 
-export type EpubResult = { ok: true; book: EpubBook } | { ok: false; problem: EpubProblem };
+export type EpubResult = { ok: true; book: Book } | { ok: false; problem: EpubProblem };
 
 const ENTITIES: Record<string, string> = {
   amp: '&',
@@ -75,7 +67,7 @@ const stripTags = (markup: string) =>
 const BLOCK_END = /<\/(?:p|div|h[1-6]|li|blockquote|tr|section|article|dd|dt|pre)\s*>/gi;
 
 /** One XHTML page as a chapter; null when it has no text (a cover, a blank page). */
-export function chapterFromXhtml(xhtml: string): EpubChapter | null {
+export function chapterFromXhtml(xhtml: string): Chapter | null {
   const body = xhtml
     .replace(/<head[\s>][\s\S]*?<\/head\s*>/gi, '')
     .replace(/<(script|style|svg)[\s>][\s\S]*?<\/\1\s*>/gi, '')
@@ -149,7 +141,7 @@ export function readEpub(bytes: Uint8Array): EpubResult {
     const { id, href } = attributes(tag[0]);
     if (id && href) pages.set(id, resolve(opfPath, decodePath(href)));
   }
-  const chapters: EpubChapter[] = [];
+  const chapters: Chapter[] = [];
   for (const tag of opf.matchAll(/<(?:\w+:)?itemref\b[^>]*>/g)) {
     const path = pages.get(attributes(tag[0]).idref ?? '');
     const file = path ? files[path] : undefined;

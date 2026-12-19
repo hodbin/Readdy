@@ -24,7 +24,7 @@
     "delete": "Sil",
     "cancel": "Vazgeç",
     "tabOwn": "Kendi metinlerim",
-    "ownEmpty": "Okumak istediğin bir metni buraya ekleyebilirsin: yapıştır ya da .txt / .epub dosyası seç. Metinler yalnızca bu telefonda saklanır; yedek dosyasına girmez.",
+    "ownEmpty": "Okumak istediğin bir metni buraya ekleyebilirsin: yapıştır ya da dosya seç (.txt, .epub, .docx, .pdf). Metinler yalnızca bu telefonda saklanır; yedek dosyasına girmez.",
     "addOwn": "Metin ekle",
     "deleteOwn": "Metni sil",
     "deleteOwnTitle": "Metin silinsin mi?",
@@ -292,8 +292,8 @@
   },
   "import": {
     "title": "Metin ekle",
-    "intro": "Kendi metnini ekle: aşağıya yapıştır ya da bir dosya seç. Metin yalnızca bu telefonda saklanır.",
-    "pickFile": "Dosya seç (.txt, .epub)",
+    "intro": "Kendi metnini ekle: aşağıya yapıştır ya da bir dosya seç (.txt, .epub, .docx, .pdf). Metin yalnızca bu telefonda saklanır.",
+    "pickFile": "Dosya seç",
     "paste": "Metin",
     "pastePlaceholder": "İngilizce metni buraya yapıştır",
     "name": "Başlık",
@@ -308,10 +308,16 @@
     "analysis": "Bu metnin kelime kelime açıklanması yaklaşık {{minutes}} dakika sürer; tahmini maliyeti {{usd}} $ (kesin fiyat değildir). Bu özellik açılana kadar metni açıklamasız okuyabilir, kelimeleri kendi notunla kaydedebilirsin.",
     "save": "Kaydet ve oku",
     "errorEmpty": "Önce bir metin yapıştır ya da dosya seç.",
-    "errorUnsupported": "Bu dosya türü desteklenmiyor. .txt ya da .epub seç.",
+    "errorUnsupported": "Bu dosya türü desteklenmiyor. .txt, .epub, .docx ya da .pdf seç.",
     "errorDrm": "Bu kitap kopya korumalı (DRM); okunamıyor.",
     "errorEpub": "Bu EPUB dosyası okunamadı.",
     "errorFile": "Dosya okunamadı. Tekrar dene.",
-    "errorSave": "Kaydedilemedi. Tekrar dene."
+    "errorSave": "Kaydedilemedi. Tekrar dene.",
+    "reading": "Dosya okunuyor…",
+    "pages": "Sayfa {{from}}–{{to}}",
+    "errorDocx": "Bu Word dosyası okunamadı. Eski .doc dosyaları desteklenmiyor; .docx olarak kaydedip dene.",
+    "errorPdf": "Bu PDF dosyası okunamadı.",
+    "errorPdfLocked": "Bu PDF şifreli ya da korumalı; okunamıyor.",
+    "errorPdfNoText": "Bu PDF’te okunabilir metin yok (taranmış sayfa olabilir). Sayfaları kamerayla ekleyebilirsin."
   }
 }

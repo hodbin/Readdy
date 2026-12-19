@@ -1,5 +1,5 @@
 import type { DbDriver } from '../driver';
-import { migrate } from '../migrations';
+import { migrate, MIGRATIONS } from '../migrations';
 import {
   addOwnText,
   deleteOwnText,
@@ -79,6 +79,23 @@ describe('own texts', () => {
     expect(await listWordsForText(db, textId)).toHaveLength(1);
     const next = await addOwnText(db, { title: 'Next', origin: 'paste', paragraphs: PARAGRAPHS });
     expect(next).toBeGreaterThan(id);
+  });
+
+  it('keeps texts and never reuses an id when the table is rebuilt for new kinds of file', async () => {
+    const old = createMemoryDriver();
+    await migrate(
+      old,
+      MIGRATIONS.filter((migration) => migration.version <= 6),
+    );
+    const insert =
+      "INSERT INTO own_texts (title, origin, content, word_count, created_at) VALUES (?, 'epub', '[[\"A.\"]]', 1, 5)";
+    await old.run(insert, ['Kept']);
+    const { lastInsertRowId: gone } = await old.run(insert, ['Deleted']);
+    await old.run('DELETE FROM own_texts WHERE id = ?', [gone]);
+    await migrate(old);
+    expect((await listOwnTexts(old)).map((text) => text.title)).toEqual(['Kept']);
+    const next = await addOwnText(old, { title: 'Pdf', origin: 'pdf', paragraphs: PARAGRAPHS });
+    expect(next).toBeGreaterThan(gone);
   });
 
   it('tells own text ids from in-app ones', () => {
