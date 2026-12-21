@@ -14,6 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
+  AppState,
   Dimensions,
   Easing,
   Image,
@@ -153,6 +154,14 @@ const PULL_START_PX = 12;
 const PULL_TURN_SHARE = 0.22;
 const PULL_TURN_PX = 110;
 const PULL_BACK_MS = 140;
+/** A press this soon after a pull was the pull, not a press. */
+const PULL_PRESS_MS = 400;
+/** A page turn that has not ended after this long was cut off (the app was left): the next one may start. */
+const TURN_STUCK_MS = 1500;
+/** Pages gone forward or back by the jump buttons. */
+const JUMP_PAGES = 10;
+/** Scrolled less than this, the text is at its start. */
+const AT_START_PX = 40;
 /** The place is written down when the page has rested this long. */
 const POSITION_SAVE_MS = 600;
 
@@ -453,6 +462,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** True once this touch has turned the page. */
   /** How far the page has been pulled sideways by the finger; null when it is not held. */
   const pull = useRef<number | null>(null);
+  const pullStart = useRef({ x: 0, y: 0 });
+  /** When the page was last pulled: a link or a button under the finger is not meant then. */
+  const pulledAt = useRef(0);
+  const notPulled = () => timeNow() - pulledAt.current > PULL_PRESS_MS;
   /** True while the current touch can still turn out to be a short tap. */
   const touchIsTap = useRef(false);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
@@ -601,6 +614,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // comes in from the other. The pages change places while none is seen.
   const [turnX] = useState(() => new Animated.Value(0));
   const turning = useRef(false);
+  const turnBegan = useRef(0);
+  /** Where the user was before jumping somewhere; null when there is nowhere to go back to. */
+  const [returnPlace, setReturnPlace] = useState<Anchor | null>(null);
+  /** True while the row of jump buttons is shown above the page bar. */
+  const [jumpOpen, setJumpOpen] = useState(false);
   // The handle at the right edge, for getting through a long text quickly.
   const [contentHeight, setContentHeight] = useState(0);
   const [thumbY] = useState(() => new Animated.Value(0));
@@ -1062,6 +1080,23 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   }, [scrollBand]);
   /** The stretch scrolled to while a page was turning: its lines are drawn once the page rests. */
   const pendingBand = useRef<number | null>(null);
+  // Leaving the app in the middle of a page turn (a link was opened) cuts
+  // the turn off and its end is never reported: back in the app the page is
+  // put straight, or no page could be turned any more.
+  useEffect(() => {
+    const watch = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      if (!turning.current && pull.current === null) return;
+      turning.current = false;
+      pull.current = null;
+      turnX.stopAnimation();
+      turnX.setValue(0);
+      const band = pendingBand.current;
+      pendingBand.current = null;
+      if (band !== null) setScrollBand(band);
+    });
+    return () => watch.remove();
+  }, [turnX]);
   const latestBand = useRef(scrollBand);
   useLayoutEffect(() => {
     latestBand.current = scrollBand;
@@ -1228,11 +1263,59 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
 
   const showThumb = mode === 'scroll' && pageSet && viewport > 0 && contentHeight > 3 * viewport;
+  const isTurning = () => turning.current && timeNow() - turnBegan.current < TURN_STUCK_MS;
+  /** Ends a page turn that was cut off (the app was left in the middle of it). */
+  const endStuckTurn = () => {
+    if (!turning.current && pull.current === null) return;
+    turning.current = false;
+    pull.current = null;
+    turnX.stopAnimation();
+    turnX.setValue(0);
+    const band = pendingBand.current;
+    pendingBand.current = null;
+    if (band !== null) setScrollBand(band);
+  };
+  /** The place of page `index`. */
+  const anchorOfPage = (index: number): Anchor =>
+    index <= 0 ? TEXT_START : anchorOfLine(lineAt(lineMap, starts[index] + PAGE_TOP_PAD - 0.5));
+  /** Where the text is being read now. */
+  const placeNow = (): Anchor =>
+    mode === 'page'
+      ? pageAnchor
+      : { paragraph: anchorRef.current.paragraph, chunk: anchorRef.current.chunk };
+  /**
+   * Goes straight to a place, in either mode, without the page turn. The
+   * place left is remembered, so that the user can come back to it.
+   */
+  const jumpTo = (anchor: Anchor, remember = true) => {
+    setReturnPlace(remember ? placeNow() : null);
+    setPicked(null);
+    setNotice(null);
+    setNearParagraph(Math.min(anchor.paragraph, lines.length - 1));
+    if (mode === 'page') {
+      anchorRef.current = { ...anchor, dy: anchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
+      setPageAnchor(anchor);
+    } else {
+      anchorRef.current = { ...anchor, dy: 0 };
+      scrollRef.current?.scrollTo({ y: Math.max(0, anchorTop(anchor)), animated: false });
+    }
+    notePosition(anchor);
+  };
+  const jumpToPage = (index: number) =>
+    jumpTo(anchorOfPage(Math.max(0, Math.min(starts.length - 1, index))));
+  /** The title in the header: to the start; from the start, back to where the user was. */
+  const onTitlePress = () => {
+    const atStart = mode === 'page' ? page === 0 : scrollY.current < AT_START_PX;
+    if (atStart && returnPlace) jumpTo(returnPlace, false);
+    else if (!atStart) jumpTo(TEXT_START);
+  };
   const turnPage = (direction: 1 | -1) => {
     const next = page + direction;
-    if (next < 0 || next >= starts.length || turning.current) return;
-    const anchor =
-      next === 0 ? TEXT_START : anchorOfLine(lineAt(lineMap, starts[next] + PAGE_TOP_PAD - 0.5));
+    if (next < 0 || next >= starts.length || isTurning()) return;
+    if (turning.current) endStuckTurn();
+    turnBegan.current = timeNow();
+    setReturnPlace(null);
+    const anchor = anchorOfPage(next);
     setPicked(null);
     setNotice(null);
     turning.current = true;
@@ -1364,26 +1447,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         touchIsTap.current = false;
         clearHold();
       }
-      const dx = touch.pageX - holdStart.current.x;
-      const dy = touch.pageY - holdStart.current.y;
-      // In page mode the page goes with the finger, like a leaf held at its edge.
-      if (mode === 'page' && !turning.current) {
-        if (
-          pull.current === null &&
-          Math.abs(dx) > PULL_START_PX &&
-          Math.abs(dx) > 1.5 * Math.abs(dy)
-        ) {
-          pull.current = 0;
-          touchIsTap.current = false;
-          clearHold();
-        }
-        if (pull.current !== null) {
-          // Where there is no page to go to, the page gives only a little.
-          const there = page + (dx < 0 ? 1 : -1);
-          pull.current = there < 0 || there >= starts.length ? dx / 4 : dx;
-          turnX.setValue(pull.current);
-        }
-      }
       return;
     }
     const offset = paragraphOffsets.current[current.paragraph] ?? { x: 0, y: 0 };
@@ -1429,12 +1492,41 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     return true;
   };
 
+  // In page mode the page goes with the finger, like a leaf held at its edge.
+  // The whole page area listens (touches come up to it from the words, from
+  // what follows the text and from the empty paper), so the last page, which
+  // may hold no words at all, can be pulled back too.
+  const onAreaTouchStart = (event: GestureResponderEvent) => {
+    const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
+    pullStart.current = { x: touch.pageX, y: touch.pageY };
+    pull.current = null;
+  };
+  const onAreaTouchMove = (event: GestureResponderEvent) => {
+    if (mode !== 'page' || isTurning() || drag.current) return;
+    const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
+    const dx = touch.pageX - pullStart.current.x;
+    const dy = touch.pageY - pullStart.current.y;
+    if (
+      pull.current === null &&
+      Math.abs(dx) > PULL_START_PX &&
+      Math.abs(dx) > 1.5 * Math.abs(dy)
+    ) {
+      pull.current = 0;
+    }
+    if (pull.current === null) return;
+    pulledAt.current = timeNow();
+    // Where there is no page to go to, the page gives only a little.
+    const there = page + (dx < 0 ? 1 : -1);
+    pull.current = there < 0 || there >= starts.length ? dx / 4 : dx;
+    turnX.setValue(pull.current);
+  };
+  const onAreaTouchEnd = () => {
+    if (pull.current !== null) pulledAt.current = timeNow();
+    releasePull();
+  };
+
   const onTouchEnd = () => {
     clearHold();
-    if (releasePull()) {
-      touchIsTap.current = false;
-      return;
-    }
     if (drag.current) {
       // The selection stays; lifting the finger only ends the slide.
       drag.current = null;
@@ -1450,7 +1542,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const onTouchCancel = () => {
     clearHold();
     touchIsTap.current = false;
-    releasePull();
     if (!drag.current) return;
     drag.current = null;
     setDragging(false);
@@ -1584,6 +1675,18 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       <Stack.Screen
         options={{
           title: text.title,
+          headerTitle: () => (
+            <Pressable
+              hitSlop={8}
+              onPress={onTitlePress}
+              accessibilityLabel={t('reader.toStart')}
+              style={{ maxWidth: Math.max(120, windowWidth - 200) }}
+            >
+              <Text numberOfLines={1} style={styles.headerTitle}>
+                {text.title}
+              </Text>
+            </Pressable>
+          ),
           headerRight: () => (
             <View style={styles.headerButtons}>
               <Pressable
@@ -1617,6 +1720,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       />
       <View
         style={styles.pageArea}
+        onTouchStart={onAreaTouchStart}
+        onTouchMove={onAreaTouchMove}
+        onTouchEnd={onAreaTouchEnd}
+        onTouchCancel={onAreaTouchEnd}
         onLayout={(event) => {
           const { height } = event.nativeEvent.layout;
           setViewport((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
@@ -1695,7 +1802,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                       <View key={k} style={[styles.figure, { height: height + FIGURE_GAP }]}>
                         {pageSet && range.near && (
                           <Pressable
-                            onPress={() => setZoomed(figure)}
+                            onPress={() => notPulled() && setZoomed(figure)}
                             accessibilityLabel={t('reader.openFigure')}
                           >
                             <FigureCut
@@ -1782,7 +1889,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                       key={source.url}
                       hitSlop={4}
                       accessibilityRole="link"
-                      onPress={() => void Linking.openURL(source.url).catch(() => undefined)}
+                      onPress={() => {
+                        if (notPulled()) void Linking.openURL(source.url).catch(() => undefined);
+                      }}
                     >
                       <Text style={styles.source}>
                         {source.title}
@@ -1794,7 +1903,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               )}
               <Pressable
                 style={[styles.readButton, isRead && styles.readButtonDone]}
-                onPress={toggleRead}
+                onPress={() => notPulled() && toggleRead()}
               >
                 <Text style={[styles.readButtonText, isRead && styles.readButtonTextDone]}>
                   {t(isRead ? 'reader.read' : 'reader.markRead')}
@@ -1884,6 +1993,44 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           </View>
         )}
       </Modal>
+      {mode === 'page' && jumpOpen && (
+        // Shortcuts through the text, opened by a tap on the page number.
+        <View
+          style={[
+            styles.jumpRow,
+            { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
+          ]}
+        >
+          {(
+            [
+              ['reader.jumpFirst', 0, page > 0],
+              ['reader.jumpBack', page - JUMP_PAGES, page > 0],
+              ['reader.jumpForward', page + JUMP_PAGES, page + 1 < starts.length],
+              ['reader.jumpLast', starts.length - 1, page + 1 < starts.length],
+            ] as const
+          ).map(([label, target, enabled]) => (
+            <Pressable
+              key={label}
+              hitSlop={8}
+              disabled={!enabled}
+              onPress={() => jumpToPage(target)}
+            >
+              <Text style={[styles.jumpText, !enabled && styles.jumpTextOff]}>
+                {t(label, { pages: JUMP_PAGES })}
+              </Text>
+            </Pressable>
+          ))}
+          <Pressable
+            hitSlop={8}
+            disabled={!returnPlace}
+            onPress={() => returnPlace && jumpTo(returnPlace, false)}
+          >
+            <Text style={[styles.jumpText, !returnPlace && styles.jumpTextOff]}>
+              {t('reader.jumpReturn')}
+            </Text>
+          </Pressable>
+        </View>
+      )}
       {mode === 'page' && (
         <View
           style={[
@@ -1899,6 +2046,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             hitSlop={12}
             disabled={page === 0}
             onPress={() => turnPage(-1)}
+            onLongPress={() => jumpToPage(0)}
             accessibilityLabel={t('reader.previousPage')}
           >
             <Ionicons
@@ -1907,13 +2055,20 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               color={page === 0 ? colors.border : colors.text}
             />
           </Pressable>
-          <Text style={styles.pageNumber}>
-            {t('reader.pageOf', { page: page + 1, pages: starts.length })}
-          </Text>
+          <Pressable
+            hitSlop={12}
+            onPress={() => setJumpOpen((open) => !open)}
+            accessibilityLabel={t('reader.jump')}
+          >
+            <Text style={styles.pageNumber}>
+              {t('reader.pageOf', { page: page + 1, pages: starts.length })}
+            </Text>
+          </Pressable>
           <Pressable
             hitSlop={12}
             disabled={page + 1 >= starts.length}
             onPress={() => turnPage(1)}
+            onLongPress={() => jumpToPage(starts.length - 1)}
             accessibilityLabel={t('reader.nextPage')}
           >
             <Ionicons
@@ -2098,6 +2253,16 @@ const makeStyles = (colors: Palette) =>
       borderTopColor: colors.border,
     },
     pageNumber: { fontSize: 13, color: colors.muted },
+    jumpRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingVertical: spacing.sm,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    jumpText: { fontSize: 14, color: colors.text },
+    jumpTextOff: { color: colors.border },
     barOver: { position: 'absolute', left: 0, right: 0, bottom: 0 },
     barOverTop: {
       position: 'absolute',
@@ -2114,6 +2279,7 @@ const makeStyles = (colors: Palette) =>
       gap: spacing.md,
       paddingHorizontal: spacing.sm,
     },
+    headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
     sources: {

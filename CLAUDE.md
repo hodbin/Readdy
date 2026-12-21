@@ -440,6 +440,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   sideways and turns when let go past about a fifth of the width, else it
   goes back. A real page curl (asked by the owner 2026-12-21) would need a
   graphics library such as Skia: not added, the owner has not decided.
+- The sideways pull is listened to by the whole page area, not by the
+  words (found 2026-12-21: the last page may hold only the sources and the
+  "read" button, so it could not be pulled back, and the swipe opened a
+  link). A link, a figure and the "read" button ignore a press that comes
+  within 400 ms of a pull (`notPulled`). Leaving the app in the middle of a
+  turn cuts the animation off without its end being reported: an `AppState`
+  listener puts the page straight on return, and a turn older than 1.5 s
+  no longer blocks the next one.
+- Shortcuts (asked by the owner 2026-12-21): a tap on the title in the
+  header goes to the start in both modes, and a second tap there goes back
+  to where the user was (`returnPlace`, forgotten at the next page turn).
+  In page mode a tap on the page number opens a row above the bar: first
+  page, ten back, ten forward, last page, back to where the user was; a
+  long press on an arrow goes to the first or last page. Jumps go through
+  `jumpTo`, at once, without the page turn.
 - In scroll mode a text longer than three screens has a handle at the right
   edge that can be dragged to move through it quickly; it replaces the
   system's scroll indicator. It stands 10 px in from the edge with a touch
