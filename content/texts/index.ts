@@ -2,6 +2,7 @@
 // A unit test fails if a JSON file in this directory is missing from the list.
 import aForestOnTheSand from './a-forest-on-the-sand.json';
 import aTownOnTheMove from './a-town-on-the-move.json';
+import theBoxThatShrankTheWorld from './the-box-that-shrank-the-world.json';
 import theEmptyWall from './the-empty-wall.json';
 import theLastBusHome from './the-last-bus-home.json';
 import theMapOfQuietPlaces from './the-map-of-quiet-places.json';
@@ -26,4 +27,5 @@ export const TEXT_FILES: unknown[] = [
   theWindmillFromTheScrapyard,
   aTownOnTheMove,
   theEmptyWall,
+  theBoxThatShrankTheWorld,
 ];
