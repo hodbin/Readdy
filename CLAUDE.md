@@ -66,7 +66,7 @@ the owner to start the next.
   camera add and the automatic translation on the phone (2026-12-20). Added
   2026-12-21 at the owner's request: reading in pages, the place where the
   user stopped, a fast scroll handle, and the figures and tables of a PDF
-  (needs APK 1.7.0, not tried on the phone yet). See "Agreed designs for later milestones".
+  (tried on the phone; sharp figures need APK 1.8.0). See "Agreed designs for later milestones".
 - Added 2026-12-21: levels C1 and C2 (`prompts/write-text.md` version 2);
   the owner asked for five C1 and three C2 texts, each prepared whole by
   one Opus agent in a git worktree (`.claude/worktrees/`, skipped by every
@@ -136,6 +136,7 @@ src/review/      card types, ts-fsrs wrapper, session queue rules (pure TS)
 src/capture/     recognised page text into paragraphs and sentences (pure TS)
 src/import/      the user's own texts: plain text, EPUB, DOCX and PDF into paragraphs, estimate (pure TS)
 src/device/      thin wrappers around native modules: speech, haptics, reminders, page scan
+modules/         the app's own native modules (readdy-pdf: a part of a PDF page as a picture)
 src/backup/      backup file, Excel (.xlsx) and PDF page builders (pure TS); device.ts shares files
 src/i18n/        i18next setup and tr.json
 src/components/  shared UI, theme (palettes, ThemeProvider, useThemed)
@@ -341,19 +342,25 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`figureBlock`) to `pagesToBook`, which notes the paragraph it stands
   before. A drawing without a caption, a turned page and a table without
   any rule are not found.
-- `react-native-pdf-thumbnail` (MIT, no permission, Android's own
-  PdfRenderer) draws a page as a JPEG, used only in
-  `src/device/pageImages.ts`. When a PDF is saved, the pages that hold a
-  figure are drawn once (1800 px wide) into the app's folder
-  (`figures/<folder>/<page>.jpg`); the PDF itself is not kept. The text's row
-  holds the folder and the figures (`own_texts.figures`, `OwnFigures`). The
-  reader shows the part of the page picture inside a clipped box above the
-  paragraph it belongs to; a tap opens it large. If the pages cannot be
-  drawn the text is saved without figures. Deleting the text removes the
-  pictures. Needs APK 1.7.0; not an Expo module: check that it still builds
-  when the SDK is upgraded. Checked 2026-12-21 on the owner's IEEE paper
-  (11 figures and 3 tables found) and a LaTeX paper (8 of 9), in the browser
-  with pages drawn beforehand; drawing pages on the phone is not tried yet.
+- The pictures are drawn by the app's own small Android module
+  (`modules/readdy-pdf`, Kotlin, Android's PdfRenderer, found by Expo's
+  autolinking; added 2026-12-21, no package), used only in
+  `src/device/pageImages.ts`. It replaced `react-native-pdf-thumbnail`,
+  which drew a whole page at no more than its size in points (about 600 px
+  across): the owner found the figures blurred. When a PDF is saved, every
+  figure is drawn once as a picture of its own, 2400 px wide (at most six
+  million pixels), into the app's folder (`figures/<folder>/f<index>.jpg`,
+  `OwnFigures.cut`); the PDF itself is not kept. A text saved before APK
+  1.8.0 has pictures of whole pages (`<page>.jpg`), cut when shown, and
+  stays blurred until the PDF is brought in again. The reader shows the
+  picture above the paragraph it belongs to; a tap opens it to be pinched
+  larger. If the figures cannot be drawn the text is saved without them.
+  Deleting the text removes the pictures. Needs APK 1.8.0. The module is
+  Android only: iOS needs its own (PDFKit) when it comes. It cannot be
+  compiled in a Claude Code session (no Android SDK): the APK workflow is
+  its only build check. Figure detection was checked 2026-12-21 on the
+  owner's IEEE paper (11 figures and 3 tables found) and a LaTeX paper (8
+  of 9), in the browser with pages drawn beforehand.
 
 ### Look and feel
 
@@ -540,7 +547,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   builds never set it and show reviewed texts only.
 - `.github/workflows/android-apk.yml` builds a test APK and publishes it as the
   `apk-latest` pre-release. It runs only when native inputs change
-  (`package.json`, `package-lock.json`, `app.json`, `assets/`). It is signed
+  (`package.json`, `package-lock.json`, `app.json`, `assets/`, `modules/`). It is signed
   with the debug key: fine for the owner's phone, not for the store.
 - `.github/workflows/eas-update.yml` publishes the JavaScript bundle to the EAS
   Update `preview` channel on every push; the test APK fetches it at launch

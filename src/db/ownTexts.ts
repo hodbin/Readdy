@@ -25,6 +25,11 @@ export interface OwnTextSummary {
 export interface OwnFigures {
   folder: string;
   figures: TextFigure[];
+  /**
+   * True when every figure has a picture of its own (`f<index>.jpg`). Texts
+   * saved before APK 1.8.0 have pictures of whole pages, cut when shown.
+   */
+  cut?: boolean;
 }
 
 /** It never leaves the device: not in the backup file or any export. */

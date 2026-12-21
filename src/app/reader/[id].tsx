@@ -46,7 +46,7 @@ import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
 import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
-import { pageImageUri } from '@/device/pageImages';
+import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
 import type { TextFigure } from '@/import/book';
 import { getReadingPosition, setReadingPosition } from '@/db/readingPositions';
@@ -201,10 +201,12 @@ export default function ReaderScreen() {
           text: found ? toReadingText(found) : null,
           kinds: found?.kinds ?? null,
           figures: folder
-            ? (found.figures?.figures ?? []).map((figure) => ({
-                ...figure,
-                uri: pageImageUri(folder, figure.page),
-              }))
+            ? (found.figures?.figures ?? []).map((figure, index) =>
+                found.figures?.cut
+                  ? // A picture of its own: all of it is the figure.
+                    { ...figure, box: WHOLE_PICTURE, uri: figureImageUri(folder, index) }
+                  : { ...figure, uri: pageImageUri(folder, figure.page) },
+              )
             : [],
         });
       })
@@ -237,6 +239,7 @@ interface ReaderFigure extends TextFigure {
   uri: string;
 }
 const NO_FIGURES: ReaderFigure[] = [];
+const WHOLE_PICTURE: [number, number, number, number] = [0, 0, 1, 1];
 
 /** An opened figure fitted whole into the screen; from there it is pinched larger. */
 const zoomFit = (aspect: number, areaWidth: number, areaHeight: number) => {
@@ -2034,7 +2037,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             onLayout={(event) => setZoomAreaHeight(event.nativeEvent.layout.height)}
           >
             <ZoomView
-              key={`${zoomed.page}:${zoomed.box.join()}:${windowWidth}`}
+              key={`${zoomed.uri}:${zoomed.box.join()}:${windowWidth}`}
               width={zoomFit(zoomed.aspect, windowWidth, zoomAreaHeight).width}
               height={zoomFit(zoomed.aspect, windowWidth, zoomAreaHeight).height}
               areaWidth={windowWidth}

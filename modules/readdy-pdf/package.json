@@ -1,0 +1,7 @@
+{
+  "name": "readdy-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draws a part of a PDF page as a picture with Android's own PdfRenderer.",
+  "license": "MIT"
+}

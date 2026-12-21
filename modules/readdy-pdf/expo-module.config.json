@@ -1,0 +1,5 @@
+{
+  "name": "readdy-pdf",
+  "platforms": ["android"],
+  "android": { "modules": ["expo.modules.readdypdf.ReaddyPdfModule"] }
+}

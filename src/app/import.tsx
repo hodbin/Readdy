@@ -17,7 +17,7 @@ import { readAnnotatedText, type AnnotatedText } from '@/content/annotated';
 import { useDb } from '@/db/DbProvider';
 import { addOwnText, ownTextId, type OwnTextOrigin } from '@/db/ownTexts';
 import { discardImportCopy, pickImportFile } from '@/device/importFile';
-import { drawPages } from '@/device/pageImages';
+import { drawFigures } from '@/device/pageImages';
 import { pagesToBook, type Book } from '@/import/book';
 import { readDocx } from '@/import/docx';
 import { readEpub } from '@/import/epub';
@@ -169,21 +169,16 @@ export default function ImportScreen() {
           : 'paste';
     setBusy(true);
     try {
-      // The figures and tables of a PDF: their pages are drawn as pictures now.
+      // The figures and tables of a PDF are drawn as pictures now.
       const figures = (book?.kind === 'pdf' && book.epub.chapters[chapter]?.figures) || [];
       const kinds = book?.epub.chapters[chapter]?.kinds;
       const folder =
-        figures.length > 0 && pdfCopy.current
-          ? await drawPages(
-              pdfCopy.current,
-              figures.map((figure) => figure.page),
-            )
-          : null;
+        figures.length > 0 && pdfCopy.current ? await drawFigures(pdfCopy.current, figures) : null;
       const id = await addOwnText(db, {
         title: title.trim() || suggested,
         origin,
         paragraphs,
-        ...(folder ? { figures: { folder, figures } } : {}),
+        ...(folder ? { figures: { folder, figures, cut: true } } : {}),
         ...(book?.kind === 'pdf' && kinds ? { kinds } : {}),
         // The explanation of the title belongs to the title in the file.
         ...(annotated
