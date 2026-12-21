@@ -17,6 +17,7 @@ import theSummerTheyCouldNotStopDancing from './the-summer-they-could-not-stop-d
 import theWrongSuitcase from './the-wrong-suitcase.json';
 import theMapInTheHead from './the-map-in-the-head.json';
 import whyWeForgetNewWords from './why-we-forget-new-words.json';
+import theBridgeThatWalkedBack from './the-bridge-that-walked-back.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -36,4 +37,5 @@ export const TEXT_FILES: unknown[] = [
   theSmellOnTheirHands,
   theSummerTheyCouldNotStopDancing,
   theSmellThatMovedParliament,
+  theBridgeThatWalkedBack,
 ];
