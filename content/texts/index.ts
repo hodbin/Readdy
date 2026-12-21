@@ -19,6 +19,7 @@ import theWrongSuitcase from './the-wrong-suitcase.json';
 import theMapInTheHead from './the-map-in-the-head.json';
 import whyWeForgetNewWords from './why-we-forget-new-words.json';
 import theBridgeThatWalkedBack from './the-bridge-that-walked-back.json';
+import theYearTheSummerStayedAway from './the-year-the-summer-stayed-away.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -40,4 +41,5 @@ export const TEXT_FILES: unknown[] = [
   theSmellThatMovedParliament,
   theBridgeThatWalkedBack,
   theBoxThatShrankTheWorld,
+  theYearTheSummerStayedAway,
 ];
