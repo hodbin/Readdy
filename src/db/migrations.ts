@@ -170,6 +170,12 @@ export const MIGRATIONS: Migration[] = [
       );
     `,
   },
+  {
+    // The figures and tables of an own text: where each stands and which
+    // part of which page it shows (the pictures are files on the device).
+    version: 10,
+    sql: `ALTER TABLE own_texts ADD COLUMN figures TEXT;`,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

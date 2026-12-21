@@ -1,7 +1,7 @@
 import { strFromU8, strToU8, zlibSync } from 'fflate';
 
 import { pagesToBook } from '../book';
-import { parseToUnicode, readPdf, tidyPages, toLines } from '../pdf';
+import { figureBlock, parseFigureBlock, parseToUnicode, readPdf, tidyPages, toLines } from '../pdf';
 import { glyphToText, MAC_ROMAN, STANDARD, WIN_ANSI } from '../pdfEncodings';
 
 /** Bytes of a string that has one character per byte. */
@@ -187,6 +187,89 @@ describe('tidyPages over asides', () => {
       ['Fig. 2. A map.', 'and so on.'],
     ];
     expect(tidyPages(pages)).toEqual(pages);
+  });
+});
+
+describe('figures and tables', () => {
+  const read = (content: string) =>
+    readPdf(
+      pdf({
+        1: '<< /Type /Catalog /Pages 2 0 R >>',
+        2: '<< /Type /Pages /Kids [3 0 R] /Count 1 /MediaBox [0 0 600 800] >>',
+        3: page('4 0 R', '/F1 5 0 R'),
+        4: stream('', content),
+        5: HELVETICA,
+      }),
+    );
+
+  it('takes a drawing with its labels out of the text and puts it before its caption', () => {
+    const result = read(
+      [
+        'BT /F1 12 Tf 72 740 Td (The text before the figure runs here.) Tj ET',
+        // A frame with a line in it, and a label inside the frame.
+        '100 500 300 200 re S',
+        '120 520 m 380 680 l S',
+        'BT /F1 8 Tf 130 600 Td (speed) Tj ET',
+        'BT /F1 10 Tf 100 480 Td (Fig. 1. Speed over time.) Tj ET',
+        'BT /F1 12 Tf 72 420 Td (The text after the figure goes on.) Tj ET',
+      ].join('\n'),
+    );
+    if (!result.ok) throw new Error(result.problem);
+    const [before, figure, caption, after] = result.pages[0];
+    expect([before, caption, after]).toEqual([
+      'The text before the figure runs here.',
+      'Fig. 1. Speed over time.',
+      'The text after the figure goes on.',
+    ]);
+    const found = parseFigureBlock(figure);
+    expect(found?.page).toBe(0);
+    // The frame, a little wider: from 100 to 400 across, from 500 to 700 up a page of 600 by 800.
+    const [left, top, right, bottom] = found?.box ?? [];
+    expect(left).toBeCloseTo(97 / 600, 2);
+    expect(right).toBeCloseTo(403 / 600, 2);
+    expect(top).toBeCloseTo(97 / 800, 2);
+    expect(bottom).toBeCloseTo(303 / 800, 2);
+    expect(found?.aspect).toBeCloseTo(306 / 206, 1);
+  });
+
+  it('finds a table below its caption and leaves a drawing without a caption alone', () => {
+    const table = read(
+      [
+        'BT /F1 10 Tf 100 700 Td (TABLE I) Tj ET',
+        '100 690 m 400 690 l S',
+        'BT /F1 9 Tf 110 670 Td (Name) Tj 150 0 Td (Value) Tj ET',
+        'BT /F1 9 Tf 110 655 Td (first) Tj 150 0 Td (12) Tj ET',
+        '100 645 m 400 645 l S',
+        'BT /F1 12 Tf 72 560 Td (Text below the table.) Tj ET',
+      ].join('\n'),
+    );
+    if (!table.ok) throw new Error(table.problem);
+    expect(table.pages[0].map((block) => (parseFigureBlock(block) ? 'figure' : block))).toEqual([
+      'TABLE I',
+      'figure',
+      'Text below the table.',
+    ]);
+    const plain = read(
+      'BT /F1 12 Tf 72 700 Td (Fig. 3 shows a line under these words.) Tj ET\n72 690 m 300 690 l S',
+    );
+    expect(plain).toEqual({ ok: true, pages: [['Fig. 3 shows a line under these words.']] });
+  });
+
+  it('keeps a figure through the tidying of pages and counts the paragraphs before it', () => {
+    const figure = figureBlock({ page: 1, box: [0.1, 0.2, 0.9, 0.5], aspect: 2 });
+    expect(parseFigureBlock(figure)).toEqual({ page: 1, box: [0.1, 0.2, 0.9, 0.5], aspect: 2 });
+    expect(parseFigureBlock('Plain text.')).toBeNull();
+    const pages = tidyPages([['First page.'], ['A paragraph.', figure, 'Fig. 1. A caption.']]);
+    expect(pages[1]).toEqual(['A paragraph.', figure, 'Fig. 1. A caption.']);
+    const [chapter] = pagesToBook(pages).chapters;
+    expect(chapter.paragraphs).toEqual([
+      ['First page.'],
+      ['A paragraph.'],
+      ['Fig. 1.', 'A caption.'],
+    ]);
+    expect(chapter.figures).toEqual([
+      { paragraph: 2, page: 1, box: [0.1, 0.2, 0.9, 0.5], aspect: 2 },
+    ]);
   });
 });
 

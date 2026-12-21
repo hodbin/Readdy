@@ -9,6 +9,7 @@ import {
   parseOwnTextId,
   loadOwnExplanations,
   toReadingText,
+  type OwnFigures,
 } from '../ownTexts';
 import { buildAnnotatedText, readAnnotatedText } from '@/content/annotated';
 import { explainEntry } from '@/content/meaning';
@@ -42,6 +43,7 @@ describe('own texts', () => {
       explained: false,
       paragraphs: PARAGRAPHS,
       explanations: null,
+      figures: null,
     });
     expect(await getOwnText(db, id + 1)).toBeNull();
   });
@@ -172,5 +174,23 @@ up | function | (gave up: bıraktı)
     expect(explainEntry(saved)).toMatchObject({ headword: 'give up', meaning: 'bırakmak' });
     await deleteOwnText(db, id);
     expect(explainEntry(saved)).toBeNull();
+  });
+
+  it('keeps the figures of a text and names their folder when the text is deleted', async () => {
+    const figures = {
+      folder: 'f1',
+      figures: [{ paragraph: 1, page: 2, box: [0.1, 0.2, 0.9, 0.5], aspect: 2 }],
+    } satisfies OwnFigures;
+    const id = await addOwnText(db, {
+      title: 'Paper',
+      origin: 'pdf',
+      paragraphs: [['One.'], ['Two.']],
+      figures,
+    });
+    expect((await getOwnText(db, id))?.figures).toEqual(figures);
+    expect(await deleteOwnText(db, id)).toBe('f1');
+    const plain = await addOwnText(db, { title: 'Plain', origin: 'paste', paragraphs: [['One.']] });
+    expect((await getOwnText(db, plain))?.figures).toBeNull();
+    expect(await deleteOwnText(db, plain)).toBeNull();
   });
 });

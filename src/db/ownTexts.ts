@@ -3,6 +3,7 @@ import { explained, type OwnExplanations } from '@/content/annotated';
 import { EXPLANATION_LANGUAGE } from '@/content';
 import { forgetOwnText, registerOwnText } from '@/content/meaning';
 import type { ReadingText } from '@/content/types';
+import type { TextFigure } from '@/import/book';
 import { countWords } from '@/import/plainText';
 
 import type { DbDriver } from './driver';
@@ -20,10 +21,17 @@ export interface OwnTextSummary {
   explained: boolean;
 }
 
+/** The figures and tables of an own text and the folder its page pictures are in. */
+export interface OwnFigures {
+  folder: string;
+  figures: TextFigure[];
+}
+
 /** It never leaves the device: not in the backup file or any export. */
 export interface OwnText extends OwnTextSummary {
   paragraphs: PageText;
   explanations: OwnExplanations | null;
+  figures: OwnFigures | null;
 }
 
 interface Row {
@@ -48,13 +56,14 @@ function fromRow(row: Row): OwnTextSummary {
   };
 }
 
-type FullRow = Row & { content: string; explanations: string | null };
+type FullRow = Row & { content: string; explanations: string | null; figures: string | null };
 
 function fromFullRow(row: FullRow): OwnText {
   return {
     ...fromRow(row),
     paragraphs: JSON.parse(row.content) as PageText,
     explanations: row.explanations ? (JSON.parse(row.explanations) as OwnExplanations) : null,
+    figures: row.figures ? (JSON.parse(row.figures) as OwnFigures) : null,
   };
 }
 
@@ -94,6 +103,7 @@ export async function addOwnText(
     origin: OwnTextOrigin;
     paragraphs: PageText;
     explanations?: OwnExplanations;
+    figures?: OwnFigures;
   },
   now: number = Date.now(),
 ): Promise<number> {
@@ -101,8 +111,8 @@ export async function addOwnText(
   if (!title) throw new Error('An own text needs a title');
   if (input.paragraphs.length === 0) throw new Error('An own text needs at least one sentence');
   const result = await db.run(
-    `INSERT INTO own_texts (title, origin, content, word_count, created_at, explanations)
-     VALUES (?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO own_texts (title, origin, content, word_count, created_at, explanations, figures)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [
       title,
       input.origin,
@@ -110,6 +120,7 @@ export async function addOwnText(
       countWords(input.paragraphs),
       now,
       input.explanations ? JSON.stringify(input.explanations) : null,
+      input.figures && input.figures.figures.length > 0 ? JSON.stringify(input.figures) : null,
     ],
   );
   return result.lastInsertRowId;
@@ -125,7 +136,7 @@ export async function listOwnTexts(db: DbDriver): Promise<OwnTextSummary[]> {
 
 export async function getOwnText(db: DbDriver, id: number): Promise<OwnText | null> {
   const row = await db.getFirst<FullRow>(
-    `SELECT ${SUMMARY}, content, explanations FROM own_texts WHERE id = ?`,
+    `SELECT ${SUMMARY}, content, explanations, figures FROM own_texts WHERE id = ?`,
     [id],
   );
   return row ? fromFullRow(row) : null;
@@ -138,7 +149,7 @@ export async function getOwnText(db: DbDriver, id: number): Promise<OwnText | nu
  */
 export async function loadOwnExplanations(db: DbDriver): Promise<void> {
   const rows = await db.getAll<FullRow>(
-    `SELECT ${SUMMARY}, content, explanations FROM own_texts
+    `SELECT ${SUMMARY}, content, explanations, figures FROM own_texts
      WHERE explanations IS NOT NULL
        AND ('${OWN_PREFIX}' || id) IN (SELECT source_text_id FROM saved_words)`,
   );
@@ -150,13 +161,19 @@ export async function loadOwnExplanations(db: DbDriver): Promise<void> {
 
 /**
  * Deletes the text and its "read" mark; the words saved from it stay, but
- * lose the explanations that came with the text.
+ * lose the explanations that came with the text. Returns the folder of its
+ * page pictures, if it had any, for the caller to remove.
  */
-export async function deleteOwnText(db: DbDriver, id: number): Promise<void> {
+export async function deleteOwnText(db: DbDriver, id: number): Promise<string | null> {
+  const row = await db.getFirst<{ figures: string | null }>(
+    'SELECT figures FROM own_texts WHERE id = ?',
+    [id],
+  );
   await db.transaction(async () => {
     await db.run('DELETE FROM own_texts WHERE id = ?', [id]);
     await db.run('DELETE FROM text_progress WHERE text_id = ?', [ownTextId(id)]);
     await db.run('DELETE FROM reading_positions WHERE text_id = ?', [ownTextId(id)]);
   });
   forgetOwnText(ownTextId(id));
+  return row?.figures ? (JSON.parse(row.figures) as OwnFigures).folder : null;
 }

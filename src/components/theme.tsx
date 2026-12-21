@@ -31,6 +31,8 @@ const light = {
   onPrimary: '#F8F4EA',
   /** The word being selected in the reader; pressed states. */
   selected: '#D9D2C2',
+  /** Behind a part of a printed page (a figure of a PDF): white in both themes. */
+  printed: '#FFFFFF',
   selectedCard: '#EFEADD',
   /** Highlight behind a saved word, and its text colour in the reader. */
   saved: '#EFE1B0',
@@ -57,6 +59,7 @@ const dark: Palette = {
   primary: '#D9D5CB',
   onPrimary: '#131312',
   selected: '#45423A',
+  printed: '#FFFFFF',
   selectedCard: '#24231F',
   saved: '#4F431C',
   savedText: '#E2C77E',

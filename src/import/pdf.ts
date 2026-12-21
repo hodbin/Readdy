@@ -21,6 +21,46 @@ export type PdfProblem = 'encrypted' | 'noText' | 'invalid';
 /** Per page, its paragraphs; the lines of a paragraph are separated by "\n". */
 export type PdfResult = { ok: true; pages: string[][] } | { ok: false; problem: PdfProblem };
 
+/** A rectangle on a page, in the page's own units; y grows upwards. */
+export interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/**
+ * A figure or a table of a page: the part of the page to show as a picture.
+ * It travels among the page's blocks as one block of its own (`figureBlock`).
+ */
+export interface PdfFigure {
+  /** The page, counted from 0. */
+  page: number;
+  /** Left, top, right and bottom as shares of the page as it is drawn. */
+  box: [number, number, number, number];
+  /** Width over height. */
+  aspect: number;
+}
+
+const FIGURE_MARK = '\u0001';
+
+export const figureBlock = (figure: PdfFigure): string =>
+  FIGURE_MARK + JSON.stringify([figure.page, ...figure.box, figure.aspect]);
+
+/** The figure a block stands for; null for a block of text. */
+export function parseFigureBlock(block: string): PdfFigure | null {
+  if (!block.startsWith(FIGURE_MARK)) return null;
+  try {
+    const values: unknown = JSON.parse(block.slice(1));
+    if (!Array.isArray(values) || values.length !== 6) return null;
+    if (!values.every((value) => typeof value === 'number' && Number.isFinite(value))) return null;
+    const [page, left, top, right, bottom, aspect] = values as number[];
+    return { page, box: [left, top, right, bottom], aspect };
+  } catch {
+    return null;
+  }
+}
+
 // ---------------------------------------------------------------- objects
 
 class Name {
@@ -595,6 +635,7 @@ function runsOf(
   counts: Counts,
   depth: number,
   runs: Run[],
+  marks: Box[],
 ): void {
   const fontDicts = resources ? file.dict(resources.get('Font')) : null;
   const xObjects = resources ? file.dict(resources.get('XObject')) : null;
@@ -638,11 +679,48 @@ function runsOf(
         size: Math.abs(size * Math.hypot(whole[2], whole[3])),
       });
     }
+    if (!upright && text.trim() && marks.length < 200_000) {
+      // Turned text is not read, but it is part of a drawing (the labels of an axis).
+      const endX = whole[4] + advance * whole[0];
+      const endY = whole[5] + advance * whole[1];
+      const high = Math.abs(size * Math.hypot(whole[2], whole[3])) * 0.5;
+      marks.push({
+        x0: Math.min(whole[4], endX) - high,
+        y0: Math.min(whole[5], endY) - high,
+        x1: Math.max(whole[4], endX) + high,
+        y1: Math.max(whole[5], endY) + high,
+      });
+    }
     tm = multiply([1, 0, 0, 1, advance, 0], tm);
   };
   const newLine = (tx: number, ty: number) => {
     lineStart = multiply([1, 0, 0, 1, tx, ty], lineStart);
     tm = lineStart;
+  };
+
+  // What is drawn besides text: the box around each painted path and picture.
+  let path: Box | null = null;
+  const point = (x: number, y: number) => {
+    const px = x * ctm[0] + y * ctm[2] + ctm[4];
+    const py = x * ctm[1] + y * ctm[3] + ctm[5];
+    if (!path) path = { x0: px, y0: py, x1: px, y1: py };
+    else {
+      path.x0 = Math.min(path.x0, px);
+      path.y0 = Math.min(path.y0, py);
+      path.x1 = Math.max(path.x1, px);
+      path.y1 = Math.max(path.y1, py);
+    }
+  };
+  const paint = () => {
+    if (path && marks.length < 200_000) marks.push(path);
+    path = null;
+  };
+  const picture = () => {
+    point(0, 0);
+    point(1, 0);
+    point(0, 1);
+    point(1, 1);
+    paint();
   };
 
   const lexer = new Lexer(content);
@@ -667,6 +745,38 @@ function runsOf(
         break;
       case 'cm':
         ctm = multiply([num(0), num(1), num(2), num(3), num(4), num(5)], ctm);
+        break;
+      case 'm':
+      case 'l':
+        point(num(0), num(1));
+        break;
+      case 'c':
+        point(num(0), num(1));
+        point(num(2), num(3));
+        point(num(4), num(5));
+        break;
+      case 'v':
+      case 'y':
+        point(num(0), num(1));
+        point(num(2), num(3));
+        break;
+      case 're':
+        point(num(0), num(1));
+        point(num(0) + num(2), num(1) + num(3));
+        break;
+      case 'S':
+      case 's':
+      case 'f':
+      case 'F':
+      case 'f*':
+      case 'B':
+      case 'B*':
+      case 'b':
+      case 'b*':
+        paint();
+        break;
+      case 'n':
+        path = null;
         break;
       case 'BT':
         tm = IDENTITY;
@@ -738,7 +848,10 @@ function runsOf(
           const matrix = file.array(form.dict.get('Matrix')).map((value) => file.number(value));
           const placed = matrix.length === 6 ? multiply(matrix as Matrix, ctm) : ctm;
           const own = file.dict(form.dict.get('Resources')) ?? resources;
-          runsOf(file, file.text(form), own, placed, fonts, counts, depth + 1, runs);
+          runsOf(file, file.text(form), own, placed, fonts, counts, depth + 1, runs, marks);
+        } else if (form instanceof Stream && file.name(form.dict.get('Subtype')) === 'Image') {
+          path = null;
+          picture();
         }
         break;
       }
@@ -746,6 +859,8 @@ function runsOf(
         // A picture written into the content: step over its bytes.
         const end = /[\s]EI(?=[\s]|$)/.exec(content.slice(lexer.i));
         lexer.i = end ? lexer.i + end.index + end[0].length : content.length;
+        path = null;
+        picture();
         break;
       }
       default:
@@ -842,6 +957,10 @@ const median = (values: number[]): number => {
 
 /** Groups the lines of a page into paragraphs; lines stay apart with "\n". */
 export function toParagraphBlocks(lines: Line[]): string[] {
+  return groupLines(lines).map((block) => block.map((line) => line.text).join('\n'));
+}
+
+function groupLines(lines: Line[]): Line[][] {
   if (lines.length === 0) return [];
   const steps: number[] = [];
   for (let k = 1; k < lines.length; k++) {
@@ -854,7 +973,7 @@ export function toParagraphBlocks(lines: Line[]): string[] {
     median(steps.map((step) => (down ? step : -step)).filter((step) => step > 0)) ||
     1.2 * lines[0].size;
 
-  const blocks: string[][] = [[lines[0].text]];
+  const blocks: Line[][] = [[lines[0]]];
   for (let k = 1; k < lines.length; k++) {
     const before = lines[k - 1];
     const line = lines[k];
@@ -866,10 +985,225 @@ export function toParagraphBlocks(lines: Line[]): string[] {
     // The second line of a numbered or bulleted item starts further in: not a new paragraph.
     const listItem = /^(\(?\d{1,3}[.)]|[•◦▪–-])\s/.test(before.text);
     const indented = line.x > before.x + 0.9 * line.size && step > 0 && !listItem;
-    if (otherSize || farApart || jumpedBack || indented) blocks.push([line.text]);
-    else blocks[blocks.length - 1].push(line.text);
+    if (otherSize || farApart || jumpedBack || indented) blocks.push([line]);
+    else blocks[blocks.length - 1].push(line);
   }
-  return blocks.map((block) => block.join('\n'));
+  return blocks;
+}
+
+// ---------------------------------------------------------------- figures and tables
+
+/** "Fig. 3.", "Figure 3:", "TABLE II" on a line of its own: the start of a caption, not of a sentence. */
+const CAPTION =
+  /^(Fig(?:ure|\.)?|FIG(?:URE|\.)?|Table|TABLE)\s?(?:\d+(?:[-.–]\d+)*|[IVXLC]+)(?:\s?[.:]|$)/;
+
+/** How far from its caption a figure may start. */
+const CAPTION_REACH = 60;
+/** Drawn things this close together are one figure. */
+const DRAWN_GAP = 14;
+/** A label this close to a figure is part of it. */
+const LABEL_GAP = 8;
+/** A block of at least this many characters is running text, never a label. */
+const RUNNING_TEXT = 200;
+
+const boxOfLine = (line: Line): Box => ({
+  x0: line.x,
+  y0: line.y - 0.25 * line.size,
+  x1: line.endX,
+  y1: line.y + 0.8 * line.size,
+});
+const around = (boxes: Box[]): Box => ({
+  x0: Math.min(...boxes.map((box) => box.x0)),
+  y0: Math.min(...boxes.map((box) => box.y0)),
+  x1: Math.max(...boxes.map((box) => box.x1)),
+  y1: Math.max(...boxes.map((box) => box.y1)),
+});
+/** The distance between two boxes; 0 when they touch or overlap. */
+const gapBetween = (a: Box, b: Box): number =>
+  Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
+const overlapsAcross = (a: Box, b: Box): boolean => a.x0 < b.x1 && b.x0 < a.x1;
+
+export interface FigureRegion {
+  box: Box;
+  /** First line of the caption it belongs to. */
+  caption: Line;
+  /** The figure stands above its caption (a table usually below). */
+  above: boolean;
+}
+
+/**
+ * Finds the figures and tables of a page (y grows upwards): for every caption
+ * the things drawn next to it, with the labels that belong to them. Running
+ * text is never taken in, and a figure stays within the column of its caption.
+ */
+export function findFigures(lines: Line[], marks: Box[], page: Box): FigureRegion[] {
+  const pageArea = (page.x1 - page.x0) * (page.y1 - page.y0);
+  const drawn = marks.filter(
+    (mark) =>
+      (mark.x1 - mark.x0) * (mark.y1 - mark.y0) < 0.6 * pageArea &&
+      mark.x1 > page.x0 &&
+      mark.x0 < page.x1 &&
+      mark.y1 > page.y0 &&
+      mark.y0 < page.y1,
+  );
+  if (drawn.length === 0) return [];
+  const blocks = groupLines(lines).map((block) => ({
+    lines: block,
+    box: around(block.map(boxOfLine)),
+    caption: CAPTION.test(block[0].text),
+    running: block.reduce((sum, line) => sum + line.text.length, 0) >= RUNNING_TEXT,
+  }));
+  const captions = blocks.filter((block) => block.caption);
+  if (captions.length === 0) return [];
+  const blockOf = new Map<Line, (typeof blocks)[number]>();
+  for (const block of blocks) for (const line of block.lines) blockOf.set(line, block);
+  const running = lines.filter((line) => blockOf.get(line)?.running && !blockOf.get(line)?.caption);
+
+  const regions: FigureRegion[] = [];
+  for (const caption of captions) {
+    const centre = (caption.box.x0 + caption.box.x1) / 2;
+    // The column the caption stands in: the running text above and below it.
+    const column = running.filter((line) => line.x < centre && line.endX > centre);
+    const left = column.length ? Math.min(...column.map((line) => line.x)) - 4 : -Infinity;
+    const right = column.length ? Math.max(...column.map((line) => line.endX)) + 4 : Infinity;
+    const inColumn = (box: Box) => box.x0 >= left && box.x1 <= right;
+
+    const grow = (above: boolean): Box | null => {
+      const beyond = (box: Box) =>
+        above ? box.y0 >= caption.box.y1 - 2 : box.y1 <= caption.box.y0 + 2;
+      const distance = (box: Box) => (above ? box.y0 - caption.box.y1 : caption.box.y0 - box.y1);
+      const candidates = drawn.filter(
+        (mark) => beyond(mark) && inColumn(mark) && overlapsAcross(mark, caption.box),
+      );
+      let seed: Box | null = null;
+      for (const mark of candidates) {
+        if (distance(mark) < CAPTION_REACH && (!seed || distance(mark) < distance(seed))) {
+          seed = mark;
+        }
+      }
+      if (!seed) return null;
+      const reach = distance(seed);
+      // Text or another caption between the two: the drawing belongs elsewhere.
+      const blocked = blocks.some(
+        (block) =>
+          block !== caption &&
+          (block.running || block.caption) &&
+          beyond(block.box) &&
+          distance(block.box) < reach &&
+          overlapsAcross(block.box, caption.box),
+      );
+      if (blocked) return null;
+      let box: Box = { ...seed };
+      const open = new Set(drawn.filter((mark) => beyond(mark) && inColumn(mark)));
+      const labels = new Set(
+        lines.filter((line) => {
+          const block = blockOf.get(line);
+          return block !== caption && beyond(boxOfLine(line)) && inColumn(boxOfLine(line));
+        }),
+      );
+      for (let changed = true; changed;) {
+        changed = false;
+        for (const mark of open) {
+          // A table often has only rules across, far apart: the next rule of the
+          // same width belongs to it when no running text stands between.
+          const current = box;
+          const rule =
+            mark.y1 - mark.y0 < 2 &&
+            Math.abs(mark.x0 - current.x0) < 6 &&
+            Math.abs(mark.x1 - current.x1) < 6 &&
+            !blocks.some(
+              (block) =>
+                (block.running || block.caption) &&
+                overlapsAcross(block.box, mark) &&
+                block.box.y0 < Math.max(mark.y1, current.y1) &&
+                block.box.y1 > Math.min(mark.y0, current.y0),
+            );
+          if (rule || gapBetween(mark, box) < DRAWN_GAP) {
+            box = around([box, mark]);
+            open.delete(mark);
+            changed = true;
+          }
+        }
+        for (const line of labels) {
+          const block = blockOf.get(line);
+          const lineBox = boxOfLine(line);
+          const inside =
+            (lineBox.x0 + lineBox.x1) / 2 > box.x0 &&
+            (lineBox.x0 + lineBox.x1) / 2 < box.x1 &&
+            (lineBox.y0 + lineBox.y1) / 2 > box.y0 &&
+            (lineBox.y0 + lineBox.y1) / 2 < box.y1;
+          const label = !block?.running && !block?.caption && gapBetween(lineBox, box) < LABEL_GAP;
+          if (inside || label) {
+            box = around([box, lineBox]);
+            labels.delete(line);
+            changed = true;
+          }
+        }
+      }
+      return box;
+    };
+
+    const table = /^t/i.test(caption.lines[0].text);
+    let above = !table;
+    let box = grow(above);
+    if (!box) {
+      above = !above;
+      box = grow(above);
+    }
+    if (!box) continue;
+    const padded: Box = {
+      x0: Math.max(page.x0, box.x0 - 3),
+      y0: Math.max(page.y0, above ? Math.max(box.y0 - 3, caption.box.y1) : box.y0 - 3),
+      x1: Math.min(page.x1, box.x1 + 3),
+      y1: Math.min(page.y1, above ? box.y1 + 3 : Math.min(box.y1 + 3, caption.box.y0)),
+    };
+    if (padded.x1 - padded.x0 < 40 || padded.y1 - padded.y0 < 20) continue;
+    const taken = regions.some(
+      (other) =>
+        overlapsAcross(other.box, padded) && other.box.y0 < padded.y1 && padded.y0 < other.box.y1,
+    );
+    if (!taken) regions.push({ box: padded, caption: caption.lines[0], above });
+  }
+  return regions;
+}
+
+/**
+ * The blocks of a page with its figures and tables: what stands inside one is
+ * left out of the text, and the figure takes its place beside its caption.
+ */
+export function pageBlocks(lines: Line[], marks: Box[], page: Box, pageIndex: number): string[] {
+  const regions = findFigures(lines, marks, page);
+  if (regions.length === 0) return toParagraphBlocks(lines);
+  const inside = (line: Line, box: Box) => {
+    const x = (line.x + line.endX) / 2;
+    const y = line.y + 0.3 * line.size;
+    return x > box.x0 && x < box.x1 && y > box.y0 && y < box.y1;
+  };
+  const kept = lines.filter((line) => !regions.some((region) => inside(line, region.box)));
+  const width = page.x1 - page.x0;
+  const height = page.y1 - page.y0;
+  const blocks: string[] = [];
+  for (const block of groupLines(kept)) {
+    const text = block.map((line) => line.text).join('\n');
+    const own = regions
+      .filter((region) => region.caption === block[0])
+      .map((region) =>
+        figureBlock({
+          page: pageIndex,
+          box: [
+            (region.box.x0 - page.x0) / width,
+            (page.y1 - region.box.y1) / height,
+            (region.box.x1 - page.x0) / width,
+            (page.y1 - region.box.y0) / height,
+          ],
+          aspect: (region.box.x1 - region.box.x0) / (region.box.y1 - region.box.y0),
+        }),
+      );
+    const above = regions.some((region) => region.caption === block[0] && region.above);
+    if (above) blocks.push(...own, text);
+    else blocks.push(text, ...own);
+  }
+  return blocks;
 }
 
 /** A block that repeats on the pages is dropped when it is shorter than this (a licence line is long). */
@@ -886,7 +1220,8 @@ const digitless = (text: string) => text.replace(/\d+/g, '#').toLowerCase();
 export function tidyPages(pages: string[][]): string[][] {
   const seen = new Map<string, number>();
   for (const page of pages) {
-    for (const key of new Set(page.filter((block) => block.length < REPEAT).map(digitless))) {
+    const texts = page.filter((block) => !block.startsWith(FIGURE_MARK) && block.length < REPEAT);
+    for (const key of new Set(texts.map(digitless))) {
       seen.set(key, (seen.get(key) ?? 0) + 1);
     }
   }
@@ -894,8 +1229,9 @@ export function tidyPages(pages: string[][]): string[][] {
   const kept = pages.map((page) =>
     page.filter(
       (block) =>
-        !/^[^\p{L}]*$/u.test(block) &&
-        !(block.length < REPEAT && (seen.get(digitless(block)) ?? 0) >= often),
+        block.startsWith(FIGURE_MARK) ||
+        (!/^[^\p{L}]*$/u.test(block) &&
+          !(block.length < REPEAT && (seen.get(digitless(block)) ?? 0) >= often)),
     ),
   );
   for (let p = 1; p < kept.length; p++) {
@@ -925,27 +1261,53 @@ export function tidyPages(pages: string[][]): string[][] {
 
 // ---------------------------------------------------------------- the whole file
 
-function pagesOf(file: PdfFile): { content: string; resources: Dict | null }[] {
+interface Page {
+  content: string;
+  resources: Dict | null;
+  /** The part of the page that is drawn; null when the page is turned or gives none. */
+  box: Box | null;
+}
+
+function pagesOf(file: PdfFile): Page[] {
   const trailerRoot = file.trailers.map((trailer) => file.dict(trailer.get('Root'))).find(Boolean);
   const root = trailerRoot ?? file.findType('Catalog');
-  const pages: { content: string; resources: Dict | null }[] = [];
+  const pages: Page[] = [];
   const visited = new Set<Dict>();
-  const walk = (node: Dict | null, inherited: Dict | null) => {
+  type Inherited = { resources: Dict | null; media: Obj | undefined; turned: boolean };
+  const walk = (node: Dict | null, inherited: Inherited) => {
     if (!node || visited.has(node) || pages.length > 5000) return;
     visited.add(node);
-    const resources = file.dict(node.get('Resources')) ?? inherited;
+    const resources = file.dict(node.get('Resources')) ?? inherited.resources;
+    const media = node.get('MediaBox') ?? inherited.media;
+    const turned = node.has('Rotate')
+      ? file.number(node.get('Rotate')) % 360 !== 0
+      : inherited.turned;
     const kids = node.get('Kids');
     if (kids !== undefined) {
-      for (const kid of file.array(kids)) walk(file.dict(kid), resources);
+      for (const kid of file.array(kids)) walk(file.dict(kid), { resources, media, turned });
       return;
     }
+    const corners = file.array(node.get('CropBox') ?? media).map((value) => file.number(value));
+    const box: Box | null =
+      !turned && corners.length === 4
+        ? {
+            x0: Math.min(corners[0], corners[2]),
+            y0: Math.min(corners[1], corners[3]),
+            x1: Math.max(corners[0], corners[2]),
+            y1: Math.max(corners[1], corners[3]),
+          }
+        : null;
     const content = file
       .array(node.get('Contents'))
       .map((part) => file.text(part))
       .join('\n');
-    pages.push({ content, resources });
+    pages.push({ content, resources, box: box && box.x1 > box.x0 && box.y1 > box.y0 ? box : null });
   };
-  walk(root ? file.dict(root.get('Pages')) : null, null);
+  walk(root ? file.dict(root.get('Pages')) : null, {
+    resources: null,
+    media: undefined,
+    turned: false,
+  });
   return pages;
 }
 
@@ -962,14 +1324,17 @@ export function readPdf(bytes: Uint8Array): PdfResult {
     if (pages.length === 0) return invalid;
     const fonts = new Map<Dict, Font>();
     const counts: Counts = { shown: 0, unknown: 0 };
-    const blocks = pages.map((page) => {
+    const blocks = pages.map((page, index) => {
       const runs: Run[] = [];
-      runsOf(file, page.content, page.resources, IDENTITY, fonts, counts, 0, runs);
-      return toParagraphBlocks(toLines(runs));
+      const marks: Box[] = [];
+      runsOf(file, page.content, page.resources, IDENTITY, fonts, counts, 0, runs, marks);
+      const lines = toLines(runs);
+      return page.box ? pageBlocks(lines, marks, page.box, index) : toParagraphBlocks(lines);
     });
     const tidy = tidyPages(blocks);
     const letters = tidy
       .flat()
+      .filter((block) => !block.startsWith(FIGURE_MARK))
       .join('')
       .replace(/[^\p{L}]/gu, '').length;
     // Nothing to read, or most glyphs could not be named.
