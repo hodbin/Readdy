@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
@@ -16,7 +16,8 @@ import { EXPLANATION_LANGUAGE } from '@/content';
 import { readAnnotatedText, type AnnotatedText } from '@/content/annotated';
 import { useDb } from '@/db/DbProvider';
 import { addOwnText, ownTextId, type OwnTextOrigin } from '@/db/ownTexts';
-import { pickImportFile } from '@/device/importFile';
+import { discardImportCopy, pickImportFile } from '@/device/importFile';
+import { drawPages } from '@/device/pageImages';
 import { pagesToBook, type Book } from '@/import/book';
 import { readDocx } from '@/import/docx';
 import { readEpub } from '@/import/epub';
@@ -62,6 +63,13 @@ export default function ImportScreen() {
   /** A text that came with its explanations; shown and saved as it is. */
   const [annotated, setAnnotated] = useState<{ name: string; text: AnnotatedText } | null>(null);
   const [book, setBook] = useState<{ name: string; kind: BookKind; epub: Book } | null>(null);
+  /** The copy of the picked PDF, kept until its pages have been drawn for the figures. */
+  const pdfCopy = useRef<string | null>(null);
+  const dropPdfCopy = () => {
+    if (pdfCopy.current) discardImportCopy(pdfCopy.current);
+    pdfCopy.current = null;
+  };
+  useEffect(() => dropPdfCopy, []);
   const [chapter, setChapter] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -107,6 +115,8 @@ export default function ImportScreen() {
     try {
       const picked = await pickImportFile();
       if (!picked) return;
+      dropPdfCopy();
+      if (picked.kind === 'pdf') pdfCopy.current = picked.uri;
       if (picked.kind === 'unsupported') return setError(t('import.errorUnsupported'));
       if (picked.kind === 'annotated') {
         const result = readAnnotatedText(picked.text, EXPLANATION_LANGUAGE);
@@ -133,7 +143,10 @@ export default function ImportScreen() {
       // Let the "busy" state reach the screen before a long file is read.
       await new Promise((resolve) => setTimeout(resolve, 30));
       const result = readBook(picked.kind, picked.bytes);
-      if ('error' in result) return setError(t(result.error));
+      if ('error' in result) {
+        dropPdfCopy();
+        return setError(t(result.error));
+      }
       setFile(null);
       setChapter(0);
       setBook({ name: picked.name, kind: picked.kind, epub: result.book });
@@ -156,10 +169,20 @@ export default function ImportScreen() {
           : 'paste';
     setBusy(true);
     try {
+      // The figures and tables of a PDF: their pages are drawn as pictures now.
+      const figures = (book?.kind === 'pdf' && book.epub.chapters[chapter]?.figures) || [];
+      const folder =
+        figures.length > 0 && pdfCopy.current
+          ? await drawPages(
+              pdfCopy.current,
+              figures.map((figure) => figure.page),
+            )
+          : null;
       const id = await addOwnText(db, {
         title: title.trim() || suggested,
         origin,
         paragraphs,
+        ...(folder ? { figures: { folder, figures } } : {}),
         // The explanation of the title belongs to the title in the file.
         ...(annotated
           ? { title: annotated.text.title, explanations: annotated.text.explanations }
@@ -193,6 +216,7 @@ export default function ImportScreen() {
                 setBook(null);
                 setAnnotated(null);
                 setError(null);
+                dropPdfCopy();
               }}
             >
               <Text style={styles.link}>{t('import.removeFile')}</Text>

@@ -62,8 +62,11 @@ the owner to start the next.
   each needs the owner's decision first: the proxy server and paid API
   account (options and costs shown to the owner 2026-12-19, no choice made
   yet), the analysis itself (through a provider interface, labelled
-  automatic), the price and credits. Not tried on the phone yet: picking
-  files. See "Agreed designs for later milestones".
+  automatic), the price and credits. The owner tried picking files, the
+  camera add and the automatic translation on the phone (2026-12-20). Added
+  2026-12-21 at the owner's request: reading in pages, the place where the
+  user stopped, a fast scroll handle, and the figures and tables of a PDF
+  (needs APK 1.7.0, not tried on the phone yet). See "Agreed designs for later milestones".
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
@@ -246,7 +249,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   the language model (about 30 MB) is fetched on first use. The capture screen
   shows it on request, labelled as automatic, and the user may take it as
   their note; it is never saved by itself and does not replace the prepared
-  explanations. Needs APK 1.6.0. Not an Expo module: check that it still
+  explanations. Needed APK 1.6.0. Not an Expo module: check that it still
   builds when the SDK is upgraded.
 
 ### The user's own texts
@@ -302,7 +305,32 @@ docs/checklists/ step-by-step lists for first-time tasks
   and a paragraph is joined over a page break past a footnote or a caption.
   A long PDF is offered in parts of whole pages
   (`pagesToBook` in `src/import/book.ts`). Not handled: right-to-left text,
-  LZW-compressed streams, tables as tables.
+  LZW-compressed streams.
+- Figures and tables of a PDF are shown as pictures (asked by the owner
+  2026-12-21, who approved the package). `findFigures` in `src/import/pdf.ts`
+  looks, for every caption ("Fig. 3.", "Figure 3:", "TABLE II", "Table 1-2."
+  at the start of a block), for what is drawn next to it: painted paths,
+  pictures and turned text, grown together when close, with the labels
+  beside them; running text is never taken in, a figure stays in the column
+  of its caption, and the rules of a table without side lines are joined.
+  The text inside such a region is left out of the reading text; the caption
+  stays as a paragraph. The region travels as a block of its own
+  (`figureBlock`) to `pagesToBook`, which notes the paragraph it stands
+  before. A drawing without a caption, a turned page and a table without
+  any rule are not found.
+- `react-native-pdf-thumbnail` (MIT, no permission, Android's own
+  PdfRenderer) draws a page as a JPEG, used only in
+  `src/device/pageImages.ts`. When a PDF is saved, the pages that hold a
+  figure are drawn once (1800 px wide) into the app's folder
+  (`figures/<folder>/<page>.jpg`); the PDF itself is not kept. The text's row
+  holds the folder and the figures (`own_texts.figures`, `OwnFigures`). The
+  reader shows the part of the page picture inside a clipped box above the
+  paragraph it belongs to; a tap opens it large. If the pages cannot be
+  drawn the text is saved without figures. Deleting the text removes the
+  pictures. Needs APK 1.7.0; not an Expo module: check that it still builds
+  when the SDK is upgraded. Checked 2026-12-21 on the owner's IEEE paper
+  (11 figures and 3 tables found) and a LaTeX paper (8 of 9), in the browser
+  with pages drawn beforehand; drawing pages on the phone is not tried yet.
 
 ### Look and feel
 
@@ -351,6 +379,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   page's start with scrolling off, and two paper-coloured masks hide the
   lines of the neighbouring pages. The place is an anchor (block and first
   chunk of the top line), so it survives a rotation and a font size change.
+  A figure above a paragraph counts as a line of its own height, numbered
+  below zero, and is never cut by a page. A page turn slides the page out
+  to its side and the next one in from the other (the whole scroll view is
+  moved, native driver); a real page curl would need a graphics library.
+- In scroll mode a text longer than three screens has a handle at the right
+  edge that can be dragged to move through it quickly; it replaces the
+  system's scroll indicator.
 - Where the user stopped is remembered per text (`reading_positions`,
   `src/db/readingPositions.ts`), written a moment after the page comes to
   rest and restored when the text is opened, unless it is opened from a

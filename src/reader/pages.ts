@@ -14,8 +14,13 @@ export interface LineMap {
   tops: number[];
   /** The block each line belongs to. */
   paragraphs: number[];
-  /** Its number within the block. */
+  /**
+   * Its number within the block. A picture above the block's text counts as
+   * a line too, numbered below zero: the last one is -1.
+   */
   lines: number[];
+  /** How high each line is. */
+  heights: number[];
   /** Bottom of the last block. */
   end: number;
 }
@@ -23,21 +28,32 @@ export interface LineMap {
 /**
  * Lays the blocks out below each other. `lineCounts` holds the lines of each
  * block (an estimate for one that is not measured yet); the title, block 0,
- * has none here: it sits above `firstTop`.
+ * has none here: it sits above `firstTop`. `leads` holds, per block, the
+ * heights of the pictures that stand above its text.
  */
 export function mapLines(
   lineCounts: number[],
   lineHeight: number,
   firstTop: number,
   gap: number,
+  leads: number[][] = [],
 ): LineMap {
-  const map: LineMap = { tops: [], paragraphs: [], lines: [], end: firstTop };
+  const map: LineMap = { tops: [], paragraphs: [], lines: [], heights: [], end: firstTop };
   let top = firstTop;
   for (let p = 1; p < lineCounts.length; p++) {
+    const lead = leads[p] ?? [];
+    lead.forEach((height, k) => {
+      map.tops.push(top);
+      map.paragraphs.push(p);
+      map.lines.push(k - lead.length);
+      map.heights.push(height);
+      top += height;
+    });
     for (let l = 0; l < lineCounts[p]; l++) {
       map.tops.push(top + l * lineHeight);
       map.paragraphs.push(p);
       map.lines.push(l);
+      map.heights.push(lineHeight);
     }
     map.end = top + lineCounts[p] * lineHeight;
     top = map.end + gap;
@@ -92,13 +108,13 @@ export function pageStarts(
   const starts = [0];
   if (viewport <= 0) return starts;
   let start = 0;
-  for (const top of map.tops) {
+  map.tops.forEach((top, index) => {
     // A line taller than the screen still gets its page.
-    if (top + lineHeight > start + viewport && top - pad > start) {
+    if (top + (map.heights[index] ?? lineHeight) > start + viewport && top - pad > start) {
       start = top - pad;
       starts.push(start);
     }
-  }
+  });
   if (tail > 0 && map.end + tail > start + viewport && map.end > start) starts.push(map.end);
   return starts;
 }

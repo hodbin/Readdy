@@ -24,6 +24,25 @@ describe('mapLines', () => {
   });
 });
 
+describe('pictures above a block', () => {
+  // The second paragraph has two pictures above its text, 50 and 30 high.
+  const withPictures = mapLines([0, 2, 2], 20, 100, 10, [[], [], [50, 30]]);
+
+  it('counts each as a line of its own height, numbered below zero', () => {
+    expect(withPictures.tops).toEqual([100, 120, 150, 200, 230, 250]);
+    expect(withPictures.lines).toEqual([0, 1, -2, -1, 0, 1]);
+    expect(withPictures.heights).toEqual([20, 20, 50, 30, 20, 20]);
+    expect(withPictures.end).toBe(270);
+    expect(topOf(withPictures, lineIndex(withPictures, 2, -1))).toBe(200);
+    expect(topOf(withPictures, lineIndex(withPictures, 2, 0))).toBe(230);
+  });
+
+  it('never cuts a picture in two', () => {
+    // 90 high: the first picture would end at 200, past 190.
+    expect(pageStarts(withPictures, 20, 90)).toEqual([0, 100, 150, 230]);
+  });
+});
+
 describe('pageStarts', () => {
   it('cuts at whole lines', () => {
     // 150 high: the first page ends before the line at 140 (it would end at 160).

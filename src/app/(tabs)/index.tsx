@@ -11,6 +11,7 @@ import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { wordCount } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
 import { deleteOwnText, listOwnTexts, ownTextId, type OwnTextSummary } from '@/db/ownTexts';
+import { deletePageImages } from '@/device/pageImages';
 import {
   deleteScannedPage,
   listScannedPages,
@@ -82,7 +83,10 @@ export default function TextsScreen() {
     setOwnToDelete(null);
     if (!text) return;
     deleteOwnText(db, text.id)
-      .then(() => setOwnTexts((all) => all.filter((other) => other.id !== text.id)))
+      .then((folder) => {
+        if (folder) deletePageImages(folder);
+        setOwnTexts((all) => all.filter((other) => other.id !== text.id));
+      })
       .catch(() => {
         // The text stays in the list.
       });
