@@ -29,7 +29,7 @@ export function clampZoom(zoom: Zoom, frame: ZoomFrame): Zoom {
   const scale = clamp(zoom.scale, 1, frame.maxScale);
   const overX = Math.max(0, (frame.width * scale - frame.areaWidth) / 2);
   const overY = Math.max(0, (frame.height * scale - frame.areaHeight) / 2);
-  return { scale, x: clamp(zoom.x, -overX, overX), y: clamp(zoom.y, -overY, overY) };
+  return { scale, x: clamp(zoom.x, 0 - overX, overX), y: clamp(zoom.y, 0 - overY, overY) };
 }
 
 /**
