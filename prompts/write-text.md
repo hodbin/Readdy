@@ -1,7 +1,7 @@
-# Writing an in-app text (version 1)
+# Writing an in-app text (version 2)
 
 A text retells something real in our own words, for adults whose English is
-B1 or B2. The facts come from sources that were opened and read; the wording
+B1 to C2. The facts come from sources that were opened and read; the wording
 never does.
 
 ## Before writing
@@ -30,6 +30,15 @@ never does.
   35; phrasal verbs, collocations and a few idioms used naturally.
 - A long text (asked by the owner 2026-12-18) is about twice that: B1
   700–900 words, B2 1,200–1,500, with the same sentence limits.
+- C1 (asked by the owner 2026-12-21): 900–1,200 words, about 20–24 words a
+  sentence on average and none over 45; the vocabulary of a good newspaper
+  feature: less common words, idiom, collocation and some figurative
+  language, with subordinate clauses where they read naturally.
+- C2: 1,100–1,500 words, no fixed sentence limit but every sentence must
+  read clearly at first go; the register of a literary essay: rare and
+  precise words, irony and understatement, allusion that the sentence itself
+  makes clear, varied rhythm. Hard because the writing is rich, never
+  because it is muddled or shows off.
 - British spelling. No headings, lists or footnotes inside the text.
 
 ## Stories

@@ -9,8 +9,8 @@ import {
   type TextAnalysis,
 } from './glossary';
 
-export type Level = 'B1' | 'B2';
-export const LEVELS: Level[] = ['B1', 'B2'];
+export type Level = 'B1' | 'B2' | 'C1' | 'C2';
+export const LEVELS: Level[] = ['B1', 'B2', 'C1', 'C2'];
 
 export type TextStatus = 'draft' | 'reviewed';
 
@@ -65,7 +65,7 @@ export function validateText(value: unknown): string[] {
     problems.push('id must be kebab-case');
   }
   if (typeof text.title !== 'string' || !text.title.trim()) problems.push('title is missing');
-  if (!LEVELS.includes(text.level as Level)) problems.push('level must be B1 or B2');
+  if (!LEVELS.includes(text.level as Level)) problems.push('level must be B1, B2, C1 or C2');
   if (text.status !== 'draft' && text.status !== 'reviewed') {
     problems.push('status must be draft or reviewed');
   }
