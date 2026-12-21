@@ -7,6 +7,7 @@ import theLastBusHome from './the-last-bus-home.json';
 import theMapOfQuietPlaces from './the-map-of-quiet-places.json';
 import thePianoUpstairs from './the-piano-upstairs.json';
 import theRepairCafe from './the-repair-cafe.json';
+import theSeedThatSlept from './the-seed-that-slept.json';
 import theSlowestDrop from './the-slowest-drop.json';
 import theValleyUnderTheAtlantic from './the-valley-under-the-atlantic.json';
 import theWindmillFromTheScrapyard from './the-windmill-from-the-scrapyard.json';
@@ -26,4 +27,5 @@ export const TEXT_FILES: unknown[] = [
   theWindmillFromTheScrapyard,
   aTownOnTheMove,
   theEmptyWall,
+  theSeedThatSlept,
 ];
