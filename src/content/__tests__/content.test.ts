@@ -69,7 +69,7 @@ describe('validateText', () => {
     const problems = validateText({
       id: 'Bad Id',
       title: '',
-      level: 'C2',
+      level: 'A1',
       status: 'published',
       paragraphs: [[], ['ok', ' padded ']],
     });
