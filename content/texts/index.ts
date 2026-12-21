@@ -12,6 +12,7 @@ import theValleyUnderTheAtlantic from './the-valley-under-the-atlantic.json';
 import theWindmillFromTheScrapyard from './the-windmill-from-the-scrapyard.json';
 import theWrongSuitcase from './the-wrong-suitcase.json';
 import whyWeForgetNewWords from './why-we-forget-new-words.json';
+import theYearTheSummerStayedAway from './the-year-the-summer-stayed-away.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -26,4 +27,5 @@ export const TEXT_FILES: unknown[] = [
   theWindmillFromTheScrapyard,
   aTownOnTheMove,
   theEmptyWall,
+  theYearTheSummerStayedAway,
 ];
