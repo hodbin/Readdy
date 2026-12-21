@@ -8,6 +8,7 @@ import trTheMapOfQuietPlaces from './tr/the-map-of-quiet-places.json';
 import trThePianoUpstairs from './tr/the-piano-upstairs.json';
 import trTheRepairCafe from './tr/the-repair-cafe.json';
 import trTheSlowestDrop from './tr/the-slowest-drop.json';
+import trTheSummerTheyCouldNotStopDancing from './tr/the-summer-they-could-not-stop-dancing.json';
 import trTheWrongSuitcase from './tr/the-wrong-suitcase.json';
 import trTheWindmillFromTheScrapyard from './tr/the-windmill-from-the-scrapyard.json';
 import trTheValleyUnderTheAtlantic from './tr/the-valley-under-the-atlantic.json';
@@ -28,5 +29,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheWindmillFromTheScrapyard,
     trTheValleyUnderTheAtlantic,
     trTheEmptyWall,
+    trTheSummerTheyCouldNotStopDancing,
   ],
 };
