@@ -273,6 +273,65 @@ describe('figures and tables', () => {
   });
 });
 
+describe('the parts of an article', () => {
+  const BOLD =
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  const body = (y: number, lines: string[]) =>
+    `BT /F1 10 Tf 72 ${y} Td ${lines.map((line) => `(${line}) Tj 0 -12 Td`).join(' ')} ET`;
+
+  it('tells title, headings, small print and references from running text', () => {
+    const result = readPdf(
+      pdf({
+        1: '<< /Type /Catalog /Pages 2 0 R >>',
+        2: '<< /Type /Pages /Kids [3 0 R] /Count 1 /MediaBox [0 0 600 800] >>',
+        3: page('4 0 R', '/F1 5 0 R /F2 6 0 R'),
+        4: stream(
+          '',
+          [
+            'BT /F1 20 Tf 150 760 Td (A Study of Slow) Tj -20 -24 Td (Rivers in Winter) Tj ET',
+            'BT /F1 10 Tf 72 700 Td (I. INTRODUCTION) Tj ET',
+            body(680, [
+              'Rivers slow down when the cold comes, and the people who',
+              'live beside them have always known it. This paper measures',
+              'how much, over three winters and along four rivers.',
+            ]),
+            'BT /F2 10 Tf 72 620 Td (Method) Tj ET',
+            body(600, [
+              'Each river was measured at the same place every week, and',
+              'the numbers were written down by hand before being typed.',
+            ]),
+            'BT /F1 7 Tf 72 540 Td (The work was paid for by the river board.) Tj ET',
+            'BT /F1 10 Tf 72 500 Td (REFERENCES) Tj ET',
+            body(480, ['[1] A. Writer, Rivers. A Publisher, 1990.']),
+          ].join('\n'),
+        ),
+        5: HELVETICA,
+        6: BOLD,
+      }),
+    );
+    if (!result.ok) throw new Error(result.problem);
+    const chapter = pagesToBook(result.pages).chapters[0];
+    expect(chapter.paragraphs.map((paragraph) => paragraph[0])).toEqual([
+      'A Study of Slow Rivers in Winter',
+      'I. INTRODUCTION',
+      'Rivers slow down when the cold comes, and the people who live beside them have always known it.',
+      'Method',
+      'Each river was measured at the same place every week, and the numbers were written down by hand before being typed.',
+      'The work was paid for by the river board.',
+      'REFERENCES',
+      '[1] A. Writer, Rivers.',
+    ]);
+    expect(chapter.kinds).toBe('hhphpshs');
+  });
+
+  it('marks captions and leaves a plain text without kinds', () => {
+    const plain = pagesToBook([['One paragraph here.', 'Another one.']]).chapters[0];
+    expect(plain.kinds).toBeUndefined();
+    const captioned = pagesToBook([['Some text.', 'Fig. 2. A map of the rivers.']]).chapters[0];
+    expect(captioned.kinds).toBe('pc');
+  });
+});
+
 describe('pagesToBook', () => {
   it('keeps a short file whole and cuts a long one into parts of whole pages', () => {
     const sentence = `${'word '.repeat(999)}end.`;

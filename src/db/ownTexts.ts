@@ -32,6 +32,8 @@ export interface OwnText extends OwnTextSummary {
   paragraphs: PageText;
   explanations: OwnExplanations | null;
   figures: OwnFigures | null;
+  /** One letter per paragraph (p, h, c, s; see `Chapter.kinds`); null when all are running text. */
+  kinds: string | null;
 }
 
 interface Row {
@@ -56,7 +58,12 @@ function fromRow(row: Row): OwnTextSummary {
   };
 }
 
-type FullRow = Row & { content: string; explanations: string | null; figures: string | null };
+type FullRow = Row & {
+  content: string;
+  explanations: string | null;
+  figures: string | null;
+  kinds: string | null;
+};
 
 function fromFullRow(row: FullRow): OwnText {
   return {
@@ -64,6 +71,7 @@ function fromFullRow(row: FullRow): OwnText {
     paragraphs: JSON.parse(row.content) as PageText,
     explanations: row.explanations ? (JSON.parse(row.explanations) as OwnExplanations) : null,
     figures: row.figures ? (JSON.parse(row.figures) as OwnFigures) : null,
+    kinds: row.kinds,
   };
 }
 
@@ -104,6 +112,7 @@ export async function addOwnText(
     paragraphs: PageText;
     explanations?: OwnExplanations;
     figures?: OwnFigures;
+    kinds?: string;
   },
   now: number = Date.now(),
 ): Promise<number> {
@@ -111,8 +120,8 @@ export async function addOwnText(
   if (!title) throw new Error('An own text needs a title');
   if (input.paragraphs.length === 0) throw new Error('An own text needs at least one sentence');
   const result = await db.run(
-    `INSERT INTO own_texts (title, origin, content, word_count, created_at, explanations, figures)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO own_texts (title, origin, content, word_count, created_at, explanations, figures, kinds)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       title,
       input.origin,
@@ -121,6 +130,7 @@ export async function addOwnText(
       now,
       input.explanations ? JSON.stringify(input.explanations) : null,
       input.figures && input.figures.figures.length > 0 ? JSON.stringify(input.figures) : null,
+      input.kinds && input.kinds.length === input.paragraphs.length ? input.kinds : null,
     ],
   );
   return result.lastInsertRowId;
@@ -136,7 +146,7 @@ export async function listOwnTexts(db: DbDriver): Promise<OwnTextSummary[]> {
 
 export async function getOwnText(db: DbDriver, id: number): Promise<OwnText | null> {
   const row = await db.getFirst<FullRow>(
-    `SELECT ${SUMMARY}, content, explanations, figures FROM own_texts WHERE id = ?`,
+    `SELECT ${SUMMARY}, content, explanations, figures, kinds FROM own_texts WHERE id = ?`,
     [id],
   );
   return row ? fromFullRow(row) : null;
@@ -149,7 +159,7 @@ export async function getOwnText(db: DbDriver, id: number): Promise<OwnText | nu
  */
 export async function loadOwnExplanations(db: DbDriver): Promise<void> {
   const rows = await db.getAll<FullRow>(
-    `SELECT ${SUMMARY}, content, explanations, figures FROM own_texts
+    `SELECT ${SUMMARY}, content, explanations, figures, kinds FROM own_texts
      WHERE explanations IS NOT NULL
        AND ('${OWN_PREFIX}' || id) IN (SELECT source_text_id FROM saved_words)`,
   );

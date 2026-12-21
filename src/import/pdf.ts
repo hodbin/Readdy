@@ -607,6 +607,9 @@ interface Run {
   y: number;
   endX: number;
   size: number;
+  /** The font's name, and whether it is a bold one. */
+  face?: string;
+  strong?: boolean;
 }
 
 type Matrix = [number, number, number, number, number, number];
@@ -620,6 +623,9 @@ const multiply = (first: Matrix, second: Matrix): Matrix => [
   first[4] * second[0] + first[5] * second[2] + second[4],
   first[4] * second[1] + first[5] * second[3] + second[5],
 ];
+
+/** Names of bold fonts: "Times-Bold", "Arial,Bold", "NimbusRomNo9L-Medi", LaTeX's "CMBX10". */
+const BOLD_FACE = /bold|black|heavy|demi|medi(?![a-z])|cmbx|[-,]bd/i;
 
 interface Counts {
   shown: number;
@@ -644,6 +650,7 @@ function runsOf(
   let tm: Matrix = IDENTITY;
   let lineStart: Matrix = IDENTITY;
   let font: Font | null = null;
+  let face = '';
   let size = 0;
   let charSpace = 0;
   let wordSpace = 0;
@@ -677,6 +684,8 @@ function runsOf(
         y: whole[5],
         endX: whole[4] + advance * xScale,
         size: Math.abs(size * Math.hypot(whole[2], whole[3])),
+        face,
+        strong: BOLD_FACE.test(face),
       });
     }
     if (!upright && text.trim() && marks.length < 200_000) {
@@ -789,6 +798,8 @@ function runsOf(
           let built = fonts.get(dict);
           if (!built) fonts.set(dict, (built = buildFont(file, dict)));
           font = built;
+          // Without the six letters that mark a part of a font ("ABCDEF+Times-Bold").
+          face = file.name(dict.get('BaseFont')).replace(/^[A-Z]{6}\+/, '');
         } else font = null;
         size = num(1);
         break;
@@ -878,6 +889,9 @@ interface Line {
   y: number;
   endX: number;
   size: number;
+  /** Font of its first piece, and whether that is a bold one. */
+  face?: string;
+  strong?: boolean;
 }
 
 /** The gap, in ems, from which two runs of a line are two words. */
@@ -944,6 +958,8 @@ export function toLines(runs: Run[]): Line[] {
         y: group.y,
         endX: group.endX,
         size: group.size,
+        face: body[0].face,
+        strong: body[0].strong,
       };
     })
     .filter((one) => one.text !== '');
@@ -973,22 +989,118 @@ function groupLines(lines: Line[]): Line[][] {
     median(steps.map((step) => (down ? step : -step)).filter((step) => step > 0)) ||
     1.2 * lines[0].size;
 
+  const typical = median(lines.map((line) => line.size));
   const blocks: Line[][] = [[lines[0]]];
   for (let k = 1; k < lines.length; k++) {
     const before = lines[k - 1];
     const line = lines[k];
     const step = down ? before.y - line.y : line.y - before.y;
     const otherSize = Math.abs(line.size - before.size) > 0.12 * Math.max(line.size, before.size);
-    const farApart = step > 1.45 * usual;
+    // Large type (a title) has its lines further apart than the text has.
+    const farApart = step > 1.45 * Math.max(usual, line.size);
     // Going back up the page is a new column or a box of its own.
     const jumpedBack = step < -0.5 * line.size;
     // The second line of a numbered or bulleted item starts further in: not a new paragraph.
     const listItem = /^(\(?\d{1,3}[.)]|[•◦▪–-])\s/.test(before.text);
-    const indented = line.x > before.x + 0.9 * line.size && step > 0 && !listItem;
-    if (otherSize || farApart || jumpedBack || indented) blocks.push([line]);
+    // Large type is often centred: its second line starts further in too.
+    const large = line.size > 1.25 * typical;
+    const indented = line.x > before.x + 0.9 * line.size && step > 0 && !listItem && !large;
+    // A sentence that stops at the foot of a column goes on at the top of the next.
+    const goesOn =
+      jumpedBack && !otherSize && /[\p{L},;-]$/u.test(before.text) && /^\p{Ll}/u.test(line.text);
+    if (!goesOn && (otherSize || farApart || jumpedBack || indented)) blocks.push([line]);
     else blocks[blocks.length - 1].push(line);
   }
   return blocks;
+}
+
+// ---------------------------------------------------------------- headings
+
+const HEADING_MARK = '\u0002';
+const SMALL_MARK = '\u0003';
+const marked = (block: string) => block.startsWith(HEADING_MARK) || block.startsWith(SMALL_MARK);
+
+/** A block's text and what it is: a heading (h), small print (s) or running text (p). */
+export function styleOf(block: string): { kind: 'h' | 's' | 'p'; text: string } {
+  if (block.startsWith(HEADING_MARK)) return { kind: 'h', text: block.slice(1) };
+  if (block.startsWith(SMALL_MARK)) return { kind: 's', text: block.slice(1) };
+  return { kind: 'p', text: block };
+}
+const plain = (block: string) => (marked(block) ? block.slice(1) : block);
+
+/** "II. RELATED WORKS", "A. Character Coding", "3.2 Attention", "4 Results". */
+const NUMBERED = /^(?:[IVXL]{1,5}\.|[A-Z]\.|\d{1,2}(?:\.\d{1,2}){0,3}\.?)\s+\p{Lu}/u;
+const NAMED =
+  /^(?:abstract|references|bibliography|acknowledge?ments?|appendix(?: [a-z\d]+)?|conclusions?|introduction)$/i;
+
+interface Styled {
+  lines: Line[];
+  heading: boolean;
+  small?: boolean;
+}
+
+/**
+ * Tells the headings among the blocks: a short line with a number or a
+ * well-known name, standing alone or set apart from the text below it by
+ * its font or its length; and a short line in bold standing alone.
+ */
+function withHeadings(blocks: Line[][]): Styled[] {
+  const out: Styled[] = [];
+  // The size most of the page is set in, by the letters set in it.
+  const letters = new Map<number, number>();
+  for (const line of blocks.flat()) {
+    const size = Math.round(line.size * 2) / 2;
+    letters.set(size, (letters.get(size) ?? 0) + line.text.length);
+  }
+  const usual = [...letters].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0;
+  for (const block of blocks) {
+    const size = median(block.map((line) => line.size));
+    const length = block.reduce((sum, line) => sum + line.text.length, 0);
+    // Large type: a title. Small type: a note, a caption, the references.
+    if (usual > 0 && size > 1.25 * usual && length <= 200) {
+      out.push({ lines: block, heading: true });
+      continue;
+    }
+    const small = usual > 0 && size < 0.92 * usual;
+    const first = block[0];
+    const text = first.text;
+    const words = text.split(' ').length;
+    const titled =
+      text.length <= 80 &&
+      words <= 12 &&
+      !/[.,;:]$/.test(text) &&
+      (NUMBERED.test(text) || NAMED.test(text.replace(/^[IVXL\d.]+\s+/, '')));
+    const bold =
+      first.strong === true && words <= 8 && /^\p{Lu}/u.test(text) && !/[.,;:]$/.test(text);
+    if (block.length === 1) {
+      out.push({ lines: block, heading: titled || bold, small });
+      continue;
+    }
+    const next = block[1];
+    const right = Math.max(...block.map((line) => line.endX));
+    const left = Math.min(...block.map((line) => line.x));
+    const apart =
+      first.face !== next.face ||
+      Math.abs(first.size - next.size) > 0.5 ||
+      first.endX < right - 0.25 * (right - left);
+    // A short bold line right above lines that are not bold is a heading too.
+    if ((titled && apart) || (bold && next.strong !== true && first.face !== next.face)) {
+      out.push({ lines: [first], heading: true }, { lines: block.slice(1), heading: false, small });
+    } else out.push({ lines: block, heading: false, small });
+  }
+  return out;
+}
+
+function textOf(block: Styled): string {
+  const text = block.lines.map((line) => line.text).join('\n');
+  // A caption is told by its words, wherever it is looked for: it carries no mark.
+  if (CAPTION.test(text)) return text;
+  return (block.heading ? HEADING_MARK : block.small ? SMALL_MARK : '') + text;
+}
+
+/** The blocks of a page, a heading marked as one (`headingOf`). */
+export function toStyledBlocks(lines: Line[]): string[] {
+  return withHeadings(groupLines(lines)).map(textOf);
 }
 
 // ---------------------------------------------------------------- figures and tables
@@ -996,6 +1108,9 @@ function groupLines(lines: Line[]): Line[][] {
 /** "Fig. 3.", "Figure 3:", "TABLE II" on a line of its own: the start of a caption, not of a sentence. */
 const CAPTION =
   /^(Fig(?:ure|\.)?|FIG(?:URE|\.)?|Table|TABLE)\s?(?:\d+(?:[-.–]\d+)*|[IVXLC]+)(?:\s?[.:]|$)/;
+
+/** Whether a block of text is the caption of a figure or a table. */
+export const isCaption = (block: string): boolean => CAPTION.test(block);
 
 /** How far from its caption a figure may start. */
 const CAPTION_REACH = 60;
@@ -1173,7 +1288,7 @@ export function findFigures(lines: Line[], marks: Box[], page: Box): FigureRegio
  */
 export function pageBlocks(lines: Line[], marks: Box[], page: Box, pageIndex: number): string[] {
   const regions = findFigures(lines, marks, page);
-  if (regions.length === 0) return toParagraphBlocks(lines);
+  if (regions.length === 0) return toStyledBlocks(lines);
   const inside = (line: Line, box: Box) => {
     const x = (line.x + line.endX) / 2;
     const y = line.y + 0.3 * line.size;
@@ -1183,8 +1298,9 @@ export function pageBlocks(lines: Line[], marks: Box[], page: Box, pageIndex: nu
   const width = page.x1 - page.x0;
   const height = page.y1 - page.y0;
   const blocks: string[] = [];
-  for (const block of groupLines(kept)) {
-    const text = block.map((line) => line.text).join('\n');
+  for (const styled of withHeadings(groupLines(kept))) {
+    const block = styled.lines;
+    const text = textOf(styled);
     const own = regions
       .filter((region) => region.caption === block[0])
       .map((region) =>
@@ -1211,7 +1327,11 @@ const REPEAT = 240;
 /** How many blocks at the end and the start of a page may stand between the halves of a paragraph. */
 const ASIDE = 3;
 
-const digitless = (text: string) => text.replace(/\d+/g, '#').toLowerCase();
+/** What a running title keeps from page to page: its letters ("2158 JOURNAL, VOL. 21" and "JOURNAL, VOL. 21 2157"). */
+const digitless = (text: string) =>
+  plain(text)
+    .replace(/[^\p{L}]+/gu, '')
+    .toLowerCase();
 
 /**
  * Drops what repeats on the pages (running titles, "Page 3 of 9") and bare
@@ -1230,7 +1350,7 @@ export function tidyPages(pages: string[][]): string[][] {
     page.filter(
       (block) =>
         block.startsWith(FIGURE_MARK) ||
-        (!/^[^\p{L}]*$/u.test(block) &&
+        (!/^[^\p{L}]*$/u.test(plain(block)) &&
           !(block.length < REPEAT && (seen.get(digitless(block)) ?? 0) >= often)),
     ),
   );
@@ -1247,6 +1367,7 @@ export function tidyPages(pages: string[][]): string[][] {
     let tail = -1;
     for (let k = before.length - 1; k >= Math.max(0, before.length - ASIDE); k--) {
       const adjacent = k === before.length - 1 && head === 0;
+      if (marked(before[k])) continue;
       if (/[\p{L},;-]$/u.test(before[k]) && (adjacent || before[k].length > 60)) {
         tail = k;
         break;
@@ -1329,7 +1450,7 @@ export function readPdf(bytes: Uint8Array): PdfResult {
       const marks: Box[] = [];
       runsOf(file, page.content, page.resources, IDENTITY, fonts, counts, 0, runs, marks);
       const lines = toLines(runs);
-      return page.box ? pageBlocks(lines, marks, page.box, index) : toParagraphBlocks(lines);
+      return page.box ? pageBlocks(lines, marks, page.box, index) : toStyledBlocks(lines);
     });
     const tidy = tidyPages(blocks);
     const letters = tidy

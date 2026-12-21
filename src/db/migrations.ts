@@ -176,6 +176,12 @@ export const MIGRATIONS: Migration[] = [
     version: 10,
     sql: `ALTER TABLE own_texts ADD COLUMN figures TEXT;`,
   },
+  {
+    // What each paragraph of an own text is, one letter each: running text
+    // (p), heading (h), caption (c), small print (s). NULL: all running text.
+    version: 11,
+    sql: `ALTER TABLE own_texts ADD COLUMN kinds TEXT;`,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

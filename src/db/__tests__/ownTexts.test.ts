@@ -44,6 +44,7 @@ describe('own texts', () => {
       paragraphs: PARAGRAPHS,
       explanations: null,
       figures: null,
+      kinds: null,
     });
     expect(await getOwnText(db, id + 1)).toBeNull();
   });
@@ -174,6 +175,14 @@ up | function | (gave up: bıraktı)
     expect(explainEntry(saved)).toMatchObject({ headword: 'give up', meaning: 'bırakmak' });
     await deleteOwnText(db, id);
     expect(explainEntry(saved)).toBeNull();
+  });
+
+  it('keeps what each paragraph is, unless the letters do not fit the paragraphs', async () => {
+    const paragraphs = [['A Heading'], ['Some text.']];
+    const id = await addOwnText(db, { title: 'Paper', origin: 'pdf', paragraphs, kinds: 'hp' });
+    expect((await getOwnText(db, id))?.kinds).toBe('hp');
+    const odd = await addOwnText(db, { title: 'Odd', origin: 'pdf', paragraphs, kinds: 'hpp' });
+    expect((await getOwnText(db, odd))?.kinds).toBeNull();
   });
 
   it('keeps the figures of a text and names their folder when the text is deleted', async () => {

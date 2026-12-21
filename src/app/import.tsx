@@ -171,6 +171,7 @@ export default function ImportScreen() {
     try {
       // The figures and tables of a PDF: their pages are drawn as pictures now.
       const figures = (book?.kind === 'pdf' && book.epub.chapters[chapter]?.figures) || [];
+      const kinds = book?.epub.chapters[chapter]?.kinds;
       const folder =
         figures.length > 0 && pdfCopy.current
           ? await drawPages(
@@ -183,6 +184,7 @@ export default function ImportScreen() {
         origin,
         paragraphs,
         ...(folder ? { figures: { folder, figures } } : {}),
+        ...(book?.kind === 'pdf' && kinds ? { kinds } : {}),
         // The explanation of the title belongs to the title in the file.
         ...(annotated
           ? { title: annotated.text.title, explanations: annotated.text.explanations }
