@@ -19,6 +19,7 @@ import trTheEmptyWall from './tr/the-empty-wall.json';
 import trTheSmellOnTheirHands from './tr/the-smell-on-their-hands.json';
 import trTheSmellThatMovedParliament from './tr/the-smell-that-moved-parliament.json';
 import trTheBridgeThatWalkedBack from './tr/the-bridge-that-walked-back.json';
+import trTheBoxThatShrankTheWorld from './tr/the-box-that-shrank-the-world.json';
 
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
@@ -40,5 +41,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheSummerTheyCouldNotStopDancing,
     trTheSmellThatMovedParliament,
     trTheBridgeThatWalkedBack,
+    trTheBoxThatShrankTheWorld,
   ],
 };
