@@ -29,7 +29,8 @@ export interface LineMap {
  * Lays the blocks out below each other. `lineCounts` holds the lines of each
  * block (an estimate for one that is not measured yet); the title, block 0,
  * has none here: it sits above `firstTop`. `leads` holds, per block, the
- * heights of the pictures that stand above its text.
+ * heights of the pictures that stand above its text; `blockLineHeights` the
+ * line height of a block set in another size than the rest (a caption).
  */
 export function mapLines(
   lineCounts: number[],
@@ -37,6 +38,7 @@ export function mapLines(
   firstTop: number,
   gap: number,
   leads: number[][] = [],
+  blockLineHeights: (number | undefined)[] = [],
 ): LineMap {
   const map: LineMap = { tops: [], paragraphs: [], lines: [], heights: [], end: firstTop };
   let top = firstTop;
@@ -49,13 +51,14 @@ export function mapLines(
       map.heights.push(height);
       top += height;
     });
+    const height = blockLineHeights[p] ?? lineHeight;
     for (let l = 0; l < lineCounts[p]; l++) {
-      map.tops.push(top + l * lineHeight);
+      map.tops.push(top + l * height);
       map.paragraphs.push(p);
       map.lines.push(l);
-      map.heights.push(lineHeight);
+      map.heights.push(height);
     }
-    map.end = top + lineCounts[p] * lineHeight;
+    map.end = top + lineCounts[p] * height;
     top = map.end + gap;
   }
   return map;
@@ -104,6 +107,7 @@ export function pageStarts(
   viewport: number,
   tail = 0,
   pad = 0,
+  headings: ReadonlySet<number> = new Set(),
 ): number[] {
   const starts = [0];
   if (viewport <= 0) return starts;
@@ -111,7 +115,14 @@ export function pageStarts(
   map.tops.forEach((top, index) => {
     // A line taller than the screen still gets its page.
     if (top + (map.heights[index] ?? lineHeight) > start + viewport && top - pad > start) {
-      start = top - pad;
+      // A heading is not left alone at the foot of a page: it goes over with
+      // the block it stands above.
+      let first = index;
+      const above = map.paragraphs[index - 1];
+      if (above !== map.paragraphs[index] && headings.has(above)) {
+        while (first > 0 && map.paragraphs[first - 1] === above) first--;
+      }
+      start = map.tops[first] - pad > start ? map.tops[first] - pad : top - pad;
       starts.push(start);
     }
   });

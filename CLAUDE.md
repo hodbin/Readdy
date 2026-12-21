@@ -306,6 +306,17 @@ docs/checklists/ step-by-step lists for first-time tasks
   A long PDF is offered in parts of whole pages
   (`pagesToBook` in `src/import/book.ts`). Not handled: right-to-left text,
   LZW-compressed streams.
+- The parts of an article are told apart (asked by the owner 2026-12-21):
+  `withHeadings` in `src/import/pdf.ts` marks a block as a heading (large
+  type; a short numbered or named line set apart; a short bold line) or as
+  small print (type smaller than most of the page: notes, references), and
+  `pagesToBook` gives every paragraph one letter in `Chapter.kinds`: `p`
+  running text, `h` heading, `c` caption, `s` small print (also everything
+  after a "References" heading). They are kept in `own_texts.kinds` (NULL
+  when all are running text). The reader sets `c` and `s` at 0.84 of the
+  font size with a line height of 1.45 (`blockType`), a heading bold, and a
+  page is never cut right below a heading. A PDF that opens with a heading
+  is named by it.
 - Figures and tables of a PDF are shown as pictures (asked by the owner
   2026-12-21, who approved the package). `findFigures` in `src/import/pdf.ts`
   looks, for every caption ("Fig. 3.", "Figure 3:", "TABLE II", "Table 1-2."
@@ -382,10 +393,14 @@ docs/checklists/ step-by-step lists for first-time tasks
   A figure above a paragraph counts as a line of its own height, numbered
   below zero, and is never cut by a page. A page turn slides the page out
   to its side and the next one in from the other (the whole scroll view is
-  moved, native driver); a real page curl would need a graphics library.
+  moved, native driver). The page follows the finger while it is pulled
+  sideways and turns when let go past about a fifth of the width, else it
+  goes back. A real page curl (asked by the owner 2026-12-21) would need a
+  graphics library such as Skia: not added, the owner has not decided.
 - In scroll mode a text longer than three screens has a handle at the right
   edge that can be dragged to move through it quickly; it replaces the
-  system's scroll indicator.
+  system's scroll indicator. It stands 10 px in from the edge with a touch
+  strip 50 px wide (the owner uses the phone one-handed).
 - Where the user stopped is remembered per text (`reading_positions`,
   `src/db/readingPositions.ts`), written a moment after the page comes to
   rest and restored when the text is opened, unless it is opened from a

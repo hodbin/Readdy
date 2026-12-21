@@ -65,4 +65,22 @@ describe('pageStarts', () => {
     expect(pageOf(starts, 140)).toBe(1);
     expect(pageOf(starts, 5000)).toBe(2);
   });
+
+  it('gives a block set in another size its own line height', () => {
+    // Block 2 is a caption: three lines of 20 between blocks with lines of 30.
+    const map = mapLines([0, 2, 3, 1], 30, 100, 10, [], [undefined, undefined, 20]);
+    expect(map.tops).toEqual([100, 130, 170, 190, 210, 240]);
+    expect(map.heights).toEqual([30, 30, 20, 20, 20, 30]);
+    expect(map.end).toBe(270);
+  });
+
+  it('takes a heading over to the page of the block below it', () => {
+    // Blocks of one, one and four lines of 20; the screen holds two lines.
+    const map = mapLines([0, 1, 1, 4], 20, 0, 0);
+    expect(pageStarts(map, 20, 40)).toEqual([0, 40, 80]);
+    // Block 2 is a heading: the page is cut above it.
+    expect(pageStarts(map, 20, 40, 0, 0, new Set([2]))).toEqual([0, 20, 60, 100]);
+    // A heading at the top of its page stays there.
+    expect(pageStarts(map, 20, 40, 0, 0, new Set([1]))).toEqual([0, 40, 80]);
+  });
 });

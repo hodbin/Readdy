@@ -134,11 +134,22 @@ const TURN_OUT_MS = 130;
 const TURN_IN_MS = 180;
 /** The handle for scrolling fast: its height, and how wide the strip is that takes the finger. */
 const THUMB_HEIGHT = 44;
-const THUMB_STRIP = 28;
+const THUMB_STRIP = 40;
+/** How far the handle stands in from the edge: a thumb reaches it without the edge of the phone. */
+const THUMB_INSET = 10;
+/** A caption or small print, against the size of the running text. */
+const SMALL_TYPE = 0.84;
+/** Its line height against its own size (the running text has about 1.7). */
+const SMALL_LEADING = 1.45;
 /** Space below a figure. */
 const FIGURE_GAP = spacing.sm;
 /** A sideways move this long turns the page. */
-const SWIPE_PX = 48;
+/** A sideways move this long takes hold of the page. */
+const PULL_START_PX = 12;
+/** Let go past this share of the width (or this far, whichever is less) and the page turns. */
+const PULL_TURN_SHARE = 0.22;
+const PULL_TURN_PX = 110;
+const PULL_BACK_MS = 140;
 /** The place is written down when the page has rested this long. */
 const POSITION_SAVE_MS = 600;
 
@@ -158,7 +169,8 @@ export default function ReaderScreen() {
   const ownId = parseOwnTextId(id);
   // undefined while an own text is still being read from the database.
   const [own, setOwn] = useState<
-    { id: number; text: ReadingText | null; figures: ReaderFigure[] } | undefined
+    | { id: number; text: ReadingText | null; figures: ReaderFigure[]; kinds: string | null }
+    | undefined
   >();
 
   useEffect(() => {
@@ -171,6 +183,7 @@ export default function ReaderScreen() {
         setOwn({
           id: ownId,
           text: found ? toReadingText(found) : null,
+          kinds: found?.kinds ?? null,
           figures: folder
             ? (found.figures?.figures ?? []).map((figure) => ({
                 ...figure,
@@ -180,7 +193,7 @@ export default function ReaderScreen() {
         });
       })
       .catch(() => {
-        if (!cancelled) setOwn({ id: ownId, text: null, figures: [] });
+        if (!cancelled) setOwn({ id: ownId, text: null, figures: [], kinds: null });
       });
     return () => {
       cancelled = true;
@@ -191,7 +204,16 @@ export default function ReaderScreen() {
     return <Reader key={id} text={findText(id, SHOW_DRAFTS)} entryParam={entry} />;
   }
   if (own?.id !== ownId) return <View style={styles.center} />;
-  return <Reader key={id} text={own.text} entryParam={entry} own figures={own.figures} />;
+  return (
+    <Reader
+      key={id}
+      text={own.text}
+      entryParam={entry}
+      own
+      figures={own.figures}
+      kinds={own.kinds}
+    />
+  );
 }
 
 /** A figure or a table of the text: a part of a page's picture. */
@@ -237,9 +259,11 @@ interface ReaderProps {
   own?: boolean;
   /** The figures and tables of a text brought in from a PDF. */
   figures?: ReaderFigure[];
+  /** What each paragraph is, one letter each (p, h, c, s); nothing when all are running text. */
+  kinds?: string | null;
 }
 
-function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderProps) {
+function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: ReaderProps) {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
@@ -271,7 +295,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdStart = useRef({ x: 0, y: 0 });
   /** True once this touch has turned the page. */
-  const swiped = useRef(false);
+  /** How far the page has been pulled sideways by the finger; null when it is not held. */
+  const pull = useRef<number | null>(null);
   /** True while the current touch can still turn out to be a short tap. */
   const touchIsTap = useRef(false);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
@@ -421,6 +446,26 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
   /** The figure shown large; null when none is. */
   const [zoomed, setZoomed] = useState<ReaderFigure | null>(null);
 
+  // The type of each block: a caption and small print (notes, references) are
+  // set smaller and tighter, as in print. Widths scale with the font size, so
+  // a block's own size is all its lines need.
+  const blockType = useMemo(
+    () =>
+      paragraphChunks.map((_, p) => {
+        const kind = p > 0 ? kinds?.[p - 1] : undefined;
+        if (kind !== 'c' && kind !== 's') return { font: fontSize, lineHeight, kind };
+        const font = fontSize * SMALL_TYPE;
+        return { font, lineHeight: Math.round(font * SMALL_LEADING), kind };
+      }),
+    [paragraphChunks, kinds, fontSize, lineHeight],
+  );
+
+  const headingBlocks = useMemo(() => {
+    const found = new Set<number>();
+    for (let k = 0; k < (kinds?.length ?? 0); k++) if (kinds?.[k] === 'h') found.add(k + 1);
+    return found;
+  }, [kinds]);
+
   // Lines of each paragraph: null for the title, undefined until every width
   // of the paragraph is known.
   const lines = useMemo(
@@ -433,9 +478,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
           if (!measured) return undefined;
           widths.push((measured.width * fontSize) / measured.fontSize);
         }
-        return breakLines(widths, pageWidth, fontSize);
+        return breakLines(widths, pageWidth, blockType[p].font);
       }),
-    [paragraphChunks, chunkWidths, fontSize, pageWidth],
+    [paragraphChunks, chunkWidths, fontSize, pageWidth, blockType],
   );
   /** The first paragraph that still has to be measured; past the end when none is left. */
   const firstUnset = useMemo(() => {
@@ -459,8 +504,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
         0,
       ),
       pageWidth,
-      fontSize,
-    ) * lineHeight;
+      blockType[p].font,
+    ) * blockType[p].lineHeight;
 
   // The figures above each block's text, each as high as it is shown: as wide
   // as the page when that fits a screen, smaller otherwise.
@@ -498,7 +543,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
         top += leadOf(p) + estimatedHeight(p) + PARAGRAPH_GAP;
         return true;
       }
-      const bottom = top + leadOf(p) + blockLines.length * lineHeight;
+      const bottom = top + leadOf(p) + blockLines.length * blockType[p].lineHeight;
       const near = bottom >= from && top <= to;
       top = bottom + PARAGRAPH_GAP;
       return near || picked?.paragraph === p;
@@ -509,8 +554,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
     lines,
     pageSet,
     pageWidth,
-    fontSize,
-    lineHeight,
+    blockType,
     scrollBand,
     windowHeight,
     firstParagraphTop,
@@ -526,10 +570,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
     return () => clearTimeout(timer);
   }, [settledFor, layoutKey, firstUnset, measuring, lines.length, chunkCounts]);
   /** For code that runs later than the render it was created in. */
-  const latestLayout = useRef({ lines, lineHeight, layoutKey });
+  const latestLayout = useRef({ lines, blockType, layoutKey });
   useEffect(() => {
-    latestLayout.current = { lines, lineHeight, layoutKey };
-  }, [lines, lineHeight, layoutKey]);
+    latestLayout.current = { lines, blockType, layoutKey };
+  }, [lines, blockType, layoutKey]);
 
   // Where every line is, worked out from the lines alone (a block that is not
   // measured yet counts with its estimate): pages are cut from it, and the
@@ -542,21 +586,24 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
             ? 0
             : blockLines
               ? blockLines.length
-              : Math.round(estimatedHeight(p) / lineHeight),
+              : Math.round(estimatedHeight(p) / blockType[p].lineHeight),
         ),
         lineHeight,
         firstParagraphTop,
         PARAGRAPH_GAP,
         leads,
+        blockType.map((type) => type.lineHeight),
       ),
     // estimatedHeight depends only on what is listed here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lines, lineHeight, firstParagraphTop, pageWidth, fontSize, leads],
+    [lines, lineHeight, firstParagraphTop, pageWidth, blockType, leads],
   );
   const starts = useMemo(
     () =>
-      mode === 'page' ? pageStarts(lineMap, lineHeight, viewport, tailHeight, PAGE_TOP_PAD) : [0],
-    [mode, lineMap, lineHeight, viewport, tailHeight],
+      mode === 'page'
+        ? pageStarts(lineMap, lineHeight, viewport, tailHeight, PAGE_TOP_PAD, headingBlocks)
+        : [0],
+    [mode, lineMap, lineHeight, viewport, tailHeight, headingBlocks],
   );
   /** Top of the line an anchor names; the title's block is the top of the text. */
   const anchorTop = (anchor: Anchor): number => {
@@ -626,7 +673,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
     if (!blockLines) return rects;
     const result: (Rect | undefined)[] = [];
     blockLines.forEach((line, l) => {
-      const top = l * lineHeight;
+      const top = l * blockType[p].lineHeight;
       for (let c = line.start; c < line.end; c++) {
         const rect = rects[c];
         result[c] = rect && { ...rect, y: rect.y + top };
@@ -775,7 +822,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
           setNearParagraph(p);
         } else if (offset && line >= 0) {
           scrollRef.current?.scrollTo({
-            y: Math.max(offset.y + line * layout.lineHeight - 96, 0),
+            y: Math.max(offset.y + line * (layout.blockType[p]?.lineHeight ?? 0) - 96, 0),
             animated: true,
           });
         } else if (attempts++ < 40) {
@@ -905,7 +952,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
     return null;
   };
 
-  /** One page turn per touch. */
   const showThumb = mode === 'scroll' && pageSet && viewport > 0 && contentHeight > 3 * viewport;
   const turnPage = (direction: 1 | -1) => {
     const next = page + direction;
@@ -1005,7 +1051,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
     const start = { x: touch.pageX, y: touch.pageY };
     holdStart.current = start;
     touchIsTap.current = true;
-    swiped.current = false;
+    pull.current = null;
     measureContent();
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
@@ -1036,14 +1082,23 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
       }
       const dx = touch.pageX - holdStart.current.x;
       const dy = touch.pageY - holdStart.current.y;
-      if (
-        mode === 'page' &&
-        !swiped.current &&
-        Math.abs(dx) > SWIPE_PX &&
-        Math.abs(dx) > 2 * Math.abs(dy)
-      ) {
-        swiped.current = true;
-        turnPage(dx < 0 ? 1 : -1);
+      // In page mode the page goes with the finger, like a leaf held at its edge.
+      if (mode === 'page' && !turning.current) {
+        if (
+          pull.current === null &&
+          Math.abs(dx) > PULL_START_PX &&
+          Math.abs(dx) > 1.5 * Math.abs(dy)
+        ) {
+          pull.current = 0;
+          touchIsTap.current = false;
+          clearHold();
+        }
+        if (pull.current !== null) {
+          // Where there is no page to go to, the page gives only a little.
+          const there = page + (dx < 0 ? 1 : -1);
+          pull.current = there < 0 || there >= starts.length ? dx / 4 : dx;
+          turnX.setValue(pull.current);
+        }
       }
       return;
     }
@@ -1070,8 +1125,32 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
     );
   };
 
+  /** The finger let go of a pulled page: it turns when pulled far enough, else it goes back. */
+  const releasePull = () => {
+    const pulled = pull.current;
+    if (pulled === null) return false;
+    pull.current = null;
+    const direction = pulled < 0 ? 1 : -1;
+    const there = page + direction;
+    const far = Math.abs(pulled) > Math.min(PULL_TURN_PX, windowWidth * PULL_TURN_SHARE);
+    if (far && there >= 0 && there < starts.length) turnPage(direction);
+    else {
+      Animated.timing(turnX, {
+        toValue: 0,
+        duration: PULL_BACK_MS,
+        easing: Easing.out(Easing.quad),
+        useNativeDriver: true,
+      }).start();
+    }
+    return true;
+  };
+
   const onTouchEnd = () => {
     clearHold();
+    if (releasePull()) {
+      touchIsTap.current = false;
+      return;
+    }
     if (drag.current) {
       // The selection stays; lifting the finger only ends the slide.
       drag.current = null;
@@ -1087,6 +1166,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
   const onTouchCancel = () => {
     clearHold();
     touchIsTap.current = false;
+    releasePull();
     if (!drag.current) return;
     drag.current = null;
     setDragging(false);
@@ -1322,7 +1402,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
                         style={
                           p === 0
                             ? styles.titleChunk
-                            : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
+                            : [
+                                styles.chunk,
+                                {
+                                  fontSize: blockType[p].font,
+                                  lineHeight: blockType[p].lineHeight,
+                                },
+                                blockType[p].kind === 'h' && styles.headingChunk,
+                              ]
                         }
                         onLayout={(event) => {
                           (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
@@ -1390,7 +1477,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
                         p === 0
                           ? styles.titleBlock
                           : blockLines
-                            ? [styles.paragraph, { height: blockLines.length * lineHeight }]
+                            ? [
+                                styles.paragraph,
+                                { height: blockLines.length * blockType[p].lineHeight },
+                              ]
                             : !measuredAhead(p)
                               ? [styles.paragraph, { height: estimatedHeight(p) }]
                               : // Measured behind the page once it is up: not for the eye.
@@ -1416,7 +1506,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES }: ReaderP
                       {blockLines
                         ? drawn?.[p] !== false &&
                           blockLines.map((line, l) => (
-                            <View key={l} style={[styles.line, { height: lineHeight }]}>
+                            <View
+                              key={l}
+                              style={[styles.line, { height: blockType[p].lineHeight }]}
+                            >
                               {chunks
                                 .slice(line.start, line.end)
                                 .map((_, i) =>
@@ -1841,13 +1934,14 @@ const makeStyles = (colors: Palette) =>
     thumbStrip: {
       position: 'absolute',
       top: spacing.xs,
-      width: THUMB_STRIP,
+      // Up to the edge too, so that a touch beside the handle still takes it.
+      width: THUMB_STRIP + THUMB_INSET,
       height: THUMB_HEIGHT,
       alignItems: 'flex-end',
-      paddingRight: 3,
+      paddingRight: THUMB_INSET,
     },
-    thumb: { width: 5, height: THUMB_HEIGHT, borderRadius: 3, backgroundColor: colors.border },
-    thumbHeld: { width: 7, backgroundColor: colors.muted },
+    thumb: { width: 6, height: THUMB_HEIGHT, borderRadius: 3, backgroundColor: colors.border },
+    thumbHeld: { width: 8, backgroundColor: colors.muted },
     zoom: { flex: 1, backgroundColor: colors.background },
     zoomAcross: { flexGrow: 1, alignItems: 'center' },
     zoomDown: { flexGrow: 1, justifyContent: 'center' },
@@ -1863,6 +1957,7 @@ const makeStyles = (colors: Palette) =>
     line: { flexDirection: 'row' },
     stretch: { flexGrow: 1, marginHorizontal: -SEAM },
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
+    headingChunk: { fontWeight: '700' },
     picked: { backgroundColor: colors.selected },
     saved: { color: colors.savedText, textDecorationLine: 'underline' },
     bar: {
