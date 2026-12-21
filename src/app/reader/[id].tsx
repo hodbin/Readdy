@@ -983,22 +983,35 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     last: 0,
     running: false,
   });
-  const watchFrames = useCallback((kind: 'scroll' | 'turn', ms: number) => {
-    const watch = frameWatch.current;
-    watch.kind = kind;
-    watch.until = timeNow() + ms;
-    if (watch.running) return;
-    watch.running = true;
-    watch.last = 0;
-    const tick = () => {
-      const now = timeNow();
-      if (watch.last > 0) addFrame(smooth.current[watch.kind], now - watch.last);
-      watch.last = now;
-      if (now < watch.until) requestAnimationFrame(tick);
-      else watch.running = false;
-    };
-    requestAnimationFrame(tick);
-  }, []);
+  const keepSmoothness = useCallback(() => {
+    const measured = smooth.current;
+    if (measured.scroll.frames + measured.turn.frames === 0) return;
+    setSetting(db, SMOOTH_SETTING, JSON.stringify(measured)).catch(() => {});
+  }, [db]);
+  // Kept when the reader is left, and each time the page comes to rest.
+  useEffect(() => keepSmoothness, [keepSmoothness]);
+  const watchFrames = useCallback(
+    (kind: 'scroll' | 'turn', ms: number) => {
+      const watch = frameWatch.current;
+      watch.kind = kind;
+      watch.until = timeNow() + ms;
+      if (watch.running) return;
+      watch.running = true;
+      watch.last = 0;
+      const tick = () => {
+        const now = timeNow();
+        if (watch.last > 0) addFrame(smooth.current[watch.kind], now - watch.last);
+        watch.last = now;
+        if (now < watch.until) requestAnimationFrame(tick);
+        else {
+          watch.running = false;
+          keepSmoothness();
+        }
+      };
+      requestAnimationFrame(tick);
+    },
+    [keepSmoothness],
+  );
   /** When the lines of a new stretch were asked for; 0 when none are awaited. */
   const bandAsked = useRef(0);
   useLayoutEffect(() => {
@@ -1007,14 +1020,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     bandAsked.current = 0;
     if (took > smooth.current.drawWorst) smooth.current.drawWorst = took;
   }, [scrollBand]);
-  useEffect(
-    () => () => {
-      const measured = smooth.current;
-      if (measured.scroll.frames + measured.turn.frames === 0) return;
-      setSetting(db, SMOOTH_SETTING, JSON.stringify(measured)).catch(() => {});
-    },
-    [db],
-  );
   /** The stretch scrolled to while a page was turning: its lines are drawn once the page rests. */
   const pendingBand = useRef<number | null>(null);
   const latestBand = useRef(scrollBand);
