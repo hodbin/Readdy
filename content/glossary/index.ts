@@ -17,6 +17,7 @@ import trTheMapInTheHead from './tr/the-map-in-the-head.json';
 import trWhyWeForgetNewWords from './tr/why-we-forget-new-words.json';
 import trTheEmptyWall from './tr/the-empty-wall.json';
 import trTheSmellOnTheirHands from './tr/the-smell-on-their-hands.json';
+import trTheSmellThatMovedParliament from './tr/the-smell-that-moved-parliament.json';
 
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
@@ -36,5 +37,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheSeedThatSlept,
     trTheSmellOnTheirHands,
     trTheSummerTheyCouldNotStopDancing,
+    trTheSmellThatMovedParliament,
   ],
 };
