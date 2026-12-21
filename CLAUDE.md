@@ -67,6 +67,9 @@ the owner to start the next.
   2026-12-21 at the owner's request: reading in pages, the place where the
   user stopped, a fast scroll handle, and the figures and tables of a PDF
   (needs APK 1.7.0, not tried on the phone yet). See "Agreed designs for later milestones".
+- Added 2026-12-21: levels C1 and C2 (`prompts/write-text.md` version 2);
+  the owner asked for five C1 and three C2 texts, prepared by Opus agents
+  in git worktrees (`.claude/worktrees/`, skipped by every check).
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
@@ -361,7 +364,7 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
 - The reader lays every word out as its own box (needed to find the word
   under a finger), so text cannot be justified with `textAlign`. Word widths
-  are measured once (hidden, then a short fade); after that the reader breaks
+  are measured once (hidden, then a short fade; see the kept widths below); after that the reader breaks
   the lines itself (`breakLines` in `src/reader/layout.ts`) and renders one
   row per line, with stretch boxes between the words of a justified line. A
   rotation or a font size change (widths scale with the font size) is
@@ -389,11 +392,30 @@ docs/checklists/ step-by-step lists for first-time tasks
   stutter), with the longest page turn and the longest wait for new lines.
   The last reading is kept in the settings (`reader_smooth`) and shown at
   the end of the settings screen in test builds.
-- A long text is measured in portions of about 400 words (`portionEnd` in
-  `src/reader/layout.ts`): the page is shown when the first portion is set;
-  the others are measured one after another behind it, and until then a
-  paragraph is an empty box of an estimated height. Opening a saved word far
-  down has its paragraph measured with the first portion.
+- Word widths are kept on the phone (asked by the owner 2026-12-21;
+  `src/reader/widthCache.ts`, stored with `expo-sqlite/kv-store` by
+  `src/db/widthStore.ts` and read at once for the first frame): one number
+  per word (its characters, the space after it, bold or not) for a font
+  size of 1, shared by all texts, sizes and both orientations. Only words
+  not yet known are laid out to be measured; a text read before, or made of
+  known words, has its lines and its pages from the first frame. A reported
+  width that differs by more than 0.6 dp replaces the kept one (the phone's
+  font changed); the cache starts empty for another font scale or density.
+  It stays on the device and is not in the backup.
+- Lines come from `breakLinesOnce`, which hands back the same array while
+  widths, page width and font size are unchanged, so learning a width does
+  not redraw the paragraphs it does not concern.
+- The page boundaries are not stored (the owner asked, 2026-12-21): with
+  the widths known they are plain arithmetic over the lines (`mapLines`,
+  `pageStarts`, a few milliseconds), fixed from the first frame, and a
+  stored copy would have to be thrown away with every change of screen
+  size, inset or figure height.
+- A long text with unknown words is measured in portions of about 400 words
+  (`portionEnd` in `src/reader/layout.ts`): the page is shown when the first
+  portion is set; the others are measured one after another behind it, and
+  until then a paragraph is an empty box of an estimated height (the box
+  keeps that height while its unknown words are measured in it). Opening a
+  saved word far down has its paragraph measured with the first portion.
 - The reader has two modes, switched in its header and kept in the settings
   (`reader.mode`, asked by the owner 2026-12-21): scrolling, and pages turned
   with a sideways swipe or the buttons of the bar below. Pages are cut from

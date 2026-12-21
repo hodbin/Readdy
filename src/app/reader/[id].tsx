@@ -19,6 +19,7 @@ import {
   Image,
   Linking,
   Modal,
+  PixelRatio,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -73,7 +74,7 @@ import {
   type Chunk,
   type Line,
   type Rect,
-  breakLines,
+  breakLinesOnce,
   estimateLineCount,
   portionEnd,
 } from '@/reader/layout';
@@ -89,6 +90,8 @@ import {
 } from '@/reader/settle';
 import { addFrame, noSmoothness, SMOOTH_SETTING } from '@/reader/smooth';
 import { tokenize } from '@/reader/tokenize';
+import { noteWidth as learnWidth, widthKey } from '@/reader/widthCache';
+import { getWidthCache, keepWidthCache } from '@/db/widthStore';
 
 /** Words picked so far; they always belong to a single sentence. */
 interface Picked {
@@ -119,11 +122,6 @@ const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
 /** A measured page width this close to the expected one is from the current orientation. */
 const SAME_ORIENTATION_PX = 40;
-interface MeasuredWidth {
-  width: number;
-  /** The font size the width was measured at; widths scale with it. */
-  fontSize: number;
-}
 /** Stretch boxes overlap their neighbours by this much, so a highlight shows no seam. */
 const SEAM = 1;
 /** Width of a space in the reading font, as a share of the font size (serif fonts: about a quarter). */
@@ -388,9 +386,26 @@ const BlockLines = memo(function BlockLines({
   );
 });
 
-/** The words of a block that has no lines yet: laid out once to be measured. */
-const LooseWords = memo(function LooseWords(words: BlockWords) {
-  return <>{words.chunks.map((_, c) => chunkNode(words, c, false))}</>;
+/**
+ * The words of a block that has no lines yet, laid out once to be measured:
+ * only those whose width is not known (`keys` and `known`; all of them for
+ * the title, which is not set in lines). `learnt` has it drawn again when
+ * widths have come in.
+ */
+const LooseWords = memo(function LooseWords({
+  keys,
+  known,
+  ...words
+}: BlockWords & {
+  keys: string[] | null;
+  known: ReadonlyMap<string, number>;
+  learnt: number;
+}) {
+  return (
+    <>
+      {words.chunks.map((_, c) => (keys && known.has(keys[c]) ? null : chunkNode(words, c, false)))}
+    </>
+  );
 });
 
 interface ReaderProps {
@@ -456,46 +471,48 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const [scrollBand, setScrollBand] = useState(0);
   /** Top of the first paragraph within the page. */
   const [firstParagraphTop, setFirstParagraphTop] = useState(0);
-  // Width of each chunk and the font size it was measured at. Widths are
-  // measured once; lines are then worked out here, so turning the phone or
+  // How wide every word is comes from the widths kept on the phone
+  // (src/reader/widthCache.ts); a word that is not known yet is laid out once
+  // to be measured. Lines are then worked out here, so turning the phone or
   // changing the font size needs no new measuring before the page is right.
-  const [chunkWidths, setChunkWidths] = useState<MeasuredWidth[][]>([]);
-  const pendingWidths = useRef<MeasuredWidth[][]>([]);
+  const widthCache = useMemo(
+    () => getWidthCache(`${readingFont}:${PixelRatio.getFontScale()}:${PixelRatio.get()}`),
+    [],
+  );
+  /** Counts up when a width was learnt: the lines that waited for it can be set. */
+  const [widthsLearnt, setWidthsLearnt] = useState(0);
+  /** What a reported width belongs to; filled in below, once the words are known. */
+  const widthInfo = useRef<{ keys: string[][]; kinds: string | null | undefined }>({
+    keys: [],
+    kinds: undefined,
+  });
+  const pendingWidths = useRef<{ p: number; c: number; width: number; fontSize: number }[]>([]);
   const widthTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flushWidths = useCallback(() => {
     widthTimer.current = null;
     const fresh = pendingWidths.current;
     pendingWidths.current = [];
-    setChunkWidths((previous) => {
-      let changed = false;
-      const next = [...previous];
-      fresh.forEach((row, p) => {
-        row.forEach((measured, c) => {
-          const old = previous[p]?.[c];
-          if (
-            old &&
-            old.fontSize === measured.fontSize &&
-            Math.abs(old.width - measured.width) < 0.1
-          ) {
-            return;
-          }
-          if (next[p] === previous[p]) next[p] = [...(previous[p] ?? [])];
-          next[p][c] = measured;
-          changed = true;
-        });
-      });
-      return changed ? next : previous;
-    });
-  }, []);
+    const { keys, kinds: blockKinds } = widthInfo.current;
+    let learnt = false;
+    for (const { p, c, width, fontSize: at } of fresh) {
+      const key = keys[p]?.[c];
+      if (key === undefined) continue;
+      const kind = blockKinds?.[p - 1];
+      const font = kind === 'c' || kind === 's' ? at * SMALL_TYPE : at;
+      if (learnWidth(widthCache, key, width, font)) learnt = true;
+    }
+    if (learnt) setWidthsLearnt((count) => count + 1);
+  }, [widthCache]);
   useEffect(
     () => () => {
       if (widthTimer.current) clearTimeout(widthTimer.current);
       widthTimer.current = null;
+      keepWidthCache(widthCache);
     },
-    [],
+    [widthCache],
   );
   const noteWidth = (p: number, c: number, width: number) => {
-    (pendingWidths.current[p] ??= [])[c] = { width, fontSize };
+    pendingWidths.current.push({ p, c, width, fontSize });
     if (widthTimer.current) clearTimeout(widthTimer.current);
     widthTimer.current = setTimeout(flushWidths, WIDTHS_QUIET_MS);
   };
@@ -518,6 +535,21 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       ),
     [tokens],
   );
+  /** What each chunk's width is kept under: a heading is set bold. */
+  const chunkKeys = useMemo(
+    () =>
+      paragraphChunks.map((chunks, p) =>
+        p === 0
+          ? []
+          : chunks.map((chunk, c) =>
+              widthKey(chunk, c < chunks.length - 1, kinds?.[p - 1] === 'h'),
+            ),
+      ),
+    [paragraphChunks, kinds],
+  );
+  useLayoutEffect(() => {
+    widthInfo.current = { keys: chunkKeys, kinds };
+  }, [chunkKeys, kinds]);
 
   const paddingLeft = spacing.md + insets.left;
   // Each line ends with the space after its last word.
@@ -613,21 +645,29 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     () =>
       paragraphChunks.map((chunks, p) => {
         if (p === 0) return null;
+        const { font } = blockType[p];
         const widths: number[] = [];
         for (let c = 0; c < chunks.length; c++) {
-          const measured = chunkWidths[p]?.[c];
-          if (!measured) return undefined;
-          widths.push((measured.width * fontSize) / measured.fontSize);
+          const unit = widthCache.widths.get(chunkKeys[p][c]);
+          if (unit === undefined) return undefined;
+          widths.push(unit * font);
         }
-        return breakLines(widths, pageWidth, blockType[p].font);
+        // The same lines as before where nothing changed: they are not drawn again.
+        return breakLinesOnce(chunks, widths, pageWidth, font);
       }),
-    [paragraphChunks, chunkWidths, fontSize, pageWidth, blockType],
+    // widthsLearnt stands for what the cache holds.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [paragraphChunks, chunkKeys, widthCache, widthsLearnt, pageWidth, blockType],
   );
   /** The first paragraph that still has to be measured; past the end when none is left. */
   const firstUnset = useMemo(() => {
     const index = lines.findIndex((blockLines) => blockLines === undefined);
     return index < 0 ? lines.length : index;
   }, [lines]);
+  // Every word of the text is known: what was learnt is kept for next time.
+  useEffect(() => {
+    if (firstUnset >= lines.length) keepWidthCache(widthCache);
+  }, [firstUnset, lines.length, widthCache]);
   const nearSet = useMemo(() => {
     for (let p = Math.max(1, nearParagraph); p <= nearEnd; p++) {
       if (lines[p] === undefined) return false;
@@ -1679,8 +1719,13 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                               ]
                             : !measuredAhead(p)
                               ? [styles.paragraph, { height: estimatedHeight(p) }]
-                              : // Measured behind the page once it is up: not for the eye.
-                                [styles.unset, pageSet && styles.unseen]
+                              : // Its unknown words are measured behind the page once it
+                                // is up: not for the eye, and in the room it is given.
+                                [
+                                  styles.unset,
+                                  { height: estimatedHeight(p) },
+                                  pageSet && styles.unseen,
+                                ]
                       }
                       onLayout={(event) => {
                         const { x, y, width } = event.nativeEvent.layout;
@@ -1702,7 +1747,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                       {blockLines ? (
                         <BlockLines lines={blockLines} from={range.from} to={range.to} {...words} />
                       ) : (
-                        measuredAhead(p) && <LooseWords {...words} />
+                        measuredAhead(p) && (
+                          <LooseWords
+                            keys={p === 0 ? null : chunkKeys[p]}
+                            known={widthCache.widths}
+                            learnt={widthsLearnt}
+                            {...words}
+                          />
+                        )
                       )}
                     </View>
                   </Fragment>
@@ -2135,7 +2187,12 @@ const makeStyles = (colors: Palette) =>
       backgroundColor: colors.background,
     },
     /** A paragraph whose words are still being measured. */
-    unset: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: PARAGRAPH_GAP },
+    unset: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      overflow: 'hidden',
+      marginBottom: PARAGRAPH_GAP,
+    },
     unseen: { opacity: 0 },
     line: { flexDirection: 'row' },
     stretch: { flexGrow: 1, marginHorizontal: -SEAM },

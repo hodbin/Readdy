@@ -155,6 +155,38 @@ export function breakLines(widths: number[], width: number, fontSize: number): L
   return lines;
 }
 
+const brokenBefore = new WeakMap<
+  object,
+  { widths: number[]; width: number; fontSize: number; lines: Line[] }
+>();
+
+/**
+ * `breakLines` for one block (`block` is whatever stands for it, such as its
+ * list of chunks), giving back the very same lines as last time while the
+ * widths, the page width and the font size are the same. What draws the
+ * lines can then see that nothing has changed and leave them alone.
+ */
+export function breakLinesOnce(
+  block: object,
+  widths: number[],
+  width: number,
+  fontSize: number,
+): Line[] {
+  const before = brokenBefore.get(block);
+  if (
+    before &&
+    before.width === width &&
+    before.fontSize === fontSize &&
+    before.widths.length === widths.length &&
+    before.widths.every((one, index) => one === widths[index])
+  ) {
+    return before.lines;
+  }
+  const lines = breakLines(widths, width, fontSize);
+  brokenBefore.set(block, { widths, width, fontSize, lines });
+  return lines;
+}
+
 /** About this many words are measured at a time when a text is opened. */
 export const PORTION_WORDS = 400;
 
