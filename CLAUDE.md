@@ -68,8 +68,17 @@ the owner to start the next.
   user stopped, a fast scroll handle, and the figures and tables of a PDF
   (needs APK 1.7.0, not tried on the phone yet). See "Agreed designs for later milestones".
 - Added 2026-12-21: levels C1 and C2 (`prompts/write-text.md` version 2);
-  the owner asked for five C1 and three C2 texts, prepared by Opus agents
-  in git worktrees (`.claude/worktrees/`, skipped by every check).
+  the owner asked for five C1 and three C2 texts, each prepared whole by
+  one Opus agent in a git worktree (`.claude/worktrees/`, skipped by every
+  check; about 15 minutes a text, all eight in parallel) and merged with
+  the two index files set to `merge=union`. Drafts awaiting the owner's
+  read-through: C1 `the-map-in-the-head`, `the-seed-that-slept`,
+  `the-smell-on-their-hands`, `the-summer-they-could-not-stop-dancing`,
+  `the-box-that-shrank-the-world`; C2 `the-smell-that-moved-parliament`,
+  `the-bridge-that-walked-back`, `the-year-the-summer-stayed-away`. The
+  agents read most sources through the fetch tool's summaries, and three
+  texts took the meanings of common words from the other texts before a
+  read-through: check facts and generic meanings when the owner asks.
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
