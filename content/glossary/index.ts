@@ -11,6 +11,7 @@ import trTheSlowestDrop from './tr/the-slowest-drop.json';
 import trTheWrongSuitcase from './tr/the-wrong-suitcase.json';
 import trTheWindmillFromTheScrapyard from './tr/the-windmill-from-the-scrapyard.json';
 import trTheValleyUnderTheAtlantic from './tr/the-valley-under-the-atlantic.json';
+import trTheMapInTheHead from './tr/the-map-in-the-head.json';
 import trWhyWeForgetNewWords from './tr/why-we-forget-new-words.json';
 import trTheEmptyWall from './tr/the-empty-wall.json';
 
@@ -28,5 +29,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheWindmillFromTheScrapyard,
     trTheValleyUnderTheAtlantic,
     trTheEmptyWall,
+    trTheMapInTheHead,
   ],
 };
