@@ -34,6 +34,11 @@
   "reader": {
     "save": "Kaydet",
     "smallerText": "Yazıyı küçült",
+    "pageMode": "Sayfa sayfa oku",
+    "scrollMode": "Kaydırarak oku",
+    "previousPage": "Önceki sayfa",
+    "nextPage": "Sonraki sayfa",
+    "pageOf": "{{page}} / {{pages}}",
     "largerText": "Yazıyı büyüt",
     "markRead": "Okudum olarak işaretle",
     "sources": "Bu metin gerçek bilgilere dayanır; anlatım Readdy'ye aittir. Bilgilerin alındığı kaynaklar:",

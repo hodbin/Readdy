@@ -343,6 +343,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   the others are measured one after another behind it, and until then a
   paragraph is an empty box of an estimated height. Opening a saved word far
   down has its paragraph measured with the first portion.
+- The reader has two modes, switched in its header and kept in the settings
+  (`reader.mode`, asked by the owner 2026-12-21): scrolling, and pages turned
+  with a sideways swipe or the buttons of the bar below. Pages are cut from
+  the lines (`src/reader/pages.ts`: whole lines, the tail on a page of its
+  own when it does not fit); a page is the same scroll view moved to the
+  page's start with scrolling off, and two paper-coloured masks hide the
+  lines of the neighbouring pages. The place is an anchor (block and first
+  chunk of the top line), so it survives a rotation and a font size change.
+- Where the user stopped is remembered per text (`reading_positions`,
+  `src/db/readingPositions.ts`), written a moment after the page comes to
+  rest and restored when the text is opened, unless it is opened from a
+  saved word. It stays on the device, not in the backup file. There is no
+  hand-set bookmark.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the

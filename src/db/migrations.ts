@@ -157,6 +157,19 @@ export const MIGRATIONS: Migration[] = [
       ALTER TABLE own_texts_new RENAME TO own_texts;
     `,
   },
+  {
+    // Where the user stopped reading a text, so that it opens there again.
+    version: 9,
+    sql: `
+      CREATE TABLE reading_positions (
+        text_id    TEXT PRIMARY KEY,
+        paragraph  INTEGER NOT NULL,
+        chunk      INTEGER NOT NULL,
+        fraction   REAL NOT NULL,
+        updated_at INTEGER NOT NULL
+      );
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

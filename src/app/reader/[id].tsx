@@ -26,6 +26,7 @@ import {
   type ScaledSize,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
@@ -38,7 +39,18 @@ import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords
 import { getSetting, setSetting } from '@/db/settings';
 import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
 import { translateFromEnglish } from '@/device/translate';
+import { getReadingPosition, setReadingPosition } from '@/db/readingPositions';
 import { isTextRead, setTextRead } from '@/db/textProgress';
+import {
+  lineAt,
+  lineIndex,
+  mapLines,
+  pageOf,
+  pageStarts,
+  TEXT_START,
+  topOf,
+  type Anchor,
+} from '@/reader/pages';
 import {
   DEFAULT_FONT_SIZE,
   FONT_SIZE_SETTING,
@@ -108,6 +120,15 @@ const SEAM = 1;
 /** Width of a space in the reading font, as a share of the font size (serif fonts: about a quarter). */
 const SPACE_WIDTH_IN_FONT_SIZES = 0.25;
 const NOTHING_PICKED: ReadonlySet<number> = new Set();
+/** How the text is moved through: by scrolling, or page by page like a book. */
+type ReaderMode = 'scroll' | 'page';
+const READER_MODE_SETTING = 'reader.mode';
+/** Room above the first line of a page. */
+const PAGE_TOP_PAD = spacing.md;
+/** A sideways move this long turns the page. */
+const SWIPE_PX = 48;
+/** The place is written down when the page has rested this long. */
+const POSITION_SAVE_MS = 600;
 
 /** An in-progress press-and-slide selection. */
 interface Drag {
@@ -156,7 +177,7 @@ interface ReaderProps {
 }
 
 function Reader({ text, entryParam, own = false }: ReaderProps) {
-  const { styles } = useThemed(makeStyles);
+  const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
   const insets = useSafeAreaInsets();
@@ -186,6 +207,8 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
   const drag = useRef<Drag | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdStart = useRef({ x: 0, y: 0 });
+  /** True once this touch has turned the page. */
+  const swiped = useRef(false);
   /** True while the current touch can still turn out to be a short tap. */
   const touchIsTap = useRef(false);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
@@ -293,6 +316,27 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
   const [measureUpTo, setMeasureUpTo] = useState(0);
   const measuring = Math.max(measureUpTo, firstPortionEnd);
 
+  const [mode, setMode] = useState<ReaderMode>('scroll');
+  const modeRef = useRef<ReaderMode>('scroll');
+  /** In page mode: the place the shown page holds. The page follows it through every new layout. */
+  const [pageAnchor, setPageAnchor] = useState<Anchor>(TEXT_START);
+  /** While scrolling: the line at the top and how far the page is from it; follows the finger without a render. */
+  const anchorRef = useRef<Anchor & { dy: number }>({ ...TEXT_START, dy: 0 });
+  const scrollY = useRef(0);
+  /** The block where the user is: its portion is measured ahead of its turn. */
+  const [nearParagraph, setNearParagraph] = useState(0);
+  /** True from opening a text at the place it was left until that place is shown. */
+  const [restoring, setRestoring] = useState(false);
+  const nearEnd = useMemo(
+    () => portionEnd(chunkCounts, nearParagraph),
+    [chunkCounts, nearParagraph],
+  );
+  const measuredAhead = (p: number) => p <= measuring || (p >= nearParagraph && p <= nearEnd);
+  /** Height of the part of the screen the text is read in. */
+  const [viewport, setViewport] = useState(0);
+  /** Height of what follows the text: sources and the "read" button. */
+  const [tailHeight, setTailHeight] = useState(0);
+
   // Lines of each paragraph: null for the title, undefined until every width
   // of the paragraph is known.
   const lines = useMemo(
@@ -314,8 +358,15 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
     const index = lines.findIndex((blockLines) => blockLines === undefined);
     return index < 0 ? lines.length : index;
   }, [lines]);
-  // The page can be shown as soon as its first portion is set.
-  const pageSet = firstUnset > firstPortionEnd;
+  const nearSet = useMemo(() => {
+    for (let p = Math.max(1, nearParagraph); p <= nearEnd; p++) {
+      if (lines[p] === undefined) return false;
+    }
+    return true;
+  }, [lines, nearParagraph, nearEnd]);
+  // The page can be shown as soon as its first portion is set; a page of a
+  // book, or the place a text is opened at, also needs its own lines.
+  const pageSet = firstUnset > firstPortionEnd && (nearSet || !(mode === 'page' || restoring));
   /** Height of a paragraph that has not been measured yet. */
   const estimatedHeight = (p: number) =>
     estimateLineCount(
@@ -376,6 +427,85 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
     latestLayout.current = { lines, lineHeight, layoutKey };
   }, [lines, lineHeight, layoutKey]);
 
+  // Where every line is, worked out from the lines alone (a block that is not
+  // measured yet counts with its estimate): pages are cut from it, and the
+  // place being read is found again after the lines have changed.
+  const lineMap = useMemo(
+    () =>
+      mapLines(
+        lines.map((blockLines, p) =>
+          blockLines === null
+            ? 0
+            : blockLines
+              ? blockLines.length
+              : Math.round(estimatedHeight(p) / lineHeight),
+        ),
+        lineHeight,
+        firstParagraphTop,
+        PARAGRAPH_GAP,
+      ),
+    // estimatedHeight depends only on what is listed here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lines, lineHeight, firstParagraphTop, pageWidth, fontSize],
+  );
+  const starts = useMemo(
+    () =>
+      mode === 'page' ? pageStarts(lineMap, lineHeight, viewport, tailHeight, PAGE_TOP_PAD) : [0],
+    [mode, lineMap, lineHeight, viewport, tailHeight],
+  );
+  /** Top of the line an anchor names; the title's block is the top of the text. */
+  const anchorTop = (anchor: Anchor): number => {
+    if (anchor.paragraph === 0) return 0;
+    const line = lines[anchor.paragraph]?.findIndex(
+      (one) => anchor.chunk >= one.start && anchor.chunk < one.end,
+    );
+    return topOf(lineMap, lineIndex(lineMap, anchor.paragraph, Math.max(0, line ?? 0)));
+  };
+  /** The place a line of the map stands for. */
+  const anchorOfLine = (index: number): Anchor => {
+    const paragraph = lineMap.paragraphs[index];
+    if (paragraph === undefined) return { paragraph: lines.length, chunk: 0 };
+    return { paragraph, chunk: lines[paragraph]?.[lineMap.lines[index]]?.start ?? 0 };
+  };
+  const page = mode === 'page' ? pageOf(starts, anchorTop(pageAnchor)) : 0;
+  // The page is kept where it is being read: at its page of the book, or,
+  // while scrolling, at the same line when lines above it have changed.
+  useLayoutEffect(() => {
+    if (!pageSet || viewport <= 0) return;
+    const target =
+      mode === 'page'
+        ? starts[page]
+        : Math.max(0, anchorTop(anchorRef.current) + anchorRef.current.dy);
+    if (Math.abs(target - scrollY.current) < 1) return;
+    scrollY.current = target;
+    scrollRef.current?.scrollTo({ y: target, animated: false });
+    // anchorTop depends only on what is listed here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageSet, viewport, mode, starts, page, lineMap, pageAnchor]);
+
+  // The place is written down a moment after the page has come to rest.
+  const positionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingPosition = useRef<(() => void) | null>(null);
+  const notePosition = (anchor: Anchor) => {
+    if (!text) return;
+    const id = text.id;
+    const fraction = anchorTop(anchor) / Math.max(1, lineMap.end);
+    pendingPosition.current = () => {
+      pendingPosition.current = null;
+      setNearParagraph(anchor.paragraph);
+      setReadingPosition(db, id, { ...anchor, fraction }).catch(() => {});
+    };
+    if (positionTimer.current) clearTimeout(positionTimer.current);
+    positionTimer.current = setTimeout(() => pendingPosition.current?.(), POSITION_SAVE_MS);
+  };
+  useEffect(
+    () => () => {
+      if (positionTimer.current) clearTimeout(positionTimer.current);
+      pendingPosition.current?.();
+    },
+    [],
+  );
+
   /** Boxes of a block's chunks, relative to the block. */
   const rectsOf = (p: number): (Rect | undefined)[] => {
     const rects = chunkRects.current[p] ?? [];
@@ -429,7 +559,10 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }).start(({ finished }) => {
-      if (finished) setSettledFor(latestLayout.current.layoutKey);
+      if (!finished) return;
+      setSettledFor(latestLayout.current.layoutKey);
+      // The place the text was left at is on the screen now.
+      setRestoring(false);
     });
   }, [pageOpacity, finishSettle]);
   // Turning the phone lays the old lines out at the new width at once, before
@@ -523,7 +656,11 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
         // The paragraph may not be drawn yet: its line is enough to know where it is.
         const layout = latestLayout.current;
         const line = layout.lines[p]?.findIndex((l) => chunk >= l.start && chunk < l.end) ?? -1;
-        if (offset && line >= 0) {
+        if (modeRef.current === 'page') {
+          // The page that holds the word is shown.
+          setPageAnchor({ paragraph: p, chunk: Math.max(0, chunk) });
+          setNearParagraph(p);
+        } else if (offset && line >= 0) {
           scrollRef.current?.scrollTo({
             y: Math.max(offset.y + line * layout.lineHeight - 96, 0),
             animated: true,
@@ -573,17 +710,37 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
         setFontSize(wantedFontSize.current);
       })
       .catch(() => {});
+    getSetting(db, READER_MODE_SETTING)
+      .then((stored) => {
+        if (cancelled || stored !== 'page') return;
+        modeRef.current = 'page';
+        setMode('page');
+      })
+      .catch(() => {});
     if (textId) {
       isTextRead(db, textId)
         .then((read) => {
           if (!cancelled) setIsRead(read);
         })
         .catch(() => {});
+      // Opened from a saved word the text goes to that word instead.
+      if (!entryParam) {
+        getReadingPosition(db, textId)
+          .then((position) => {
+            if (cancelled || !position || position.paragraph === 0) return;
+            const anchor = { paragraph: position.paragraph, chunk: position.chunk };
+            anchorRef.current = { ...anchor, dy: -PAGE_TOP_PAD };
+            setPageAnchor(anchor);
+            setNearParagraph(anchor.paragraph);
+            setRestoring(true);
+          })
+          .catch(() => {});
+      }
     }
     return () => {
       cancelled = true;
     };
-  }, [db, textId]);
+  }, [db, textId, entryParam]);
 
   useEffect(
     () => () => {
@@ -635,6 +792,34 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
     return null;
   };
 
+  /** One page turn per touch. */
+  const turnPage = (direction: 1 | -1) => {
+    const next = page + direction;
+    if (next < 0 || next >= starts.length) return;
+    const anchor =
+      next === 0 ? TEXT_START : anchorOfLine(lineAt(lineMap, starts[next] + PAGE_TOP_PAD - 0.5));
+    setPicked(null);
+    setNotice(null);
+    anchorRef.current = { ...anchor, dy: next === 0 ? 0 : -PAGE_TOP_PAD };
+    setPageAnchor(anchor);
+    setNearParagraph(anchor.paragraph);
+    notePosition(anchor);
+  };
+
+  const toggleMode = () => {
+    const next: ReaderMode = mode === 'page' ? 'scroll' : 'page';
+    if (next === 'page') {
+      const { paragraph, chunk } = anchorRef.current;
+      setPageAnchor({ paragraph, chunk });
+    } else {
+      anchorRef.current = { ...pageAnchor, dy: pageAnchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
+    }
+    setPicked(null);
+    modeRef.current = next;
+    setMode(next);
+    setSetting(db, READER_MODE_SETTING, next).catch(() => {});
+  };
+
   const measureContent = (then?: () => void) => {
     contentRef.current?.measure((_x, _y, _width, _height, pageX, pageY) => {
       contentOrigin.current = { x: pageX, y: pageY };
@@ -684,6 +869,7 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
     const start = { x: touch.pageX, y: touch.pageY };
     holdStart.current = start;
     touchIsTap.current = true;
+    swiped.current = false;
     measureContent();
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
@@ -711,6 +897,17 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
       if (moved > HOLD_SLOP) {
         touchIsTap.current = false;
         clearHold();
+      }
+      const dx = touch.pageX - holdStart.current.x;
+      const dy = touch.pageY - holdStart.current.y;
+      if (
+        mode === 'page' &&
+        !swiped.current &&
+        Math.abs(dx) > SWIPE_PX &&
+        Math.abs(dx) > 2 * Math.abs(dy)
+      ) {
+        swiped.current = true;
+        turnPage(dx < 0 ? 1 : -1);
       }
       return;
     }
@@ -792,6 +989,19 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
   const translated = pickedKey !== null && translatedFor === pickedKey;
   // The unit this selection is only a part of, offered as a whole.
   const widerUnit = found?.kind === 'part' || found?.kind === 'word' ? found.unit : null;
+
+  /** In page mode: whether the picked words are in the lower half of the page. */
+  const pickedLow = (() => {
+    if (mode !== 'page' || !picked || picked.paragraph === 0) return false;
+    const chunk = paragraphChunks[picked.paragraph].findIndex(
+      (one) =>
+        one.sentence === picked.sentence &&
+        one.firstWord <= picked.wordIndexes[0] &&
+        one.lastWord >= picked.wordIndexes[0],
+    );
+    const top = anchorTop({ paragraph: picked.paragraph, chunk: Math.max(0, chunk) });
+    return top - starts[page] > viewport / 2;
+  })();
 
   const onAutoTranslate = (key: string, sentence: string) => {
     setTranslatedFor(key);
@@ -879,6 +1089,17 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
             <View style={styles.headerButtons}>
               <Pressable
                 hitSlop={8}
+                onPress={toggleMode}
+                accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
+              >
+                <Ionicons
+                  name={mode === 'page' ? 'reorder-four-outline' : 'book-outline'}
+                  size={20}
+                  color={colors.text}
+                />
+              </Pressable>
+              <Pressable
+                hitSlop={8}
                 onPress={() => changeFontSize(-1)}
                 accessibilityLabel={t('reader.smallerText')}
               >
@@ -895,176 +1116,268 @@ function Reader({ text, entryParam, own = false }: ReaderProps) {
           ),
         }}
       />
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom }]}
-        scrollEnabled={!dragging}
-        scrollEventThrottle={32}
-        onScroll={(event) => {
-          const band = Math.floor(event.nativeEvent.contentOffset.y / SCROLL_BAND_PX);
-          setScrollBand((previous) => (previous === band ? previous : band));
+      <View
+        style={styles.pageArea}
+        onLayout={(event) => {
+          const { height } = event.nativeEvent.layout;
+          setViewport((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
         }}
       >
-        <Animated.View
-          ref={contentRef}
-          collapsable={false}
-          style={[
-            styles.content,
-            {
-              opacity: pageSet ? pageOpacity : 0,
-              paddingLeft,
-              paddingRight,
-            },
+        <ScrollView
+          ref={scrollRef}
+          contentContainerStyle={[
+            styles.scroll,
+            // Every page of a book can be brought to the top, the last one too.
+            { paddingBottom: mode === 'page' ? viewport : insets.bottom },
           ]}
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
-          onTouchCancel={onTouchCancel}
+          scrollEnabled={!dragging && mode === 'scroll'}
+          showsVerticalScrollIndicator={mode === 'scroll'}
+          scrollEventThrottle={32}
+          onScroll={(event) => {
+            const y = event.nativeEvent.contentOffset.y;
+            const band = Math.floor(y / SCROLL_BAND_PX);
+            setScrollBand((previous) => (previous === band ? previous : band));
+            scrollY.current = y;
+            if (mode !== 'scroll' || !pageSet) return;
+            // Above the first line the title is still on the screen: the top of the text.
+            const index = lineAt(lineMap, y);
+            const anchor = index === 0 ? TEXT_START : anchorOfLine(index);
+            anchorRef.current = { ...anchor, dy: y - (index === 0 ? 0 : topOf(lineMap, index)) };
+            notePosition(anchor);
+          }}
         >
-          {text.level && (
-            <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
-          )}
-          {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
-          {paragraphChunks.map((chunks, p) => {
-            const renderChunk = (c: number, stretch: boolean) => {
-              const chunk = chunks[c];
-              const s = chunk.sentence;
-              const pickedHere =
-                picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
-              const spaceIsPicked = isInsideRun(pickedHere, chunk.endsAfter);
-              return (
-                <Fragment key={c}>
-                  <Text
-                    style={
-                      p === 0
-                        ? styles.titleChunk
-                        : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
-                    }
-                    onLayout={(event) => {
-                      (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
-                      noteLayout();
-                      if (p > 0) noteWidth(p, c, event.nativeEvent.layout.width);
-                    }}
-                  >
-                    {chunk.pieces.map((piece, index) => {
-                      if (piece.wordIndex < 0) {
-                        // Punctuation between two selected words joins the highlight.
-                        return isInsideRun(pickedHere, piece.after) ? (
-                          <Text key={index} style={styles.picked}>
+          <Animated.View
+            ref={contentRef}
+            collapsable={false}
+            style={[
+              styles.content,
+              {
+                opacity: pageSet ? pageOpacity : 0,
+                paddingLeft,
+                paddingRight,
+              },
+            ]}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            onTouchCancel={onTouchCancel}
+          >
+            {text.level && (
+              <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+            )}
+            {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
+            {paragraphChunks.map((chunks, p) => {
+              const renderChunk = (c: number, stretch: boolean) => {
+                const chunk = chunks[c];
+                const s = chunk.sentence;
+                const pickedHere =
+                  picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
+                const spaceIsPicked = isInsideRun(pickedHere, chunk.endsAfter);
+                return (
+                  <Fragment key={c}>
+                    <Text
+                      style={
+                        p === 0
+                          ? styles.titleChunk
+                          : [styles.chunk, { fontSize, lineHeight: lineHeightFor(fontSize) }]
+                      }
+                      onLayout={(event) => {
+                        (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
+                        noteLayout();
+                        if (p > 0) noteWidth(p, c, event.nativeEvent.layout.width);
+                      }}
+                    >
+                      {chunk.pieces.map((piece, index) => {
+                        if (piece.wordIndex < 0) {
+                          // Punctuation between two selected words joins the highlight.
+                          return isInsideRun(pickedHere, piece.after) ? (
+                            <Text key={index} style={styles.picked}>
+                              {piece.text}
+                            </Text>
+                          ) : (
+                            piece.text
+                          );
+                        }
+                        return (
+                          <Text
+                            key={index}
+                            style={[
+                              savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
+                              pickedHere.has(piece.wordIndex) && styles.picked,
+                            ]}
+                          >
                             {piece.text}
                           </Text>
-                        ) : (
-                          piece.text
                         );
-                      }
-                      return (
-                        <Text
-                          key={index}
-                          style={[
-                            savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
-                            pickedHere.has(piece.wordIndex) && styles.picked,
-                          ]}
-                        >
-                          {piece.text}
-                        </Text>
+                      })}
+                      {c < chunks.length - 1 && (
+                        <Text style={spaceIsPicked && styles.picked}> </Text>
+                      )}
+                    </Text>
+                    {stretch && (
+                      // Takes up the extra space of a justified line; part of the
+                      // highlight when the words on both sides are selected.
+                      <View style={[styles.stretch, spaceIsPicked && styles.picked]} />
+                    )}
+                  </Fragment>
+                );
+              };
+              const blockLines = lines[p];
+              return (
+                <View
+                  key={p}
+                  style={
+                    p === 0
+                      ? styles.titleBlock
+                      : blockLines
+                        ? [styles.paragraph, { height: blockLines.length * lineHeight }]
+                        : !measuredAhead(p)
+                          ? [styles.paragraph, { height: estimatedHeight(p) }]
+                          : // Measured behind the page once it is up: not for the eye.
+                            [styles.unset, pageSet && styles.unseen]
+                  }
+                  onLayout={(event) => {
+                    const { x, y, width } = event.nativeEvent.layout;
+                    paragraphOffsets.current[p] = { x, y };
+                    if (p === 1) {
+                      setFirstParagraphTop((previous) =>
+                        Math.abs(previous - y) < 0.5 ? previous : y,
                       );
-                    })}
-                    {c < chunks.length - 1 && <Text style={spaceIsPicked && styles.picked}> </Text>}
-                  </Text>
-                  {stretch && (
-                    // Takes up the extra space of a justified line; part of the
-                    // highlight when the words on both sides are selected.
-                    <View style={[styles.stretch, spaceIsPicked && styles.picked]} />
-                  )}
-                </Fragment>
+                    }
+                    // Every block is as wide as the page.
+                    if (p === 0) {
+                      setMeasuredPageWidth((previous) =>
+                        Math.abs(previous - width) < 0.1 ? previous : width,
+                      );
+                    }
+                  }}
+                >
+                  {blockLines
+                    ? drawn?.[p] !== false &&
+                      blockLines.map((line, l) => (
+                        <View key={l} style={[styles.line, { height: lineHeight }]}>
+                          {chunks
+                            .slice(line.start, line.end)
+                            .map((_, i) =>
+                              renderChunk(
+                                line.start + i,
+                                line.justified && line.start + i < line.end - 1,
+                              ),
+                            )}
+                        </View>
+                      ))
+                    : measuredAhead(p) && chunks.map((_, c) => renderChunk(c, false))}
+                </View>
               );
-            };
-            const blockLines = lines[p];
-            return (
-              <View
-                key={p}
-                style={
-                  p === 0
-                    ? styles.titleBlock
-                    : blockLines
-                      ? [styles.paragraph, { height: blockLines.length * lineHeight }]
-                      : p > measuring
-                        ? [styles.paragraph, { height: estimatedHeight(p) }]
-                        : // Measured behind the page once it is up: not for the eye.
-                          [styles.unset, pageSet && styles.unseen]
-                }
-                onLayout={(event) => {
-                  const { x, y, width } = event.nativeEvent.layout;
-                  paragraphOffsets.current[p] = { x, y };
-                  if (p === 1) {
-                    setFirstParagraphTop((previous) =>
-                      Math.abs(previous - y) < 0.5 ? previous : y,
-                    );
-                  }
-                  // Every block is as wide as the page.
-                  if (p === 0) {
-                    setMeasuredPageWidth((previous) =>
-                      Math.abs(previous - width) < 0.1 ? previous : width,
-                    );
-                  }
-                }}
-              >
-                {blockLines
-                  ? drawn?.[p] !== false &&
-                    blockLines.map((line, l) => (
-                      <View key={l} style={[styles.line, { height: lineHeight }]}>
-                        {chunks
-                          .slice(line.start, line.end)
-                          .map((_, i) =>
-                            renderChunk(
-                              line.start + i,
-                              line.justified && line.start + i < line.end - 1,
-                            ),
-                          )}
-                      </View>
-                    ))
-                  : p <= measuring && chunks.map((_, c) => renderChunk(c, false))}
-              </View>
-            );
-          })}
-        </Animated.View>
-        {text.sources && pageSet && (
+            })}
+          </Animated.View>
           <View
-            style={[
-              styles.sources,
-              { marginLeft: paddingLeft, marginRight: spacing.md + insets.right },
-            ]}
+            onLayout={(event) => {
+              const { height } = event.nativeEvent.layout;
+              setTailHeight((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
+            }}
           >
-            <Text style={styles.sourcesNote}>{t('reader.sources')}</Text>
-            {text.sources.map((source) => (
-              <Pressable
-                key={source.url}
-                hitSlop={4}
-                accessibilityRole="link"
-                onPress={() => void Linking.openURL(source.url).catch(() => undefined)}
+            {text.sources && pageSet && (
+              <View
+                style={[
+                  styles.sources,
+                  { marginLeft: paddingLeft, marginRight: spacing.md + insets.right },
+                ]}
               >
-                <Text style={styles.source}>
-                  {source.title}
-                  <Text style={styles.sourcePublisher}> · {source.publisher}</Text>
-                </Text>
-              </Pressable>
-            ))}
+                <Text style={styles.sourcesNote}>{t('reader.sources')}</Text>
+                {text.sources.map((source) => (
+                  <Pressable
+                    key={source.url}
+                    hitSlop={4}
+                    accessibilityRole="link"
+                    onPress={() => void Linking.openURL(source.url).catch(() => undefined)}
+                  >
+                    <Text style={styles.source}>
+                      {source.title}
+                      <Text style={styles.sourcePublisher}> · {source.publisher}</Text>
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            )}
+            <Pressable
+              style={[styles.readButton, isRead && styles.readButtonDone]}
+              onPress={toggleRead}
+            >
+              <Text style={[styles.readButtonText, isRead && styles.readButtonTextDone]}>
+                {t(isRead ? 'reader.read' : 'reader.markRead')}
+              </Text>
+            </Pressable>
           </View>
+        </ScrollView>
+        {mode === 'page' && page + 1 < starts.length && (
+          // Hides the lines of the next page that would show cut off below this one.
+          <View
+            pointerEvents="none"
+            style={[
+              styles.pageMask,
+              {
+                top:
+                  starts[page + 1] -
+                  starts[page] +
+                  (starts[page + 1] === lineMap.end ? 0 : PAGE_TOP_PAD),
+              },
+            ]}
+          />
         )}
-        <Pressable
-          style={[styles.readButton, isRead && styles.readButtonDone]}
-          onPress={toggleRead}
+        {mode === 'page' && page > 0 && (
+          // The space above a page's first line would show the foot of the line before it.
+          <View pointerEvents="none" style={[styles.pageMaskTop, { height: PAGE_TOP_PAD }]} />
+        )}
+      </View>
+      {mode === 'page' && (
+        <View
+          style={[
+            styles.pageBar,
+            {
+              paddingBottom: Math.max(insets.bottom, spacing.sm),
+              paddingLeft: spacing.md + insets.left,
+              paddingRight: spacing.md + insets.right,
+            },
+          ]}
         >
-          <Text style={[styles.readButtonText, isRead && styles.readButtonTextDone]}>
-            {t(isRead ? 'reader.read' : 'reader.markRead')}
+          <Pressable
+            hitSlop={12}
+            disabled={page === 0}
+            onPress={() => turnPage(-1)}
+            accessibilityLabel={t('reader.previousPage')}
+          >
+            <Ionicons
+              name="chevron-back"
+              size={22}
+              color={page === 0 ? colors.border : colors.text}
+            />
+          </Pressable>
+          <Text style={styles.pageNumber}>
+            {t('reader.pageOf', { page: page + 1, pages: starts.length })}
           </Text>
-        </Pressable>
-      </ScrollView>
+          <Pressable
+            hitSlop={12}
+            disabled={page + 1 >= starts.length}
+            onPress={() => turnPage(1)}
+            accessibilityLabel={t('reader.nextPage')}
+          >
+            <Ionicons
+              name="chevron-forward"
+              size={22}
+              color={page + 1 >= starts.length ? colors.border : colors.text}
+            />
+          </Pressable>
+        </View>
+      )}
 
       {(selection || notice) && (
         <View
           style={[
             styles.bar,
+            // Over the page of a book, so that the page keeps its size: at
+            // the top when the picked words are in the lower half.
+            mode === 'page' && (pickedLow ? styles.barOverTop : styles.barOver),
             {
               paddingBottom: Math.max(insets.bottom, spacing.md),
               paddingLeft: spacing.md + insets.left,
@@ -1207,6 +1520,40 @@ const makeStyles = (colors: Palette) =>
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     muted: { color: colors.muted },
     scroll: { flexGrow: 1 },
+    pageArea: { flex: 1 },
+    pageMask: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: colors.background,
+    },
+    pageMaskTop: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: 0,
+      backgroundColor: colors.background,
+    },
+    pageBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingTop: spacing.sm,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    pageNumber: { fontSize: 13, color: colors.muted },
+    barOver: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+    barOverTop: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: 0,
+      borderTopWidth: 0,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
     headerButtons: {
       flexDirection: 'row',
       alignItems: 'baseline',

@@ -156,6 +156,7 @@ export async function deleteOwnText(db: DbDriver, id: number): Promise<void> {
   await db.transaction(async () => {
     await db.run('DELETE FROM own_texts WHERE id = ?', [id]);
     await db.run('DELETE FROM text_progress WHERE text_id = ?', [ownTextId(id)]);
+    await db.run('DELETE FROM reading_positions WHERE text_id = ?', [ownTextId(id)]);
   });
   forgetOwnText(ownTextId(id));
 }
