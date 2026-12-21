@@ -7,6 +7,7 @@ import trTheLastBusHome from './tr/the-last-bus-home.json';
 import trTheMapOfQuietPlaces from './tr/the-map-of-quiet-places.json';
 import trThePianoUpstairs from './tr/the-piano-upstairs.json';
 import trTheRepairCafe from './tr/the-repair-cafe.json';
+import trTheSeedThatSlept from './tr/the-seed-that-slept.json';
 import trTheSlowestDrop from './tr/the-slowest-drop.json';
 import trTheWrongSuitcase from './tr/the-wrong-suitcase.json';
 import trTheWindmillFromTheScrapyard from './tr/the-windmill-from-the-scrapyard.json';
@@ -30,5 +31,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheValleyUnderTheAtlantic,
     trTheEmptyWall,
     trTheMapInTheHead,
+    trTheSeedThatSlept,
   ],
 };
