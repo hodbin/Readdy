@@ -23,6 +23,7 @@ import {
   PixelRatio,
   Pressable,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   View,
@@ -35,6 +36,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { SpeakButton } from '@/components/SpeakButton';
+import { ZoomView } from '@/components/ZoomView';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import type { ReadingText } from '@/content/types';
@@ -115,7 +117,7 @@ const FADE_IN_MS = 280;
 const FADE_IN_AFTER_TURN_MS = 160;
 const PARAGRAPH_GAP = spacing.md + 2;
 /** The drawn paragraphs are looked at again each time the page has scrolled this far. */
-const SCROLL_BAND_PX = 200;
+const SCROLL_BAND_PX = 100;
 /** Paragraphs this close to the screen are drawn ahead of time. */
 const DRAW_AHEAD_MIN_PX = 400;
 const timeNow = () => Date.now();
@@ -156,6 +158,8 @@ const PULL_TURN_PX = 110;
 const PULL_BACK_MS = 140;
 /** A press this soon after a pull was the pull, not a press. */
 const PULL_PRESS_MS = 400;
+/** A tap this soon after a figure was touched was meant for the figure. */
+const FIGURE_TAP_MS = 700;
 /** A page turn that has not ended after this long was cut off (the app was left): the next one may start. */
 const TURN_STUCK_MS = 1500;
 /** Pages gone forward or back by the jump buttons. */
@@ -234,9 +238,11 @@ interface ReaderFigure extends TextFigure {
 }
 const NO_FIGURES: ReaderFigure[] = [];
 
-/** How wide a figure is shown when it is opened: wide ones up to three screens across. */
-const zoomWidth = (aspect: number, windowWidth: number, windowHeight: number): number =>
-  Math.max(windowWidth, Math.min(3 * windowWidth, 0.9 * windowHeight * aspect));
+/** An opened figure fitted whole into the screen; from there it is pinched larger. */
+const zoomFit = (aspect: number, areaWidth: number, areaHeight: number) => {
+  const width = Math.min(areaWidth, areaHeight * aspect);
+  return { width, height: width / aspect };
+};
 
 /** The part of a page's picture that is the figure: the whole page is drawn, cut to its box. */
 function FigureCut(props: {
@@ -244,6 +250,8 @@ function FigureCut(props: {
   width: number;
   height: number;
   background: string;
+  /** Opened to be looked at closely: the picture keeps all its pixels. */
+  sharp?: boolean;
 }) {
   const { figure, width, height } = props;
   const [left, top, right, bottom] = figure.box;
@@ -252,6 +260,7 @@ function FigureCut(props: {
       <Image
         source={{ uri: figure.uri }}
         resizeMode="stretch"
+        resizeMethod={props.sharp ? 'scale' : 'auto'}
         style={{
           position: 'absolute',
           width: width / (right - left),
@@ -307,6 +316,7 @@ function chunkNode(
   { p, chunks, type, saved, picked, styles, onChunkLayout }: BlockWords,
   c: number,
   stretch: boolean,
+  report = true,
 ) {
   const chunk = chunks[c];
   const s = chunk.sentence;
@@ -324,7 +334,7 @@ function chunkNode(
                 type.kind === 'h' && styles.headingChunk,
               ]
         }
-        onLayout={(event) => onChunkLayout(p, c, event.nativeEvent.layout)}
+        onLayout={report ? (event) => onChunkLayout(p, c, event.nativeEvent.layout) : undefined}
       >
         {chunk.pieces.map((piece, index) => {
           if (piece.wordIndex < 0) {
@@ -365,12 +375,24 @@ function chunkNode(
 // (every stretch scrolled, every page turned); the words on the screen are
 // then left alone, and only the lines that come near are new.
 const TextLine = memo(function TextLine({ line, ...words }: BlockWords & { line: Line }) {
+  // A justified line is spread by the row itself. Only a line with selected
+  // words has boxes between its words, to carry the highlight over the gaps.
+  // Only its first word reports its layout: where the others are follows from
+  // their widths (see rectsOf), and a report per word is what made scrolling
+  // stutter.
+  const boxes = line.justified && words.picked !== null;
   return (
-    <View style={[words.styles.line, { height: words.type?.lineHeight }]}>
+    <View
+      style={[
+        words.styles.line,
+        line.justified && !boxes && words.styles.lineSpread,
+        { height: words.type?.lineHeight },
+      ]}
+    >
       {words.chunks
         .slice(line.start, line.end)
         .map((_, i) =>
-          chunkNode(words, line.start + i, line.justified && line.start + i < line.end - 1),
+          chunkNode(words, line.start + i, boxes && line.start + i < line.end - 1, i === 0),
         )}
     </View>
   );
@@ -465,6 +487,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const pullStart = useRef({ x: 0, y: 0 });
   /** When the page was last pulled: a link or a button under the finger is not meant then. */
   const pulledAt = useRef(0);
+  /** When a figure was last touched. */
+  const figureTouchedAt = useRef(0);
   const notPulled = () => timeNow() - pulledAt.current > PULL_PRESS_MS;
   /** True while the current touch can still turn out to be a short tap. */
   const touchIsTap = useRef(false);
@@ -636,6 +660,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
   /** The figure shown large; null when none is. */
   const [zoomed, setZoomed] = useState<ReaderFigure | null>(null);
+  /** Height of the screen an opened figure is shown on; the window's until it is laid out. */
+  const [zoomAreaHeight, setZoomAreaHeight] = useState(windowHeight);
+  /** Only the text on the screen: the header, the status bar and the page bar are put away. */
+  const [fullScreen, setFullScreen] = useState(false);
 
   // The type of each block: a caption and small print (notes, references) are
   // set smaller and tighter, as in print. Widths scale with the font size, so
@@ -893,10 +921,24 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     blockLines.forEach((line, l) => {
       // Boxes of a line that is not drawn are leftovers.
       if (l < range.from || l >= range.to) return;
-      const top = l * blockType[p].lineHeight;
+      // Where a word of a set line is follows from the widths the line was
+      // broken with: the words are not asked for their boxes.
+      const { font, lineHeight } = blockType[p];
+      const top = l * lineHeight;
+      const widths: number[] = [];
+      let sum = 0;
       for (let c = line.start; c < line.end; c++) {
-        const rect = rects[c];
-        result[c] = rect && { ...rect, y: rect.y + top };
+        const width = (widthCache.widths.get(chunkKeys[p][c]) ?? 0) * font;
+        widths.push(width);
+        sum += width;
+      }
+      const gaps = line.end - line.start - 1;
+      const gap = line.justified && gaps > 0 ? Math.max(0, pageWidth - sum) / gaps : 0;
+      let x = 0;
+      for (let c = line.start; c < line.end; c++) {
+        const width = widths[c - line.start];
+        result[c] = { x, y: top, width, height: lineHeight };
+        x += width + gap;
       }
     });
     return result;
@@ -1386,6 +1428,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const onTap = (pageX: number, pageY: number) => {
     const word = wordAt(pageX, pageY);
     setNotice(null);
+    // A tap on empty paper, with nothing selected, puts the bars away or brings them back.
+    if (!word && !picked) {
+      // The tap was on a figure: it opens, the bars stay.
+      if (timeNow() - figureTouchedAt.current < FIGURE_TAP_MS) return;
+      setJumpOpen(false);
+      setFullScreen((full) => !full);
+      return;
+    }
     setPicked((current) => {
       if (!word) return null;
       const { paragraph, sentence, anchor: wordIndex } = word;
@@ -1675,6 +1725,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       <Stack.Screen
         options={{
           title: text.title,
+          headerShown: !fullScreen,
           headerTitle: () => (
             <Pressable
               hitSlop={8}
@@ -1718,8 +1769,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           ),
         }}
       />
+      <StatusBar hidden={fullScreen} />
       <View
-        style={styles.pageArea}
+        style={[
+          styles.pageArea,
+          fullScreen && {
+            paddingTop: insets.top,
+            paddingBottom: mode === 'page' ? insets.bottom : 0,
+          },
+        ]}
         onTouchStart={onAreaTouchStart}
         onTouchMove={onAreaTouchMove}
         onTouchEnd={onAreaTouchEnd}
@@ -1802,6 +1860,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                       <View key={k} style={[styles.figure, { height: height + FIGURE_GAP }]}>
                         {pageSet && range.near && (
                           <Pressable
+                            onTouchStart={() => {
+                              figureTouchedAt.current = timeNow();
+                            }}
                             onPress={() => notPulled() && setZoomed(figure)}
                             accessibilityLabel={t('reader.openFigure')}
                           >
@@ -1968,17 +2029,25 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         supportedOrientations={['portrait', 'landscape']}
       >
         {zoomed && (
-          <View style={[styles.zoom, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-            <ScrollView horizontal contentContainerStyle={styles.zoomAcross}>
-              <ScrollView contentContainerStyle={styles.zoomDown}>
-                <FigureCut
-                  figure={zoomed}
-                  width={zoomWidth(zoomed.aspect, windowWidth, windowHeight)}
-                  height={zoomWidth(zoomed.aspect, windowWidth, windowHeight) / zoomed.aspect}
-                  background={colors.printed}
-                />
-              </ScrollView>
-            </ScrollView>
+          <View
+            style={styles.zoom}
+            onLayout={(event) => setZoomAreaHeight(event.nativeEvent.layout.height)}
+          >
+            <ZoomView
+              key={`${zoomed.page}:${zoomed.box.join()}:${windowWidth}`}
+              width={zoomFit(zoomed.aspect, windowWidth, zoomAreaHeight).width}
+              height={zoomFit(zoomed.aspect, windowWidth, zoomAreaHeight).height}
+              areaWidth={windowWidth}
+              areaHeight={zoomAreaHeight}
+            >
+              <FigureCut
+                figure={zoomed}
+                width={zoomFit(zoomed.aspect, windowWidth, zoomAreaHeight).width}
+                height={zoomFit(zoomed.aspect, windowWidth, zoomAreaHeight).height}
+                background={colors.printed}
+                sharp
+              />
+            </ZoomView>
             <Pressable
               style={[
                 styles.zoomClose,
@@ -1993,7 +2062,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           </View>
         )}
       </Modal>
-      {mode === 'page' && jumpOpen && (
+      {mode === 'page' && jumpOpen && !fullScreen && (
         // Shortcuts through the text, opened by a tap on the page number.
         <View
           style={[
@@ -2031,7 +2100,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           </Pressable>
         </View>
       )}
-      {mode === 'page' && (
+      {mode === 'page' && !fullScreen && (
         <View
           style={[
             styles.pageBar,
@@ -2344,13 +2413,14 @@ const makeStyles = (colors: Palette) =>
     thumb: { width: 6, height: THUMB_HEIGHT, borderRadius: 3, backgroundColor: colors.border },
     thumbHeld: { width: 8, backgroundColor: colors.muted },
     zoom: { flex: 1, backgroundColor: colors.background },
-    zoomAcross: { flexGrow: 1, alignItems: 'center' },
-    zoomDown: { flexGrow: 1, justifyContent: 'center' },
     zoomClose: {
       position: 'absolute',
       padding: spacing.xs,
       borderRadius: radius.md,
       backgroundColor: colors.background,
+      // Above the picture when it is pulled large.
+      zIndex: 2,
+      elevation: 2,
     },
     /** A paragraph whose words are still being measured. */
     unset: {
@@ -2361,6 +2431,7 @@ const makeStyles = (colors: Palette) =>
     },
     unseen: { opacity: 0 },
     line: { flexDirection: 'row' },
+    lineSpread: { justifyContent: 'space-between' },
     stretch: { flexGrow: 1, marginHorizontal: -SEAM },
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
     headingChunk: { fontWeight: '700' },

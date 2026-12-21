@@ -396,6 +396,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   page turned, and must not rebuild the words on the screen each time (found
   2026-12-21, when the owner saw stutter). Keep it so: no new function or
   object per render in what is handed to them.
+- A set line asks little of the phone (2026-12-21, after the owner measured
+  18% slow frames while scrolling): only its first word reports its layout
+  (that is the sign that the page has settled, and a sample for the kept
+  widths); where the other words are is worked out from their widths
+  (`rectsOf`). A justified line is spread by the row itself
+  (`space-between`); the stretch boxes between words are drawn only in a
+  block with selected words, to carry the highlight. The drawn lines are
+  looked at again every 100 px scrolled, so that each step brings few new
+  views.
 - Smoothness is measured on the phone (`src/reader/smooth.ts`): while the
   page scrolls or turns the gaps between frames are counted (over 34 ms is a
   stutter), with the longest page turn and the longest wait for new lines.
@@ -455,6 +464,14 @@ docs/checklists/ step-by-step lists for first-time tasks
   page, ten back, ten forward, last page, back to where the user was; a
   long press on an arrow goes to the first or last page. Jumps go through
   `jumpTo`, at once, without the page turn.
+- A tap on empty paper with nothing selected puts the header, the status
+  bar and the page bar away and brings them back (`fullScreen`, asked by
+  the owner 2026-12-21; not kept between openings). A tap on a figure opens
+  it and leaves the bars.
+- An opened figure is fitted into the screen and can be pinched larger,
+  moved with one finger and double-tapped (`src/components/ZoomView.tsx`,
+  a `PanResponder`; the arithmetic is `src/reader/zoom.ts`, tested). No
+  gesture library.
 - In scroll mode a text longer than three screens has a handle at the right
   edge that can be dragged to move through it quickly; it replaces the
   system's scroll indicator. It stands 10 px in from the edge with a touch
