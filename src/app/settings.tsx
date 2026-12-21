@@ -21,6 +21,7 @@ import {
   SETTLE_SETTING,
   type SettleTimes,
 } from '@/reader/settle';
+import { parseSmoothness, slowShare, SMOOTH_SETTING, type Smoothness } from '@/reader/smooth';
 import {
   loadReviewSettings,
   NEW_PER_DAY_OPTIONS,
@@ -41,6 +42,7 @@ export default function SettingsScreen() {
   const [denied, setDenied] = useState(false);
 
   const [settleTimes, setSettleTimes] = useState<SettleTimes | null>(null);
+  const [smoothness, setSmoothness] = useState<Smoothness | null>(null);
 
   useEffect(() => {
     loadReviewSettings(db)
@@ -49,6 +51,9 @@ export default function SettingsScreen() {
     if (SHOW_DRAFTS) {
       getSetting(db, SETTLE_SETTING)
         .then((stored) => setSettleTimes(parseSettleTimes(stored)))
+        .catch(() => {});
+      getSetting(db, SMOOTH_SETTING)
+        .then((stored) => setSmoothness(parseSmoothness(stored)))
         .catch(() => {});
     }
   }, [db]);
@@ -208,6 +213,26 @@ export default function SettingsScreen() {
               })}
             </Text>
           </Pressable>
+          <View style={styles.card}>
+            <Text style={styles.label}>{t('settings.smoothTitle')}</Text>
+            <Text style={styles.help} selectable>
+              {smoothness
+                ? t('settings.smoothValues', {
+                    frames: smoothness.scroll.frames,
+                    slow: smoothness.scroll.slow,
+                    share: slowShare(smoothness.scroll),
+                    worst: smoothness.scroll.worst,
+                    draw: smoothness.drawWorst,
+                    turns: smoothness.turns,
+                    turnFrames: smoothness.turn.frames,
+                    turnSlow: smoothness.turn.slow,
+                    turnShare: slowShare(smoothness.turn),
+                    turnGap: smoothness.turn.worst,
+                    turnWorst: smoothness.turnWorst,
+                  })
+                : t('settings.smoothNone')}
+            </Text>
+          </View>
         </>
       )}
     </ScrollView>

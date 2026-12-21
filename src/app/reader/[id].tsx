@@ -2,6 +2,7 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import {
   Fragment,
+  memo,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -25,6 +26,7 @@ import {
   View,
   useWindowDimensions,
   type GestureResponderEvent,
+  type LayoutRectangle,
   type ScaledSize,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -68,6 +70,8 @@ import {
   nearestRect,
   wordAtFraction,
   wordRange,
+  type Chunk,
+  type Line,
   type Rect,
   breakLines,
   estimateLineCount,
@@ -83,6 +87,7 @@ import {
   withMeasurement,
   type SettleTimes,
 } from '@/reader/settle';
+import { addFrame, noSmoothness, SMOOTH_SETTING } from '@/reader/smooth';
 import { tokenize } from '@/reader/tokenize';
 
 /** Words picked so far; they always belong to a single sentence. */
@@ -251,6 +256,142 @@ function FigureCut(props: {
     </View>
   );
 }
+
+type ReaderStyles = ReturnType<typeof makeStyles>;
+
+/** The type a block is set in. */
+interface BlockType {
+  font: number;
+  lineHeight: number;
+  kind: string | undefined;
+}
+
+/** The selection, for the paragraph it is in. */
+interface PickedHere {
+  paragraph: number;
+  sentence: number;
+  set: ReadonlySet<number>;
+}
+
+/** Which lines of a block are drawn: those near the screen. */
+interface DrawnRange {
+  near: boolean;
+  from: number;
+  to: number;
+}
+const DRAW_ALL: DrawnRange = { near: true, from: 0, to: Infinity };
+const DRAW_NONE: DrawnRange = { near: false, from: 0, to: 0 };
+
+/** What the words of one block need to be drawn. */
+interface BlockWords {
+  p: number;
+  chunks: (Chunk & { sentence: number })[];
+  /** Null for the title, which has a style of its own. */
+  type: BlockType | null;
+  /** The saved words of each sentence of the block. */
+  saved: ReadonlySet<number>[];
+  /** The selection when it is in this block. */
+  picked: PickedHere | null;
+  styles: ReaderStyles;
+  onChunkLayout: (p: number, c: number, layout: LayoutRectangle) => void;
+}
+
+function chunkNode(
+  { p, chunks, type, saved, picked, styles, onChunkLayout }: BlockWords,
+  c: number,
+  stretch: boolean,
+) {
+  const chunk = chunks[c];
+  const s = chunk.sentence;
+  const pickedHere = picked && picked.sentence === s ? picked.set : NOTHING_PICKED;
+  const spaceIsPicked = isInsideRun(pickedHere, chunk.endsAfter);
+  return (
+    <Fragment key={c}>
+      <Text
+        style={
+          type === null
+            ? styles.titleChunk
+            : [
+                styles.chunk,
+                { fontSize: type.font, lineHeight: type.lineHeight },
+                type.kind === 'h' && styles.headingChunk,
+              ]
+        }
+        onLayout={(event) => onChunkLayout(p, c, event.nativeEvent.layout)}
+      >
+        {chunk.pieces.map((piece, index) => {
+          if (piece.wordIndex < 0) {
+            // Punctuation between two selected words joins the highlight.
+            return isInsideRun(pickedHere, piece.after) ? (
+              <Text key={index} style={styles.picked}>
+                {piece.text}
+              </Text>
+            ) : (
+              piece.text
+            );
+          }
+          return (
+            <Text
+              key={index}
+              style={[
+                saved[s].has(piece.wordIndex) && styles.saved,
+                pickedHere.has(piece.wordIndex) && styles.picked,
+              ]}
+            >
+              {piece.text}
+            </Text>
+          );
+        })}
+        {c < chunks.length - 1 && <Text style={spaceIsPicked && styles.picked}> </Text>}
+      </Text>
+      {stretch && (
+        // Takes up the extra space of a justified line; part of the
+        // highlight when the words on both sides are selected.
+        <View style={[styles.stretch, spaceIsPicked && styles.picked]} />
+      )}
+    </Fragment>
+  );
+}
+
+// The words are drawn by components of their own that only draw again when
+// something of theirs changes. The reader itself is drawn again all the time
+// (every stretch scrolled, every page turned); the words on the screen are
+// then left alone, and only the lines that come near are new.
+const TextLine = memo(function TextLine({ line, ...words }: BlockWords & { line: Line }) {
+  return (
+    <View style={[words.styles.line, { height: words.type?.lineHeight }]}>
+      {words.chunks
+        .slice(line.start, line.end)
+        .map((_, i) =>
+          chunkNode(words, line.start + i, line.justified && line.start + i < line.end - 1),
+        )}
+    </View>
+  );
+});
+
+/** The lines `from` to `to` of a block; the room of the lines above them is kept. */
+const BlockLines = memo(function BlockLines({
+  lines,
+  from,
+  to,
+  ...words
+}: BlockWords & { lines: Line[]; from: number; to: number }) {
+  const end = Math.min(to, lines.length);
+  if (from >= end) return null;
+  return (
+    <>
+      {from > 0 && <View style={{ height: from * (words.type?.lineHeight ?? 0) }} />}
+      {lines.slice(from, end).map((line, i) => (
+        <TextLine key={from + i} line={line} {...words} />
+      ))}
+    </>
+  );
+});
+
+/** The words of a block that has no lines yet: laid out once to be measured. */
+const LooseWords = memo(function LooseWords(words: BlockWords) {
+  return <>{words.chunks.map((_, c) => chunkNode(words, c, false))}</>;
+});
 
 interface ReaderProps {
   text: ReadingText | null;
@@ -532,21 +673,37 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const drawn = useMemo(() => {
     if (!pageSet) return null;
     // While a changed page is still hidden only what will be seen is drawn,
-    // so that it comes back sooner; the rest follows once it is back.
-    const margin = settledFor === layoutKey ? Math.max(DRAW_AHEAD_MIN_PX, windowHeight / 2) : 0;
+    // so that it comes back sooner; the rest follows once it is back. A page
+    // of a book has its neighbours drawn too: turning to one then draws
+    // nothing new while the page moves.
+    const margin =
+      settledFor !== layoutKey
+        ? 0
+        : mode === 'page'
+          ? Math.max(DRAW_AHEAD_MIN_PX, viewport)
+          : Math.max(DRAW_AHEAD_MIN_PX, windowHeight / 2);
     const from = scrollBand * SCROLL_BAND_PX - margin;
     const to = (scrollBand + 1) * SCROLL_BAND_PX + windowHeight + margin;
     let top = firstParagraphTop;
-    return lines.map((blockLines, p) => {
-      if (blockLines === null) return true;
+    return lines.map((blockLines, p): DrawnRange => {
+      if (blockLines === null) return DRAW_ALL;
       if (!blockLines) {
         top += leadOf(p) + estimatedHeight(p) + PARAGRAPH_GAP;
-        return true;
+        return DRAW_ALL;
       }
-      const bottom = top + leadOf(p) + blockLines.length * blockType[p].lineHeight;
+      const height = blockType[p].lineHeight;
+      const first = top + leadOf(p);
+      const bottom = first + blockLines.length * height;
       const near = bottom >= from && top <= to;
       top = bottom + PARAGRAPH_GAP;
-      return near || picked?.paragraph === p;
+      // A selection can be drawn out over the whole of its paragraph.
+      if (picked?.paragraph === p) return DRAW_ALL;
+      if (!near) return DRAW_NONE;
+      return {
+        near,
+        from: Math.max(0, Math.floor((from - first) / height)),
+        to: Math.min(blockLines.length, Math.ceil((to - first) / height)),
+      };
     });
     // estimatedHeight depends only on what is listed here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -557,6 +714,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     blockType,
     scrollBand,
     windowHeight,
+    viewport,
+    mode,
     firstParagraphTop,
     picked?.paragraph,
     settledFor,
@@ -672,7 +831,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const blockLines = lines[p];
     if (!blockLines) return rects;
     const result: (Rect | undefined)[] = [];
+    const range = drawn?.[p] ?? DRAW_ALL;
     blockLines.forEach((line, l) => {
+      // Boxes of a line that is not drawn are leftovers.
+      if (l < range.from || l >= range.to) return;
       const top = l * blockType[p].lineHeight;
       for (let c = line.start; c < line.end; c++) {
         const rect = rects[c];
@@ -791,6 +953,74 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       ),
     [saved, blocks, tokens],
   );
+  const pickedHere = useMemo<PickedHere | null>(
+    () =>
+      picked && {
+        paragraph: picked.paragraph,
+        sentence: picked.sentence,
+        set: new Set(picked.wordIndexes),
+      },
+    [picked],
+  );
+  // One function for every word, the same on every render, so that a word's
+  // line is not drawn again for it; it reaches the latest code through a ref.
+  const layoutNotes = useRef({ noteLayout, noteWidth });
+  useLayoutEffect(() => {
+    layoutNotes.current = { noteLayout, noteWidth };
+  });
+  const onChunkLayout = useCallback((p: number, c: number, layout: LayoutRectangle) => {
+    (chunkRects.current[p] ??= [])[c] = layout;
+    layoutNotes.current.noteLayout();
+    if (p > 0) layoutNotes.current.noteWidth(p, c, layout.width);
+  }, []);
+
+  // How smoothly the page moves is measured here (see src/reader/smooth.ts):
+  // while it scrolls or turns, the gap between every two frames is noted.
+  const smooth = useRef(noSmoothness());
+  const frameWatch = useRef({
+    kind: 'scroll' as 'scroll' | 'turn',
+    until: 0,
+    last: 0,
+    running: false,
+  });
+  const watchFrames = useCallback((kind: 'scroll' | 'turn', ms: number) => {
+    const watch = frameWatch.current;
+    watch.kind = kind;
+    watch.until = timeNow() + ms;
+    if (watch.running) return;
+    watch.running = true;
+    watch.last = 0;
+    const tick = () => {
+      const now = timeNow();
+      if (watch.last > 0) addFrame(smooth.current[watch.kind], now - watch.last);
+      watch.last = now;
+      if (now < watch.until) requestAnimationFrame(tick);
+      else watch.running = false;
+    };
+    requestAnimationFrame(tick);
+  }, []);
+  /** When the lines of a new stretch were asked for; 0 when none are awaited. */
+  const bandAsked = useRef(0);
+  useLayoutEffect(() => {
+    if (bandAsked.current === 0) return;
+    const took = timeNow() - bandAsked.current;
+    bandAsked.current = 0;
+    if (took > smooth.current.drawWorst) smooth.current.drawWorst = took;
+  }, [scrollBand]);
+  useEffect(
+    () => () => {
+      const measured = smooth.current;
+      if (measured.scroll.frames + measured.turn.frames === 0) return;
+      setSetting(db, SMOOTH_SETTING, JSON.stringify(measured)).catch(() => {});
+    },
+    [db],
+  );
+  /** The stretch scrolled to while a page was turning: its lines are drawn once the page rests. */
+  const pendingBand = useRef<number | null>(null);
+  const latestBand = useRef(scrollBand);
+  useLayoutEffect(() => {
+    latestBand.current = scrollBand;
+  }, [scrollBand]);
 
   // When opened from a saved word, select that entry and scroll to it once.
   const focusOnEntry = (words: SavedWord[]) => {
@@ -931,7 +1161,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     for (let p = 0; p < paragraphChunks.length; p++) {
       const offset = paragraphOffsets.current[p];
       // Boxes of a paragraph that is not drawn are leftovers.
-      if (!offset || drawn?.[p] === false) continue;
+      if (!offset || drawn?.[p]?.near === false) continue;
       const rects = rectsOf(p);
       const localX = x - offset.x;
       const localY = y - offset.y;
@@ -961,6 +1191,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     setPicked(null);
     setNotice(null);
     turning.current = true;
+    const began = timeNow();
+    watchFrames('turn', 2000);
     Animated.timing(turnX, {
       toValue: -direction * windowWidth,
       duration: TURN_OUT_MS,
@@ -982,6 +1214,13 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             useNativeDriver: true,
           }).start(() => {
             turning.current = false;
+            frameWatch.current.until = 0;
+            smooth.current.turns += 1;
+            smooth.current.turnWorst = Math.max(smooth.current.turnWorst, timeNow() - began);
+            // What the page after this one needs is drawn now that this one rests.
+            const band = pendingBand.current;
+            pendingBand.current = null;
+            if (band !== null) setScrollBand(band);
           }),
         ),
       );
@@ -1172,7 +1411,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     setDragging(false);
   };
 
-  const pickedSet = new Set(picked?.wordIndexes ?? []);
   const pickedSentence = picked ? blocks[picked.paragraph][picked.sentence] : null;
   const selection =
     picked && pickedSentence
@@ -1354,7 +1592,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             onScroll={(event) => {
               const y = event.nativeEvent.contentOffset.y;
               const band = Math.floor(y / SCROLL_BAND_PX);
-              setScrollBand((previous) => (previous === band ? previous : band));
+              if (turning.current) pendingBand.current = band;
+              else if (band !== latestBand.current) {
+                bandAsked.current = timeNow();
+                setScrollBand(band);
+              }
+              if (mode === 'scroll') watchFrames('scroll', 150);
               scrollY.current = y;
               if (!thumb.current.held && thumb.current.scrollRange > 0) {
                 const share = Math.max(0, Math.min(1, y / thumb.current.scrollRange));
@@ -1390,74 +1633,22 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               )}
               {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
               {paragraphChunks.map((chunks, p) => {
-                const renderChunk = (c: number, stretch: boolean) => {
-                  const chunk = chunks[c];
-                  const s = chunk.sentence;
-                  const pickedHere =
-                    picked?.paragraph === p && picked.sentence === s ? pickedSet : NOTHING_PICKED;
-                  const spaceIsPicked = isInsideRun(pickedHere, chunk.endsAfter);
-                  return (
-                    <Fragment key={c}>
-                      <Text
-                        style={
-                          p === 0
-                            ? styles.titleChunk
-                            : [
-                                styles.chunk,
-                                {
-                                  fontSize: blockType[p].font,
-                                  lineHeight: blockType[p].lineHeight,
-                                },
-                                blockType[p].kind === 'h' && styles.headingChunk,
-                              ]
-                        }
-                        onLayout={(event) => {
-                          (chunkRects.current[p] ??= [])[c] = event.nativeEvent.layout;
-                          noteLayout();
-                          if (p > 0) noteWidth(p, c, event.nativeEvent.layout.width);
-                        }}
-                      >
-                        {chunk.pieces.map((piece, index) => {
-                          if (piece.wordIndex < 0) {
-                            // Punctuation between two selected words joins the highlight.
-                            return isInsideRun(pickedHere, piece.after) ? (
-                              <Text key={index} style={styles.picked}>
-                                {piece.text}
-                              </Text>
-                            ) : (
-                              piece.text
-                            );
-                          }
-                          return (
-                            <Text
-                              key={index}
-                              style={[
-                                savedIndexes[p][s].has(piece.wordIndex) && styles.saved,
-                                pickedHere.has(piece.wordIndex) && styles.picked,
-                              ]}
-                            >
-                              {piece.text}
-                            </Text>
-                          );
-                        })}
-                        {c < chunks.length - 1 && (
-                          <Text style={spaceIsPicked && styles.picked}> </Text>
-                        )}
-                      </Text>
-                      {stretch && (
-                        // Takes up the extra space of a justified line; part of the
-                        // highlight when the words on both sides are selected.
-                        <View style={[styles.stretch, spaceIsPicked && styles.picked]} />
-                      )}
-                    </Fragment>
-                  );
+                const range = drawn?.[p] ?? DRAW_ALL;
+                const words: BlockWords = {
+                  p,
+                  chunks,
+                  type: p === 0 ? null : blockType[p],
+                  saved: savedIndexes[p],
+                  picked: pickedHere?.paragraph === p ? pickedHere : null,
+                  styles,
+                  onChunkLayout,
                 };
                 const blockLines = lines[p];
                 return (
                   <Fragment key={p}>
                     {blockFigures[p]?.map(({ figure, width, height }, k) => (
                       <View key={k} style={[styles.figure, { height: height + FIGURE_GAP }]}>
-                        {pageSet && drawn?.[p] !== false && (
+                        {pageSet && range.near && (
                           <Pressable
                             onPress={() => setZoomed(figure)}
                             accessibilityLabel={t('reader.openFigure')}
@@ -1503,24 +1694,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                         }
                       }}
                     >
-                      {blockLines
-                        ? drawn?.[p] !== false &&
-                          blockLines.map((line, l) => (
-                            <View
-                              key={l}
-                              style={[styles.line, { height: blockType[p].lineHeight }]}
-                            >
-                              {chunks
-                                .slice(line.start, line.end)
-                                .map((_, i) =>
-                                  renderChunk(
-                                    line.start + i,
-                                    line.justified && line.start + i < line.end - 1,
-                                  ),
-                                )}
-                            </View>
-                          ))
-                        : measuredAhead(p) && chunks.map((_, c) => renderChunk(c, false))}
+                      {blockLines ? (
+                        <BlockLines lines={blockLines} from={range.from} to={range.to} {...words} />
+                      ) : (
+                        measuredAhead(p) && <LooseWords {...words} />
+                      )}
                     </View>
                   </Fragment>
                 );

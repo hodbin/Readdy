@@ -287,7 +287,10 @@
     },
     "diagnostics": "Tanılama (test sürümü)",
     "settleTitle": "Okuyucuda sayfanın yeniden dizilme süresi",
-    "settleValues": "En uzun ölçülen: dönüşte {{rotation}} ms, yazı boyutunda {{size}} ms. En fazla bekleme: {{wait}} ms. Sıfırlamak için dokun."
+    "settleValues": "En uzun ölçülen: dönüşte {{rotation}} ms, yazı boyutunda {{size}} ms. En fazla bekleme: {{wait}} ms. Sıfırlamak için dokun.",
+    "smoothTitle": "Okuyucunun akıcılığı (son okuma)",
+    "smoothValues": "Kaydırma: {{frames}} kare, {{slow}} takılma (%{{share}}), en uzun {{worst}} ms; satır çizimi en çok {{draw}} ms.\nSayfa çevirme: {{turns}} kez, {{turnFrames}} kare, {{turnSlow}} takılma (%{{turnShare}}), en uzun {{turnGap}} ms; en uzun çevirme {{turnWorst}} ms.",
+    "smoothNone": "Henüz ölçüm yok: bir metni kaydırıp sayfa çevirdikten sonra buraya dön."
   },
   "reminder": {
     "title": "Tekrar zamanı",

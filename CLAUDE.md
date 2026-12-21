@@ -373,10 +373,22 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`src/reader/settle.ts`, kept in the settings); one and a half times the
   slowest, between 320 and 800 ms, is the longest the page stays hidden. Test
   builds show the measured times at the end of the settings screen.
-- Only the paragraphs near the screen are drawn; the others are empty boxes
-  of the right height (lines times line height). While a changed page is
-  still hidden only what will be seen is drawn, and the rest follows after
-  the fade.
+- Only the lines near the screen are drawn (`drawn`, per block a range of
+  lines; the room of the others is kept). While a changed page is still
+  hidden only what will be seen is drawn, and the rest follows after the
+  fade. In page mode the pages before and after are drawn too, and what a
+  turn brings near is drawn only once the page rests.
+- The words are drawn by memoised components (`BlockLines`, `TextLine`,
+  `LooseWords` in the reader's file) with props that stay the same between
+  renders: the reader itself re-renders on every stretch scrolled and every
+  page turned, and must not rebuild the words on the screen each time (found
+  2026-12-21, when the owner saw stutter). Keep it so: no new function or
+  object per render in what is handed to them.
+- Smoothness is measured on the phone (`src/reader/smooth.ts`): while the
+  page scrolls or turns the gaps between frames are counted (over 34 ms is a
+  stutter), with the longest page turn and the longest wait for new lines.
+  The last reading is kept in the settings (`reader_smooth`) and shown at
+  the end of the settings screen in test builds.
 - A long text is measured in portions of about 400 words (`portionEnd` in
   `src/reader/layout.ts`): the page is shown when the first portion is set;
   the others are measured one after another behind it, and until then a
