@@ -485,7 +485,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   place (`pageShown`, at most 250 ms) is the strip put back to the middle:
   nothing changes for the eye. This replaced moving the page aside and
   sliding the next one in, which let the old page show for a moment on the
-  phone. Where there is no page that way the strip scrolls back. The
+  phone (the owner confirmed it gone). After a turn the two leaves are
+  built one after the other, the one ahead first, 120 ms apart
+  (`LEAF_GAP_MS`), or at once when a new pull starts. Keeping the copies
+  between turns (absolute children moved from slot to slot) was tried and
+  dropped: blank in the browser, and Android may not draw a view whose
+  parent is off the screen. Where there is no page that way the strip
+  scrolls back. The
   arrows of the bar scroll the strip like a finger (`turnPage`). In the
   browser every side page was compared pixel by pixel with the page itself
   (the same); not yet seen on the phone. The strip is there in scroll mode
@@ -505,7 +511,11 @@ docs/checklists/ step-by-step lists for first-time tasks
 - A tap on empty paper with nothing selected puts the header, the status
   bar and the page bar away and brings them back (`fullScreen`, asked by
   the owner 2026-12-21; not kept between openings). A tap on a figure opens
-  it and leaves the bars.
+  it and leaves the bars. The reader's header is its own view (back, title,
+  mode, font size; `headerShown: false` for the stack), since 2026-12-22:
+  taking the stack's header away resized the screen and the owner saw a
+  black band at the bottom for a moment. Whether the band is gone is not
+  yet seen on the phone.
 - An opened figure is fitted into the screen and can be pinched larger,
   moved with one finger and double-tapped (`src/components/ZoomView.tsx`;
   the arithmetic is `src/reader/zoom.ts`, tested). No gesture library. It

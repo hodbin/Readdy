@@ -1,4 +1,4 @@
-import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import {
   Fragment,
@@ -156,6 +156,8 @@ const PULL_PRESS_MS = 400;
 const FIGURE_TAP_MS = 700;
 /** The longest a turned page is waited for before the strip is put back. */
 const PAGE_SHOWN_MS = 250;
+/** Between building the leaf ahead and the leaf behind. */
+const LEAF_GAP_MS = 120;
 /** After this long a turn by an arrow is taken as scrolled. */
 const ARROW_TURN_MS = 600;
 /** A page turn that has not ended after this long was cut off (the app was left): the next one may start. */
@@ -786,7 +788,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // comes in from the other. The pages change places while none is seen.
   // While a turned page is being put in place, the leaves beside it stay as
   // they were: the page they hang on.
-  const [heldLeaves, setHeldLeaves] = useState<number | null>(null);
+  const [heldLeaves, setHeldLeaves] = useState<[number, number] | null>(null);
   /** Waiting for the page to report that it stands at `y`. */
   const pageShown = useRef<{ y: number; done: () => void } | null>(null);
   const stripX = useRef(0);
@@ -829,6 +831,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   }, [zoomed]);
   /** Only the text on the screen: the header, the status bar and the page bar are put away. */
   const [fullScreen, setFullScreen] = useState(false);
+  const router = useRouter();
 
   // The type of each block: a caption and small print (notes, references) are
   // set smaller and tighter, as in print. Widths scale with the font size, so
@@ -1543,7 +1546,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     setPicked(null);
     setNotice(null);
     const anchor = anchorOfPage(next);
-    setHeldLeaves(page);
+    setHeldLeaves([page - 1, page + 1]);
     anchorRef.current = { ...anchor, dy: anchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
     setPageAnchor(anchor);
     setNearParagraph(anchor.paragraph);
@@ -1560,11 +1563,18 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         smooth.current.turnWorst = Math.max(smooth.current.turnWorst, timeNow() - asked);
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
-            setHeldLeaves(null);
-            // What the page after this one needs is drawn now that this one rests.
-            const band = pendingBand.current;
-            pendingBand.current = null;
-            if (band !== null) setScrollBand(band);
+            if (turning.current) return;
+            // The leaves are built one after the other, the one the reader
+            // is heading for first: two pages at once made a frame late.
+            setHeldLeaves(direction > 0 ? [page - 1, next + 1] : [next - 1, page + 1]);
+            setTimeout(() => {
+              if (turning.current) return;
+              setHeldLeaves(null);
+              // What the page after this one needs is drawn now that this one rests.
+              const band = pendingBand.current;
+              pendingBand.current = null;
+              if (band !== null) setScrollBand(band);
+            }, LEAF_GAP_MS);
           }),
         );
       });
@@ -1908,7 +1918,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       </Pressable>
     </>
   );
-  const leafBase = heldLeaves ?? page;
   const sideLeaf = (index: number) => (
     <View pointerEvents="none" style={[styles.pageLeaf, { width: windowWidth }]}>
       {mode === 'page' && pageSet && index >= 0 && index < starts.length && (
@@ -1965,50 +1974,71 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       <Stack.Screen
         options={{
           title: text.title,
-          headerShown: !fullScreen && !zoomed,
-          headerTitle: () => (
-            <Pressable
-              hitSlop={8}
-              onPress={onTitlePress}
-              accessibilityLabel={t('reader.toStart')}
-              style={{ maxWidth: Math.max(120, windowWidth - 200) }}
-            >
-              <Text numberOfLines={1} style={styles.headerTitle}>
-                {text.title}
-              </Text>
-            </Pressable>
-          ),
-          headerRight: () => (
-            <View style={styles.headerButtons}>
-              <Pressable
-                hitSlop={8}
-                onPress={toggleMode}
-                accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
-              >
-                <Ionicons
-                  name={mode === 'page' ? 'reorder-four-outline' : 'book-outline'}
-                  size={20}
-                  color={colors.text}
-                />
-              </Pressable>
-              <Pressable
-                hitSlop={8}
-                onPress={() => changeFontSize(-1)}
-                accessibilityLabel={t('reader.smallerText')}
-              >
-                <Text style={styles.headerButtonSmall}>A</Text>
-              </Pressable>
-              <Pressable
-                hitSlop={8}
-                onPress={() => changeFontSize(1)}
-                accessibilityLabel={t('reader.largerText')}
-              >
-                <Text style={styles.headerButtonLarge}>A</Text>
-              </Pressable>
-            </View>
-          ),
+          // The reader draws its own header: taking the phone's away and
+          // bringing it back resized the screen, and for a moment an empty
+          // band showed at the bottom (the owner saw it black, 2026-12-22).
+          headerShown: false,
         }}
       />
+      {!fullScreen && !zoomed && (
+        <View
+          style={[
+            styles.header,
+            {
+              paddingTop: insets.top,
+              paddingLeft: insets.left + spacing.sm,
+              paddingRight: insets.right + spacing.sm,
+            },
+          ]}
+        >
+          <Pressable
+            hitSlop={8}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel={t('reader.back')}
+            style={styles.headerBack}
+          >
+            <Ionicons name="arrow-back" size={24} color={colors.text} />
+          </Pressable>
+          <Pressable
+            hitSlop={8}
+            onPress={onTitlePress}
+            accessibilityLabel={t('reader.toStart')}
+            style={styles.headerTitleArea}
+          >
+            <Text numberOfLines={1} style={styles.headerTitle}>
+              {text.title}
+            </Text>
+          </Pressable>
+          <View style={styles.headerButtons}>
+            <Pressable
+              hitSlop={8}
+              onPress={toggleMode}
+              accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
+            >
+              <Ionicons
+                name={mode === 'page' ? 'reorder-four-outline' : 'book-outline'}
+                size={20}
+                color={colors.text}
+              />
+            </Pressable>
+            <Pressable
+              hitSlop={8}
+              onPress={() => changeFontSize(-1)}
+              accessibilityLabel={t('reader.smallerText')}
+            >
+              <Text style={styles.headerButtonSmall}>A</Text>
+            </Pressable>
+            <Pressable
+              hitSlop={8}
+              onPress={() => changeFontSize(1)}
+              accessibilityLabel={t('reader.largerText')}
+            >
+              <Text style={styles.headerButtonLarge}>A</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
       <StatusBar hidden={fullScreen || zoomed !== null} />
       <View
         style={[
@@ -2034,6 +2064,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             pulledAt.current = timeNow();
             touchIsTap.current = false;
             clearHold();
+            // A leaf still waiting to be built is needed now.
+            if (!turning.current) setHeldLeaves(null);
             watchFrames('turn', 2000);
           }}
           onScroll={onStripScroll}
@@ -2047,7 +2079,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           }}
           style={styles.strip}
         >
-          {sideLeaf(leafBase - 1)}
+          {sideLeaf(heldLeaves ? heldLeaves[0] : page - 1)}
           <View style={[styles.pageLeaf, { width: windowWidth }]}>
             <ScrollView
               ref={scrollRef}
@@ -2233,7 +2265,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               <View pointerEvents="none" style={[styles.pageMaskTop, { height: PAGE_TOP_PAD }]} />
             )}
           </View>
-          {sideLeaf(leafBase + 1)}
+          {sideLeaf(heldLeaves ? heldLeaves[1] : page + 1)}
         </ScrollView>
         {showThumb && (
           <Animated.View
@@ -2580,6 +2612,13 @@ const makeStyles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.background,
+    },
+    headerBack: { height: 56, width: 40, alignItems: 'center', justifyContent: 'center' },
+    headerTitleArea: { flex: 1, height: 56, justifyContent: 'center', paddingLeft: spacing.sm },
     headerButtons: {
       flexDirection: 'row',
       alignItems: 'baseline',
