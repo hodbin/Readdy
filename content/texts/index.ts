@@ -21,6 +21,7 @@ import whyWeForgetNewWords from './why-we-forget-new-words.json';
 import theBridgeThatWalkedBack from './the-bridge-that-walked-back.json';
 import theYearTheSummerStayedAway from './the-year-the-summer-stayed-away.json';
 import theDayOfTwoNoons from './the-day-of-two-noons.json';
+import theLibraryOnACamel from './the-library-on-a-camel.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -44,4 +45,5 @@ export const TEXT_FILES: unknown[] = [
   theBoxThatShrankTheWorld,
   theYearTheSummerStayedAway,
   theDayOfTwoNoons,
+  theLibraryOnACamel,
 ];
