@@ -15,7 +15,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
-  AppState,
   BackHandler,
   Dimensions,
   Easing,
@@ -154,22 +153,16 @@ const FIGURE_GAP = spacing.sm;
 const PULL_PRESS_MS = 400;
 /** A tap this soon after a figure was touched was meant for the figure. */
 const FIGURE_TAP_MS = 700;
-/** The longest a turned page is waited for before the strip is put back. */
-const PAGE_SHOWN_MS = 250;
-/** The strip's middle leaf, with the page itself: three copies lie on either side. */
-const HOME_LEAF = 3;
-const SIDE_LEAVES = Array.from({ length: HOME_LEAF }, (_, i) => i + 1);
-/** The strip must have stood still this long before the page is moved to where it rests. */
-const REST_MS = 90;
-const NO_PAGES: number[] = [];
-/** The longest newly drawn lines are waited for before the strip is put back. */
-const LINES_SHOWN_MS = 300;
-/** Between building one page copy and the next, while the strip stands still. */
-const LEAF_GAP_MS = 90;
+/** How many pages on either side of the one being read are kept drawn. */
+const PAGES_BESIDE = 2;
 /** After this long a turn by an arrow is taken as scrolled. */
 const ARROW_TURN_MS = 600;
-/** A page turn that has not ended after this long was cut off (the app was left): the next one may start. */
-const TURN_STUCK_MS = 1500;
+/** The pager is taken to rest when it has reported nothing for this long. */
+const STRIP_REST_MS = 120;
+/** How long after a rotation the pager's own reports are not taken for a pull. */
+const STRIP_QUIET_MS = 900;
+/** Between drawing the pages beside a page that has just been laid out anew. */
+const BESIDE_GAP_MS = 120;
 /** Pages gone forward or back by the jump buttons. */
 const JUMP_PAGES = 10;
 /** Scrolled less than this, the text is at its start. */
@@ -511,9 +504,7 @@ const LooseWords = memo(function LooseWords(words: BlockWords & { learnt: number
 const NO_REPORT = () => {};
 
 /**
- * A page of the book drawn by itself, for the leaves beside the page being
- * read: what the finger pulls in is the real next page. Only its lines (and
- * figures) are drawn, each where the page arithmetic puts it; `head` is what
+ * A page of the book. Only its lines (and figures) are drawn, each where the page arithmetic puts it; `head` is what
  * stands above the first line of the text, `tail` what follows the last.
  */
 const PageCopy = memo(function PageCopy(props: {
@@ -532,6 +523,12 @@ const PageCopy = memo(function PageCopy(props: {
   tailTop: number;
   background: string;
   styles: ReaderStyles;
+  /** The selection, when it is in this text's page. */
+  picked: PickedHere | null;
+  onLineLayout: () => void;
+  onFigure: (figure: ReaderFigure) => void;
+  onFigureTouch: () => void;
+  figureLabel: string;
   head: ReactNode;
   tail: ReactNode;
 }) {
@@ -557,12 +554,18 @@ const PageCopy = memo(function PageCopy(props: {
       if (!one) continue;
       rows.push(
         <View key={i} style={[styles.figure, place, { height: map.heights[i] }]}>
-          <FigureCut
-            figure={one.figure}
-            width={one.width}
-            height={one.height}
-            background={props.background}
-          />
+          <Pressable
+            onTouchStart={props.onFigureTouch}
+            onPress={() => props.onFigure(one.figure)}
+            accessibilityLabel={props.figureLabel}
+          >
+            <FigureCut
+              figure={one.figure}
+              width={one.width}
+              height={one.height}
+              background={props.background}
+            />
+          </Pressable>
         </View>,
       );
       continue;
@@ -577,10 +580,10 @@ const PageCopy = memo(function PageCopy(props: {
           chunks={props.chunks[p]}
           type={props.types[p]}
           saved={props.saved[p]}
-          picked={null}
+          picked={props.picked?.paragraph === p ? props.picked : null}
           styles={styles}
           onChunkLayout={NO_REPORT}
-          onLineLayout={NO_REPORT}
+          onLineLayout={props.onLineLayout}
           keys={props.keys[p]}
           known={props.known}
           pageWidth={props.pageWidth}
@@ -593,7 +596,13 @@ const PageCopy = memo(function PageCopy(props: {
       {props.head}
       {rows}
       {props.tail && props.tailTop < limit && (
-        <View style={[styles.copyTail, { top: props.tailTop - top }]}>{props.tail}</View>
+        // A touch on the sources or the button is not a tap on the paper.
+        <View
+          style={[styles.copyTail, { top: props.tailTop - top }]}
+          onTouchStart={props.onFigureTouch}
+        >
+          {props.tail}
+        </View>
       )}
     </>
   );
@@ -647,6 +656,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
    * empty leaf of paper is on either side.
    */
   const stripRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const pagerRef = useRef<ComponentRef<typeof View>>(null);
   /** When the page was last pulled: a link or a button under the finger is not meant then. */
   const pulledAt = useRef(0);
   /** When a figure was last touched. */
@@ -796,39 +806,31 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const [viewport, setViewport] = useState(0);
   /** Height of what follows the text: sources and the "read" button. */
   const [tailHeight, setTailHeight] = useState(0);
-  // A page is turned like a leaf: it slides out to its side, the next one
-  // comes in from the other. The pages change places while none is seen.
-  // While a turned page is being put in place, the leaves beside it stay as
-  // they were: the page they are counted from.
-  // It holds for the screen width it was taken at: a rotation ends it.
-  const [held, setHeldBase] = useState<{ base: number; width: number } | null>(null);
-  const heldBase = held && held.width === windowWidth ? held.base : null;
-  /** The same for the arithmetic of a turn, which cannot wait for the next render. */
-  const heldRef = useRef<number | null>(null);
-  // The pages that have a copy. They are built one at a time and only while
-  // the strip stands still: a page of lines built while it moves makes it
-  // stutter. They hold for one font size and screen width.
-  const [copies, setCopies] = useState<{ key: string; pages: number[] }>({ key: '', pages: [] });
-  const copyPages = copies.key === layoutKey ? copies.pages : NO_PAGES;
-  /** The way of the last turn: copies on that side are built first. */
-  const turnWay = useRef<1 | -1>(1);
-  const [leafWay, setLeafWay] = useState<1 | -1>(1);
-  /** Where the strip came to rest, and when. */
-  const stripRest = useRef({ x: -1, at: 0 });
-  /** When the strip last moved: only frames of a moving page count as stutter. */
-  const stripMovedAt = useRef(0);
-  /** Waiting for the page to report that it stands at `y`. */
-  const pageShown = useRef<{ y: number; done: () => void } | null>(null);
-  const stripX = useRef(HOME_LEAF * windowWidth);
+  // The pages of the book lie side by side in one sideways scroll view (the
+  // pager), like the lines in the scroll view of the other mode.
+  /** Where the pager stands. */
+  const stripX = useRef(-1);
+  /** The width the pager was last put in place for. */
+  const stripWidth = useRef(0);
+  /** True while a finger holds the pager. */
   const stripHeld = useRef(false);
-  /** The page the reader is being moved to, and whether it has reported standing there. */
-  const turnTo = useRef<{ page: number; shown: boolean } | null>(null);
-  const settleRef = useRef<() => void>(() => {});
-  /** Waiting for newly drawn lines to be laid out. */
-  const linesShown = useRef<(() => void) | null>(null);
+  /** The page the pager itself asked for and no render has shown yet. */
+  const fromPager = useRef<number | null>(null);
+  /** Where an arrow is sending the pager; null when it is not. */
+  const stripGoing = useRef<number | null>(null);
+  /** Until when the pager is being put in place after the pages were cut anew. */
+  const stripQuiet = useRef(0);
+  /** When the pager last moved: only frames of a moving page count as stutter. */
+  const stripMovedAt = useRef(0);
+  /** The page last asked for, which a render may not show yet. */
+  const shownPage = useRef(0);
+  /** When a page was asked for; 0 when none is awaited. */
   const turnAsked = useRef(0);
-  const turning = useRef(false);
-  const turnBegan = useRef(0);
+  /** Runs when the pager has sent no report for a moment. */
+  const restTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // After the page has been laid out anew its neighbours are drawn one step
+  // at a time, not with it.
+  const [spread, setSpread] = useState({ key: '', beside: 0 });
   /** Where the user was before jumping somewhere; null when there is nowhere to go back to. */
   const [returnPlace, setReturnPlace] = useState<Anchor | null>(null);
   /** True while the row of jump buttons is shown above the page bar. */
@@ -853,6 +855,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** The figure shown large; null when none is. */
   const [zoomed, setZoomed] = useState<ReaderFigure | null>(null);
   /** Height of the screen an opened figure is shown on; the window's until it is laid out. */
+  const openFigure = useCallback((figure: ReaderFigure) => {
+    if (timeNow() - pulledAt.current > PULL_PRESS_MS) setZoomed(figure);
+  }, []);
+  const noteFigureTouch = useCallback(() => {
+    figureTouchedAt.current = timeNow();
+  }, []);
   const [zoomAreaHeight, setZoomAreaHeight] = useState(windowHeight);
   // The phone's back button closes an opened figure.
   useEffect(() => {
@@ -961,15 +969,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const drawn = useMemo(() => {
     if (!pageSet) return null;
     // While a changed page is still hidden only what will be seen is drawn,
-    // so that it comes back sooner; the rest follows once it is back. A page
-    // of a book has its neighbours drawn too: turning to one then draws
-    // nothing new while the page moves.
-    const margin =
-      settledFor !== layoutKey
-        ? 0
-        : mode === 'page'
-          ? Math.max(DRAW_AHEAD_MIN_PX, viewport)
-          : Math.max(DRAW_AHEAD_MIN_PX, windowHeight / 2);
+    // so that it comes back sooner; the rest follows once it is back.
+    const margin = settledFor !== layoutKey ? 0 : Math.max(DRAW_AHEAD_MIN_PX, windowHeight / 2);
     const from = scrollBand * SCROLL_BAND_PX - margin;
     const to = (scrollBand + 1) * SCROLL_BAND_PX + windowHeight + margin;
     let top = firstParagraphTop;
@@ -984,6 +985,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       const bottom = first + blockLines.length * height;
       const near = bottom >= from && top <= to;
       top = bottom + PARAGRAPH_GAP;
+      // The pages of a book draw their own lines (PageCopy).
+      if (mode === 'page') return DRAW_NONE;
       // A selection can be drawn out over the whole of its paragraph.
       if (picked?.paragraph === p) return DRAW_ALL;
       if (!near) return DRAW_NONE;
@@ -1078,17 +1081,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // The page is kept where it is being read: at its page of the book, or,
   // while scrolling, at the same line when lines above it have changed.
   useLayoutEffect(() => {
-    if (!pageSet || viewport <= 0) return;
-    const target =
-      mode === 'page'
-        ? starts[page]
-        : Math.max(0, anchorTop(anchorRef.current) + anchorRef.current.dy);
+    // In page mode this scroll view is not seen: it only measures.
+    if (!pageSet || viewport <= 0 || mode === 'page') return;
+    const target = Math.max(0, anchorTop(anchorRef.current) + anchorRef.current.dy);
     if (Math.abs(target - scrollY.current) < 1) return;
     scrollY.current = target;
     scrollRef.current?.scrollTo({ y: target, animated: false });
     // anchorTop depends only on what is listed here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageSet, viewport, mode, starts, page, lineMap, pageAnchor]);
+  }, [pageSet, viewport, mode, lineMap]);
 
   // The place is written down a moment after the page has come to rest.
   const positionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1119,7 +1120,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const blockLines = lines[p];
     if (!blockLines) return rects;
     const result: (Rect | undefined)[] = [];
-    const range = drawn?.[p] ?? DRAW_ALL;
+    const range = mode === 'page' ? DRAW_ALL : (drawn?.[p] ?? DRAW_ALL);
     blockLines.forEach((line, l) => {
       // Boxes of a line that is not drawn are leftovers.
       if (l < range.from || l >= range.to) return;
@@ -1273,7 +1274,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   }, []);
   const onLineLayout = useCallback(() => {
     layoutNotes.current.noteLayout();
-    linesShown.current?.();
   }, []);
 
   // How smoothly the page moves is measured here (see src/reader/smooth.ts):
@@ -1326,177 +1326,46 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     if (took > smooth.current.drawWorst) smooth.current.drawWorst = took;
   }, [scrollBand]);
   /** Where the strip rests: the page in the middle, one screen in. */
-  const stripHome = useRef(HOME_LEAF * windowWidth);
-  // Leaving the app in the middle of a page turn (a link was opened) cuts
-  // the turn off and its end is never reported: back in the app the page is
-  // put straight, or no page could be turned any more.
-  useEffect(() => {
-    const watch = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') return;
-      stripRef.current?.scrollTo({ x: stripHome.current, animated: false });
-      stripX.current = stripHome.current;
-      stripHeld.current = false;
-      if (!turning.current) return;
-      turning.current = false;
-      pageShown.current = null;
-      turnTo.current = null;
-      heldRef.current = null;
-      setHeldBase(null);
-    });
-    return () => watch.remove();
-  }, []);
-  useLayoutEffect(() => {
-    stripHome.current = HOME_LEAF * windowWidth;
-    stripX.current = stripHome.current;
-    stripRef.current?.scrollTo({ x: stripHome.current, animated: false });
-    // A turn the rotation fell into is over: the page is where its anchor says.
-    turning.current = false;
-    pageShown.current = null;
-    turnTo.current = null;
-    heldRef.current = null;
-  }, [windowWidth]);
   /** The place of page `index`. */
   const anchorOfPage = (index: number): Anchor =>
     index <= 0 ? TEXT_START : anchorOfLine(lineAt(lineMap, starts[index] + PAGE_TOP_PAD - 0.5));
-  /** The page the strip's leaves are counted from. */
-  const leafBase = heldBase ?? page;
-  /** Gives these pages a copy and forgets the copies too far from page `around`. */
-  const addCopies = (pages: number[], around: number) =>
-    setCopies((previous) => {
-      const kept = (previous.key === layoutKey ? previous.pages : NO_PAGES).filter(
-        (index) => Math.abs(index - around) <= HOME_LEAF && !pages.includes(index),
-      );
-      return { key: layoutKey, pages: [...kept, ...pages] };
-    });
-  // The copies still missing are built one at a time, nearest first and the
-  // side of the last turn before the other, and never while a finger holds
-  // the strip or a page is being put in place.
-  const missingCopy =
-    mode === 'page' && pageSet && settledFor === layoutKey && heldBase === null
-      ? SIDE_LEAVES.flatMap((n) => [page + leafWay * n, page - leafWay * n]).find(
-          (index) => index >= 0 && index < starts.length && !copyPages.includes(index),
-        )
-      : undefined;
+  // The pager stands at the page being read. It is put there when the page
+  // changed by something other than the finger: a jump, a rotation, a new
+  // font size, the mode, the place kept from last time.
+  useLayoutEffect(() => {
+    if (turnAsked.current > 0) {
+      smooth.current.turnWorst = Math.max(smooth.current.turnWorst, timeNow() - turnAsked.current);
+      turnAsked.current = 0;
+    }
+    if (mode !== 'page' || !pageSet || windowWidth <= 0) return;
+    const turned = stripWidth.current !== windowWidth;
+    stripWidth.current = windowWidth;
+    if (turned) {
+      // What the pager reports while the pages are cut anew is not a pull.
+      stripQuiet.current = timeNow() + STRIP_QUIET_MS;
+      fromPager.current = null;
+      stripGoing.current = null;
+    } else if (fromPager.current !== null) {
+      // The pager is already there, or on its way: it is not moved.
+      if (fromPager.current === page) fromPager.current = null;
+      return;
+    }
+    shownPage.current = page;
+    const x = page * windowWidth;
+    if (!turned && Math.abs(stripX.current - x) < 0.5) return;
+    stripX.current = x;
+    stripRef.current?.scrollTo({ x, animated: false });
+  }, [mode, pageSet, page, windowWidth, starts.length]);
+  const spreadKey = `${layoutKey}:${mode}`;
+  const beside = spread.key === spreadKey ? spread.beside : 0;
   useEffect(() => {
-    if (missingCopy === undefined) return;
-    let timer: ReturnType<typeof setTimeout>;
-    const build = () => {
-      if (stripHeld.current || turning.current) timer = setTimeout(build, LEAF_GAP_MS);
-      else addCopies([missingCopy], page);
-    };
-    timer = setTimeout(build, LEAF_GAP_MS);
+    if (mode !== 'page' || settledFor !== layoutKey || beside >= PAGES_BESIDE) return;
+    const timer = setTimeout(
+      () => setSpread({ key: spreadKey, beside: beside + 1 }),
+      BESIDE_GAP_MS,
+    );
     return () => clearTimeout(timer);
-    // addCopies changes with every render and does the same each time.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [missingCopy, page, layoutKey]);
-  /**
-   * The strip has seven leaves: the page in the middle and, on either side,
-   * copies of the three pages before and the three after (counted from
-   * `leafBase`). When it comes to rest on a copy, the page itself is moved
-   * to that place behind it; the copies stay as they are meanwhile, so a
-   * second pull finds its page without waiting for any of this. Only when
-   * the page reports that it stands where the strip rests is the strip put
-   * back to the middle and are the copies counted from the new page.
-   * Nothing changes for the eye. A leaf without a page scrolls back.
-   */
-  const settleStrip = () => {
-    if (mode !== 'page' || stripHeld.current || windowWidth <= 0) return;
-    const x = stripX.current;
-    const leaf = Math.round(x / windowWidth);
-    const base = heldRef.current ?? page;
-    if (Math.abs(x - leaf * windowWidth) > 0.5) return;
-    const want = base + leaf - HOME_LEAF;
-    const target = Math.max(0, Math.min(starts.length - 1, want));
-    if (target !== want) {
-      stripRef.current?.scrollTo({
-        x: (target - base + HOME_LEAF) * windowWidth,
-        animated: true,
-      });
-      return;
-    }
-    if (leaf === HOME_LEAF && heldRef.current === null) return;
-    if (target !== page) {
-      if (turnTo.current?.page === target) return;
-      // In a run of quick turns the strip rests only for a moment: moving
-      // the page there would be work for nothing, done while the next pull
-      // starts.
-      if (stripRest.current.x !== x) {
-        stripRest.current = { x, at: timeNow() };
-        setTimeout(() => settleRef.current(), REST_MS + 4);
-        return;
-      }
-      if (timeNow() - stripRest.current.at < REST_MS) return;
-      if (!turning.current) {
-        turning.current = true;
-        turnBegan.current = turnAsked.current || timeNow();
-        turnAsked.current = 0;
-      }
-      turnTo.current = { page: target, shown: false };
-      setReturnPlace(null);
-      setPicked(null);
-      setNotice(null);
-      const anchor = anchorOfPage(target);
-      heldRef.current = base;
-      setHeldBase({ base, width: windowWidth });
-      anchorRef.current = { ...anchor, dy: anchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
-      setPageAnchor(anchor);
-      setNearParagraph(anchor.paragraph);
-      notePosition(anchor);
-      const shown = () => {
-        const turn = turnTo.current;
-        if (!turn || turn.page !== target || turn.shown) return;
-        pageShown.current = null;
-        const ready = () => {
-          if (turn.shown || turnTo.current !== turn) return;
-          turn.shown = true;
-          linesShown.current = null;
-          requestAnimationFrame(() => requestAnimationFrame(() => settleRef.current()));
-        };
-        // Past the page next door the lines of the new place are not drawn
-        // yet (the owner saw part of a page come empty after two or three
-        // quick turns): the strip waits for the first of them to be laid out.
-        // (What is drawn now: see `drawn`.)
-        const margin = Math.max(DRAW_AHEAD_MIN_PX, viewport);
-        const drawnFrom = scrollBand * SCROLL_BAND_PX - margin;
-        const drawnTo = (scrollBand + 1) * SCROLL_BAND_PX + windowHeight + margin;
-        if (starts[target] >= drawnFrom && starts[target] + viewport <= drawnTo) ready();
-        else {
-          linesShown.current = ready;
-          setTimeout(ready, LINES_SHOWN_MS);
-        }
-      };
-      pageShown.current = { y: starts[target], done: shown };
-      setTimeout(shown, PAGE_SHOWN_MS);
-      return;
-    }
-    // The page stands where the strip rests.
-    if (heldRef.current === null) return;
-    if (turnTo.current && !turnTo.current.shown) return;
-    turnWay.current = target >= heldRef.current ? 1 : -1;
-    turnTo.current = null;
-    heldRef.current = null;
-    stripRef.current?.scrollTo({ x: stripHome.current, animated: false });
-    stripX.current = stripHome.current;
-    turning.current = false;
-    frameWatch.current.until = 0;
-    smooth.current.turns += 1;
-    smooth.current.turnWorst = Math.max(smooth.current.turnWorst, timeNow() - turnBegan.current);
-    requestAnimationFrame(() => {
-      if (turning.current) return;
-      setHeldBase(null);
-      // The copy the next pull that way needs is built now; the others
-      // follow one by one (see the effect below).
-      const way = turnWay.current;
-      setLeafWay(way);
-      const next = SIDE_LEAVES.map((n) => target + way * n).find(
-        (index) => index >= 0 && index < starts.length && !copyPages.includes(index),
-      );
-      if (next !== undefined) addCopies([next], target);
-    });
-  };
-  useEffect(() => {
-    settleRef.current = settleStrip;
-  });
+  }, [mode, settledFor, layoutKey, spreadKey, beside]);
   const latestBand = useRef(scrollBand);
   useLayoutEffect(() => {
     latestBand.current = scrollBand;
@@ -1635,13 +1504,33 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   }
 
   /** Finds the word at a point of the screen, if there is one. */
+  /** What of the text page `index` shows: from `from` up to `limit`. */
+  const pageSpan = (index: number) => {
+    const next = starts[index + 1];
+    return {
+      from: starts[index] + (index > 0 ? PAGE_TOP_PAD : 0) - 0.5,
+      limit: next === undefined ? Infinity : next + (next === lineMap.end ? 0 : PAGE_TOP_PAD) - 0.5,
+    };
+  };
+  /** Where a block stands in the text: laid out in the scroll view, worked out for a page. */
+  const offsetOf = (p: number): { x: number; y: number } | undefined =>
+    mode === 'page' && p > 0
+      ? lines[p]
+        ? { x: paddingLeft, y: topOf(lineMap, lineIndex(lineMap, p, 0)) }
+        : undefined
+      : paragraphOffsets.current[p];
   const wordAt = (pageX: number, pageY: number): Drag | null => {
     const x = pageX - contentOrigin.current.x;
     const y = pageY - contentOrigin.current.y;
+    // Of a page of the book only its own lines can be touched.
+    const span = mode === 'page' ? pageSpan(page) : null;
+    if (span && (y < span.from || y >= span.limit)) return null;
+    const near = span ? lineMap.paragraphs[lineAt(lineMap, y)] : 0;
     for (let p = 0; p < paragraphChunks.length; p++) {
-      const offset = paragraphOffsets.current[p];
+      if (span && p !== 0 && Math.abs(p - near) > 1) continue;
+      const offset = offsetOf(p);
       // Boxes of a paragraph that is not drawn are leftovers.
-      if (!offset || drawn?.[p]?.near === false) continue;
+      if (!offset || (!span && drawn?.[p]?.near === false)) continue;
       const rects = rectsOf(p);
       const localX = x - offset.x;
       const localY = y - offset.y;
@@ -1663,17 +1552,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
 
   const showThumb = mode === 'scroll' && pageSet && viewport > 0 && contentHeight > 3 * viewport;
-  /** Ends a page turn that was cut off (the app was left in the middle of it). */
-  const endStuckTurn = () => {
-    if (!turning.current) return;
-    turning.current = false;
-    stripRef.current?.scrollTo({ x: stripHome.current, animated: false });
-    stripX.current = stripHome.current;
-    pageShown.current = null;
-    turnTo.current = null;
-    heldRef.current = null;
-    setHeldBase(null);
-  };
   /** Where the text is being read now. */
   const placeNow = (): Anchor =>
     mode === 'page'
@@ -1688,6 +1566,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     setPicked(null);
     setNotice(null);
     setNearParagraph(Math.min(anchor.paragraph, lines.length - 1));
+    fromPager.current = null;
+    stripGoing.current = null;
     if (mode === 'page') {
       anchorRef.current = { ...anchor, dy: anchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
       setPageAnchor(anchor);
@@ -1705,46 +1585,78 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     if (atStart && returnPlace) jumpTo(returnPlace, false);
     else if (!atStart) jumpTo(TEXT_START);
   };
-  /** A pull from leaf `leaf` may show the pages beside it: they get their copies at once. */
-  const needBeside = (leaf: number) => {
-    const base = heldRef.current ?? page;
-    const at = base + leaf - HOME_LEAF;
-    const wanted = [at - 1, at + 1].filter(
-      (index) =>
-        index >= 0 && index < starts.length && index !== base && !copyPages.includes(index),
-    );
-    if (wanted.length > 0) addCopies(wanted, base);
-  };
-  /** The arrows of the bar: the strip is scrolled as a finger would. */
-  const turnPage = (direction: 1 | -1) => {
-    if (turning.current && timeNow() - turnBegan.current > TURN_STUCK_MS) endStuckTurn();
-    const leaf = Math.round(stripX.current / windowWidth) + direction;
-    const next = (heldRef.current ?? page) + leaf - HOME_LEAF;
-    if (next < 0 || next >= starts.length || leaf < 0 || leaf > 2 * HOME_LEAF) return;
+  /** The page the pager has come to: the reader is told, and the pages beside it are drawn. */
+  const showPage = (index: number) => {
+    shownPage.current = index;
+    fromPager.current = index;
+    turnAsked.current = timeNow();
+    smooth.current.turns += 1;
+    const anchor = anchorOfPage(index);
+    anchorRef.current = { ...anchor, dy: anchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
+    setReturnPlace(null);
     setPicked(null);
     setNotice(null);
-    watchFrames('turn', 2000);
-    if (!turning.current) turnAsked.current = timeNow();
-    stripRest.current.x = -1;
-    needBeside(leaf - direction);
-    stripRef.current?.scrollTo({ x: leaf * windowWidth, animated: true });
+    setPageAnchor(anchor);
+    // A page of a long text that is still being measured.
+    if (!lines[anchor.paragraph]) setNearParagraph(anchor.paragraph);
+    notePosition(anchor);
+  };
+  /** The arrows of the bar: the pager is scrolled as a finger would. */
+  const turnPage = (direction: 1 | -1) => {
+    const next = shownPage.current + direction;
+    if (next < 0 || next >= starts.length) return;
+    watchFrames('turn', 1000);
+    showPage(next);
+    const x = next * windowWidth;
+    stripGoing.current = x;
+    stripRef.current?.scrollTo({ x, animated: true });
     // The end of that scroll is not always reported.
     setTimeout(() => {
-      if (Math.abs(stripX.current - leaf * windowWidth) > windowWidth / 2) return;
-      if (Math.abs(stripX.current - leaf * windowWidth) > 0.5) {
-        stripRef.current?.scrollTo({ x: leaf * windowWidth, animated: false });
-        stripX.current = leaf * windowWidth;
-      }
-      settleRef.current();
+      if (stripGoing.current === x) stripGoing.current = null;
     }, ARROW_TURN_MS);
   };
   const onStripScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (mode !== 'page') return;
+    if (mode !== 'page' || windowWidth <= 0) return;
     const x = event.nativeEvent.contentOffset.x;
-    if (Math.abs(x - stripX.current) > 0.5) stripMovedAt.current = timeNow();
+    if (timeNow() < stripQuiet.current && !stripHeld.current) {
+      // The pages were cut anew (a rotation): the pager stays at the page.
+      const want = shownPage.current * windowWidth;
+      if (Math.abs(x - want) > 0.5) stripRef.current?.scrollTo({ x: want, animated: false });
+      stripX.current = want;
+      return;
+    }
+    if (Math.abs(x - stripX.current) > 0.5) {
+      stripMovedAt.current = timeNow();
+      pulledAt.current = stripMovedAt.current;
+      watchFrames('turn', 400);
+    }
     stripX.current = x;
-    if (Math.abs(x - stripHome.current) > 1) pulledAt.current = timeNow();
-    settleStrip();
+    if (stripGoing.current !== null) {
+      // An arrow's page is known already; the pager is only on its way.
+      if (Math.abs(x - stripGoing.current) < 0.5) stripGoing.current = null;
+      return;
+    }
+    // The page is the one that fills most of the screen. The reader is told
+    // once the pager rests there, so that the page which then comes into
+    // reach is not built while this one slides; in a run of quick turns,
+    // when the last page already built is on its way in, it is told at once.
+    const pageAt = (offset: number) =>
+      Math.max(0, Math.min(starts.length - 1, Math.round(offset / windowWidth)));
+    const at = pageAt(x);
+    if (restTimer.current) clearTimeout(restTimer.current);
+    restTimer.current = null;
+    if (at === shownPage.current) return;
+    const resting = !stripHeld.current && Math.abs(x - at * windowWidth) < 0.5;
+    if (resting || Math.abs(at - shownPage.current) >= PAGES_BESIDE) {
+      showPage(at);
+      return;
+    }
+    // The last report of a pull is not always exactly on a page.
+    restTimer.current = setTimeout(() => {
+      restTimer.current = null;
+      const now = pageAt(stripX.current);
+      if (!stripHeld.current && now !== shownPage.current) showPage(now);
+    }, STRIP_REST_MS);
   };
 
   const toggleMode = () => {
@@ -1752,6 +1664,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     if (next === 'page') {
       const { paragraph, chunk } = anchorRef.current;
       setPageAnchor({ paragraph, chunk });
+      // The pager is new: it is put in place whatever it was before.
+      stripX.current = -1;
     } else {
       anchorRef.current = { ...pageAnchor, dy: pageAnchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
     }
@@ -1762,6 +1676,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
 
   const measureContent = (then?: () => void) => {
+    if (mode === 'page') {
+      // The page at rest lies at the pager's corner; its lines are counted
+      // from the top of the whole text.
+      pagerRef.current?.measure((_x, _y, _width, _height, pageX, pageY) => {
+        contentOrigin.current = { x: pageX, y: pageY - starts[page] };
+        then?.();
+      });
+      return;
+    }
     contentRef.current?.measure((_x, _y, _width, _height, pageX, pageY) => {
       contentOrigin.current = { x: pageX, y: pageY };
       then?.();
@@ -1848,9 +1771,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       }
       return;
     }
-    const offset = paragraphOffsets.current[current.paragraph] ?? { x: 0, y: 0 };
+    const offset = offsetOf(current.paragraph) ?? { x: 0, y: 0 };
+    const span = mode === 'page' ? pageSpan(page) : null;
+    const textY = touch.pageY - contentOrigin.current.y;
     const x = touch.pageX - contentOrigin.current.x - offset.x;
-    const y = touch.pageY - contentOrigin.current.y - offset.y;
+    // On a page of the book the finger cannot reach the lines of the next one.
+    const y = (span ? Math.max(span.from, Math.min(span.limit - 1, textY)) : textY) - offset.y;
 
     // Only chunks of the sentence the drag started in can be reached.
     const chunks = paragraphChunks[current.paragraph];
@@ -2053,74 +1979,75 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       </Pressable>
     </>
   );
-  // Under its page number, so that after a turn the copies that are still
-  // needed are kept and only moved along.
-  const sideLeaf = (offset: number) => {
-    const index = leafBase + offset;
-    const has =
-      mode === 'page' &&
-      pageSet &&
-      index >= 0 &&
-      index < starts.length &&
-      copyPages.includes(index);
-    return (
-      <Animated.View
-        key={has ? `copy${index}` : `none${offset}`}
-        pointerEvents="none"
-        // Hidden with the page while a rotation or a new font size is laid out.
-        style={[styles.pageLeaf, { width: windowWidth, opacity: pageOpacity }]}
-      >
-        {has && (
-          <PageCopy
-            page={index}
-            starts={starts}
-            map={lineMap}
-            lines={lines}
-            chunks={paragraphChunks}
-            types={blockType}
-            saved={savedIndexes}
-            keys={chunkKeys}
-            known={widthCache.widths}
-            figures={blockFigures}
-            pageWidth={pageWidth}
-            left={paddingLeft}
-            tailTop={tailTop}
-            background={colors.printed}
-            styles={styles}
-            head={
-              index === 0 ? (
-                <View style={[styles.copyHead, { paddingLeft, paddingRight }]}>
-                  {text.level && (
-                    <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
-                  )}
-                  {own && text.glossary && (
-                    <Text style={styles.level}>{t('reader.automatic')}</Text>
-                  )}
-                  <View style={styles.titleBlock}>
-                    <LooseWords
-                      learnt={0}
-                      p={0}
-                      chunks={paragraphChunks[0]}
-                      type={null}
-                      saved={savedIndexes[0]}
-                      picked={null}
-                      styles={styles}
-                      onChunkLayout={NO_REPORT}
-                      onLineLayout={NO_REPORT}
-                      keys={null}
-                      known={widthCache.widths}
-                      pageWidth={pageWidth}
-                    />
-                  </View>
+  // A page of the pager. Under its page number, so that after a turn the
+  // pages still needed are kept.
+  const pageLeaf = (index: number) => (
+    <View
+      key={`page${index}`}
+      style={[styles.pageLeaf, { width: windowWidth }]}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchCancel}
+    >
+      {
+        <PageCopy
+          page={index}
+          starts={starts}
+          map={lineMap}
+          lines={lines}
+          chunks={paragraphChunks}
+          types={blockType}
+          saved={savedIndexes}
+          keys={chunkKeys}
+          known={widthCache.widths}
+          figures={blockFigures}
+          pageWidth={pageWidth}
+          left={paddingLeft}
+          tailTop={tailTop}
+          background={colors.printed}
+          picked={pickedHere}
+          onLineLayout={onLineLayout}
+          onFigure={openFigure}
+          onFigureTouch={noteFigureTouch}
+          figureLabel={t('reader.openFigure')}
+          styles={styles}
+          head={
+            index === 0 ? (
+              <View style={[styles.copyHead, { paddingLeft, paddingRight }]}>
+                {text.level && (
+                  <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+                )}
+                {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
+                <View style={styles.titleBlock}>
+                  <LooseWords
+                    learnt={0}
+                    p={0}
+                    chunks={paragraphChunks[0]}
+                    type={null}
+                    saved={savedIndexes[0]}
+                    picked={pickedHere?.paragraph === 0 ? pickedHere : null}
+                    styles={styles}
+                    onChunkLayout={NO_REPORT}
+                    onLineLayout={NO_REPORT}
+                    keys={null}
+                    known={widthCache.widths}
+                    pageWidth={pageWidth}
+                  />
                 </View>
-              ) : null
-            }
-            tail={index === starts.length - 1 ? tailBody : null}
-          />
-        )}
-      </Animated.View>
-    );
-  };
+              </View>
+            ) : null
+          }
+          tail={index === starts.length - 1 ? tailBody : null}
+        />
+      }
+    </View>
+  );
+  // While a changed page is still hidden only the page itself is drawn.
+  const firstLeaf = Math.max(0, page - beside);
+  const lastLeaf = Math.min(starts.length - 1, page + beside);
+  const leaves: number[] = [];
+  for (let index = firstLeaf; index <= lastLeaf; index++) leaves.push(index);
 
   return (
     <View style={styles.screen}>
@@ -2202,52 +2129,26 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           },
         ]}
       >
-        <ScrollView
-          ref={stripRef}
-          horizontal
-          pagingEnabled
-          bounces={false}
-          overScrollMode="never"
-          showsHorizontalScrollIndicator={false}
-          scrollEnabled={mode === 'page' && pageSet && !dragging}
-          contentOffset={{ x: HOME_LEAF * windowWidth, y: 0 }}
-          scrollEventThrottle={16}
-          onScrollBeginDrag={() => {
-            // The finger has taken the page: this touch is no tap and no hold.
-            pulledAt.current = timeNow();
-            touchIsTap.current = false;
-            clearHold();
-            stripHeld.current = true;
-            stripRest.current.x = -1;
-            // The pages beside the one the strip rests on are needed now.
-            needBeside(Math.round(stripX.current / windowWidth));
-            watchFrames('turn', 2000);
-          }}
-          onScrollEndDrag={(event) => {
-            stripHeld.current = false;
-            onStripScroll(event);
-          }}
-          onScroll={onStripScroll}
-          onMomentumScrollEnd={onStripScroll}
-          onContentSizeChange={() => {
-            if (turning.current) return;
-            stripRef.current?.scrollTo({ x: stripHome.current, animated: false });
-          }}
+        <View
+          style={styles.strip}
           onLayout={(event) => {
             const { height } = event.nativeEvent.layout;
             setViewport((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
           }}
-          style={styles.strip}
         >
-          {SIDE_LEAVES.map((n) => sideLeaf(n - HOME_LEAF - 1))}
-          <View key="page" style={[styles.pageLeaf, { width: windowWidth }]}>
+          <View
+            // In page mode the scroll view is not seen: it measures the text
+            // for the pages.
+            pointerEvents={mode === 'page' ? 'none' : 'auto'}
+            style={[styles.strip, mode === 'page' && styles.unseen]}
+          >
             <ScrollView
               ref={scrollRef}
               onContentSizeChange={(_width, height) => setContentHeight(height)}
               contentContainerStyle={[
                 styles.scroll,
                 // Every page of a book can be brought to the top, the last one too.
-                { paddingBottom: mode === 'page' ? viewport : insets.bottom },
+                { paddingBottom: insets.bottom },
               ]}
               scrollEnabled={!dragging && mode === 'scroll'}
               showsVerticalScrollIndicator={mode === 'scroll' && !showThumb}
@@ -2255,14 +2156,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               onScroll={(event) => {
                 const y = event.nativeEvent.contentOffset.y;
                 const band = Math.floor(y / SCROLL_BAND_PX);
-                // During a turn too: the page is behind its copy, and the
-                // strip waits for these lines.
                 if (band !== latestBand.current) {
                   bandAsked.current = timeNow();
                   setScrollBand(band);
                 }
-                const shown = pageShown.current;
-                if (shown && Math.abs(y - shown.y) < 1) shown.done();
                 if (mode === 'scroll') watchFrames('scroll', 150);
                 scrollY.current = y;
                 if (!thumb.current.held && thumb.current.scrollRange > 0) {
@@ -2406,28 +2303,60 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 {tailBody}
               </View>
             </ScrollView>
-            {mode === 'page' && page + 1 < starts.length && (
-              // Hides the lines of the next page that would show cut off below this one.
-              <View
-                pointerEvents="none"
-                style={[
-                  styles.pageMask,
-                  {
-                    top:
-                      starts[page + 1] -
-                      starts[page] +
-                      (starts[page + 1] === lineMap.end ? 0 : PAGE_TOP_PAD),
-                  },
-                ]}
-              />
-            )}
-            {mode === 'page' && page > 0 && (
-              // The space above a page's first line would show the foot of the line before it.
-              <View pointerEvents="none" style={[styles.pageMaskTop, { height: PAGE_TOP_PAD }]} />
-            )}
           </View>
-          {SIDE_LEAVES.map(sideLeaf)}
-        </ScrollView>
+          {mode === 'page' && (
+            <Animated.View
+              ref={pagerRef}
+              collapsable={false}
+              style={[styles.pager, { opacity: pageSet ? pageOpacity : 0 }]}
+            >
+              <ScrollView
+                ref={stripRef}
+                horizontal
+                pagingEnabled
+                bounces={false}
+                overScrollMode="never"
+                showsHorizontalScrollIndicator={false}
+                scrollEnabled={pageSet && !dragging}
+                contentOffset={{ x: page * windowWidth, y: 0 }}
+                scrollEventThrottle={16}
+                onScrollBeginDrag={() => {
+                  // The finger has taken the page: this touch is no tap and no hold.
+                  pulledAt.current = timeNow();
+                  touchIsTap.current = false;
+                  clearHold();
+                  stripHeld.current = true;
+                  stripGoing.current = null;
+                  stripQuiet.current = 0;
+                  watchFrames('turn', 2000);
+                }}
+                onScrollEndDrag={(event) => {
+                  stripHeld.current = false;
+                  onStripScroll(event);
+                }}
+                onScroll={onStripScroll}
+                onMomentumScrollEnd={onStripScroll}
+                onContentSizeChange={() => {
+                  // The pages were cut anew: the pager may have been moved.
+                  if (stripHeld.current || stripGoing.current !== null) return;
+                  if (fromPager.current !== null) return;
+                  stripX.current = shownPage.current * windowWidth;
+                  stripRef.current?.scrollTo({ x: stripX.current, animated: false });
+                }}
+                style={styles.strip}
+              >
+                {firstLeaf > 0 && <View key="before" style={{ width: firstLeaf * windowWidth }} />}
+                {leaves.map(pageLeaf)}
+                {lastLeaf < starts.length - 1 && (
+                  <View
+                    key="after"
+                    style={{ width: (starts.length - 1 - lastLeaf) * windowWidth }}
+                  />
+                )}
+              </ScrollView>
+            </Animated.View>
+          )}
+        </View>
         {showThumb && (
           <Animated.View
             onStartShouldSetResponder={() => true}
@@ -2730,20 +2659,6 @@ const makeStyles = (colors: Palette) =>
     muted: { color: colors.muted },
     scroll: { flexGrow: 1 },
     pageArea: { flex: 1, overflow: 'hidden' },
-    pageMask: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: colors.background,
-    },
-    pageMaskTop: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      top: 0,
-      backgroundColor: colors.background,
-    },
     pageBar: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -2839,6 +2754,14 @@ const makeStyles = (colors: Palette) =>
     paragraph: { marginBottom: PARAGRAPH_GAP },
     figure: { alignItems: 'center' },
     strip: { flex: 1 },
+    pager: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: colors.background,
+    },
     pageLeaf: { overflow: 'hidden' },
     copyHead: { paddingTop: spacing.md },
     copyTail: { position: 'absolute', left: 0, right: 0 },

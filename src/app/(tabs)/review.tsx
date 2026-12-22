@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
@@ -211,6 +211,8 @@ export default function ReviewScreen() {
   const [mode, setMode] = useState<Mode>('due');
   const [queue, setQueue] = useState<Item[] | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  /** The card on the screen while it is still unanswered. */
+  const shownCard = useRef<{ item: Item; mode: Mode } | null>(null);
   const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<string | null>(null);
   const [nextDue, setNextDue] = useState<number | null>(null);
@@ -254,7 +256,7 @@ export default function ReviewScreen() {
   };
 
   const load = useCallback(
-    async (wanted: Mode, practiceScope: string | null = null) => {
+    async (wanted: Mode, practiceScope: string | null = null, keepShown = false) => {
       try {
         const prefs = await loadReviewSettings(db);
         const due = await getReviewQueue(db, timeNow(), prefs.newPerDay);
@@ -278,25 +280,40 @@ export default function ReviewScreen() {
           );
         }
         const everything = allWords.map(asked);
+        // Everything is read before anything is shown, so that the screen is
+        // laid out once and not piece by piece.
+        const missedToday = await listMissedToday(db);
+        const today = await getTodayStats(db);
+        const dueNext = await nextDueTime(db);
         // A card asked for the first time keeps the sentence it was saved from.
-        setQueue(
-          items.map((item) =>
-            inContext(item, item.card.state.reps === 0, everything, prefs.listening),
-          ),
+        const fresh = items.map((item) =>
+          inContext(item, item.card.state.reps === 0, everything, prefs.listening),
         );
-        setMissed(await listMissedToday(db));
+        // Coming back to the tab with the same card still unanswered: it
+        // stays as it was, with what was typed, not asked anew in another
+        // sentence.
+        const shown = shownCard.current;
+        const same =
+          keepShown &&
+          shown !== null &&
+          fresh.length > 0 &&
+          shown.mode === next &&
+          shown.item.card.id === fresh[0].card.id;
+        setQueue(same ? [shown.item, ...fresh.slice(1)] : fresh);
+        setMissed(missedToday);
         setMode(next);
         setSettings(prefs);
         setWords(allWords);
         setProgress(allProgress);
-        setStats(await getTodayStats(db));
-        setNextDue(await nextDueTime(db));
+        setStats(today);
+        setNextDue(dueNext);
+        setFailed(false);
+        if (same) return;
         setLast(null);
         setResult(null);
         setTyped('');
         setPicked(null);
         setHinted(false);
-        setFailed(false);
       } catch {
         setFailed(true);
       }
@@ -304,13 +321,21 @@ export default function ReviewScreen() {
     [db],
   );
 
+  // The tab is built when the app starts, so that it is ready when opened,
+  // and looked at again each time it comes into view.
+  useEffect(() => {
+    void load('due');
+  }, [load]);
   useFocusEffect(
     useCallback(() => {
-      void load('due');
+      void load('due', null, true);
     }, [load]),
   );
 
   const current = queue?.[0];
+  useEffect(() => {
+    shownCard.current = current && !result ? { item: current, mode } : null;
+  }, [current, result, mode]);
   const format: Format = current ? (plain ? 'base' : current.format) : 'base';
 
   // A listening question is read aloud as soon as it comes up.

@@ -50,14 +50,21 @@ export default function WordsScreen() {
 
   const reload = useCallback(async () => {
     try {
-      setWords(await listWords(db));
-      setProgress(await listWordProgress(db));
+      // Both are read before either is shown: the list is laid out once.
+      const [allWords, allProgress] = [await listWords(db), await listWordProgress(db)];
+      setWords(allWords);
+      setProgress(allProgress);
       setFailed(false);
     } catch {
       setFailed(true);
     }
   }, [db]);
 
+  // The tab is built when the app starts, so that it is ready when opened.
+  useEffect(() => {
+    const timer = setTimeout(() => void reload(), 0);
+    return () => clearTimeout(timer);
+  }, [reload]);
   // Reload whenever the tab comes into view, e.g. after saving in the reader.
   useFocusEffect(
     useCallback(() => {

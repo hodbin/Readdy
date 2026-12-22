@@ -69,6 +69,9 @@ export default function TabsLayout() {
     <Tabs
       screenListeners={{ focus: refreshDue }}
       screenOptions={{
+        // All three tabs are built at the start: built on the first visit, a
+        // tab was seen being laid out (the owner, 2026-12-22).
+        lazy: false,
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
         headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },

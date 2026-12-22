@@ -406,7 +406,7 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Only the lines near the screen are drawn (`drawn`, per block a range of
   lines; the room of the others is kept). While a changed page is still
   hidden only what will be seen is drawn, and the rest follows after the
-  fade. In page mode the pages before and after are drawn too.
+  fade. In page mode this scroll view draws no lines at all (see the pager).
 - The words are drawn by memoised components (`BlockLines`, `TextLine`,
   `LooseWords` in the reader's file) with props that stay the same between
   renders: the reader itself re-renders on every stretch scrolled and every
@@ -434,9 +434,9 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Smoothness is measured on the phone (`src/reader/smooth.ts`): while the
   page scrolls or turns the gaps between frames are counted (over 34 ms is a
   stutter), with the longest page turn and the longest wait for new lines.
-  Of a page turn only the frames while the strip moves are counted (since
-  2026-12-22; earlier readings also counted the work done at rest and are
-  not comparable). The last reading is kept in the settings
+  Of a page turn only the frames while the pager moves are counted, and
+  the time is how long a newly reached page took to prepare (since
+  2026-12-22; earlier readings are not comparable). The last reading is kept in the settings
   (`reader_smooth`) and shown at the end of the settings screen in test
   builds.
 - Word widths are kept on the phone (asked by the owner 2026-12-21;
@@ -467,63 +467,52 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`reader.mode`, asked by the owner 2026-12-21): scrolling, and pages turned
   with a sideways swipe or the buttons of the bar below. Pages are cut from
   the lines (`src/reader/pages.ts`: whole lines, the tail on a page of its
-  own when it does not fit); a page is the same scroll view moved to the
-  page's start with scrolling off, and two paper-coloured masks hide the
-  lines of the neighbouring pages. The place is an anchor (block and first
+  own when it does not fit). The place is an anchor (block and first
   chunk of the top line), so it survives a rotation and a font size change.
   A figure above a paragraph counts as a line of its own height, numbered
   below zero, and is never cut by a page. A page turn slides the page and
   the next one side by side (see the strip below). A real page curl (asked by the owner 2026-12-21) would need a
   graphics library such as Skia: not added, the owner has not decided.
-- The sideways pull is the phone's own scrolling (2026-12-22, after the
-  owner found that the page followed the finger late when JavaScript moved
-  it): the page lies in the middle of a horizontal paging scroll view
-  (`stripRef`). The strip has seven leaves: the page in the middle
-  (`HOME_LEAF`) and copies of the three pages before and the three after
-  (`PageCopy`, `sideLeaf`; made affordable by one text view per line): only
-  that page's lines and figures, each put where the page arithmetic says,
-  with the title above the first page and the sources and "read" button
-  after the last. A copy is keyed by its page number, so after a turn the
-  ones still needed are kept. When the strip comes to rest on a copy
-  (`onStripScroll`, `settleStrip`) the page itself is moved to that place
-  behind it, the copies stay counted from the old page (`heldBase`; for the
-  arithmetic `heldRef`, which cannot wait for a render), and only when the
-  page's scroll view reports the new place (`pageShown`, at most 250 ms)
-  and the strip still rests there is the strip put back to the middle:
-  nothing changes for the eye. The page's lines near its new place are
-  drawn during the turn (behind the copy), and when that place lies
-  outside what was drawn the strip also waits for the first new line to be
-  laid out (`linesShown`, at most 300 ms): after two or three quick turns
-  the owner saw part of the page come empty and fill in. A second pull before that finds its page
-  ready and needs no JavaScript (the owner found, 2026-12-22, that with one
-  copy a side quick turns did not keep up). Moving the page aside and
-  sliding the next one in, the first way, let the old page show for a
-  moment. Which pages have a copy is state (`copies`, for one font size
-  and width). A copy is built only while the strip stands still, one at a
-  time (`LEAF_GAP_MS`), the side of the last turn first; when the strip is
-  put back the nearest missing one ahead is built at once, and a pull
-  that starts beside a missing copy has it built then (`needBeside`). The
-  page is moved to where the strip rests only after it has stood there
-  90 ms (`REST_MS`): in a run of quick turns the stops in between cost
-  nothing. Counted in the browser 2026-12-22: one turn draws the reader
-  four or five times and builds about three pages of lines (the page's
-  own and two copies); the work is the same as before, only no longer
-  done while the strip moves. Drawing page mode with the copies alone
-  would bring it to one page a turn: a large change, not started. Keeping copies by absolute position was
-  tried and dropped: blank in the browser, and Android may not draw a view
-  whose parent is off the screen. A leaf without a page scrolls back. The
-  copies are hidden with the page while a rotation is laid out (the owner
-  saw another page for a moment: the strip's offset fits another leaf at
-  the new width). The arrows of the bar scroll the strip like a finger
-  (`turnPage`). In the
-  browser every side page was compared pixel by pixel with the page itself
-  (the same); not yet seen on the phone. The strip is there in scroll mode
-  too, switched off, so that changing the mode does not build the text
-  again. The height of a page (`viewport`) is the strip's. A link, a
-  figure and the "read" button ignore a press that comes within 400 ms of
-  a pull (`notPulled`). Leaving the app in the middle of a turn can cut it
-  off: an `AppState` listener puts the strip straight on return, and a
-  turn older than 1.5 s no longer blocks the next one.
+- Page mode is a pager (2026-12-22, the third design; `stripRef`): one
+  sideways paging scroll view that holds every page of the book side by
+  side, as the scroll view of the other mode holds every line. Page `n`
+  lies at `n` screen widths; nothing is ever swapped or put back. Only the
+  page being read and two on either side (`PAGES_BESIDE`) are drawn, each
+  a `PageCopy` under its page number (its lines and figures put where the
+  page arithmetic says, the title above the first page, the sources and
+  the "read" button after the last); one empty view before them and one
+  after keep the room of the others. The reader is told the page
+  (`showPage`) when the pager comes to rest on it, found by a report
+  exactly on a page or by 120 ms without a report (`STRIP_REST_MS`), so
+  that the page which then comes into reach is built while nothing moves;
+  in a run of quick turns it is told as soon as the last page built is on
+  its way in. A page change that did not come from the pager (a jump, the
+  kept place, a rotation, a new font size, the mode) moves the pager
+  there in a layout effect; `fromPager` tells the two apart, and for 900
+  ms after a rotation the pager's own reports are not taken for a pull
+  (`stripQuiet`). The arrows tell the page at once and scroll the pager
+  (`turnPage`, `stripGoing`). After a new layout the page comes first and
+  its neighbours in steps (`spread`).
+- In page mode the vertical scroll view stays mounted but unseen and
+  draws no lines: it measures (first paragraph's top, page width, height
+  of what follows the text, the title's words, words not yet known).
+  Touches on a page are worked out, not looked up: the page lies at the
+  pager's corner, a block's place comes from the line map (`offsetOf`),
+  and only the lines of that page can be hit (`pageSpan`). A touch on the
+  sources or the button is not a tap on the paper.
+- Why the two earlier designs went (do not go back to them): moving the
+  page aside and sliding the next one in let the old page show for a
+  moment; a strip of copies around the page, with the page moved behind a
+  copy and the strip put back to the middle, built three pages of lines a
+  turn, stuttered when turned quickly and still showed the old page now
+  and then (the owner, 2026-12-22). Measured in the browser on a slowed
+  processor, 14 turns: about 2000 to 3000 ms of long tasks with the strip
+  of copies, about 600 to 1000 ms with the pager. Not yet seen on the
+  phone. A bar to move through the pages quickly (the owner's idea) would
+  now be a `scrollTo`; not built. A link, a figure and the "read" button
+  ignore a press that comes within 400 ms of a pull (`notPulled`). The
+  height of a page (`viewport`) is that of the area both scroll views
+  share.
 - Shortcuts (asked by the owner 2026-12-21): a tap on the title in the
   header goes to the start in both modes, and a second tap there goes back
   to where the user was (`returnPlace`, forgotten at the next page turn).
@@ -537,8 +526,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   it and leaves the bars. The reader's header is its own view (back, title,
   mode, font size; `headerShown: false` for the stack), since 2026-12-22:
   taking the stack's header away resized the screen and the owner saw a
-  black band at the bottom for a moment. Whether the band is gone is not
-  yet seen on the phone.
+  black band at the bottom for a moment (gone, the owner confirmed).
 - An opened figure is fitted into the screen and can be pinched larger,
   moved with one finger and double-tapped (`src/components/ZoomView.tsx`;
   the arithmetic is `src/reader/zoom.ts`, tested). No gesture library. It
@@ -555,6 +543,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   rest and restored when the text is opened, unless it is opened from a
   saved word. It stays on the device, not in the backup file. There is no
   hand-set bookmark.
+- All three tabs are built when the app starts (`lazy: false`) and load
+  their data then, not on the first visit: the owner saw a tab being laid
+  out (2026-12-22). A tab reads everything before it shows anything. The
+  review tab keeps an unanswered card as it is when the tab comes back.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
   rough on the test phone.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
