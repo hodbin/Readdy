@@ -51,7 +51,7 @@ import {
 import { listWords, updateNote, type SavedWord } from '@/db/savedWords';
 import { answerFeedback } from '@/device/haptics';
 import { syncReminders } from '@/device/reminders';
-import { speakEnglish } from '@/device/speech';
+import { speakEnglish, stopSpeaking } from '@/device/speech';
 import type { Span } from '@/reader/selection';
 import { tokenize } from '@/reader/tokenize';
 import { buildChoices, buildMeaningChoices, judgeTyped, letterHint } from '@/review/answer';
@@ -326,9 +326,17 @@ export default function ReviewScreen() {
   useEffect(() => {
     void load('due');
   }, [load]);
+  // The tab is built before it is seen: nothing is read aloud until it is
+  // in view, and reading stops when the user leaves it.
+  const [inView, setInView] = useState(false);
   useFocusEffect(
     useCallback(() => {
+      setInView(true);
       void load('due', null, true);
+      return () => {
+        setInView(false);
+        stopSpeaking();
+      };
     }, [load]),
   );
 
@@ -341,8 +349,8 @@ export default function ReviewScreen() {
   // A listening question is read aloud as soon as it comes up.
   const spoken = current && format === 'listen' && !result ? spokenFor(current) : null;
   useEffect(() => {
-    if (spoken) speakEnglish(spoken);
-  }, [spoken, answered]);
+    if (spoken && inView) speakEnglish(spoken);
+  }, [spoken, answered, inView]);
 
   const open = (correct: boolean | null, close = false) => {
     if (!current) return;

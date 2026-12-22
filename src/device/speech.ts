@@ -16,3 +16,12 @@ export function speakEnglish(text: string): void {
     // Speech is a convenience; ignore failures.
   }
 }
+
+/** Stops whatever is being read aloud. Never throws. */
+export function stopSpeaking(): void {
+  try {
+    void Speech.stop().catch(() => {});
+  } catch {
+    // Nothing was being read.
+  }
+}
