@@ -1,0 +1,3483 @@
+{
+  "id": "the-day-of-two-noons",
+  "title": "The Day of Two Noons",
+  "level": "B1",
+  "status": "draft",
+  "sources": [
+    {
+      "title": "Railway time",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Railway_time"
+    },
+    {
+      "title": "The clock with two minute hands",
+      "publisher": "Free Range History",
+      "url": "https://freerangehistory.substack.com/p/clock-two-minute-hands"
+    },
+    {
+      "title": "The Exchange, Bristol",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Exchange,_Bristol"
+    },
+    {
+      "title": "Standard Time",
+      "publisher": "American Heritage",
+      "url": "https://www.americanheritage.com/standard-time"
+    },
+    {
+      "title": "Whose Time is it Anyway? A Brief History of Standardized Time Zones in the United States",
+      "publisher": "Library of Congress, In Custodia Legis, November 2024",
+      "url": "https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/"
+    },
+    {
+      "title": "Valley Falls train collision",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Valley_Falls_train_collision"
+    },
+    {
+      "title": "America's first time zone",
+      "publisher": "The Harvard Gazette, 10 November 2011",
+      "url": "https://news.harvard.edu/gazette/story/2011/11/americas-first-time-zone/"
+    },
+    {
+      "title": "Time lag (Sir Sandford Fleming, The Knight of Time)",
+      "publisher": "Exporail, the Canadian Railway Museum",
+      "url": "https://sandfordfleming.ca/en/f4010.html"
+    },
+    {
+      "title": "Sandford Fleming",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sandford_Fleming"
+    },
+    {
+      "title": "Fleming, Sir Sandford",
+      "publisher": "Dictionary of Canadian Biography",
+      "url": "https://www.biographi.ca/en/bio/fleming_sandford_14E.html"
+    },
+    {
+      "title": "The day that New York had two noons",
+      "publisher": "Untapped New York, 17 July 2020",
+      "url": "https://www.untappedcities.com/the-day-that-new-york-had-two-noons-a-century-after-losing-11-days/"
+    },
+    {
+      "title": "If it's 9:05, it must be Baltimore; but if it's 8:54:58, it's N.Y.C.",
+      "publisher": "The Christian Science Monitor, 21 November 1983",
+      "url": "https://csmonitor.com/1983/1121/112149.html"
+    },
+    {
+      "title": "International Meridian Conference",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/International_Meridian_Conference"
+    }
+  ],
+  "paragraphs": [
+    [
+      "On an old building in Bristol there is a clock with two minute hands.",
+      "One hand is about ten minutes behind the other.",
+      "It shows two times: London time and the old time of Bristol."
+    ],
+    [
+      "Long ago, people told the time by the sun.",
+      "When the sun was highest in the sky, it was noon.",
+      "But this happens earlier in the east than in the west, so every town had its own time.",
+      "Noon in Bristol came about ten minutes after noon in London, but journeys were slow and this did not matter."
+    ],
+    [
+      "Then the railways came, and in 1840 the Great Western Railway began to use London time at its stations.",
+      "When a train left Bristol at noon by London time, the town clocks showed about ten to twelve.",
+      "So the clock was given a second minute hand.",
+      "In 1852 Bristol gave up its own time, and in 1880 London time became the law in all of Britain."
+    ],
+    [
+      "In North America the problem was bigger: the railways used dozens of different times.",
+      "When it was noon in New York, it was five to twelve in Philadelphia.",
+      "A wrong watch could also be dangerous.",
+      "In 1853 two trains crashed on a single track in Rhode Island, and fourteen people died.",
+      "The man in charge of one train had a watch that was two minutes slow."
+    ],
+    [
+      "In 1876 Sandford Fleming, a Canadian railway engineer, missed a train in Ireland.",
+      "The timetable gave an afternoon time for a morning train.",
+      "He had to wait twelve hours, and this made him think about time.",
+      "Later he suggested dividing the world into twenty-four time zones, each one hour wide.",
+      "Others had similar ideas, and in the end the railways did not wait for governments."
+    ],
+    [
+      "They changed their clocks on Sunday, 18 November 1883.",
+      "In New York an important clock was stopped for almost four minutes.",
+      "A church bell rang at noon by the old time.",
+      "Minutes later a copper ball fell from a pole on a roof, and it was noon again.",
+      "People called it the day of two noons.",
+      "But one newspaper complained that people would have to marry by railway time.",
+      "Still, within a year most larger towns had changed their clocks."
+    ],
+    [
+      "In October 1884 people from twenty-six countries met in Washington.",
+      "They had to choose one line on the map as the starting point for world time.",
+      "Twenty-two countries voted for Greenwich in London.",
+      "The meeting set up no time zones, but one country after another accepted them."
+    ],
+    [
+      "The clock in Bristol still has both its minute hands.",
+      "It shows noon in London, and ten minutes later noon in Bristol.",
+      "For this clock every day is a day of two noons."
+    ]
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Day", "noun", "day"],
+        ["of", "function"],
+        ["Two", "number"],
+        ["Noons", "noun", "noon"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["On", "function"],
+            ["an", "function"],
+            ["old", "adjective", "old"],
+            ["building", "noun", "building"],
+            ["in", "function"],
+            ["Bristol", "name"],
+            ["there", "function"],
+            ["is", "function"],
+            ["a", "function"],
+            ["clock", "noun", "clock"],
+            ["with", "function"],
+            ["two", "number"],
+            ["minute", "noun", "minute"],
+            ["hands", "noun", "hand"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "there is + noun"
+            },
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "minute hand"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "number"],
+            ["hand", "noun", "hand"],
+            ["is", "function"],
+            ["about", "adverb", "about"],
+            ["ten", "number"],
+            ["minutes", "noun", "minute"],
+            ["behind", "function"],
+            ["the", "function"],
+            ["other", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["shows", "verb", "show"],
+            ["two", "number"],
+            ["times", "noun", "time"],
+            ["London", "name"],
+            ["time", "noun", "time"],
+            ["and", "function"],
+            ["the", "function"],
+            ["old", "adjective", "old"],
+            ["time", "noun", "time"],
+            ["of", "function"],
+            ["Bristol", "name"]
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Long", "adverb", "long"],
+            ["ago", "adverb", "ago"],
+            ["people", "noun", "people"],
+            ["told", "verb", "tell"],
+            ["the", "function"],
+            ["time", "noun", "time"],
+            ["by", "function"],
+            ["the", "function"],
+            ["sun", "noun", "sun"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "long ago"
+            },
+            {
+              "words": [3, 4, 5],
+              "kind": "collocation",
+              "base": "tell the time"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["the", "function"],
+            ["sun", "noun", "sun"],
+            ["was", "function"],
+            ["highest", "adjective", "high"],
+            ["in", "function"],
+            ["the", "function"],
+            ["sky", "noun", "sky"],
+            ["it", "function"],
+            ["was", "function"],
+            ["noon", "noun", "noon"]
+          ]
+        },
+        {
+          "words": [
+            ["But", "function"],
+            ["this", "function"],
+            ["happens", "verb", "happen"],
+            ["earlier", "adverb", "early"],
+            ["in", "function"],
+            ["the", "function"],
+            ["east", "noun", "east"],
+            ["than", "function"],
+            ["in", "function"],
+            ["the", "function"],
+            ["west", "noun", "west"],
+            ["so", "function"],
+            ["every", "function"],
+            ["town", "noun", "town"],
+            ["had", "verb", "have"],
+            ["its", "function"],
+            ["own", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [3, 7],
+              "kind": "grammar",
+              "base": "comparative + than"
+            },
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "one's own"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Noon", "noun", "noon"],
+            ["in", "function"],
+            ["Bristol", "name"],
+            ["came", "verb", "come"],
+            ["about", "adverb", "about"],
+            ["ten", "number"],
+            ["minutes", "noun", "minute"],
+            ["after", "function"],
+            ["noon", "noun", "noon"],
+            ["in", "function"],
+            ["London", "name"],
+            ["but", "function"],
+            ["journeys", "noun", "journey"],
+            ["were", "function"],
+            ["slow", "adjective", "slow"],
+            ["and", "function"],
+            ["this", "function"],
+            ["did", "function"],
+            ["not", "function"],
+            ["matter", "verb", "matter"]
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["the", "function"],
+            ["railways", "noun", "railway"],
+            ["came", "verb", "come"],
+            ["and", "function"],
+            ["in", "function"],
+            ["1840", "number"],
+            ["the", "function"],
+            ["Great", "name"],
+            ["Western", "name"],
+            ["Railway", "name"],
+            ["began", "verb", "begin"],
+            ["to", "function"],
+            ["use", "verb", "use"],
+            ["London", "name"],
+            ["time", "noun", "time"],
+            ["at", "function"],
+            ["its", "function"],
+            ["stations", "noun", "station"]
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["a", "function"],
+            ["train", "noun", "train"],
+            ["left", "verb", "leave"],
+            ["Bristol", "name"],
+            ["at", "function"],
+            ["noon", "noun", "noon"],
+            ["by", "function"],
+            ["London", "name"],
+            ["time", "noun", "time"],
+            ["the", "function"],
+            ["town", "noun", "town"],
+            ["clocks", "noun", "clock"],
+            ["showed", "verb", "show"],
+            ["about", "adverb", "about"],
+            ["ten", "number"],
+            ["to", "function"],
+            ["twelve", "number"]
+          ],
+          "units": [
+            {
+              "words": [15, 16, 17],
+              "kind": "fixed-phrase",
+              "base": "(minutes) to (hour)"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["So", "function"],
+            ["the", "function"],
+            ["clock", "noun", "clock"],
+            ["was", "function"],
+            ["given", "verb", "give"],
+            ["a", "function"],
+            ["second", "adjective", "second"],
+            ["minute", "noun", "minute"],
+            ["hand", "noun", "hand"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [7, 8],
+              "kind": "collocation",
+              "base": "minute hand"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1852", "number"],
+            ["Bristol", "name"],
+            ["gave", "verb", "give"],
+            ["up", "function"],
+            ["its", "function"],
+            ["own", "function"],
+            ["time", "noun", "time"],
+            ["and", "function"],
+            ["in", "function"],
+            ["1880", "number"],
+            ["London", "name"],
+            ["time", "noun", "time"],
+            ["became", "verb", "become"],
+            ["the", "function"],
+            ["law", "noun", "law"],
+            ["in", "function"],
+            ["all", "function"],
+            ["of", "function"],
+            ["Britain", "name"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "give up"
+            },
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "one's own"
+            },
+            {
+              "words": [17, 18],
+              "kind": "fixed-phrase",
+              "base": "all of"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["North", "name"],
+            ["America", "name"],
+            ["the", "function"],
+            ["problem", "noun", "problem"],
+            ["was", "function"],
+            ["bigger", "adjective", "big"],
+            ["the", "function"],
+            ["railways", "noun", "railway"],
+            ["used", "verb", "use"],
+            ["dozens", "noun", "dozen"],
+            ["of", "function"],
+            ["different", "adjective", "different"],
+            ["times", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "fixed-phrase",
+              "base": "dozens of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["it", "function"],
+            ["was", "function"],
+            ["noon", "noun", "noon"],
+            ["in", "function"],
+            ["New", "name"],
+            ["York", "name"],
+            ["it", "function"],
+            ["was", "function"],
+            ["five", "number"],
+            ["to", "function"],
+            ["twelve", "number"],
+            ["in", "function"],
+            ["Philadelphia", "name"]
+          ],
+          "units": [
+            {
+              "words": [9, 10, 11],
+              "kind": "fixed-phrase",
+              "base": "(minutes) to (hour)"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["wrong", "adjective", "wrong"],
+            ["watch", "noun", "watch"],
+            ["could", "function"],
+            ["also", "adverb", "also"],
+            ["be", "function"],
+            ["dangerous", "adjective", "dangerous"]
+          ],
+          "units": [
+            {
+              "words": [3, 5],
+              "kind": "grammar",
+              "base": "could + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1853", "number"],
+            ["two", "number"],
+            ["trains", "noun", "train"],
+            ["crashed", "verb", "crash"],
+            ["on", "function"],
+            ["a", "function"],
+            ["single", "adjective", "single"],
+            ["track", "noun", "track"],
+            ["in", "function"],
+            ["Rhode", "name"],
+            ["Island", "name"],
+            ["and", "function"],
+            ["fourteen", "number"],
+            ["people", "noun", "people"],
+            ["died", "verb", "die"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["man", "noun", "man"],
+            ["in", "function"],
+            ["charge", "noun", "charge"],
+            ["of", "function"],
+            ["one", "number"],
+            ["train", "noun", "train"],
+            ["had", "verb", "have"],
+            ["a", "function"],
+            ["watch", "noun", "watch"],
+            ["that", "function"],
+            ["was", "function"],
+            ["two", "number"],
+            ["minutes", "noun", "minute"],
+            ["slow", "adjective", "slow"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "in charge of"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["1876", "number"],
+            ["Sandford", "name"],
+            ["Fleming", "name"],
+            ["a", "function"],
+            ["Canadian", "adjective", "Canadian"],
+            ["railway", "noun", "railway"],
+            ["engineer", "noun", "engineer"],
+            ["missed", "verb", "miss"],
+            ["a", "function"],
+            ["train", "noun", "train"],
+            ["in", "function"],
+            ["Ireland", "name"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10],
+              "kind": "collocation",
+              "base": "miss a train"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["timetable", "noun", "timetable"],
+            ["gave", "verb", "give"],
+            ["an", "function"],
+            ["afternoon", "noun", "afternoon"],
+            ["time", "noun", "time"],
+            ["for", "function"],
+            ["a", "function"],
+            ["morning", "noun", "morning"],
+            ["train", "noun", "train"]
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["had", "function"],
+            ["to", "function"],
+            ["wait", "verb", "wait"],
+            ["twelve", "number"],
+            ["hours", "noun", "hour"],
+            ["and", "function"],
+            ["this", "function"],
+            ["made", "verb", "make"],
+            ["him", "function"],
+            ["think", "verb", "think"],
+            ["about", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "grammar",
+              "base": "had to + verb"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "grammar",
+              "base": "make + somebody + verb"
+            },
+            {
+              "words": [10, 11],
+              "kind": "phrasal-verb",
+              "base": "think about"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Later", "adverb", "later"],
+            ["he", "function"],
+            ["suggested", "verb", "suggest"],
+            ["dividing", "verb", "divide"],
+            ["the", "function"],
+            ["world", "noun", "world"],
+            ["into", "function"],
+            ["twenty-four", "number"],
+            ["time", "noun", "time"],
+            ["zones", "noun", "zone"],
+            ["each", "function"],
+            ["one", "number"],
+            ["hour", "noun", "hour"],
+            ["wide", "adjective", "wide"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "suggest + -ing"
+            },
+            {
+              "words": [3, 6],
+              "kind": "phrasal-verb",
+              "base": "divide into"
+            },
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "time zone"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Others", "function"],
+            ["had", "verb", "have"],
+            ["similar", "adjective", "similar"],
+            ["ideas", "noun", "idea"],
+            ["and", "function"],
+            ["in", "function"],
+            ["the", "function"],
+            ["end", "noun", "end"],
+            ["the", "function"],
+            ["railways", "noun", "railway"],
+            ["did", "function"],
+            ["not", "function"],
+            ["wait", "verb", "wait"],
+            ["for", "function"],
+            ["governments", "noun", "government"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "fixed-phrase",
+              "base": "in the end"
+            },
+            {
+              "words": [12, 13],
+              "kind": "phrasal-verb",
+              "base": "wait for"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["They", "function"],
+            ["changed", "verb", "change"],
+            ["their", "function"],
+            ["clocks", "noun", "clock"],
+            ["on", "function"],
+            ["Sunday", "noun", "Sunday"],
+            ["18", "number"],
+            ["November", "noun", "November"],
+            ["1883", "number"]
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["New", "name"],
+            ["York", "name"],
+            ["an", "function"],
+            ["important", "adjective", "important"],
+            ["clock", "noun", "clock"],
+            ["was", "function"],
+            ["stopped", "verb", "stop"],
+            ["for", "function"],
+            ["almost", "adverb", "almost"],
+            ["four", "number"],
+            ["minutes", "noun", "minute"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["church", "noun", "church"],
+            ["bell", "noun", "bell"],
+            ["rang", "verb", "ring"],
+            ["at", "function"],
+            ["noon", "noun", "noon"],
+            ["by", "function"],
+            ["the", "function"],
+            ["old", "adjective", "old"],
+            ["time", "noun", "time"]
+          ]
+        },
+        {
+          "words": [
+            ["Minutes", "noun", "minute"],
+            ["later", "adverb", "later"],
+            ["a", "function"],
+            ["copper", "noun", "copper"],
+            ["ball", "noun", "ball"],
+            ["fell", "verb", "fall"],
+            ["from", "function"],
+            ["a", "function"],
+            ["pole", "noun", "pole"],
+            ["on", "function"],
+            ["a", "function"],
+            ["roof", "noun", "roof"],
+            ["and", "function"],
+            ["it", "function"],
+            ["was", "function"],
+            ["noon", "noun", "noon"],
+            ["again", "adverb", "again"]
+          ]
+        },
+        {
+          "words": [
+            ["People", "noun", "people"],
+            ["called", "verb", "call"],
+            ["it", "function"],
+            ["the", "function"],
+            ["day", "noun", "day"],
+            ["of", "function"],
+            ["two", "number"],
+            ["noons", "noun", "noon"]
+          ]
+        },
+        {
+          "words": [
+            ["But", "function"],
+            ["one", "number"],
+            ["newspaper", "noun", "newspaper"],
+            ["complained", "verb", "complain"],
+            ["that", "function"],
+            ["people", "noun", "people"],
+            ["would", "function"],
+            ["have", "function"],
+            ["to", "function"],
+            ["marry", "verb", "marry"],
+            ["by", "function"],
+            ["railway", "noun", "railway"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8, 9],
+              "kind": "grammar",
+              "base": "would have to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Still", "adverb", "still"],
+            ["within", "function"],
+            ["a", "function"],
+            ["year", "noun", "year"],
+            ["most", "function"],
+            ["larger", "adjective", "large"],
+            ["towns", "noun", "town"],
+            ["had", "function"],
+            ["changed", "verb", "change"],
+            ["their", "function"],
+            ["clocks", "noun", "clock"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["October", "noun", "October"],
+            ["1884", "number"],
+            ["people", "noun", "people"],
+            ["from", "function"],
+            ["twenty-six", "number"],
+            ["countries", "noun", "country"],
+            ["met", "verb", "meet"],
+            ["in", "function"],
+            ["Washington", "name"]
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["had", "function"],
+            ["to", "function"],
+            ["choose", "verb", "choose"],
+            ["one", "number"],
+            ["line", "noun", "line"],
+            ["on", "function"],
+            ["the", "function"],
+            ["map", "noun", "map"],
+            ["as", "function"],
+            ["the", "function"],
+            ["starting", "noun", "starting"],
+            ["point", "noun", "point"],
+            ["for", "function"],
+            ["world", "noun", "world"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "grammar",
+              "base": "had to + verb"
+            },
+            {
+              "words": [11, 12],
+              "kind": "collocation",
+              "base": "starting point"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Twenty-two", "number"],
+            ["countries", "noun", "country"],
+            ["voted", "verb", "vote"],
+            ["for", "function"],
+            ["Greenwich", "name"],
+            ["in", "function"],
+            ["London", "name"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "vote for"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["meeting", "noun", "meeting"],
+            ["set", "verb", "set"],
+            ["up", "function"],
+            ["no", "function"],
+            ["time", "noun", "time"],
+            ["zones", "noun", "zone"],
+            ["but", "function"],
+            ["one", "function"],
+            ["country", "noun", "country"],
+            ["after", "function"],
+            ["another", "function"],
+            ["accepted", "verb", "accept"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "set up"
+            },
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "time zone"
+            },
+            {
+              "words": [8, 10, 11],
+              "kind": "fixed-phrase",
+              "base": "one after another"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["clock", "noun", "clock"],
+            ["in", "function"],
+            ["Bristol", "name"],
+            ["still", "adverb", "still"],
+            ["has", "verb", "have"],
+            ["both", "function"],
+            ["its", "function"],
+            ["minute", "noun", "minute"],
+            ["hands", "noun", "hand"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "minute hand"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["shows", "verb", "show"],
+            ["noon", "noun", "noon"],
+            ["in", "function"],
+            ["London", "name"],
+            ["and", "function"],
+            ["ten", "number"],
+            ["minutes", "noun", "minute"],
+            ["later", "adverb", "later"],
+            ["noon", "noun", "noon"],
+            ["in", "function"],
+            ["Bristol", "name"]
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["this", "function"],
+            ["clock", "noun", "clock"],
+            ["every", "function"],
+            ["day", "noun", "day"],
+            ["is", "function"],
+            ["a", "function"],
+            ["day", "noun", "day"],
+            ["of", "function"],
+            ["two", "number"],
+            ["noons", "noun", "noon"]
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "The long one is the minute hand, and the short one shows the hour.",
+          "spans": [[20, 31]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["long", "adjective", "long"],
+              ["one", "function"],
+              ["is", "function"],
+              ["the", "function"],
+              ["minute", "noun", "minute"],
+              ["hand", "noun", "hand"],
+              ["and", "function"],
+              ["the", "function"],
+              ["short", "adjective", "short"],
+              ["one", "function"],
+              ["shows", "verb", "show"],
+              ["the", "function"],
+              ["hour", "noun", "hour"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "collocation",
+                "base": "minute hand"
+              }
+            ]
+          }
+        },
+        {
+          "text": "My watch stopped because its minute hand was broken.",
+          "spans": [[29, 40]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["watch", "noun", "watch"],
+              ["stopped", "verb", "stop"],
+              ["because", "function"],
+              ["its", "function"],
+              ["minute", "noun", "minute"],
+              ["hand", "noun", "hand"],
+              ["was", "function"],
+              ["broken", "adjective", "broken"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "collocation",
+                "base": "minute hand"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "Long ago, this big hotel was a small farm.",
+          "spans": [[0, 8]],
+          "analysis": {
+            "words": [
+              ["Long", "adverb", "long"],
+              ["ago", "adverb", "ago"],
+              ["this", "function"],
+              ["big", "adjective", "big"],
+              ["hotel", "noun", "hotel"],
+              ["was", "function"],
+              ["a", "function"],
+              ["small", "adjective", "small"],
+              ["farm", "noun", "farm"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "long ago"
+              }
+            ]
+          }
+        },
+        {
+          "text": "My grandfather came to this village long ago, when he was a child.",
+          "spans": [[36, 44]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["grandfather", "noun", "grandfather"],
+              ["came", "verb", "come"],
+              ["to", "function"],
+              ["this", "function"],
+              ["village", "noun", "village"],
+              ["long", "adverb", "long"],
+              ["ago", "adverb", "ago"],
+              ["when", "function"],
+              ["he", "function"],
+              ["was", "function"],
+              ["a", "function"],
+              ["child", "noun", "child"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "fixed-phrase",
+                "base": "long ago"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "My daughter is only five, but she can already tell the time.",
+          "spans": [[46, 59]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["daughter", "noun", "daughter"],
+              ["is", "function"],
+              ["only", "adverb", "only"],
+              ["five", "number"],
+              ["but", "function"],
+              ["she", "function"],
+              ["can", "function"],
+              ["already", "adverb", "already"],
+              ["tell", "verb", "tell"],
+              ["the", "function"],
+              ["time", "noun", "time"]
+            ],
+            "units": [
+              {
+                "words": [9, 10, 11],
+                "kind": "collocation",
+                "base": "tell the time"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Without a watch, he told the time by looking at the sun.",
+          "spans": [[20, 33]],
+          "analysis": {
+            "words": [
+              ["Without", "function"],
+              ["a", "function"],
+              ["watch", "noun", "watch"],
+              ["he", "function"],
+              ["told", "verb", "tell"],
+              ["the", "function"],
+              ["time", "noun", "time"],
+              ["by", "function"],
+              ["looking", "verb", "look"],
+              ["at", "function"],
+              ["the", "function"],
+              ["sun", "noun", "sun"]
+            ],
+            "units": [
+              {
+                "words": [4, 5, 6],
+                "kind": "collocation",
+                "base": "tell the time"
+              },
+              {
+                "words": [8, 9],
+                "kind": "phrasal-verb",
+                "base": "look at"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "We have a short break at noon and eat our lunch.",
+          "spans": [[25, 29]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["have", "verb", "have"],
+              ["a", "function"],
+              ["short", "adjective", "short"],
+              ["break", "noun", "break"],
+              ["at", "function"],
+              ["noon", "noun", "noon"],
+              ["and", "function"],
+              ["eat", "verb", "eat"],
+              ["our", "function"],
+              ["lunch", "noun", "lunch"]
+            ],
+            "units": [
+              {
+                "words": [1, 4],
+                "kind": "collocation",
+                "base": "have a break"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The morning was cold, but by noon it was warm outside.",
+          "spans": [[29, 33]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["morning", "noun", "morning"],
+              ["was", "function"],
+              ["cold", "adjective", "cold"],
+              ["but", "function"],
+              ["by", "function"],
+              ["noon", "noun", "noon"],
+              ["it", "function"],
+              ["was", "function"],
+              ["warm", "adjective", "warm"],
+              ["outside", "adverb", "outside"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "Every room in the hotel has its own bathroom.",
+          "spans": [[28, 35]],
+          "analysis": {
+            "words": [
+              ["Every", "function"],
+              ["room", "noun", "room"],
+              ["in", "function"],
+              ["the", "function"],
+              ["hotel", "noun", "hotel"],
+              ["has", "verb", "have"],
+              ["its", "function"],
+              ["own", "function"],
+              ["bathroom", "noun", "bathroom"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "fixed-phrase",
+                "base": "one's own"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Please bring your own cup, because we have only two.",
+          "spans": [[13, 21]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["bring", "verb", "bring"],
+              ["your", "function"],
+              ["own", "function"],
+              ["cup", "noun", "cup"],
+              ["because", "function"],
+              ["we", "function"],
+              ["have", "verb", "have"],
+              ["only", "adverb", "only"],
+              ["two", "number"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "one's own"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The journey from Ankara to Izmir took eight hours by bus.",
+          "spans": [[4, 11]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["journey", "noun", "journey"],
+              ["from", "function"],
+              ["Ankara", "name"],
+              ["to", "function"],
+              ["Izmir", "name"],
+              ["took", "verb", "take"],
+              ["eight", "number"],
+              ["hours", "noun", "hour"],
+              ["by", "function"],
+              ["bus", "noun", "bus"]
+            ]
+          }
+        },
+        {
+          "text": "After a long journey, all we wanted was a hot meal.",
+          "spans": [[13, 20]],
+          "analysis": {
+            "words": [
+              ["After", "function"],
+              ["a", "function"],
+              ["long", "adjective", "long"],
+              ["journey", "noun", "journey"],
+              ["all", "function"],
+              ["we", "function"],
+              ["wanted", "verb", "want"],
+              ["was", "function"],
+              ["a", "function"],
+              ["hot", "adjective", "hot"],
+              ["meal", "noun", "meal"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "It doesn't matter if you are a few minutes late.",
+          "spans": [[11, 17]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["doesn't", "function"],
+              ["matter", "verb", "matter"],
+              ["if", "function"],
+              ["you", "function"],
+              ["are", "function"],
+              ["a", "function"],
+              ["few", "function"],
+              ["minutes", "noun", "minute"],
+              ["late", "adjective", "late"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "fixed-phrase",
+                "base": "a few"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The colour of the car does not matter to me; the price does.",
+          "spans": [[31, 37]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["colour", "noun", "colour"],
+              ["of", "function"],
+              ["the", "function"],
+              ["car", "noun", "car"],
+              ["does", "function"],
+              ["not", "function"],
+              ["matter", "verb", "matter"],
+              ["to", "function"],
+              ["me", "function"],
+              ["the", "function"],
+              ["price", "noun", "price"],
+              ["does", "function"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The new railway brings tourists to the small towns on the coast.",
+          "spans": [[8, 15]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["new", "adjective", "new"],
+              ["railway", "noun", "railway"],
+              ["brings", "verb", "bring"],
+              ["tourists", "noun", "tourist"],
+              ["to", "function"],
+              ["the", "function"],
+              ["small", "adjective", "small"],
+              ["towns", "noun", "town"],
+              ["on", "function"],
+              ["the", "function"],
+              ["coast", "noun", "coast"]
+            ]
+          }
+        },
+        {
+          "text": "Before the railway was built, people travelled here by horse.",
+          "spans": [[11, 18]],
+          "analysis": {
+            "words": [
+              ["Before", "function"],
+              ["the", "function"],
+              ["railway", "noun", "railway"],
+              ["was", "function"],
+              ["built", "verb", "build"],
+              ["people", "noun", "people"],
+              ["travelled", "verb", "travel"],
+              ["here", "adverb", "here"],
+              ["by", "function"],
+              ["horse", "noun", "horse"]
+            ],
+            "units": [
+              {
+                "words": [3, 4],
+                "kind": "grammar",
+                "base": "be + past participle"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [15, 16, 17],
+      "sentences": [
+        {
+          "text": "The film starts at eight, and it is already ten to eight.",
+          "spans": [[44, 56]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["film", "noun", "film"],
+              ["starts", "verb", "start"],
+              ["at", "function"],
+              ["eight", "number"],
+              ["and", "function"],
+              ["it", "function"],
+              ["is", "function"],
+              ["already", "adverb", "already"],
+              ["ten", "number"],
+              ["to", "function"],
+              ["eight", "number"]
+            ],
+            "units": [
+              {
+                "words": [9, 10, 11],
+                "kind": "fixed-phrase",
+                "base": "(minutes) to (hour)"
+              }
+            ]
+          }
+        },
+        {
+          "text": "My alarm rings at twenty to seven every morning.",
+          "spans": [[18, 33]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["alarm", "noun", "alarm"],
+              ["rings", "verb", "ring"],
+              ["at", "function"],
+              ["twenty", "number"],
+              ["to", "function"],
+              ["seven", "number"],
+              ["every", "function"],
+              ["morning", "noun", "morning"]
+            ],
+            "units": [
+              {
+                "words": [4, 5, 6],
+                "kind": "fixed-phrase",
+                "base": "(minutes) to (hour)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "She gave up her job and went back to university.",
+          "spans": [[4, 11]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["gave", "verb", "give"],
+              ["up", "function"],
+              ["her", "function"],
+              ["job", "noun", "job"],
+              ["and", "function"],
+              ["went", "verb", "go"],
+              ["back", "adverb", "back"],
+              ["to", "function"],
+              ["university", "noun", "university"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "give up"
+              },
+              {
+                "words": [6, 7],
+                "kind": "phrasal-verb",
+                "base": "go back"
+              }
+            ]
+          }
+        },
+        {
+          "text": "My father gave up sugar because of his health.",
+          "spans": [[10, 17]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["father", "noun", "father"],
+              ["gave", "verb", "give"],
+              ["up", "function"],
+              ["sugar", "noun", "sugar"],
+              ["because", "function"],
+              ["of", "function"],
+              ["his", "function"],
+              ["health", "noun", "health"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "give up"
+              },
+              {
+                "words": [5, 6],
+                "kind": "fixed-phrase",
+                "base": "because of"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "In many countries it is the law to wear a seat belt.",
+          "spans": [[28, 31]],
+          "analysis": {
+            "words": [
+              ["In", "function"],
+              ["many", "function"],
+              ["countries", "noun", "country"],
+              ["it", "function"],
+              ["is", "function"],
+              ["the", "function"],
+              ["law", "noun", "law"],
+              ["to", "function"],
+              ["wear", "verb", "wear"],
+              ["a", "function"],
+              ["seat", "noun", "seat"],
+              ["belt", "noun", "belt"]
+            ],
+            "units": [
+              {
+                "words": [10, 11],
+                "kind": "collocation",
+                "base": "seat belt"
+              }
+            ]
+          }
+        },
+        {
+          "text": "A new law says that shops must close at nine.",
+          "spans": [[6, 9]],
+          "analysis": {
+            "words": [
+              ["A", "function"],
+              ["new", "adjective", "new"],
+              ["law", "noun", "law"],
+              ["says", "verb", "say"],
+              ["that", "function"],
+              ["shops", "noun", "shop"],
+              ["must", "function"],
+              ["close", "verb", "close"],
+              ["at", "function"],
+              ["nine", "number"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "grammar",
+                "base": "must + verb"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "Dozens of people were waiting outside the new bakery.",
+          "spans": [[0, 9]],
+          "analysis": {
+            "words": [
+              ["Dozens", "noun", "dozen"],
+              ["of", "function"],
+              ["people", "noun", "people"],
+              ["were", "function"],
+              ["waiting", "verb", "wait"],
+              ["outside", "function"],
+              ["the", "function"],
+              ["new", "adjective", "new"],
+              ["bakery", "noun", "bakery"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "dozens of"
+              },
+              {
+                "words": [3, 4],
+                "kind": "grammar",
+                "base": "was/were + -ing"
+              }
+            ]
+          }
+        },
+        {
+          "text": "I have sent dozens of emails, but nobody has answered.",
+          "spans": [[12, 21]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["have", "function"],
+              ["sent", "verb", "send"],
+              ["dozens", "noun", "dozen"],
+              ["of", "function"],
+              ["emails", "noun", "email"],
+              ["but", "function"],
+              ["nobody", "function"],
+              ["has", "function"],
+              ["answered", "verb", "answer"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "grammar",
+                "base": "have + past participle"
+              },
+              {
+                "words": [3, 4],
+                "kind": "fixed-phrase",
+                "base": "dozens of"
+              },
+              {
+                "words": [8, 9],
+                "kind": "grammar",
+                "base": "have + past participle"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "He looked at his watch and started to walk faster.",
+          "spans": [[17, 22]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["looked", "verb", "look"],
+              ["at", "function"],
+              ["his", "function"],
+              ["watch", "noun", "watch"],
+              ["and", "function"],
+              ["started", "verb", "start"],
+              ["to", "function"],
+              ["walk", "verb", "walk"],
+              ["faster", "adverb", "fast"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "look at"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Her parents gave her a gold watch for her birthday.",
+          "spans": [[28, 33]],
+          "analysis": {
+            "words": [
+              ["Her", "function"],
+              ["parents", "noun", "parent"],
+              ["gave", "verb", "give"],
+              ["her", "function"],
+              ["a", "function"],
+              ["gold", "adjective", "gold"],
+              ["watch", "noun", "watch"],
+              ["for", "function"],
+              ["her", "function"],
+              ["birthday", "noun", "birthday"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Two cars crashed at the corner, but nobody was hurt.",
+          "spans": [[9, 16]],
+          "analysis": {
+            "words": [
+              ["Two", "number"],
+              ["cars", "noun", "car"],
+              ["crashed", "verb", "crash"],
+              ["at", "function"],
+              ["the", "function"],
+              ["corner", "noun", "corner"],
+              ["but", "function"],
+              ["nobody", "function"],
+              ["was", "function"],
+              ["hurt", "adjective", "hurt"]
+            ]
+          }
+        },
+        {
+          "text": "The bus crashed on the icy road last night.",
+          "spans": [[8, 15]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["bus", "noun", "bus"],
+              ["crashed", "verb", "crash"],
+              ["on", "function"],
+              ["the", "function"],
+              ["icy", "adjective", "icy"],
+              ["road", "noun", "road"],
+              ["last", "adjective", "last"],
+              ["night", "noun", "night"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "There was only a single egg left in the fridge.",
+          "spans": [[17, 23]],
+          "analysis": {
+            "words": [
+              ["There", "function"],
+              ["was", "function"],
+              ["only", "adverb", "only"],
+              ["a", "function"],
+              ["single", "adjective", "single"],
+              ["egg", "noun", "egg"],
+              ["left", "adjective", "left"],
+              ["in", "function"],
+              ["the", "function"],
+              ["fridge", "noun", "fridge"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "grammar",
+                "base": "there is + noun"
+              }
+            ]
+          }
+        },
+        {
+          "text": "He answered all my questions with a single word.",
+          "spans": [[36, 42]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["answered", "verb", "answer"],
+              ["all", "function"],
+              ["my", "function"],
+              ["questions", "noun", "question"],
+              ["with", "function"],
+              ["a", "function"],
+              ["single", "adjective", "single"],
+              ["word", "noun", "word"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Never walk on the track, because a train may come at any moment.",
+          "spans": [[18, 23]],
+          "analysis": {
+            "words": [
+              ["Never", "adverb", "never"],
+              ["walk", "verb", "walk"],
+              ["on", "function"],
+              ["the", "function"],
+              ["track", "noun", "track"],
+              ["because", "function"],
+              ["a", "function"],
+              ["train", "noun", "train"],
+              ["may", "function"],
+              ["come", "verb", "come"],
+              ["at", "function"],
+              ["any", "function"],
+              ["moment", "noun", "moment"]
+            ],
+            "units": [
+              {
+                "words": [8, 9],
+                "kind": "grammar",
+                "base": "may + verb"
+              },
+              {
+                "words": [10, 11, 12],
+                "kind": "fixed-phrase",
+                "base": "at any moment"
+              }
+            ]
+          }
+        },
+        {
+          "text": "A tree fell across the track and stopped all the trains.",
+          "spans": [[23, 28]],
+          "analysis": {
+            "words": [
+              ["A", "function"],
+              ["tree", "noun", "tree"],
+              ["fell", "verb", "fall"],
+              ["across", "function"],
+              ["the", "function"],
+              ["track", "noun", "track"],
+              ["and", "function"],
+              ["stopped", "verb", "stop"],
+              ["all", "function"],
+              ["the", "function"],
+              ["trains", "noun", "train"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "Who is in charge of this office when the manager is away?",
+          "spans": [[7, 19]],
+          "analysis": {
+            "words": [
+              ["Who", "function"],
+              ["is", "function"],
+              ["in", "function"],
+              ["charge", "noun", "charge"],
+              ["of", "function"],
+              ["this", "function"],
+              ["office", "noun", "office"],
+              ["when", "function"],
+              ["the", "function"],
+              ["manager", "noun", "manager"],
+              ["is", "function"],
+              ["away", "adverb", "away"]
+            ],
+            "units": [
+              {
+                "words": [2, 3, 4],
+                "kind": "fixed-phrase",
+                "base": "in charge of"
+              }
+            ]
+          }
+        },
+        {
+          "text": "At the school party, I was in charge of the music.",
+          "spans": [[27, 39]],
+          "analysis": {
+            "words": [
+              ["At", "function"],
+              ["the", "function"],
+              ["school", "noun", "school"],
+              ["party", "noun", "party"],
+              ["I", "function"],
+              ["was", "function"],
+              ["in", "function"],
+              ["charge", "noun", "charge"],
+              ["of", "function"],
+              ["the", "function"],
+              ["music", "noun", "music"]
+            ],
+            "units": [
+              {
+                "words": [6, 7, 8],
+                "kind": "fixed-phrase",
+                "base": "in charge of"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "We missed the train and had to wait an hour for the next one.",
+          "spans": [[3, 19]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["missed", "verb", "miss"],
+              ["the", "function"],
+              ["train", "noun", "train"],
+              ["and", "function"],
+              ["had", "function"],
+              ["to", "function"],
+              ["wait", "verb", "wait"],
+              ["an", "function"],
+              ["hour", "noun", "hour"],
+              ["for", "function"],
+              ["the", "function"],
+              ["next", "adjective", "next"],
+              ["one", "function"]
+            ],
+            "units": [
+              {
+                "words": [1, 2, 3],
+                "kind": "collocation",
+                "base": "miss a train"
+              },
+              {
+                "words": [5, 6, 7],
+                "kind": "grammar",
+                "base": "had to + verb"
+              },
+              {
+                "words": [7, 10],
+                "kind": "phrasal-verb",
+                "base": "wait for"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Hurry up, or you will miss your train!",
+          "spans": [
+            [22, 26],
+            [32, 37]
+          ],
+          "analysis": {
+            "words": [
+              ["Hurry", "verb", "hurry"],
+              ["up", "function"],
+              ["or", "function"],
+              ["you", "function"],
+              ["will", "function"],
+              ["miss", "verb", "miss"],
+              ["your", "function"],
+              ["train", "noun", "train"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "phrasal-verb",
+                "base": "hurry up"
+              },
+              {
+                "words": [4, 5],
+                "kind": "grammar",
+                "base": "will + verb"
+              },
+              {
+                "words": [5, 7],
+                "kind": "collocation",
+                "base": "miss a train"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The engineer explained how the new bridge would be built.",
+          "spans": [[4, 12]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["engineer", "noun", "engineer"],
+              ["explained", "verb", "explain"],
+              ["how", "function"],
+              ["the", "function"],
+              ["new", "adjective", "new"],
+              ["bridge", "noun", "bridge"],
+              ["would", "function"],
+              ["be", "function"],
+              ["built", "verb", "build"]
+            ],
+            "units": [
+              {
+                "words": [7, 8, 9],
+                "kind": "grammar",
+                "base": "would be + past participle"
+              }
+            ]
+          }
+        },
+        {
+          "text": "She studied maths because she wanted to become an engineer.",
+          "spans": [[50, 58]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["studied", "verb", "study"],
+              ["maths", "noun", "maths"],
+              ["because", "function"],
+              ["she", "function"],
+              ["wanted", "verb", "want"],
+              ["to", "function"],
+              ["become", "verb", "become"],
+              ["an", "function"],
+              ["engineer", "noun", "engineer"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Check the timetable first; there are fewer buses on Sundays.",
+          "spans": [[10, 19]],
+          "analysis": {
+            "words": [
+              ["Check", "verb", "check"],
+              ["the", "function"],
+              ["timetable", "noun", "timetable"],
+              ["first", "adverb", "first"],
+              ["there", "function"],
+              ["are", "function"],
+              ["fewer", "function"],
+              ["buses", "noun", "bus"],
+              ["on", "function"],
+              ["Sundays", "noun", "Sunday"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "grammar",
+                "base": "there is + noun"
+              }
+            ]
+          }
+        },
+        {
+          "text": "According to the timetable, the last train leaves at eleven.",
+          "spans": [[17, 26]],
+          "analysis": {
+            "words": [
+              ["According", "function"],
+              ["to", "function"],
+              ["the", "function"],
+              ["timetable", "noun", "timetable"],
+              ["the", "function"],
+              ["last", "adjective", "last"],
+              ["train", "noun", "train"],
+              ["leaves", "verb", "leave"],
+              ["at", "function"],
+              ["eleven", "number"]
+            ],
+            "units": [
+              {
+                "words": [0, 1],
+                "kind": "fixed-phrase",
+                "base": "according to"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The sad song made everyone in the room cry.",
+          "spans": [[13, 17]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["sad", "adjective", "sad"],
+              ["song", "noun", "song"],
+              ["made", "verb", "make"],
+              ["everyone", "function"],
+              ["in", "function"],
+              ["the", "function"],
+              ["room", "noun", "room"],
+              ["cry", "verb", "cry"]
+            ],
+            "units": [
+              {
+                "words": [3, 4, 8],
+                "kind": "grammar",
+                "base": "make + somebody + verb"
+              }
+            ]
+          }
+        },
+        {
+          "text": "My brother's jokes always make me laugh.",
+          "spans": [[26, 30]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["brother's", "noun", "brother"],
+              ["jokes", "noun", "joke"],
+              ["always", "adverb", "always"],
+              ["make", "verb", "make"],
+              ["me", "function"],
+              ["laugh", "verb", "laugh"]
+            ],
+            "units": [
+              {
+                "words": [4, 5, 6],
+                "kind": "grammar",
+                "base": "make + somebody + verb"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "I need a few days to think about your offer.",
+          "spans": [[21, 32]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["need", "verb", "need"],
+              ["a", "function"],
+              ["few", "function"],
+              ["days", "noun", "day"],
+              ["to", "function"],
+              ["think", "verb", "think"],
+              ["about", "function"],
+              ["your", "function"],
+              ["offer", "noun", "offer"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "fixed-phrase",
+                "base": "a few"
+              },
+              {
+                "words": [6, 7],
+                "kind": "phrasal-verb",
+                "base": "think about"
+              }
+            ]
+          }
+        },
+        {
+          "text": "He often thinks about his old school and his friends there.",
+          "spans": [[9, 21]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["often", "adverb", "often"],
+              ["thinks", "verb", "think"],
+              ["about", "function"],
+              ["his", "function"],
+              ["old", "adjective", "old"],
+              ["school", "noun", "school"],
+              ["and", "function"],
+              ["his", "function"],
+              ["friends", "noun", "friend"],
+              ["there", "adverb", "there"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "think about"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [3, 6],
+      "sentences": [
+        {
+          "text": "The teacher divided the class into four small groups.",
+          "spans": [
+            [12, 19],
+            [30, 34]
+          ],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["teacher", "noun", "teacher"],
+              ["divided", "verb", "divide"],
+              ["the", "function"],
+              ["class", "noun", "class"],
+              ["into", "function"],
+              ["four", "number"],
+              ["small", "adjective", "small"],
+              ["groups", "noun", "group"]
+            ],
+            "units": [
+              {
+                "words": [2, 5],
+                "kind": "phrasal-verb",
+                "base": "divide into"
+              }
+            ]
+          }
+        },
+        {
+          "text": "She divided the cake into eight pieces, one for each guest.",
+          "spans": [
+            [4, 11],
+            [21, 25]
+          ],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["divided", "verb", "divide"],
+              ["the", "function"],
+              ["cake", "noun", "cake"],
+              ["into", "function"],
+              ["eight", "number"],
+              ["pieces", "noun", "piece"],
+              ["one", "function"],
+              ["for", "function"],
+              ["each", "function"],
+              ["guest", "noun", "guest"]
+            ],
+            "units": [
+              {
+                "words": [1, 4],
+                "kind": "phrasal-verb",
+                "base": "divide into"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "My sister lives in a different time zone, so I call her at night.",
+          "spans": [[31, 40]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["sister", "noun", "sister"],
+              ["lives", "verb", "live"],
+              ["in", "function"],
+              ["a", "function"],
+              ["different", "adjective", "different"],
+              ["time", "noun", "time"],
+              ["zone", "noun", "zone"],
+              ["so", "function"],
+              ["I", "function"],
+              ["call", "verb", "call"],
+              ["her", "function"],
+              ["at", "function"],
+              ["night", "noun", "night"]
+            ],
+            "units": [
+              {
+                "words": [6, 7],
+                "kind": "collocation",
+                "base": "time zone"
+              },
+              {
+                "words": [12, 13],
+                "kind": "fixed-phrase",
+                "base": "at night"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The plane crossed three time zones, and I had to change my watch.",
+          "spans": [[24, 34]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["plane", "noun", "plane"],
+              ["crossed", "verb", "cross"],
+              ["three", "number"],
+              ["time", "noun", "time"],
+              ["zones", "noun", "zone"],
+              ["and", "function"],
+              ["I", "function"],
+              ["had", "function"],
+              ["to", "function"],
+              ["change", "verb", "change"],
+              ["my", "function"],
+              ["watch", "noun", "watch"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "collocation",
+                "base": "time zone"
+              },
+              {
+                "words": [8, 9, 10],
+                "kind": "grammar",
+                "base": "had to + verb"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The doctor suggested a short walk after every meal.",
+          "spans": [[11, 20]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["doctor", "noun", "doctor"],
+              ["suggested", "verb", "suggest"],
+              ["a", "function"],
+              ["short", "adjective", "short"],
+              ["walk", "noun", "walk"],
+              ["after", "function"],
+              ["every", "function"],
+              ["meal", "noun", "meal"]
+            ]
+          }
+        },
+        {
+          "text": "It was raining, so she suggested going to a museum.",
+          "spans": [[23, 32]],
+          "analysis": {
+            "words": [
+              ["It", "function"],
+              ["was", "function"],
+              ["raining", "verb", "rain"],
+              ["so", "function"],
+              ["she", "function"],
+              ["suggested", "verb", "suggest"],
+              ["going", "verb", "go"],
+              ["to", "function"],
+              ["a", "function"],
+              ["museum", "noun", "museum"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "grammar",
+                "base": "was/were + -ing"
+              },
+              {
+                "words": [5, 6],
+                "kind": "grammar",
+                "base": "suggest + -ing"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The river is fifty metres wide here, so we need a boat.",
+          "spans": [[26, 30]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["river", "noun", "river"],
+              ["is", "function"],
+              ["fifty", "number"],
+              ["metres", "noun", "metre"],
+              ["wide", "adjective", "wide"],
+              ["here", "adverb", "here"],
+              ["so", "function"],
+              ["we", "function"],
+              ["need", "verb", "need"],
+              ["a", "function"],
+              ["boat", "noun", "boat"]
+            ]
+          }
+        },
+        {
+          "text": "The door is only sixty centimetres wide, so the sofa won't fit.",
+          "spans": [[35, 39]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["door", "noun", "door"],
+              ["is", "function"],
+              ["only", "adverb", "only"],
+              ["sixty", "number"],
+              ["centimetres", "noun", "centimetre"],
+              ["wide", "adjective", "wide"],
+              ["so", "function"],
+              ["the", "function"],
+              ["sofa", "noun", "sofa"],
+              ["won't", "function"],
+              ["fit", "verb", "fit"]
+            ],
+            "units": [
+              {
+                "words": [10, 11],
+                "kind": "grammar",
+                "base": "will not + verb"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [5, 6, 7],
+      "sentences": [
+        {
+          "text": "We looked for a taxi for an hour, but in the end we walked.",
+          "spans": [[38, 48]],
+          "analysis": {
+            "words": [
+              ["We", "function"],
+              ["looked", "verb", "look"],
+              ["for", "function"],
+              ["a", "function"],
+              ["taxi", "noun", "taxi"],
+              ["for", "function"],
+              ["an", "function"],
+              ["hour", "noun", "hour"],
+              ["but", "function"],
+              ["in", "function"],
+              ["the", "function"],
+              ["end", "noun", "end"],
+              ["we", "function"],
+              ["walked", "verb", "walk"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "look for"
+              },
+              {
+                "words": [9, 10, 11],
+                "kind": "fixed-phrase",
+                "base": "in the end"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The exam was difficult, but in the end everyone passed.",
+          "spans": [[28, 38]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["exam", "noun", "exam"],
+              ["was", "function"],
+              ["difficult", "adjective", "difficult"],
+              ["but", "function"],
+              ["in", "function"],
+              ["the", "function"],
+              ["end", "noun", "end"],
+              ["everyone", "function"],
+              ["passed", "verb", "pass"]
+            ],
+            "units": [
+              {
+                "words": [5, 6, 7],
+                "kind": "fixed-phrase",
+                "base": "in the end"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "Please wait for me in front of the station.",
+          "spans": [[7, 15]],
+          "analysis": {
+            "words": [
+              ["Please", "adverb", "please"],
+              ["wait", "verb", "wait"],
+              ["for", "function"],
+              ["me", "function"],
+              ["in", "function"],
+              ["front", "noun", "front"],
+              ["of", "function"],
+              ["the", "function"],
+              ["station", "noun", "station"]
+            ],
+            "units": [
+              {
+                "words": [1, 2],
+                "kind": "phrasal-verb",
+                "base": "wait for"
+              },
+              {
+                "words": [4, 5, 6],
+                "kind": "fixed-phrase",
+                "base": "in front of"
+              }
+            ]
+          }
+        },
+        {
+          "text": "They are still waiting for an answer from the bank.",
+          "spans": [[15, 26]],
+          "analysis": {
+            "words": [
+              ["They", "function"],
+              ["are", "function"],
+              ["still", "adverb", "still"],
+              ["waiting", "verb", "wait"],
+              ["for", "function"],
+              ["an", "function"],
+              ["answer", "noun", "answer"],
+              ["from", "function"],
+              ["the", "function"],
+              ["bank", "noun", "bank"]
+            ],
+            "units": [
+              {
+                "words": [1, 3],
+                "kind": "grammar",
+                "base": "be + -ing"
+              },
+              {
+                "words": [3, 4],
+                "kind": "phrasal-verb",
+                "base": "wait for"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The two houses look similar, but one has a bigger garden.",
+          "spans": [[20, 27]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["two", "number"],
+              ["houses", "noun", "house"],
+              ["look", "verb", "look"],
+              ["similar", "adjective", "similar"],
+              ["but", "function"],
+              ["one", "function"],
+              ["has", "verb", "have"],
+              ["a", "function"],
+              ["bigger", "adjective", "big"],
+              ["garden", "noun", "garden"]
+            ]
+          }
+        },
+        {
+          "text": "I had a similar problem with my old phone.",
+          "spans": [[8, 15]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["had", "verb", "have"],
+              ["a", "function"],
+              ["similar", "adjective", "similar"],
+              ["problem", "noun", "problem"],
+              ["with", "function"],
+              ["my", "function"],
+              ["old", "adjective", "old"],
+              ["phone", "noun", "phone"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The government wants to build more hospitals in small cities.",
+          "spans": [[4, 14]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["government", "noun", "government"],
+              ["wants", "verb", "want"],
+              ["to", "function"],
+              ["build", "verb", "build"],
+              ["more", "function"],
+              ["hospitals", "noun", "hospital"],
+              ["in", "function"],
+              ["small", "adjective", "small"],
+              ["cities", "noun", "city"]
+            ]
+          }
+        },
+        {
+          "text": "After the election, the new government lowered the taxes.",
+          "spans": [[28, 38]],
+          "analysis": {
+            "words": [
+              ["After", "function"],
+              ["the", "function"],
+              ["election", "noun", "election"],
+              ["the", "function"],
+              ["new", "adjective", "new"],
+              ["government", "noun", "government"],
+              ["lowered", "verb", "lower"],
+              ["the", "function"],
+              ["taxes", "noun", "tax"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The bottle is almost empty; there is only a little water left.",
+          "spans": [[14, 20]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["bottle", "noun", "bottle"],
+              ["is", "function"],
+              ["almost", "adverb", "almost"],
+              ["empty", "adjective", "empty"],
+              ["there", "function"],
+              ["is", "function"],
+              ["only", "adverb", "only"],
+              ["a", "function"],
+              ["little", "function"],
+              ["water", "noun", "water"],
+              ["left", "adjective", "left"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "grammar",
+                "base": "there is + noun"
+              },
+              {
+                "words": [8, 9],
+                "kind": "fixed-phrase",
+                "base": "a little"
+              }
+            ]
+          }
+        },
+        {
+          "text": "I almost forgot your birthday, but my phone reminded me.",
+          "spans": [[2, 8]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["almost", "adverb", "almost"],
+              ["forgot", "verb", "forget"],
+              ["your", "function"],
+              ["birthday", "noun", "birthday"],
+              ["but", "function"],
+              ["my", "function"],
+              ["phone", "noun", "phone"],
+              ["reminded", "verb", "remind"],
+              ["me", "function"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "When the bell rings, the children run out of the classroom.",
+          "spans": [[9, 13]],
+          "analysis": {
+            "words": [
+              ["When", "function"],
+              ["the", "function"],
+              ["bell", "noun", "bell"],
+              ["rings", "verb", "ring"],
+              ["the", "function"],
+              ["children", "noun", "child"],
+              ["run", "verb", "run"],
+              ["out", "function"],
+              ["of", "function"],
+              ["the", "function"],
+              ["classroom", "noun", "classroom"]
+            ],
+            "units": [
+              {
+                "words": [7, 8],
+                "kind": "fixed-phrase",
+                "base": "out of"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The old bell in the tower can be heard all over the village.",
+          "spans": [[8, 12]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["old", "adjective", "old"],
+              ["bell", "noun", "bell"],
+              ["in", "function"],
+              ["the", "function"],
+              ["tower", "noun", "tower"],
+              ["can", "function"],
+              ["be", "function"],
+              ["heard", "verb", "hear"],
+              ["all", "function"],
+              ["over", "function"],
+              ["the", "function"],
+              ["village", "noun", "village"]
+            ],
+            "units": [
+              {
+                "words": [6, 7, 8],
+                "kind": "grammar",
+                "base": "can be + past participle"
+              },
+              {
+                "words": [9, 10],
+                "kind": "fixed-phrase",
+                "base": "all over"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The phone rang while I was cooking dinner.",
+          "spans": [[10, 14]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["phone", "noun", "phone"],
+              ["rang", "verb", "ring"],
+              ["while", "function"],
+              ["I", "function"],
+              ["was", "function"],
+              ["cooking", "verb", "cook"],
+              ["dinner", "noun", "dinner"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "grammar",
+                "base": "was/were + -ing"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Nobody opened the door, although the bell rang three times.",
+          "spans": [[42, 46]],
+          "analysis": {
+            "words": [
+              ["Nobody", "function"],
+              ["opened", "verb", "open"],
+              ["the", "function"],
+              ["door", "noun", "door"],
+              ["although", "function"],
+              ["the", "function"],
+              ["bell", "noun", "bell"],
+              ["rang", "verb", "ring"],
+              ["three", "number"],
+              ["times", "noun", "time"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The old kitchen was full of copper pots.",
+          "spans": [[28, 34]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["old", "adjective", "old"],
+              ["kitchen", "noun", "kitchen"],
+              ["was", "function"],
+              ["full", "adjective", "full"],
+              ["of", "function"],
+              ["copper", "noun", "copper"],
+              ["pots", "noun", "pot"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "collocation",
+                "base": "full of"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Many electric wires are made of copper.",
+          "spans": [[32, 38]],
+          "analysis": {
+            "words": [
+              ["Many", "function"],
+              ["electric", "adjective", "electric"],
+              ["wires", "noun", "wire"],
+              ["are", "function"],
+              ["made", "verb", "make"],
+              ["of", "function"],
+              ["copper", "noun", "copper"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "fixed-phrase",
+                "base": "be made of"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The flag was at the top of a tall pole.",
+          "spans": [[34, 38]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["flag", "noun", "flag"],
+              ["was", "function"],
+              ["at", "function"],
+              ["the", "function"],
+              ["top", "noun", "top"],
+              ["of", "function"],
+              ["a", "function"],
+              ["tall", "adjective", "tall"],
+              ["pole", "noun", "pole"]
+            ]
+          }
+        },
+        {
+          "text": "The car hit a pole at the side of the road.",
+          "spans": [[14, 18]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["car", "noun", "car"],
+              ["hit", "verb", "hit"],
+              ["a", "function"],
+              ["pole", "noun", "pole"],
+              ["at", "function"],
+              ["the", "function"],
+              ["side", "noun", "side"],
+              ["of", "function"],
+              ["the", "function"],
+              ["road", "noun", "road"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Snow covered the roof of the little house.",
+          "spans": [[17, 21]],
+          "analysis": {
+            "words": [
+              ["Snow", "noun", "snow"],
+              ["covered", "verb", "cover"],
+              ["the", "function"],
+              ["roof", "noun", "roof"],
+              ["of", "function"],
+              ["the", "function"],
+              ["little", "adjective", "little"],
+              ["house", "noun", "house"]
+            ]
+          }
+        },
+        {
+          "text": "When it rains, water comes through the roof into my bedroom.",
+          "spans": [[39, 43]],
+          "analysis": {
+            "words": [
+              ["When", "function"],
+              ["it", "function"],
+              ["rains", "verb", "rain"],
+              ["water", "noun", "water"],
+              ["comes", "verb", "come"],
+              ["through", "function"],
+              ["the", "function"],
+              ["roof", "noun", "roof"],
+              ["into", "function"],
+              ["my", "function"],
+              ["bedroom", "noun", "bedroom"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Her name is Elizabeth, but everyone calls her Beth.",
+          "spans": [[36, 41]],
+          "analysis": {
+            "words": [
+              ["Her", "function"],
+              ["name", "noun", "name"],
+              ["is", "function"],
+              ["Elizabeth", "name"],
+              ["but", "function"],
+              ["everyone", "function"],
+              ["calls", "verb", "call"],
+              ["her", "function"],
+              ["Beth", "name"]
+            ]
+          }
+        },
+        {
+          "text": "They called their black cat Coal.",
+          "spans": [[5, 11]],
+          "analysis": {
+            "words": [
+              ["They", "function"],
+              ["called", "verb", "call"],
+              ["their", "function"],
+              ["black", "adjective", "black"],
+              ["cat", "noun", "cat"],
+              ["Coal", "name"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The neighbours complained that our music was too loud.",
+          "spans": [[15, 25]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["neighbours", "noun", "neighbour"],
+              ["complained", "verb", "complain"],
+              ["that", "function"],
+              ["our", "function"],
+              ["music", "noun", "music"],
+              ["was", "function"],
+              ["too", "adverb", "too"],
+              ["loud", "adjective", "loud"]
+            ]
+          }
+        },
+        {
+          "text": "He always complains about the food, but he eats everything.",
+          "spans": [[10, 19]],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["always", "adverb", "always"],
+              ["complains", "verb", "complain"],
+              ["about", "function"],
+              ["the", "function"],
+              ["food", "noun", "food"],
+              ["but", "function"],
+              ["he", "function"],
+              ["eats", "verb", "eat"],
+              ["everything", "function"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "complain about"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "She is going to marry her best friend next summer.",
+          "spans": [[16, 21]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["is", "function"],
+              ["going", "function"],
+              ["to", "function"],
+              ["marry", "verb", "marry"],
+              ["her", "function"],
+              ["best", "adjective", "good"],
+              ["friend", "noun", "friend"],
+              ["next", "adjective", "next"],
+              ["summer", "noun", "summer"]
+            ],
+            "units": [
+              {
+                "words": [1, 2, 3, 4],
+                "kind": "grammar",
+                "base": "be going to + verb"
+              }
+            ]
+          }
+        },
+        {
+          "text": "My grandparents married very young, when he was only nineteen.",
+          "spans": [[16, 23]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["grandparents", "noun", "grandparent"],
+              ["married", "verb", "marry"],
+              ["very", "adverb", "very"],
+              ["young", "adjective", "young"],
+              ["when", "function"],
+              ["he", "function"],
+              ["was", "function"],
+              ["only", "adverb", "only"],
+              ["nineteen", "number"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [5, 6],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "The hotel was old and cold. Still, we had a good holiday.",
+          "spans": [[28, 33]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["hotel", "noun", "hotel"],
+              ["was", "function"],
+              ["old", "adjective", "old"],
+              ["and", "function"],
+              ["cold", "adjective", "cold"],
+              ["Still", "adverb", "still"],
+              ["we", "function"],
+              ["had", "verb", "have"],
+              ["a", "function"],
+              ["good", "adjective", "good"],
+              ["holiday", "noun", "holiday"]
+            ]
+          }
+        },
+        {
+          "text": "I know the answer is no. Still, I want to ask him.",
+          "spans": [[25, 30]],
+          "analysis": {
+            "words": [
+              ["I", "function"],
+              ["know", "verb", "know"],
+              ["the", "function"],
+              ["answer", "noun", "answer"],
+              ["is", "function"],
+              ["no", "function"],
+              ["Still", "adverb", "still"],
+              ["I", "function"],
+              ["want", "verb", "want"],
+              ["to", "function"],
+              ["ask", "verb", "ask"],
+              ["him", "function"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The parents met at the school to talk about the trip.",
+          "spans": [[12, 15]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["parents", "noun", "parent"],
+              ["met", "verb", "meet"],
+              ["at", "function"],
+              ["the", "function"],
+              ["school", "noun", "school"],
+              ["to", "function"],
+              ["talk", "verb", "talk"],
+              ["about", "function"],
+              ["the", "function"],
+              ["trip", "noun", "trip"]
+            ],
+            "units": [
+              {
+                "words": [7, 8],
+                "kind": "phrasal-verb",
+                "base": "talk about"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Our book club meets every Thursday evening in a small café.",
+          "spans": [[14, 19]],
+          "analysis": {
+            "words": [
+              ["Our", "function"],
+              ["book", "noun", "book"],
+              ["club", "noun", "club"],
+              ["meets", "verb", "meet"],
+              ["every", "function"],
+              ["Thursday", "noun", "Thursday"],
+              ["evening", "noun", "evening"],
+              ["in", "function"],
+              ["a", "function"],
+              ["small", "adjective", "small"],
+              ["café", "noun", "café"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "The old bridge is the starting point of our walk.",
+          "spans": [[22, 36]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["old", "adjective", "old"],
+              ["bridge", "noun", "bridge"],
+              ["is", "function"],
+              ["the", "function"],
+              ["starting", "noun", "starting"],
+              ["point", "noun", "point"],
+              ["of", "function"],
+              ["our", "function"],
+              ["walk", "noun", "walk"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "collocation",
+                "base": "starting point"
+              }
+            ]
+          }
+        },
+        {
+          "text": "After three hours in the forest, we were back at our starting point.",
+          "spans": [[53, 67]],
+          "analysis": {
+            "words": [
+              ["After", "function"],
+              ["three", "number"],
+              ["hours", "noun", "hour"],
+              ["in", "function"],
+              ["the", "function"],
+              ["forest", "noun", "forest"],
+              ["we", "function"],
+              ["were", "function"],
+              ["back", "adverb", "back"],
+              ["at", "function"],
+              ["our", "function"],
+              ["starting", "noun", "starting"],
+              ["point", "noun", "point"]
+            ],
+            "units": [
+              {
+                "words": [11, 12],
+                "kind": "collocation",
+                "base": "starting point"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "Most people in the class voted for a trip to the sea.",
+          "spans": [[25, 34]],
+          "analysis": {
+            "words": [
+              ["Most", "function"],
+              ["people", "noun", "people"],
+              ["in", "function"],
+              ["the", "function"],
+              ["class", "noun", "class"],
+              ["voted", "verb", "vote"],
+              ["for", "function"],
+              ["a", "function"],
+              ["trip", "noun", "trip"],
+              ["to", "function"],
+              ["the", "function"],
+              ["sea", "noun", "sea"]
+            ],
+            "units": [
+              {
+                "words": [5, 6],
+                "kind": "phrasal-verb",
+                "base": "vote for"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Who are you going to vote for in the election?",
+          "spans": [[21, 29]],
+          "analysis": {
+            "words": [
+              ["Who", "function"],
+              ["are", "function"],
+              ["you", "function"],
+              ["going", "function"],
+              ["to", "function"],
+              ["vote", "verb", "vote"],
+              ["for", "function"],
+              ["in", "function"],
+              ["the", "function"],
+              ["election", "noun", "election"]
+            ],
+            "units": [
+              {
+                "words": [1, 3, 4, 5],
+                "kind": "grammar",
+                "base": "be going to + verb"
+              },
+              {
+                "words": [5, 6],
+                "kind": "phrasal-verb",
+                "base": "vote for"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "Two friends set up a small company in their garage.",
+          "spans": [[12, 18]],
+          "analysis": {
+            "words": [
+              ["Two", "number"],
+              ["friends", "noun", "friend"],
+              ["set", "verb", "set"],
+              ["up", "function"],
+              ["a", "function"],
+              ["small", "adjective", "small"],
+              ["company", "noun", "company"],
+              ["in", "function"],
+              ["their", "function"],
+              ["garage", "noun", "garage"]
+            ],
+            "units": [
+              {
+                "words": [2, 3],
+                "kind": "phrasal-verb",
+                "base": "set up"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The city wants to set up a free library for children.",
+          "spans": [[18, 24]],
+          "analysis": {
+            "words": [
+              ["The", "function"],
+              ["city", "noun", "city"],
+              ["wants", "verb", "want"],
+              ["to", "function"],
+              ["set", "verb", "set"],
+              ["up", "function"],
+              ["a", "function"],
+              ["free", "adjective", "free"],
+              ["library", "noun", "library"],
+              ["for", "function"],
+              ["children", "noun", "child"]
+            ],
+            "units": [
+              {
+                "words": [4, 5],
+                "kind": "phrasal-verb",
+                "base": "set up"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [8, 10, 11],
+      "sentences": [
+        {
+          "text": "One shop after another closed when the factory left the town.",
+          "spans": [
+            [0, 3],
+            [9, 22]
+          ],
+          "analysis": {
+            "words": [
+              ["One", "function"],
+              ["shop", "noun", "shop"],
+              ["after", "function"],
+              ["another", "function"],
+              ["closed", "verb", "close"],
+              ["when", "function"],
+              ["the", "function"],
+              ["factory", "noun", "factory"],
+              ["left", "verb", "leave"],
+              ["the", "function"],
+              ["town", "noun", "town"]
+            ],
+            "units": [
+              {
+                "words": [0, 2, 3],
+                "kind": "fixed-phrase",
+                "base": "one after another"
+              }
+            ]
+          }
+        },
+        {
+          "text": "He was so hungry that he ate one sandwich after another.",
+          "spans": [
+            [29, 32],
+            [42, 55]
+          ],
+          "analysis": {
+            "words": [
+              ["He", "function"],
+              ["was", "function"],
+              ["so", "function"],
+              ["hungry", "adjective", "hungry"],
+              ["that", "function"],
+              ["he", "function"],
+              ["ate", "verb", "eat"],
+              ["one", "function"],
+              ["sandwich", "noun", "sandwich"],
+              ["after", "function"],
+              ["another", "function"]
+            ],
+            "units": [
+              {
+                "words": [2, 4],
+                "kind": "grammar",
+                "base": "so + adjective + that"
+              },
+              {
+                "words": [7, 9, 10],
+                "kind": "fixed-phrase",
+                "base": "one after another"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "She accepted the job because the office was near her home.",
+          "spans": [[4, 12]],
+          "analysis": {
+            "words": [
+              ["She", "function"],
+              ["accepted", "verb", "accept"],
+              ["the", "function"],
+              ["job", "noun", "job"],
+              ["because", "function"],
+              ["the", "function"],
+              ["office", "noun", "office"],
+              ["was", "function"],
+              ["near", "function"],
+              ["her", "function"],
+              ["home", "noun", "home"]
+            ]
+          }
+        },
+        {
+          "text": "My parents never accepted the new rules at my school.",
+          "spans": [[17, 25]],
+          "analysis": {
+            "words": [
+              ["My", "function"],
+              ["parents", "noun", "parent"],
+              ["never", "adverb", "never"],
+              ["accepted", "verb", "accept"],
+              ["the", "function"],
+              ["new", "adjective", "new"],
+              ["rules", "noun", "rule"],
+              ["at", "function"],
+              ["my", "function"],
+              ["school", "noun", "school"]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
