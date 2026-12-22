@@ -207,7 +207,7 @@
     "promptListenChoose": "Dinle: söylenen kelime ne demek?",
     "promptListenType": "Dinle ve boşluğu yaz",
     "promptBuild": "Cümleyi kur",
-    "playAgain": "Tekrar dinle",
+    "play": "Dinle",
     "cannotListen": "Şimdi dinleyemiyorum",
     "buildHere": "Kelimelere dokunarak sırala",
     "yourSentence": "Senin sıran: {{sentence}}"

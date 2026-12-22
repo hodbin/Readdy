@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
@@ -75,6 +76,10 @@ import { filterWords, sourceFilters } from '@/words/filters';
 
 /** Practice scope for the words answered wrong more than once. */
 const DIFFICULT = 'difficult';
+/** Height of the tab's own header, which stands above this screen. */
+const HEADER_HEIGHT = 56;
+/** How long the keyboard takes to come up, roughly. */
+const KEYBOARD_MS = 300;
 
 function textTitle(textId: string): string | undefined {
   return ALL_TEXTS.find((text) => text.id === textId)?.title;
@@ -205,6 +210,8 @@ interface Result {
 
 export default function ReviewScreen() {
   const { colors, styles } = useThemed(makeStyles);
+  const insets = useSafeAreaInsets();
+  const cardScroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const { t } = useTranslation();
   const db = useDb();
   const scheduler = useMemo(() => createScheduler(), []);
@@ -326,17 +333,11 @@ export default function ReviewScreen() {
   useEffect(() => {
     void load('due');
   }, [load]);
-  // The tab is built before it is seen: nothing is read aloud until it is
-  // in view, and reading stops when the user leaves it.
-  const [inView, setInView] = useState(false);
   useFocusEffect(
     useCallback(() => {
-      setInView(true);
       void load('due', null, true);
-      return () => {
-        setInView(false);
-        stopSpeaking();
-      };
+      // Whatever is being read aloud stops when the user leaves the tab.
+      return stopSpeaking;
     }, [load]),
   );
 
@@ -345,12 +346,6 @@ export default function ReviewScreen() {
     shownCard.current = current && !result ? { item: current, mode } : null;
   }, [current, result, mode]);
   const format: Format = current ? (plain ? 'base' : current.format) : 'base';
-
-  // A listening question is read aloud as soon as it comes up.
-  const spoken = current && format === 'listen' && !result ? spokenFor(current) : null;
-  useEffect(() => {
-    if (spoken && inView) speakEnglish(spoken);
-  }, [spoken, answered, inView]);
 
   const open = (correct: boolean | null, close = false) => {
     if (!current) return;
@@ -623,7 +618,10 @@ export default function ReviewScreen() {
   return (
     <KeyboardAvoidingView
       style={styles.screen}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      // The window is not resized for the keyboard: without the padding the
+      // field being typed in lay under it (the owner, 2026-12-22).
+      behavior="padding"
+      keyboardVerticalOffset={HEADER_HEIGHT + insets.top}
     >
       <View style={styles.top}>
         <Text style={styles.remaining}>
@@ -652,7 +650,11 @@ export default function ReviewScreen() {
         />
       </View>
 
-      <ScrollView contentContainerStyle={styles.cardArea} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        ref={cardScroll}
+        contentContainerStyle={styles.cardArea}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.card}>
           <Text style={styles.prompt}>
             {t(
@@ -704,9 +706,10 @@ export default function ReviewScreen() {
               </View>
             </>
           ) : listen && !recall && !result ? (
+            // Never read aloud unasked: the user may be among other people.
             <Pressable style={styles.play} onPress={() => speakEnglish(spokenFor(current))}>
               <Ionicons name="volume-high-outline" size={28} color={colors.text} />
-              <Text style={styles.playLabel}>{t('review.playAgain')}</Text>
+              <Text style={styles.playLabel}>{t('review.play')}</Text>
             </Pressable>
           ) : (
             <View style={styles.sentenceRow}>
@@ -741,6 +744,8 @@ export default function ReviewScreen() {
               spellCheck={false}
               returnKeyType="done"
               onSubmitEditing={checkTyped}
+              // The field is the last thing on the card: bring it above the keyboard.
+              onFocus={() => setTimeout(() => cardScroll.current?.scrollToEnd(), KEYBOARD_MS)}
             />
           )}
 
