@@ -71,6 +71,7 @@ describe('a text with examples', () => {
     title: 'Sample',
     level: 'B1',
     status: 'draft',
+    genre: 'story',
     paragraphs: [[SENTENCE]],
     analysis: { title, paragraphs: [[analysis]] },
     examples: [set],

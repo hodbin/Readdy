@@ -50,7 +50,8 @@ its own.
 
 ## The file
 
-`content/texts/<id>.json` with `"status": "draft"`, the paragraphs split into
+`content/texts/<id>.json` with `"status": "draft"`, a `genre` (`real` for a
+text retold from sources, `story` for an invented one), the paragraphs split into
 sentences, and `sources`: title, publisher and https address of every page
 the facts were taken from. Then the explanations (`prompts/annotate.md`), the
 example sentences (`prompts/examples.md`) and `npm run review-pages`. Only

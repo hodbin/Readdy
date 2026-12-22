@@ -549,6 +549,22 @@ docs/checklists/ step-by-step lists for first-time tasks
   rest and restored when the text is opened, unless it is opened from a
   saved word. It stays on the device, not in the backup file. There is no
   hand-set bookmark.
+- The texts tab (reworked 2026-12-22 at the owner's request; rules in
+  `src/content/shelf.ts`, tested): at the top "Devam et", up to three
+  texts begun and not marked read, the last read first, the user's own
+  among them (from `reading_positions`: a text counts as started past 2%);
+  below it a level filter (all, B1 to C2) and a state filter (unread,
+  started, read; a second tap clears it), kept with `expo-sqlite/kv-store`
+  (`src/db/shelfStore.ts`) and read at once. Within a level the read texts
+  come last, in muted type. A row shows genre, minutes (130 words a
+  minute), saved words, and the share read with a thin line. Whether the
+  kept filter survives a restart was not seen in the browser (its store
+  does not persist there): check on the phone. Not built, proposed only:
+  sorting, topic tags, search (too early for 29 texts).
+- Every in-app text has a `genre` (`story`, `real`, `article`; checked:
+  `real` exactly when it has `sources`). The three early sample pieces
+  without sources (`why-we-forget-new-words`, `the-map-of-quiet-places`,
+  `the-repair-cafe`) are `article`, the choice awaits the owner's word.
 - All three tabs are built when the app starts (`lazy: false`) and load
   their data then, not on the first visit: the owner saw a tab being laid
   out (2026-12-22). A tab reads everything before it shows anything. The

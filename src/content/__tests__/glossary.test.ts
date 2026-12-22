@@ -231,6 +231,7 @@ describe('a text with explanations', () => {
     title: 'Sample',
     level: 'B1',
     status: 'draft',
+    genre: 'story',
     paragraphs: [[SENTENCE]],
     analysis: { title, paragraphs: [[split.analysis]] },
   };

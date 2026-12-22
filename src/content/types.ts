@@ -15,6 +15,13 @@ export const LEVELS: Level[] = ['B1', 'B2', 'C1', 'C2'];
 export type TextStatus = 'draft' | 'reviewed';
 
 /** Where the facts of a text come from. The wording of a text is always our own. */
+/**
+ * What kind of text it is: an invented story, something real retold from
+ * its sources, or a piece that explains or describes without sources.
+ */
+export type Genre = 'story' | 'real' | 'article';
+export const GENRES: Genre[] = ['story', 'real', 'article'];
+
 export interface TextSource {
   title: string;
   publisher: string;
@@ -29,6 +36,8 @@ export interface ReadingText {
   level?: Level;
   /** Texts start as drafts; only the owner marks them reviewed. */
   status: TextStatus;
+  /** An in-app text always has one; a text the user brought in has none. */
+  genre?: Genre;
   /** Paragraphs, each a list of sentences. */
   paragraphs: string[][];
   /**
@@ -68,6 +77,11 @@ export function validateText(value: unknown): string[] {
   if (!LEVELS.includes(text.level as Level)) problems.push('level must be B1, B2, C1 or C2');
   if (text.status !== 'draft' && text.status !== 'reviewed') {
     problems.push('status must be draft or reviewed');
+  }
+  if (!GENRES.includes(text.genre as Genre)) {
+    problems.push('genre must be story, real or article');
+  } else if ((text.genre === 'real') !== (text.sources !== undefined)) {
+    problems.push('a real text names its sources; a story or an article has none');
   }
   if (text.sources !== undefined) {
     if (!Array.isArray(text.sources) || text.sources.length === 0) {

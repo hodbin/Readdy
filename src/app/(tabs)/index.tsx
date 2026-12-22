@@ -7,10 +7,29 @@ import { FlatList, Pressable, SectionList, StyleSheet, Text, View } from 'react-
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
-import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
-import { wordCount } from '@/content/types';
+import { SHOW_DRAFTS, findText, visibleTextsByLevel } from '@/content';
+import {
+  NO_FILTER,
+  READ_STATES,
+  percentRead,
+  readStateOf,
+  readingMinutes,
+  shelve,
+  toContinue,
+  type ReadState,
+  type ShelfFilter,
+} from '@/content/shelf';
+import { LEVELS, wordCount, type ReadingText } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
-import { deleteOwnText, listOwnTexts, ownTextId, type OwnTextSummary } from '@/db/ownTexts';
+import {
+  deleteOwnText,
+  listOwnTexts,
+  ownTextId,
+  parseOwnTextId,
+  type OwnTextSummary,
+} from '@/db/ownTexts';
+import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
+import { getShelfFilter, keepShelfFilter } from '@/db/shelfStore';
 import { deletePageImages } from '@/device/pageImages';
 import {
   deleteScannedPage,
@@ -32,6 +51,15 @@ export default function TextsScreen() {
   const [toDelete, setToDelete] = useState<ScannedPage | null>(null);
   const [ownTexts, setOwnTexts] = useState<OwnTextSummary[]>([]);
   const [ownToDelete, setOwnToDelete] = useState<OwnTextSummary | null>(null);
+  const [places, setPlaces] = useState<Record<string, ReadingPlace>>({});
+  const [filter, setFilter] = useState<ShelfFilter>(getShelfFilter);
+  // Nothing is shown before the first read: the rows to go on with would
+  // push the list down a moment later.
+  const [ready, setReady] = useState(false);
+  const changeFilter = (next: ShelfFilter) => {
+    setFilter(next);
+    keepShelfFilter(next);
+  };
 
   // Refresh whenever the tab comes back into view, e.g. after reading a text.
   useFocusEffect(
@@ -42,9 +70,12 @@ export default function TextsScreen() {
         listReadTextIds(db),
         listScannedPages(db),
         listOwnTexts(db),
+        listReadingPlaces(db),
       ])
-        .then(([counts, read, scanned, own]) => {
+        .then(([counts, read, scanned, own, where]) => {
           if (cancelled) return;
+          setPlaces(where);
+          setReady(true);
           setSavedCounts(counts);
           setReadIds(read);
           setPages(scanned);
@@ -52,20 +83,44 @@ export default function TextsScreen() {
         })
         .catch(() => {
           // The list is still usable without these extras.
+          if (!cancelled) setReady(true);
         });
       return () => {
         cancelled = true;
       };
     }, [db]),
   );
+  const stateOf = useCallback(
+    (text: ReadingText): ReadState => readStateOf(readIds.has(text.id), places[text.id]?.fraction),
+    [readIds, places],
+  );
   const sections = useMemo(
     () =>
-      visibleTextsByLevel(SHOW_DRAFTS).map((group) => ({
-        title: t('texts.level', { level: group.level }),
-        data: group.texts,
-      })),
-    [t],
+      visibleTextsByLevel(SHOW_DRAFTS)
+        .map((group) => ({
+          title: t('texts.level', { level: group.level }),
+          data: shelve(group.texts, filter, (text) => text.level, stateOf),
+        }))
+        .filter((section) => section.data.length > 0),
+    [t, filter, stateOf],
   );
+  // The texts begun and not finished, the user's own among them.
+  const goOn = useMemo(() => {
+    const titleOf = (id: string): { title: string; note: string } | null => {
+      const own = parseOwnTextId(id);
+      if (own !== null) {
+        const text = ownTexts.find((other) => other.id === own);
+        return text ? { title: text.title, note: t('texts.ownText') } : null;
+      }
+      const text = findText(id, SHOW_DRAFTS);
+      return text ? { title: text.title, note: text.level ?? '' } : null;
+    };
+    return toContinue(
+      places,
+      (id) => readIds.has(id),
+      (id) => titleOf(id) !== null,
+    ).map((id) => ({ id, ...titleOf(id)!, percent: percentRead(places[id].fraction) }));
+  }, [places, readIds, ownTexts, t]);
 
   const onConfirmDelete = () => {
     const page = toDelete;
@@ -114,6 +169,68 @@ export default function TextsScreen() {
         </Pressable>
       ))}
     </View>
+  );
+
+  if (!ready) return <View />;
+
+  const filtered = filter.level !== null || filter.state !== null;
+  const shelfHeader = (
+    <>
+      {tabs}
+      {goOn.length > 0 && (
+        <View>
+          <Text style={styles.section}>{t('texts.continue')}</Text>
+          {goOn.map((item) => (
+            <Link
+              key={item.id}
+              href={{ pathname: '/reader/[id]', params: { id: item.id } }}
+              asChild
+            >
+              <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
+                <Text style={styles.title} numberOfLines={1}>
+                  {item.title}
+                </Text>
+                <Text style={styles.meta}>
+                  {item.note} · {t('texts.percent', { n: item.percent })}
+                </Text>
+                <View style={styles.progress}>
+                  <View style={[styles.progressDone, { width: `${item.percent}%` }]} />
+                </View>
+              </Pressable>
+            </Link>
+          ))}
+        </View>
+      )}
+      <View style={styles.filters}>
+        {([null, ...LEVELS] as const).map((level) => (
+          <Pressable
+            key={level ?? 'all'}
+            hitSlop={6}
+            onPress={() => changeFilter({ ...filter, level })}
+          >
+            <Text style={[styles.filter, filter.level === level && styles.filterOn]}>
+              {level ?? t('texts.allLevels')}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+      <View style={styles.filters}>
+        {READ_STATES.map((state) => (
+          <Pressable
+            key={state}
+            hitSlop={6}
+            // A second tap takes the choice back.
+            onPress={() =>
+              changeFilter({ ...filter, state: filter.state === state ? null : state })
+            }
+          >
+            <Text style={[styles.filter, filter.state === state && styles.filterOn]}>
+              {t(`texts.state.${state}`)}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+    </>
   );
 
   if (tab === 'own') {
@@ -234,30 +351,60 @@ export default function TextsScreen() {
 
   return (
     <SectionList
-      ListHeaderComponent={tabs}
+      ListHeaderComponent={shelfHeader}
       sections={sections}
       keyExtractor={(text) => text.id}
-      extraData={[savedCounts, readIds]}
+      extraData={[savedCounts, readIds, places]}
       contentContainerStyle={styles.list}
-      ListEmptyComponent={<Text style={styles.empty}>{t('texts.empty')}</Text>}
+      stickySectionHeadersEnabled={false}
+      ListEmptyComponent={
+        filtered ? (
+          <View>
+            <Text style={styles.empty}>{t('texts.noneInFilter')}</Text>
+            <Pressable hitSlop={8} onPress={() => changeFilter(NO_FILTER)}>
+              <Text style={styles.clear}>{t('texts.clearFilter')}</Text>
+            </Pressable>
+          </View>
+        ) : (
+          <Text style={styles.empty}>{t('texts.empty')}</Text>
+        )
+      }
       renderSectionHeader={({ section }) => <Text style={styles.section}>{section.title}</Text>}
-      renderItem={({ item }) => (
-        <Link href={{ pathname: '/reader/[id]', params: { id: item.id } }} asChild>
-          <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
-            <View style={styles.cardHeader}>
-              <Text style={styles.title}>{item.title}</Text>
-              {item.status === 'draft' && <Text style={styles.badge}>{t('texts.draft')}</Text>}
-            </View>
-            <Text style={styles.meta}>
-              {t('texts.wordCount', { n: wordCount(item) })}
-              {savedCounts[item.id]
-                ? ` · ${t('texts.savedCount', { n: savedCounts[item.id] })}`
-                : ''}
-              {readIds.has(item.id) && <Text style={styles.read}> · {t('texts.read')}</Text>}
-            </Text>
-          </Pressable>
-        </Link>
-      )}
+      renderItem={({ item }) => {
+        const state = stateOf(item);
+        return (
+          <Link href={{ pathname: '/reader/[id]', params: { id: item.id } }} asChild>
+            <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
+              <View style={styles.cardHeader}>
+                <Text style={[styles.title, state === 'read' && styles.titleRead]}>
+                  {item.title}
+                </Text>
+                {item.status === 'draft' && <Text style={styles.badge}>{t('texts.draft')}</Text>}
+              </View>
+              <Text style={styles.meta}>
+                {item.genre ? `${t(`texts.genre.${item.genre}`)} · ` : ''}
+                {t('texts.minutes', { n: readingMinutes(wordCount(item)) })}
+                {savedCounts[item.id]
+                  ? ` · ${t('texts.savedCount', { n: savedCounts[item.id] })}`
+                  : ''}
+                {state === 'read' && <Text style={styles.read}> · {t('texts.read')}</Text>}
+                {state === 'started' &&
+                  ` · ${t('texts.percent', { n: percentRead(places[item.id]?.fraction ?? 0) })}`}
+              </Text>
+              {state === 'started' && (
+                <View style={styles.progress}>
+                  <View
+                    style={[
+                      styles.progressDone,
+                      { width: `${percentRead(places[item.id]?.fraction ?? 0)}%` },
+                    ]}
+                  />
+                </View>
+              )}
+            </Pressable>
+          </Link>
+        );
+      }}
     />
   );
 }
@@ -324,6 +471,28 @@ const makeStyles = (colors: Palette) =>
       textTransform: 'uppercase',
     },
     read: { color: colors.text },
+    titleRead: { color: colors.muted },
+    filters: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: spacing.lg,
+      rowGap: spacing.sm,
+      marginTop: spacing.md,
+    },
+    filter: { fontSize: 14, color: colors.muted },
+    filterOn: { color: colors.text, fontWeight: '700', textDecorationLine: 'underline' },
+    progress: {
+      height: 2,
+      marginTop: spacing.sm,
+      backgroundColor: colors.border,
+    },
+    progressDone: { height: 2, backgroundColor: colors.text },
+    clear: {
+      textAlign: 'center',
+      color: colors.text,
+      textDecorationLine: 'underline',
+      marginTop: spacing.md,
+    },
     meta: { marginTop: 2, fontSize: 13, color: colors.muted },
     empty: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
   });

@@ -36,10 +36,17 @@ export async function setReadingPosition(
   );
 }
 
-/** How far each started text has been read, 0 to 1, by text id. */
-export async function listReadingFractions(db: DbDriver): Promise<Record<string, number>> {
-  const rows = await db.getAll<{ text_id: string; fraction: number }>(
-    'SELECT text_id, fraction FROM reading_positions',
+/** Where a started text stands: how far it has been read, 0 to 1, and when it was last read. */
+export interface ReadingPlace {
+  fraction: number;
+  updatedAt: number;
+}
+
+export async function listReadingPlaces(db: DbDriver): Promise<Record<string, ReadingPlace>> {
+  const rows = await db.getAll<{ text_id: string; fraction: number; updated_at: number }>(
+    'SELECT text_id, fraction, updated_at FROM reading_positions',
   );
-  return Object.fromEntries(rows.map((row) => [row.text_id, row.fraction]));
+  return Object.fromEntries(
+    rows.map((row) => [row.text_id, { fraction: row.fraction, updatedAt: row.updated_at }]),
+  );
 }
