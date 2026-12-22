@@ -1430,10 +1430,16 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     setReturnPlace(null);
     setPicked(null);
     setNotice(null);
-    // The page is out of sight on its empty leaf: it is moved aside first and
-    // the strip is put back a frame later, so that the old page never shows.
-    turnX.setValue(direction * windowWidth);
-    requestAnimationFrame(() => {
+    // The page is out of sight on its empty leaf. It is moved aside first,
+    // and the strip is put back only once the phone reports that it has been
+    // moved (the end of a native animation of no length): a plain setValue
+    // and a wait of one frame let the old page show for a moment (the owner
+    // saw it, 2026-12-22).
+    Animated.timing(turnX, {
+      toValue: direction * windowWidth,
+      duration: 0,
+      useNativeDriver: true,
+    }).start(() => {
       stripRef.current?.scrollTo({ x: windowWidth, animated: false });
       bringIn(direction, anchorOfPage(next), began, true);
     });
