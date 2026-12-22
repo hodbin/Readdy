@@ -25,6 +25,7 @@ import trTheDayOfTwoNoons from './tr/the-day-of-two-noons.json';
 import trTheLibraryOnACamel from './tr/the-library-on-a-camel.json';
 import trTheLettersUnderYourFingers from './tr/the-letters-under-your-fingers.json';
 import trTheDayTheSunReachedTheWires from './tr/the-day-the-sun-reached-the-wires.json';
+import trTheFlowerThatNeverRuinedHolland from './tr/the-flower-that-never-ruined-holland.json';
 
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
@@ -52,5 +53,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheLibraryOnACamel,
     trTheLettersUnderYourFingers,
     trTheDayTheSunReachedTheWires,
+    trTheFlowerThatNeverRuinedHolland,
   ],
 };
