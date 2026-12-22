@@ -11,8 +11,6 @@ export interface ShelfFilter {
 }
 export const NO_FILTER: ShelfFilter = { level: null, state: null };
 
-/** A text counts as started once this share of it has been passed. */
-const STARTED_FROM = 0.02;
 /** Words a minute of a learner who reads carefully. */
 const WORDS_A_MINUTE = 130;
 /** How many started texts are offered at the top. */
@@ -20,7 +18,8 @@ export const CONTINUE_COUNT = 3;
 
 export function readStateOf(read: boolean, fraction: number | undefined): ReadState {
   if (read) return 'read';
-  return (fraction ?? 0) > STARTED_FROM ? 'started' : 'unread';
+  // Any way in counts: the first page of a long book is a fraction of a percent.
+  return (fraction ?? 0) > 0 ? 'started' : 'unread';
 }
 
 /** Whole minutes a text takes to read, at least one. */
@@ -28,9 +27,9 @@ export function readingMinutes(words: number): number {
   return Math.max(1, Math.round(words / WORDS_A_MINUTE));
 }
 
-/** The share read as a whole percentage, never 0 or 100 for a started text. */
+/** The share read as a whole percentage, never 100: only the user says a text is read. */
 export function percentRead(fraction: number): number {
-  return Math.max(1, Math.min(99, Math.round(fraction * 100)));
+  return Math.max(0, Math.min(99, Math.round(fraction * 100)));
 }
 
 /**
@@ -54,7 +53,7 @@ export function shelve<T>(
   ];
 }
 
-/** The started texts, the one read last first. */
+/** The texts opened last and not marked read, the last one first. */
 export function toContinue(
   places: Readonly<Record<string, { fraction: number; updatedAt: number }>>,
   isRead: (textId: string) => boolean,
@@ -62,7 +61,7 @@ export function toContinue(
   count: number = CONTINUE_COUNT,
 ): string[] {
   return Object.keys(places)
-    .filter((id) => exists(id) && readStateOf(isRead(id), places[id].fraction) === 'started')
+    .filter((id) => exists(id) && !isRead(id))
     .sort((a, b) => places[b].updatedAt - places[a].updatedAt || a.localeCompare(b))
     .slice(0, count);
 }

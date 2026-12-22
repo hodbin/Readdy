@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
@@ -94,17 +94,15 @@ export default function TextsScreen() {
     (text: ReadingText): ReadState => readStateOf(readIds.has(text.id), places[text.id]?.fraction),
     [readIds, places],
   );
-  const sections = useMemo(
+  // One list, B1 first; the level stands in each row.
+  const shelf = useMemo(
     () =>
-      visibleTextsByLevel(SHOW_DRAFTS)
-        .map((group) => ({
-          title: t('texts.level', { level: group.level }),
-          data: shelve(group.texts, filter, (text) => text.level, stateOf),
-        }))
-        .filter((section) => section.data.length > 0),
-    [t, filter, stateOf],
+      visibleTextsByLevel(SHOW_DRAFTS).flatMap((group) =>
+        shelve(group.texts, filter, (text) => text.level, stateOf),
+      ),
+    [filter, stateOf],
   );
-  // The texts begun and not finished, the user's own among them.
+  // The texts opened last and not marked read, the user's own among them.
   const goOn = useMemo(() => {
     const titleOf = (id: string): { title: string; note: string } | null => {
       const own = parseOwnTextId(id);
@@ -201,7 +199,7 @@ export default function TextsScreen() {
           ))}
         </View>
       )}
-      <View style={styles.filters}>
+      <View style={[styles.filters, styles.filtersFirst]}>
         {([null, ...LEVELS] as const).map((level) => (
           <Pressable
             key={level ?? 'all'}
@@ -350,13 +348,12 @@ export default function TextsScreen() {
   }
 
   return (
-    <SectionList
+    <FlatList
       ListHeaderComponent={shelfHeader}
-      sections={sections}
+      data={shelf}
       keyExtractor={(text) => text.id}
       extraData={[savedCounts, readIds, places]}
       contentContainerStyle={styles.list}
-      stickySectionHeadersEnabled={false}
       ListEmptyComponent={
         filtered ? (
           <View>
@@ -369,7 +366,6 @@ export default function TextsScreen() {
           <Text style={styles.empty}>{t('texts.empty')}</Text>
         )
       }
-      renderSectionHeader={({ section }) => <Text style={styles.section}>{section.title}</Text>}
       renderItem={({ item }) => {
         const state = stateOf(item);
         return (
@@ -382,7 +378,7 @@ export default function TextsScreen() {
                 {item.status === 'draft' && <Text style={styles.badge}>{t('texts.draft')}</Text>}
               </View>
               <Text style={styles.meta}>
-                {item.genre ? `${t(`texts.genre.${item.genre}`)} · ` : ''}
+                {item.level} · {item.genre ? `${t(`texts.genre.${item.genre}`)} · ` : ''}
                 {t('texts.minutes', { n: readingMinutes(wordCount(item)) })}
                 {savedCounts[item.id]
                   ? ` · ${t('texts.savedCount', { n: savedCounts[item.id] })}`
@@ -391,16 +387,6 @@ export default function TextsScreen() {
                 {state === 'started' &&
                   ` · ${t('texts.percent', { n: percentRead(places[item.id]?.fraction ?? 0) })}`}
               </Text>
-              {state === 'started' && (
-                <View style={styles.progress}>
-                  <View
-                    style={[
-                      styles.progressDone,
-                      { width: `${percentRead(places[item.id]?.fraction ?? 0)}%` },
-                    ]}
-                  />
-                </View>
-              )}
             </Pressable>
           </Link>
         );
@@ -479,6 +465,7 @@ const makeStyles = (colors: Palette) =>
       rowGap: spacing.sm,
       marginTop: spacing.md,
     },
+    filtersFirst: { marginTop: spacing.lg },
     filter: { fontSize: 14, color: colors.muted },
     filterOn: { color: colors.text, fontWeight: '700', textDecorationLine: 'underline' },
     progress: {

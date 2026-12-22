@@ -1,7 +1,12 @@
 import type { DbDriver } from '../driver';
 import { migrate } from '../migrations';
 import { addOwnText, deleteOwnText, ownTextId } from '../ownTexts';
-import { getReadingPosition, listReadingPlaces, setReadingPosition } from '../readingPositions';
+import {
+  getReadingPosition,
+  listReadingPlaces,
+  noteTextOpened,
+  setReadingPosition,
+} from '../readingPositions';
 import { createMemoryDriver } from '../testing/memoryDriver';
 
 let db: DbDriver;
@@ -22,6 +27,23 @@ describe('reading positions', () => {
       'a-text': { fraction: 1, updatedAt: 500 },
       'b-text': { fraction: 0, updatedAt: 900 },
     });
+  });
+
+  it('notes an opening without moving the place', async () => {
+    await noteTextOpened(db, 'new-text', 100);
+    expect(await getReadingPosition(db, 'new-text')).toEqual({
+      paragraph: 0,
+      chunk: 0,
+      fraction: 0,
+    });
+    await setReadingPosition(db, 'a-text', { paragraph: 3, chunk: 12, fraction: 0.25 }, 200);
+    await noteTextOpened(db, 'a-text', 300);
+    expect(await getReadingPosition(db, 'a-text')).toEqual({
+      paragraph: 3,
+      chunk: 12,
+      fraction: 0.25,
+    });
+    expect((await listReadingPlaces(db))['a-text'].updatedAt).toBe(300);
   });
 
   it('goes with a deleted own text', async () => {

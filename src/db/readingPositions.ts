@@ -36,6 +36,23 @@ export async function setReadingPosition(
   );
 }
 
+/**
+ * Notes that a text was opened now: its place stays, or is the start for a
+ * text never opened before.
+ */
+export async function noteTextOpened(
+  db: DbDriver,
+  textId: string,
+  now: number = Date.now(),
+): Promise<void> {
+  await db.run(
+    `INSERT INTO reading_positions (text_id, paragraph, chunk, fraction, updated_at)
+     VALUES (?, 0, 0, 0, ?)
+     ON CONFLICT (text_id) DO UPDATE SET updated_at = excluded.updated_at`,
+    [textId, now],
+  );
+}
+
 /** Where a started text stands: how far it has been read, 0 to 1, and when it was last read. */
 export interface ReadingPlace {
   fraction: number;

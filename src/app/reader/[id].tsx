@@ -51,7 +51,7 @@ import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
 import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
 import type { TextFigure } from '@/import/book';
-import { getReadingPosition, setReadingPosition } from '@/db/readingPositions';
+import { getReadingPosition, noteTextOpened, setReadingPosition } from '@/db/readingPositions';
 import { isTextRead, setTextRead } from '@/db/textProgress';
 import {
   lineAt,
@@ -1467,6 +1467,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           if (!cancelled) setIsRead(read);
         })
         .catch(() => {});
+      // The list of texts offers the ones opened last.
+      noteTextOpened(db, textId).catch(() => {});
       // Opened from a saved word the text goes to that word instead.
       if (!entryParam) {
         getReadingPosition(db, textId)

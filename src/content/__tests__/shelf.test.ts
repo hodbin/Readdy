@@ -27,7 +27,8 @@ describe('the list of texts', () => {
 
   it('tells unread, started and read apart', () => {
     expect(readStateOf(false, undefined)).toBe('unread');
-    expect(readStateOf(false, 0.01)).toBe('unread');
+    expect(readStateOf(false, 0)).toBe('unread');
+    expect(readStateOf(false, 0.001)).toBe('started');
     expect(readStateOf(false, 0.4)).toBe('started');
     expect(readStateOf(true, 0.4)).toBe('read');
   });
@@ -39,7 +40,7 @@ describe('the list of texts', () => {
     expect(ids('C2', null)).toEqual([]);
   });
 
-  it('offers the started texts, the last read first', () => {
+  it('offers the texts opened last and not read', () => {
     const places = {
       old: { fraction: 0.5, updatedAt: 10 },
       new: { fraction: 0.3, updatedAt: 30 },
@@ -52,13 +53,21 @@ describe('the list of texts', () => {
       (id) => id === 'done',
       (id) => id !== 'gone',
     );
-    expect(list).toEqual(['new', 'old']);
+    expect(list).toEqual(['opened', 'new', 'old']);
+    expect(
+      toContinue(
+        places,
+        () => false,
+        () => true,
+        2,
+      ),
+    ).toEqual(['gone', 'opened']);
   });
 
   it('gives minutes and a percentage that never mislead', () => {
     expect(readingMinutes(40)).toBe(1);
     expect(readingMinutes(520)).toBe(4);
-    expect(percentRead(0.004)).toBe(1);
+    expect(percentRead(0.004)).toBe(0);
     expect(percentRead(0.37)).toBe(37);
     expect(percentRead(1)).toBe(99);
   });

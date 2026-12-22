@@ -550,14 +550,17 @@ docs/checklists/ step-by-step lists for first-time tasks
   saved word. It stays on the device, not in the backup file. There is no
   hand-set bookmark.
 - The texts tab (reworked 2026-12-22 at the owner's request; rules in
-  `src/content/shelf.ts`, tested): at the top "Devam et", up to three
-  texts begun and not marked read, the last read first, the user's own
-  among them (from `reading_positions`: a text counts as started past 2%);
-  below it a level filter (all, B1 to C2) and a state filter (unread,
+  `src/content/shelf.ts`, tested): at the top "Devam et", the three
+  texts opened last and not marked read, the user's own among them (the
+  reader notes every opening in `reading_positions`, `noteTextOpened`),
+  each with a thin line for the share read, the only place with that
+  line; below it a level filter (all, B1 to C2) and a state filter (unread,
   started, read; a second tap clears it), kept with `expo-sqlite/kv-store`
-  (`src/db/shelfStore.ts`) and read at once. Within a level the read texts
-  come last, in muted type. A row shows genre, minutes (130 words a
-  minute), saved words, and the share read with a thin line. Whether the
+  (`src/db/shelfStore.ts`) and read at once. The list is one list
+  without level headings (the owner found them cluttered with the filter
+  there); within a level the read texts come last, in muted type. A row
+  shows level, genre, minutes (130 words a
+  minute), saved words, and the share read once the text is begun. Whether the
   kept filter survives a restart was not seen in the browser (its store
   does not persist there): check on the phone. Not built, proposed only:
   sorting, topic tags, search (too early for 29 texts).
