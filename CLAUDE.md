@@ -452,18 +452,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   A figure above a paragraph counts as a line of its own height, numbered
   below zero, and is never cut by a page. A page turn slides the page out
   to its side and the next one in from the other (the whole scroll view is
-  moved, native driver). The page follows the finger while it is pulled
-  sideways and turns when let go past about a fifth of the width, else it
-  goes back. A real page curl (asked by the owner 2026-12-21) would need a
+  moved, native driver). A real page curl (asked by the owner 2026-12-21) would need a
   graphics library such as Skia: not added, the owner has not decided.
-- The sideways pull is listened to by the whole page area, not by the
-  words (found 2026-12-21: the last page may hold only the sources and the
-  "read" button, so it could not be pulled back, and the swipe opened a
-  link). A link, a figure and the "read" button ignore a press that comes
-  within 400 ms of a pull (`notPulled`). Leaving the app in the middle of a
-  turn cuts the animation off without its end being reported: an `AppState`
-  listener puts the page straight on return, and a turn older than 1.5 s
-  no longer blocks the next one.
+- The sideways pull is the phone's own scrolling (2026-12-22, after the
+  owner found that the page followed the finger late when JavaScript moved
+  it): the page lies in the middle of a horizontal paging scroll view
+  (`stripRef`) with an empty leaf of paper on either side. When the strip
+  comes to rest on an empty leaf (`onStripScroll`, `landPage`) the page is
+  moved aside, the strip is put back to the middle a frame later and the
+  next page slides in (`bringIn`); where there is no page that way the
+  strip scrolls back. The arrows of the bar still slide the page out and in
+  themselves (`turnPage`). The strip is there in scroll mode too, switched
+  off, so that changing the mode does not build the text again. The height
+  of a page (`viewport`) is the strip's. A link, a figure and the "read"
+  button ignore a press that comes within 400 ms of a pull (`notPulled`).
+  Leaving the app in the middle of a turn cuts the animation off without
+  its end being reported: an `AppState` listener puts the page and the
+  strip straight on return, and a turn older than 1.5 s no longer blocks
+  the next one.
 - Shortcuts (asked by the owner 2026-12-21): a tap on the title in the
   header goes to the start in both modes, and a second tap there goes back
   to where the user was (`returnPlace`, forgotten at the next page turn).
@@ -476,9 +482,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   the owner 2026-12-21; not kept between openings). A tap on a figure opens
   it and leaves the bars.
 - An opened figure is fitted into the screen and can be pinched larger,
-  moved with one finger and double-tapped (`src/components/ZoomView.tsx`,
-  a `PanResponder`; the arithmetic is `src/reader/zoom.ts`, tested). No
-  gesture library.
+  moved with one finger and double-tapped (`src/components/ZoomView.tsx`;
+  the arithmetic is `src/reader/zoom.ts`, tested). No gesture library. It
+  is a view over the reader, not a `Modal`, and reads plain touch events
+  like the words do (2026-12-22: the owner could not zoom on the phone with
+  the first version, a `PanResponder` inside a `Modal`; which of the two
+  was at fault is not known). The phone's back button closes it.
 - In scroll mode a text longer than three screens has a handle at the right
   edge that can be dragged to move through it quickly; it replaces the
   system's scroll indicator. It stands 10 px in from the edge with a touch

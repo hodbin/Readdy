@@ -1,5 +1,12 @@
-import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
-import { Animated, PanResponder, StyleSheet, View } from 'react-native';
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef,
+  type ReactNode,
+} from 'react';
+import { Animated, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
 import { NO_ZOOM, clampZoom, doubleTap, pinch, type Zoom, type ZoomFrame } from '@/reader/zoom';
 
@@ -32,10 +39,12 @@ function createZoomer(first: ZoomFrame) {
     scale.setValue(next.scale);
     offset.setValue({ x: next.x, y: next.y });
   };
+  /** Where the area is on the screen. */
+  let origin = { x: 0, y: 0 };
   const read = (touches: readonly { pageX: number; pageY: number }[]): Touches => {
     const [a, b] = touches;
-    const centreX = frame.areaWidth / 2;
-    const centreY = frame.areaHeight / 2;
+    const centreX = origin.x + frame.areaWidth / 2;
+    const centreY = origin.y + frame.areaHeight / 2;
     if (!b) return { count: 1, x: a.pageX - centreX, y: a.pageY - centreY, distance: 0 };
     return {
       count: 2,
@@ -44,60 +53,70 @@ function createZoomer(first: ZoomFrame) {
       distance: Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY),
     };
   };
-  const responder = PanResponder.create({
-    onStartShouldSetPanResponder: () => true,
-    onMoveShouldSetPanResponder: () => true,
-    onPanResponderGrant: (event) => {
-      if (event.nativeEvent.touches.length === 0) return;
-      const touches = read(event.nativeEvent.touches);
+  // Plain touch events, as the reader uses for its words: every finger on
+  // the screen is in `touches`, and nothing has to be negotiated for them.
+  const onTouch = (event: GestureResponderEvent) => {
+    const fingers = event.nativeEvent.touches;
+    if (fingers.length === 0) return;
+    const touches = read(fingers);
+    // A finger came or went: what follows is measured from here.
+    if (!base || base.touches.count !== touches.count) {
+      if (!base) {
+        tap.downAt = Date.now();
+        tap.moved = false;
+      }
+      if (touches.count > 1) tap.moved = true;
       base = { zoom, touches };
-      tap.downAt = Date.now();
-      tap.moved = touches.count > 1;
-    },
-    onPanResponderMove: (event) => {
-      if (event.nativeEvent.touches.length === 0) return;
-      const touches = read(event.nativeEvent.touches);
-      // A finger came or went: what follows is measured from here.
-      if (!base || base.touches.count !== touches.count) {
-        base = { zoom, touches };
-        tap.moved = true;
-        return;
-      }
-      if (Math.hypot(touches.x - base.touches.x, touches.y - base.touches.y) > TAP_SLOP_PX) {
-        tap.moved = true;
-      }
-      const ratio =
-        touches.count === 2 && base.touches.distance > 0
-          ? touches.distance / base.touches.distance
-          : 1;
-      show(pinch(base.zoom, base.touches, touches, ratio, frame));
-    },
-    onPanResponderRelease: (event) => {
-      base = null;
-      const now = Date.now();
-      const wasTap = !tap.moved && now - tap.downAt < DOUBLE_TAP_MS;
-      if (!wasTap) {
-        tap.lastTapAt = 0;
-        return;
-      }
-      if (now - tap.lastTapAt < DOUBLE_TAP_MS * 1.5) {
-        const at = {
-          x: event.nativeEvent.pageX - frame.areaWidth / 2,
-          y: event.nativeEvent.pageY - frame.areaHeight / 2,
-        };
-        show(doubleTap(zoom, at, frame));
-        tap.lastTapAt = 0;
-      } else tap.lastTapAt = now;
-    },
-    onPanResponderTerminate: () => {
+      return;
+    }
+    if (Math.hypot(touches.x - base.touches.x, touches.y - base.touches.y) > TAP_SLOP_PX) {
+      tap.moved = true;
+    }
+    const ratio =
+      touches.count === 2 && base.touches.distance > 0
+        ? touches.distance / base.touches.distance
+        : 1;
+    show(pinch(base.zoom, base.touches, touches, ratio, frame));
+  };
+  const onTouchEnd = (event: GestureResponderEvent) => {
+    // Another finger is still down: it carries on from where the picture is.
+    if (event.nativeEvent.touches.length > 0) {
+      base = { zoom, touches: read(event.nativeEvent.touches) };
+      tap.moved = true;
+      return;
+    }
+    base = null;
+    const now = Date.now();
+    const wasTap = !tap.moved && now - tap.downAt < DOUBLE_TAP_MS;
+    if (!wasTap) {
+      tap.lastTapAt = 0;
+      return;
+    }
+    if (now - tap.lastTapAt < DOUBLE_TAP_MS * 1.5) {
+      const at = {
+        x: event.nativeEvent.pageX - origin.x - frame.areaWidth / 2,
+        y: event.nativeEvent.pageY - origin.y - frame.areaHeight / 2,
+      };
+      show(doubleTap(zoom, at, frame));
+      tap.lastTapAt = 0;
+    } else tap.lastTapAt = now;
+  };
+  const handlers = {
+    onTouchStart: onTouch,
+    onTouchMove: onTouch,
+    onTouchEnd,
+    onTouchCancel: () => {
       base = null;
       show(clampZoom(zoom, frame));
     },
-  });
+  };
   return {
     scale,
     offset,
-    handlers: responder.panHandlers,
+    handlers,
+    setOrigin: (x: number, y: number) => {
+      origin = { x, y };
+    },
     setFrame: (next: ZoomFrame) => {
       frame = next;
       show(clampZoom(zoom, frame));
@@ -124,10 +143,16 @@ export function ZoomView(props: {
     [width, height, areaWidth, areaHeight, maxScale],
   );
   const [zoomer] = useState(() => createZoomer(frame));
+  const areaRef = useRef<ComponentRef<typeof View>>(null);
   useLayoutEffect(() => zoomer.setFrame(frame), [zoomer, frame]);
 
   return (
-    <View style={[styles.area, { width: areaWidth, height: areaHeight }]} {...zoomer.handlers}>
+    <View
+      ref={areaRef}
+      onLayout={() => areaRef.current?.measureInWindow((x, y) => zoomer.setOrigin(x ?? 0, y ?? 0))}
+      style={[styles.area, { width: areaWidth, height: areaHeight }]}
+      {...zoomer.handlers}
+    >
       <Animated.View
         style={{
           width,
