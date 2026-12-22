@@ -382,7 +382,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   under a finger), so text cannot be justified with `textAlign`. Word widths
   are measured once (hidden, then a short fade; see the kept widths below); after that the reader breaks
   the lines itself (`breakLines` in `src/reader/layout.ts`) and renders one
-  row per line, with stretch boxes between the words of a justified line. A
+  text view per line (see below). A
   rotation or a font size change (widths scale with the font size) is
   therefore a plain re-render that needs no new widths. The page is hidden
   while such a change is laid out and fades in once the layout reports have
@@ -403,15 +403,22 @@ docs/checklists/ step-by-step lists for first-time tasks
   page turned, and must not rebuild the words on the screen each time (found
   2026-12-21, when the owner saw stutter). Keep it so: no new function or
   object per render in what is handed to them.
-- A set line asks little of the phone (2026-12-21, after the owner measured
-  18% slow frames while scrolling): only its first word reports its layout
-  (that is the sign that the page has settled, and a sample for the kept
-  widths); where the other words are is worked out from their widths
-  (`rectsOf`). A justified line is spread by the row itself
-  (`space-between`); the stretch boxes between words are drawn only in a
-  block with selected words, to carry the highlight. The drawn lines are
-  looked at again every 100 px scrolled, so that each step brings few new
-  views.
+- A set line is one text view (`TextLine`, tried 2026-12-22 as the first
+  step towards pages that slide side by side; a view per word made about
+  250 views a screen, this makes about 25). Its words are nested pieces of
+  text; a justified line is spread by giving the space after each word
+  extra room (`letterSpacing` on the space, `lineGap`). The room of the
+  space after the last word is left over at the right, and half a pixel
+  per word is allowed for the rounding of measured widths, so that a line
+  never comes out wider than the page (it would be clipped, not wrapped).
+  Where a word is under a finger is worked out from the kept widths
+  (`rectsOf`, the same `lineGap`). Only words still to be measured are
+  views of their own (`LooseWords`, `chunkNode`). A line reports its layout
+  once: the sign that the page has settled. Not handled: a change of the
+  phone's font without a change of font scale is no longer noticed (the
+  kept widths would be wrong until the app's data is cleared). Not yet
+  seen on the phone: check that the right edge is even and no last letter
+  is cut. The drawn lines are looked at again every 100 px scrolled.
 - Smoothness is measured on the phone (`src/reader/smooth.ts`): while the
   page scrolls or turns the gaps between frames are counted (over 34 ms is a
   stutter), with the longest page turn and the longest wait for new lines.

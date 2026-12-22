@@ -308,6 +308,69 @@ interface BlockWords {
   picked: PickedHere | null;
   styles: ReaderStyles;
   onChunkLayout: (p: number, c: number, layout: LayoutRectangle) => void;
+  /** A set line has been laid out. */
+  onLineLayout: () => void;
+  /** What the width of each chunk is kept under, and the kept widths (for a font size of 1). */
+  keys: string[] | null;
+  known: ReadonlyMap<string, number>;
+  pageWidth: number;
+}
+
+/**
+ * A measured word is a little wider than the same word inside a line: its
+ * box was rounded up to whole pixels of the screen, half a pixel on average.
+ */
+const WORD_ROUNDING = 0.5 / PixelRatio.get();
+
+/**
+ * The extra room after each word of a justified line, so that the line fills
+ * the page. The room of the space after the last word is left over at the
+ * end: a line then never comes out wider than the page.
+ */
+function lineGap(
+  line: Line,
+  keys: string[] | null,
+  known: ReadonlyMap<string, number>,
+  font: number,
+  pageWidth: number,
+): number {
+  const count = line.end - line.start;
+  if (!line.justified || count < 2 || !keys) return 0;
+  let sum = 0;
+  for (let c = line.start; c < line.end; c++) sum += (known.get(keys[c]) ?? 0) * font;
+  return Math.max(0, (pageWidth - sum + count * WORD_ROUNDING) / (count - 1));
+}
+
+/** The words of a chunk, with what is saved and what is selected marked. */
+function chunkPieces(
+  chunk: Chunk & { sentence: number },
+  saved: ReadonlySet<number>[],
+  pickedHere: ReadonlySet<number>,
+  styles: ReaderStyles,
+) {
+  return chunk.pieces.map((piece, index) => {
+    if (piece.wordIndex < 0) {
+      // Punctuation between two selected words joins the highlight.
+      return isInsideRun(pickedHere, piece.after) ? (
+        <Text key={index} style={styles.picked}>
+          {piece.text}
+        </Text>
+      ) : (
+        piece.text
+      );
+    }
+    return (
+      <Text
+        key={index}
+        style={[
+          saved[chunk.sentence].has(piece.wordIndex) && styles.saved,
+          pickedHere.has(piece.wordIndex) && styles.picked,
+        ]}
+      >
+        {piece.text}
+      </Text>
+    );
+  });
 }
 
 function chunkNode(
@@ -334,29 +397,7 @@ function chunkNode(
         }
         onLayout={report ? (event) => onChunkLayout(p, c, event.nativeEvent.layout) : undefined}
       >
-        {chunk.pieces.map((piece, index) => {
-          if (piece.wordIndex < 0) {
-            // Punctuation between two selected words joins the highlight.
-            return isInsideRun(pickedHere, piece.after) ? (
-              <Text key={index} style={styles.picked}>
-                {piece.text}
-              </Text>
-            ) : (
-              piece.text
-            );
-          }
-          return (
-            <Text
-              key={index}
-              style={[
-                saved[s].has(piece.wordIndex) && styles.saved,
-                pickedHere.has(piece.wordIndex) && styles.picked,
-              ]}
-            >
-              {piece.text}
-            </Text>
-          );
-        })}
+        {chunkPieces(chunk, saved, pickedHere, styles)}
         {c < chunks.length - 1 && <Text style={spaceIsPicked && styles.picked}> </Text>}
       </Text>
       {stretch && (
@@ -373,26 +414,46 @@ function chunkNode(
 // (every stretch scrolled, every page turned); the words on the screen are
 // then left alone, and only the lines that come near are new.
 const TextLine = memo(function TextLine({ line, ...words }: BlockWords & { line: Line }) {
-  // A justified line is spread by the row itself. Only a line with selected
-  // words has boxes between its words, to carry the highlight over the gaps.
-  // Only its first word reports its layout: where the others are follows from
-  // their widths (see rectsOf), and a report per word is what made scrolling
-  // stutter.
-  const boxes = line.justified && words.picked !== null;
+  // A line is one piece of text (tried 2026-12-22: a view per word made
+  // about 250 views a screen, this makes about 25). A justified line is
+  // spread by giving the space after each word extra room. Where a word is
+  // under a finger follows from the kept widths (see rectsOf).
+  const { chunks, type, saved, picked, styles } = words;
+  const font = type?.font ?? 0;
+  const gap = lineGap(line, words.keys, words.known, font, words.pageWidth);
+  const last = line.end - 1;
   return (
-    <View
+    <Text
+      numberOfLines={1}
+      ellipsizeMode="clip"
+      onLayout={words.onLineLayout}
       style={[
-        words.styles.line,
-        line.justified && !boxes && words.styles.lineSpread,
-        { height: words.type?.lineHeight },
+        styles.chunk,
+        { fontSize: font, lineHeight: type?.lineHeight, height: type?.lineHeight },
+        type?.kind === 'h' && styles.headingChunk,
       ]}
     >
-      {words.chunks
-        .slice(line.start, line.end)
-        .map((_, i) =>
-          chunkNode(words, line.start + i, boxes && line.start + i < line.end - 1, i === 0),
-        )}
-    </View>
+      {chunks.slice(line.start, line.end).map((chunk, i) => {
+        const c = line.start + i;
+        const pickedHere =
+          picked && picked.sentence === chunk.sentence ? picked.set : NOTHING_PICKED;
+        return (
+          <Fragment key={c}>
+            {chunkPieces(chunk, saved, pickedHere, styles)}
+            {c < last && (
+              <Text
+                style={[
+                  gap > 0 && { letterSpacing: gap },
+                  isInsideRun(pickedHere, chunk.endsAfter) && styles.picked,
+                ]}
+              >
+                {' '}
+              </Text>
+            )}
+          </Fragment>
+        );
+      })}
+    </Text>
   );
 });
 
@@ -421,15 +482,8 @@ const BlockLines = memo(function BlockLines({
  * the title, which is not set in lines). `learnt` has it drawn again when
  * widths have come in.
  */
-const LooseWords = memo(function LooseWords({
-  keys,
-  known,
-  ...words
-}: BlockWords & {
-  keys: string[] | null;
-  known: ReadonlyMap<string, number>;
-  learnt: number;
-}) {
+const LooseWords = memo(function LooseWords(words: BlockWords & { learnt: number }) {
+  const { keys, known } = words;
   return (
     <>
       {words.chunks.map((_, c) => (keys && known.has(keys[c]) ? null : chunkNode(words, c, false)))}
@@ -935,14 +989,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       const { font, lineHeight } = blockType[p];
       const top = l * lineHeight;
       const widths: number[] = [];
-      let sum = 0;
       for (let c = line.start; c < line.end; c++) {
-        const width = (widthCache.widths.get(chunkKeys[p][c]) ?? 0) * font;
-        widths.push(width);
-        sum += width;
+        widths.push((widthCache.widths.get(chunkKeys[p][c]) ?? 0) * font);
       }
-      const gaps = line.end - line.start - 1;
-      const gap = line.justified && gaps > 0 ? Math.max(0, pageWidth - sum) / gaps : 0;
+      const gap = lineGap(line, chunkKeys[p], widthCache.widths, font, pageWidth);
       let x = 0;
       for (let c = line.start; c < line.end; c++) {
         const width = widths[c - line.start];
@@ -1082,6 +1132,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     layoutNotes.current.noteLayout();
     if (p > 0) layoutNotes.current.noteWidth(p, c, layout.width);
   }, []);
+  const onLineLayout = useCallback(() => layoutNotes.current.noteLayout(), []);
 
   // How smoothly the page moves is measured here (see src/reader/smooth.ts):
   // while it scrolls or turns, the gap between every two frames is noted.
@@ -1879,6 +1930,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                     picked: pickedHere?.paragraph === p ? pickedHere : null,
                     styles,
                     onChunkLayout,
+                    onLineLayout,
+                    keys: p === 0 ? null : chunkKeys[p],
+                    known: widthCache.widths,
+                    pageWidth,
                   };
                   const blockLines = lines[p];
                   return (
@@ -1947,14 +2002,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                             {...words}
                           />
                         ) : (
-                          measuredAhead(p) && (
-                            <LooseWords
-                              keys={p === 0 ? null : chunkKeys[p]}
-                              known={widthCache.widths}
-                              learnt={widthsLearnt}
-                              {...words}
-                            />
-                          )
+                          measuredAhead(p) && <LooseWords learnt={widthsLearnt} {...words} />
                         )}
                       </View>
                     </Fragment>
@@ -2466,7 +2514,6 @@ const makeStyles = (colors: Palette) =>
     },
     unseen: { opacity: 0 },
     line: { flexDirection: 'row' },
-    lineSpread: { justifyContent: 'space-between' },
     stretch: { flexGrow: 1, marginHorizontal: -SEAM },
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
     headingChunk: { fontWeight: '700' },
