@@ -1,0 +1,5233 @@
+{
+  "id": "the-letters-under-your-fingers",
+  "language": "tr",
+  "title": {
+    "text": "Parmaklarınızın Altındaki Harfler",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["harfler", "harf"],
+      ["altında"],
+      ["senin, sizin"],
+      ["parmaklar", "parmak"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Önünüzdeki en yakın klavyeye bir bakın.",
+        "words": [
+          ["(look down at: aşağıya, -e bakın)", "bakmak"],
+          ["(look down at: aşağıya, -e bakın)"],
+          ["(look down at: aşağıya, -e bakın)"],
+          ["(belirli tanımlık)"],
+          ["en yakın", "yakın"],
+          ["klavye", "klavye"]
+        ],
+        "units": ["aşağıdaki bir şeye bakmak"]
+      },
+      {
+        "text": "Harflerin en üst sırası Q, W, E, R, T ve Y ile başlar; bu sıralamanın alfabeyle hiçbir ilgisi yoktur.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["en üst", "en üstteki"],
+          ["sıra", "sıra"],
+          ["-in"],
+          ["harfler", "harf"],
+          ["başlar", "başlamak"],
+          ["ile"],
+          ["Q (harf)"],
+          ["W (harf)"],
+          ["E (harf)"],
+          ["R (harf)"],
+          ["T (harf)"],
+          ["ve"],
+          ["Y (harf)"],
+          ["bir"],
+          ["sıralama", "sıra, düzen"],
+          ["(ilgi zamiri: -en)"],
+          ["(has nothing to do with: ile ilgisi yok)", "sahip olmak"],
+          ["(have nothing to do with: ile ilgisi yok)"],
+          ["(have nothing to do with: ile ilgisi yok)"],
+          ["(has nothing to do with: ile ilgisi yok)", "yapmak"],
+          ["(have nothing to do with: ile ilgisi yok)"],
+          ["(belirli tanımlık)"],
+          ["alfabe", "alfabe"]
+        ],
+        "units": ["ile başlamak", "ile hiçbir ilgisi olmamak"]
+      },
+      {
+        "text": "Nedenini sorun, biri neredeyse kesinlikle aynı cevabı verecektir: İnsanlar çok hızlı yazınca eski daktilolar takılıyordu, bu yüzden onları yavaşlatmak için harfler bilerek karıştırıldı.",
+        "words": [
+          ["sorun", "sormak"],
+          ["neden"],
+          ["(emirden sonra: o zaman)"],
+          ["biri"],
+          ["(will come up with: bulup söyler)"],
+          ["neredeyse", "neredeyse"],
+          ["kesinlikle", "kesinlikle"],
+          ["(come up with: bulup söyler)", "gelmek"],
+          ["(come up with: bulup söyler)"],
+          ["(come up with: bulup söyler)"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["cevap", "cevap"],
+          ["ilk dönem, eski", "ilk, erken döneme ait"],
+          ["daktilolar", "daktilo"],
+          ["takılıyordu, sıkışıyordu", "sıkışmak, takılmak"],
+          ["-diğinde"],
+          ["insanlar", "insan"],
+          ["(daktiloda) yazıyordu", "daktiloda yazmak"],
+          ["fazla, aşırı", "fazla, aşırı"],
+          ["hızlı", "hızlı"],
+          ["bu yüzden"],
+          ["(belirli tanımlık)"],
+          ["harfler", "harf"],
+          ["(were mixed: karıştırıldı)"],
+          ["(mixed up: karıştırıldı)", "karıştırmak"],
+          ["(mix up: karıştırıldı)"],
+          ["(on purpose: bilerek)"],
+          ["(on purpose: bilerek)", "amaç"],
+          ["-mek için"],
+          ["(slow … down: yavaşlatmak)", "yavaşlatmak"],
+          ["onları"],
+          ["(slow down: yavaşlatmak)"]
+        ],
+        "units": [
+          "(cevap, fikir) bulmak, ortaya atmak",
+          "karıştırmak, birbirine karıştırmak",
+          "karıştırıldı (edilgen)",
+          "bilerek, kasten",
+          "yavaşlatmak"
+        ]
+      },
+      {
+        "text": "Derli toplu bir hikâye bu; sayısız kitap ve makale de onu tekrarlamıştır, ama pekâlâ yanlış olabilir.",
+        "words": [
+          ["bu, o"],
+          ["-dir"],
+          ["bir"],
+          ["derli toplu, hoş", "derli toplu, düzgün"],
+          ["hikâye", "hikâye"],
+          ["ve"],
+          ["sayısız", "sayısız"],
+          ["kitap", "kitap"],
+          ["ve"],
+          ["makale", "makale, yazı"],
+          ["(have repeated: tekrarlamıştır)"],
+          ["tekrarladı", "tekrarlamak"],
+          ["onu"],
+          ["ama"],
+          ["bu, o"],
+          ["(may well: pekâlâ -ebilir)"],
+          ["(may well: pekâlâ -ebilir)", "pekâlâ"],
+          ["olmak"],
+          ["yanlış", "yanlış"]
+        ],
+        "units": ["tekrarlamıştır (bugüne kadar olmuş)", "pekâlâ -ebilir, büyük olasılıkla"]
+      }
+    ],
+    [
+      {
+        "text": "Hikâyenin merkezindeki adam, Wisconsinli matbaacı ve gazete editörü Christopher Latham Sholes'tur.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["adam", "adam"],
+          ["(at the centre of: -in merkezinde)"],
+          ["(belirli tanımlık)"],
+          ["merkez", "merkez"],
+          ["-in"],
+          ["o"],
+          ["-dir"],
+          ["Christopher (erkek adı)"],
+          ["Latham (erkek adı)"],
+          ["Sholes (soyadı)"],
+          ["bir"],
+          ["matbaacı", "matbaacı"],
+          ["ve"],
+          ["(newspaper editor: gazete editörü)", "gazete"],
+          ["(newspaper editor: gazete editörü)", "editör, yayın yönetmeni"],
+          ["-den"],
+          ["Wisconsin (ABD'de bir eyalet)"]
+        ],
+        "units": ["-in merkezinde", "gazete editörü"]
+      },
+      {
+        "text": "1867'de Milwaukee'deki bir atölyede iki arkadaşıyla birlikte yazı yazabilen bir makine yapmaya koyuldu.",
+        "words": [
+          ["-de"],
+          ["1867"],
+          ["-de"],
+          ["bir"],
+          ["atölye", "atölye"],
+          ["-de"],
+          ["Milwaukee (ABD'de bir şehir)"],
+          ["o (erkek)"],
+          ["ve"],
+          ["iki"],
+          ["arkadaş", "arkadaş"],
+          ["(set about: -e koyuldu)", "koymak"],
+          ["(set about: -e koyuldu)"],
+          ["yapmaya", "yapmak, inşa etmek"],
+          ["bir"],
+          ["makine", "makine"],
+          ["(ilgi zamiri: -en)"],
+          ["(could write: yazabilen)"],
+          ["yazmak", "yazmak"]
+        ],
+        "units": ["-e koyulmak, girişmek", "yazabilen (yapabilme)"]
+      },
+      {
+        "text": "İlk modellerinde, tıpkı bir piyanodaki gibi, alfabetik sırayla dizilmiş iki sıra tuş vardı.",
+        "words": [
+          ["onların"],
+          ["ilk", "ilk"],
+          ["model", "model"],
+          ["vardı, sahipti", "sahip olmak"],
+          ["iki"],
+          ["sıra", "sıra"],
+          ["-in"],
+          ["tuşlar", "tuş"],
+          ["(rather like: biraz … gibi)", "oldukça, biraz"],
+          ["(rather like: biraz … gibi)"],
+          ["bir"],
+          ["piyano", "piyano"],
+          ["(in alphabetical order: alfabetik sırayla)"],
+          ["alfabetik", "alfabetik"],
+          ["sıra", "sıra, düzen"]
+        ],
+        "units": ["biraz … gibi, -e benzer", "alfabetik sırayla"]
+      },
+      {
+        "text": "James Densmore adında bir iş adamı, icadı daha gözüyle bile görmeden ondan bir hisse satın aldı.",
+        "words": [
+          ["bir"],
+          ["iş adamı", "iş adamı"],
+          ["adında", "adlandırmak"],
+          ["James (erkek adı)"],
+          ["Densmore (soyadı)"],
+          ["satın aldı", "satın almak"],
+          ["bir"],
+          ["hisse, pay", "hisse, pay"],
+          ["-de, -den"],
+          ["(belirli tanımlık)"],
+          ["icat, buluş", "icat, buluş"],
+          ["-meden önce"],
+          ["o (erkek)"],
+          ["(had … set: görmüştü)"],
+          ["bile", "bile"],
+          ["(set eyes on: -i görmek)", "koymak"],
+          ["(set eyes on: -i görmek)", "göz"],
+          ["(set eyes on: -i görmek)"],
+          ["onu"]
+        ],
+        "units": ["-de bir hisse, pay", "-mişti (önce -meden önceki eylem)", "-i (ilk kez) görmek"]
+      },
+      {
+        "text": "Sonunda gördüğünde hiç de etkilenmedi: Fikir sağlam, dedi, ama makine hiçbir işe yaramaz.",
+        "words": [
+          ["-diğinde"],
+          ["o (erkek)"],
+          ["sonunda", "sonunda"],
+          ["yaptı (gördü)", "yapmak"],
+          ["o (erkek)"],
+          ["-di"],
+          ["(far from: hiç de … değil)", "uzak"],
+          ["(far from: hiç de … değil)"],
+          ["etkilenmiş", "etkilenmiş"],
+          ["(belirli tanımlık)"],
+          ["fikir", "fikir"],
+          ["-di"],
+          ["sağlam, mantıklı", "sağlam, mantıklı"],
+          ["o (erkek)"],
+          ["dedi", "söylemek, demek"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["makine", "makine"],
+          ["-di"],
+          ["(good for nothing: hiçbir işe yaramaz)", "iyi"],
+          ["(good for nothing: hiçbir işe yaramaz)"],
+          ["(good for nothing: hiçbir işe yaramaz)"]
+        ],
+        "units": ["hiç de … değil, … olmaktan uzak", "hiçbir işe yaramaz"]
+      },
+      {
+        "text": "Yine de vazgeçmedi ve makineyi geliştirmesi için Sholes'u sıkıştırıp durdu.",
+        "words": [
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)", "aynı"],
+          ["o (erkek)"],
+          ["(did not back out: vazgeçmedi)"],
+          ["(did not back out: vazgeçmedi)"],
+          ["(back out: vazgeçmek)", "geri gitmek"],
+          ["(back out: vazgeçmek)"],
+          ["ve"],
+          ["(kept pushing: sıkıştırıp durdu)", "sürdürmek"],
+          ["(kept pushing: sıkıştırıp durdu)", "zorlamak, sıkıştırmak"],
+          ["Sholes (soyadı)"],
+          ["-meye, -mesi için"],
+          ["geliştirmek", "geliştirmek"],
+          ["onu"]
+        ],
+        "units": [
+          "yine de, buna rağmen",
+          "(verdiği sözden, işten) vazgeçmek, caymak",
+          "sıkıştırıp durdu (sürekli yineleme)",
+          "birini -meye zorlamak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Sonraki birkaç yıl boyunca harfler yer değiştirip durdu.",
+        "words": [
+          ["boyunca"],
+          ["(belirli tanımlık)"],
+          ["sonraki", "sonraki"],
+          ["birkaç"],
+          ["yıllar", "yıl"],
+          ["(belirli tanımlık)"],
+          ["harfler", "harf"],
+          ["(kept moving: yer değiştirip durdu)", "sürdürmek"],
+          ["(kept moving: yer değiştirip durdu)", "yer değiştirmek"]
+        ],
+        "units": ["yer değiştirip durdu (sürekli yineleme)"]
+      },
+      {
+        "text": "Öyle görünüyor ki ünlüler daha üstteki bir sıraya alındı; bir ara en üst sırada Q, W, E, nokta, T, Y yazıyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ünlü harfler", "ünlü harf"],
+          ["(it seems: öyle görünüyor ki)"],
+          ["(it seems: öyle görünüyor ki)", "görünmek"],
+          ["(were moved: taşındı)"],
+          ["taşındı", "taşımak"],
+          ["yukarı"],
+          ["-e"],
+          ["bir"],
+          ["daha üstteki", "yüksek"],
+          ["sıra", "sıra"],
+          ["ve"],
+          ["(at one point: bir ara)"],
+          ["(at one point: bir ara)"],
+          ["(at one point: bir ara)", "nokta, an"],
+          ["(belirli tanımlık)"],
+          ["en üst", "en üstteki"],
+          ["sıra", "sıra"],
+          ["(yazı olarak) şöyleydi", "(yazı) şöyle demek"],
+          ["Q (harf)"],
+          ["W (harf)"],
+          ["E (harf)"],
+          ["(full stop: nokta)", "tam"],
+          ["(full stop: nokta)", "durma"],
+          ["T (harf)"],
+          ["Y (harf)"]
+        ],
+        "units": [
+          "öyle görünüyor ki",
+          "taşındı (edilgen)",
+          "bir ara, bir noktada",
+          "nokta (noktalama işareti)"
+        ]
+      },
+      {
+        "text": "1873'te makineyi, silah ve dikiş makinesi üreten E. Remington and Sons firması üstlendi.",
+        "words": [
+          ["-de"],
+          ["1873"],
+          ["(belirli tanımlık)"],
+          ["makine", "makine"],
+          ["(was taken: alındı)"],
+          ["(taken on: üstlenildi)", "almak"],
+          ["(taken on: üstlenildi)"],
+          ["tarafından"],
+          ["E. (şirket adının parçası)"],
+          ["Remington (silah ve daktilo üreticisi)"],
+          ["ve"],
+          ["Sons (şirket adında: Oğulları)"],
+          ["bir"],
+          ["firma", "firma, şirket"],
+          ["(ilgi zamiri: -en)"],
+          ["üretiyordu", "yapmak, üretmek"],
+          ["silahlar", "silah"],
+          ["ve"],
+          ["(sewing machines: dikiş makineleri)", "dikiş"],
+          ["(sewing machines: dikiş makineleri)", "makine"]
+        ],
+        "units": ["alındı (edilgen)", "(işi, projeyi) üstlenmek", "dikiş makinesi"]
+      },
+      {
+        "text": "Remington'ın teknisyenleri noktayla R'nin yerini değiştirdi ve daktilo ertesi yıl satışa çıktı.",
+        "words": [
+          ["Remington'ın (üretici firma)"],
+          ["teknisyenler", "makine ustası, teknisyen"],
+          ["yerini değiştirdi", "değiş tokuş etmek"],
+          ["(belirli tanımlık)"],
+          ["(full stop: nokta)", "tam"],
+          ["(full stop: nokta)", "durma"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["R (harf)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["daktilo", "daktilo"],
+          ["(went on sale: satışa çıktı)", "gitmek"],
+          ["(went on sale: satışa çıktı)"],
+          ["(went on sale: satışa çıktı)", "satış"],
+          ["(belirli tanımlık)"],
+          ["ertesi", "sonraki, ertesi"],
+          ["yıl", "yıl"]
+        ],
+        "units": ["bir şeyi … ile değiş tokuş etmek", "nokta (noktalama işareti)", "satışa çıkmak"]
+      },
+      {
+        "text": "Gözünüzü orta sıra boyunca gezdirirseniz alfabeden geriye kalanı hâlâ seçebilirsiniz: D, F, G, H, J, K, L.",
+        "words": [
+          ["eğer, -se"],
+          ["sen, siz"],
+          ["(run your eye along: göz gezdirirsen)", "gezdirmek"],
+          ["(run your eye along: göz gezdirirsen)"],
+          ["(run your eye along: göz gezdirirsen)", "göz"],
+          ["(run your eye along: göz gezdirirsen)"],
+          ["(belirli tanımlık)"],
+          ["orta", "orta"],
+          ["sıra", "sıra"],
+          ["sen, siz"],
+          ["(can make out: seçebilirsin)"],
+          ["hâlâ", "hâlâ"],
+          ["(make out: seçmek, ayırt etmek)", "yapmak"],
+          ["(make out: seçmek)"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(what is left of: -den geriye kalan)", "bırakmak"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(belirli tanımlık)"],
+          ["alfabe", "alfabe"],
+          ["D (harf)"],
+          ["F (harf)"],
+          ["G (harf)"],
+          ["H (harf)"],
+          ["J (harf)"],
+          ["K (harf)"],
+          ["L (harf)"]
+        ],
+        "units": ["-e göz gezdirmek", "(zorlukla) seçmek, ayırt etmek", "-den geriye kalan"]
+      }
+    ],
+    [
+      {
+        "text": "Peki öteki harfler neden bugünkü yerlerini buldu?",
+        "words": [
+          ["peki, öyleyse"],
+          ["neden"],
+          ["(geçmiş zaman sorusu)"],
+          ["(belirli tanımlık)"],
+          ["diğer"],
+          ["harfler", "harf"],
+          ["(end up: sonunda varmak)", "bitmek"],
+          ["(end up: sonunda gelmek)"],
+          ["-diği yerde"],
+          ["onlar"],
+          ["-dir, bulunuyor"]
+        ],
+        "units": ["sonunda (bir yere, duruma) gelmek"]
+      },
+      {
+        "text": "En bilinen anlatıma göre bunun nedeni mekanikti.",
+        "words": [
+          ["-e göre, -de"],
+          ["(belirli tanımlık)"],
+          ["en bilinen", "bilinen, tanınmış"],
+          ["anlatım, versiyon", "anlatım, versiyon"],
+          ["(belirli tanımlık)"],
+          ["neden, sebep", "neden, sebep"],
+          ["-di"],
+          ["mekanik", "mekanik"]
+        ]
+      },
+      {
+        "text": "Her tuş, yukarı savrulup kâğıda alttan vuran metal bir kola bağlıydı.",
+        "words": [
+          ["her"],
+          ["tuş", "tuş"],
+          ["(was connected: bağlıydı)"],
+          ["bağlıydı", "bağlamak"],
+          ["-e"],
+          ["bir"],
+          ["metal", "metal"],
+          ["kol", "kol"],
+          ["(ilgi zamiri: -en)"],
+          ["savruluyordu", "savrulmak, sallanmak"],
+          ["yukarı"],
+          ["ve"],
+          ["vuruyordu", "vurmak"],
+          ["(belirli tanımlık)"],
+          ["kâğıt", "kâğıt"],
+          ["(from below: alttan)"],
+          ["(from below: alttan)"]
+        ],
+        "units": ["bağlıydı (edilgen, durum)", "-e bağlamak", "alttan, aşağıdan"]
+      },
+      {
+        "text": "Komşu iki kol art arda hızla kullanılırsa birbirine çarpıp sıkışabilirdi.",
+        "words": [
+          ["eğer, -se"],
+          ["iki"],
+          ["komşu, bitişik", "komşu, bitişik"],
+          ["kollar", "kol"],
+          ["(were used: kullanılırsa)"],
+          ["kullanılırsa", "kullanmak"],
+          ["(in quick succession: art arda)"],
+          ["(in quick succession: art arda)", "hızlı"],
+          ["(in quick succession: art arda)", "art arda geliş"],
+          ["onlar"],
+          ["(could run: çarpabilirdi)"],
+          ["(run into: -e çarpmak)", "koşmak"],
+          ["(run into: -e çarpmak)"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"],
+          ["ve"],
+          ["(get stuck: sıkışmak)", "olmak, hâline gelmek"],
+          ["(get stuck: sıkışmak)", "sıkışmış, takılmış"]
+        ],
+        "units": [
+          "kullanılırsa (edilgen, koşul)",
+          "art arda, peş peşe",
+          "-ebilirdi (olasılık)",
+          "-e çarpmak",
+          "birbiri",
+          "sıkışmak, takılıp kalmak"
+        ]
+      },
+      {
+        "text": "Bu nedenle Sholes'un T ve H gibi sık görülen harf çiftlerini birbirinden epey uzakta tuttuğu söylenir.",
+        "words": [
+          ["Sholes (soyadı)"],
+          ["(is said to have kept: tuttuğu söylenir)"],
+          ["bu nedenle", "bu nedenle"],
+          ["(is said to have kept: tuttuğu söylenir)", "söylemek"],
+          ["(is said to have kept: tuttuğu söylenir)"],
+          ["(is said to have kept: tuttuğu söylenir)"],
+          ["(kept apart: ayrı tuttu)", "tutmak"],
+          ["sık görülen", "sık görülen, yaygın"],
+          ["çiftler", "çift"],
+          ["-in"],
+          ["harfler", "harf"],
+          ["(such as: gibi, örneğin)"],
+          ["(such as: gibi, örneğin)"],
+          ["T (harf)"],
+          ["ve"],
+          ["H (harf)"],
+          ["epey", "epey, hayli"],
+          ["ayrı, uzakta", "ayrı, birbirinden uzak"]
+        ],
+        "units": [
+          "tuttuğu söylenir (geçmişe dair söylenti)",
+          "ayrı tutmak, uzak tutmak",
+          "gibi, örneğin"
+        ]
+      },
+      {
+        "text": "Aslına bakılırsa, daha az takılma daha yavaş değil, daha hızlı yazmak anlamına gelirdi.",
+        "words": [
+          ["(if anything: aslına bakılırsa)"],
+          ["(if anything: aslına bakılırsa)"],
+          ["daha az"],
+          ["takılmalar", "takılma, sıkışma"],
+          ["(would have meant: anlamına gelirdi)"],
+          ["(would have meant: anlamına gelirdi)"],
+          ["anlamına gelirdi", "anlamına gelmek"],
+          ["daha hızlı", "hızlı"],
+          ["(daktiloda) yazma", "daktiloda yazma"],
+          ["değil"],
+          ["daha yavaş", "yavaş"]
+        ],
+        "units": ["aslına bakılırsa, tam tersine", "anlamına gelirdi (gerçekleşmemiş geçmiş)"]
+      }
+    ],
+    [
+      {
+        "text": "Kyoto'daki iki araştırmacı, Koichi ve Motoko Yasuoka, bu anlatıma da ikna olmuş değil.",
+        "words": [
+          ["iki"],
+          ["araştırmacı", "araştırmacı"],
+          ["-de"],
+          ["Kyoto (Japonya'da bir şehir)"],
+          ["Koichi (erkek adı)"],
+          ["ve"],
+          ["Motoko (kadın adı)"],
+          ["Yasuoka (soyadı)"],
+          ["-dirler"],
+          ["değil"],
+          ["ikna olmuş", "ikna olmuş, emin"],
+          ["-e, tarafından"],
+          ["bu"],
+          ["anlatım, versiyon", "anlatım, versiyon"],
+          ["de (olumsuzda)", "de, da (olumsuz cümlede)"]
+        ],
+        "units": ["-e ikna olmuş", "-e de … değil"]
+      },
+      {
+        "text": "1870'lerden günümüze kalan makinelerin izini sürüp buldular ve metal kolların birbirinden ne kadar uzakta olduğunu hesapladılar.",
+        "words": [
+          ["onlar"],
+          ["(tracked down: izini sürüp buldu)", "izini sürmek"],
+          ["(track down: izini sürüp buldu)"],
+          ["günümüze kalan", "günümüze kalan"],
+          ["makineler", "makine"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["1870'ler"],
+          ["ve"],
+          ["(worked out: hesapladı)", "çalışmak"],
+          ["(work out: hesapladı)"],
+          ["(how far: ne kadar uzak)"],
+          ["(how far: ne kadar uzak)", "uzak"],
+          ["birbirinden uzak", "ayrı, birbirinden uzak"],
+          ["(belirli tanımlık)"],
+          ["metal", "metal"],
+          ["kollar", "kol"],
+          ["(had been: idi, bulunuyordu)"],
+          ["(had been: idi, bulunuyordu)", "olmak, bulunmak"]
+        ],
+        "units": [
+          "izini sürüp bulmak",
+          "hesaplamak, çözmek",
+          "birbirinden ne kadar uzak",
+          "bulunmuştu (daha önceki durum)"
+        ]
+      },
+      {
+        "text": "T ile H gerçekten de karşı taraflardaydı; ama sık görülen bir başka çift olan E ile R neredeyse yan yanaydı.",
+        "words": [
+          ["T (harf)"],
+          ["ve"],
+          ["H (harf)"],
+          ["-di"],
+          ["gerçekten de", "gerçekten de"],
+          ["(on opposite sides: karşı taraflarda)"],
+          ["karşı", "karşı, karşıt"],
+          ["taraflar", "taraf, yan"],
+          ["ama"],
+          ["E (harf)"],
+          ["ve"],
+          ["R (harf)"],
+          ["başka bir"],
+          ["sık görülen", "sık görülen, yaygın"],
+          ["çift", "çift"],
+          ["-di"],
+          ["neredeyse", "neredeyse"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"]
+        ],
+        "units": ["karşı taraflarda", "yan yana"]
+      },
+      {
+        "text": "Üstelik onları oraya koyan da bizzat Remington'ın kendi teknisyenleriydi.",
+        "words": [
+          ["(what is more: üstelik)"],
+          ["(what is more: üstelik)"],
+          ["(what is more: üstelik)"],
+          ["o"],
+          ["-di"],
+          ["Remington'ın (üretici firma)"],
+          ["kendi", "kendi"],
+          ["teknisyenler", "makine ustası, teknisyen"],
+          ["(ilgi zamiri: -en)"],
+          ["(had put: koymuştu)"],
+          ["koymuştu", "koymak"],
+          ["onları"],
+          ["orada", "orada"]
+        ],
+        "units": ["üstelik, dahası", "-en, … idi (vurgulama)", "koymuştu (daha önce olmuş)"]
+      }
+    ],
+    [
+      {
+        "text": "Yasuoka'ların açıklaması müşterilerden başlıyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Yasuoka'ların (soyadı)"],
+          ["açıklama", "açıklama"],
+          ["başlıyor", "başlamak"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["müşteriler", "müşteri"]
+        ],
+        "units": ["ile başlamak, -den başlamak"]
+      },
+      {
+        "text": "İlk daktilo Chicago'daki bir telgraf okuluna satıldı; ilk kullanıcıların birçoğu da gelen Mors alfabesiyle yazılmış mesajları anında yazıya geçirmek zorunda olan operatörlerdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk"],
+          ["daktilo", "daktilo"],
+          ["(was sold: satıldı)"],
+          ["satıldı", "satmak"],
+          ["-e"],
+          ["bir"],
+          ["telgraf", "telgraf"],
+          ["okul", "okul"],
+          ["-de"],
+          ["Chicago (ABD'de bir şehir)"],
+          ["ve"],
+          ["pek çok"],
+          ["ilk", "ilk, erken döneme ait"],
+          ["kullanıcılar", "kullanıcı"],
+          ["-di"],
+          ["operatörler", "operatör"],
+          ["(ilgi zamiri: -en)"],
+          ["(had to write: yazmak zorundaydı)", "-mek zorunda olmak"],
+          ["(had to write: yazmak zorundaydı)"],
+          ["(write down: yazıya geçirmek)", "yazmak"],
+          ["(write down: yazıya geçirmek)"],
+          ["mesajlar", "mesaj"],
+          ["ile, -de"],
+          ["(Morse code: Mors alfabesi)"],
+          ["(Morse code: Mors alfabesi)", "kod, şifre"],
+          ["-dikçe, -ince"],
+          ["onlar (mesajlar)"],
+          ["(came in: geldi)", "gelmek"],
+          ["(came in: geldi)"]
+        ],
+        "units": [
+          "satıldı (edilgen)",
+          "yazmak zorundaydı (zorunluluk)",
+          "yazıya geçirmek, not etmek",
+          "Mors alfabesi",
+          "(mesaj, haber) gelmek, ulaşmak"
+        ]
+      },
+      {
+        "text": "Bu operatörler, kendilerini yavaşlatmak için tasarlanmış bir klavyeye herhâlde katlanmazdı.",
+        "words": [
+          ["onlar"],
+          ["(would have put up with: katlanırdı)"],
+          ["herhâlde … -mez, pek … değil", "neredeyse hiç, pek … değil"],
+          ["(would have put up with: katlanırdı)"],
+          ["(put up with: katlanmak)", "koymak"],
+          ["(put up with: katlanmak)"],
+          ["(put up with: katlanmak)"],
+          ["bir"],
+          ["klavye", "klavye"],
+          ["(ilgi zamiri: -en)"],
+          ["(was designed: tasarlanmıştı)"],
+          ["tasarlanmış", "tasarlamak"],
+          ["(mastar eki: -mek)"],
+          ["(hold … back: engellemek)", "tutmak"],
+          ["onları"],
+          ["(hold … back: engellemek)"]
+        ],
+        "units": [
+          "-erdi (gerçekleşmemiş geçmiş)",
+          "-e katlanmak, tahammül etmek",
+          "tasarlanmıştı (edilgen)",
+          "engellemek, geride tutmak"
+        ]
+      },
+      {
+        "text": "Araştırmacılara göre ortada hiçbir zaman bir ana plan yoktu: Mucitler, operatörler ve üreticilerin hepsi farklı şeyler istedikçe sıralama yavaş yavaş oluştu.",
+        "words": [
+          ["(in the researchers' view: araştırmacılara göre)"],
+          ["(belirli tanımlık)"],
+          ["araştırmacıların", "araştırmacı"],
+          ["görüş", "görüş, düşünce"],
+          ["(there was never: hiç yoktu)"],
+          ["(there was never: hiç yoktu)"],
+          ["hiç", "asla, hiç"],
+          ["bir"],
+          ["(master plan: ana plan)", "ana, asıl"],
+          ["(master plan: ana plan)", "plan"],
+          ["(belirli tanımlık)"],
+          ["sıralama", "sıra, düzen"],
+          ["(came about: oluştu)", "gelmek"],
+          ["(come about: oluştu)"],
+          ["(bit by bit: yavaş yavaş)", "parça"],
+          ["(bit by bit: yavaş yavaş)"],
+          ["(bit by bit: yavaş yavaş)", "parça"],
+          ["-dikçe"],
+          ["mucitler", "mucit"],
+          ["operatörler", "operatör"],
+          ["ve"],
+          ["üreticiler", "üretici"],
+          ["hepsi"],
+          ["(asked for: istedi)", "istemek"],
+          ["(ask for: istedi)"],
+          ["farklı", "farklı"],
+          ["şeyler", "şey"]
+        ],
+        "units": [
+          "birinin görüşüne göre",
+          "ana plan, büyük plan",
+          "meydana gelmek, oluşmak",
+          "yavaş yavaş, azar azar",
+          "istemek, talep etmek"
+        ]
+      },
+      {
+        "text": "Bunun bir kısmı da tahminden ibaret; başka yazarlar ise takılmanın bunda payı olduğuna inanıyor.",
+        "words": [
+          ["bir kısmı"],
+          ["-in, -den"],
+          ["bunun"],
+          ["-dir"],
+          ["tahmin", "tahmin yürütme"],
+          ["de, da", "de, da"],
+          ["ve, ise"],
+          ["diğer"],
+          ["yazarlar", "yazar"],
+          ["inanıyor", "inanmak"],
+          ["(-diği, bağlaç)"],
+          ["takılma", "takılma, sıkışma"],
+          ["(played a part: payı oldu)", "oynamak"],
+          ["(played a part: payı oldu)"],
+          ["(played a part: payı oldu)", "rol, pay"]
+        ],
+        "units": ["payı olmak, rol oynamak"]
+      }
+    ],
+    [
+      {
+        "text": "Nasıl ortaya çıkmış olursa olsun, QWERTY tuttu.",
+        "words": [
+          ["nasıl … olursa olsun"],
+          ["o"],
+          ["(came about: ortaya çıktı)", "gelmek"],
+          ["(come about: ortaya çıktı)"],
+          ["QWERTY (klavye düzeni)"],
+          ["(caught on: tuttu)", "yakalamak"],
+          ["(catch on: tuttu, yaygınlaştı)"]
+        ],
+        "units": ["ortaya çıkmak, meydana gelmek", "tutmak, yaygınlaşmak"]
+      },
+      {
+        "text": "Remington 1878'de hem büyük hem küçük harf yazabilen daha iyi bir model çıkardı; yüzyılın sonuna gelindiğinde de önde gelen üreticiler aynı düzende karar kılmıştı.",
+        "words": [
+          ["-de"],
+          ["1878"],
+          ["Remington (silah ve daktilo üreticisi)"],
+          ["(brought out: piyasaya çıkardı)", "getirmek"],
+          ["(bring out: piyasaya çıkardı)"],
+          ["bir"],
+          ["daha iyi", "iyi"],
+          ["model", "model"],
+          ["(ilgi zamiri: -en)"],
+          ["(could type: yazabilen)"],
+          ["(daktiloda) yazmak", "daktiloda yazmak"],
+          ["(both … and: hem … hem)"],
+          ["(capital letters: büyük harfler)", "büyük (harf)"],
+          ["(both … and: hem … hem)"],
+          ["küçük (harf)", "küçük"],
+          ["harfler", "harf"],
+          ["ve"],
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(belirli tanımlık)"],
+          ["(by the end of: sonuna gelindiğinde)", "son"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["yüzyıl", "yüzyıl"],
+          ["(belirli tanımlık)"],
+          ["önde gelen", "önde gelen"],
+          ["üreticiler", "üretici"],
+          ["(had … settled: karar kılmıştı)"],
+          ["(settled on: karar kıldı)", "karar vermek"],
+          ["(settle on: -de karar kıldı)"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["tuş düzeni", "düzen, yerleşim"]
+        ],
+        "units": [
+          "piyasaya çıkarmak",
+          "yazabilen (yapabilme)",
+          "hem … hem (de)",
+          "büyük harf",
+          "-in sonuna gelindiğinde, sonuna kadar",
+          "karar kılmıştı (o zamana kadar olmuş)",
+          "-de karar kılmak"
+        ]
+      },
+      {
+        "text": "Oysa Sholes'un kendisi memnun değildi: Ölümünden bir yıl önce, 1889'da, farklı bir klavye için patent başvurusunda bulundu.",
+        "words": [
+          ["oysa, yine de"],
+          ["Sholes (soyadı)"],
+          ["kendisi (erkek)"],
+          ["-di"],
+          ["değil"],
+          ["memnun", "memnun, tatmin olmuş"],
+          ["-de"],
+          ["1889"],
+          ["(belirli tanımlık)"],
+          ["yıl", "yıl"],
+          ["-den önce"],
+          ["o (erkek)"],
+          ["öldü", "ölmek"],
+          ["o (erkek)"],
+          ["(applied for: başvurdu)", "başvurmak"],
+          ["(apply for: başvurdu)"],
+          ["bir"],
+          ["patent", "patent"],
+          ["için, üzerine"],
+          ["bir"],
+          ["farklı", "farklı"],
+          ["klavye", "klavye"]
+        ],
+        "units": ["-e başvurmak", "… için patent"]
+      }
+    ],
+    [
+      {
+        "text": "En ciddi rakip 1930'larda ortaya çıktı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["ciddi", "ciddi"],
+          ["rakip", "rakip, meydan okuyan"],
+          ["(turned up: ortaya çıktı)", "dönmek"],
+          ["(turn up: ortaya çıktı)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["1930'lar"]
+        ],
+        "units": ["ortaya çıkmak, çıkagelmek"]
+      },
+      {
+        "text": "Seattle'da eğitim profesörü olan August Dvorak, her harfin ne sıklıkta kullanıldığını ve elin nasıl hareket ettiğini yakından incelemişti.",
+        "words": [
+          ["August (erkek adı)"],
+          ["Dvorak (soyadı)"],
+          ["bir"],
+          ["profesör", "profesör"],
+          ["-in"],
+          ["eğitim", "eğitim"],
+          ["-de"],
+          ["Seattle (ABD'de bir şehir)"],
+          ["(had looked: incelemişti)"],
+          ["(looked closely at: yakından incelemişti)", "bakmak"],
+          ["yakından", "yakından, dikkatle"],
+          ["(looked closely at: yakından incelemişti)"],
+          ["(how often: ne sıklıkta)"],
+          ["(how often: ne sıklıkta)", "sık sık"],
+          ["her"],
+          ["harf", "harf"],
+          ["(is used: kullanılıyor)"],
+          ["kullanılıyor", "kullanmak"],
+          ["ve"],
+          ["nasıl"],
+          ["(belirli tanımlık)"],
+          ["el", "el"],
+          ["hareket ediyor", "hareket etmek"]
+        ],
+        "units": [
+          "incelemişti (daha önce olmuş)",
+          "incelemek, -e bakmak",
+          "ne sıklıkta",
+          "kullanılıyor (edilgen)"
+        ]
+      },
+      {
+        "text": "Ünlüleri ve en sık kullanılan ünsüzleri parmakların durduğu orta sıraya yerleştiren bir düzen tasarladı; bunun daha hızlı, daha az yorucu ve öğrenmesi daha kolay olduğunu ileri sürdü.",
+        "words": [
+          ["o (erkek)"],
+          ["tasarladı", "tasarlamak"],
+          ["bir"],
+          ["tuş düzeni", "düzen, yerleşim"],
+          ["-li, … olan"],
+          ["(belirli tanımlık)"],
+          ["ünlü harfler", "ünlü harf"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["sık kullanılan", "sık görülen, yaygın"],
+          ["ünsüz harfler", "ünsüz harf"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["orta", "orta"],
+          ["sıra", "sıra"],
+          ["-diği (yer)"],
+          ["(belirli tanımlık)"],
+          ["parmaklar", "parmak"],
+          ["duruyor, dinleniyor", "durmak, dinlenmek"],
+          ["ve"],
+          ["ileri sürdü", "iddia etmek, ileri sürmek"],
+          ["(-diği, bağlaç)"],
+          ["onun, o"],
+          ["-di"],
+          ["daha hızlı", "hızlı"],
+          ["daha az"],
+          ["yorucu", "yorucu"],
+          ["ve"],
+          ["daha kolay", "kolay"],
+          ["(mastar eki: -mek)"],
+          ["öğrenmek", "öğrenmek"]
+        ],
+        "units": ["öğrenmesi daha kolay (sıfat + mastar)"]
+      },
+      {
+        "text": "İkinci Dünya Savaşı sırasında donanmanın yaptığı bir araştırma onu destekler gibi göründü: Söylendiğine göre daktilografları yeniden eğitmenin maliyeti on gün içinde çıkıyordu.",
+        "words": [
+          ["sırasında"],
+          ["(belirli tanımlık)"],
+          ["(Second World War: İkinci Dünya Savaşı)", "ikinci"],
+          ["(Second World War: İkinci Dünya Savaşı)", "dünya"],
+          ["(Second World War: İkinci Dünya Savaşı)", "savaş"],
+          ["bir"],
+          ["donanma", "donanma, deniz kuvvetleri"],
+          ["araştırma", "araştırma"],
+          ["görünüyordu", "görünmek, gibi olmak"],
+          ["(mastar eki: -mek)"],
+          ["(back … up: desteklemek)", "desteklemek"],
+          ["onu (erkek)"],
+          ["(back up: desteklemek)"],
+          ["(belirli tanımlık)"],
+          ["maliyet", "maliyet"],
+          ["-in"],
+          ["yeniden eğitme", "yeniden eğitmek"],
+          ["daktilograflar", "daktilograf"],
+          ["o (araştırma)"],
+          ["diyordu", "söylemek, demek"],
+          ["(was made: telafi edildi)"],
+          ["(made up for: telafi edildi)", "yapmak"],
+          ["(make up for: telafi edildi)"],
+          ["(make up for: telafi edildi)"],
+          ["içinde (süre)"],
+          ["on"],
+          ["gün", "gün"]
+        ],
+        "units": [
+          "İkinci Dünya Savaşı",
+          "destekler gibi göründü (görünüş)",
+          "desteklemek, doğrulamak",
+          "-ildi (edilgen)",
+          "telafi etmek, karşılamak"
+        ]
+      },
+      {
+        "text": "Ama işin bir pürüzü vardı: Sonraki araştırmacılara göre araştırmayı, patentin de sahibi olan Dvorak'ın kendisi yürütmüştü.",
+        "words": [
+          ["(there was: vardı)"],
+          ["(there was: vardı)"],
+          ["bir"],
+          ["pürüz, gizli sorun", "gizli sorun, tuzak"],
+          ["(according to: -e göre)"],
+          ["(according to: -e göre)"],
+          ["sonraki", "sonraki"],
+          ["araştırmacılar", "araştırmacı"],
+          ["(belirli tanımlık)"],
+          ["araştırma", "araştırma"],
+          ["(had been run: yürütülmüştü)"],
+          ["(had been run: yürütülmüştü)"],
+          ["yürütülmüştü", "yürütmek, yönetmek"],
+          ["tarafından"],
+          ["Dvorak (soyadı)"],
+          ["kendisi (erkek)"],
+          ["(ilgi zamiri: -en)"],
+          ["elinde tutuyordu", "elinde tutmak, sahip olmak"],
+          ["(belirli tanımlık)"],
+          ["patent", "patent"]
+        ],
+        "units": ["vardı", "-e göre", "yürütülmüştü (daha önce, edilgen)", "patent sahibi olmak"]
+      }
+    ],
+    [
+      {
+        "text": "1950'lerin ortasında bir Amerikan devlet kurumu onun iddialarını sınadı.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["1950'lerin ortası"],
+          ["bir"],
+          ["Amerikan", "Amerikan"],
+          ["(government agency: devlet kurumu)", "hükûmet, devlet"],
+          ["(government agency: devlet kurumu)", "kurum, ajans"],
+          ["(put … to the test: sınadı)", "koymak"],
+          ["onun (erkek)"],
+          ["iddialar", "iddia"],
+          ["(put … to the test: sınadı)"],
+          ["(put … to the test: sınadı)"],
+          ["(put … to the test: sınadı)", "sınama, deney"]
+        ],
+        "units": ["devlet kurumu", "sınamak, denemek"]
+      },
+      {
+        "text": "On daktilograf Dvorak'a geçti; yalnızca eski hızlarına dönmeleri bile günde dört saatten 25 günü aşkın zaman aldı.",
+        "words": [
+          ["on"],
+          ["daktilograflar", "daktilograf"],
+          ["geçti", "geçmek, değiştirmek"],
+          ["-e"],
+          ["Dvorak (klavye düzeni)"],
+          ["ve"],
+          ["(it took them: -meleri … sürdü)"],
+          ["(it took them: -meleri … sürdü)", "(zaman) almak, sürmek"],
+          ["(it took them: -meleri … sürdü)"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["25"],
+          ["gün", "gün"],
+          ["-den (günde dört saatten)"],
+          ["dört"],
+          ["saat", "saat"],
+          ["-de bir, günde"],
+          ["gün", "gün"],
+          ["sadece, yalnızca", "sadece"],
+          ["-mek için"],
+          ["(get back to: -e dönmek)", "ulaşmak"],
+          ["(get back to: -e dönmek)"],
+          ["(get back to: -e dönmek)"],
+          ["onların"],
+          ["eski", "eski"],
+          ["hız", "hız"]
+        ],
+        "units": [
+          "-e geçmek",
+          "-meleri … sürdü (gereken süre)",
+          "-den fazla",
+          "-e (eski hâline) dönmek"
+        ]
+      },
+      {
+        "text": "O andan sonra, QWERTY kullanmayı sürdürmüş benzer bir gruptan daha yavaş ilerlediler.",
+        "words": [
+          ["(from then on: o andan sonra)"],
+          ["(from then on: o andan sonra)", "o zaman"],
+          ["(from then on: o andan sonra)"],
+          ["onlar"],
+          ["ilerledi, gelişti", "gelişmek, ilerlemek"],
+          ["daha"],
+          ["yavaş", "yavaşça"],
+          ["-den (karşılaştırma)"],
+          ["bir"],
+          ["benzer", "benzer"],
+          ["grup", "grup"],
+          ["(ilgi zamiri: -en)"],
+          ["(had gone: sürdürmüştü)"],
+          ["(gone on: sürdürmüş)", "gitmek"],
+          ["(gone on: sürdürmüş)"],
+          ["kullanmayı", "kullanmak"],
+          ["QWERTY (klavye düzeni)"]
+        ],
+        "units": [
+          "o andan sonra, ondan sonra",
+          "-den daha yavaş (karşılaştırma)",
+          "sürdürmüştü (daha önce)",
+          "-meyi sürdürmek, devam etmek"
+        ]
+      },
+      {
+        "text": "Bu araştırmayı eleştirenler de oldu; ama 1990'da iki iktisatçı kanıtları gözden geçirdi ve Dvorak'ın üstünlüğünün en iyi ihtimalle küçük olduğu sonucuna vardı.",
+        "words": [
+          ["bu"],
+          ["araştırma", "araştırma"],
+          ["(has had: oldu)"],
+          ["oldu", "sahip olmak"],
+          ["onun (nesne için)"],
+          ["eleştirenler", "eleştiren kimse"],
+          ["(as well: de, da)"],
+          ["(as well: de, da)", "iyi"],
+          ["ama"],
+          ["-de"],
+          ["1990"],
+          ["iki"],
+          ["iktisatçı", "iktisatçı"],
+          ["(went through: gözden geçirdi)", "gitmek"],
+          ["(go through: gözden geçirdi)"],
+          ["(belirli tanımlık)"],
+          ["kanıtlar", "kanıt"],
+          ["ve"],
+          ["sonucuna vardı", "sonucuna varmak"],
+          ["(-diği, bağlaç)"],
+          ["Dvorak'ın (klavye düzeni)"],
+          ["üstünlük, avantaj", "üstünlük, avantaj"],
+          ["-di"],
+          ["küçük", "küçük"],
+          ["(at best: en iyi ihtimalle)"],
+          ["(at best: en iyi ihtimalle)", "en iyisi"]
+        ],
+        "units": [
+          "oldu (bugüne kadar)",
+          "de, da, ayrıca",
+          "gözden geçirmek, incelemek",
+          "en iyi ihtimalle, olsa olsa"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Peki daha iyi olan klavye, tesadüfen ilk çıkan klavyeye yenik mi düştü?",
+        "words": [
+          ["peki, öyleyse"],
+          ["(geçmiş zaman sorusu)"],
+          ["(belirli tanımlık)"],
+          ["daha iyi", "iyi"],
+          ["klavye", "klavye"],
+          ["(lose out to: -e yenik düşmek)", "kaybetmek"],
+          ["(lose out to: -e yenik düşmek)"],
+          ["(lose out to: -e yenik düşmek)"],
+          ["(belirli tanımlık)"],
+          ["(the one that: … olan)"],
+          ["(ilgi zamiri: -en)"],
+          ["(happened to come: tesadüfen geldi)", "tesadüfen -mek"],
+          ["(happened to come: tesadüfen geldi)"],
+          ["(come first: ilk gelmek)", "gelmek"],
+          ["(come first: ilk gelmek)", "ilk önce"]
+        ],
+        "units": [
+          "-e yenik düşmek, karşısında kaybetmek",
+          "tesadüfen geldi (rastlantı)",
+          "ilk gelmek, önce gelmek"
+        ]
+      },
+      {
+        "text": "Hikâye çoğu zaman böyle anlatılır, ama gerçek daha az çarpıcı görünüyor.",
+        "words": [
+          ["bu, şu"],
+          ["-dir"],
+          ["(that is how: işte böyle)"],
+          ["(belirli tanımlık)"],
+          ["hikâye", "hikâye"],
+          ["(is told: anlatılır)"],
+          ["çoğu zaman", "sık sık"],
+          ["anlatılıyor", "anlatmak"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["gerçek", "gerçek"],
+          ["görünüyor", "görünmek"],
+          ["daha az"],
+          ["çarpıcı", "çarpıcı, dramatik"]
+        ],
+        "units": ["işte böyle, bu şekilde", "anlatılır (edilgen)"]
+      },
+      {
+        "text": "Yeni düzene geçmek haftalarca sıkı çalışmak demekti ve bunun karşılığını vereceğinden kimse emin olamazdı.",
+        "words": [
+          ["(changing over: geçmek)", "değiştirmek"],
+          ["(changing over: geçmek)"],
+          ["demekti", "anlamına gelmek"],
+          ["haftalar", "hafta"],
+          ["-in"],
+          ["(hard work: sıkı çalışma)", "zor, sıkı"],
+          ["(hard work: sıkı çalışma)", "çalışma, iş"],
+          ["ve"],
+          ["hiç kimse"],
+          ["(could be: olabilirdi)"],
+          ["(could be: olabilirdi)"],
+          ["emin", "emin"],
+          ["(-diği, bağlaç)"],
+          ["o"],
+          ["-erdi"],
+          ["(pay off: karşılığını vermek)", "ödemek"],
+          ["(pay off: karşılığını vermek)"]
+        ],
+        "units": [
+          "(yeni sisteme) geçmek",
+          "sıkı çalışma, çok emek",
+          "olabilirdi (olasılık)",
+          "karşılığını vermek, değmek"
+        ]
+      },
+      {
+        "text": "Bugün belli başlı bütün işletim sistemleri Dvorak düzeniyle birlikte geliyor; yine de pek az insan bu değişikliği yapıyor.",
+        "words": [
+          ["bugün", "bugün"],
+          ["her, bütün"],
+          ["belli başlı, büyük", "başlıca, büyük"],
+          ["(operating system: işletim sistemi)", "işletim, çalıştırma"],
+          ["(operating system: işletim sistemi)", "sistem"],
+          ["(comes with: ile birlikte geliyor)", "gelmek"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["Dvorak (klavye düzeni)"],
+          ["tuş düzeni", "düzen, yerleşim"],
+          ["(built in: yerleşik olarak)", "yapmak, inşa etmek"],
+          ["(built in: yerleşik olarak)"],
+          ["(and yet: yine de)"],
+          ["(and yet: yine de)"],
+          ["pek az"],
+          ["insanlar", "insan"],
+          ["hiç", "hiç, herhangi bir zaman"],
+          ["(make the switch: geçiş yapmak)", "yapmak"],
+          ["(make the switch: geçiş yapmak)"],
+          ["(make the switch: geçiş yapmak)", "geçiş, değişiklik"]
+        ],
+        "units": [
+          "işletim sistemi",
+          "içinde yerleşik olarak gelmek",
+          "yine de, ama gene de",
+          "geçiş yapmak, değiştirmek"
+        ]
+      },
+      {
+        "text": "Metal kollar çoktan tarihe karıştı, ama harfler az çok oldukları yerde kaldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["metal", "metal"],
+          ["kollar", "kol"],
+          ["(are long gone: çoktan yok oldu)"],
+          ["(long gone: çoktan gitmiş)", "uzun zamandır"],
+          ["(long gone: çoktan gitmiş)", "gitmiş, yok olmuş"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["harfler", "harf"],
+          ["(have stayed: kaldı)"],
+          ["kaldı", "kalmak"],
+          ["(more or less: az çok)"],
+          ["(more or less: az çok)"],
+          ["(more or less: az çok)"],
+          ["-diği yerde"],
+          ["onlar"],
+          ["-di, idi"]
+        ],
+        "units": [
+          "çoktan yok olmuş, tarihe karışmış",
+          "kaldı (bugüne kadar süren)",
+          "az çok, aşağı yukarı"
+        ]
+      },
+      {
+        "text": "Onları orada kimin istediğini, neden istediğini belki de hiçbir zaman kesin olarak bilemeyeceğiz.",
+        "words": [
+          ["biz"],
+          ["-ebilir (olasılık)"],
+          ["hiçbir zaman", "asla, hiç"],
+          ["bilmek", "bilmek"],
+          ["(for certain: kesin olarak)"],
+          ["(for certain: kesin olarak)", "kesin"],
+          ["kim"],
+          ["istedi", "istemek"],
+          ["onları"],
+          ["orada", "orada"],
+          ["ya da"],
+          ["neden"]
+        ],
+        "units": ["belki hiç bilmeyeceğiz (olasılık)", "kesin olarak"]
+      },
+      {
+        "text": "Tek söyleyebileceğimiz, artık parmaklarımızın onlarsız ne yapacağını bilemeyeceğidir.",
+        "words": [
+          ["tek, bütün"],
+          ["(all we can say: tek söyleyebileceğimiz)"],
+          ["(all we can say: tek söyleyebileceğimiz)"],
+          ["(all we can say: tek söyleyebileceğimiz)", "söylemek"],
+          ["-dir"],
+          ["(-diği, bağlaç)"],
+          ["(by now: artık, şimdiye kadar)"],
+          ["(by now: artık, şimdiye kadar)", "şimdi"],
+          ["bizim"],
+          ["parmaklar", "parmak"],
+          ["(would be: olurdu)"],
+          ["(would be: olurdu)"],
+          ["(lost without: -siz çaresiz)", "şaşkın, çaresiz"],
+          ["(lost without: -siz çaresiz)"],
+          ["onlar"]
+        ],
+        "units": [
+          "tek söyleyebileceğimiz … -dir",
+          "artık, bu zamana kadar",
+          "olurdu (varsayım)",
+          "-siz ne yapacağını bilemez, çaresiz"
+        ]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      {
+        "text": "Baş ağrımın havayla hiçbir ilgisi yok.",
+        "words": [
+          ["benim"],
+          ["baş ağrısı", "baş ağrısı"],
+          ["(have nothing to do with: ile ilgisi yok)", "sahip olmak"],
+          ["(have nothing to do with: ile ilgisi yok)"],
+          ["(have nothing to do with: ile ilgisi yok)"],
+          ["(have nothing to do with: ile ilgisi yok)", "yapmak"],
+          ["(have nothing to do with: ile ilgisi yok)"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava"]
+        ],
+        "units": ["ile hiçbir ilgisi olmamak"]
+      },
+      {
+        "text": "Bu kararın parayla hiçbir ilgisi yoktu.",
+        "words": [
+          ["bu"],
+          ["karar", "karar"],
+          ["(have nothing to do with: ile ilgisi yoktu)", "sahip olmak"],
+          ["(have nothing to do with: ile ilgisi yoktu)"],
+          ["(have nothing to do with: ile ilgisi yoktu)"],
+          ["(have nothing to do with: ile ilgisi yoktu)", "yapmak"],
+          ["(have nothing to do with: ile ilgisi yoktu)"],
+          ["para", "para"]
+        ],
+        "units": ["ile hiçbir ilgisi olmamak"]
+      }
+    ],
+    [
+      {
+        "text": "Dükkân için daha iyi bir isim bulmamız gerekiyor.",
+        "words": [
+          ["biz"],
+          ["ihtiyacı olmak, gerekmek", "ihtiyacı olmak"],
+          ["(mastar eki: -mek)"],
+          ["(come up with: bulmak)", "gelmek"],
+          ["(come up with: bulmak)"],
+          ["(come up with: bulmak)"],
+          ["bir"],
+          ["daha iyi", "iyi"],
+          ["ad, isim", "ad, isim"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["dükkân", "dükkân"]
+        ],
+        "units": ["(cevap, fikir) bulmak, ortaya atmak"]
+      },
+      {
+        "text": "Su tasarrufu yapmak için zekice bir yol buldu.",
+        "words": [
+          ["o (kadın)"],
+          ["(come up with: buldu)", "gelmek"],
+          ["(come up with: buldu)"],
+          ["(come up with: buldu)"],
+          ["bir"],
+          ["zekice", "zekice, zeki"],
+          ["yol", "yol, yöntem"],
+          ["-mek için"],
+          ["tasarruf etmek", "tasarruf etmek, biriktirmek"],
+          ["su", "su"]
+        ],
+        "units": ["(cevap, fikir) bulmak, ortaya atmak"]
+      }
+    ],
+    [
+      {
+        "text": "Hemşire iki hastanın dosyalarını karıştırdı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["hemşire", "hemşire"],
+          ["(mix up: karıştırdı)", "karıştırmak"],
+          ["(mix up: karıştırdı)"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["hastaların", "hasta"],
+          ["dosyalar", "dosya"]
+        ],
+        "units": ["karıştırmak, birbirine karıştırmak"]
+      },
+      {
+        "text": "Biri raporumun sayfalarını karıştırmış.",
+        "words": [
+          ["biri"],
+          ["(has mixed: karıştırmış)"],
+          ["(mix up: karıştırmış)", "karıştırmak"],
+          ["(mix up: karıştırmış)"],
+          ["(belirli tanımlık)"],
+          ["sayfalar", "sayfa"],
+          ["-in"],
+          ["benim"],
+          ["rapor", "rapor"]
+        ],
+        "units": ["karıştırmak, birbirine karıştırmak", "karıştırmış (sonucu şimdi görülen)"]
+      }
+    ],
+    [
+      {
+        "text": "Camı bilerek kırdığından eminim.",
+        "words": [
+          ["ben …-im (I am)"],
+          ["emin", "emin"],
+          ["o (erkek)"],
+          ["kırdı", "kırmak"],
+          ["(belirli tanımlık)"],
+          ["cam, pencere", "cam, pencere"],
+          ["(on purpose: bilerek)"],
+          ["(on purpose: bilerek)", "amaç"]
+        ],
+        "units": ["bilerek, kasten"]
+      },
+      {
+        "text": "Kapıyı bilerek mi açık bıraktın?",
+        "words": [
+          ["(geçmiş zaman sorusu)"],
+          ["sen, siz"],
+          ["bıraktın", "bırakmak"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["açık", "açık"],
+          ["(on purpose: bilerek)"],
+          ["(on purpose: bilerek)", "amaç"]
+        ],
+        "units": ["bilerek, kasten"]
+      }
+    ],
+    [
+      {
+        "text": "Ağır çantalar eve dönerken bizi yavaşlattı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ağır", "ağır"],
+          ["çantalar", "çanta"],
+          ["(slow down: yavaşlattı)", "yavaşlatmak"],
+          ["bizi, bize"],
+          ["(slow down: yavaşlattı)"],
+          ["(on the way home: eve dönerken)"],
+          ["(on the way home: eve dönerken)"],
+          ["(on the way home: eve dönerken)", "yol, yöntem"],
+          ["(on the way home: eve dönerken)", "eve"]
+        ],
+        "units": ["yavaşlatmak", "eve dönerken, eve giderken"]
+      },
+      {
+        "text": "Çok fazla açık program bilgisayarını yavaşlatabilir.",
+        "words": [
+          ["(too many: çok fazla)", "fazla, aşırı"],
+          ["(too many: çok fazla)"],
+          ["açık", "açık"],
+          ["programlar", "program"],
+          ["(can slow: yavaşlatabilir)"],
+          ["(slow down: yavaşlatmak)", "yavaşlatmak"],
+          ["(slow down: yavaşlatmak)"],
+          ["senin, sizin"],
+          ["bilgisayar", "bilgisayar"]
+        ],
+        "units": ["yavaşlatmak", "yavaşlatabilir (olasılık)", "çok fazla"]
+      }
+    ],
+    [
+      {
+        "text": "Bu kesinlikle şimdiye kadar içtiğim en iyi çorba.",
+        "words": [
+          ["bu"],
+          ["-dir"],
+          ["kesinlikle", "kesinlikle"],
+          ["(belirli tanımlık)"],
+          ["en iyi", "iyi"],
+          ["çorba", "çorba"],
+          ["ben"],
+          ["(have eaten: yedim)"],
+          ["şimdiye kadar", "şimdiye kadar"],
+          ["yedim, içtim", "yemek"]
+        ],
+        "units": ["yedim, içtim (bugüne kadar)"]
+      },
+      {
+        "text": "Yanına bir palto al, çünkü bu gece hava kesinlikle soğuk olacak.",
+        "words": [
+          ["al", "almak"],
+          ["bir"],
+          ["palto", "palto"],
+          ["çünkü"],
+          ["(hava)"],
+          ["(will … be: olacak)"],
+          ["kesinlikle", "kesinlikle"],
+          ["(will … be: olacak)"],
+          ["soğuk", "soğuk"],
+          ["bu gece", "bu gece"]
+        ],
+        "units": ["olacak (gelecek tahmini)"]
+      }
+    ],
+    [
+      {
+        "text": "Dedem bütün mektuplarını eski bir daktiloda yazardı.",
+        "words": [
+          ["benim"],
+          ["dede", "dede, büyükbaba"],
+          ["yazdı", "yazmak"],
+          ["bütün"],
+          ["onun (erkek)"],
+          ["mektuplar", "mektup"],
+          ["-de, ile"],
+          ["bir"],
+          ["eski", "eski"],
+          ["daktilo", "daktilo"]
+        ]
+      },
+      {
+        "text": "Daktilo, bilgisayardan çok daha gürültülüdür.",
+        "words": [
+          ["bir"],
+          ["daktilo", "daktilo"],
+          ["-dir"],
+          ["çok"],
+          ["daha gürültülü", "gürültülü"],
+          ["-den (karşılaştırma)"],
+          ["bir"],
+          ["bilgisayar", "bilgisayar"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Yazıcı yine sıkıştı, bu yüzden biletimi yazdıramadım.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yazıcı", "yazıcı"],
+          ["sıkıştı", "sıkışmak, takılmak"],
+          ["yeniden", "yeniden"],
+          ["bu yüzden"],
+          ["ben"],
+          ["(couldn't print: yazdıramadım)"],
+          ["yazdırmak", "yazdırmak, basmak"],
+          ["benim"],
+          ["bilet", "bilet"]
+        ],
+        "units": ["yazdıramadım (yapamama)"]
+      },
+      {
+        "text": "Kilit sıkıştı ve kapıyı kimse açamadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kilit", "kilit"],
+          ["sıkıştı, takıldı", "sıkışmak, takılmak"],
+          ["ve"],
+          ["hiç kimse"],
+          ["(could open: açabildi)"],
+          ["açmak", "açmak"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"]
+        ],
+        "units": ["açabildi (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Şemsiye al, çünkü bu öğleden sonra pekâlâ yağmur yağabilir.",
+        "words": [
+          ["al", "almak"],
+          ["bir"],
+          ["şemsiye", "şemsiye"],
+          ["çünkü"],
+          ["(hava)"],
+          ["(may well: pekâlâ -ebilir)"],
+          ["(may well: pekâlâ -ebilir)", "pekâlâ"],
+          ["yağmur yağmak", "yağmur yağmak"],
+          ["bu"],
+          ["öğleden sonra", "öğleden sonra"]
+        ],
+        "units": ["pekâlâ -ebilir, büyük olasılıkla"]
+      },
+      {
+        "text": "Fiyat konusunda pekâlâ haklı olabilir.",
+        "words": [
+          ["o (kadın)"],
+          ["(may well: pekâlâ -ebilir)"],
+          ["(may well: pekâlâ -ebilir)", "pekâlâ"],
+          ["olmak"],
+          ["haklı", "haklı, doğru"],
+          ["hakkında"],
+          ["(belirli tanımlık)"],
+          ["fiyat", "fiyat"]
+        ],
+        "units": ["pekâlâ -ebilir, büyük olasılıkla"]
+      }
+    ],
+    [
+      {
+        "text": "Masası her zaman derli topludur, her kalem yerli yerindedir.",
+        "words": [
+          ["onun (kadın)"],
+          ["çalışma masası", "çalışma masası"],
+          ["-dir"],
+          ["her zaman", "her zaman"],
+          ["derli toplu", "derli toplu, düzgün"],
+          ["ile"],
+          ["her"],
+          ["kalem", "kalem"],
+          ["-de"],
+          ["onun (nesne için)"],
+          ["yer", "yer"]
+        ]
+      },
+      {
+        "text": "Aletlerini duvarda düzgün sıralar hâlinde tutar.",
+        "words": [
+          ["o (erkek)"],
+          ["tutar, saklar", "tutmak, saklamak"],
+          ["onun (erkek)"],
+          ["aletler", "alet"],
+          ["hâlinde, -de"],
+          ["düzgün, düzenli", "derli toplu, düzgün"],
+          ["sıralar", "sıra"],
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Sana kapıyı kilitlemeni sayısız kez söyledim.",
+        "words": [
+          ["ben"],
+          ["(have told: söyledim)"],
+          ["söyledim", "söylemek"],
+          ["sana"],
+          ["sayısız", "sayısız"],
+          ["kez, defa", "kez, defa"],
+          ["-meni"],
+          ["kilitlemek", "kilitlemek"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"]
+        ],
+        "units": ["söyledim (bugüne kadar)"]
+      },
+      {
+        "text": "Açık bir gecede burada sayısız yıldız görebilirsin.",
+        "words": [
+          ["-de, üzerinde"],
+          ["bir"],
+          ["açık, bulutsuz", "açık, bulutsuz"],
+          ["gece", "gece"],
+          ["sen, siz"],
+          ["(can see: görebilirsin)"],
+          ["görmek", "görmek"],
+          ["sayısız", "sayısız"],
+          ["yıldızlar", "yıldız"],
+          ["burada", "burada"]
+        ],
+        "units": ["görebilirsin (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Meydanın ortasında küçük bir çeşme var.",
+        "words": [
+          ["(there is: var)"],
+          ["(there is: var)"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["çeşme, fıskiye", "çeşme, fıskiye"],
+          ["(at the centre of: ortasında, merkezinde)"],
+          ["(at the centre of: ortasında, merkezinde)"],
+          ["(at the centre of: ortasında, merkezinde)", "merkez"],
+          ["(at the centre of: ortasında, merkezinde)"],
+          ["(belirli tanımlık)"],
+          ["meydan", "meydan"]
+        ],
+        "units": ["-in merkezinde", "var"]
+      },
+      {
+        "text": "Bu aile kavgasının merkezinde iki erkek kardeş var.",
+        "words": [
+          ["iki"],
+          ["erkek kardeşler", "erkek kardeş"],
+          ["-dir"],
+          ["(at the centre of: merkezinde)"],
+          ["(at the centre of: merkezinde)"],
+          ["(at the centre of: merkezinde)", "merkez"],
+          ["(at the centre of: merkezinde)"],
+          ["bu"],
+          ["aile", "aile"],
+          ["kavga, tartışma", "kavga, tartışma"]
+        ],
+        "units": ["-in merkezinde"]
+      }
+    ],
+    [
+      {
+        "text": "Editör ondan makaleyi kısaltmasını istedi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["editör", "editör, yayın yönetmeni"],
+          ["istedi", "istemek"],
+          ["ondan (kadın)"],
+          ["-mesini"],
+          ["(make shorter: kısaltmak)", "hâline getirmek"],
+          ["(belirli tanımlık)"],
+          ["makale, yazı", "makale, yazı"],
+          ["daha kısa", "kısa"]
+        ],
+        "units": ["birinden -mesini istemek"]
+      },
+      {
+        "text": "Bir okul dergisinin editörü olarak her hikâyeyi okur.",
+        "words": [
+          ["olarak"],
+          ["(belirli tanımlık)"],
+          ["editör", "editör, yayın yönetmeni"],
+          ["-in"],
+          ["bir"],
+          ["okul", "okul"],
+          ["dergi", "dergi"],
+          ["o (erkek)"],
+          ["okur", "okumak"],
+          ["her"],
+          ["hikâye", "hikâye"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Kahvaltıdan sonra garajı temizlemeye koyulduk.",
+        "words": [
+          ["-den sonra"],
+          ["kahvaltı", "kahvaltı"],
+          ["biz"],
+          ["(set about: -e koyulduk)", "koymak"],
+          ["(set about: -e koyulduk)"],
+          ["temizlemeye", "temizlemek"],
+          ["(belirli tanımlık)"],
+          ["garaj", "garaj"]
+        ],
+        "units": ["-e koyulmak, girişmek"]
+      },
+      {
+        "text": "Ceketini çıkardı ve çatıyı onarmaya girişti.",
+        "words": [
+          ["o (erkek)"],
+          ["(take off: çıkardı)", "almak"],
+          ["(take off: çıkardı)"],
+          ["onun (erkek)"],
+          ["ceket", "ceket"],
+          ["ve"],
+          ["(set about: -e girişti)", "koymak"],
+          ["(set about: -e girişti)"],
+          ["onarmaya", "onarmak"],
+          ["(belirli tanımlık)"],
+          ["çatı", "çatı"]
+        ],
+        "units": ["-e koyulmak, girişmek", "(giysi) çıkarmak"]
+      }
+    ],
+    [
+      {
+        "text": "Amcam, evinin arkasındaki bir atölyede eski sandalyeleri onarır.",
+        "words": [
+          ["benim"],
+          ["amca", "amca, dayı"],
+          ["onarır", "onarmak"],
+          ["eski", "eski"],
+          ["sandalyeler", "sandalye"],
+          ["-de"],
+          ["bir"],
+          ["atölye", "atölye"],
+          ["arkasında"],
+          ["onun (erkek)"],
+          ["ev", "ev"]
+        ]
+      },
+      {
+        "text": "Marangozun atölyesi tahta ve aletlerle doluydu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["marangozun", "marangoz"],
+          ["atölye", "atölye"],
+          ["-di"],
+          ["dolu", "dolu"],
+          ["-in"],
+          ["tahta, odun", "tahta, odun"],
+          ["ve"],
+          ["aletler", "alet"]
+        ],
+        "units": ["ile dolu"]
+      }
+    ],
+    [
+      {
+        "text": "Meyvenin tadı biraz tatlı patatesi andırıyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["meyve", "meyve"],
+          ["tadı … gibi", "tadı olmak"],
+          ["(rather like: biraz … gibi)", "oldukça, biraz"],
+          ["(rather like: biraz … gibi)"],
+          ["bir"],
+          ["(sweet potato: tatlı patates)", "tatlı"],
+          ["(sweet potato: tatlı patates)", "patates"]
+        ],
+        "units": ["biraz … gibi, -e benzer", "tatlı patates"]
+      },
+      {
+        "text": "Yeni işi öğretmen olmaya epey benziyor.",
+        "words": [
+          ["onun (erkek)"],
+          ["yeni", "yeni"],
+          ["iş", "iş, meslek"],
+          ["-dir"],
+          ["(rather like: biraz … gibi, -e benzer)", "oldukça, biraz"],
+          ["(rather like: biraz … gibi, -e benzer)"],
+          ["olmak", "olmak"],
+          ["bir"],
+          ["öğretmen", "öğretmen"]
+        ],
+        "units": ["biraz … gibi, -e benzer"]
+      }
+    ],
+    [
+      {
+        "text": "Her erkek kardeşin aile lokantasında eşit bir hissesi var.",
+        "words": [
+          ["her"],
+          ["erkek kardeş", "erkek kardeş"],
+          ["var, sahip", "sahip olmak"],
+          ["bir"],
+          ["eşit", "eşit"],
+          ["hisse, pay", "hisse, pay"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["aile", "aile"],
+          ["lokanta", "lokanta"]
+        ]
+      },
+      {
+        "text": "Şirketteki hissesini iyi bir fiyata sattı.",
+        "words": [
+          ["o (kadın)"],
+          ["sattı", "satmak"],
+          ["onun, kendi (kadın)"],
+          ["hisse, pay", "hisse, pay"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["şirket", "şirket"],
+          ["-e, karşılığında"],
+          ["bir"],
+          ["iyi", "iyi"],
+          ["fiyat", "fiyat"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Eve, onu gördüğüm ilk andan itibaren bayıldım.",
+        "words": [
+          ["ben"],
+          ["çok sevdim", "çok sevmek"],
+          ["(belirli tanımlık)"],
+          ["ev", "ev"],
+          ["-den itibaren"],
+          ["(belirli tanımlık)"],
+          ["an", "an"],
+          ["ben"],
+          ["(set eyes on: gördüm)", "koymak"],
+          ["(set eyes on: gördüm)", "göz"],
+          ["(set eyes on: gördüm)"],
+          ["onu"]
+        ],
+        "units": ["-i (ilk kez) görmek"]
+      },
+      {
+        "text": "Geçen yazdan beri onu gören olmadı.",
+        "words": [
+          ["hiç kimse"],
+          ["(has set: görmüş)"],
+          ["(set eyes on: gördü)", "koymak"],
+          ["(set eyes on: gördü)", "göz"],
+          ["(set eyes on: gördü)"],
+          ["onu (erkek)"],
+          ["-den beri"],
+          ["geçen, son", "geçen, son"],
+          ["yaz", "yaz"]
+        ],
+        "units": ["-i (ilk kez) görmek", "görmüş (bugüne kadar süren)"]
+      }
+    ],
+    [
+      {
+        "text": "Çamaşır makinesi, aile hayatını değiştiren bir icattır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["(washing machine: çamaşır makinesi)", "çamaşır yıkama"],
+          ["(washing machine: çamaşır makinesi)", "makine"],
+          ["-dir"],
+          ["bir"],
+          ["icat, buluş", "icat, buluş"],
+          ["(ilgi zamiri: -en)"],
+          ["değiştiren", "değiştirmek"],
+          ["aile", "aile"],
+          ["hayat", "hayat"]
+        ],
+        "units": ["çamaşır makinesi"]
+      },
+      {
+        "text": "Yeni icadını bir grup mühendise gösterdi.",
+        "words": [
+          ["o (kadın)"],
+          ["gösterdi", "göstermek"],
+          ["onun, kendi (kadın)"],
+          ["yeni", "yeni"],
+          ["icat, buluş", "icat, buluş"],
+          ["-e"],
+          ["bir"],
+          ["grup", "grup"],
+          ["-in"],
+          ["mühendisler", "mühendis"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Sınav hiç de kolay değildi; sınıfın yarısı kaldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sınav", "sınav"],
+          ["-di"],
+          ["(far from: hiç de … değil)", "uzak"],
+          ["(far from: hiç de … değil)"],
+          ["kolay", "kolay"],
+          ["ve"],
+          ["yarı", "yarı"],
+          ["(belirli tanımlık)"],
+          ["sınıf", "sınıf"],
+          ["(sınavda) kaldı", "sınavda kalmak"]
+        ],
+        "units": ["hiç de … değil, … olmaktan uzak"]
+      },
+      {
+        "text": "O kadar uzun bir yürüyüşten sonra hiç de dinç değildik.",
+        "words": [
+          ["-den sonra"],
+          ["böylesine, o kadar"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["yürüyüş", "yürüyüş"],
+          ["biz"],
+          ["-di"],
+          ["(far from: hiç de … değil)", "uzak"],
+          ["(far from: hiç de … değil)"],
+          ["dinç, zinde", "dinç, zinde"]
+        ],
+        "units": ["hiç de … değil, … olmaktan uzak"]
+      }
+    ],
+    [
+      {
+        "text": "Bu ucuz bıçak hiçbir işe yaramıyor, ekmek bile kesemiyor.",
+        "words": [
+          ["bu"],
+          ["ucuz", "ucuz"],
+          ["bıçak", "bıçak"],
+          ["-dir"],
+          ["(good for nothing: hiçbir işe yaramaz)", "iyi"],
+          ["(good for nothing: hiçbir işe yaramaz)"],
+          ["(good for nothing: hiçbir işe yaramaz)"],
+          ["o"],
+          ["-emez"],
+          ["bile", "bile"],
+          ["kesmek", "kesmek"],
+          ["ekmek", "ekmek"]
+        ],
+        "units": ["hiçbir işe yaramaz", "kesemiyor (yapamama)"]
+      },
+      {
+        "text": "Eski şemsiye hiçbir işe yaramıyordu, ben de onu attım.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["şemsiye", "şemsiye"],
+          ["-di"],
+          ["(good for nothing: hiçbir işe yaramaz)", "iyi"],
+          ["(good for nothing: hiçbir işe yaramaz)"],
+          ["(good for nothing: hiçbir işe yaramaz)"],
+          ["bu yüzden"],
+          ["ben"],
+          ["(throw away: attım)", "atmak"],
+          ["onu"],
+          ["(throw away: attım)", "uzağa"]
+        ],
+        "units": ["hiçbir işe yaramaz", "(çöpe) atmak"]
+      }
+    ],
+    [
+      {
+        "text": "Öğretmen, çalışmalarının kalitesinden etkilendi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["öğretmen", "öğretmen"],
+          ["-di"],
+          ["etkilenmiş", "etkilenmiş"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["kalite", "kalite"],
+          ["-in"],
+          ["onların"],
+          ["çalışma, iş", "çalışma, iş"]
+        ]
+      },
+      {
+        "text": "Herkesin adını hatırlamasından etkilendim.",
+        "words": [
+          ["ben"],
+          ["-dim"],
+          ["etkilenmiş", "etkilenmiş"],
+          ["(-diği, bağlaç)"],
+          ["o (kadın)"],
+          ["hatırladı", "hatırlamak"],
+          ["herkesin"],
+          ["ad, isim", "ad, isim"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Babam bana para konusunda her zaman sağlam öğütler verir.",
+        "words": [
+          ["benim"],
+          ["baba", "baba"],
+          ["her zaman", "her zaman"],
+          ["verir", "vermek"],
+          ["bana"],
+          ["sağlam, mantıklı", "sağlam, mantıklı"],
+          ["öğüt, tavsiye", "öğüt, tavsiye"],
+          ["hakkında"],
+          ["para", "para"]
+        ]
+      },
+      {
+        "text": "Planları mantıklı görünüyor ama daha fazla zaman gerektirecek.",
+        "words": [
+          ["onların"],
+          ["plan", "plan"],
+          ["görünüyor", "görünmek"],
+          ["mantıklı, sağlam", "sağlam, mantıklı"],
+          ["ama"],
+          ["o"],
+          ["(will need: gerektirecek)"],
+          ["gerektirmek", "gerektirmek"],
+          ["daha fazla"],
+          ["zaman", "zaman"]
+        ],
+        "units": ["gerektirecek (gelecek tahmini)"]
+      }
+    ],
+    [
+      {
+        "text": "Film fazla uzundu. Yine de hoşuma gitti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["film", "film"],
+          ["-di"],
+          ["fazla, aşırı", "fazla, aşırı"],
+          ["uzun", "uzun"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)", "aynı"],
+          ["ben"],
+          ["beğendim, hoşuma gitti", "hoşlanmak, keyif almak"],
+          ["onu"]
+        ],
+        "units": ["yine de, buna rağmen"]
+      },
+      {
+        "text": "Yolu biliyorum ama yine de teşekkürler.",
+        "words": [
+          ["ben"],
+          ["bilmek", "bilmek"],
+          ["(belirli tanımlık)"],
+          ["yol", "yol, yöntem"],
+          ["ama"],
+          ["teşekkürler", "teşekkür"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)", "aynı"]
+        ],
+        "units": ["yine de, buna rağmen"]
+      }
+    ],
+    [
+      {
+        "text": "Bize yardım edeceğine söz verdi, sonra da vazgeçti.",
+        "words": [
+          ["o (erkek)"],
+          ["söz verdi", "söz vermek"],
+          ["(mastar eki: -mek)"],
+          ["yardım etmek", "yardım etmek"],
+          ["bize"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["o (erkek)"],
+          ["(back out: vazgeçti, caydı)", "desteklemek"],
+          ["(back out: vazgeçti, caydı)"]
+        ],
+        "units": ["(verdiği sözden, işten) vazgeçmek, caymak"]
+      },
+      {
+        "text": "Sözleşmeyi imzaladın, bu yüzden artık vazgeçemezsin.",
+        "words": [
+          ["sen, siz"],
+          ["imzaladın", "imzalamak"],
+          ["(belirli tanımlık)"],
+          ["sözleşme", "sözleşme"],
+          ["bu yüzden"],
+          ["sen, siz"],
+          ["(can't back: vazgeçemezsin)"],
+          ["(back out: vazgeçmek, caymak)", "geri gitmek"],
+          ["(back out: vazgeçmek, caymak)"],
+          ["artık, şimdi", "şimdi"]
+        ],
+        "units": ["(verdiği sözden, işten) vazgeçmek, caymak", "vazgeçemezsin (yapamama)"]
+      }
+    ],
+    [
+      {
+        "text": "İngilizcesini geliştirmek için her gün radyo dinliyor.",
+        "words": [
+          ["o (kadın)"],
+          ["(listen to: dinliyor)", "dinlemek"],
+          ["(listen to: dinliyor)"],
+          ["(belirli tanımlık)"],
+          ["radyo", "radyo"],
+          ["her"],
+          ["gün", "gün"],
+          ["-mek için"],
+          ["geliştirmek", "geliştirmek"],
+          ["onun, kendi (kadın)"],
+          ["İngilizce", "İngilizce"]
+        ],
+        "units": ["dinlemek"]
+      },
+      {
+        "text": "Biraz tuz bu çorbayı daha lezzetli yapar.",
+        "words": [
+          ["(a little: biraz)"],
+          ["(a little: biraz)", "küçük, az"],
+          ["tuz", "tuz"],
+          ["(would improve: daha iyi yapar)"],
+          ["daha iyi yapmak", "geliştirmek"],
+          ["bu"],
+          ["çorba", "çorba"]
+        ],
+        "units": ["daha iyi yapardı (varsayım)", "biraz"]
+      }
+    ],
+    [
+      {
+        "text": "Maçın bir anında on sayı gerideydik.",
+        "words": [
+          ["(at one point: bir ara, bir anında)"],
+          ["(at one point: bir ara, bir anında)"],
+          ["(at one point: bir ara, bir anında)", "nokta, an"],
+          ["sırasında"],
+          ["(belirli tanımlık)"],
+          ["maç, oyun", "maç, oyun"],
+          ["biz"],
+          ["(were losing: kaybediyorduk)"],
+          ["kaybediyorduk", "kaybetmek"],
+          ["farkla"],
+          ["on"],
+          ["sayı, puan", "sayı, puan"]
+        ],
+        "units": ["bir ara, bir noktada", "kaybediyorduk (o anda süren eylem)"]
+      },
+      {
+        "text": "Yol o kadar karanlıktı ki bir ara kaybolduk.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yol", "yol"],
+          ["-di"],
+          ["(so … that: o kadar … ki)"],
+          ["karanlık", "karanlık"],
+          ["(so … that: o kadar … ki)"],
+          ["(at one point: bir ara)"],
+          ["(at one point: bir ara)"],
+          ["(at one point: bir ara)", "nokta, an"],
+          ["biz"],
+          ["(get lost: kaybolduk)", "olmak, hâline gelmek"],
+          ["(get lost: kaybolduk)", "kaybolmuş"]
+        ],
+        "units": ["bir ara, bir noktada", "kaybolmak", "o kadar … ki (sonuç)"]
+      }
+    ],
+    [
+      {
+        "text": "Şirket kuzeyde büyük bir proje üstlendi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["şirket", "şirket"],
+          ["(has taken: üstlendi)"],
+          ["(take on: üstlendi)", "almak"],
+          ["(take on: üstlendi)"],
+          ["bir"],
+          ["büyük", "büyük"],
+          ["proje", "proje"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kuzey", "kuzey"]
+        ],
+        "units": ["(işi, projeyi) üstlenmek", "üstlendi (yakın geçmiş)"]
+      },
+      {
+        "text": "Üzgünüm ama bu hafta daha fazla iş üstlenemem.",
+        "words": [
+          ["ben …-im (I am)"],
+          ["üzgün", "üzgün"],
+          ["ama"],
+          ["ben"],
+          ["(can't take: üstlenemem)"],
+          ["(take on: üstlenmek)", "almak"],
+          ["(take on: üstlenmek)"],
+          ["hiç, herhangi bir"],
+          ["daha fazla"],
+          ["iş", "iş, çalışma"],
+          ["bu"],
+          ["hafta", "hafta"]
+        ],
+        "units": ["(işi, projeyi) üstlenmek", "üstlenemem (yapamama)"]
+      }
+    ],
+    [
+      {
+        "text": "Ablam, ofis mobilyası satan küçük bir firmada çalışıyor.",
+        "words": [
+          ["benim"],
+          ["kız kardeş, abla", "kız kardeş"],
+          ["çalışıyor", "çalışmak"],
+          ["-de (işyeri için)"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["firma", "firma, şirket"],
+          ["(ilgi zamiri: -en)"],
+          ["satan", "satmak"],
+          ["ofis", "ofis"],
+          ["mobilya", "mobilya"]
+        ],
+        "units": ["(bir işyerinde) çalışmak"]
+      },
+      {
+        "text": "Firma iki yüz kişi çalıştırıyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["firma", "firma, şirket"],
+          ["çalıştırıyor", "çalıştırmak, istihdam etmek"],
+          ["iki"],
+          ["yüz"],
+          ["kişi", "insan"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Konser biletleri bu sabah dokuzda satışa çıktı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["konser", "konser"],
+          ["biletler", "bilet"],
+          ["(go on sale: satışa çıktı)", "gitmek"],
+          ["(go on sale: satışa çıktı)"],
+          ["(go on sale: satışa çıktı)", "satış"],
+          ["-de"],
+          ["dokuz"],
+          ["bu"],
+          ["sabah", "sabah"]
+        ],
+        "units": ["satışa çıkmak"]
+      },
+      {
+        "text": "Yeni kitabı gelecek ay satışa çıkıyor.",
+        "words": [
+          ["onun (kadın)"],
+          ["yeni", "yeni"],
+          ["kitap", "kitap"],
+          ["(go on sale: satışa çıkıyor)", "gitmek"],
+          ["(go on sale: satışa çıkıyor)"],
+          ["(go on sale: satışa çıkıyor)", "satış"],
+          ["gelecek", "gelecek, sonraki"],
+          ["ay", "ay"]
+        ],
+        "units": ["satışa çıkmak"]
+      }
+    ],
+    [
+      {
+        "text": "Biri daha iyi görebilsin diye iki kız yer değiştirdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["kızlar", "kız"],
+          ["değiş tokuş etti", "değiş tokuş etmek"],
+          ["koltuklar, yerler", "oturma yeri"],
+          ["(so that: -sin diye)"],
+          ["(so that: -sin diye)"],
+          ["biri"],
+          ["(could see: görebilsin)"],
+          ["görmek", "görmek"],
+          ["daha iyi", "iyi"]
+        ],
+        "units": ["-sin diye", "görebilsin (yapabilme)"]
+      },
+      {
+        "text": "Sandviçimi onun elmasıyla değiş tokuş ettim.",
+        "words": [
+          ["ben"],
+          ["değiş tokuş ettim", "değiş tokuş etmek"],
+          ["benim"],
+          ["sandviç", "sandviç"],
+          ["karşılığında, ile"],
+          ["onun (erkek)"],
+          ["elma", "elma"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Rafa bir göz gezdir ve bir kitap seç.",
+        "words": [
+          ["(run your eye along: göz gezdir)", "gezdirmek"],
+          ["(run your eye along: göz gezdir)"],
+          ["(run your eye along: göz gezdir)", "göz"],
+          ["(run your eye along: göz gezdir)"],
+          ["(belirli tanımlık)"],
+          ["raf", "raf"],
+          ["ve"],
+          ["seç", "seçmek"],
+          ["bir"],
+          ["kitap", "kitap"]
+        ],
+        "units": ["-e göz gezdirmek"]
+      },
+      {
+        "text": "Kendininkini ararken palto sırasına göz gezdirdi.",
+        "words": [
+          ["o (kadın)"],
+          ["(run your eye along: göz gezdirdi)", "gezdirmek"],
+          ["(run your eye along: göz gezdirdi)"],
+          ["(run your eye along: göz gezdirdi)", "göz"],
+          ["(run your eye along: göz gezdirdi)"],
+          ["(belirli tanımlık)"],
+          ["sıra", "sıra"],
+          ["-in"],
+          ["paltolar", "palto"],
+          ["(look for: arayarak)", "bakmak"],
+          ["(look for: arayarak)"],
+          ["onunki (kadın)"]
+        ],
+        "units": ["-e göz gezdirmek", "aramak"]
+      }
+    ],
+    [
+      {
+        "text": "Hava o kadar sisliydi ki yol tabelalarını seçemedim.",
+        "words": [
+          ["(hava)"],
+          ["-di"],
+          ["(so … that: o kadar … ki)"],
+          ["sisli", "sisli"],
+          ["(so … that: o kadar … ki)"],
+          ["ben"],
+          ["(couldn't make: seçemedim)"],
+          ["(make out: seçmek, ayırt etmek)", "yapmak"],
+          ["(make out: seçmek, ayırt etmek)"],
+          ["(belirli tanımlık)"],
+          ["yol", "yol"],
+          ["tabelalar", "tabela, levha"]
+        ],
+        "units": [
+          "(zorlukla) seçmek, ayırt etmek",
+          "o kadar … ki (sonuç)",
+          "seçemedim (yapamama)",
+          "yol tabelası, trafik levhası"
+        ]
+      },
+      {
+        "text": "Bu eski fotoğraftaki ismi seçebiliyor musun?",
+        "words": [
+          ["-ebilir"],
+          ["sen, siz"],
+          ["(make out: seçmek, ayırt etmek)", "yapmak"],
+          ["(make out: seçmek, ayırt etmek)"],
+          ["(belirli tanımlık)"],
+          ["ad, isim", "ad, isim"],
+          ["-de, üzerinde"],
+          ["bu"],
+          ["eski", "eski"],
+          ["fotoğraf", "fotoğraf"]
+        ],
+        "units": ["(zorlukla) seçmek, ayırt etmek"]
+      }
+    ],
+    [
+      {
+        "text": "Eski kaleden geriye kalanların çevresinde dolaştık.",
+        "words": [
+          ["biz"],
+          ["yürüdük, dolaştık", "yürümek"],
+          ["çevresinde"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(what is left of: -den geriye kalan)", "bırakmak"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["kale", "kale"]
+        ],
+        "units": ["-den geriye kalan"]
+      },
+      {
+        "text": "Pastadan geriye kalanı buzdolabına koydu.",
+        "words": [
+          ["o (erkek)"],
+          ["koydu", "koymak"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(what is left of: -den geriye kalan)", "bırakmak"],
+          ["(what is left of: -den geriye kalan)"],
+          ["(belirli tanımlık)"],
+          ["pasta", "pasta"],
+          ["içine, -e"],
+          ["(belirli tanımlık)"],
+          ["buzdolabı", "buzdolabı"]
+        ],
+        "units": ["-den geriye kalan"]
+      }
+    ],
+    [
+      {
+        "text": "Hiç para biriktirmezsen sonunda parasız kalırsın.",
+        "words": [
+          ["eğer, -se"],
+          ["sen, siz"],
+          ["-mezsen"],
+          ["biriktirmek", "biriktirmek"],
+          ["hiçbir şey"],
+          ["(you'll end up: sonunda kalırsın)"],
+          ["(end up: sonunda kalmak)", "bitmek"],
+          ["(end up: sonunda kalmak)"],
+          ["ile"],
+          ["hiç … olmadan"],
+          ["para", "para"]
+        ],
+        "units": ["sonunda (bir yere, duruma) gelmek", "sonunda kalırsın (gelecek tahmini)"]
+      },
+      {
+        "text": "Yanlış trene bindik ve kendimizi başka bir şehirde bulduk.",
+        "words": [
+          ["biz"],
+          ["(get on: bindik)", "binmek"],
+          ["(get on: bindik)"],
+          ["(belirli tanımlık)"],
+          ["yanlış", "yanlış"],
+          ["tren", "tren"],
+          ["ve"],
+          ["(end up: sonunda vardık)", "bitmek"],
+          ["(end up: sonunda vardık)"],
+          ["-de"],
+          ["başka bir"],
+          ["şehir", "şehir"]
+        ],
+        "units": ["sonunda (bir yere, duruma) gelmek", "(taşıta) binmek"]
+      }
+    ],
+    [
+      {
+        "text": "İki sürücü kazayı farklı biçimlerde anlattı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["sürücüler", "sürücü"],
+          ["verdi, anlattı", "vermek"],
+          ["farklı", "farklı"],
+          ["anlatımlar, versiyonlar", "anlatım, versiyon"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["kaza", "kaza"]
+        ]
+      },
+      {
+        "text": "Hikâyenin onun anlattığı hâlinde kahraman tilkidir.",
+        "words": [
+          ["-de"],
+          ["onun (kadın)"],
+          ["anlatım, versiyon", "anlatım, versiyon"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["hikâye", "hikâye"],
+          ["(belirli tanımlık)"],
+          ["tilki", "tilki"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["kahraman", "kahraman"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Uçuş, mekanik bir sorun yüzünden gecikti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["uçuş", "uçuş"],
+          ["-di"],
+          ["geç, gecikmiş", "geç"],
+          ["(because of: yüzünden)"],
+          ["(because of: yüzünden)"],
+          ["bir"],
+          ["mekanik", "mekanik"],
+          ["sorun", "sorun"]
+        ],
+        "units": ["yüzünden, nedeniyle"]
+      },
+      {
+        "text": "Pilsiz hareket eden eski mekanik oyuncaklar biriktiriyor.",
+        "words": [
+          ["o (erkek)"],
+          ["biriktiriyor", "biriktirmek, toplamak"],
+          ["eski", "eski"],
+          ["mekanik", "mekanik"],
+          ["oyuncaklar", "oyuncak"],
+          ["(ilgi zamiri: -en)"],
+          ["hareket eden", "hareket etmek"],
+          ["-siz, olmadan"],
+          ["piller", "pil"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Aşağıdan, mutfaktan müzik sesi duyabiliyorduk.",
+        "words": [
+          ["biz"],
+          ["(could hear: duyabiliyorduk)"],
+          ["duymak", "duymak"],
+          ["müzik", "müzik"],
+          ["(from below: aşağıdan)"],
+          ["(from below: aşağıdan)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["mutfak", "mutfak"]
+        ],
+        "units": ["alttan, aşağıdan", "duyabiliyorduk (yapabilme)"]
+      },
+      {
+        "text": "Alttan bakınca kule daha da uzun görünüyor.",
+        "words": [
+          ["görülünce, bakınca", "görmek"],
+          ["(from below: alttan, aşağıdan)"],
+          ["(from below: alttan, aşağıdan)"],
+          ["(belirli tanımlık)"],
+          ["kule", "kule"],
+          ["görünüyor", "görünmek"],
+          ["daha da", "daha da"],
+          ["daha uzun", "uzun, yüksek"]
+        ],
+        "units": ["alttan, aşağıdan"]
+      }
+    ],
+    [
+      {
+        "text": "Kapı güçlü rüzgârda savrularak açıldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["savruldu", "savrulmak, sallanmak"],
+          ["açık", "açık"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["güçlü", "güçlü"],
+          ["rüzgâr", "rüzgâr"]
+        ]
+      },
+      {
+        "text": "Maymun bir daldan ötekine sallanarak geçti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["maymun", "maymun"],
+          ["sallandı", "savrulmak, sallanmak"],
+          ["-den"],
+          ["bir"],
+          ["dal", "dal"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["sonraki, öteki", "sonraki"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Top omzuna çarptı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["top", "top"],
+          ["vurdu, çarptı", "vurmak"],
+          ["ona (erkek)"],
+          ["-den, -e"],
+          ["(belirli tanımlık)"],
+          ["omuz", "omuz"]
+        ]
+      },
+      {
+        "text": "Çiviye ağır bir çekiçle vurdu.",
+        "words": [
+          ["o (kadın)"],
+          ["vurdu", "vurmak"],
+          ["(belirli tanımlık)"],
+          ["çivi", "çivi"],
+          ["ile"],
+          ["bir"],
+          ["ağır", "ağır"],
+          ["çekiç", "çekiç"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Art arda üç otobüs geldi, sonra bir saat boyunca hiç gelmedi.",
+        "words": [
+          ["üç"],
+          ["otobüsler", "otobüs"],
+          ["vardı, geldi", "varmak, gelmek"],
+          ["(in quick succession: art arda)"],
+          ["(in quick succession: art arda)", "hızlı"],
+          ["(in quick succession: art arda)", "art arda geliş"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["hiçbiri"],
+          ["geldi", "gelmek"],
+          ["boyunca"],
+          ["bir"],
+          ["saat", "saat"]
+        ],
+        "units": ["art arda, peş peşe"]
+      },
+      {
+        "text": "Art arda beş kez hapşırdı.",
+        "words": [
+          ["o (erkek)"],
+          ["hapşırdı", "hapşırmak"],
+          ["beş"],
+          ["kez, defa", "kez, defa"],
+          ["(in quick succession: art arda)"],
+          ["(in quick succession: art arda)", "hızlı"],
+          ["(in quick succession: art arda)", "art arda geliş"]
+        ],
+        "units": ["art arda, peş peşe"]
+      }
+    ],
+    [
+      {
+        "text": "İki çocuk karanlık koridorda birbirine çarptı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["erkek çocuklar", "erkek çocuk"],
+          ["(run into: -e çarptı)", "koşmak"],
+          ["(run into: -e çarptı)"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["karanlık", "karanlık"],
+          ["koridor", "koridor"]
+        ],
+        "units": ["-e çarpmak", "birbiri"]
+      },
+      {
+        "text": "Yavaşla, yoksa öndeki arabaya çarpacaksın.",
+        "words": [
+          ["(slow down: yavaşla)", "yavaşlamak"],
+          ["(slow down: yavaşla)"],
+          ["yoksa"],
+          ["(you'll run into: çarpacaksın)"],
+          ["(run into: -e çarpmak)", "koşmak"],
+          ["(run into: -e çarpmak)"],
+          ["(belirli tanımlık)"],
+          ["araba", "araba"],
+          ["(in front: önde)"],
+          ["(in front: önde)", "ön"]
+        ],
+        "units": ["-e çarpmak", "yavaşlamak", "önde", "çarpacaksın (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "İnsanlar pazara komşu köylerden geldi.",
+        "words": [
+          ["insanlar", "insan"],
+          ["geldi", "gelmek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["pazar", "pazar"],
+          ["-den"],
+          ["komşu, çevredeki", "komşu, bitişik"],
+          ["köyler", "köy"]
+        ]
+      },
+      {
+        "text": "Gürültü bitişikteki bir daireden geliyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["gürültü", "gürültü"],
+          ["geldi", "gelmek"],
+          ["-den"],
+          ["bir"],
+          ["bitişik, komşu", "komşu, bitişik"],
+          ["daire", "daire"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Yavaş sür, yoksa karda saplanıp kalırız.",
+        "words": [
+          ["araba sür", "araba sürmek"],
+          ["yavaş yavaş, yavaşça", "yavaşça"],
+          ["yoksa"],
+          ["(we'll get stuck: saplanıp kalırız)"],
+          ["(get stuck: saplanıp kalmak)", "olmak, hâline gelmek"],
+          ["(get stuck: saplanıp kalmak)", "sıkışmış, takılmış"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kar", "kar"]
+        ],
+        "units": ["sıkışmak, takılıp kalmak", "-iriz, -eceğiz (gelecek)"]
+      },
+      {
+        "text": "Parmağım şişede sıkıştı.",
+        "words": [
+          ["benim"],
+          ["parmak", "parmak"],
+          ["(get stuck: sıkıştı)", "olmak, hâline gelmek"],
+          ["(get stuck: sıkıştı)", "sıkışmış, takılmış"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["şişe", "şişe"]
+        ],
+        "units": ["sıkışmak, takılıp kalmak"]
+      }
+    ],
+    [
+      {
+        "text": "Öğretmen iki gürültücü çocuğu birbirinden ayrı tuttu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["öğretmen", "öğretmen"],
+          ["(keep apart: ayrı tuttu)", "tutmak"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["gürültücü, gürültülü", "gürültülü"],
+          ["erkek çocuklar", "erkek çocuk"],
+          ["(keep apart: ayrı tuttu)", "ayrı, birbirinden uzak"]
+        ],
+        "units": ["ayrı tutmak, uzak tutmak"]
+      },
+      {
+        "text": "Buzdolabında çiğ et ile salatayı ayrı tutun.",
+        "words": [
+          ["(keep apart: ayrı tut)", "tutmak"],
+          ["çiğ", "çiğ"],
+          ["et", "et"],
+          ["ve"],
+          ["salata", "salata"],
+          ["(keep apart: ayrı tut)", "ayrı, birbirinden uzak"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["buzdolabı", "buzdolabı"]
+        ],
+        "units": ["ayrı tutmak, uzak tutmak"]
+      }
+    ],
+    [
+      {
+        "text": "Köprü kapalı; bu nedenle feribota binmek zorundayız.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["köprü", "köprü"],
+          ["-dir"],
+          ["kapalı", "kapalı"],
+          ["bu nedenle", "bu nedenle"],
+          ["biz"],
+          ["(must take: binmek zorundayız)"],
+          ["binmek", "(taşıta) binmek"],
+          ["(belirli tanımlık)"],
+          ["feribot", "feribot"]
+        ],
+        "units": ["binmek zorundayız (zorunluluk)"]
+      },
+      {
+        "text": "Hastaydı ve bu nedenle sınavı kaçırdı.",
+        "words": [
+          ["o (erkek)"],
+          ["-di"],
+          ["hasta", "hasta"],
+          ["ve"],
+          ["bu nedenle", "bu nedenle"],
+          ["kaçırdı", "kaçırmak"],
+          ["(belirli tanımlık)"],
+          ["sınav", "sınav"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soğuk algınlığı kışın çok yaygındır.",
+        "words": [
+          ["soğuk algınlıkları", "soğuk algınlığı"],
+          ["-dir"],
+          ["çok", "çok"],
+          ["yaygın, sık görülen", "sık görülen, yaygın"],
+          ["-de"],
+          ["kış", "kış"]
+        ]
+      },
+      {
+        "text": "Sık yapılan bir hata bu, o yüzden dert etme.",
+        "words": [
+          ["bu, o"],
+          ["-dir"],
+          ["bir"],
+          ["sık görülen, yaygın", "sık görülen, yaygın"],
+          ["hata", "hata"],
+          ["bu yüzden"],
+          ["-me (olumsuz emir)"],
+          ["endişelenmek", "endişelenmek"],
+          ["hakkında"],
+          ["onun, o"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "İlaç işe yaramadı. Tam tersine, kendimi daha kötü hissettim.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ilaç", "ilaç"],
+          ["(didn't help: işe yaramadı)"],
+          ["işe yaramak", "yardım etmek, işe yaramak"],
+          ["(if anything: aslına bakılırsa, tam tersine)"],
+          ["(if anything: aslına bakılırsa, tam tersine)"],
+          ["ben"],
+          ["hissettim", "hissetmek"],
+          ["daha kötü", "kötü"]
+        ],
+        "units": ["aslına bakılırsa, tam tersine", "yardım etmedi, işe yaramadı (olumsuz geçmiş)"]
+      },
+      {
+        "text": "Kasaba sakinleşmedi; aslına bakılırsa şimdi daha gürültülü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kasaba, şehir", "kasaba, şehir"],
+          ["(hasn't become: hâline gelmedi)"],
+          ["oldu", "olmak"],
+          ["daha sakin, daha sessiz", "sakin, sessiz"],
+          ["(if anything: aslına bakılırsa)"],
+          ["(if anything: aslına bakılırsa)"],
+          ["o"],
+          ["-dir"],
+          ["daha gürültülü", "gürültülü"],
+          ["şimdi", "şimdi"]
+        ],
+        "units": ["aslına bakılırsa, tam tersine", "hâline gelmedi (bugüne kadar)"]
+      }
+    ],
+    [
+      {
+        "text": "Bu planın işe yarayacağına ikna olmuş değilim.",
+        "words": [
+          ["ben …-im (I am)"],
+          ["değil"],
+          ["ikna olmuş", "ikna olmuş, emin"],
+          ["(-diği, bağlaç)"],
+          ["bu"],
+          ["plan", "plan"],
+          ["(will work: işe yarayacak)"],
+          ["işe yaramak", "işe yaramak"]
+        ],
+        "units": ["işe yarayacak (gelecek tahmini)"]
+      },
+      {
+        "text": "Birinin onu takip ettiğine emindi.",
+        "words": [
+          ["o (kadın)"],
+          ["-di"],
+          ["emin", "ikna olmuş, emin"],
+          ["(-diği, bağlaç)"],
+          ["biri"],
+          ["(was following: takip ediyordu)"],
+          ["takip ediyordu", "takip etmek"],
+          ["onu (kadın)"]
+        ],
+        "units": ["takip ediyordu (o anda süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "Polis hırsızın izini iki günde sürüp buldu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["(track down: izini sürüp buldu)", "izini sürmek"],
+          ["(track down: izini sürüp buldu)"],
+          ["(belirli tanımlık)"],
+          ["hırsız", "hırsız"],
+          ["-de"],
+          ["iki"],
+          ["gün", "gün"]
+        ],
+        "units": ["izini sürüp bulmak"]
+      },
+      {
+        "text": "O eski plağın bir kopyasını sonunda arayıp buldum.",
+        "words": [
+          ["ben"],
+          ["sonunda", "sonunda"],
+          ["(track down: arayıp buldum)", "izini sürmek"],
+          ["(track down: arayıp buldum)"],
+          ["bir"],
+          ["kopya", "kopya"],
+          ["-in"],
+          ["o, şu"],
+          ["eski", "eski"],
+          ["plak", "plak"]
+        ],
+        "units": ["izini sürüp bulmak"]
+      }
+    ],
+    [
+      {
+        "text": "Duvarlar için ne kadar boya gerektiğini hesapladık.",
+        "words": [
+          ["biz"],
+          ["(work out: hesapladık)", "çalışmak"],
+          ["(work out: hesapladık)"],
+          ["(how much: ne kadar)"],
+          ["(how much: ne kadar)"],
+          ["boya", "boya"],
+          ["biz"],
+          ["ihtiyacımız vardı, gerekiyordu", "ihtiyacı olmak"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["duvarlar", "duvar"]
+        ],
+        "units": ["hesaplamak, çözmek", "ne kadar"]
+      },
+      {
+        "text": "Bütün yolculuğun maliyetini hesaplayabilir misin?",
+        "words": [
+          ["-ebilir"],
+          ["sen, siz"],
+          ["(work out: hesaplamak)", "çalışmak"],
+          ["(work out: hesaplamak)"],
+          ["(belirli tanımlık)"],
+          ["maliyet", "maliyet"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["bütün", "bütün, tüm"],
+          ["yolculuk, gezi", "yolculuk, gezi"]
+        ],
+        "units": ["hesaplamak, çözmek"]
+      }
+    ],
+    [
+      {
+        "text": "Bu, büyük büyükannemden günümüze kalan tek fotoğraf.",
+        "words": [
+          ["bu"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["tek", "tek"],
+          ["günümüze kalan", "günümüze kalan"],
+          ["fotoğraf", "fotoğraf"],
+          ["-in"],
+          ["benim"],
+          ["büyük büyükanne", "büyük büyükanne"]
+        ]
+      },
+      {
+        "text": "Müze, geminin günümüze kalan parçalarını saklıyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["müze", "müze"],
+          ["tutar, saklar", "tutmak, saklamak"],
+          ["(belirli tanımlık)"],
+          ["günümüze kalan", "günümüze kalan"],
+          ["parçalar", "parça, bölüm"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["gemi", "gemi"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "İki dükkân caddenin karşılıklı taraflarındadır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["dükkânlar", "dükkân"],
+          ["-dir"],
+          ["(on opposite sides: karşı taraflarda)"],
+          ["(on opposite sides: karşı taraflarda)", "karşı, karşıt"],
+          ["(on opposite sides: karşı taraflarda)", "taraf, yan"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["cadde, sokak", "cadde, sokak"]
+        ],
+        "units": ["karşı taraflarda"]
+      },
+      {
+        "text": "Masanın karşılıklı taraflarına oturdular ve konuşmadılar.",
+        "words": [
+          ["onlar"],
+          ["oturdular", "oturmak"],
+          ["(on opposite sides: karşı taraflarda)"],
+          ["(on opposite sides: karşı taraflarda)", "karşı, karşıt"],
+          ["(on opposite sides: karşı taraflarda)", "taraf, yan"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["masa", "masa"],
+          ["ve"],
+          ["(didn't speak: konuşmadılar)"],
+          ["konuşmak", "konuşmak"]
+        ],
+        "units": ["karşı taraflarda", "konuşmadılar (olumsuz geçmiş)"]
+      }
+    ],
+    [
+      {
+        "text": "Kar yağacağını söylemişti, gerçekten de yağdı.",
+        "words": [
+          ["o (erkek)"],
+          ["söyledi", "söylemek"],
+          ["(hava)"],
+          ["(would snow: yağacaktı)"],
+          ["(kar) yağmak", "kar yağmak"],
+          ["ve"],
+          ["(hava)"],
+          ["(vurgulama: gerçekten -di)"],
+          ["gerçekten de", "gerçekten de"],
+          ["(kar) yağmak", "kar yağmak"]
+        ],
+        "units": ["yağacaktı (geçmişe göre gelecek)"]
+      },
+      {
+        "text": "Anahtar, bize söylediği gibi, gerçekten de paspasın altındaydı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["anahtar", "anahtar"],
+          ["-di"],
+          ["gerçekten de", "gerçekten de"],
+          ["altında"],
+          ["(belirli tanımlık)"],
+          ["paspas", "paspas"],
+          ["gibi"],
+          ["o (kadın)"],
+          ["(had told: söylemişti)"],
+          ["söylemişti", "söylemek"],
+          ["bize"]
+        ],
+        "units": ["söylemişti (daha önce olmuş)"]
+      }
+    ],
+    [
+      {
+        "text": "İkizler otobüste hep yan yana oturur.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ikizler", "ikiz"],
+          ["her zaman", "her zaman"],
+          ["oturur", "oturmak"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["otobüs", "otobüs"]
+        ],
+        "units": ["yan yana"]
+      },
+      {
+        "text": "Banka ile postane yan yanadır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["banka", "banka"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["(post office: postane)", "posta"],
+          ["(post office: postane)", "ofis"],
+          ["-dir"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"],
+          ["(next to each other: yan yana)"]
+        ],
+        "units": ["yan yana", "postane"]
+      }
+    ],
+    [
+      {
+        "text": "Otel ucuz. Üstelik plaja da yakın.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["otel", "otel"],
+          ["-dir"],
+          ["ucuz", "ucuz"],
+          ["(what is more: üstelik)"],
+          ["(what is more: üstelik)"],
+          ["(what is more: üstelik)"],
+          ["o"],
+          ["-dir"],
+          ["yakın", "yakın"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["plaj", "plaj"]
+        ],
+        "units": ["üstelik, dahası"]
+      },
+      {
+        "text": "Dört dil konuşuyor; üstelik kendi kendine öğrenmiş.",
+        "words": [
+          ["o (kadın)"],
+          ["konuşuyor", "konuşmak"],
+          ["dört"],
+          ["diller", "dil"],
+          ["(what is more: üstelik)"],
+          ["(what is more: üstelik)"],
+          ["(what is more: üstelik)"],
+          ["o (kadın)"],
+          ["öğretti", "öğretmek"],
+          ["kendisi (kadın)"]
+        ],
+        "units": ["üstelik, dahası", "kendi kendine öğrenmek"]
+      }
+    ],
+    [
+      {
+        "text": "Otobüs gecikti ve kimse bize bir açıklama yapmadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["otobüs", "otobüs"],
+          ["-di"],
+          ["geç, gecikmiş", "geç"],
+          ["ve"],
+          ["hiç kimse"],
+          ["(give an explanation: açıklama yaptı)", "vermek"],
+          ["bize"],
+          ["bir"],
+          ["açıklama", "açıklama"]
+        ]
+      },
+      {
+        "text": "Açıklaman o kadar açıktı ki herkes anladı.",
+        "words": [
+          ["senin, sizin"],
+          ["açıklama", "açıklama"],
+          ["-di"],
+          ["(so … that: o kadar … ki)"],
+          ["açık, anlaşılır", "açık, anlaşılır"],
+          ["(so … that: o kadar … ki)"],
+          ["herkes"],
+          ["anladı", "anlamak"],
+          ["onu"]
+        ],
+        "units": ["o kadar … ki (sonuç)"]
+      }
+    ],
+    [
+      {
+        "text": "Adresi unutmadan önce bir yere yaz.",
+        "words": [
+          ["(write down: not et, yaz)", "yazmak"],
+          ["(write down: not et, yaz)"],
+          ["(belirli tanımlık)"],
+          ["adres", "adres"],
+          ["-meden önce"],
+          ["sen, siz"],
+          ["unutmak", "unutmak"],
+          ["onu"]
+        ],
+        "units": ["yazıya geçirmek, not etmek"]
+      },
+      {
+        "text": "Telefon numarasını eline yazdı.",
+        "words": [
+          ["o (kadın)"],
+          ["(write down: not etti, yazdı)", "yazmak"],
+          ["(belirli tanımlık)"],
+          ["telefon", "telefon"],
+          ["numara", "numara"],
+          ["(write down: not etti, yazdı)"],
+          ["-de, üzerinde"],
+          ["onun, kendi (kadın)"],
+          ["el", "el"]
+        ],
+        "units": ["yazıya geçirmek, not etmek", "telefon numarası"]
+      }
+    ],
+    [
+      {
+        "text": "Fırtınadan sonra bütün gece hasar haberleri geldi.",
+        "words": [
+          ["haberler, raporlar", "haber, rapor"],
+          ["-in"],
+          ["hasar", "hasar"],
+          ["(come in: geldi, ulaştı)", "gelmek"],
+          ["(come in: geldi, ulaştı)"],
+          ["bütün"],
+          ["gece", "gece"],
+          ["-den sonra"],
+          ["(belirli tanımlık)"],
+          ["fırtına", "fırtına"]
+        ],
+        "units": ["(mesaj, haber) gelmek, ulaşmak"]
+      },
+      {
+        "text": "Yolun kapandığı haberi geldi.",
+        "words": [
+          ["haber", "haber"],
+          ["(come in: geldi, ulaştı)", "gelmek"],
+          ["(come in: geldi, ulaştı)"],
+          ["(-diği, bağlaç)"],
+          ["(belirli tanımlık)"],
+          ["yol", "yol"],
+          ["-di"],
+          ["kapalı", "kapalı"]
+        ],
+        "units": ["(mesaj, haber) gelmek, ulaşmak"]
+      }
+    ],
+    [
+      {
+        "text": "Bu gürültüye daha fazla katlanamıyorum.",
+        "words": [
+          ["ben"],
+          ["(can't put: katlanamıyorum)"],
+          ["(put up with: katlanmak)", "koymak"],
+          ["(put up with: katlanmak)"],
+          ["(put up with: katlanmak)"],
+          ["bu"],
+          ["gürültü", "gürültü"],
+          ["(any longer: daha fazla, artık)"],
+          ["(any longer: daha fazla, artık)", "uzun süre"]
+        ],
+        "units": ["-e katlanmak, tahammül etmek", "katlanamıyorum (yapamama)", "artık, daha fazla"]
+      },
+      {
+        "text": "Böyle kaba bir patrona nasıl katlanıyor?",
+        "words": [
+          ["nasıl"],
+          ["(yardımcı fiil)"],
+          ["o (kadın)"],
+          ["(put up with: katlanmak)", "koymak"],
+          ["(put up with: katlanmak)"],
+          ["(put up with: katlanmak)"],
+          ["böyle"],
+          ["bir"],
+          ["kaba", "kaba"],
+          ["patron", "patron"]
+        ],
+        "units": ["-e katlanmak, tahammül etmek"]
+      }
+    ],
+    [
+      {
+        "text": "Korkunun seni engellemesine izin verme.",
+        "words": [
+          ["-me (olumsuz emir)"],
+          ["izin ver", "izin vermek"],
+          ["korku", "korku"],
+          ["(hold back: engellemek)", "tutmak"],
+          ["seni"],
+          ["(hold back: engellemek)", "geri"]
+        ],
+        "units": ["engellemek, geride tutmak"]
+      },
+      {
+        "text": "Para eksikliği projeyi yıllarca geri bıraktı.",
+        "words": [
+          ["bir"],
+          ["eksiklik", "eksiklik"],
+          ["-in"],
+          ["para", "para"],
+          ["(hold back: engelledi, geri bıraktı)", "tutmak"],
+          ["(belirli tanımlık)"],
+          ["proje", "proje"],
+          ["(hold back: engelledi, geri bıraktı)", "geri"],
+          ["boyunca"],
+          ["yıllar", "yıl"]
+        ],
+        "units": ["engellemek, geride tutmak", "… eksikliği"]
+      }
+    ],
+    [
+      {
+        "text": "O maaşla yeni bir araba alması pek mümkün değil.",
+        "words": [
+          ["ile"],
+          ["o, şu"],
+          ["maaş", "maaş"],
+          ["o (erkek)"],
+          ["(can … buy: alabilir)"],
+          ["pek … değil", "neredeyse hiç, pek … değil"],
+          ["satın almak", "satın almak"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["araba", "araba"]
+        ],
+        "units": ["alabilir (yapabilme)"]
+      },
+      {
+        "text": "Kızdığı için onu pek suçlayamazsın.",
+        "words": [
+          ["sen, siz"],
+          ["(can … blame: suçlayabilirsin)"],
+          ["pek … değil", "neredeyse hiç, pek … değil"],
+          ["suçlamak", "suçlamak"],
+          ["onu (kadın)"],
+          ["-diği için"],
+          ["olmak", "olmak"],
+          ["kızgın", "kızgın"]
+        ],
+        "units": ["suçlayabilirsin (yapabilme)", "birini … için suçlamak"]
+      }
+    ],
+    [
+      {
+        "text": "Bu eldivenler çok soğuk havalar için tasarlandı.",
+        "words": [
+          ["bu"],
+          ["eldivenler", "eldiven"],
+          ["(are designed: tasarlanmıştır)"],
+          ["tasarlanmış", "tasarlamak"],
+          ["için"],
+          ["çok", "çok"],
+          ["soğuk", "soğuk"],
+          ["hava", "hava"]
+        ],
+        "units": ["tasarlanmıştır (edilgen)"]
+      },
+      {
+        "text": "Evi kendisi tasarladı, şimdi de orada yaşıyor.",
+        "words": [
+          ["o (kadın)"],
+          ["tasarladı", "tasarlamak"],
+          ["(belirli tanımlık)"],
+          ["ev", "ev"],
+          ["kendisi (kadın)"],
+          ["ve"],
+          ["yaşıyor", "yaşamak"],
+          ["orada", "orada"],
+          ["şimdi", "şimdi"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bana göre ilk şarkı en iyisiydi.",
+        "words": [
+          ["(in somebody's view: bana göre)"],
+          ["benim"],
+          ["(in my view: bana göre)", "görüş, düşünce"],
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk"],
+          ["şarkı", "şarkı"],
+          ["-di"],
+          ["(belirli tanımlık)"],
+          ["en iyi", "iyi"]
+        ],
+        "units": ["birinin görüşüne göre"]
+      },
+      {
+        "text": "Doktora göre uzun bir dinlenmeye ihtiyacı var.",
+        "words": [
+          ["(in somebody's view: -e göre)"],
+          ["(belirli tanımlık)"],
+          ["doktorun", "doktor"],
+          ["(in somebody's view: -e göre)", "görüş, düşünce"],
+          ["o (erkek)"],
+          ["ihtiyacı var", "ihtiyacı olmak"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["dinlenme", "dinlenme"]
+        ],
+        "units": ["birinin görüşüne göre"]
+      }
+    ],
+    [
+      {
+        "text": "Bu tuhaf durum nasıl ortaya çıktı?",
+        "words": [
+          ["nasıl"],
+          ["(geçmiş zaman sorusu)"],
+          ["bu"],
+          ["tuhaf", "tuhaf"],
+          ["durum", "durum"],
+          ["(come about: ortaya çıkmak)", "gelmek"],
+          ["(come about: ortaya çıkmak)"]
+        ],
+        "units": ["meydana gelmek, oluşmak"]
+      },
+      {
+        "text": "Değişiklik, veliler istediği için oldu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["değişim, değişiklik", "değişim, değişiklik"],
+          ["(come about: oldu, meydana geldi)", "gelmek"],
+          ["(come about: oldu, meydana geldi)"],
+          ["çünkü"],
+          ["anne babalar, veliler", "ebeveyn"],
+          ["(ask for: istedi)", "istemek"],
+          ["(ask for: istedi)"],
+          ["onu"]
+        ],
+        "units": ["meydana gelmek, oluşmak", "istemek"]
+      }
+    ],
+    [
+      {
+        "text": "Çatıdaki kar yavaş yavaş eridi.",
+        "words": [
+          ["(bit by bit: yavaş yavaş)", "parça"],
+          ["(bit by bit: yavaş yavaş)"],
+          ["(bit by bit: yavaş yavaş)", "parça"],
+          ["(belirli tanımlık)"],
+          ["kar", "kar"],
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["çatı", "çatı"],
+          ["eridi", "erimek"]
+        ],
+        "units": ["yavaş yavaş, azar azar"]
+      },
+      {
+        "text": "Bisikletinin parasını azar azar biriktirdi.",
+        "words": [
+          ["o (erkek)"],
+          ["biriktirdi", "biriktirmek"],
+          ["(belirli tanımlık)"],
+          ["para", "para"],
+          ["için"],
+          ["onun (erkek)"],
+          ["bisiklet", "bisiklet"],
+          ["(bit by bit: azar azar)", "parça"],
+          ["(bit by bit: azar azar)"],
+          ["(bit by bit: azar azar)", "parça"]
+        ],
+        "units": ["yavaş yavaş, azar azar"]
+      }
+    ],
+    [
+      {
+        "text": "Bir bardak su ve bir aspirin istedi.",
+        "words": [
+          ["o (kadın)"],
+          ["(ask for: istedi)", "istemek"],
+          ["(ask for: istedi)"],
+          ["bir"],
+          ["bardak", "bardak"],
+          ["-in"],
+          ["su", "su"],
+          ["ve"],
+          ["bir"],
+          ["aspirin", "aspirin"]
+        ],
+        "units": ["istemek, talep etmek"]
+      },
+      {
+        "text": "Daha fazla zamana ihtiyacın olursa istemen yeter.",
+        "words": [
+          ["eğer, -se"],
+          ["sen, siz"],
+          ["ihtiyacı olmak, gerekmek", "ihtiyacı olmak"],
+          ["daha fazla"],
+          ["zaman", "zaman"],
+          ["sadece", "sadece"],
+          ["(ask for: istemek)", "istemek"],
+          ["(ask for: istemek)"],
+          ["onu"]
+        ],
+        "units": ["istemek, talep etmek"]
+      }
+    ],
+    [
+      {
+        "text": "Bu lambanın mucidi hiç zengin olmadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["mucit", "mucit"],
+          ["-in"],
+          ["bu"],
+          ["lamba", "lamba"],
+          ["asla, hiç", "asla, hiç"],
+          ["oldu", "olmak"],
+          ["zengin", "zengin"]
+        ]
+      },
+      {
+        "text": "Genç mucitler robotlarını okul fuarında gösterdi.",
+        "words": [
+          ["genç", "genç"],
+          ["mucitler", "mucit"],
+          ["gösterdi", "göstermek"],
+          ["onların"],
+          ["robotlar", "robot"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["okul", "okul"],
+          ["fuar", "fuar"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Telefon bozuldu, ben de üreticiye yazdım.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["telefon", "telefon"],
+          ["bozuldu", "bozulmak"],
+          ["bu yüzden"],
+          ["ben"],
+          ["yazdım", "yazmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["üretici", "üretici"]
+        ]
+      },
+      {
+        "text": "Otomobil üreticileri daha fazla elektrikli araba satmak istiyor.",
+        "words": [
+          ["araba", "araba"],
+          ["üreticiler", "üretici"],
+          ["istiyor", "istemek"],
+          ["(mastar eki: -mek)"],
+          ["satmak", "satmak"],
+          ["daha fazla"],
+          ["elektrikli", "elektrikli"],
+          ["arabalar", "araba"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Galibiyetimizde şansın kesinlikle payı vardı.",
+        "words": [
+          ["şans", "şans"],
+          ["kesinlikle", "kesinlikle"],
+          ["(play a part: payı oldu)", "oynamak"],
+          ["(play a part: payı oldu)"],
+          ["(play a part: payı oldu)", "rol, pay"],
+          ["-de"],
+          ["bizim"],
+          ["galibiyet, zafer", "zafer, galibiyet"]
+        ],
+        "units": ["payı olmak, rol oynamak"]
+      },
+      {
+        "text": "Kazada kötü havanın da payı oldu.",
+        "words": [
+          ["kötü", "kötü"],
+          ["hava", "hava"],
+          ["(play a part: payı oldu)", "oynamak"],
+          ["(play a part: payı oldu)"],
+          ["(play a part: payı oldu)", "rol, pay"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kaza", "kaza"]
+        ],
+        "units": ["payı olmak, rol oynamak"]
+      }
+    ],
+    [
+      {
+        "text": "Harita olmadan evi bulmak tamamen tahmine kalmıştı.",
+        "words": [
+          ["-siz, olmadan"],
+          ["bir"],
+          ["harita", "harita"],
+          ["bulmak", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["ev", "ev"],
+          ["-di"],
+          ["tamamen, saf", "saf, tam"],
+          ["tahmin yürütme", "tahmin yürütme"]
+        ]
+      },
+      {
+        "text": "Her şeyi dikkatle ölçtük, böylece tahmine yer kalmadı.",
+        "words": [
+          ["biz"],
+          ["ölçtük", "ölçmek"],
+          ["her şey"],
+          ["dikkatle", "dikkatle"],
+          ["böylece"],
+          ["(there is: vardı)"],
+          ["(there is: vardı)"],
+          ["hiçbir"],
+          ["tahmin yürütme", "tahmin yürütme"]
+        ],
+        "units": ["vardı"]
+      }
+    ],
+    [
+      {
+        "text": "Yeni dans gençler arasında hızla tuttu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yeni", "yeni"],
+          ["dans", "dans"],
+          ["hızla, çabucak", "hızla, çabucak"],
+          ["(catch on: tuttu)", "yakalamak"],
+          ["(catch on: tuttu)"],
+          ["arasında, -de"],
+          ["gençler, ergenler", "ergen, genç"]
+        ],
+        "units": ["tutmak, yaygınlaşmak"]
+      },
+      {
+        "text": "Elektrikli bisikletler kasabamızda gerçekten tuttu.",
+        "words": [
+          ["elektrikli", "elektrikli"],
+          ["bisikletler", "bisiklet"],
+          ["(have … caught: tuttu)"],
+          ["gerçekten", "gerçekten"],
+          ["(catch on: tuttu)", "yakalamak"],
+          ["(catch on: tuttu)"],
+          ["-de"],
+          ["bizim"],
+          ["kasaba, şehir", "kasaba, şehir"]
+        ],
+        "units": ["tutmak, yaygınlaşmak", "tuttu (bugüne kadar olmuş)"]
+      }
+    ],
+    [
+      {
+        "text": "Grup geçen bahar yeni bir albüm çıkardı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["müzik grubu", "müzik grubu"],
+          ["(bring out: çıkardı)", "getirmek"],
+          ["(bring out: çıkardı)"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["albüm", "albüm"],
+          ["geçen, son", "geçen, son"],
+          ["ilkbahar", "ilkbahar"]
+        ],
+        "units": ["piyasaya çıkarmak"]
+      },
+      {
+        "text": "Fırın her yeni yılda özel bir pasta çıkarır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fırın", "fırın, pastane"],
+          ["(bring out: çıkarır)", "getirmek"],
+          ["(bring out: çıkarır)"],
+          ["bir"],
+          ["özel", "özel"],
+          ["pasta", "pasta"],
+          ["her"],
+          ["(New Year: yeni yıl)"],
+          ["(New Year: yeni yıl)"]
+        ],
+        "units": ["piyasaya çıkarmak", "yeni yıl, yılbaşı"]
+      }
+    ],
+    [
+      {
+        "text": "Günün sonuna geldiğimizde hepimiz yorgunduk.",
+        "words": [
+          ["biz"],
+          ["-di"],
+          ["hepimiz"],
+          ["yorgun", "yorgun"],
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(by the end of: sonuna gelindiğinde)", "son"],
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(belirli tanımlık)"],
+          ["gün", "gün"]
+        ],
+        "units": ["-in sonuna gelindiğinde, sonuna kadar"]
+      },
+      {
+        "text": "Lütfen ödevini bu haftanın sonuna kadar bitir.",
+        "words": [
+          ["lütfen", "lütfen"],
+          ["bitir", "bitirmek"],
+          ["senin, sizin"],
+          ["ev ödevi", "ev ödevi"],
+          ["(by the end of: sonuna kadar)"],
+          ["(by the end of: sonuna kadar)"],
+          ["(by the end of: sonuna kadar)", "son"],
+          ["(by the end of: sonuna kadar)"],
+          ["bu"],
+          ["hafta", "hafta"]
+        ],
+        "units": ["-in sonuna gelindiğinde, sonuna kadar"]
+      }
+    ],
+    [
+      {
+        "text": "Uzun bir tartışmadan sonra mavi bir halıda karar kıldılar.",
+        "words": [
+          ["-den sonra"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["tartışma", "tartışma"],
+          ["onlar"],
+          ["(settle on: -de karar kıldılar)", "karar vermek"],
+          ["(settle on: -de karar kıldılar)"],
+          ["bir"],
+          ["mavi", "mavi"],
+          ["halı", "halı"]
+        ],
+        "units": ["-de karar kılmak"]
+      },
+      {
+        "text": "Bebek için bir isimde karar kıldınız mı?",
+        "words": [
+          ["(have settled: karar kıldınız)"],
+          ["sen, siz"],
+          ["(settle on: -de karar kıldınız)", "karar vermek"],
+          ["(settle on: -de karar kıldınız)"],
+          ["bir"],
+          ["ad, isim", "ad, isim"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["bebek", "bebek"]
+        ],
+        "units": ["-de karar kılmak", "karar kıldınız mı (sonucu şimdi önemli)"]
+      }
+    ],
+    [
+      {
+        "text": "Ülkenin önde gelen kalp doktorlarından biridir.",
+        "words": [
+          ["o (kadın)"],
+          ["-dir"],
+          ["biri"],
+          ["(one of the: -lerden biri)"],
+          ["(one of the: -lerden biri)"],
+          ["önde gelen", "önde gelen"],
+          ["kalp", "kalp"],
+          ["doktorlar", "doktor"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["ülke", "ülke"]
+        ],
+        "units": ["-lerden biri"]
+      },
+      {
+        "text": "Şehir, tıbbi araştırmalarda önde gelen bir merkezdir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"],
+          ["-dir"],
+          ["bir"],
+          ["önde gelen", "önde gelen"],
+          ["merkez", "merkez"],
+          ["için"],
+          ["tıbbi", "tıbbi"],
+          ["araştırma", "araştırma"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Daha fazla yer açmak için dükkânın düzenini değiştirdiler.",
+        "words": [
+          ["onlar"],
+          ["değiştirdiler", "değiştirmek"],
+          ["(belirli tanımlık)"],
+          ["yerleşim, düzen", "düzen, yerleşim"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["dükkân", "dükkân"],
+          ["-mek için"],
+          ["(make space: yer açmak)", "yapmak"],
+          ["daha fazla"],
+          ["yer, alan", "yer, alan"]
+        ],
+        "units": ["yer açmak"]
+      },
+      {
+        "text": "Sayfa düzeni sade ve okuması kolay.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sayfa", "sayfa"],
+          ["düzen", "düzen, yerleşim"],
+          ["-dir"],
+          ["basit, sade", "basit, sade"],
+          ["ve"],
+          ["kolay", "kolay"],
+          ["(mastar eki: -mek)"],
+          ["okumak", "okumak"]
+        ],
+        "units": ["okuması kolay (sıfat + mastar)"]
+      }
+    ],
+    [
+      {
+        "text": "Havalimanında bir işe başvurdu.",
+        "words": [
+          ["o (erkek)"],
+          ["(apply for: başvurdu)", "başvurmak"],
+          ["(apply for: başvurdu)"],
+          ["bir"],
+          ["iş", "iş, meslek"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["havalimanı", "havalimanı"]
+        ],
+        "units": ["-e başvurmak"]
+      },
+      {
+        "text": "Pasaportuna tatilden epey önce başvurmalısın.",
+        "words": [
+          ["sen, siz"],
+          ["(should apply: başvurmalısın)"],
+          ["(apply for: başvurmak)", "başvurmak"],
+          ["(apply for: başvurmak)"],
+          ["senin, sizin"],
+          ["pasaport", "pasaport"],
+          ["epey, hayli", "epey, hayli"],
+          ["-den önce"],
+          ["(belirli tanımlık)"],
+          ["tatil", "tatil"]
+        ],
+        "units": ["-e başvurmak", "başvurmalısın (tavsiye)"]
+      }
+    ],
+    [
+      {
+        "text": "Müşteri memnun kalmadı ve parasını geri istedi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["müşteri", "müşteri"],
+          ["-di"],
+          ["değil"],
+          ["memnun", "memnun, tatmin olmuş"],
+          ["ve"],
+          ["istedi", "istemek"],
+          ["onun (erkek)"],
+          ["para", "para"],
+          ["geri", "geri"]
+        ]
+      },
+      {
+        "text": "Yeni telefonundan memnun musun?",
+        "words": [
+          ["-dir"],
+          ["sen, siz"],
+          ["memnun", "memnun, tatmin olmuş"],
+          ["-den"],
+          ["senin, sizin"],
+          ["yeni", "yeni"],
+          ["telefon", "telefon"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Şirket bu pil türünün patentine sahip.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["şirket", "şirket"],
+          ["elinde tutuyor, sahip", "elinde tutmak, sahip olmak"],
+          ["bir"],
+          ["patent", "patent"],
+          ["üzerinde, için"],
+          ["bu"],
+          ["tür", "tür"],
+          ["-in"],
+          ["pil", "pil"]
+        ]
+      },
+      {
+        "text": "Patent olmadan herkes onun fikrini kopyalayabilirdi.",
+        "words": [
+          ["-siz, olmadan"],
+          ["bir"],
+          ["patent", "patent"],
+          ["herkes, herhangi biri"],
+          ["(could copy: kopyalayabilirdi)"],
+          ["kopyalamak", "kopyalamak"],
+          ["onun (kadın)"],
+          ["fikir", "fikir"]
+        ],
+        "units": ["kopyalayabilirdi (olasılık)"]
+      }
+    ],
+    [
+      {
+        "text": "Kayıp gözlüğüm kanepenin altından çıktı.",
+        "words": [
+          ["benim"],
+          ["kayıp", "kayıp"],
+          ["gözlük", "gözlük"],
+          ["(turn up: ortaya çıktı)", "dönmek"],
+          ["(turn up: ortaya çıktı)"],
+          ["altında"],
+          ["(belirli tanımlık)"],
+          ["kanepe", "kanepe"]
+        ],
+        "units": ["ortaya çıkmak, çıkagelmek"]
+      },
+      {
+        "text": "Toplantıya yalnızca altı kişi geldi.",
+        "words": [
+          ["yalnızca", "yalnızca"],
+          ["altı"],
+          ["kişi", "insan"],
+          ["(turn up: çıkageldi, geldi)", "dönmek"],
+          ["(turn up: çıkageldi, geldi)"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["toplantı", "toplantı"]
+        ],
+        "units": ["ortaya çıkmak, çıkagelmek"]
+      }
+    ],
+    [
+      {
+        "text": "Genç rakip finalde şampiyonu yendi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["rakip, meydan okuyan", "rakip, meydan okuyan"],
+          ["yendi", "yenmek"],
+          ["(belirli tanımlık)"],
+          ["şampiyon", "şampiyon"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["final", "final"]
+        ]
+      },
+      {
+        "text": "Takımımız güçlü; henüz hiçbir rakip bizi yenemedi.",
+        "words": [
+          ["bizim"],
+          ["takım", "takım"],
+          ["-dir"],
+          ["güçlü", "güçlü"],
+          ["ve"],
+          ["hiçbir"],
+          ["rakip, meydan okuyan", "rakip, meydan okuyan"],
+          ["(has beaten: yendi)"],
+          ["yendi", "yenmek"],
+          ["bizi"],
+          ["henüz", "henüz"]
+        ],
+        "units": ["yendi (bugüne kadar)"]
+      }
+    ],
+    [
+      {
+        "text": "Yakından bakarsan minicik bir böcek göreceksin.",
+        "words": [
+          ["bak", "bakmak"],
+          ["yakından, dikkatle", "yakından, dikkatle"],
+          ["(emirden sonra: o zaman)"],
+          ["sen, siz"],
+          ["(will see: göreceksin)"],
+          ["görmek", "görmek"],
+          ["bir"],
+          ["minicik", "minicik"],
+          ["böcek", "böcek"]
+        ],
+        "units": ["göreceksin (gelecek)"]
+      },
+      {
+        "text": "Öğrenciler deneyi dikkatle izledi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["öğrenciler", "öğrenci"],
+          ["izledi", "izlemek"],
+          ["(belirli tanımlık)"],
+          ["deney", "deney"],
+          ["dikkatle, yakından", "yakından, dikkatle"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Mektubu hiç görmediğini iddia etti.",
+        "words": [
+          ["o (erkek)"],
+          ["iddia etti", "iddia etmek, ileri sürmek"],
+          ["(-diği, bağlaç)"],
+          ["o (erkek)"],
+          ["(had … seen: görmüştü)"],
+          ["hiç", "asla, hiç"],
+          ["görmüştü", "görmek"],
+          ["(belirli tanımlık)"],
+          ["mektup", "mektup"]
+        ],
+        "units": ["görmüştü (daha önce)"]
+      },
+      {
+        "text": "Dükkân, ekmeğinin şehirdeki en iyi ekmek olduğunu iddia ediyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["dükkân", "dükkân"],
+          ["iddia ediyor", "iddia etmek, ileri sürmek"],
+          ["(-diği, bağlaç)"],
+          ["onun (nesne için)"],
+          ["ekmek", "ekmek"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["en iyi", "iyi"],
+          ["-de"],
+          ["kasaba, şehir", "kasaba, şehir"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bütün gün tezgâhın arkasında ayakta durmak çok yorucudur.",
+        "words": [
+          ["ayakta durmak", "ayakta durmak"],
+          ["bütün"],
+          ["gün", "gün"],
+          ["arkasında"],
+          ["bir"],
+          ["tezgâh", "tezgâh"],
+          ["-dir"],
+          ["çok", "çok"],
+          ["yorucu", "yorucu"]
+        ]
+      },
+      {
+        "text": "Yorucu bir yolculuktan sonra doğruca yattık.",
+        "words": [
+          ["-den sonra"],
+          ["bir"],
+          ["yorucu", "yorucu"],
+          ["yolculuk", "yolculuk"],
+          ["biz"],
+          ["(go to bed: yattık)", "gitmek"],
+          ["doğruca", "doğruca"],
+          ["-e"],
+          ["(go to bed: yattık)", "yatak"]
+        ],
+        "units": ["yatmak, yatmaya gitmek"]
+      }
+    ],
+    [
+      {
+        "text": "Eli sandalyenin kolunda duruyordu.",
+        "words": [
+          ["onun (kadın)"],
+          ["el", "el"],
+          ["(was resting: duruyordu)"],
+          ["duruyordu", "durmak, dinlenmek"],
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["(sandalyenin) kolu", "kol"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sandalye", "sandalye"]
+        ],
+        "units": ["duruyordu (o anda süren eylem)"]
+      },
+      {
+        "text": "Merdiven bahçe duvarına yaslı duruyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["merdiven", "merdiven"],
+          ["duruyor, dayanıyor", "durmak, dinlenmek"],
+          ["-e dayalı, karşı"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["duvar", "duvar"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Uyuyor gibi görünüyordu ama dinliyordu.",
+        "words": [
+          ["o (erkek)"],
+          ["görünüyordu", "görünmek, gibi olmak"],
+          ["(mastar eki: -mek)"],
+          ["olmak"],
+          ["uykuda", "uykuda"],
+          ["ama"],
+          ["o (erkek)"],
+          ["(was listening: dinliyordu)"],
+          ["dinliyordu", "dinlemek"]
+        ],
+        "units": ["dinliyordu (o anda süren eylem)"]
+      },
+      {
+        "text": "İki adam birbirini tanıyor gibi görünüyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["adamlar", "adam"],
+          ["görünüyordu", "görünmek, gibi olmak"],
+          ["(mastar eki: -mek)"],
+          ["tanımak", "tanımak"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"]
+        ],
+        "units": ["birbiri"]
+      }
+    ],
+    [
+      {
+        "text": "Onlara gerçeği söyledim, ağabeyim de beni destekledi.",
+        "words": [
+          ["ben"],
+          ["söyledim", "söylemek"],
+          ["onlara"],
+          ["(belirli tanımlık)"],
+          ["gerçek", "gerçek"],
+          ["ve"],
+          ["benim"],
+          ["erkek kardeş", "erkek kardeş"],
+          ["(back up: destekledi)", "desteklemek"],
+          ["beni, bana"],
+          ["(back up: destekledi)"]
+        ],
+        "units": ["desteklemek, doğrulamak"]
+      },
+      {
+        "text": "Böyle bir fikri desteklemek için olgulara ihtiyacın var.",
+        "words": [
+          ["sen, siz"],
+          ["ihtiyacı olmak, gerekmek", "ihtiyacı olmak"],
+          ["olgular, gerçekler", "olgu, gerçek"],
+          ["-mek için"],
+          ["(back up: desteklemek)", "desteklemek"],
+          ["(back up: desteklemek)"],
+          ["bir"],
+          ["fikir", "fikir"],
+          ["gibi"],
+          ["bu"]
+        ],
+        "units": ["desteklemek, doğrulamak"]
+      }
+    ],
+    [
+      {
+        "text": "Nefis akşam yemeği berbat havayı telafi etti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["nefis, lezzetli", "nefis, lezzetli"],
+          ["akşam yemeği", "akşam yemeği"],
+          ["(make up for: telafi etti)", "yapmak"],
+          ["(make up for: telafi etti)"],
+          ["(make up for: telafi etti)"],
+          ["(belirli tanımlık)"],
+          ["berbat", "berbat"],
+          ["hava", "hava"]
+        ],
+        "units": ["telafi etmek, karşılamak"]
+      },
+      {
+        "text": "Kaybedilen günü telafi etmek için cumartesi çalışacağım.",
+        "words": [
+          ["(I'll work: çalışacağım)"],
+          ["çalışmak", "çalışmak"],
+          ["(gün için) -de"],
+          ["cumartesi"],
+          ["-mek için"],
+          ["(make up for: telafi etmek)", "yapmak"],
+          ["(make up for: telafi etmek)"],
+          ["(make up for: telafi etmek)"],
+          ["(belirli tanımlık)"],
+          ["kaybedilen", "kaybedilmiş, boşa gitmiş"],
+          ["gün", "gün"]
+        ],
+        "units": ["telafi etmek, karşılamak", "çalışacağım (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "Telefon bedava ama bir pürüzü var: Her ay para ödemek zorundasın.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["telefon", "telefon"],
+          ["-dir"],
+          ["bedava", "bedava"],
+          ["ama"],
+          ["(there is: var)"],
+          ["(there is: var)"],
+          ["bir"],
+          ["gizli sorun, pürüz", "gizli sorun, tuzak"],
+          ["sen, siz"],
+          ["(must pay: ödemek zorundasın)"],
+          ["ödemek", "ödemek"],
+          ["her"],
+          ["ay", "ay"]
+        ],
+        "units": ["var", "ödemek zorundasın (zorunluluk)"]
+      },
+      {
+        "text": "Fiyat o kadar düşük ki bu işin içinde bir iş olmalı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fiyat", "fiyat"],
+          ["-dir"],
+          ["(so … that: o kadar … ki)"],
+          ["düşük", "düşük"],
+          ["(so … that: o kadar … ki)"],
+          ["(there must be: olmalı)"],
+          ["(there must be: olmalı)"],
+          ["(there must be: olmalı)"],
+          ["bir"],
+          ["gizli sorun, bit yeniği", "gizli sorun, tuzak"]
+        ],
+        "units": ["o kadar … ki (sonuç)", "olmalı (güçlü tahmin)"]
+      }
+    ],
+    [
+      {
+        "text": "Ormanları koruyan bir devlet kurumunda çalışıyor.",
+        "words": [
+          ["o (kadın)"],
+          ["çalışıyor", "çalışmak"],
+          ["-de (işyeri için)"],
+          ["bir"],
+          ["(government agency: devlet kurumu)", "hükûmet, devlet"],
+          ["(government agency: devlet kurumu)", "kurum, ajans"],
+          ["(ilgi zamiri: -en)"],
+          ["koruyan", "korumak"],
+          ["ormanlar", "orman"]
+        ],
+        "units": ["devlet kurumu", "(bir işyerinde) çalışmak"]
+      },
+      {
+        "text": "Bu formu herhangi bir devlet kurumundan alabilirsin.",
+        "words": [
+          ["sen, siz"],
+          ["(can get: alabilirsin)"],
+          ["almak", "almak"],
+          ["bu"],
+          ["form", "form"],
+          ["-den"],
+          ["herhangi bir"],
+          ["(government agency: devlet kurumu)", "hükûmet, devlet"],
+          ["(government agency: devlet kurumu)", "kurum, ajans"]
+        ],
+        "units": ["devlet kurumu", "alabilirsin (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Fırtına yeni çatımızı sınadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fırtına", "fırtına"],
+          ["(put to the test: sınadı)", "koymak"],
+          ["bizim"],
+          ["yeni", "yeni"],
+          ["çatı", "çatı"],
+          ["(put to the test: sınadı)"],
+          ["(put to the test: sınadı)"],
+          ["(put to the test: sınadı)", "sınama, deney"]
+        ],
+        "units": ["sınamak, denemek"]
+      },
+      {
+        "text": "Haydi, hafızanı kısa bir bilgi yarışmasıyla sınayalım.",
+        "words": [
+          ["haydi -elim"],
+          ["(put to the test: sınamak)", "koymak"],
+          ["senin, sizin"],
+          ["hafıza", "hafıza"],
+          ["(put to the test: sınamak)"],
+          ["(put to the test: sınamak)"],
+          ["(put to the test: sınamak)", "sınama, deney"],
+          ["ile"],
+          ["bir"],
+          ["kısa", "kısa"],
+          ["bilgi yarışması", "bilgi yarışması, kısa sınav"]
+        ],
+        "units": ["sınamak, denemek"]
+      }
+    ],
+    [
+      {
+        "text": "Ünlü bir oyuncuyla tanıştığı yönündeki iddialarına kimse inanmadı.",
+        "words": [
+          ["hiç kimse"],
+          ["inandı", "inanmak"],
+          ["onun (erkek)"],
+          ["iddialar", "iddia"],
+          ["hakkında"],
+          ["tanışma", "tanışmak"],
+          ["bir"],
+          ["ünlü", "ünlü"],
+          ["oyuncu, aktör", "oyuncu, aktör"]
+        ]
+      },
+      {
+        "text": "Gazete, iddiayı basmadan önce araştırdı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["gazete", "gazete"],
+          ["kontrol etti, araştırdı", "kontrol etmek"],
+          ["(belirli tanımlık)"],
+          ["iddia", "iddia"],
+          ["-meden önce"],
+          ["basmak", "basmak"],
+          ["onu"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Geçen ay daha ucuz bir internet şirketine geçtik.",
+        "words": [
+          ["biz"],
+          ["(switch to: -e geçtik)", "geçmek, değiştirmek"],
+          ["(switch to: -e geçtik)"],
+          ["bir"],
+          ["daha ucuz", "ucuz"],
+          ["internet", "internet"],
+          ["şirket", "şirket"],
+          ["geçen, son", "geçen, son"],
+          ["ay", "ay"]
+        ],
+        "units": ["-e geçmek"]
+      },
+      {
+        "text": "Misafirleri gelince İngilizceye geçti.",
+        "words": [
+          ["-diğinde"],
+          ["onun (kadın)"],
+          ["misafirler", "misafir"],
+          ["vardı, geldi", "varmak, gelmek"],
+          ["o (kadın)"],
+          ["(switch to: -e geçti)", "geçmek, değiştirmek"],
+          ["(switch to: -e geçti)"],
+          ["İngilizce", "İngilizce"]
+        ],
+        "units": ["-e geçmek"]
+      }
+    ],
+    [
+      {
+        "text": "Yeniden uykuya dalmam bir saat sürdü.",
+        "words": [
+          ["(it took me: -mem … sürdü)"],
+          ["(it took me: -mem … sürdü)", "(zaman) almak, sürmek"],
+          ["(it took me: -mem … sürdü)"],
+          ["bir"],
+          ["saat", "saat"],
+          ["-mek"],
+          ["(get back to: -e dönmek)", "ulaşmak"],
+          ["(get back to: -e dönmek)"],
+          ["(get back to: -e dönmek)"],
+          ["uyku", "uyku"]
+        ],
+        "units": ["-e (eski hâline) dönmek", "-mem … sürdü (gereken süre)"]
+      },
+      {
+        "text": "Grevden sonra hayat yavaş yavaş normale döndü.",
+        "words": [
+          ["-den sonra"],
+          ["(belirli tanımlık)"],
+          ["grev", "grev"],
+          ["hayat", "hayat"],
+          ["yavaş yavaş, yavaşça", "yavaşça"],
+          ["(get back to: -e döndü)", "ulaşmak"],
+          ["(get back to: -e döndü)", "geri"],
+          ["(get back to: -e döndü)"],
+          ["normal", "normal"]
+        ],
+        "units": ["-e (eski hâline) dönmek"]
+      }
+    ],
+    [
+      {
+        "text": "Bir yarış kazandı ve o andan sonra her gün antrenman yaptı.",
+        "words": [
+          ["o (kadın)"],
+          ["kazandı", "kazanmak"],
+          ["bir"],
+          ["yarış", "yarış"],
+          ["ve"],
+          ["(from then on: o andan sonra)"],
+          ["(from then on: o andan sonra)", "sonra"],
+          ["(from then on: o andan sonra)"],
+          ["o (kadın)"],
+          ["antrenman yaptı", "antrenman yapmak"],
+          ["her"],
+          ["gün", "gün"]
+        ],
+        "units": ["o andan sonra, ondan sonra"]
+      },
+      {
+        "text": "Köpek onu bir kez ısırdı; ondan sonra köpekten hep korktu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["köpek", "köpek"],
+          ["ısırdı", "ısırmak"],
+          ["onu (erkek)"],
+          ["bir kez", "bir kez"],
+          ["(from then on: ondan sonra)"],
+          ["(from then on: ondan sonra)", "sonra"],
+          ["(from then on: ondan sonra)"],
+          ["o (erkek)"],
+          ["-di"],
+          ["korkan", "korkan"],
+          ["-in"],
+          ["ondan"]
+        ],
+        "units": ["o andan sonra, ondan sonra", "-den korkan"]
+      }
+    ],
+    [
+      {
+        "text": "Telefon çaldı ama o okumayı sürdürdü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["telefon", "telefon"],
+          ["(telefon) çaldı", "çalmak"],
+          ["ama"],
+          ["o (erkek)"],
+          ["(go on: sürdürdü)", "gitmek"],
+          ["(go on: sürdürdü)"],
+          ["okumayı", "okumak"]
+        ],
+        "units": ["-meyi sürdürmek, devam etmek"]
+      },
+      {
+        "text": "Işıklar kapatılana kadar konuşmaya devam ettiler.",
+        "words": [
+          ["onlar"],
+          ["(go on: devam ettiler)", "gitmek"],
+          ["(go on: devam ettiler)"],
+          ["konuşmaya", "konuşmak"],
+          ["-e kadar"],
+          ["(belirli tanımlık)"],
+          ["ışıklar", "ışık"],
+          ["(were turned: kapatıldı)"],
+          ["(turn off: kapatıldı)", "çevirmek"],
+          ["(turn off: kapatıldı)"]
+        ],
+        "units": ["-meyi sürdürmek, devam etmek", "kapatmak, söndürmek", "kapatıldı (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Evlerimiz benzer görünüyor ama seninkinin mutfağı daha büyük.",
+        "words": [
+          ["bizim"],
+          ["evler", "ev"],
+          ["görünüyor", "görünmek"],
+          ["benzer", "benzer"],
+          ["ama"],
+          ["seninki, sizinki"],
+          ["var, sahip", "sahip olmak"],
+          ["bir"],
+          ["daha büyük", "büyük"],
+          ["mutfak", "mutfak"]
+        ]
+      },
+      {
+        "text": "İlk arabamda benzer bir sorun yaşamıştım.",
+        "words": [
+          ["ben"],
+          ["yaşadım, vardı", "sahip olmak"],
+          ["bir"],
+          ["benzer", "benzer"],
+          ["sorun", "sorun"],
+          ["ile"],
+          ["benim"],
+          ["ilk", "ilk"],
+          ["araba", "araba"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Gitar çalıyor, şarkı da söylüyor.",
+        "words": [
+          ["o (erkek)"],
+          ["(çalgı) çalıyor", "çalgı çalmak"],
+          ["(belirli tanımlık)"],
+          ["gitar", "gitar"],
+          ["ve"],
+          ["o (erkek)"],
+          ["şarkı söylüyor", "şarkı söylemek"],
+          ["(as well: de, da)"],
+          ["(as well: de, da)", "iyi"]
+        ],
+        "units": ["de, da, ayrıca"]
+      },
+      {
+        "text": "Lütfen biraz süt de alır mısın?",
+        "words": [
+          ["-ebilir"],
+          ["sen, siz"],
+          ["satın almak", "satın almak"],
+          ["biraz"],
+          ["süt", "süt"],
+          ["(as well: de, da)"],
+          ["(as well: de, da)", "iyi"],
+          ["lütfen", "lütfen"]
+        ],
+        "units": ["de, da, ayrıca"]
+      }
+    ],
+    [
+      {
+        "text": "Avukat sözleşmenin her sayfasını gözden geçirdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["avukat", "avukat"],
+          ["(go through: gözden geçirdi)", "gitmek"],
+          ["(go through: gözden geçirdi)"],
+          ["her"],
+          ["sayfa", "sayfa"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sözleşme", "sözleşme"]
+        ],
+        "units": ["gözden geçirmek, incelemek"]
+      },
+      {
+        "text": "Çıkmadan önce listeyi bir kez daha gözden geçirelim.",
+        "words": [
+          ["haydi -elim"],
+          ["(go through: gözden geçirmek)", "gitmek"],
+          ["(go through: gözden geçirmek)"],
+          ["(belirli tanımlık)"],
+          ["liste", "liste"],
+          ["(once more: bir kez daha)", "bir kez"],
+          ["(once more: bir kez daha)"],
+          ["-meden önce"],
+          ["biz"],
+          ["ayrılmak, çıkmak", "ayrılmak"]
+        ],
+        "units": ["gözden geçirmek, incelemek", "bir kez daha"]
+      }
+    ],
+    [
+      {
+        "text": "O kafenin yemekleri en iyi ihtimalle vasattır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yemek", "yemek"],
+          ["-de"],
+          ["o, şu"],
+          ["kafe", "kafe"],
+          ["-dir"],
+          ["vasat, ortalama", "vasat, ortalama"],
+          ["(at best: en iyi ihtimalle)"],
+          ["(at best: en iyi ihtimalle)", "iyi"]
+        ],
+        "units": ["en iyi ihtimalle, olsa olsa"]
+      },
+      {
+        "text": "Bu trafikle en iyi ihtimalle onda varırız.",
+        "words": [
+          ["ile"],
+          ["bu"],
+          ["trafik", "trafik"],
+          ["(we'll arrive: varırız)"],
+          ["varmak", "varmak"],
+          ["(saat) -de"],
+          ["on"],
+          ["(at best: en iyi ihtimalle)"],
+          ["(at best: en iyi ihtimalle)", "iyi"]
+        ],
+        "units": ["en iyi ihtimalle, olsa olsa", "varırız (gelecek tahmini)"]
+      }
+    ],
+    [
+      {
+        "text": "Planı eleştirenler bunun çok pahalıya mal olacağını söylüyor.",
+        "words": [
+          ["eleştirenler", "eleştiren kimse"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["plan", "plan"],
+          ["söylüyor", "söylemek"],
+          ["o"],
+          ["(will cost: mal olacak)"],
+          ["mal olmak, tutmak", "mal olmak"],
+          ["(too much: çok fazla)", "fazla, aşırı"],
+          ["(too much: çok fazla)"]
+        ],
+        "units": ["çok fazla", "mal olacak (gelecek tahmini)"]
+      },
+      {
+        "text": "Onu eleştirenler bile çok çalıştığını kabul ediyor.",
+        "words": [
+          ["bile", "bile"],
+          ["onun (erkek)"],
+          ["eleştirenler", "eleştiren kimse"],
+          ["aynı fikirde, kabul ediyor", "aynı fikirde olmak"],
+          ["(-diği, bağlaç)"],
+          ["o (erkek)"],
+          ["çalışıyor", "çalışmak"],
+          ["çok, sıkı", "sıkı, çok"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Binada olduğuna dair hiçbir kanıt yok.",
+        "words": [
+          ["(there is: var)"],
+          ["(there is: var)"],
+          ["hiçbir"],
+          ["kanıt", "kanıt"],
+          ["(-diği, bağlaç)"],
+          ["o (erkek)"],
+          ["-di"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["bina", "bina"]
+        ],
+        "units": ["var"]
+      },
+      {
+        "text": "Polis arabasında yeni kanıtlar buldu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["buldu", "bulmak"],
+          ["yeni", "yeni"],
+          ["kanıt", "kanıt"],
+          ["-de"],
+          ["onun (erkek)"],
+          ["araba", "araba"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Doktorlar, alerjisi olduğu sonucuna vardı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["doktorlar", "doktor"],
+          ["sonucuna vardı", "sonucuna varmak"],
+          ["(-diği, bağlaç)"],
+          ["o (kadın)"],
+          ["vardı, sahipti", "sahip olmak"],
+          ["bir"],
+          ["alerji", "alerji"]
+        ]
+      },
+      {
+        "text": "Başarısız üç denemeden sonra anahtarın yanlış olduğu sonucuna vardık.",
+        "words": [
+          ["-den sonra"],
+          ["üç"],
+          ["başarısız", "başarısız"],
+          ["denemeler", "deneme, girişim"],
+          ["biz"],
+          ["sonucuna vardık", "sonucuna varmak"],
+          ["(-diği, bağlaç)"],
+          ["(belirli tanımlık)"],
+          ["anahtar", "anahtar"],
+          ["-di"],
+          ["yanlış", "yanlış"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Basketbolda uzun boylu olmak bir avantajdır.",
+        "words": [
+          ["olmak", "olmak"],
+          ["uzun boylu", "uzun boylu"],
+          ["-dir"],
+          ["bir"],
+          ["avantaj", "üstünlük, avantaj"],
+          ["-de"],
+          ["basketbol", "basketbol"]
+        ]
+      },
+      {
+        "text": "Bu dairenin büyük avantajı konumudur.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["büyük", "büyük"],
+          ["avantaj, üstünlük", "üstünlük, avantaj"],
+          ["-in"],
+          ["bu"],
+          ["daire", "daire"],
+          ["-dir"],
+          ["onun (nesne için)"],
+          ["konum", "konum"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Küçük kitapçılar çoğu zaman internet mağazalarına yenik düşer.",
+        "words": [
+          ["küçük", "küçük"],
+          ["kitapçılar", "kitapçı"],
+          ["çoğu zaman", "sık sık"],
+          ["(lose out to: -e yenik düşer)", "kaybetmek"],
+          ["(lose out to: -e yenik düşer)"],
+          ["(lose out to: -e yenik düşer)"],
+          ["internet üzerinden", "çevrimiçi"],
+          ["mağazalar", "mağaza"]
+        ],
+        "units": ["-e yenik düşmek, karşısında kaybetmek"]
+      },
+      {
+        "text": "Şehrimiz oylamada başkente yenik düştü.",
+        "words": [
+          ["bizim"],
+          ["şehir", "şehir"],
+          ["(lose out to: -e yenik düştü)", "kaybetmek"],
+          ["(lose out to: -e yenik düştü)"],
+          ["(lose out to: -e yenik düştü)"],
+          ["(belirli tanımlık)"],
+          ["başkent", "başkent"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["oylama", "oylama"]
+        ],
+        "units": ["-e yenik düşmek, karşısında kaybetmek"]
+      }
+    ],
+    [
+      {
+        "text": "Çocuklarımın sağlığı önce gelir, iş ondan sonra.",
+        "words": [
+          ["benim"],
+          ["çocuklarımın", "çocuk"],
+          ["sağlık", "sağlık"],
+          ["(come first: önce gelir)", "gelmek"],
+          ["(come first: önce gelir)", "ilk önce"],
+          ["ve"],
+          ["iş", "iş, çalışma"],
+          ["geliyor", "gelmek"],
+          ["ikinci sırada", "ikinci olarak"]
+        ],
+        "units": ["ilk gelmek, önce gelmek"]
+      },
+      {
+        "text": "Alfabede önce B gelir, onu C izler.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["alfabe", "alfabe"],
+          ["B (harf)"],
+          ["(come first: önce gelir)", "gelmek"],
+          ["(come first: önce gelir)", "ilk önce"],
+          ["ve"],
+          ["C (harf)"],
+          ["izler", "izlemek, -den sonra gelmek"],
+          ["onu"]
+        ],
+        "units": ["ilk gelmek, önce gelmek"]
+      }
+    ],
+    [
+      {
+        "text": "İstasyonda tesadüfen eski öğretmenime rastladım.",
+        "words": [
+          ["ben"],
+          ["tesadüfen -dim", "tesadüfen -mek"],
+          ["(mastar eki: -mek)"],
+          ["karşılaşmak", "karşılaşmak"],
+          ["benim"],
+          ["eski", "eski"],
+          ["öğretmen", "öğretmen"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["istasyon", "istasyon"]
+        ],
+        "units": ["tesadüfen karşılaştım (rastlantı)"]
+      },
+      {
+        "text": "Tom'u görecek olursan ona bu anahtarı ver.",
+        "words": [
+          ["eğer, -se"],
+          ["sen, siz"],
+          ["tesadüfen -ecek olursan", "tesadüfen -mek"],
+          ["(mastar eki: -mek)"],
+          ["görmek", "görmek"],
+          ["Tom (erkek adı)"],
+          ["ver", "vermek"],
+          ["ona (erkek)"],
+          ["bu"],
+          ["anahtar", "anahtar"]
+        ],
+        "units": ["görecek olursan (rastlantı)"]
+      }
+    ],
+    [
+      {
+        "text": "Dün gece sıcaklıkta çarpıcı bir düşüş oldu.",
+        "words": [
+          ["(there is: vardı, oldu)"],
+          ["(there is: vardı, oldu)"],
+          ["bir"],
+          ["çarpıcı, büyük", "çarpıcı, dramatik"],
+          ["düşüş", "düşüş"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["sıcaklık", "sıcaklık"],
+          ["geçen, son", "geçen, son"],
+          ["gece", "gece"]
+        ],
+        "units": ["vardı, oldu"]
+      },
+      {
+        "text": "Sağlığındaki değişim yavaştı, çarpıcı değildi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["değişim, değişiklik", "değişim, değişiklik"],
+          ["-de"],
+          ["onun (kadın)"],
+          ["sağlık", "sağlık"],
+          ["-di"],
+          ["yavaş", "yavaş"],
+          ["değil"],
+          ["çarpıcı", "çarpıcı, dramatik"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ofisimiz yeni bir bilgisayar sistemine geçiyor.",
+        "words": [
+          ["bizim"],
+          ["ofis", "ofis"],
+          ["(is changing: geçiyor)"],
+          ["(change over: geçiyor)", "değiştirmek"],
+          ["(change over: geçiyor)"],
+          ["-e"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["bilgisayar", "bilgisayar"],
+          ["sistem", "sistem"]
+        ],
+        "units": ["(yeni sisteme) geçmek", "geçiyor (şu sıralar süren eylem)"]
+      },
+      {
+        "text": "Ülke yeni paraya ne zaman geçti?",
+        "words": [
+          ["ne zaman"],
+          ["(geçmiş zaman sorusu)"],
+          ["(belirli tanımlık)"],
+          ["ülke", "ülke"],
+          ["(change over: geçmek)", "değiştirmek"],
+          ["(change over: geçmek)"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["yeni", "yeni"],
+          ["para", "para"]
+        ],
+        "units": ["(yeni sisteme) geçmek"]
+      }
+    ],
+    [
+      {
+        "text": "O kadar saatlik çalışma sonunda karşılığını verdi.",
+        "words": [
+          ["bütün"],
+          ["o"],
+          ["saat", "saat"],
+          ["-in"],
+          ["alıştırma, çalışma", "alıştırma, çalışma"],
+          ["sonunda", "sonunda"],
+          ["(pay off: karşılığını verdi)", "ödemek"],
+          ["(pay off: karşılığını verdi)"]
+        ],
+        "units": ["karşılığını vermek, değmek"]
+      },
+      {
+        "text": "Dil öğrenmek yavaş ilerler ama karşılığını verir.",
+        "words": [
+          ["öğrenmek", "öğrenmek"],
+          ["bir"],
+          ["dil", "dil"],
+          ["-dir"],
+          ["yavaş", "yavaş"],
+          ["ama"],
+          ["o"],
+          ["(pay off: karşılığını verir)", "ödemek"],
+          ["(pay off: karşılığını verir)"]
+        ],
+        "units": ["karşılığını vermek, değmek"]
+      }
+    ],
+    [
+      {
+        "text": "Dizüstü bilgisayarım yeni işletim sistemi için fazla eski.",
+        "words": [
+          ["benim"],
+          ["dizüstü bilgisayar", "dizüstü bilgisayar"],
+          ["-dir"],
+          ["fazla, aşırı", "fazla, aşırı"],
+          ["eski", "eski"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["yeni", "yeni"],
+          ["(operating system: işletim sistemi)", "işletim, çalıştırma"],
+          ["(operating system: işletim sistemi)", "sistem"]
+        ],
+        "units": ["işletim sistemi"]
+      },
+      {
+        "text": "İşletim sistemini güncelledikten sonra bilgisayarı yeniden başlat.",
+        "words": [
+          ["yeniden başlat", "yeniden başlatmak"],
+          ["(belirli tanımlık)"],
+          ["bilgisayar", "bilgisayar"],
+          ["-den sonra"],
+          ["sen, siz"],
+          ["güncellemek", "güncellemek"],
+          ["(belirli tanımlık)"],
+          ["(operating system: işletim sistemi)", "işletim, çalıştırma"],
+          ["(operating system: işletim sistemi)", "sistem"]
+        ],
+        "units": ["işletim sistemi"]
+      }
+    ],
+    [
+      {
+        "text": "Bütün gün yiyor, yine de hiç kilo almıyor.",
+        "words": [
+          ["o (erkek)"],
+          ["yiyor", "yemek"],
+          ["bütün"],
+          ["gün", "gün"],
+          ["(and yet: yine de)"],
+          ["(and yet: yine de)", "henüz"],
+          ["o (erkek)"],
+          ["asla, hiç", "asla, hiç"],
+          ["(get fat: şişmanlıyor)", "olmak, hâline gelmek"],
+          ["(get fat: şişmanlıyor)", "şişman"]
+        ],
+        "units": ["yine de, ama gene de", "kilo almak, şişmanlamak"]
+      },
+      {
+        "text": "Oda küçüktü ama yine de rahat hissettiriyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["oda", "oda"],
+          ["-di"],
+          ["küçük", "küçük"],
+          ["(and yet: yine de)"],
+          ["(and yet: yine de)", "henüz"],
+          ["o"],
+          ["hissettiriyordu", "hissettirmek"],
+          ["rahat", "rahat"]
+        ],
+        "units": ["yine de, ama gene de"]
+      }
+    ],
+    [
+      {
+        "text": "Çaya geçmeden önce yıllarca kahve içtim.",
+        "words": [
+          ["ben"],
+          ["içtim", "içmek"],
+          ["kahve", "kahve"],
+          ["boyunca"],
+          ["yıllar", "yıl"],
+          ["-meden önce"],
+          ["ben"],
+          ["(make the switch: geçiş yaptım)", "yapmak"],
+          ["(make the switch: geçiş yaptım)"],
+          ["(make the switch: geçiş yaptım)", "geçiş, değişiklik"],
+          ["-e"],
+          ["çay", "çay"]
+        ],
+        "units": ["geçiş yapmak, değiştirmek"]
+      },
+      {
+        "text": "Giderek daha çok aile elektrikli arabaya geçiyor.",
+        "words": [
+          ["daha çok"],
+          ["aileler", "aile"],
+          ["(are making: yapıyorlar)"],
+          ["(make the switch: geçiş yapıyor)", "yapmak"],
+          ["(make the switch: geçiş yapıyor)"],
+          ["(make the switch: geçiş yapıyor)", "geçiş, değişiklik"],
+          ["-e"],
+          ["elektrikli", "elektrikli"],
+          ["arabalar", "araba"]
+        ],
+        "units": ["geçiş yapmak, değiştirmek", "yapıyorlar (şu sıralar süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "Yazın burada yangın büyük bir tehlikedir.",
+        "words": [
+          ["yangın", "yangın"],
+          ["-dir"],
+          ["bir"],
+          ["büyük, önemli", "başlıca, büyük"],
+          ["tehlike", "tehlike"],
+          ["burada", "burada"],
+          ["-de"],
+          ["yaz", "yaz"]
+        ]
+      },
+      {
+        "text": "Tren yalnızca büyük şehirlerde durur.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["tren", "tren"],
+          ["durur", "durmak"],
+          ["yalnızca", "yalnızca"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["büyük, başlıca", "başlıca, büyük"],
+          ["şehirler", "şehir"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Biz vardığımızda son otobüs çoktan gitmişti.",
+        "words": [
+          ["-diğinde"],
+          ["biz"],
+          ["vardı, geldi", "varmak, gelmek"],
+          ["(belirli tanımlık)"],
+          ["geçen, son", "geçen, son"],
+          ["otobüs", "otobüs"],
+          ["-di"],
+          ["(long gone: çoktan gitmiş)", "uzun zamandır"],
+          ["(long gone: çoktan gitmiş)", "gitmiş, yok olmuş"]
+        ],
+        "units": ["çoktan yok olmuş, tarihe karışmış"]
+      },
+      {
+        "text": "Ekmeğin neredeyse bedava olduğu günler çoktan geride kaldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["günler", "gün"],
+          ["-diğinde"],
+          ["ekmek", "ekmek"],
+          ["tutuyordu, mal oluyordu", "mal olmak"],
+          ["hiçbir şey"],
+          ["-dir"],
+          ["(long gone: çoktan geride kalmış)", "uzun zamandır"],
+          ["(long gone: çoktan geride kalmış)", "gitmiş, yok olmuş"]
+        ],
+        "units": ["çoktan yok olmuş, tarihe karışmış"]
+      }
+    ],
+    [
+      {
+        "text": "İş aşağı yukarı bitti, sadece temizlik yapmamız gerekiyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iş", "iş, çalışma"],
+          ["-dir"],
+          ["(more or less: aşağı yukarı)"],
+          ["(more or less: aşağı yukarı)"],
+          ["(more or less: aşağı yukarı)"],
+          ["bitmiş", "bitmiş"],
+          ["biz"],
+          ["sadece", "sadece"],
+          ["ihtiyacı olmak, gerekmek", "ihtiyacı olmak"],
+          ["(mastar eki: -mek)"],
+          ["(clean up: temizlik yapmak)", "temizlemek"],
+          ["(clean up: temizlik yapmak)"]
+        ],
+        "units": ["az çok, aşağı yukarı", "ortalığı temizlemek, toplamak"]
+      },
+      {
+        "text": "Aşağı yukarı aynı yaştalar.",
+        "words": [
+          ["onlar"],
+          ["-dir"],
+          ["(more or less: aşağı yukarı)"],
+          ["(more or less: aşağı yukarı)"],
+          ["(more or less: aşağı yukarı)"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["yaş", "yaş"]
+        ],
+        "units": ["az çok, aşağı yukarı"]
+      }
+    ],
+    [
+      {
+        "text": "Kesin olarak bilmiyorum ama sanırım İspanyol.",
+        "words": [
+          ["ben"],
+          ["(don't know: bilmiyorum)"],
+          ["bilmek", "bilmek"],
+          ["(for certain: kesin olarak)"],
+          ["(for certain: kesin olarak)", "kesin"],
+          ["ama"],
+          ["ben"],
+          ["sanıyorum, düşünüyorum", "düşünmek, sanmak"],
+          ["o …-dir (he is)"],
+          ["İspanyol", "İspanyol"]
+        ],
+        "units": ["kesin olarak"]
+      },
+      {
+        "text": "Dükkânın ne zaman açılacağını kimse kesin olarak söyleyemez.",
+        "words": [
+          ["hiç kimse"],
+          ["(can say: söyleyebilir)"],
+          ["söylemek", "söylemek"],
+          ["(for certain: kesin olarak)"],
+          ["(for certain: kesin olarak)", "kesin"],
+          ["ne zaman"],
+          ["(belirli tanımlık)"],
+          ["dükkân", "dükkân"],
+          ["(will open: açılacak)"],
+          ["açılmak", "açılmak"]
+        ],
+        "units": ["kesin olarak", "açılacak (gelecek)", "söyleyebilir (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Öğlen çıktı, yani şimdiye kadar eve varmış olmalı.",
+        "words": [
+          ["o (kadın)"],
+          ["çıktı, ayrıldı", "ayrılmak"],
+          ["-de"],
+          ["öğle", "öğle"],
+          ["bu yüzden, yani"],
+          ["o (kadın)"],
+          ["(should be: olmalı)"],
+          ["(should be: olmalı)"],
+          ["evde", "evde, eve"],
+          ["(by now: şimdiye kadar)"],
+          ["(by now: şimdiye kadar)", "şimdi"]
+        ],
+        "units": ["artık, bu zamana kadar", "olmalı (beklenti)"]
+      },
+      {
+        "text": "O kadar sık açıkladın ki artık herkes anlıyor.",
+        "words": [
+          ["sen, siz"],
+          ["(have explained: açıkladın)"],
+          ["açıkladın", "açıklamak"],
+          ["onu"],
+          ["(so … that: o kadar … ki)"],
+          ["sık sık", "sık sık"],
+          ["(so … that: o kadar … ki)"],
+          ["herkes"],
+          ["anlıyor", "anlamak"],
+          ["(by now: artık)"],
+          ["(by now: artık)", "şimdi"]
+        ],
+        "units": ["artık, bu zamana kadar", "açıkladın (bugüne kadar)", "o kadar … ki (sonuç)"]
+      }
+    ],
+    [
+      {
+        "text": "Gözlüğüm olmadan ne yapacağımı bilemezdim.",
+        "words": [
+          ["(I'd be: olurdum)"],
+          ["(I'd be: olurdum)"],
+          ["(lost without: -siz çaresiz)", "şaşkın, çaresiz"],
+          ["(lost without: -siz çaresiz)"],
+          ["benim"],
+          ["gözlük", "gözlük"]
+        ],
+        "units": ["-siz ne yapacağını bilemez, çaresiz", "olurdum (varsayım)"]
+      },
+      {
+        "text": "Büyükannem küçük radyosu olmadan yapamaz.",
+        "words": [
+          ["benim"],
+          ["büyükanne", "büyükanne"],
+          ["-dir"],
+          ["(lost without: -siz yapamaz)", "şaşkın, çaresiz"],
+          ["(lost without: -siz yapamaz)"],
+          ["onun, kendi (kadın)"],
+          ["küçük", "küçük, az"],
+          ["radyo", "radyo"]
+        ],
+        "units": ["-siz ne yapacağını bilemez, çaresiz"]
+      }
+    ]
+  ]
+}
