@@ -488,8 +488,8 @@ const makeStyles = (colors: Palette) =>
       bottom: spacing.md,
       backgroundColor: colors.primary,
       borderRadius: radius.pill,
-      paddingHorizontal: spacing.lg,
-      paddingVertical: 12,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 9,
       elevation: 2,
     },
     addRow: {
@@ -503,9 +503,9 @@ const makeStyles = (colors: Palette) =>
     addInRow: {
       backgroundColor: colors.primary,
       borderRadius: radius.pill,
-      paddingHorizontal: spacing.lg,
-      paddingVertical: 12,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 9,
       elevation: 2,
     },
-    addButtonText: { color: colors.onPrimary, fontSize: 15, fontWeight: '600' },
+    addButtonText: { color: colors.onPrimary, fontSize: 14, fontWeight: '600' },
   });
