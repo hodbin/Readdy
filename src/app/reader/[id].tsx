@@ -43,6 +43,7 @@ import { spacing, useThemed, type Palette, radius, readingFont } from '@/compone
 import { findText, SHOW_DRAFTS } from '@/content';
 import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
+import { knownUnits } from '@/content/lexicon';
 import { peekByForm, registerOwnText } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
@@ -1876,6 +1877,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     unexplained && selection && picked?.wordIndexes.length === 1
       ? peekByForm(selection.surface)
       : [];
+  // Units of the word store that the picked words are part of in this sentence.
+  const ownUnits =
+    unexplained && picked
+      ? knownUnits(
+          tokens[picked.paragraph][picked.sentence]
+            .filter((token) => token.isWord)
+            .map((token) => token.text),
+        ).filter((unit) => picked.wordIndexes.some((at) => unit.words.includes(at)))
+      : [];
   const pickedKey = picked ? `${picked.paragraph}.${picked.sentence}` : null;
   const translated = pickedKey !== null && translatedFor === pickedKey;
   // The unit this selection is only a part of, offered as a whole.
@@ -2594,9 +2604,19 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                   {`  ${peek.meaning}`}
                 </Text>
               ))}
+              {ownUnits.map((unit) => (
+                <Text key={unit.words[0]} style={styles.piece}>
+                  <Text style={styles.pieceWord}>{unit.base}</Text>
+                  {`  ${unit.meaning}`}
+                </Text>
+              ))}
               {unexplained && (
                 <Text style={styles.barHint}>
-                  {t(ownPeeks.length > 0 ? 'review.peekElsewhere' : 'reader.ownHint')}
+                  {t(
+                    ownPeeks.length + ownUnits.length > 0
+                      ? 'review.peekElsewhere'
+                      : 'reader.ownHint',
+                  )}
                 </Text>
               )}
               {found?.kind === 'word' && (
