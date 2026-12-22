@@ -434,8 +434,11 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Smoothness is measured on the phone (`src/reader/smooth.ts`): while the
   page scrolls or turns the gaps between frames are counted (over 34 ms is a
   stutter), with the longest page turn and the longest wait for new lines.
-  The last reading is kept in the settings (`reader_smooth`) and shown at
-  the end of the settings screen in test builds.
+  Of a page turn only the frames while the strip moves are counted (since
+  2026-12-22; earlier readings also counted the work done at rest and are
+  not comparable). The last reading is kept in the settings
+  (`reader_smooth`) and shown at the end of the settings screen in test
+  builds.
 - Word widths are kept on the phone (asked by the owner 2026-12-21;
   `src/reader/widthCache.ts`, stored with `expo-sqlite/kv-store` by
   `src/db/widthStore.ts` and read at once for the first frame): one number
@@ -475,8 +478,8 @@ docs/checklists/ step-by-step lists for first-time tasks
 - The sideways pull is the phone's own scrolling (2026-12-22, after the
   owner found that the page followed the finger late when JavaScript moved
   it): the page lies in the middle of a horizontal paging scroll view
-  (`stripRef`). The strip has five leaves: the page in the middle
-  (`HOME_LEAF`) and copies of the two pages before and the two after
+  (`stripRef`). The strip has seven leaves: the page in the middle
+  (`HOME_LEAF`) and copies of the three pages before and the three after
   (`PageCopy`, `sideLeaf`; made affordable by one text view per line): only
   that page's lines and figures, each put where the page arithmetic says,
   with the title above the first page and the sources and "read" button
@@ -495,9 +498,18 @@ docs/checklists/ step-by-step lists for first-time tasks
   ready and needs no JavaScript (the owner found, 2026-12-22, that with one
   copy a side quick turns did not keep up). Moving the page aside and
   sliding the next one in, the first way, let the old page show for a
-  moment. Of the two new copies after a turn the far one ahead is built
-  first, the one behind 120 ms later (`LEAF_GAP_MS`, `lateLeaf`), or at
-  once when a new pull starts. Keeping copies by absolute position was
+  moment. Which pages have a copy is state (`copies`, for one font size
+  and width). A copy is built only while the strip stands still, one at a
+  time (`LEAF_GAP_MS`), the side of the last turn first; when the strip is
+  put back the nearest missing one ahead is built at once, and a pull
+  that starts beside a missing copy has it built then (`needBeside`). The
+  page is moved to where the strip rests only after it has stood there
+  90 ms (`REST_MS`): in a run of quick turns the stops in between cost
+  nothing. Counted in the browser 2026-12-22: one turn draws the reader
+  four or five times and builds about three pages of lines (the page's
+  own and two copies); the work is the same as before, only no longer
+  done while the strip moves. Drawing page mode with the copies alone
+  would bring it to one page a turn: a large change, not started. Keeping copies by absolute position was
   tried and dropped: blank in the browser, and Android may not draw a view
   whose parent is off the screen. A leaf without a page scrolls back. The
   copies are hidden with the page while a rotation is laid out (the owner
