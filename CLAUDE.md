@@ -420,8 +420,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   text; a justified line is spread by giving the space after each word
   extra room (`letterSpacing` on the space, `lineGap`). The room of the
   space after the last word is left over at the right, and half a pixel
-  per word is allowed for the rounding of measured widths, so that a line
-  never comes out wider than the page (it would be clipped, not wrapped).
+  per word is allowed for the rounding of measured widths, at most 0.15 of
+  the font size (more cut the last letter of long lines in landscape), so
+  that a line never comes out wider than the page (it would be clipped,
+  not wrapped).
   Where a word is under a finger is worked out from the kept widths
   (`rectsOf`, the same `lineGap`). Only words still to be measured are
   views of their own (`LooseWords`, `chunkNode`). A line reports its layout
@@ -474,25 +476,31 @@ docs/checklists/ step-by-step lists for first-time tasks
 - The sideways pull is the phone's own scrolling (2026-12-22, after the
   owner found that the page followed the finger late when JavaScript moved
   it): the page lies in the middle of a horizontal paging scroll view
-  (`stripRef`). On either side lies the real page before and after
-  (`PageCopy`, `sideLeaf`; second step of 2026-12-22, made affordable by
-  one text view per line): only that page's lines and figures, each put
-  where the page arithmetic says, with the title above the first page and
-  the sources and "read" button after the last. When the strip comes to
-  rest on a side leaf (`onStripScroll`, `landPage`) the page itself is
-  moved to that place behind it, the leaves keep what they show
-  (`heldLeaves`), and only when the page's scroll view reports the new
-  place (`pageShown`, at most 250 ms) is the strip put back to the middle:
-  nothing changes for the eye. This replaced moving the page aside and
-  sliding the next one in, which let the old page show for a moment on the
-  phone (the owner confirmed it gone). After a turn the two leaves are
-  built one after the other, the one ahead first, 120 ms apart
-  (`LEAF_GAP_MS`), or at once when a new pull starts. Keeping the copies
-  between turns (absolute children moved from slot to slot) was tried and
-  dropped: blank in the browser, and Android may not draw a view whose
-  parent is off the screen. Where there is no page that way the strip
-  scrolls back. The
-  arrows of the bar scroll the strip like a finger (`turnPage`). In the
+  (`stripRef`). The strip has five leaves: the page in the middle
+  (`HOME_LEAF`) and copies of the two pages before and the two after
+  (`PageCopy`, `sideLeaf`; made affordable by one text view per line): only
+  that page's lines and figures, each put where the page arithmetic says,
+  with the title above the first page and the sources and "read" button
+  after the last. A copy is keyed by its page number, so after a turn the
+  ones still needed are kept. When the strip comes to rest on a copy
+  (`onStripScroll`, `settleStrip`) the page itself is moved to that place
+  behind it, the copies stay counted from the old page (`heldBase`; for the
+  arithmetic `heldRef`, which cannot wait for a render), and only when the
+  page's scroll view reports the new place (`pageShown`, at most 250 ms)
+  and the strip still rests there is the strip put back to the middle:
+  nothing changes for the eye. A second pull before that finds its page
+  ready and needs no JavaScript (the owner found, 2026-12-22, that with one
+  copy a side quick turns did not keep up). Moving the page aside and
+  sliding the next one in, the first way, let the old page show for a
+  moment. Of the two new copies after a turn the far one ahead is built
+  first, the one behind 120 ms later (`LEAF_GAP_MS`, `lateLeaf`), or at
+  once when a new pull starts. Keeping copies by absolute position was
+  tried and dropped: blank in the browser, and Android may not draw a view
+  whose parent is off the screen. A leaf without a page scrolls back. The
+  copies are hidden with the page while a rotation is laid out (the owner
+  saw another page for a moment: the strip's offset fits another leaf at
+  the new width). The arrows of the bar scroll the strip like a finger
+  (`turnPage`). In the
   browser every side page was compared pixel by pixel with the page itself
   (the same); not yet seen on the phone. The strip is there in scroll mode
   too, switched off, so that changing the mode does not build the text
