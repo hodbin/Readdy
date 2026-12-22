@@ -468,26 +468,33 @@ docs/checklists/ step-by-step lists for first-time tasks
   lines of the neighbouring pages. The place is an anchor (block and first
   chunk of the top line), so it survives a rotation and a font size change.
   A figure above a paragraph counts as a line of its own height, numbered
-  below zero, and is never cut by a page. A page turn slides the page out
-  to its side and the next one in from the other (the whole scroll view is
-  moved, native driver). A real page curl (asked by the owner 2026-12-21) would need a
+  below zero, and is never cut by a page. A page turn slides the page and
+  the next one side by side (see the strip below). A real page curl (asked by the owner 2026-12-21) would need a
   graphics library such as Skia: not added, the owner has not decided.
 - The sideways pull is the phone's own scrolling (2026-12-22, after the
   owner found that the page followed the finger late when JavaScript moved
   it): the page lies in the middle of a horizontal paging scroll view
-  (`stripRef`) with an empty leaf of paper on either side. When the strip
-  comes to rest on an empty leaf (`onStripScroll`, `landPage`) the page is
-  moved aside, the strip is put back to the middle a frame later and the
-  next page slides in (`bringIn`); where there is no page that way the
-  strip scrolls back. The arrows of the bar still slide the page out and in
-  themselves (`turnPage`). The strip is there in scroll mode too, switched
-  off, so that changing the mode does not build the text again. The height
-  of a page (`viewport`) is the strip's. A link, a figure and the "read"
-  button ignore a press that comes within 400 ms of a pull (`notPulled`).
-  Leaving the app in the middle of a turn cuts the animation off without
-  its end being reported: an `AppState` listener puts the page and the
-  strip straight on return, and a turn older than 1.5 s no longer blocks
-  the next one.
+  (`stripRef`). On either side lies the real page before and after
+  (`PageCopy`, `sideLeaf`; second step of 2026-12-22, made affordable by
+  one text view per line): only that page's lines and figures, each put
+  where the page arithmetic says, with the title above the first page and
+  the sources and "read" button after the last. When the strip comes to
+  rest on a side leaf (`onStripScroll`, `landPage`) the page itself is
+  moved to that place behind it, the leaves keep what they show
+  (`heldLeaves`), and only when the page's scroll view reports the new
+  place (`pageShown`, at most 250 ms) is the strip put back to the middle:
+  nothing changes for the eye. This replaced moving the page aside and
+  sliding the next one in, which let the old page show for a moment on the
+  phone. Where there is no page that way the strip scrolls back. The
+  arrows of the bar scroll the strip like a finger (`turnPage`). In the
+  browser every side page was compared pixel by pixel with the page itself
+  (the same); not yet seen on the phone. The strip is there in scroll mode
+  too, switched off, so that changing the mode does not build the text
+  again. The height of a page (`viewport`) is the strip's. A link, a
+  figure and the "read" button ignore a press that comes within 400 ms of
+  a pull (`notPulled`). Leaving the app in the middle of a turn can cut it
+  off: an `AppState` listener puts the strip straight on return, and a
+  turn older than 1.5 s no longer blocks the next one.
 - Shortcuts (asked by the owner 2026-12-21): a tap on the title in the
   header goes to the start in both modes, and a second tap there goes back
   to where the user was (`returnPlace`, forgotten at the next page turn).
