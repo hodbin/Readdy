@@ -490,9 +490,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   kept place, a rotation, a new font size, the mode) moves the pager
   there in a layout effect; `fromPager` tells the two apart, and for 900
   ms after a rotation the pager's own reports are not taken for a pull
-  (`stripQuiet`). The arrows tell the page at once and scroll the pager
-  (`turnPage`, `stripGoing`). After a new layout the page comes first and
+  (`stripQuiet`). An arrow only changes the page number (`aim`) and
+  scrolls the pager, which tells the page as for a pull (`turnPage`):
+  telling it at every press made quick presses stutter (the owner,
+  2026-12-22). After a new layout or a far jump the page comes first and
   its neighbours in steps (`spread`).
+- Above the arrows lies a bar for going through the pages quickly (asked
+  by the owner 2026-12-22): the finger's place along it is a page, the
+  number shows it while the finger is down, and the page is opened when it
+  is lifted (`scrubTo`, `endScrub`, through `jumpToPage`, so "back to
+  where I was" works). It makes the page bar 28 px taller.
 - In page mode the vertical scroll view stays mounted but unseen and
   draws no lines: it measures (first paragraph's top, page width, height
   of what follows the text, the title's words, words not yet known).
@@ -508,8 +515,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   and then (the owner, 2026-12-22). Measured in the browser on a slowed
   processor, 14 turns: about 2000 to 3000 ms of long tasks with the strip
   of copies, about 600 to 1000 ms with the pager. Not yet seen on the
-  phone. A bar to move through the pages quickly (the owner's idea) would
-  now be a `scrollTo`; not built. A link, a figure and the "read" button
+  phone (the owner found pulling good, 2026-12-22). A link, a figure and the "read" button
   ignore a press that comes within 400 ms of a pull (`notPulled`). The
   height of a page (`viewport`) is that of the area both scroll views
   share.

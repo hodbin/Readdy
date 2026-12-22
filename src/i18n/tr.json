@@ -41,6 +41,7 @@
     "pageOf": "{{page}} / {{pages}}",
     "toStart": "Başa dön",
     "back": "Geri",
+    "pageTrack": "Sayfalar arasında hızlı geç",
     "jump": "Sayfa kısayolları",
     "jumpFirst": "Baş",
     "jumpBack": "−{{pages}}",

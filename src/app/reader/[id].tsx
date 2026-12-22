@@ -155,8 +155,9 @@ const PULL_PRESS_MS = 400;
 const FIGURE_TAP_MS = 700;
 /** How many pages on either side of the one being read are kept drawn. */
 const PAGES_BESIDE = 2;
-/** After this long a turn by an arrow is taken as scrolled. */
-const ARROW_TURN_MS = 600;
+/** The bar for going through the pages: its height for the finger, and its knob's width. */
+const TRACK_HEIGHT = 28;
+const TRACK_KNOB = 28;
 /** The pager is taken to rest when it has reported nothing for this long. */
 const STRIP_REST_MS = 120;
 /** How long after a rotation the pager's own reports are not taken for a pull. */
@@ -816,8 +817,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const stripHeld = useRef(false);
   /** The page the pager itself asked for and no render has shown yet. */
   const fromPager = useRef<number | null>(null);
-  /** Where an arrow is sending the pager; null when it is not. */
-  const stripGoing = useRef<number | null>(null);
+  // The page an arrow or the bar below is heading for, while the reader is
+  // not there yet: the page number shows it at once, the pages follow.
+  const aimRef = useRef<number | null>(null);
+  const [aim, setAim] = useState<number | null>(null);
+  /** Counts the far jumps: after one the page comes first, its neighbours in steps. */
+  const [jumps, setJumps] = useState(0);
   /** Until when the pager is being put in place after the pages were cut anew. */
   const stripQuiet = useRef(0);
   /** When the pager last moved: only frames of a moving page count as stutter. */
@@ -1344,7 +1349,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       // What the pager reports while the pages are cut anew is not a pull.
       stripQuiet.current = timeNow() + STRIP_QUIET_MS;
       fromPager.current = null;
-      stripGoing.current = null;
+      aimRef.current = null;
     } else if (fromPager.current !== null) {
       // The pager is already there, or on its way: it is not moved.
       if (fromPager.current === page) fromPager.current = null;
@@ -1356,7 +1361,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     stripX.current = x;
     stripRef.current?.scrollTo({ x, animated: false });
   }, [mode, pageSet, page, windowWidth, starts.length]);
-  const spreadKey = `${layoutKey}:${mode}`;
+  const spreadKey = `${layoutKey}:${mode}:${jumps}`;
   const beside = spread.key === spreadKey ? spread.beside : 0;
   useEffect(() => {
     if (mode !== 'page' || settledFor !== layoutKey || beside >= PAGES_BESIDE) return;
@@ -1567,8 +1572,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     setNotice(null);
     setNearParagraph(Math.min(anchor.paragraph, lines.length - 1));
     fromPager.current = null;
-    stripGoing.current = null;
+    aimRef.current = null;
+    setAim(null);
     if (mode === 'page') {
+      // Far away none of the pages drawn now is of use: the page itself
+      // comes first.
+      if (Math.abs(pageOf(starts, anchorTop(anchor)) - page) > 1) setJumps((n) => n + 1);
       anchorRef.current = { ...anchor, dy: anchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
       setPageAnchor(anchor);
     } else {
@@ -1589,6 +1598,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const showPage = (index: number) => {
     shownPage.current = index;
     fromPager.current = index;
+    if (aimRef.current === null || aimRef.current === index) {
+      aimRef.current = null;
+      setAim(null);
+    }
     turnAsked.current = timeNow();
     smooth.current.turns += 1;
     const anchor = anchorOfPage(index);
@@ -1603,17 +1616,36 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
   /** The arrows of the bar: the pager is scrolled as a finger would. */
   const turnPage = (direction: 1 | -1) => {
-    const next = shownPage.current + direction;
+    const next = (aimRef.current ?? shownPage.current) + direction;
     if (next < 0 || next >= starts.length) return;
     watchFrames('turn', 1000);
-    showPage(next);
-    const x = next * windowWidth;
-    stripGoing.current = x;
-    stripRef.current?.scrollTo({ x, animated: true });
-    // The end of that scroll is not always reported.
-    setTimeout(() => {
-      if (stripGoing.current === x) stripGoing.current = null;
-    }, ARROW_TURN_MS);
+    // Only the number changes now. The pager goes there by itself and the
+    // pages are told as for a pull: pressed quickly, an arrow that told
+    // the reader each page at once made it stutter (the owner, 2026-12-22).
+    aimRef.current = next;
+    setAim(next);
+    setPicked(null);
+    setNotice(null);
+    stripRef.current?.scrollTo({ x: next * windowWidth, animated: true });
+  };
+  /** The bar under the page: the finger's place along it is a page. */
+  const trackLeft = spacing.md + insets.left;
+  const trackWidth = Math.max(1, windowWidth - 2 * spacing.md - insets.left - insets.right);
+  const scrubTo = (pageX: number) => {
+    const share = Math.max(
+      0,
+      Math.min(1, (pageX - trackLeft - TRACK_KNOB / 2) / (trackWidth - TRACK_KNOB)),
+    );
+    const target = Math.round(share * (starts.length - 1));
+    if (target === aimRef.current) return;
+    aimRef.current = target;
+    setAim(target);
+  };
+  const endScrub = () => {
+    const target = aimRef.current;
+    aimRef.current = null;
+    setAim(null);
+    if (target !== null && target !== page) jumpToPage(target);
   };
   const onStripScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (mode !== 'page' || windowWidth <= 0) return;
@@ -1631,11 +1663,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       watchFrames('turn', 400);
     }
     stripX.current = x;
-    if (stripGoing.current !== null) {
-      // An arrow's page is known already; the pager is only on its way.
-      if (Math.abs(x - stripGoing.current) < 0.5) stripGoing.current = null;
-      return;
-    }
     // The page is the one that fills most of the screen. The reader is told
     // once the pager rests there, so that the page which then comes into
     // reach is not built while this one slides; in a run of quick turns,
@@ -2046,6 +2073,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // While a changed page is still hidden only the page itself is drawn.
   const firstLeaf = Math.max(0, page - beside);
   const lastLeaf = Math.min(starts.length - 1, page + beside);
+  /** The page the bar shows: where an arrow or the bar is heading, else the page itself. */
+  const labelPage = Math.max(0, Math.min(starts.length - 1, aim ?? page));
   const leaves: number[] = [];
   for (let index = firstLeaf; index <= lastLeaf; index++) leaves.push(index);
 
@@ -2326,7 +2355,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                   touchIsTap.current = false;
                   clearHold();
                   stripHeld.current = true;
-                  stripGoing.current = null;
+                  aimRef.current = null;
+                  setAim(null);
                   stripQuiet.current = 0;
                   watchFrames('turn', 2000);
                 }}
@@ -2338,7 +2368,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 onMomentumScrollEnd={onStripScroll}
                 onContentSizeChange={() => {
                   // The pages were cut anew: the pager may have been moved.
-                  if (stripHeld.current || stripGoing.current !== null) return;
+                  if (stripHeld.current || aimRef.current !== null) return;
                   if (fromPager.current !== null) return;
                   stripX.current = shownPage.current * windowWidth;
                   stripRef.current?.scrollTo({ x: stripX.current, animated: false });
@@ -2471,41 +2501,66 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             },
           ]}
         >
-          <Pressable
-            hitSlop={12}
-            disabled={page === 0}
-            onPress={() => turnPage(-1)}
-            onLongPress={() => jumpToPage(0)}
-            accessibilityLabel={t('reader.previousPage')}
-          >
-            <Ionicons
-              name="chevron-back"
-              size={22}
-              color={page === 0 ? colors.border : colors.text}
-            />
-          </Pressable>
-          <Pressable
-            hitSlop={12}
-            onPress={() => setJumpOpen((open) => !open)}
-            accessibilityLabel={t('reader.jump')}
-          >
-            <Text style={styles.pageNumber}>
-              {t('reader.pageOf', { page: page + 1, pages: starts.length })}
-            </Text>
-          </Pressable>
-          <Pressable
-            hitSlop={12}
-            disabled={page + 1 >= starts.length}
-            onPress={() => turnPage(1)}
-            onLongPress={() => jumpToPage(starts.length - 1)}
-            accessibilityLabel={t('reader.nextPage')}
-          >
-            <Ionicons
-              name="chevron-forward"
-              size={22}
-              color={page + 1 >= starts.length ? colors.border : colors.text}
-            />
-          </Pressable>
+          {starts.length > 1 && (
+            // Along this bar the finger goes through the whole text; the
+            // page is opened when it is lifted.
+            <View
+              style={styles.pageTrack}
+              onStartShouldSetResponder={() => true}
+              onResponderTerminationRequest={() => false}
+              onResponderGrant={(event) => scrubTo(event.nativeEvent.pageX)}
+              onResponderMove={(event) => scrubTo(event.nativeEvent.pageX)}
+              onResponderRelease={endScrub}
+              onResponderTerminate={endScrub}
+              accessibilityLabel={t('reader.pageTrack')}
+            >
+              <View style={styles.pageTrackLine} />
+              <View
+                style={[
+                  styles.pageTrackKnob,
+                  aim !== null && styles.pageTrackKnobHeld,
+                  { left: (labelPage / (starts.length - 1)) * (trackWidth - TRACK_KNOB) },
+                ]}
+              />
+            </View>
+          )}
+          <View style={styles.pageBarRow}>
+            <Pressable
+              hitSlop={12}
+              disabled={labelPage === 0}
+              onPress={() => turnPage(-1)}
+              onLongPress={() => jumpToPage(0)}
+              accessibilityLabel={t('reader.previousPage')}
+            >
+              <Ionicons
+                name="chevron-back"
+                size={22}
+                color={labelPage === 0 ? colors.border : colors.text}
+              />
+            </Pressable>
+            <Pressable
+              hitSlop={12}
+              onPress={() => setJumpOpen((open) => !open)}
+              accessibilityLabel={t('reader.jump')}
+            >
+              <Text style={styles.pageNumber}>
+                {t('reader.pageOf', { page: labelPage + 1, pages: starts.length })}
+              </Text>
+            </Pressable>
+            <Pressable
+              hitSlop={12}
+              disabled={labelPage + 1 >= starts.length}
+              onPress={() => turnPage(1)}
+              onLongPress={() => jumpToPage(starts.length - 1)}
+              accessibilityLabel={t('reader.nextPage')}
+            >
+              <Ionicons
+                name="chevron-forward"
+                size={22}
+                color={labelPage + 1 >= starts.length ? colors.border : colors.text}
+              />
+            </Pressable>
+          </View>
         </View>
       )}
 
@@ -2660,13 +2715,26 @@ const makeStyles = (colors: Palette) =>
     scroll: { flexGrow: 1 },
     pageArea: { flex: 1, overflow: 'hidden' },
     pageBar: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingTop: spacing.sm,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
     },
+    pageBarRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingTop: spacing.xs,
+    },
+    pageTrack: { height: TRACK_HEIGHT, justifyContent: 'center' },
+    pageTrackLine: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
+    pageTrackKnob: {
+      position: 'absolute',
+      top: (TRACK_HEIGHT - 4) / 2,
+      width: TRACK_KNOB,
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: colors.muted,
+    },
+    pageTrackKnobHeld: { backgroundColor: colors.text },
     pageNumber: { fontSize: 13, color: colors.muted },
     jumpRow: {
       flexDirection: 'row',
