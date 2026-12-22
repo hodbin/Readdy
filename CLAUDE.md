@@ -406,8 +406,7 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Only the lines near the screen are drawn (`drawn`, per block a range of
   lines; the room of the others is kept). While a changed page is still
   hidden only what will be seen is drawn, and the rest follows after the
-  fade. In page mode the pages before and after are drawn too, and what a
-  turn brings near is drawn only once the page rests.
+  fade. In page mode the pages before and after are drawn too.
 - The words are drawn by memoised components (`BlockLines`, `TextLine`,
   `LooseWords` in the reader's file) with props that stay the same between
   renders: the reader itself re-renders on every stretch scrolled and every
@@ -488,7 +487,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   arithmetic `heldRef`, which cannot wait for a render), and only when the
   page's scroll view reports the new place (`pageShown`, at most 250 ms)
   and the strip still rests there is the strip put back to the middle:
-  nothing changes for the eye. A second pull before that finds its page
+  nothing changes for the eye. The page's lines near its new place are
+  drawn during the turn (behind the copy), and when that place lies
+  outside what was drawn the strip also waits for the first new line to be
+  laid out (`linesShown`, at most 300 ms): after two or three quick turns
+  the owner saw part of the page come empty and fill in. A second pull before that finds its page
   ready and needs no JavaScript (the owner found, 2026-12-22, that with one
   copy a side quick turns did not keep up). Moving the page aside and
   sliding the next one in, the first way, let the old page show for a

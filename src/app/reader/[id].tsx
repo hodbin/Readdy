@@ -158,6 +158,8 @@ const FIGURE_TAP_MS = 700;
 const PAGE_SHOWN_MS = 250;
 /** The strip's middle leaf, with the page itself: two copies lie on either side. */
 const HOME_LEAF = 2;
+/** The longest newly drawn lines are waited for before the strip is put back. */
+const LINES_SHOWN_MS = 300;
 /** Between building the leaf ahead and the leaf behind. */
 const LEAF_GAP_MS = 120;
 /** After this long a turn by an arrow is taken as scrolled. */
@@ -808,6 +810,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** The page the reader is being moved to, and whether it has reported standing there. */
   const turnTo = useRef<{ page: number; shown: boolean } | null>(null);
   const settleRef = useRef<() => void>(() => {});
+  /** Waiting for newly drawn lines to be laid out. */
+  const linesShown = useRef<(() => void) | null>(null);
   const turnAsked = useRef(0);
   const turning = useRef(false);
   const turnBegan = useRef(0);
@@ -1253,7 +1257,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     layoutNotes.current.noteLayout();
     if (p > 0) layoutNotes.current.noteWidth(p, c, layout.width);
   }, []);
-  const onLineLayout = useCallback(() => layoutNotes.current.noteLayout(), []);
+  const onLineLayout = useCallback(() => {
+    layoutNotes.current.noteLayout();
+    linesShown.current?.();
+  }, []);
 
   // How smoothly the page moves is measured here (see src/reader/smooth.ts):
   // while it scrolls or turns, the gap between every two frames is noted.
@@ -1390,10 +1397,25 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       const shown = () => {
         const turn = turnTo.current;
         if (!turn || turn.page !== target || turn.shown) return;
-        turn.shown = true;
         pageShown.current = null;
-        // Its lines may still be on their way: two frames more.
-        requestAnimationFrame(() => requestAnimationFrame(() => settleRef.current()));
+        const ready = () => {
+          if (turn.shown || turnTo.current !== turn) return;
+          turn.shown = true;
+          linesShown.current = null;
+          requestAnimationFrame(() => requestAnimationFrame(() => settleRef.current()));
+        };
+        // Past the page next door the lines of the new place are not drawn
+        // yet (the owner saw part of a page come empty after two or three
+        // quick turns): the strip waits for the first of them to be laid out.
+        // (What is drawn now: see `drawn`.)
+        const margin = Math.max(DRAW_AHEAD_MIN_PX, viewport);
+        const drawnFrom = scrollBand * SCROLL_BAND_PX - margin;
+        const drawnTo = (scrollBand + 1) * SCROLL_BAND_PX + windowHeight + margin;
+        if (starts[target] >= drawnFrom && starts[target] + viewport <= drawnTo) ready();
+        else {
+          linesShown.current = ready;
+          setTimeout(ready, LINES_SHOWN_MS);
+        }
       };
       pageShown.current = { y: starts[target], done: shown };
       setTimeout(shown, PAGE_SHOWN_MS);
@@ -2174,14 +2196,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               scrollEventThrottle={32}
               onScroll={(event) => {
                 const y = event.nativeEvent.contentOffset.y;
-                const shown = pageShown.current;
-                if (shown && Math.abs(y - shown.y) < 1) shown.done();
                 const band = Math.floor(y / SCROLL_BAND_PX);
-                if (turning.current) pendingBand.current = band;
-                else if (band !== latestBand.current) {
+                // During a turn too: the page is behind its copy, and the
+                // strip waits for these lines.
+                if (band !== latestBand.current) {
                   bandAsked.current = timeNow();
                   setScrollBand(band);
                 }
+                const shown = pageShown.current;
+                if (shown && Math.abs(y - shown.y) < 1) shown.done();
                 if (mode === 'scroll') watchFrames('scroll', 150);
                 scrollY.current = y;
                 if (!thumb.current.held && thumb.current.scrollRange > 0) {
