@@ -1,12 +1,13 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { useCallback, useEffect, type ComponentProps } from 'react';
+import { useCallback, useEffect, useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link, type Href } from 'expo-router';
+import { Link, useRouter, type Href } from 'expo-router';
 import { Pressable, View, type ColorValue } from 'react-native';
 
 import { readingFont, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
+import { getProfile } from '@/db/profileStore';
 import { getReviewQueue } from '@/db/reviewCards';
 import { loadReviewSettings } from '@/db/reviewSettings';
 import { syncReminders } from '@/device/reminders';
@@ -36,6 +37,12 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const db = useDb();
   const dueCount = useDueCount();
+  // Not asked yet: the three questions come before the tabs, once.
+  const [unasked] = useState(() => getProfile() === null);
+  const router = useRouter();
+  useEffect(() => {
+    if (unasked) router.replace('/welcome');
+  }, [unasked, router]);
 
   // Keeps the badge on the review tab current: at launch and on every tab change.
   const refreshDue = useCallback(() => {
@@ -64,6 +71,8 @@ export default function TabsLayout() {
     );
     return TabIcon;
   };
+
+  if (unasked) return null;
 
   return (
     <Tabs

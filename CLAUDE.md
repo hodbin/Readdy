@@ -67,6 +67,12 @@ the owner to start the next.
   2026-12-21 at the owner's request: reading in pages, the place where the
   user stopped, a fast scroll handle, and the figures and tables of a PDF
   (tried on the phone; sharp figures need APK 1.8.0). See "Agreed designs for later milestones".
+  Decided with the owner 2026-12-22: no copy-and-paste of a prompt into a
+  chat model (tried on the owner's article with a light format: only hard
+  words and units, about a sixth of the full output; dropped); no user
+  accounts yet; later a trial and a cheap subscription with a monthly word
+  allowance for imports and paid packs above it, after a closed beta shows
+  that people come back.
 - Added 2026-12-21: levels C1 and C2 (`prompts/write-text.md` version 2);
   the owner asked for five C1 and three C2 texts, each prepared whole by
   one Opus agent in a git worktree (`.claude/worktrees/`, skipped by every
@@ -564,6 +570,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   kept filter survives a restart was not seen in the browser (its store
   does not persist there): check on the phone. Not built, proposed only:
   sorting, topic tags, search (too early for 29 texts).
+- The first opening asks three questions (asked by the owner 2026-12-22,
+  who dropped user accounts for now): level, what the user likes to read
+  about (the topics and stories) and why they read (`src/app/welcome.tsx`,
+  rules in `src/content/profile.ts`, kept with `expo-sqlite/kv-store` by
+  `src/db/profileStore.ts`). Each may be left open; the answers stay on the
+  phone and can be changed from the settings. The level becomes the level
+  filter of the texts tab, and "Sana göre" there offers three unread texts
+  of that level, the liked topics first (`suggest`). The goal is only kept.
+  The tab layout sends a user without answers to `/welcome` from an effect
+  (a `Redirect` there did nothing in the browser). Not yet seen on the phone.
 - Every in-app text has a `genre` (`story`, `real`, `article`; checked:
   `real` exactly when it has `sources`). The three early sample pieces
   without sources (`why-we-forget-new-words`, `the-map-of-quiet-places`,
@@ -613,6 +629,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`src/content/meaning.ts`) finds it through the entry's text id, sentence
   and spans, and `meaningOf` puts the user's note first. Excel and PDF export
   use `meaningOf`; the backup file holds only the user's own notes.
+- **The word store** (`src/content/lexicon.ts`, asked by the owner
+  2026-12-22 as the start of a database that grows): every prepared meaning
+  of the texts and of their explained example sentences, found by word form,
+  the meaning met most often first (2026-12-22: about 4,100 dictionary
+  forms). A form never seen is tried without a regular ending (`stemsOf`,
+  only against known dictionary forms). `knownUnits` finds the store's
+  units in a sentence without an explanation: only units whose words stand
+  together, inflected forms included, no grammar patterns. `peekByForm`
+  lives there; the reader shows the units for an own text. Measured on the
+  owner's article: 70% of the running words known, 175 units found. Meanings
+  from the store were written for another sentence and the screens say so.
+  Planned, not built: asking a model only for what the store lacks and
+  adding the answers to it (needs the server and the owner's decision).
 - **Example sentences** (`src/content/examples.ts`, asked by the owner
   2026-12-16 because review kept showing the same sentence): for the content
   words and lexical units of a text worth practising, two original sentences

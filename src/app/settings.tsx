@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
@@ -12,7 +13,9 @@ import {
   readingFont,
 } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
+import type { Profile } from '@/content/profile';
 import { useDb } from '@/db/DbProvider';
+import { getProfile } from '@/db/profileStore';
 import { getSetting, setSetting } from '@/db/settings';
 import {
   maxSettleWait,
@@ -40,6 +43,10 @@ export default function SettingsScreen() {
   const db = useDb();
   const [settings, setSettings] = useState<ReviewSettings | null>(null);
   const [denied, setDenied] = useState(false);
+  const router = useRouter();
+  const [profile, setProfile] = useState<Profile | null>(getProfile);
+  // Read again when the screen of the three questions is left.
+  useFocusEffect(useCallback(() => setProfile(getProfile()), []));
 
   const [settleTimes, setSettleTimes] = useState<SettleTimes | null>(null);
   const [smoothness, setSmoothness] = useState<Smoothness | null>(null);
@@ -112,6 +119,27 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
+      <Text style={styles.heading}>{t('settings.reading')}</Text>
+      <Pressable
+        style={styles.card}
+        accessibilityRole="button"
+        onPress={() => router.push('/welcome')}
+      >
+        <Text style={styles.label}>{t('settings.profile')}</Text>
+        <Text style={styles.help}>
+          {[
+            profile?.level,
+            ...(profile?.interests ?? []).map((interest) =>
+              interest === 'story' ? t('texts.genre.story') : t(`texts.topic.${interest}`),
+            ),
+            profile?.goal ? t(`welcome.goals.${profile.goal}`) : null,
+          ]
+            .filter(Boolean)
+            .join(' · ') || t('settings.profileNone')}
+        </Text>
+        <Text style={styles.help}>{t('settings.profileHelp')}</Text>
+      </Pressable>
+
       <Text style={styles.heading}>{t('settings.review')}</Text>
       <View style={styles.card}>
         <Text style={styles.label}>{t('settings.newPerDay')}</Text>

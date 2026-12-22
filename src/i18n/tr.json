@@ -4,6 +4,30 @@
     "words": "Kelimeler",
     "review": "Tekrar"
   },
+  "welcome": {
+    "title": "Sana göre ayarlayalım",
+    "intro": "Üç kısa soru. Cevaplarına göre okuyacağın metinleri öne çıkarırız; hepsini sonra ayarlardan değiştirebilirsin.",
+    "level": "İngilizce okuman nasıl?",
+    "levels": {
+      "B1": "Basit metinleri okuyorum, sık sık sözlüğe bakıyorum.",
+      "B2": "Haberleri ve yazıları anlıyorum, bazı kelimelerde takılıyorum.",
+      "C1": "Uzun ve zor metinleri okuyorum, ince anlamları kaçırabiliyorum.",
+      "C2": "Hemen her şeyi okuyorum; nadir kelime ve deyim arıyorum."
+    },
+    "levelHelp": "Emin değilsen bir alttakini seç; metin listesinde seviyeyi istediğin an değiştirebilirsin.",
+    "interests": "Ne okumayı seversin?",
+    "goal": "Neden okuyorsun?",
+    "goals": {
+      "exam": "Sınav (YDS, YÖKDİL, IELTS…)",
+      "work": "İş",
+      "academic": "Makale ve tez okumak",
+      "general": "Keyif, genel gelişim"
+    },
+    "start": "Başla",
+    "save": "Kaydet",
+    "skip": "Şimdi değil",
+    "private": "Cevapların yalnızca bu telefonda durur."
+  },
   "texts": {
     "title": "Metinler",
     "level": "Seviye {{level}}",
@@ -22,6 +46,7 @@
       "society": "İnsan ve toplum"
     },
     "continue": "Devam et",
+    "suggested": "Sana göre",
     "ownText": "Kendi metnim",
     "allLevels": "Tümü",
     "state": { "unread": "Okunmadı", "started": "Yarım", "read": "Okundu" },
@@ -291,6 +316,10 @@
   },
   "settings": {
     "title": "Ayarlar",
+    "reading": "Okuma",
+    "profile": "Seviye ve ilgi alanları",
+    "profileHelp": "İlk açılışta sorulan üç soru. Metin listesinin başındaki öneriler buna göre seçilir.",
+    "profileNone": "Seçilmedi",
     "review": "Tekrar",
     "newPerDay": "Günde yeni kart",
     "newPerDayHelp": "Her gün ilk kez sorulacak en fazla kart sayısı. Vakti gelen tekrarlar bu sınıra girmez.",

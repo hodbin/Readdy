@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS, findText, visibleTextsByLevel } from '@/content';
+import { suggest, type Profile } from '@/content/profile';
 import {
   NO_FILTER,
   READ_STATES,
@@ -28,6 +29,7 @@ import {
   parseOwnTextId,
   type OwnTextSummary,
 } from '@/db/ownTexts';
+import { getProfile } from '@/db/profileStore';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { getShelfFilter, keepShelfFilter } from '@/db/shelfStore';
 import { deletePageImages } from '@/device/pageImages';
@@ -53,6 +55,7 @@ export default function TextsScreen() {
   const [ownToDelete, setOwnToDelete] = useState<OwnTextSummary | null>(null);
   const [places, setPlaces] = useState<Record<string, ReadingPlace>>({});
   const [filter, setFilter] = useState<ShelfFilter>(getShelfFilter);
+  const [profile, setProfile] = useState<Profile | null>(getProfile);
   // Nothing is shown before the first read: the rows to go on with would
   // push the list down a moment later.
   const [ready, setReady] = useState(false);
@@ -74,6 +77,9 @@ export default function TextsScreen() {
       ])
         .then(([counts, read, scanned, own, where]) => {
           if (cancelled) return;
+          // The questions may have been answered again in the settings meanwhile.
+          setProfile(getProfile());
+          setFilter(getShelfFilter());
           setPlaces(where);
           setReady(true);
           setSavedCounts(counts);
@@ -119,6 +125,19 @@ export default function TextsScreen() {
       (id) => titleOf(id) !== null,
     ).map((id) => ({ id, ...titleOf(id)!, percent: percentRead(places[id].fraction) }));
   }, [places, readIds, ownTexts, t]);
+
+  // What to read next by the user's own answers, without what stands under "Devam et".
+  const suggested = useMemo(
+    () =>
+      profile
+        ? suggest(
+            visibleTextsByLevel(SHOW_DRAFTS).flatMap((group) => group.texts),
+            profile,
+            (text) => stateOf(text) === 'unread',
+          )
+        : [],
+    [profile, stateOf],
+  );
 
   const onConfirmDelete = () => {
     const page = toDelete;
@@ -194,6 +213,29 @@ export default function TextsScreen() {
                 <View style={styles.progress}>
                   <View style={[styles.progressDone, { width: `${item.percent}%` }]} />
                 </View>
+              </Pressable>
+            </Link>
+          ))}
+        </View>
+      )}
+      {suggested.length > 0 && (
+        <View>
+          <Text style={styles.section}>{t('texts.suggested')}</Text>
+          {suggested.map((text) => (
+            <Link
+              key={text.id}
+              href={{ pathname: '/reader/[id]', params: { id: text.id } }}
+              asChild
+            >
+              <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
+                <Text style={styles.title} numberOfLines={1}>
+                  {text.title}
+                </Text>
+                <Text style={styles.meta}>
+                  {text.level} ·{' '}
+                  {text.topic ? t(`texts.topic.${text.topic}`) : t('texts.genre.story')} ·{' '}
+                  {t('texts.minutes', { n: readingMinutes(wordCount(text)) })}
+                </Text>
               </Pressable>
             </Link>
           ))}
