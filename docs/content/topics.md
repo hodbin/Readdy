@@ -40,6 +40,16 @@ real; its sources are opened and listed in the text file before it is written
 14. The longest walk: a man who walked around the world
 15. What a 500-year-old shipwreck tells us about a king's last meal (Mary Rose)
 
+## Topics (fixed 2026-12-22)
+
+Every text that is not a story names one in `topic`: technology (machines,
+engineering, inventions), science (experiments, the body and the brain,
+medicine, space), history (an event or a person of the past), geography
+(places, maps, the sea and the land), nature (plants, animals, landscape,
+climate), society (how people live and work together today). When two fit,
+take the one a reader would look for it under. Choose the next texts so that
+no topic falls far behind at a level.
+
 ## Balance to keep
 
 - People, science, history, cities and nature in roughly equal parts.

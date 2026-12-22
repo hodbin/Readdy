@@ -22,6 +22,17 @@ export type TextStatus = 'draft' | 'reviewed';
 export type Genre = 'story' | 'real' | 'article';
 export const GENRES: Genre[] = ['story', 'real', 'article'];
 
+/** What a text is about; a story has none. The list is fixed so that texts can be told apart. */
+export type Topic = 'technology' | 'science' | 'history' | 'geography' | 'nature' | 'society';
+export const TOPICS: Topic[] = [
+  'technology',
+  'science',
+  'history',
+  'geography',
+  'nature',
+  'society',
+];
+
 export interface TextSource {
   title: string;
   publisher: string;
@@ -38,6 +49,8 @@ export interface ReadingText {
   status: TextStatus;
   /** An in-app text always has one; a text the user brought in has none. */
   genre?: Genre;
+  /** Every in-app text that is not a story has one. */
+  topic?: Topic;
   /** Paragraphs, each a list of sentences. */
   paragraphs: string[][];
   /**
@@ -82,6 +95,11 @@ export function validateText(value: unknown): string[] {
     problems.push('genre must be story, real or article');
   } else if ((text.genre === 'real') !== (text.sources !== undefined)) {
     problems.push('a real text names its sources; a story or an article has none');
+  }
+  if (text.genre === 'story' ? text.topic !== undefined : !TOPICS.includes(text.topic as Topic)) {
+    problems.push(
+      `a text that is not a story has a topic (${TOPICS.join(', ')}); a story has none`,
+    );
   }
   if (text.sources !== undefined) {
     if (!Array.isArray(text.sources) || text.sources.length === 0) {

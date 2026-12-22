@@ -73,7 +73,7 @@ describe('validateText', () => {
       status: 'published',
       paragraphs: [[], ['ok', ' padded ']],
     });
-    expect(problems).toHaveLength(7);
+    expect(problems).toHaveLength(8);
   });
 
   it('checks the sources of a text', () => {
@@ -83,6 +83,7 @@ describe('validateText', () => {
       level: 'B1',
       status: 'draft',
       genre: 'real',
+      topic: 'history',
       paragraphs: [['One two three.', 'Four five.']],
     };
     const source = { title: 'A page', publisher: 'A paper', url: 'https://example.org/a' };
@@ -90,8 +91,12 @@ describe('validateText', () => {
     expect(validateText({ ...text, sources: [] })).toHaveLength(1);
     // What is real names its sources; what is made up has none.
     expect(validateText(text)).toHaveLength(1);
-    expect(validateText({ ...text, genre: 'story' })).toEqual([]);
-    expect(validateText({ ...text, genre: 'story', sources: [source] })).toHaveLength(1);
+    const story = { ...text, genre: 'story', topic: undefined };
+    expect(validateText(story)).toEqual([]);
+    expect(validateText({ ...story, sources: [source] })).toHaveLength(1);
+    // A story has no topic; anything else has one from the list.
+    expect(validateText({ ...story, topic: 'history' })).toHaveLength(1);
+    expect(validateText({ ...text, sources: [source], topic: 'sport' })).toHaveLength(1);
     expect(
       validateText({ ...text, sources: [{ ...source, publisher: ' ', url: 'example.org' }] }),
     ).toEqual(['source 0 needs a title and a publisher', 'source 0 needs an https address']);

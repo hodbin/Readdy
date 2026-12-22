@@ -568,6 +568,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   `real` exactly when it has `sources`). The three early sample pieces
   without sources (`why-we-forget-new-words`, `the-map-of-quiet-places`,
   `the-repair-cafe`) are `article`, the choice awaits the owner's word.
+  A text that is not a story also has a `topic` from a fixed list (asked
+  by the owner 2026-12-22: technology, science, history, geography,
+  nature, society; described in `docs/content/topics.md`), shown in its
+  row; a story shows "Hikâye". The topics of the 26 texts were set in a
+  session and await the owner's word; new texts get one when written. The
+  "Taslak" badge is no longer shown in the list (the owner, 2026-12-22);
+  the draft status and its rules are unchanged.
 - All three tabs are built when the app starts (`lazy: false`) and load
   their data then, not on the first visit: the owner saw a tab being laid
   out (2026-12-22). A tab reads everything before it shows anything. The

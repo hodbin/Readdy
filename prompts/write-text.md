@@ -51,7 +51,9 @@ its own.
 ## The file
 
 `content/texts/<id>.json` with `"status": "draft"`, a `genre` (`real` for a
-text retold from sources, `story` for an invented one), the paragraphs split into
+text retold from sources, `story` for an invented one), for a text that is
+not a story a `topic` (technology, science, history, geography, nature,
+society: the one a reader would look for it under), the paragraphs split into
 sentences, and `sources`: title, publisher and https address of every page
 the facts were taken from. Then the explanations (`prompts/annotate.md`), the
 example sentences (`prompts/examples.md`) and `npm run review-pages`. Only

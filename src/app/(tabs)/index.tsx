@@ -375,10 +375,10 @@ export default function TextsScreen() {
                 <Text style={[styles.title, state === 'read' && styles.titleRead]}>
                   {item.title}
                 </Text>
-                {item.status === 'draft' && <Text style={styles.badge}>{t('texts.draft')}</Text>}
               </View>
               <Text style={styles.meta}>
-                {item.level} · {item.genre ? `${t(`texts.genre.${item.genre}`)} · ` : ''}
+                {item.level} ·{' '}
+                {item.topic ? t(`texts.topic.${item.topic}`) : t('texts.genre.story')} ·{' '}
                 {t('texts.minutes', { n: readingMinutes(wordCount(item)) })}
                 {savedCounts[item.id]
                   ? ` · ${t('texts.savedCount', { n: savedCounts[item.id] })}`
@@ -445,17 +445,6 @@ const makeStyles = (colors: Palette) =>
     },
     cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     title: { flex: 1, fontFamily: readingFont, fontSize: 19, lineHeight: 26, color: colors.text },
-    badge: {
-      fontSize: 11,
-      letterSpacing: 0.5,
-      color: colors.badgeText,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.badgeText,
-      paddingHorizontal: 6,
-      paddingVertical: 1,
-      borderRadius: radius.sm,
-      textTransform: 'uppercase',
-    },
     read: { color: colors.text },
     titleRead: { color: colors.muted },
     filters: {
