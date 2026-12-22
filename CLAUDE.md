@@ -79,6 +79,17 @@ the owner to start the next.
   agents read most sources through the fetch tool's summaries, and three
   texts took the meanings of common words from the other texts before a
   read-through: check facts and generic meanings when the owner asks.
+- Added 2026-12-22 at the owner's request, two texts a level, prepared the
+  same way (eight Opus agents in worktrees, about 8 to 15 minutes each;
+  this time most agents downloaded the pages and read their own text).
+  Drafts awaiting the owner's read-through: B1 `the-day-of-two-noons`,
+  `the-library-on-a-camel` (sources read through summaries; the boy's story
+  rests on one Voice of America report); B2
+  `the-letters-under-your-fingers`, `the-ship-that-kept-its-crew`; C1
+  `the-day-the-sun-reached-the-wires`, `the-machine-from-the-sea-floor`; C2
+  `the-flower-that-never-ruined-holland`, `the-man-the-textbooks-made`.
+  Smithsonian, the Science Museum, History Today and Network Rail also
+  refuse automated reading.
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
