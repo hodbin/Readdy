@@ -25,6 +25,7 @@ import theLibraryOnACamel from './the-library-on-a-camel.json';
 import theLettersUnderYourFingers from './the-letters-under-your-fingers.json';
 import theDayTheSunReachedTheWires from './the-day-the-sun-reached-the-wires.json';
 import theFlowerThatNeverRuinedHolland from './the-flower-that-never-ruined-holland.json';
+import theShipThatKeptItsCrew from './the-ship-that-kept-its-crew.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -52,4 +53,5 @@ export const TEXT_FILES: unknown[] = [
   theLettersUnderYourFingers,
   theDayTheSunReachedTheWires,
   theFlowerThatNeverRuinedHolland,
+  theShipThatKeptItsCrew,
 ];
