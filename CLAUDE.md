@@ -673,6 +673,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   ("compression" beside "compress"). The Turkish has not been read by the
   owner. The example sentences are stored but shown nowhere yet. 254 rarer
   words for m, o, q, u were drafted and left out.
+  A word the store lacks is tried in British spelling (`respell`), then as
+  the word it is built from (`rootsOf`, shown with `related` and a note;
+  no prefixes and no "-less", the root would mislead), then by the parts
+  of a hyphenated word: 86% on the owner's article.
+  Ready-made data was looked into 2026-12-23 (a research agent; licences
+  read on the primary pages where they opened): nothing with Turkish
+  meanings can be bundled (Wiktionary, FreeDict, KeNet are copyleft, PanLex
+  non-commercial; Wikidata lexemes are CC0 but thin). For levels only the
+  CEFR-J Wordlist (7,799 words, A1 to B2, its own terms: commercial use
+  with citation, no share-alike) is clean; Oxford 3000/5000, English
+  Vocabulary Profile, Kelly, the Academic Collocation List are not usable;
+  Octanove C1/C2, NGSL, NAWL are CC BY-SA. Nothing was added: the owner
+  has to see the licence and say yes first.
   Planned, not built: asking a model only for what the store lacks and
   adding the answers to it (needs the server and the owner's decision).
 - **Example sentences** (`src/content/examples.ts`, asked by the owner
