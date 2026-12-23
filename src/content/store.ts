@@ -41,7 +41,7 @@ const WORD = /^[a-z]+(?:['-][a-z]+)*$/;
 const wordsOf = (text: string) => text.toLowerCase().match(/[a-z]+(?:['-][a-z]+)*/g) ?? [];
 
 /** Whether a written form may be a form of a dictionary word: same word, or the same beginning. */
-function isFormOf(form: string, word: string): boolean {
+export function isFormOf(form: string, word: string): boolean {
   if (form === word) return true;
   // Regular endings change the last letters at most: "carried" and "carry", "bigger" and "big".
   const shared = Math.max(3, word.length - 2);

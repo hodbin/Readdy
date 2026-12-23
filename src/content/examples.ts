@@ -40,6 +40,11 @@ export interface Example {
   translation: string;
   /** The explanation of every word, when the example has been analysed. */
   gloss: SentenceGloss | null;
+  /**
+   * Set for an example from the word store: written for the dictionary
+   * meaning of the word, not for the meaning in the user's sentence.
+   */
+  loose?: true;
 }
 
 /** The marked words of an example as one string: "woke … up". */

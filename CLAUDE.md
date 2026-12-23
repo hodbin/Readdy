@@ -671,8 +671,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   owner's article the known running words rose from 70% to 83%; what is
   still missing is names, technical terms and derived forms
   ("compression" beside "compress"). The Turkish has not been read by the
-  owner. The example sentences are stored but shown nowhere yet. 254 rarer
-  words for m, o, q, u were drafted and left out.
+  owner.
   A word the store lacks is tried in British spelling (`respell`), then as
   the word it is built from (`rootsOf`, shown with `related` and a note;
   no prefixes and no "-less", the root would mislead), then by the parts
@@ -699,6 +698,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   5,004 entries more: 12,870 prepared entries, about 3 MB with the levels.
   On the owner's article 90% of the running words are known; the rest is
   names, abbreviations and narrow terms.
+  The example sentences are used since 2026-12-23 (`storeExamples`, found
+  by the picked word's dictionary form, with the place of the word in the
+  sentence): the reader shows one under a looked-up word of an own text,
+  and a saved word without an explanation (own text, camera, by hand) is
+  asked in it as well as in its own sentence (`examplesOf`, marked
+  `loose`). The answer side then shows the user's own sentence and says
+  the meaning may differ. Not seen in the browser or on the phone.
   Planned, not built: asking a model only for what the store lacks and
   adding the answers to it (needs the server and the owner's decision).
 - **Example sentences** (`src/content/examples.ts`, asked by the owner

@@ -1,5 +1,14 @@
 import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../../content/lexicon';
-import { knownUnits, levelOf, peekByForm, respell, rootsOf, type Prepared } from '../lexicon';
+import {
+  knownUnits,
+  levelOf,
+  peekByForm,
+  respell,
+  rootsOf,
+  storeExamples,
+  type Prepared,
+} from '../lexicon';
+import { examplesOf } from '../meaning';
 import { lowestLevels, parseStoreDraft, STORE_LEVELS, validateStore } from '../store';
 
 const DRAFT = `% a comment
@@ -117,6 +126,28 @@ describe('the prepared entries in the store', () => {
     ]);
   });
 
+  it('gives the example of a picked word with the place of the word in it', () => {
+    const [example] = storeExamples('Allocated', prepared);
+    expect(example.sentence).toBe('The council allocated more money to schools.');
+    expect(example.sentence.slice(...example.spans[0])).toBe('allocated');
+    expect(example.translation).toBe('Belediye okullara daha çok para ayırdı.');
+    expect(storeExamples('unknown', prepared)).toEqual([]);
+  });
+
+  it('gives the example of a picked phrase, split or not', () => {
+    const [example] = storeExamples('carried … out', prepared);
+    expect(example.spans.map(([start, end]) => example.sentence.slice(start, end))).toEqual([
+      'carried',
+      'out',
+    ]);
+  });
+
+  it("finds the word in nearly every example of the app's store", () => {
+    const entries = LEXICON_ENTRIES as { word: string }[];
+    const found = entries.filter((entry) => storeExamples(entry.word).length > 0);
+    expect(found.length).toBeGreaterThan(entries.length * 0.97);
+  });
+
   it('finds a prepared unit in a sentence', () => {
     const found = knownUnits(['they', 'carry', 'out', 'the', 'plan'], [], prepared);
     expect(found.map((unit) => unit.base)).toEqual(['carry out']);
@@ -155,5 +186,16 @@ describe('levels', () => {
     expect(levelOf('abandon')).toBe('B1');
     expect(levelOf('Abandon')).toBe('B1');
     expect(levelOf('zzz')).toBeUndefined();
+  });
+});
+
+describe('a saved word without an explanation', () => {
+  it("is asked in the store's sentence too, marked as loose", () => {
+    const sentence = 'They allege that nobody warned them.';
+    const examples = examplesOf({ sentence, spans: [[5, 11]], sourceTextId: 'own-1' });
+    expect(examples).toHaveLength(1);
+    expect(examples[0].loose).toBe(true);
+    expect(examples[0].gloss).toBeNull();
+    expect(examples[0].sentence.slice(...examples[0].spans[0])).toMatch(/^alleg/);
   });
 });

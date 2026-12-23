@@ -43,7 +43,7 @@ import { spacing, useThemed, type Palette, radius, readingFont } from '@/compone
 import { findText, SHOW_DRAFTS } from '@/content';
 import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
-import { knownUnits } from '@/content/lexicon';
+import { knownUnits, storeExamples } from '@/content/lexicon';
 import { peekByForm, registerOwnText } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
@@ -1877,6 +1877,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     unexplained && selection && picked?.wordIndexes.length === 1
       ? peekByForm(selection.surface)
       : [];
+  // A sentence the word store has for the picked word or phrase.
+  const ownExample = unexplained && selection ? storeExamples(selection.surface)[0] : undefined;
   // Units of the word store that the picked words are part of in this sentence.
   const ownUnits =
     unexplained && picked
@@ -2611,6 +2613,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                   {`  ${unit.meaning}`}
                 </Text>
               ))}
+              {ownExample && (
+                <Text style={styles.barExample}>
+                  {ownExample.sentence}
+                  <Text style={styles.barExampleTr}>{`  ${ownExample.translation}`}</Text>
+                </Text>
+              )}
               {unexplained && (
                 <Text style={styles.barHint}>
                   {t(
@@ -2908,6 +2916,13 @@ const makeStyles = (colors: Palette) =>
     barWordText: { flex: 1 },
     barWord: { fontFamily: readingFont, fontSize: 21, fontWeight: '700', color: colors.text },
     barHint: { fontSize: 13, color: colors.muted, marginTop: 2 },
+    barExample: {
+      fontFamily: readingFont,
+      fontSize: 14,
+      color: colors.text,
+      marginTop: spacing.xs,
+    },
+    barExampleTr: { fontFamily: undefined, fontSize: 13, color: colors.muted, fontStyle: 'italic' },
     meaning: { fontSize: 17, color: colors.text, marginTop: spacing.xs },
     pieces: { maxHeight: 132, marginTop: spacing.xs },
     translation: { fontSize: 15, color: colors.muted, marginTop: spacing.sm, fontStyle: 'italic' },

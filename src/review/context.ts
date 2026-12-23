@@ -15,6 +15,8 @@ export interface CardContext {
   gloss: SentenceGloss | null;
   /** Whether this is the sentence the word was saved from. */
   original: boolean;
+  /** Set for a sentence of the word store: the word may mean something else in the user's own. */
+  loose?: true;
 }
 
 /**
@@ -50,5 +52,6 @@ export function pickContext(
     translation: example.translation,
     gloss: example.gloss,
     original: false,
+    ...(example.loose ? { loose: true as const } : {}),
   };
 }

@@ -837,6 +837,13 @@ export default function ReviewScreen() {
                   />
                 </>
               )}
+              {context.loose && (
+                <>
+                  <Text style={styles.fromText}>{t('review.inOwn')}</Text>
+                  <Text style={styles.textSentence}>{word.sentence}</Text>
+                  <Text style={styles.source}>{t('review.looseExample')}</Text>
+                </>
+              )}
               {context.original && gloss && (
                 <Text style={styles.translation}>{gloss.translation}</Text>
               )}

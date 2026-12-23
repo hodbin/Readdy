@@ -11,7 +11,7 @@ import {
   type SentenceGloss,
 } from './glossary';
 import { ALL_TEXTS } from './index';
-import type { Peek } from './lexicon';
+import { storeExamples, type Peek } from './lexicon';
 import type { ReadingText } from './types';
 
 type GlossIndex = Map<string, Map<string, SentenceGloss>>;
@@ -220,6 +220,17 @@ function buildExamples(texts: ReadingText[]): ExampleIndex {
  */
 export function examplesOf(entry: Entry, texts?: ReadingText[]): Example[] {
   const explained = explainEntry(entry, texts);
+  // A word without an explanation (the user's own text or book): the word store's sentence.
+  if (!explained && !texts) {
+    const surface = entry.spans.map(([start, end]) => entry.sentence.slice(start, end)).join(' ');
+    return storeExamples(surface).map((example) => ({
+      sentence: example.sentence,
+      spans: example.spans,
+      translation: example.translation,
+      gloss: null,
+      loose: true,
+    }));
+  }
   if (!explained || !entry.sourceTextId) return [];
   const index = texts ? buildExamples(texts) : (appExamples ??= buildExamples(ALL_TEXTS));
   return index.get(exampleKey(entry.sourceTextId, explained)) ?? [];

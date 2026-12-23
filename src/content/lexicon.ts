@@ -1,7 +1,11 @@
 import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../content/lexicon';
+import { tokenize } from '@/reader/tokenize';
+import type { Span } from '@/reader/selection';
+
 import { mergeGloss, type SentenceGloss, type UnitKind } from './glossary';
 import { ALL_TEXTS, EXPLANATION_LANGUAGE } from './index';
 import {
+  isFormOf,
   isUnitKind,
   lowestLevels,
   storeKey,
@@ -439,4 +443,82 @@ export function knownByTexts(texts: ReadingText[] = ALL_TEXTS): {
 } {
   const lexicon = build(texts, NOTHING_PREPARED);
   return { words: [...lexicon.lemmas.keys()].sort(), units: [...lexicon.units.keys()].sort() };
+}
+
+/** A prepared entry's example sentence, with the place of the word in it. */
+export interface StoreExample {
+  /** Dictionary form of the word or unit the sentence was written for. */
+  word: string;
+  meaning: string;
+  sentence: string;
+  translation: string;
+  spans: Span[];
+}
+
+/** Where the words of an entry stand in its example: one span a word, in order. */
+function spansIn(sentence: string, word: string): Span[] | null {
+  const tokens = tokenize(sentence).filter((token) => token.isWord);
+  const spans: Span[] = [];
+  let from = 0;
+  for (const part of word.split(' ')) {
+    const at = tokens.findIndex(
+      (token, index) => index >= from && isFormOf(token.text.toLowerCase(), part),
+    );
+    if (at < 0) return null;
+    spans.push([tokens[at].start, tokens[at].end]);
+    from = at + 1;
+  }
+  return spans;
+}
+
+let examplesByWord: Map<string, StoreExample[]> | null = null;
+
+function buildStoreExamples(prepared: Prepared): Map<string, StoreExample[]> {
+  const index = new Map<string, StoreExample[]>();
+  for (const entry of prepared.entries) {
+    const meaning = prepared.meanings[storeKey(entry)];
+    const spans = meaning ? spansIn(entry.example, entry.word) : null;
+    if (!meaning || !spans) continue;
+    const list = index.get(entry.word) ?? [];
+    list.push({
+      word: entry.word,
+      meaning: meaning.meaning,
+      sentence: entry.example,
+      translation: meaning.example,
+      spans,
+    });
+    index.set(entry.word, list);
+  }
+  return index;
+}
+
+/**
+ * The prepared example sentences for a word or phrase as the user picked
+ * it ("allocated", "carried … out"): found by its dictionary form, one per
+ * kind the store has it as. They show the word in its first dictionary
+ * meaning, which need not be the meaning in the user's own sentence.
+ */
+export function storeExamples(surface: string, prepared?: Prepared): StoreExample[] {
+  const index = prepared
+    ? buildStoreExamples(prepared)
+    : (examplesByWord ??= buildStoreExamples(APP_PREPARED));
+  const parts = tokenize(surface.toLowerCase())
+    .filter((token) => token.isWord)
+    .map((token) => token.text.replace(/[’']s?$/, ''));
+  if (parts.length === 0) return [];
+  // Every part as it stands, respelt, or without a regular ending.
+  const choices = parts.map((part) => [part, ...respell(part), ...stemsOf(part)]);
+  if (parts.length === 1) {
+    for (const candidate of choices[0]) {
+      const found = index.get(candidate);
+      if (found) return found;
+    }
+    return [];
+  }
+  // A phrase: the first part may be inflected ("carried out"), the others as written first.
+  for (const head of choices[0]) {
+    const found = index.get([head, ...parts.slice(1)].join(' '));
+    if (found) return found;
+  }
+  return [];
 }
