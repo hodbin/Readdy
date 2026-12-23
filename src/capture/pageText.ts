@@ -14,14 +14,28 @@ const ABBREVIATIONS = new Set([
   ...['fig', 'figs', 'eq', 'eqs', 'sec', 'ref', 'refs', 'al', 'cf'],
 ]);
 
+/** Letters some fonts draw as one sign: a word with one would not be found in any word list. */
+const LIGATURES: Record<string, string> = {
+  '\uFB00': 'ff',
+  '\uFB01': 'fi',
+  '\uFB02': 'fl',
+  '\uFB03': 'ffi',
+  '\uFB04': 'ffl',
+  '\uFB05': 'st',
+  '\uFB06': 'st',
+};
+
 /**
  * One recognised block as running text: line breaks become spaces, a word
  * split over two lines with a hyphen is put together again, repeated spaces
- * are dropped.
+ * are dropped. Joined letters are written out, and a sentence set right
+ * against the one before ("Broadcasting.She was") gets its space.
  */
 export function joinLines(block: string): string {
   return (
     block
+      .replace(/[\uFB00-\uFB06]/g, (sign) => LIGATURES[sign])
+      .replace(/(\p{Ll}{3})\.(\p{Lu}\p{Ll})/gu, '$1. $2')
       // "exam-\nple" is one word; "well-\nKnown" (a capital follows) keeps its hyphen.
       .replace(/(\p{L})[-\u2010]\s*\n\s*(\p{Ll})/gu, '$1$2')
       .replace(/\s+/g, ' ')

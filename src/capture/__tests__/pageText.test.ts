@@ -7,6 +7,18 @@ describe('joinLines', () => {
     );
   });
 
+  it('writes joined letters out and parts two sentences set against each other', () => {
+    expect(joinLines('a coarse classi\uFB01cation of the o\uFB03ce \uFB02oor')).toBe(
+      'a coarse classification of the office floor',
+    );
+    expect(joinLines('Digital Multimedia Broadcasting.She was an editor.')).toBe(
+      'Digital Multimedia Broadcasting. She was an editor.',
+    );
+    expect(joinLines('See www.example.com and e.g.Paris at 3.30 p.m.')).toBe(
+      'See www.example.com and e.g.Paris at 3.30 p.m.',
+    );
+  });
+
   it('keeps a real hyphen', () => {
     expect(joinLines('a well-known writer')).toBe('a well-known writer');
     expect(joinLines('the Anglo-\nSaxon kings')).toBe('the Anglo- Saxon kings');
