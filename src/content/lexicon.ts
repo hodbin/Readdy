@@ -1,5 +1,7 @@
+import { LEXICON_ENTRIES, LEXICON_MEANINGS } from '../../content/lexicon';
 import { mergeGloss, type SentenceGloss, type UnitKind } from './glossary';
-import { ALL_TEXTS } from './index';
+import { ALL_TEXTS, EXPLANATION_LANGUAGE } from './index';
+import { isUnitKind, storeKey, type StoreEntry, type StoreMeanings } from './store';
 import type { ReadingText } from './types';
 
 /**
@@ -88,7 +90,18 @@ function count<T extends { count: number }>(
 
 const isRun = (words: number[]) => words.every((at, n) => n === 0 || at === words[n - 1] + 1);
 
-function build(texts: ReadingText[]): Lexicon {
+/** The prepared entries with their meanings in the explanation language. */
+export interface Prepared {
+  entries: StoreEntry[];
+  meanings: StoreMeanings;
+}
+const NOTHING_PREPARED: Prepared = { entries: [], meanings: {} };
+const APP_PREPARED: Prepared = {
+  entries: LEXICON_ENTRIES as StoreEntry[],
+  meanings: (LEXICON_MEANINGS[EXPLANATION_LANGUAGE] ?? {}) as StoreMeanings,
+};
+
+function build(texts: ReadingText[], prepared: Prepared): Lexicon {
   const forms = new Map<string, Sense[]>();
   const lemmas = new Map<string, Sense[]>();
   const seenWith = new Map<string, Map<string, number>>();
@@ -143,6 +156,32 @@ function build(texts: ReadingText[]): Lexicon {
   for (const list of forms.values()) list.sort(byCount);
   for (const list of lemmas.values()) list.sort(byCount);
   for (const list of units.values()) list.sort(byCount);
+
+  // The prepared entries come after what the texts say: a meaning that was
+  // written for a sentence of the app has been met, these have not.
+  for (const entry of prepared.entries) {
+    const meaning = prepared.meanings[storeKey(entry)]?.meaning;
+    if (!meaning) continue;
+    if (isUnitKind(entry.kind)) {
+      const parts = entry.word.split(' ');
+      const key = parts.map((part) => plain(part, lemmaOf, lemmas)).join(' ');
+      const list = units.get(key) ?? [];
+      if (!list.some((sense) => sense.meaning === meaning)) {
+        list.push({ kind: entry.kind, base: entry.word, meaning, count: 0 });
+      }
+      units.set(key, list);
+      longestUnit = Math.max(longestUnit, parts.length);
+      continue;
+    }
+    const sense = { word: entry.word, meaning, count: 0 };
+    for (const index of [forms, lemmas]) {
+      const list = index.get(entry.word) ?? [];
+      if (!list.some((other) => other.word === entry.word && other.meaning === meaning)) {
+        list.push(sense);
+      }
+      index.set(entry.word, list);
+    }
+  }
   return { forms, lemmas, lemmaOf, units, longestUnit };
 }
 
@@ -182,8 +221,10 @@ function plain(form: string, lemmaOf: Map<string, string>, lemmas: Map<string, S
 }
 
 let appLexicon: Lexicon | null = null;
-const lexiconOf = (texts?: ReadingText[]) =>
-  texts ? build(texts) : (appLexicon ??= build(ALL_TEXTS));
+const lexiconOf = (texts?: ReadingText[], prepared?: Prepared) =>
+  texts
+    ? build(texts, prepared ?? NOTHING_PREPARED)
+    : (appLexicon ??= build(ALL_TEXTS, APP_PREPARED));
 
 const MAX_FORM_MEANINGS = 3;
 
@@ -192,8 +233,8 @@ const MAX_FORM_MEANINGS = 3;
  * A form never seen as written is tried without a regular ending. Empty when
  * the store does not know the word.
  */
-export function peekByForm(text: string, texts?: ReadingText[]): Peek[] {
-  const lexicon = lexiconOf(texts);
+export function peekByForm(text: string, texts?: ReadingText[], prepared?: Prepared): Peek[] {
+  const lexicon = lexiconOf(texts, prepared);
   const form = text.toLowerCase();
   let senses = lexicon.forms.get(form) ?? lexicon.lemmas.get(form);
   if (!senses) {
@@ -210,8 +251,12 @@ export function peekByForm(text: string, texts?: ReadingText[]): Peek[] {
  * order: the longest one at each place, none overlapping. Inflected forms
  * count ("filled up with" for "fill up with").
  */
-export function knownUnits(words: readonly string[], texts?: ReadingText[]): KnownUnit[] {
-  const lexicon = lexiconOf(texts);
+export function knownUnits(
+  words: readonly string[],
+  texts?: ReadingText[],
+  prepared?: Prepared,
+): KnownUnit[] {
+  const lexicon = lexiconOf(texts, prepared);
   const plainWords = words.map((word) =>
     plain(word.toLowerCase(), lexicon.lemmaOf, lexicon.lemmas),
   );
@@ -240,4 +285,16 @@ export function knownUnits(words: readonly string[], texts?: ReadingText[]): Kno
 export function lexiconSize(texts?: ReadingText[]): { words: number; units: number } {
   const lexicon = lexiconOf(texts);
   return { words: lexicon.lemmas.size, units: lexicon.units.size };
+}
+
+/**
+ * What the texts alone know: dictionary forms of words, and units by their
+ * words in dictionary form. For choosing what is still to be prepared.
+ */
+export function knownByTexts(texts: ReadingText[] = ALL_TEXTS): {
+  words: string[];
+  units: string[];
+} {
+  const lexicon = build(texts, NOTHING_PREPARED);
+  return { words: [...lexicon.lemmas.keys()].sort(), units: [...lexicon.units.keys()].sort() };
 }

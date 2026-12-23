@@ -7,3 +7,4 @@ docs/review
 eval/report.md
 eval/runs
 .claude
+content/lexicon/*.json
