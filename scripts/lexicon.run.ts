@@ -28,7 +28,8 @@ import {
 const ROOT = path.join(__dirname, '../content/lexicon');
 
 it('works on the word store', () => {
-  const { OUT, DRAFT } = process.env;
+  const OUT = process.env.OUT;
+  const DRAFT = process.env.DRAFT;
   const language = process.env.LANGUAGE_CODE ?? 'tr';
   if (!OUT && !DRAFT) throw new Error('Set OUT (list what is known) or DRAFT (put entries in).');
   const entriesFile = path.join(ROOT, 'en.json');
