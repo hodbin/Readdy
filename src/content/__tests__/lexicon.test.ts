@@ -84,7 +84,7 @@ describe('the word store', () => {
   const texts = [sample()];
 
   it('puts the meaning met most often first', () => {
-    expect(peekByForm('filled', texts)).toEqual([
+    expect(peekByForm('filled', texts)).toMatchObject([
       { word: 'fill', meaning: 'doldurmak', base: null },
     ]);
     // Never seen as written: "fill" is known as a dictionary form.

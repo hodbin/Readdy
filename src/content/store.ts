@@ -6,7 +6,8 @@ import { UNIT_KINDS, type UnitKind } from './glossary';
  * and one example sentence. Unlike a text's explanations they belong to no
  * sentence of the user's: the screens show them as meanings that may differ.
  */
-const WORD_KINDS = ['noun', 'verb', 'adjective', 'adverb'] as const;
+// "function" is every other single word: prepositions, conjunctions, pronouns, numbers.
+const WORD_KINDS = ['noun', 'verb', 'adjective', 'adverb', 'function'] as const;
 const STORE_UNIT_KINDS = UNIT_KINDS.filter((kind) => kind !== 'grammar');
 export type StoreKind = (typeof WORD_KINDS)[number] | Exclude<UnitKind, 'grammar'>;
 export const STORE_KINDS: StoreKind[] = [...WORD_KINDS, ...STORE_UNIT_KINDS] as StoreKind[];
@@ -118,4 +119,21 @@ export function validateStore(entries: unknown, meanings: unknown): string[] {
   }
   for (const key of Object.keys(byKey)) if (!seen.has(key)) problems.push(`${key}: no entry`);
   return problems;
+}
+
+export const STORE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+export type StoreLevel = (typeof STORE_LEVELS)[number];
+
+/** The lowest level a word has in a table keyed by "word|kind". */
+export function lowestLevels(table: Record<string, string>): Map<string, StoreLevel> {
+  const lowest = new Map<string, StoreLevel>();
+  for (const [key, level] of Object.entries(table)) {
+    const word = key.slice(0, key.lastIndexOf('|'));
+    const at = STORE_LEVELS.indexOf(level as StoreLevel);
+    const before = lowest.get(word);
+    if (at >= 0 && (!before || at < STORE_LEVELS.indexOf(before))) {
+      lowest.set(word, level as StoreLevel);
+    }
+  }
+  return lowest;
 }

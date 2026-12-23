@@ -1,7 +1,14 @@
-import { LEXICON_ENTRIES, LEXICON_MEANINGS } from '../../content/lexicon';
+import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../content/lexicon';
 import { mergeGloss, type SentenceGloss, type UnitKind } from './glossary';
 import { ALL_TEXTS, EXPLANATION_LANGUAGE } from './index';
-import { isUnitKind, storeKey, type StoreEntry, type StoreMeanings } from './store';
+import {
+  isUnitKind,
+  lowestLevels,
+  storeKey,
+  type StoreEntry,
+  type StoreLevel,
+  type StoreMeanings,
+} from './store';
 import type { ReadingText } from './types';
 
 /**
@@ -24,6 +31,15 @@ export interface Peek {
    * is built from ("compress" for "compression", the halves of "long-term").
    */
   related?: true;
+  /** The word's CEFR level, where a list gives one (content/lexicon/SOURCES.md). */
+  level?: StoreLevel;
+}
+
+let levels: Map<string, StoreLevel> | null = null;
+/** The CEFR level of a dictionary form, when known: the lowest among its kinds. */
+export function levelOf(word: string): StoreLevel | undefined {
+  levels ??= lowestLevels(LEXICON_LEVELS);
+  return levels.get(word.toLowerCase());
 }
 
 /** A unit of the store found in a sentence. */
@@ -359,7 +375,10 @@ export function peekByForm(text: string, texts?: ReadingText[], prepared?: Prepa
 }
 
 const MAX_ROOT_MEANINGS = 2;
-const toPeek = ({ word, meaning }: Sense): Peek => ({ word, meaning, base: null });
+const toPeek = ({ word, meaning }: Sense): Peek => {
+  const level = levelOf(word);
+  return level ? { word, meaning, base: null, level } : { word, meaning, base: null };
+};
 
 /** The meanings of a form as written, as a dictionary form, or without a regular ending. */
 function sensesOf(lexicon: Lexicon, form: string): Sense[] | undefined {

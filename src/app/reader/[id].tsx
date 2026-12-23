@@ -2601,6 +2601,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               {ownPeeks.map((peek, index) => (
                 <Text key={index} style={styles.piece}>
                   <Text style={styles.pieceWord}>{peek.word}</Text>
+                  {peek.level ? <Text style={styles.pieceLevel}>{`  ${peek.level}`}</Text> : null}
                   {`  ${peek.meaning}`}
                 </Text>
               ))}
@@ -2912,6 +2913,7 @@ const makeStyles = (colors: Palette) =>
     translation: { fontSize: 15, color: colors.muted, marginTop: spacing.sm, fontStyle: 'italic' },
     piece: { fontSize: 15, color: colors.text, marginTop: 2 },
     pieceWord: { fontFamily: readingFont, fontWeight: '700' },
+    pieceLevel: { fontSize: 12, color: colors.muted },
     unitBox: {
       marginTop: spacing.sm,
       paddingTop: spacing.sm,

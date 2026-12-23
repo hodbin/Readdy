@@ -1,6 +1,6 @@
-import { LEXICON_ENTRIES, LEXICON_MEANINGS } from '../../../content/lexicon';
-import { knownUnits, peekByForm, respell, rootsOf, type Prepared } from '../lexicon';
-import { parseStoreDraft, validateStore } from '../store';
+import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../../content/lexicon';
+import { knownUnits, levelOf, peekByForm, respell, rootsOf, type Prepared } from '../lexicon';
+import { lowestLevels, parseStoreDraft, STORE_LEVELS, validateStore } from '../store';
 
 const DRAFT = `% a comment
 allocate | verb | ayırmak, tahsis etmek | The council allocated more money to schools. | Belediye okullara daha çok para ayırdı.
@@ -137,5 +137,23 @@ describe('rootsOf and respell', () => {
     expect(respell('color')).toContain('colour');
     expect(respell('analyzed')).toContain('analysed');
     expect(respell('traveling')).toContain('travelling');
+  });
+});
+
+describe('levels', () => {
+  it('keeps the lowest level of a word', () => {
+    const lowest = lowestLevels({ 'record|noun': 'A2', 'record|verb': 'B1', 'odd|noun': 'X9' });
+    expect(lowest.get('record')).toBe('A2');
+    expect(lowest.has('odd')).toBe(false);
+  });
+
+  it("reads the app's table", () => {
+    for (const [key, level] of Object.entries(LEXICON_LEVELS)) {
+      expect(key).toMatch(/^[a-z][a-z.' -]*\|(noun|verb|adjective|adverb|function)$/);
+      expect(STORE_LEVELS).toContain(level);
+    }
+    expect(levelOf('abandon')).toBe('B1');
+    expect(levelOf('Abandon')).toBe('B1');
+    expect(levelOf('zzz')).toBeUndefined();
   });
 });

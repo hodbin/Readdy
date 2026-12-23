@@ -227,6 +227,13 @@ export default function SettingsScreen() {
         )}
       </View>
 
+      <Text style={styles.heading}>{t('settings.sources')}</Text>
+      <View style={styles.card}>
+        <Text style={styles.help} selectable>
+          {t('settings.sourcesLevels')}
+        </Text>
+      </View>
+
       {settleTimes && (
         // Test builds only: what the reader measured on this phone.
         <>

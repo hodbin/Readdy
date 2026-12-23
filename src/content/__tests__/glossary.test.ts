@@ -350,8 +350,12 @@ describe('a text with explanations', () => {
   });
 
   it('finds what a word form means elsewhere in the texts', () => {
-    expect(peekByForm('Rain', [text])).toEqual([{ word: 'rain', meaning: 'yağmur', base: null }]);
-    expect(peekByForm('given', [text])).toEqual([{ word: 'give', meaning: 'vermek', base: null }]);
+    expect(peekByForm('Rain', [text])).toMatchObject([
+      { word: 'rain', meaning: 'yağmur', base: null },
+    ]);
+    expect(peekByForm('given', [text])).toMatchObject([
+      { word: 'give', meaning: 'vermek', base: null },
+    ]);
     // Only a pointer to its phrase: says nothing on its own.
     expect(peekByForm('spite', [text])).toEqual([]);
     expect(peekByForm('umbrella', [text])).toEqual([]);
