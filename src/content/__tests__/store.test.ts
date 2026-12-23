@@ -1,5 +1,5 @@
 import { LEXICON_ENTRIES, LEXICON_MEANINGS } from '../../../content/lexicon';
-import { knownUnits, peekByForm, type Prepared } from '../lexicon';
+import { knownUnits, peekByForm, respell, rootsOf, type Prepared } from '../lexicon';
 import { parseStoreDraft, validateStore } from '../store';
 
 const DRAFT = `% a comment
@@ -84,10 +84,58 @@ describe('the prepared entries in the store', () => {
     ]);
     expect(peekByForm('allocated', [], prepared)[0]?.word).toBe('allocate');
     expect(peekByForm('allocating', [], prepared)[0]?.word).toBe('allocate');
+    expect(peekByForm('Allocate’s', [], prepared)[0]?.related).toBeUndefined();
+  });
+
+  it('knows the other spelling as the same word', () => {
+    const british: Prepared = {
+      entries: [{ word: 'standardise', kind: 'verb', example: 'They standardise the sizes.' }],
+      meanings: { 'standardise|verb': { meaning: 'standartlaştırmak', example: 'x' } },
+    };
+    expect(peekByForm('standardized', [], british)).toEqual([
+      { word: 'standardise', meaning: 'standartlaştırmak', base: null },
+    ]);
+  });
+
+  it('gives the word a word is built from, marked as related', () => {
+    expect(peekByForm('allocation', [], prepared)).toEqual([
+      { word: 'allocate', meaning: 'ayırmak, tahsis etmek', base: null, related: true },
+    ]);
+    expect(peekByForm('allocations', [], prepared)[0]?.related).toBe(true);
+    // A prefix turns the meaning round: nothing is better than the wrong thing.
+    expect(peekByForm('unallocated', [], prepared)).toEqual([]);
+  });
+
+  it('gives the parts of a hyphenated word', () => {
+    const peeks = peekByForm('carry-allocate', [], {
+      entries: [...prepared.entries, { word: 'carry', kind: 'verb', example: 'I carry a bag.' }],
+      meanings: { ...prepared.meanings, 'carry|verb': { meaning: 'taşımak', example: 'x' } },
+    });
+    expect(peeks.map((peek) => `${peek.word}:${peek.related}`)).toEqual([
+      'carry:true',
+      'allocate:true',
+    ]);
   });
 
   it('finds a prepared unit in a sentence', () => {
     const found = knownUnits(['they', 'carry', 'out', 'the', 'plan'], [], prepared);
     expect(found.map((unit) => unit.base)).toEqual(['carry out']);
+  });
+});
+
+describe('rootsOf and respell', () => {
+  it('offers the words a word may be built from', () => {
+    expect(rootsOf('compression')).toContain('compress');
+    expect(rootsOf('classification')).toContain('classify');
+    expect(rootsOf('happily')).toContain('happy');
+    expect(rootsOf('bigger')).toContain('big');
+    expect(rootsOf('reduction')).toContain('reduce');
+    expect(rootsOf('careless')).toEqual([]);
+  });
+
+  it('offers the British spelling', () => {
+    expect(respell('color')).toContain('colour');
+    expect(respell('analyzed')).toContain('analysed');
+    expect(respell('traveling')).toContain('travelling');
   });
 });

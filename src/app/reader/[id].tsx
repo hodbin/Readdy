@@ -2613,9 +2613,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               {unexplained && (
                 <Text style={styles.barHint}>
                   {t(
-                    ownPeeks.length + ownUnits.length > 0
-                      ? 'review.peekElsewhere'
-                      : 'reader.ownHint',
+                    ownPeeks.some((peek) => peek.related)
+                      ? 'reader.peekRelated'
+                      : ownPeeks.length + ownUnits.length > 0
+                        ? 'review.peekElsewhere'
+                        : 'reader.ownHint',
                   )}
                 </Text>
               )}

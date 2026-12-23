@@ -117,6 +117,7 @@
     "alreadySaved": "Zaten kayıtlı: {{word}}",
     "saveFailed": "Kaydedilemedi. Tekrar dene.",
     "automatic": "Otomatik açıklama · kontrol edilmedi",
+    "peekRelated": "Bu kelimenin kendisi depoda yok; türediği kelimenin anlamı gösteriliyor.",
     "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin."
   },
   "words": {

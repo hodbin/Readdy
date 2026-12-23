@@ -19,6 +19,11 @@ export interface Peek {
   meaning: string;
   /** Dictionary form and its meaning, when that says more: "miss: kaçırmak". */
   base: string | null;
+  /**
+   * Set when the store does not know the word itself and this is a word it
+   * is built from ("compress" for "compression", the halves of "long-term").
+   */
+  related?: true;
 }
 
 /** A unit of the store found in a sentence. */
@@ -215,6 +220,94 @@ export function stemsOf(form: string): string[] {
   return found;
 }
 
+/** Spellings the store may keep the other way: it is written in British English. */
+const SPELLINGS: [RegExp, string][] = [
+  [/iz(e|es|ed|ing|ation|ations|er|ers)$/, 'is$1'],
+  [/yz(e|es|ed|ing)$/, 'ys$1'],
+  [/or(s|ed|ing|ful|less)?$/, 'our$1'],
+  [/er(s)?$/, 're$1'],
+  [/og(s)?$/, 'ogue$1'],
+  [/ense$/, 'ence'],
+  [/l(ed|ing|er|ers)$/, 'll$1'],
+];
+
+/** The same word in the other spelling: "standardized" gives "standardised", "color" "colour". */
+export function respell(form: string): string[] {
+  const found: string[] = [];
+  for (const [ending, other] of SPELLINGS) {
+    if (ending.test(form)) found.push(form.replace(ending, other));
+  }
+  return found;
+}
+
+/** Endings that make a new word of a word, with what may stand in their place. */
+const DERIVED: [string, string[]][] = [
+  ['ifications', ['ify']],
+  ['ification', ['ify']],
+  ['isations', ['ise']],
+  ['isation', ['ise']],
+  ['ations', ['', 'e', 'ate']],
+  ['ation', ['', 'e', 'ate']],
+  ['itions', ['e', 'ish']],
+  ['ition', ['e', 'ish']],
+  ['ctions', ['ct', 'ce']],
+  ['ction', ['ct', 'ce']],
+  ['ions', ['', 'e']],
+  ['ion', ['', 'e']],
+  ['ically', ['ic', 'ical']],
+  ['ably', ['able']],
+  ['ibly', ['ible']],
+  ['ily', ['y']],
+  ['ly', ['', 'le']],
+  ['iness', ['y']],
+  ['ness', ['']],
+  ['ments', ['']],
+  ['ment', ['']],
+  ['abilities', ['able']],
+  ['ability', ['able']],
+  ['ibility', ['ible']],
+  ['ities', ['', 'e']],
+  ['ity', ['', 'e']],
+  ['ers', ['', 'e']],
+  ['er', ['', 'e']],
+  ['ors', ['', 'e']],
+  ['or', ['', 'e']],
+  ['iest', ['y']],
+  ['ier', ['y']],
+  ['est', ['', 'e']],
+  ['able', ['', 'e']],
+  ['ible', ['', 'e']],
+  ['ful', ['']],
+  ['ous', ['', 'e']],
+  ['ive', ['', 'e']],
+  ['ical', ['ic', 'y']],
+  ['al', ['', 'e']],
+  ['ise', ['']],
+  ['ist', ['', 'e']],
+  ['ism', ['', 'e']],
+  ['ance', ['', 'e', 'ant']],
+  ['ence', ['', 'e', 'ent']],
+];
+
+/**
+ * Words a word may be built from: "compression" gives "compress",
+ * "happily" "happy", "bigger" "big". Endings that turn the meaning round
+ * ("-less") and all prefixes ("un-") are left alone: the root would mislead.
+ */
+export function rootsOf(form: string): string[] {
+  const found: string[] = [];
+  const add = (root: string) => {
+    if (root.length >= SHORTEST_STEM && root !== form && !found.includes(root)) found.push(root);
+  };
+  for (const [ending, others] of DERIVED) {
+    if (!form.endsWith(ending)) continue;
+    const stem = form.slice(0, form.length - ending.length);
+    for (const other of others) add(stem + other);
+    if (/([b-df-hj-np-tv-z])\1$/.test(stem)) add(stem.slice(0, -1));
+  }
+  return found;
+}
+
 /** A written form as its dictionary form when the store can tell, else as written. */
 function plain(form: string, lemmaOf: Map<string, string>, lemmas: Map<string, Sense[]>): string {
   return lemmaOf.get(form) ?? stemsOf(form).find((stem) => lemmas.has(stem)) ?? form;
@@ -230,20 +323,50 @@ const MAX_FORM_MEANINGS = 3;
 
 /**
  * What a word form means in the store, the meaning met most often first.
- * A form never seen as written is tried without a regular ending. Empty when
- * the store does not know the word.
+ * A form never seen as written is tried without a regular ending and in the
+ * other spelling; failing that, a word it is built from or the parts of a
+ * hyphenated word are given, marked `related`. Empty when the store knows
+ * nothing of it.
  */
 export function peekByForm(text: string, texts?: ReadingText[], prepared?: Prepared): Peek[] {
   const lexicon = lexiconOf(texts, prepared);
-  const form = text.toLowerCase();
-  let senses = lexicon.forms.get(form) ?? lexicon.lemmas.get(form);
-  if (!senses) {
-    const stem = stemsOf(form).find((candidate) => lexicon.lemmas.has(candidate));
-    senses = stem ? lexicon.lemmas.get(stem) : undefined;
+  // "the image’s size": the possessive is the same word.
+  const form = text.toLowerCase().replace(/[’']s?$/, '');
+  const exact =
+    sensesOf(lexicon, form) ??
+    respell(form)
+      .map((other) => sensesOf(lexicon, other))
+      .find(Boolean);
+  if (exact) return exact.slice(0, MAX_FORM_MEANINGS).map(toPeek);
+
+  // Not known as it stands: a word it is built from, marked as such.
+  const plainForms = [form, ...stemsOf(form), ...respell(form)];
+  for (const candidate of plainForms.flatMap(rootsOf)) {
+    const senses = lexicon.lemmas.get(candidate);
+    if (senses)
+      return senses
+        .slice(0, MAX_ROOT_MEANINGS)
+        .map((sense) => ({ ...toPeek(sense), related: true }));
   }
-  return (senses ?? [])
-    .slice(0, MAX_FORM_MEANINGS)
-    .map(({ word, meaning }) => ({ word, meaning, base: null }));
+  // "long-term", "computer-generated": what its parts mean.
+  const parts = form.split('-').filter((part) => part.length > 1);
+  if (parts.length < 2) return [];
+  return parts.flatMap((part) =>
+    (sensesOf(lexicon, part) ?? [])
+      .slice(0, 1)
+      .map((sense) => ({ ...toPeek(sense), related: true })),
+  );
+}
+
+const MAX_ROOT_MEANINGS = 2;
+const toPeek = ({ word, meaning }: Sense): Peek => ({ word, meaning, base: null });
+
+/** The meanings of a form as written, as a dictionary form, or without a regular ending. */
+function sensesOf(lexicon: Lexicon, form: string): Sense[] | undefined {
+  const known = lexicon.forms.get(form) ?? lexicon.lemmas.get(form);
+  if (known) return known;
+  const stem = stemsOf(form).find((candidate) => lexicon.lemmas.has(candidate));
+  return stem ? lexicon.lemmas.get(stem) : undefined;
 }
 
 /**
