@@ -6,7 +6,7 @@
  *   CHECK=1 DRAFT=/path/draft.txt npm run lexicon   # only say what is wrong with a draft
  *
  * A draft line is "word | kind | meaning | example | translation"
- * (prompts/lexicon.md). An entry the texts already explain, or one that is
+ * (prompts/lexicon.md). A unit the texts already explain, or an entry that is
  * already in the files, is skipped and counted; a line with a problem is
  * named and left out, the others go in. LANGUAGE_CODE defaults to tr. Run
  * through Jest only because Jest already knows how to load the project's
@@ -59,7 +59,9 @@ it('works on the word store', () => {
   let added = 0;
   let skipped = 0;
   for (const entry of draft.entries) {
-    const inTexts = isUnitKind(entry.kind) ? units.has(entry.word) : words.has(entry.word);
+    // A word the texts hold may come again as another kind ("record" as a verb):
+    // its line is shown after the meanings the texts give. A unit is one thing.
+    const inTexts = isUnitKind(entry.kind) && units.has(entry.word);
     if (inTexts || have.has(storeKey(entry))) {
       skipped += 1;
       continue;

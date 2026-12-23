@@ -123,6 +123,7 @@ npm run review-pages # regenerate docs/review/<id>.md from the texts
 TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text
 TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can be written for
 TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
+DRAFT=<file> npm run lexicon              # put drafted entries into the word store (OUT lists what it knows)
 TEXT=<id> OUT=<file> npm run annotate-examples    # list the example sentences without an explanation
 TEXT=<id> DRAFT=<file> npm run annotate-examples  # put drafted explanations of example sentences in
 OWN=<txt> OUT=<file> npm run own-text             # list the sentences of a text of the user's own
@@ -654,6 +655,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   lives there; the reader shows the units for an own text. Measured on the
   owner's article: 70% of the running words known, 175 units found. Meanings
   from the store were written for another sentence and the screens say so.
+  The store has a **prepared part** (2026-12-23, the owner asked to grow it
+  in general, not only with academic words): `content/lexicon/en.json`
+  holds words and units no text holds, each with one original example
+  sentence, and `content/lexicon/<language>.json` their meanings by
+  `word|kind` (types and checks in `src/content/store.ts`). They are
+  written with `prompts/lexicon.md` (the model chooses the words from its
+  own knowledge; no word list is copied, so no licence is involved: NGSL
+  and NAWL are CC BY-SA 4.0 and were not used) and put in with
+  `npm run lexicon` (`OUT` lists what is known, `CHECK=1 DRAFT` checks a
+  draft, `DRAFT` applies it). First round: 12 Opus agents in parallel, one
+  per slice of the alphabet and two for units, about 8 minutes, 7,866
+  entries (6,606 words, 721 phrasal verbs, 539 other units), about 1.7 MB.
+  A prepared meaning is shown after the meanings the texts give. On the
+  owner's article the known running words rose from 70% to 83%; what is
+  still missing is names, technical terms and derived forms
+  ("compression" beside "compress"). The Turkish has not been read by the
+  owner. The example sentences are stored but shown nowhere yet. 254 rarer
+  words for m, o, q, u were drafted and left out.
   Planned, not built: asking a model only for what the store lacks and
   adding the answers to it (needs the server and the owner's decision).
 - **Example sentences** (`src/content/examples.ts`, asked by the owner
