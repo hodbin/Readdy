@@ -203,7 +203,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`src/device/reminders.ts`), re-planned when the app opens, when today's cards
   are finished and when settings change. No server, no push token.
 - Pronunciation uses the phone's own text-to-speech (`src/device/speech.ts`);
-  nothing leaves the device.
+  nothing leaves the device. It takes the phone's enhanced offline English
+  voice when there is one (`pickVoice`). Nothing is read aloud unasked
+  (the owner, 2026-12-22): a listening question waits for a tap on play,
+  and speech stops when the review tab is left. **To come back to (the
+  owner, 2026-12-23):** the owner finds the phone's voice poor and asked
+  about recorded voices. Shown so far: Claude makes no audio; recordings
+  from a paid speech service would be a one-off cost for about 8,000
+  sentences (rough guess 10 to 20 dollars, prices not checked) but about
+  100 MB, so they would have to be fetched per text from a file server;
+  the user's own sentences would keep the phone's voice. Needs the owner's
+  approval as a paid service. The owner was first to try a better voice in
+  the phone's own text-to-speech settings.
+- While a word is typed the review screen is padded for the keyboard on
+  Android too (`KeyboardAvoidingView`, offset of the tab header) and
+  scrolls to the field; not yet confirmed on the phone.
 - The user answers before grading (`src/review/answer.ts`): `recall` is typed
   and checked (the first letters can be shown; then the answer counts as
   "hard" at best); `recognize` is a multiple choice of meanings. A prepared
