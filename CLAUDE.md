@@ -686,6 +686,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   Vocabulary Profile, Kelly, the Academic Collocation List are not usable;
   Octanove C1/C2, NGSL, NAWL are CC BY-SA. Nothing was added: the owner
   has to see the licence and say yes first.
+  The owner approved the CEFR-J Wordlist 2026-12-23: its levels A1 to B2
+  are in `content/lexicon/levels.json` by `word|kind` (`levelOf`, shown
+  beside a looked-up word in an own text), the terms and the changes made
+  are in `content/lexicon/SOURCES.md`, and the settings screen cites it
+  under "Kaynaklar" (the terms require the citation: keep it). C1 and C2
+  words have no level. Second round the same day (`prompts/lexicon.md`
+  version 2 with the kind `function` and two-word compounds as
+  `fixed-phrase`): six agents by letters, each given the CEFR-J words the
+  store lacked plus words of their own choice, and three by field
+  (academic and science; computing, mathematics, engineering; society),
+  5,004 entries more: 12,870 prepared entries, about 3 MB with the levels.
+  On the owner's article 90% of the running words are known; the rest is
+  names, abbreviations and narrow terms.
   Planned, not built: asking a model only for what the store lacks and
   adding the answers to it (needs the server and the owner's decision).
 - **Example sentences** (`src/content/examples.ts`, asked by the owner
