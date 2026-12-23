@@ -1,6 +1,6 @@
 # Entries for the word store
 
-Version 1 (2026-12-23). Used when the word store (`content/lexicon/`) is
+Version 2 (2026-12-23; version 1 had no kind `function`). Used when the word store (`content/lexicon/`) is
 grown with words and units that no text of the app holds. The reader is a
 Turkish-speaking adult who reads English at B1 to C1 and taps a word in a
 text of their own (an article, a novel, a paper). What they see is the
@@ -24,8 +24,12 @@ carry out | phrasal-verb | yürütmek, gerçekleştirmek | The team carried out 
   where the two differ). No names, no abbreviations.
 - **kind**: `noun`, `verb`, `adjective`, `adverb` for a single word;
   `phrasal-verb`, `idiom`, `fixed-phrase`, `collocation` for a unit of two or
-  more words that stand together. A word that is common as two kinds
-  ("record" as noun and verb) gets a line for each.
+  more words that stand together; `function` for any other single word
+  (preposition, conjunction, pronoun, determiner, number, modal,
+  interjection: "whereas", "per", "thus"). A compound written as two words
+  ("alarm clock", "carbon dioxide") is entered as `fixed-phrase`. A word
+  that is common as two kinds ("record" as noun and verb) gets a line for
+  each.
 - **meaning**: what a good learner's dictionary would give first, in the
   dictionary form of Turkish (a verb ends in -mek/-mak), at most three
   near-synonyms separated by commas. When a word has two clearly different
@@ -44,8 +48,9 @@ No `|` inside a part. Lines that start with `%` are skipped.
 ## What to choose
 
 Words an educated reader meets in newspapers, non-fiction, novels and
-university texts, between B1 and C2. Leave out what any A2 learner knows,
-function words, rare and technical terms, and offensive words. You are given
+university texts, between B1 and C2, and the everyday words below that
+which the store still lacks. Leave out rare words, narrow technical terms
+and offensive words. You are given
 the words the store already has: do not repeat them.
 
 Do not copy from any word list or dictionary. Choose from your own knowledge
