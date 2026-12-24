@@ -1,0 +1,931 @@
+{
+  "id": "when-the-ground-moves",
+  "language": "tr",
+  "title": {
+    "text": "Yer Hareket Ettiğinde",
+    "words": [
+      ["-diğinde, -ince"],
+      ["(belirli tanımlık)"],
+      ["yer, zemin", "yer, zemin"],
+      ["hareket eder", "hareket etmek"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Dünya'nın yüzeyi sağlam ve sabit görünür, ama aslında sürekli hareket halindedir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yüzey", "yüzey"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Dünya", "Dünya, yeryüzü"],
+          ["görünüyor", "görünmek, gibi gelmek"],
+          ["sağlam, katı", "sağlam, katı"],
+          ["ve"],
+          ["sabit, yerinden oynamaz", "sabit"],
+          ["ama"],
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["o (Dünya'nın yüzeyi)"],
+          ["(is moving: hareket ediyor)"],
+          ["(is moving: hareket ediyor)", "hareket etmek"],
+          ["(all the time: sürekli)"],
+          ["(all the time: sürekli)"],
+          ["(all the time: sürekli)", "zaman"]
+        ],
+        "units": ["aslında, gerçekte", "hareket ediyor (sürmekte olan eylem)", "sürekli, her zaman"]
+      },
+      {
+        "text": "Her yıl yaklaşık yarım milyon deprem saptanır, ancak bunların yalnızca beşte biri kadarı hissedilecek ölçüde güçlüdür.",
+        "words": [
+          ["yaklaşık"],
+          ["yarım"],
+          ["(half a million: yarım milyon)"],
+          ["milyon"],
+          ["depremler", "deprem"],
+          ["(are detected: saptanır)"],
+          ["(are detected: saptanır)", "saptamak, algılamak"],
+          ["her"],
+          ["yıl", "yıl"],
+          ["ancak, -e rağmen"],
+          ["yalnızca", "yalnızca, sadece"],
+          ["yaklaşık"],
+          ["bir"],
+          ["(one in five: beşte bir)"],
+          ["beş"],
+          ["-dir"],
+          ["güçlü", "güçlü"],
+          ["yeterince", "yeterince"],
+          ["(to be felt: hissedilmek)"],
+          ["(to be felt: hissedilmek)"],
+          ["(to be felt: hissedilmek)", "hissetmek"]
+        ],
+        "units": [
+          "saptanır (edilgen)",
+          "beşte biri, her beş taneden biri",
+          "-ecek kadar güçlü (yeterlilik)",
+          "hissedilmek (edilgen mastar)"
+        ]
+      },
+      {
+        "text": "Depremlerin neden olduğunu anlamak için yerin altına bakmak gerekir.",
+        "words": [
+          ["(amaç: -mek için)"],
+          ["anlamak", "anlamak"],
+          ["neden, niçin"],
+          ["onlar (depremler)"],
+          ["olurlar, meydana gelirler", "olmak, meydana gelmek"],
+          ["(it is necessary to: -mek gerekir)"],
+          ["(it is necessary to: -mek gerekir)"],
+          ["gerekli", "gerekli"],
+          ["(mastar eki: -mek)"],
+          ["bakmak", "bakmak"],
+          ["altına"],
+          ["(belirli tanımlık)"],
+          ["yer", "yer, toprak"]
+        ],
+        "units": ["-mek gerekir (kişi belirtmeden)"]
+      }
+    ],
+    [
+      {
+        "text": "Dünya'nın dış kısmı, levha adı verilen yaklaşık on beş büyük kaya parçasına bölünmüştür.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["dış", "dış, dıştaki"],
+          ["kısım", "kısım, bölüm"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Dünya", "Dünya, yeryüzü"],
+          ["(is divided: bölünmüştür)"],
+          ["(is divided: bölünmüştür)", "bölmek"],
+          ["(divided into: -e bölünmüş)"],
+          ["yaklaşık"],
+          ["on beş"],
+          ["büyük", "büyük"],
+          ["parça", "parça"],
+          ["(pieces of rock: kaya parçaları)"],
+          ["kaya", "kaya"],
+          ["ki onlar (kaya parçaları)"],
+          ["(are known as: olarak bilinir)"],
+          ["(are known as: olarak bilinir)", "bilmek"],
+          ["olarak"],
+          ["levhalar", "levha, yer kabuğu parçası"]
+        ],
+        "units": [
+          "-e bölmek, -e ayırmak",
+          "bölünmüştür (edilgen)",
+          "olarak bilinen, adı verilen",
+          "bilinir (edilgen)"
+        ]
+      },
+      {
+        "text": "Bunlar çok yavaş hareket eder, genellikle yılda birkaç santimetre.",
+        "words": [
+          ["bunlar (levhalar)"],
+          ["hareket eder", "hareket etmek"],
+          ["çok", "çok"],
+          ["yavaşça", "yavaşça"],
+          ["genellikle", "genellikle"],
+          ["(a few: birkaç)"],
+          ["(a few: birkaç)"],
+          ["santimetre", "santimetre"],
+          ["(a year: yılda)"],
+          ["yıl", "yıl"]
+        ],
+        "units": ["birkaç", "yılda, her yıl"]
+      },
+      {
+        "text": "Kimileri birbirinden uzaklaşır, kimileri birbirine doğru iter, kimileri de birbirinin yanından kayarak geçer.",
+        "words": [
+          ["bazıları"],
+          ["hareket eder", "hareket etmek"],
+          ["birbirinden ayrı", "ayrı, uzak"],
+          ["bazıları"],
+          ["iter, bastırır", "itmek"],
+          ["-e doğru, -e karşı"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"],
+          ["ve"],
+          ["diğerleri"],
+          ["kayar", "kaymak"],
+          ["yanından"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"]
+        ],
+        "units": [
+          "birbirinden uzaklaşmak",
+          "-e bastırmak, -i itmek",
+          "birbiri",
+          "yanından kayıp geçmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "İki levhanın buluştuğu yerde kaya, iki yanı hareket edebilen derin çatlaklar olan birçok fayla yarılmıştır.",
+        "words": [
+          ["-diği yerde"],
+          ["iki"],
+          ["levhalar", "levha, yer kabuğu parçası"],
+          ["buluşur, birleşir", "buluşmak, birleşmek"],
+          ["(belirli tanımlık)"],
+          ["kaya", "kaya"],
+          ["(is broken: yarılmıştır)"],
+          ["(is broken: yarılmıştır)", "kırmak, yarmak"],
+          ["tarafından, ile"],
+          ["birçok"],
+          ["fay", "fay, yer kabuğundaki kırık"],
+          ["ki onlar (faylar)"],
+          ["-dir"],
+          ["derin", "derin"],
+          ["çatlak", "çatlak"],
+          ["ki onların"],
+          ["iki"],
+          ["yan, taraf", "yan, taraf"],
+          ["-ebilir"],
+          ["hareket etmek", "hareket etmek"]
+        ],
+        "units": ["yarılmıştır (edilgen)", "hareket edebilir (olanak)"]
+      },
+      {
+        "text": "Bir fayın iki yanı pürüzlüdür, bu yüzden kolayca kaymaz ve çoğu zaman takılıp kalır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yanlar", "yan, taraf"],
+          ["-in"],
+          ["bir"],
+          ["fay", "fay, yer kabuğundaki kırık"],
+          ["-dir"],
+          ["pürüzlü", "pürüzlü"],
+          ["bu yüzden"],
+          ["onlar (fayın iki yanı)"],
+          ["(do not slide: kaymaz)"],
+          ["(do not slide: kaymaz)"],
+          ["kaymak", "kaymak"],
+          ["kolayca", "kolayca"],
+          ["ve"],
+          ["çoğu zaman", "sık sık, çoğu zaman"],
+          ["(become stuck: takılıp kalır)", "olmak, hale gelmek"],
+          ["(become stuck: takılıp kalır)", "takılmış, sıkışmış"]
+        ],
+        "units": ["takılıp kalmak, sıkışmak"]
+      },
+      {
+        "text": "Ancak levhalar hareket etmeyi sürdürür ve bunun sonucunda fayın yakınındaki kaya yavaş yavaş bükülerek biçimini yitirir.",
+        "words": [
+          ["ancak, bununla birlikte", "ancak, bununla birlikte"],
+          ["(belirli tanımlık)"],
+          ["levhalar", "levha, yer kabuğu parçası"],
+          ["sürdürür", "sürdürmek, devam etmek"],
+          ["(mastar eki: -mek)"],
+          ["hareket etmek", "hareket etmek"],
+          ["ve"],
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)", "sonuç"],
+          ["(belirli tanımlık)"],
+          ["kaya", "kaya"],
+          ["yakınındaki"],
+          ["(belirli tanımlık)"],
+          ["fay", "fay, yer kabuğundaki kırık"],
+          ["(is bent: bükülür)"],
+          ["yavaş yavaş", "yavaşça"],
+          ["(is bent: bükülür)", "bükmek"],
+          ["(out of shape: biçimi bozulmuş)"],
+          ["(out of shape: biçimi bozulmuş)"],
+          ["biçim", "biçim, şekil"]
+        ],
+        "units": ["bunun sonucunda", "bükülür (edilgen)", "biçimi bozulmuş, şekli kaymış"]
+      },
+      {
+        "text": "Böylece, bükülmekte olan bir çubukta olduğu gibi, kayada enerji depolanır.",
+        "words": [
+          ["(in this way: böylece)"],
+          ["bu"],
+          ["(in this way: böylece)", "yol, biçim"],
+          ["enerji", "enerji"],
+          ["(is stored: depolanır)"],
+          ["(is stored: depolanır)", "depolamak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["kaya", "kaya"],
+          ["tıpkı", "tıpkı, tam"],
+          ["gibi"],
+          ["o (enerji)"],
+          ["(is stored: depolanır, stored tekrarlanmamış)"],
+          ["-de, içinde"],
+          ["bir"],
+          ["çubuk, sopa", "çubuk, sopa"],
+          ["ki o (çubuk)"],
+          ["(is being bent: bükülmekte)"],
+          ["(is being bent: bükülmekte)"],
+          ["(is being bent: bükülmekte)", "bükmek"]
+        ],
+        "units": [
+          "böylece, bu şekilde",
+          "depolanır (edilgen)",
+          "tıpkı … gibi",
+          "bükülmekte (o sırada süren edilgen eylem)"
+        ]
+      },
+      {
+        "text": "Bu, uzun süre devam edebilir.",
+        "words": [
+          ["bu (enerjinin birikmesi)"],
+          ["-ebilir"],
+          ["devam etmek", "sürmek, devam etmek"],
+          ["(for a long time: uzun süre)"],
+          ["(for a long time: uzun süre)"],
+          ["uzun", "uzun"],
+          ["süre", "zaman, süre"]
+        ],
+        "units": ["devam edebilir (olasılık)", "uzun süre"]
+      },
+      {
+        "text": "Sonunda kuvvet fazla büyür, iki yan aniden kayar ve depolanan enerji açığa çıkar.",
+        "words": [
+          ["sonunda", "sonunda, en sonunda"],
+          ["(belirli tanımlık)"],
+          ["kuvvet", "kuvvet"],
+          ["olur, hale gelir", "olmak, hale gelmek"],
+          ["fazla, aşırı", "fazla, aşırı"],
+          ["büyük", "büyük"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["yan, taraf", "yan, taraf"],
+          ["aniden", "aniden"],
+          ["kayar, yerinden oynar", "kaymak"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["depolanmış", "depolanmış"],
+          ["enerji", "enerji"],
+          ["(is released: açığa çıkar)"],
+          ["(is released: açığa çıkar)", "açığa çıkarmak, serbest bırakmak"]
+        ],
+        "units": ["açığa çıkar (edilgen)"]
+      },
+      {
+        "text": "Bunun bir kısmı yerin içinden dalgalar halinde yayılır ve bu dalgalar yüzeyi ve üzerindeki her şeyi sarsar.",
+        "words": [
+          ["bir kısım", "kısım, bölüm"],
+          ["-in"],
+          ["o (açığa çıkan enerji)"],
+          ["ilerler, yayılır", "ilerlemek, yol almak"],
+          ["içinden"],
+          ["(belirli tanımlık)"],
+          ["yer, toprak", "yer, toprak"],
+          ["olarak, halinde"],
+          ["dalgalar", "dalga"],
+          ["ki onlar (dalgalar)"],
+          ["sarsar", "sarsmak"],
+          ["(belirli tanımlık)"],
+          ["yüzey", "yüzey"],
+          ["ve"],
+          ["her şey"],
+          ["üzerindeki"],
+          ["o (yüzey)"]
+        ],
+        "units": ["-in bir kısmı"]
+      }
+    ],
+    [
+      {
+        "text": "Bir depremin gücü iki şekilde ifade edilir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["güç, şiddet", "güç"],
+          ["-in"],
+          ["bir"],
+          ["deprem", "deprem"],
+          ["(is described: ifade edilir)"],
+          ["(is described: ifade edilir)", "tanımlamak, ifade etmek"],
+          ["(in two ways: iki şekilde)"],
+          ["iki"],
+          ["şekil, yol", "yol, biçim"]
+        ],
+        "units": ["ifade edilir (edilgen)"]
+      },
+      {
+        "text": "Birincisi, depremin kendi boyutunu ölçen büyüklüktür (magnitüd).",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["birincisi"],
+          ["-dir"],
+          ["büyüklük, magnitüd", "deprem büyüklüğü, magnitüd"],
+          ["ki o (büyüklük)"],
+          ["ölçer", "ölçmek"],
+          ["(belirli tanımlık)"],
+          ["boyut", "boyut, büyüklük"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["deprem", "deprem"],
+          ["kendisi"]
+        ]
+      },
+      {
+        "text": "Büyüklük, hassas aletlerin kaydettiği dalgalardan belirlenir.",
+        "words": [
+          ["o (büyüklük)"],
+          ["(is determined: belirlenir)"],
+          ["(is determined: belirlenir)", "belirlemek"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["dalgalar", "dalga"],
+          ["kaydedilen", "kaydetmek"],
+          ["tarafından"],
+          ["hassas, duyarlı", "hassas, duyarlı"],
+          ["aletler, cihazlar", "ölçüm aleti, cihaz"]
+        ],
+        "units": ["belirlenir (edilgen)"]
+      },
+      {
+        "text": "Bu ölçekte bir birimlik fark küçük görünebilir, ama yaklaşık 32 kat enerji açığa çıktığı anlamına gelir.",
+        "words": [
+          ["bir"],
+          ["fark", "fark"],
+          ["-lik"],
+          ["bir"],
+          ["üzerinde, -de"],
+          ["bu"],
+          ["ölçek", "ölçek"],
+          ["-ebilir"],
+          ["görünmek", "görünmek, gibi gelmek"],
+          ["küçük", "küçük"],
+          ["ama"],
+          ["o (bu fark)"],
+          ["anlamına gelir", "anlamına gelmek"],
+          ["-diği (cümleciği bağlar)"],
+          ["yaklaşık"],
+          ["otuz iki"],
+          ["kat", "kat, kere"],
+          ["(times as much: katı kadar)"],
+          ["(times as much: katı kadar)"],
+          ["enerji", "enerji"],
+          ["(is released: açığa çıkar)"],
+          ["(is released: açığa çıkar)", "açığa çıkarmak, serbest bırakmak"]
+        ],
+        "units": ["görünebilir (olasılık)", "… katı kadar", "açığa çıkar (edilgen)"]
+      },
+      {
+        "text": "Bu nedenle 7 büyüklüğündeki bir deprem, 5 büyüklüğündeki bir depremin yaklaşık bin katı enerji açığa çıkarır.",
+        "words": [
+          ["bu nedenle", "bu nedenle, dolayısıyla"],
+          ["bir"],
+          ["deprem", "deprem"],
+          ["-lik, -indeki"],
+          ["büyüklük, magnitüd", "deprem büyüklüğü, magnitüd"],
+          ["yedi"],
+          ["açığa çıkarır", "açığa çıkarmak, serbest bırakmak"],
+          ["yaklaşık"],
+          ["(a thousand: bin)"],
+          ["bin"],
+          ["kat", "kat, kere"],
+          ["(as much … as: … kadar)"],
+          ["(as much … as: … kadar)"],
+          ["enerji", "enerji"],
+          ["(as much … as: … kadar)"],
+          ["(bir deprem yerine)"],
+          ["-lik, -indeki"],
+          ["büyüklük, magnitüd", "deprem büyüklüğü, magnitüd"],
+          ["beş"]
+        ],
+        "units": ["-in … katı kadar (karşılaştırma)"]
+      },
+      {
+        "text": "İkincisi, yerin belirli bir noktada ne kadar güçlü sarsıldığını gösteren şiddettir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ikincisi"],
+          ["-dir"],
+          ["şiddet", "şiddet, yoğunluk"],
+          ["ki o (şiddet)"],
+          ["gösterir", "göstermek"],
+          ["ne kadar"],
+          ["güçlü biçimde", "güçlü biçimde"],
+          ["(belirli tanımlık)"],
+          ["yer, zemin", "yer, zemin"],
+          ["sarsılır", "sarsılmak"],
+          ["-de"],
+          ["bir"],
+          ["belirli", "belirli"],
+          ["yer, nokta", "yer"]
+        ]
+      },
+      {
+        "text": "Her depremin yalnızca bir büyüklüğü vardır, oysa şiddeti yerden yere değişir.",
+        "words": [
+          ["her, her bir"],
+          ["deprem", "deprem"],
+          ["vardır, sahiptir", "sahip olmak"],
+          ["yalnızca", "yalnızca, sadece"],
+          ["bir"],
+          ["büyüklük, magnitüd", "deprem büyüklüğü, magnitüd"],
+          ["oysa, -iken"],
+          ["onun (depremin)"],
+          ["şiddet", "şiddet, yoğunluk"],
+          ["değişir", "değişmek, farklılık göstermek"],
+          ["-den"],
+          ["yer", "yer"],
+          ["-e"],
+          ["yer", "yer"]
+        ],
+        "units": ["yerden yere"]
+      },
+      {
+        "text": "Şiddet genellikle uzaklıkla birlikte azalır, ama zeminin türüne de bağlıdır.",
+        "words": [
+          ["(the latter: ikincisi)"],
+          ["(the latter: ikincisi, şiddet)"],
+          ["genellikle", "genellikle"],
+          ["azalır", "azalmak"],
+          ["ile birlikte"],
+          ["uzaklık", "uzaklık, mesafe"],
+          ["ama"],
+          ["aynı zamanda, de", "ayrıca, de"],
+          ["(depends on: -e bağlıdır)", "bağlı olmak"],
+          ["(depends on: -e bağlıdır)"],
+          ["(belirli tanımlık)"],
+          ["tür", "tür, tip"],
+          ["-in"],
+          ["zemin", "yer, zemin"]
+        ],
+        "units": ["ikincisi, sonuncusu (iki şeyden son anılan)", "-e bağlı olmak"]
+      }
+    ],
+    [
+      {
+        "text": "Depremlerin çoğu levhaların kenarları boyunca meydana geldiği için dünyaya eşit biçimde dağılmazlar.",
+        "words": [
+          ["-diği için"],
+          ["çoğu"],
+          ["depremler", "deprem"],
+          ["meydana gelir", "meydana gelmek"],
+          ["boyunca"],
+          ["(belirli tanımlık)"],
+          ["kenarlar", "kenar"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["levhalar", "levha, yer kabuğu parçası"],
+          ["onlar (depremler)"],
+          ["(are distributed: dağılır)"],
+          ["-me, değil"],
+          ["(are distributed: dağılır)", "dağıtmak"],
+          ["eşit biçimde", "eşit biçimde"],
+          ["(around the world: dünya genelinde)"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"]
+        ],
+        "units": ["dağılmış durumdadır (edilgen)", "dünya genelinde, dünyanın her yanında"]
+      },
+      {
+        "text": "Yaklaşık yüzde 90'ı, bir levhanın çoğu zaman bir başkasının altına itildiği, Büyük Okyanus'u çevreleyen bir kuşakta meydana gelir.",
+        "words": [
+          ["yaklaşık"],
+          ["doksan"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde"],
+          ["-in"],
+          ["onlar (depremler)"],
+          ["meydana gelir", "meydana gelmek"],
+          ["-de, içinde"],
+          ["bir"],
+          ["kuşak", "kuşak, bölge şeridi"],
+          ["çevresinde"],
+          ["(belirli tanımlık)"],
+          ["(Pacific Ocean: Büyük Okyanus)"],
+          ["(Pacific Ocean: Büyük Okyanus)"],
+          ["ki orada"],
+          ["bir"],
+          ["levha", "levha, yer kabuğu parçası"],
+          ["(is pushed: itilir)"],
+          ["çoğu zaman", "sık sık, çoğu zaman"],
+          ["(is pushed: itilir)", "itmek"],
+          ["altına"],
+          ["bir başkası"]
+        ],
+        "units": ["yüzde", "itilir (edilgen)"]
+      },
+      {
+        "text": "En güçlü depremlerin çoğuna bu tür hareketler yol açar.",
+        "words": [
+          ["çoğu"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["en güçlü", "güçlü"],
+          ["depremler", "deprem"],
+          ["(are caused: yol açılır)"],
+          ["(are caused: yol açılır)", "neden olmak, yol açmak"],
+          ["tarafından"],
+          ["bu tür, böyle"],
+          ["hareketler", "hareket"]
+        ],
+        "units": ["en güçlü (üstünlük)", "neden olunur, yol açılır (edilgen)"]
+      },
+      {
+        "text": "Kaliforniya ve Türkiye gibi başka bölgelerde iki levha birbirinin yanından kayarak geçer ve oralarda büyük depremler meydana gelebilir.",
+        "words": [
+          ["-de"],
+          ["başka, diğer"],
+          ["bölgeler", "bölge"],
+          ["(such as: gibi)"],
+          ["(such as: gibi)"],
+          ["Kaliforniya (ABD'de eyalet)"],
+          ["ve"],
+          ["Türkiye"],
+          ["iki"],
+          ["levhalar", "levha, yer kabuğu parçası"],
+          ["kayar", "kaymak"],
+          ["yanından"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"],
+          ["ve"],
+          ["büyük", "büyük"],
+          ["depremler", "deprem"],
+          ["-ebilir"],
+          ["meydana gelmek", "meydana gelmek"],
+          ["orada", "orada"]
+        ],
+        "units": [
+          "gibi, örneğin",
+          "yanından kayıp geçmek",
+          "birbiri",
+          "meydana gelebilir (olasılık)"
+        ]
+      },
+      {
+        "text": "Bir levhanın ortasında, küçük depremler olsa da büyük depremler seyrektir.",
+        "words": [
+          ["(in the middle of: ortasında)"],
+          ["(belirli tanımlık)"],
+          ["orta", "orta"],
+          ["-in"],
+          ["bir"],
+          ["levha", "levha, yer kabuğu parçası"],
+          ["büyük", "büyük"],
+          ["depremler", "deprem"],
+          ["-dir"],
+          ["seyrek, ender", "seyrek, ender"],
+          ["-e rağmen, -se de"],
+          ["küçük", "küçük"],
+          ["(depremler yerine)"],
+          ["(do occur: gerçekten de olur)"],
+          ["meydana gelmek", "meydana gelmek"]
+        ],
+        "units": ["-in ortasında", "gerçekten de meydana gelir (vurgu)"]
+      }
+    ],
+    [
+      {
+        "text": "Bilim insanları birçok tehlikeli fayın nerede bulunduğunu bilir, ama bunlardan birinin ne zaman kayacağını hâlâ söyleyemezler.",
+        "words": [
+          ["bilim insanları", "bilim insanı"],
+          ["bilir", "bilmek"],
+          ["nerede"],
+          ["birçok"],
+          ["tehlikeli", "tehlikeli"],
+          ["fay", "fay, yer kabuğundaki kırık"],
+          ["bulunur, yer alır", "bulunmak, yer almak"],
+          ["ama"],
+          ["onlar (bilim insanları)"],
+          ["(are unable to: -emezler)"],
+          ["hâlâ", "hâlâ"],
+          ["(are unable to: -emezler)", "yapamaz durumda, gücü yetmeyen"],
+          ["(mastar eki: -mek)"],
+          ["söylemek", "söylemek"],
+          ["ne zaman"],
+          ["biri"],
+          ["-den"],
+          ["onlar (faylar)"],
+          ["-ecek"],
+          ["kaymak", "kaymak"]
+        ],
+        "units": ["-ememek, -emez durumda olmak", "kayacak (gelecek)"]
+      },
+      {
+        "text": "Bu nedenle, böyle fayların bulunduğu bölgelerde güçlü sarsıntılara dayanabilecek binalar gerekir.",
+        "words": [
+          ["(for this reason: bu nedenle)"],
+          ["bu"],
+          ["neden", "neden, sebep"],
+          ["bölgeler", "bölge"],
+          ["-li, olan"],
+          ["böyle, bu tür"],
+          ["fay", "fay, yer kabuğundaki kırık"],
+          ["gerektirir, ihtiyaç duyar", "ihtiyaç duymak"],
+          ["binalar", "bina"],
+          ["ki onlar (binalar)"],
+          ["-ebilir"],
+          ["dayanmak", "dayanmak, karşı koymak"],
+          ["güçlü", "güçlü"],
+          ["sarsıntı", "sarsıntı"]
+        ],
+        "units": ["bu nedenle", "dayanabilir (yetenek)"]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "Genç görünüyor ama aslında neredeyse elli yaşında.",
+      "Sınav zor görünüyordu ama aslında herkes geçti."
+    ],
+    [
+      "Küçük kardeşim sürekli konuşur, filmlerde bile.",
+      "Eski asansör sürekli bozuluyor, o yüzden merdiveni kullanıyoruz."
+    ],
+    ["Gölün yüzeyinde kuru yapraklar vardı.", "Masanın yüzeyi düz ve parlak."],
+    ["Bugün yorgun görünüyor; belki iyi uyumadı.", "Dükkân kapalı görünüyordu ama kapısı açıktı."],
+    [
+      "Denizde geçen haftalardan sonra sağlam zemine bastıkları için mutluydular.",
+      "Göl donmuştu ve buz ayaklarımızın altında sağlam geliyordu."
+    ],
+    [
+      "Sandalyeler yere sabit, bu yüzden onları oynatamazsınız.",
+      "Raf sabit değil; dokununca oynuyor."
+    ],
+    [
+      "Okulumuzda öğrencilerin yalnızca onda biri eve yürüyerek gidiyor.",
+      "Burada yaklaşık her üç kişiden birinin köpeği var."
+    ],
+    [
+      "Deprem evleri salladı ve birçok camı kırdı.",
+      "Deprem sırasında sağlam bir masanın altında durun."
+    ],
+    [
+      "Bu küçük alet dumanı algılayıp alarm çalabilir.",
+      "Doktor bir kan testiyle hastalığı erken saptadı."
+    ],
+    ["Kaza bankanın yanındaki köşede oldu.", "Yangının nasıl olduğunu kimse bilmiyor."],
+    [
+      "Hafta içi masa ayırtmak gerekli değil.",
+      "Yalnızca gerekli şeyleri al, çünkü çantan hafif olmalı."
+    ],
+    ["Yer ıslaktı, o yüzden oturmadık.", "Köpek toprakta bir çukur açıp kemiğini sakladı."],
+    ["Öğretmen sınıfı dört küçük gruba ayırdı.", "Kitap on iki kısa bölüme ayrılmış."],
+    [
+      "Bu sokak eski kitaplar için en iyi yer olarak bilinir.",
+      "Komşumuz Robert, bütün arkadaşlarınca Bob olarak bilinir."
+    ],
+    [
+      "Soğanı kesmeden önce dış yapraklarını çıkar.",
+      "Kalenin dış duvarları üç metre kalınlığında."
+    ],
+    [
+      "Her çocuğa bir dilim düşsün diye pastayı böldüler.",
+      "Alçak bir duvar bahçeyi iki yarıya böler."
+    ],
+    [
+      "Üzerine büyük bir kaya düştüğü için yol kapalıydı.",
+      "Tüneli dağın altındaki sert kayanın içinden açtılar."
+    ],
+    [
+      "Dünya'nın levhaları koca ülkeleri çok yavaş taşır.",
+      "Bu denizin altında yeryüzünün iki levhası birleşir."
+    ],
+    [
+      "Bu e-postayı bitirmek için birkaç dakikaya ihtiyacım var.",
+      "Akşam yemeğine yalnızca birkaç yakın arkadaş çağırdık."
+    ],
+    [
+      "Büyükannemle büyükbabamı yılda üç kez ziyaret ederiz.",
+      "Yılda yaklaşık otuz bin sterlin kazanıyor."
+    ],
+    [
+      "İki tekne nehirde yavaşça birbirinden uzaklaştı.",
+      "Dansçılar bir araya gelir, sonra yine birbirinden uzaklaşır."
+    ],
+    [
+      "Açılana kadar hepimiz ağır kapıya bastırdık.",
+      "Kalabalık kapıya bastırdı ama kapı kapalı kaldı."
+    ],
+    ["İki kız kardeş her hafta birbirine yazar.", "Birbirlerine baktılar ve gülmeye başladılar."],
+    [
+      "Trenin iki kapısı açılırken birbirinin yanından kayarak geçer.",
+      "Uzun bir teknenin penceremizin yanından kayıp geçişini izledik."
+    ],
+    [
+      "Ayaklarınız ayrı durun ve kollarınızı kaldırın.",
+      "İki köy birbirinden yalnızca üç kilometre uzakta."
+    ],
+    [
+      "Araba çalışmadı, bu yüzden onu itmek zorunda kaldık.",
+      "Sandalyeyi masanın altına itti ve odadan çıktı."
+    ],
+    ["Dikkat et, yoksa buzda kayarsın.", "Bardak ıslak masadan kaydı ve kırıldı."],
+    [
+      "Altında bir fay bulunduğu için mühendisler köprüyü oraya yapmadı.",
+      "Deprem, yerin on kilometre altındaki bir fayda başladı."
+    ],
+    ["Duvardaki bir çatlaktan su giriyordu.", "Bu fincanda bir çatlak var, içine sıcak çay koyma."],
+    [
+      "Yağışlı havada eski pencere sık sık sıkışır.",
+      "Kamyon alçak köprünün altında sıkışıp kaldı."
+    ],
+    [
+      "Çiftlikte yıllarca çalıştıktan sonra elleri pürüzlüydü.",
+      "Duvar pürüzlü, o yüzden ancak düzleşince boya."
+    ],
+    ["Anahtarım kilitte sıkıştı, çeviremiyorum.", "Çekmece sıkışmıştı, o yüzden sertçe çektim."],
+    [
+      "Bütün gece kar yağdı ve bunun sonucunda okullar kapandı.",
+      "Her gün çalıştı ve bunun sonucunda yarışı kazandı."
+    ],
+    [
+      "Yün kazağımın sıcak yıkamadan sonra biçimi bozulmuştu.",
+      "Birisi şapkamın üstüne oturdu, şimdi biçimi bozuk."
+    ],
+    ["Oda küçük. Ancak güzel bir manzarası var.", "Yemek iyiydi; ancak servis çok yavaştı."],
+    [
+      "Yağmur yağmasına rağmen oyuncular koşmayı sürdürdü.",
+      "Fiyatlar artmaya devam ederse taşınmak zorunda kalacağız."
+    ],
+    ["Kaza küçük bir hatanın sonucuydu.", "Yeni bir yöntem denedik ve sonuç çok daha iyiydi."],
+    ["Kanca yapmak için teli parmaklarıyla büktü.", "Fotoğrafı bükme; düz bir zarfa koy."],
+    ["Bisküviler yıldız biçimindeydi.", "Yukarıdan bakınca ada balık biçiminde."],
+    [
+      "Her ay biraz para biriktiriyorum. Böylece her yaz seyahat edebiliyorum.",
+      "Yeni kelimeleri yaz; bu şekilde onları hatırlarsın."
+    ],
+    [
+      "Çorbayı tıpkı annesinin yaptığı gibi yapıyor.",
+      "Odadaki her şey tıpkı bıraktığımız gibiydi."
+    ],
+    [
+      "Güneş bize bedavaya ışık ve enerji verir.",
+      "Bu pencereler evi sıcak tuttuğu için enerji tasarrufu sağlar."
+    ],
+    [
+      "Patatesleri evin altındaki serin odada depolarız.",
+      "Pil iki güne yetecek kadar güç depolayabilir."
+    ],
+    ["Bebek tıpkı babasına benziyor.", "Yeni paltonun düğmeleri bile tıpkı benimki gibi."],
+    ["Köpek çubuğun peşinden koşup onu geri getirdi.", "Bir çubukla kuma bir daire çizdi."],
+    ["Kuzenimi uzun süredir görmedim.", "Otobüs durağında uzun süre bekledik."],
+    [
+      "Her yere baktık ve sonunda anahtarları buzdolabında bulduk.",
+      "Otobüs çok gecikti ama sonunda geldi."
+    ],
+    [
+      "Rüzgârın kuvveti birkaç ağacı kırdı.",
+      "Topa büyük bir kuvvetle vurdu ve top duvarın üzerinden uçtu."
+    ],
+    ["Fırtına tarlalara büyük zarar verdi.", "Tehlike fazla büyük olduğu için tekne ayrılamadı."],
+    ["Işıklar aniden söndü ve herkes çığlık attı.", "Bir kedi aniden bisikletimin önüne atladı."],
+    ["Islak sabun elimden kaydı.", "Kimse tutmazsa merdiven kayabilir."],
+    ["Depolanmış su bütün yaza yetti.", "Fareler depolanmış tahılın çoğunu yemişti."],
+    ["Odun yanınca ısı açığa çıkar.", "Bitki, yapraklarına dokununca güçlü bir koku salar."],
+    ["Çatının bir kısmı fırtınada çöktü.", "Paranın bir kısmını yeni bir telefona harcadım."],
+    ["Ses suda havada olduğundan daha hızlı ilerler.", "Kötü haber köyde hızla yayıldı."],
+    [
+      "Ses havada dalgalar halinde ilerler.",
+      "Telefon en yakın istasyona radyo dalgaları gönderir."
+    ],
+    ["Ağır kamyonlar geçerken bütün evi sarsar.", "Açmadan önce şişeyi iyice salla."],
+    ["Rüzgârın gücü denizcileri bile şaşırttı.", "Bu ipin gücü iki dağcıya yeter."],
+    [
+      "Hırsızı polise ayrıntılı olarak tarif etti.",
+      "Kayıp çantanızı tarif edebilir misiniz, lütfen?"
+    ],
+    [
+      "3 büyüklüğündeki bir deprem genellikle zarar veremeyecek kadar zayıftır.",
+      "Haberler dün geceki depremin büyüklüğünü 4,2 olarak verdi."
+    ],
+    ["Perdeleri almadan önce pencereyi ölç.", "Bu küçük saat odadaki sıcaklığı da ölçer."],
+    ["Fiyat odanın büyüklüğüne göre belirlenir.", "Doktorlar ağrısının nedenini belirleyemedi."],
+    ["Kamera binaya giren herkesi kaydetti.", "Her sabah sıcaklığı bir deftere kaydeder."],
+    [
+      "Mikrofon o kadar hassas ki nefesimi bile alıyor.",
+      "Köpeklerin hassas kulakları vardır ve bizim duyamadığımız sesleri duyarlar."
+    ],
+    [
+      "Pilot uçuştan önce bütün cihazları kontrol etti.",
+      "Termometre sıcaklık ölçmeye yarayan bir alettir."
+    ],
+    ["Yeni daire eskisinin üç katı kadar tutuyor.", "Küçük kız kardeşinin dört katı kadar yiyor."],
+    [
+      "Birden ona kadar bir ölçekte ağrı ne kadar güçlü?",
+      "Bu ölçekte sıfır, suyun donduğu noktadır."
+    ],
+    [
+      "Kırmızı ışık durmanız gerektiği anlamına gelir.",
+      "Kara bulutlar yağmurun geldiği anlamına gelir."
+    ],
+    ["Yol buzlu; bu nedenle otobüs gecikecek.", "Bileti yoktu ve bu nedenle içeri giremedi."],
+    ["Yağmurun şiddeti arttı ve sokaklar suyla doldu.", "Işığın şiddeti gözlerimi acıttı."],
+    [
+      "Mutfak iki gün boyunca güçlü biçimde sarımsak koktu.",
+      "Rüzgâr o kadar güçlü esti ki yürüyemedik."
+    ],
+    ["Size en uygun belirli bir gün var mı?", "Bu kuş yalnızca belirli bir ormanda yaşar."],
+    [
+      "Ekmeğin fiyatı yerden yere değişir.",
+      "Gelenekler her yerde aynı değildir; yerden yere değişir."
+    ],
+    [
+      "Menü mevsime göre değişir, bu yüzden her zaman yeni bir şey vardır.",
+      "Fiyatlar dükkândan dükkâna değişir, bu yüzden önce karşılaştırın."
+    ],
+    [
+      "Otobüse ya da trene binebiliriz; ikincisi daha hızlı.",
+      "Fransızca ve İtalyanca biliyor, ama ikincisini yalnızca biraz."
+    ],
+    ["Pikniğin saati havaya bağlı.", "Fiyat kaç gece kaldığınıza bağlı."],
+    ["Hava soğuyunca ziyaretçi sayısı azalır.", "İlacı aldıktan sonra ağrısı azaldı."],
+    ["İki kasaba arasındaki uzaklık on kilometredir.", "Öndeki arabayla güvenli bir mesafe bırak."],
+    [
+      "Dünyanın her yanında insanlar maçı televizyondan izledi.",
+      "Şarkıları yalnızca kendi ülkesinde değil, dünya genelinde seviliyor."
+    ],
+    [
+      "Evdeki kazaların çoğu mutfakta meydana gelir.",
+      "Hata, iki dosyanın adı aynı olduğu için meydana geldi."
+    ],
+    [
+      "Bardağı masanın kenarına bu kadar yakın koyma.",
+      "Tarlanın kenarları boyunca uzun ağaçlar var."
+    ],
+    [
+      "Gönüllüler selden sonra yiyecek ve battaniye dağıttı.",
+      "Ücretsiz biletler öğrenciler arasında dağıtıldı."
+    ],
+    ["Üç kardeş parayı eşit biçimde paylaştı.", "Tereyağını ekmeğin üzerine eşit biçimde yay."],
+    [
+      "Öğrencilerin yüzde altmışı okula otobüsle gelir.",
+      "Mağaza paltonun fiyatından yüzde yirmi indirdi."
+    ],
+    [
+      "Şehrin çevresinde tarla ve ormandan oluşan yeşil bir kuşak var.",
+      "Kurak bir toprak kuşağı ülkenin kuzeyini boydan boya geçer."
+    ],
+    ["Şiddetli yağmur köyde sele yol açtı.", "Yangına bir sigara neden olmuş olabilir."],
+    ["Kedi kuşun her hareketini izledi.", "Doktor kolumla yavaş hareketler yapmamı istedi."],
+    [
+      "Limon ve yeşil elma gibi ekşi meyveleri sever.",
+      "Palto ve kalın çorap gibi sıcak tutan giysiler getir."
+    ],
+    [
+      "Bu peynir yalnızca dağlık bölgelerde yapılır.",
+      "Ülkenin güney bölgesinde neredeyse hiç yağmur yağmaz."
+    ],
+    ["Gölün ortasında küçük bir ada var.", "Arabamız yolun ortasında durdu."],
+    [
+      "Kar burada enderdir; en son on yıl önce yağdı.",
+      "Az kişide bulunan ender pullar biriktirir."
+    ],
+    ["Gürültü yüzünden uyuyamadı.", "Şu anda telefona cevap veremiyoruz."],
+    [
+      "Köy iki dağın arasındaki bir vadide yer alır.",
+      "Bu denizin dibinde birçok eski gemi bulunur."
+    ],
+    [
+      "Su temiz değil. Bu nedenle burada kimse yüzmez.",
+      "Köprü eski ve bu nedenle kamyonlar onu kullanamaz."
+    ],
+    ["Bu bitkiler çok soğuk kışlara dayanabilir.", "Eski kapı her darbeye dayandı ve açılmadı."],
+    [
+      "Sarsıntı bir dakika sonra durdu ve dışarı koştuk.",
+      "Tren evin altından geçerken hafif bir sarsıntı hissettik."
+    ]
+  ]
+}

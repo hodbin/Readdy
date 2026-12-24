@@ -30,6 +30,7 @@ import theManTheTextbooksMade from './the-man-the-textbooks-made.json';
 import theMachineFromTheSeaFloor from './the-machine-from-the-sea-floor.json';
 import waterForAMillionPeople from './water-for-a-million-people.json';
 import whenALanguageFallsSilent from './when-a-language-falls-silent.json';
+import whenTheGroundMoves from './when-the-ground-moves.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -62,4 +63,5 @@ export const TEXT_FILES: unknown[] = [
   theMachineFromTheSeaFloor,
   waterForAMillionPeople,
   whenALanguageFallsSilent,
+  whenTheGroundMoves,
 ];
