@@ -1,0 +1,935 @@
+{
+  "id": "why-we-sleep",
+  "language": "tr",
+  "title": {
+    "text": "Uykuya Neden İhtiyaç Duyarız",
+    "words": [["neden, niçin"], ["biz"], ["ihtiyaç duyarız", "ihtiyaç duymak"], ["uyku", "uyku"]]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "İnsanlar hayatlarının yaklaşık üçte birini uykuda geçirir.",
+        "words": [
+          ["insanlar", "insanlar"],
+          ["geçirir", "zaman geçirmek"],
+          ["yaklaşık"],
+          ["(a third of: üçte biri)"],
+          ["(a third of: üçte biri)", "üçte bir"],
+          ["(a third of: üçte biri)"],
+          ["onların, kendi"],
+          ["hayatlar", "hayat, ömür"],
+          ["uykuda", "uykuda, uyuyan"]
+        ],
+        "units": ["üçte biri"]
+      },
+      {
+        "text": "Bu, 75 yaşına ulaşan bir insanın yaklaşık 25 yıl uyumuş olduğu anlamına gelir.",
+        "words": [
+          ["bu"],
+          ["anlamına gelir", "anlamına gelmek"],
+          ["(-diği: cümle bağlayıcısı)"],
+          ["bir"],
+          ["insan, kişi", "insan, kişi"],
+          ["(-an: kişiyi niteleyen bağlaç)"],
+          ["ulaşan", "ulaşmak"],
+          ["(belirli tanımlık)"],
+          ["yaş", "yaş"],
+          ["(the age of: … yaşı)"],
+          ["75"],
+          ["(has slept: uyumuş)"],
+          ["(has slept: uyumuş)", "uyumak"],
+          ["boyunca"],
+          ["yaklaşık"],
+          ["25"],
+          ["yıl", "yıl"]
+        ],
+        "units": ["… yaşına ulaşmak", "uyumuş (şimdiye kadar tamamlanan)"]
+      },
+      {
+        "text": "Hayvanların da uykuya ihtiyacı vardır, ancak bunun miktarı türden türe büyük farklılık gösterir.",
+        "words": [
+          ["hayvanlar", "hayvan"],
+          ["ihtiyaç duyar", "ihtiyaç duymak"],
+          ["uyku", "uyku"],
+          ["de, da", "de, da"],
+          ["ancak, -se de"],
+          ["(belirli tanımlık)"],
+          ["miktar", "miktar"],
+          ["değişir, farklılık gösterir", "değişmek, farklılık göstermek"],
+          ["büyük ölçüde", "büyük ölçüde"],
+          ["-den"],
+          ["tür", "tür"],
+          ["-e"],
+          ["tür", "tür"]
+        ],
+        "units": ["büyük farklılık göstermek", "türden türe"]
+      },
+      {
+        "text": "Bazı yarasalar günde 20 saate kadar uyur, oysa zürafalara yalnızca birkaç saat yeter.",
+        "words": [
+          ["bazı"],
+          ["yarasalar", "yarasa"],
+          ["uyur", "uyumak"],
+          ["boyunca"],
+          ["(up to: -e kadar)"],
+          ["(up to: -e kadar)"],
+          ["20"],
+          ["saat", "saat"],
+          ["(a day: günde)"],
+          ["gün", "gün"],
+          ["oysa, -iken"],
+          ["zürafalar", "zürafa"],
+          ["ihtiyaç duyar", "ihtiyaç duymak"],
+          ["yalnızca", "yalnızca, sadece"],
+          ["(a few: birkaç)"],
+          ["(a few: birkaç)"]
+        ],
+        "units": ["-e kadar (en fazla)", "birkaç (tane)"]
+      },
+      {
+        "text": "Hiç beyni olmayan bazı denizanaları bile uykuya benzeyen bir duruma girer.",
+        "words": [
+          ["bile", "bile, hatta"],
+          ["bazı, belli"],
+          ["denizanaları", "denizanası"],
+          ["(-an: önceki adı niteleyen bağlaç)"],
+          ["sahip", "sahip olmak"],
+          ["hiç … olmayan"],
+          ["beyin", "beyin"],
+          ["(at all: hiç)"],
+          ["(at all: hiç)"],
+          ["girer", "girmek"],
+          ["bir"],
+          ["durum, hâl", "durum, hâl"],
+          ["(-an: önceki adı niteleyen bağlaç)"],
+          ["(looks like: benziyor)", "görünmek"],
+          ["(looks like: benziyor)"],
+          ["uyku", "uyku"]
+        ],
+        "units": ["hiç, hiç mi hiç (olumsuzu güçlendirir)", "-e benzemek, gibi görünmek"]
+      }
+    ],
+    [
+      {
+        "text": "Uyuyan bir hayvan tehlikenin daha az farkındadır, bu yüzden böylesine uzun bir dinlenmenin muhtemelen önemli yararları vardır.",
+        "words": [
+          ["bir"],
+          ["uyuyan", "uyuyan"],
+          ["hayvan", "hayvan"],
+          ["-dır", "olmak"],
+          ["daha az", "daha az"],
+          ["farkında", "farkında"],
+          ["-in"],
+          ["tehlike", "tehlike"],
+          ["bu yüzden"],
+          ["böylesine, bu kadar"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["dinlenme", "dinlenme"],
+          ["muhtemelen", "muhtemelen"],
+          ["sahip", "sahip olmak"],
+          ["önemli", "önemli"],
+          ["yararlar", "yarar, fayda"]
+        ],
+        "units": ["-in farkında"]
+      },
+      {
+        "text": "Bilim insanları uykunun tam olarak neden var olduğunu hâlâ açıklayamıyor.",
+        "words": [
+          ["bilim insanları", "bilim insanı"],
+          ["hâlâ", "hâlâ"],
+          ["(cannot explain: açıklayamıyor)"],
+          ["(cannot explain: açıklayamıyor)", "açıklamak"],
+          ["tam olarak", "tam olarak"],
+          ["neden"],
+          ["uyku", "uyku"],
+          ["var olduğunu", "var olmak"]
+        ],
+        "units": ["açıklayamıyor (gücü yetmeme)"]
+      },
+      {
+        "text": "Ancak vücudun ve beynin geceleri kapanmadığı açıktır.",
+        "words": [
+          ["(it is clear that: … açıktır)"],
+          ["(it is clear that: … açıktır)", "olmak"],
+          ["açık, belli", "açık, belli"],
+          ["ancak, bununla birlikte", "ancak, bununla birlikte"],
+          ["(-diği: cümle bağlayıcısı)"],
+          ["(belirli tanımlık)"],
+          ["vücut", "vücut"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["beyin", "beyin"],
+          ["(are … switched off: kapatılır)"],
+          ["(olumsuzluk)"],
+          ["(switched off: kapatılmış)", "anahtarla değiştirmek"],
+          ["(switched off: kapatılmış)"],
+          ["(at night: geceleyin)"],
+          ["gece", "gece"]
+        ],
+        "units": ["kapatmak (düğmesinden)", "kapatılır (edilgen)", "geceleyin, geceleri"]
+      },
+      {
+        "text": "Aslında ikisi de sağlık için şart olan işler yapar.",
+        "words": [
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["ikisi de"],
+          ["-in"],
+          ["onlar (vücut ve beyin)"],
+          ["(carry out: yapmak, yerine getirmek)", "taşımak"],
+          ["(carry out: yapmak, yerine getirmek)"],
+          ["iş", "iş"],
+          ["(-an: önceki adı niteleyen bağlaç)"],
+          ["olan", "olmak"],
+          ["şart, çok gerekli", "şart, çok gerekli"],
+          ["için"],
+          ["sağlık", "sağlık"]
+        ],
+        "units": ["aslında, hatta", "yapmak, yerine getirmek"]
+      }
+    ],
+    [
+      {
+        "text": "İyi bir gece uykusu, her biri yaklaşık 90 dakika süren dört ila altı döngüden oluşur.",
+        "words": [
+          ["bir"],
+          ["iyi", "iyi"],
+          ["gecenin", "gece"],
+          ["uyku", "uyku"],
+          ["(is made up of: oluşur)"],
+          ["(is made up of: oluşur)", "yapmak"],
+          ["(is made up of: oluşur)"],
+          ["(is made up of: oluşur)"],
+          ["dört"],
+          ["ila, -den … -e"],
+          ["altı"],
+          ["döngü", "döngü"],
+          ["her biri"],
+          ["-in"],
+          ["(each of which: her biri)"],
+          ["sürer", "sürmek"],
+          ["yaklaşık"],
+          ["90"],
+          ["dakika", "dakika"]
+        ],
+        "units": ["-den oluşmak", "iyi bir gece uykusu", "her biri (önceki adı niteler)"]
+      },
+      {
+        "text": "Bir döngünün başında insan, uyanıklıkla uyku arasındadır.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["başlangıç", "başlangıç"],
+          ["-in"],
+          ["bir"],
+          ["döngü", "döngü"],
+          ["bir"],
+          ["insan, kişi", "insan, kişi"],
+          ["-dır", "olmak"],
+          ["arasında"],
+          ["olma", "olmak"],
+          ["uyanık", "uyanık"],
+          ["ve"],
+          ["olma", "olmak"],
+          ["uykuda", "uykuda, uyuyan"]
+        ],
+        "units": ["-in başında"]
+      },
+      {
+        "text": "Ardından kalp atışı ve solunum yavaşlar, kaslar gevşer ve derin uyku başlar.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kalp atışı", "kalp atışı"],
+          ["ve"],
+          ["solunum, nefes alıp verme", "solunum, nefes alıp verme"],
+          ["sonra, ardından", "sonra, ardından"],
+          ["(slow down: yavaşlamak)", "yavaşlamak"],
+          ["(slow down: yavaşlamak)"],
+          ["(belirli tanımlık)"],
+          ["kaslar", "kas"],
+          ["gevşer", "gevşemek"],
+          ["ve"],
+          ["derin", "derin"],
+          ["uyku", "uyku"],
+          ["başlar", "başlamak"]
+        ],
+        "units": ["yavaşlamak", "derin uyku"]
+      },
+      {
+        "text": "Bu evrede çocukların büyümesine yardımcı olan bir hormon salgılanır ve hasarlı hücreler onarılır.",
+        "words": [
+          ["sırasında, -de"],
+          ["bu"],
+          ["evre, aşama", "evre, aşama"],
+          ["bir"],
+          ["hormon", "hormon"],
+          ["(-an: önceki adı niteleyen bağlaç)"],
+          ["yardımcı olur", "yardım etmek"],
+          ["çocuklar", "çocuk"],
+          ["büyümek", "büyümek"],
+          ["(is released: salgılanır)"],
+          ["(is released: salgılanır)", "salgılamak, salmak"],
+          ["ve"],
+          ["hasarlı", "hasarlı, zarar görmüş"],
+          ["hücreler", "hücre"],
+          ["(are repaired: onarılır)"],
+          ["(are repaired: onarılır)", "onarmak"]
+        ],
+        "units": ["salgılanır (edilgen)", "onarılır (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Derin uykuyu, REM uykusu denen farklı bir evre izler.",
+        "words": [
+          ["derin", "derin"],
+          ["uyku", "uyku"],
+          ["(is followed by: ardından … gelir)"],
+          ["(is followed by: ardından … gelir)", "izlemek, ardından gelmek"],
+          ["(is followed by: ardından … gelir)"],
+          ["bir"],
+          ["farklı", "farklı"],
+          ["evre, aşama", "evre, aşama"],
+          ["(-an: önceki adı niteleyen bağlaç)"],
+          ["(is called: adı verilir, denir)"],
+          ["(is called: adı verilir, denir)", "adlandırmak, demek"],
+          ["REM (hızlı göz hareketi evresi)"],
+          ["uyku", "uyku"]
+        ],
+        "units": ["derin uyku", "ardından … gelmek", "denir, adı verilir (edilgen)", "REM uykusu"]
+      },
+      {
+        "text": "Bu harfler İngilizce \"hızlı göz hareketi\" anlamına gelen sözcüklerin baş harfleridir, çünkü uyuyan kişinin gözleri bir yandan öbür yana hızla hareket eder.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["harfler", "harf"],
+          ["(stand for: kısaltması olmak)", "ayakta durmak"],
+          ["(stand for: kısaltması olmak)"],
+          ["hızlı", "hızlı"],
+          ["göz", "göz"],
+          ["hareket", "hareket"],
+          ["çünkü"],
+          ["(belirli tanımlık)"],
+          ["uyuyan kişinin", "uyuyan kişi"],
+          ["gözler", "göz"],
+          ["hareket eder", "hareket etmek"],
+          ["hızla", "hızla, çabucak"],
+          ["(from side to side: bir yandan öbür yana)"],
+          ["(from side to side: bir yandan öbür yana)", "yan, taraf"],
+          ["(from side to side: bir yandan öbür yana)"],
+          ["(from side to side: bir yandan öbür yana)", "yan, taraf"]
+        ],
+        "units": ["-in kısaltması olmak, anlamına gelmek", "bir yandan öbür yana"]
+      },
+      {
+        "text": "Beyin neredeyse gündüzki kadar etkindir ve rüyaların çoğu bu evrede görülür.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["beyin", "beyin"],
+          ["-dir", "olmak"],
+          ["neredeyse", "neredeyse"],
+          ["(as active as: … kadar etkin)"],
+          ["etkin", "etkin, aktif"],
+          ["(as active as: … kadar etkin)"],
+          ["boyunca, sırasında"],
+          ["(belirli tanımlık)"],
+          ["gündüz", "gündüz"],
+          ["ve"],
+          ["çoğu"],
+          ["rüyalar", "rüya"],
+          ["olur, meydana gelir", "olmak, meydana gelmek"],
+          ["-de"],
+          ["bu"],
+          ["evre, aşama", "evre, aşama"]
+        ],
+        "units": ["… kadar etkin (eşitlik)"]
+      },
+      {
+        "text": "Öte yandan kollar ve bacaklar hareket edemez; bu da uyuyanların rüyalarını gerçek hareketlere dökmesini önler.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kollar", "kol"],
+          ["ve"],
+          ["bacaklar", "bacak"],
+          ["(on the other hand: öte yandan)"],
+          ["(on the other hand: öte yandan)"],
+          ["(on the other hand: öte yandan)"],
+          ["(on the other hand: öte yandan)", "el"],
+          ["(cannot move: hareket edemez)"],
+          ["(cannot move: hareket edemez)", "hareket etmek"],
+          ["bu da (önceki cümlenin tümü)"],
+          ["önler, engeller", "önlemek, engellemek"],
+          ["uyuyanlar", "uyuyan kişi"],
+          ["(prevent … from: -mesini önlemek)"],
+          ["(acting out: harekete dökme)", "canlandırmak, davranmak"],
+          ["(acting out: harekete dökme)"],
+          ["onların, kendi"],
+          ["rüyalar", "rüya"]
+        ],
+        "units": [
+          "öte yandan",
+          "hareket edemez (gücü yetmeme)",
+          "birinin bir şey yapmasını önlemek",
+          "(rüyayı, sahneyi) hareketleriyle canlandırmak"
+        ]
+      },
+      {
+        "text": "Gecenin erken saatlerinde derin uyku daha fazladır, REM uykusu ise sabaha doğru uzar.",
+        "words": [
+          ["(there is: var)"],
+          ["(there is: var)", "olmak"],
+          ["daha fazla"],
+          ["derin", "derin"],
+          ["uyku", "uyku"],
+          ["erken", "erken"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["gece", "gece"],
+          ["oysa, ise"],
+          ["REM (hızlı göz hareketi evresi)"],
+          ["uyku", "uyku"],
+          ["olur, hâle gelir", "olmak, hâline gelmek"],
+          ["daha uzun", "uzun"],
+          ["-e doğru"],
+          ["(belirli tanımlık)"],
+          ["sabah", "sabah"]
+        ],
+        "units": ["derin uyku", "REM uykusu"]
+      }
+    ],
+    [
+      {
+        "text": "Uyku öğrenmeyle yakından bağlantılıdır.",
+        "words": [
+          ["uyku", "uyku"],
+          ["-dır", "olmak"],
+          ["yakından", "yakından"],
+          ["bağlantılı", "bağlantılı"],
+          ["ile"],
+          ["öğrenme", "öğrenme"]
+        ],
+        "units": ["yakından bağlantılı", "ile bağlantılı"]
+      },
+      {
+        "text": "İnsan uyurken beyin yeni bilgileri depolar ve uzun süreli anılar oluşturur.",
+        "words": [
+          ["-iken"],
+          ["bir"],
+          ["insan, kişi", "insan, kişi"],
+          ["-dır", "olmak"],
+          ["uykuda", "uykuda, uyuyan"],
+          ["(belirli tanımlık)"],
+          ["beyin", "beyin"],
+          ["depolar, saklar", "depolamak, saklamak"],
+          ["yeni", "yeni"],
+          ["bilgi", "bilgi"],
+          ["ve"],
+          ["oluşturur", "oluşturmak"],
+          ["uzun süreli", "uzun süreli, uzun vadeli"],
+          ["anılar", "anı, bellekte kalan bilgi"]
+        ]
+      },
+      {
+        "text": "Ayrıca atıklardan gündüze göre daha çabuk kurtuluyor gibi görünür.",
+        "words": [
+          ["o (beyin)"],
+          ["ayrıca, de", "ayrıca, de"],
+          ["gibi görünür", "gibi görünmek"],
+          ["(mastar eki: -mek)"],
+          ["(get rid of: -den kurtulmak)", "almak, edinmek"],
+          ["(get rid of: -den kurtulmak)", "kurtulmuş, arınmış"],
+          ["(get rid of: -den kurtulmak)"],
+          ["atık", "atık"],
+          ["daha", "daha, daha çok"],
+          ["çabuk", "hızla, çabucak"],
+          ["-e göre, -den"],
+          ["boyunca, sırasında"],
+          ["(belirli tanımlık)"],
+          ["gündüz", "gündüz"]
+        ],
+        "units": ["-yor gibi görünmek", "-den kurtulmak, atmak", "-den daha çabuk (karşılaştırma)"]
+      },
+      {
+        "text": "Bu nedenle sınavdan önce bütün gece uyumayan öğrenciler derslerini hatırlamakta daha çok zorlanabilir.",
+        "words": [
+          ["bu nedenle", "bu nedenle"],
+          ["öğrenciler", "öğrenci"],
+          ["(-an: kişiyi niteleyen bağlaç)"],
+          ["(stay up: yatmamak, uyanık kalmak)", "kalmak"],
+          ["(stay up: yatmamak, uyanık kalmak)"],
+          ["bütün"],
+          ["gece", "gece"],
+          ["-den önce"],
+          ["bir"],
+          ["sınav", "sınav"],
+          ["(may find: bulabilir)"],
+          ["(may find: bulabilir)", "bulmak"],
+          ["(find it harder to: -mekte daha çok zorlanmak)"],
+          ["daha zor", "zor"],
+          ["(mastar eki: -mek)"],
+          ["hatırlamak", "hatırlamak"],
+          ["onların, kendi"],
+          ["dersler", "ders"]
+        ],
+        "units": [
+          "yatmamak, geç saate kadar uyanık kalmak",
+          "bütün gece",
+          "bulabilir (olasılık)",
+          "bir şeyi yapmakta zorlanmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Uykusuzluğun etkileri çok geçmeden ortaya çıkar.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["etkiler", "etki"],
+          ["-in"],
+          ["(a lack of: eksikliği)"],
+          ["eksiklik", "eksiklik, yokluk"],
+          ["(a lack of: eksikliği)"],
+          ["uyku", "uyku"],
+          ["çok geçmeden", "yakında, çok geçmeden"],
+          ["ortaya çıkar", "ortaya çıkmak"]
+        ],
+        "units": ["… eksikliği"]
+      },
+      {
+        "text": "Yorgun insanlar daha yavaş tepki verir, daha çok hata yapar ve karar vermekte zorlanır.",
+        "words": [
+          ["yorgun", "yorgun"],
+          ["insanlar", "insanlar"],
+          ["tepki verir", "tepki vermek"],
+          ["daha", "daha, daha çok"],
+          ["yavaş", "yavaş yavaş, yavaşça"],
+          ["(make mistakes: hata yapmak)", "yapmak"],
+          ["daha çok"],
+          ["hatalar", "hata"],
+          ["ve"],
+          ["(have trouble: zorlanmak)", "sahip olmak"],
+          ["zorluk, güçlük", "zorluk, güçlük"],
+          ["(making decisions: karar verme)", "yapmak"],
+          ["kararlar", "karar"]
+        ],
+        "units": ["hata yapmak", "bir şeyi yapmakta zorlanmak", "karar vermek"]
+      },
+      {
+        "text": "Hatta farkına varmadan birkaç saniyeliğine uyuyakalabilirler; bu da trafikte ölümcül olabilir.",
+        "words": [
+          ["onlar (yorgun insanlar)"],
+          ["(may fall asleep: uyuyakalabilir)"],
+          ["hatta, bile", "bile, hatta"],
+          ["(fall asleep: uyuyakalmak)", "düşmek"],
+          ["(fall asleep: uyuyakalmak)", "uykuda, uyuyan"],
+          ["boyunca, -liğine"],
+          ["(a few: birkaç)"],
+          ["(a few: birkaç)"],
+          ["saniye", "saniye"],
+          ["-meden"],
+          ["fark etme", "fark etmek"],
+          ["bu da (önceki cümlenin tümü)"],
+          ["(can be: olabilir)"],
+          ["(can be: olabilir)", "olmak"],
+          ["ölümcül", "ölümcül"],
+          ["(on the road: yolda, trafikte)"],
+          ["(belirli tanımlık)"],
+          ["yol", "yol"]
+        ],
+        "units": [
+          "uyuyakalabilir (olasılık)",
+          "uyuyakalmak, uykuya dalmak",
+          "birkaç",
+          "olabilir (olasılık)",
+          "yolda, trafikte"
+        ]
+      },
+      {
+        "text": "Bir araştırmada, 17 ila 19 saattir uyanık olan sürücüler, birçok Avrupa ülkesindeki yasal alkol sınırında olan sürücülerden daha kötü sonuç aldı.",
+        "words": [
+          ["-de"],
+          ["bir"],
+          ["araştırma", "araştırma, çalışma"],
+          ["sürücüler", "sürücü"],
+          ["(-an: kişiyi niteleyen bağlaç)"],
+          ["(had been: olmuştu)"],
+          ["(had been: olmuştu)", "olmak"],
+          ["uyanık", "uyanık"],
+          ["-dir, boyunca"],
+          ["17"],
+          ["ila, -den … -e"],
+          ["19"],
+          ["saat", "saat"],
+          ["performans gösterdi, sonuç aldı", "performans göstermek"],
+          ["daha kötü", "kötü, kötü biçimde"],
+          ["-den"],
+          ["sürücüler", "sürücü"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["yasal", "yasal"],
+          ["alkol", "alkol"],
+          ["sınır", "sınır"],
+          ["-in"],
+          ["birçok"],
+          ["Avrupa", "Avrupa ile ilgili"],
+          ["ülkeler", "ülke"]
+        ],
+        "units": [
+          "olmuştu (o ana kadar süren durum)",
+          "-den daha kötü (karşılaştırma)",
+          "yasal sınır"
+        ]
+      },
+      {
+        "text": "İnsan uzun süre çok az uyursa şeker hastalığı ve kalp hastalığı riski artabilir.",
+        "words": [
+          ["eğer, -se"],
+          ["bir"],
+          ["insan, kişi", "insan, kişi"],
+          ["uyursa", "uyumak"],
+          ["(too little: çok az, yetersiz)", "çok, fazla"],
+          ["az", "az"],
+          ["boyunca"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["süre, zaman", "süre, zaman"],
+          ["(belirli tanımlık)"],
+          ["risk", "risk"],
+          ["(risk of: … riski)"],
+          ["şeker hastalığı", "şeker hastalığı, diyabet"],
+          ["ve"],
+          ["kalp", "kalp"],
+          ["hastalık", "hastalık"],
+          ["(may increase: artabilir)"],
+          ["(may increase: artabilir)", "artmak"]
+        ],
+        "units": ["uzun süre", "… riski", "kalp hastalığı", "artabilir (olasılık)"]
+      },
+      {
+        "text": "Vücudun enfeksiyonlarla mücadele gücü de azalabilir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["vücut", "vücut"],
+          ["(may become: olabilir)"],
+          ["ayrıca, de", "ayrıca, de"],
+          ["(may become: olabilir)", "olmak, hâline gelmek"],
+          ["daha az", "daha az"],
+          ["yapabilen", "yapabilen"],
+          ["(mastar eki: -mek)"],
+          ["mücadele etmek", "mücadele etmek, savaşmak"],
+          ["enfeksiyonlar", "enfeksiyon"]
+        ],
+        "units": ["olabilir (olasılık)", "bir şeyi yapabilen", "enfeksiyonla mücadele etmek"]
+      }
+    ],
+    [
+      {
+        "text": "Vücut ve beyin gece yeterince dinlenmedikçe, ikisi de ertesi gün düzgün çalışamaz.",
+        "words": [
+          ["-medikçe, -mezse"],
+          ["(belirli tanımlık)"],
+          ["vücut", "vücut"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["beyin", "beyin"],
+          ["alır, elde eder", "almak, elde etmek"],
+          ["yeterince"],
+          ["dinlenme", "dinlenme"],
+          ["(at night: geceleyin)"],
+          ["gece", "gece"],
+          ["hiçbiri, ne biri ne öteki"],
+          ["(can work: çalışabilir)"],
+          ["(can work: çalışabilir)", "çalışmak"],
+          ["düzgün", "düzgün, gerektiği gibi"],
+          ["(the next day: ertesi gün)"],
+          ["(the next day: ertesi gün)", "sonraki"],
+          ["gün", "gün"]
+        ],
+        "units": ["geceleyin, geceleri", "çalışabilir (yetenek)", "ertesi gün"]
+      },
+      {
+        "text": "Uyku boşa giden zaman gibi görünebilir, ancak uyanık geçirilen saatler ona bağlıdır.",
+        "words": [
+          ["uyku", "uyku"],
+          ["(may look: görünebilir)"],
+          ["(look like: gibi görünmek)", "görünmek"],
+          ["(look like: gibi görünmek)"],
+          ["boşa giden, kayıp", "boşa giden, kayıp"],
+          ["zaman", "süre, zaman"],
+          ["ama, ancak"],
+          ["(belirli tanımlık)"],
+          ["saatler", "saat"],
+          ["geçirilen", "zaman geçirmek"],
+          ["uyanık", "uyanık"],
+          ["(depend on: -e bağlı olmak)", "bağlı olmak"],
+          ["(depend on: -e bağlı olmak)"],
+          ["ona (uykuya)"]
+        ],
+        "units": ["görünebilir (olasılık)", "-e benzemek, gibi görünmek", "-e bağlı olmak"]
+      }
+    ]
+  ],
+  "examples": [
+    ["Pastanın üçte birini çoktan yedik.", "Maaşının üçte birini kiraya harcıyor."],
+    [
+      "Çocuklar altı yaşına ulaştıklarında okula başlar.",
+      "Büyükbabam seksen yaşına geldiğinde araba kullanmayı bıraktı."
+    ],
+    [
+      "Bir otel odasının fiyatı yazdan kışa büyük farklılık gösterir.",
+      "Yeni parkla ilgili görüşler çok farklı, bu yüzden kimse anlaşamıyor."
+    ],
+    ["Çorbaya az miktarda tuz ekleyin.", "Yağmur miktarı geçen yılkinden çok daha yüksekti."],
+    [
+      "Menü mevsime göre değişir, bu yüzden baharda yine gelin.",
+      "Otobüs saatleri hafta sonları değişir, gitmeden önce kontrol et."
+    ],
+    [
+      "Gıda fiyatları iki şehir arasında büyük ölçüde farklılık gösteriyor.",
+      "İki kardeşin para konusunda çok farklı fikirleri var."
+    ],
+    [
+      "Bu orman elliden fazla kuş türüne ev sahipliği yapıyor.",
+      "Nehrin yakınında yeni bir kurbağa türü keşfedildi."
+    ],
+    ["Asansör en fazla sekiz kişi taşıyabilir.", "Aynı anda en fazla beş kitap ödünç alabilirsin."],
+    [
+      "Akşamları yarasalar böcek avlamak için mağaradan uçup çıkar.",
+      "Yarasa dinlenirken baş aşağı asılı durur."
+    ],
+    ["Buzdolabında hiç süt yoktu.", "Üzgünüm ama bu soruyu hiç anlamıyorum."],
+    ["Uzaktan o bulut bir ata benziyor.", "Yeni kütüphane büyük bir gemiye benziyor."],
+    [
+      "Denizde yüzerken onu bir denizanası soktu.",
+      "Denizanasının yumuşak, saydam bedeni büyük ölçüde sudur."
+    ],
+    ["Fırtınadan sonra eski ev korkunç bir durumdaydı.", "Kazadan sonra şok hâlindeydi."],
+    [
+      "Sürücüler yolun yakınında oynayan çocukların farkında olmalıdır.",
+      "Sen bana söyleyene kadar sorunun farkında değildim."
+    ],
+    [
+      "Arkasında birinin durduğunun farkındaydı.",
+      "Dükkânın bugün beşte kapandığının farkında mısın?"
+    ],
+    [
+      "Bisiklete binmenin yararlarından biri seni sağlıklı tutmasıdır.",
+      "Yeni yol köye birçok yarar sağladı."
+    ],
+    [
+      "Birçok insan başka gezegenlerde yaşam olduğuna inanıyor.",
+      "Eski köprü artık yok; savaşta yıkıldı."
+    ],
+    ["Lütfen odadan çıkmadan önce ışıkları kapatın.", "Televizyonu kapatıp yatmaya gitti."],
+    ["Sokaklar geceleri çok sessizdir.", "Geceleri hava soğur, bu yüzden kalın bir ceket getir."],
+    [
+      "Daire küçük; ancak çok güzel bir manzarası var.",
+      "Takım iyi oynadı. Ancak maçı kaybettiler."
+    ],
+    ["O yoksul değil; aslında üç evi var.", "Sınav zor değildi. Aslında oldukça kolaydı."],
+    [
+      "İşçiler onarımları gelecek hafta yapacak.",
+      "Hemşireler her gün pek çok farklı görevi yerine getirir."
+    ],
+    ["Su bütün bitkiler için şarttır.", "Bu dağlarda yürüyorsan iyi bir harita şarttır."],
+    ["Ekip beş doktor ve iki hemşireden oluşuyor.", "Ülke yüzlerce küçük adadan oluşur."],
+    [
+      "İyi bir gece uykusundan sonra kendini çok daha iyi hissetti.",
+      "Uzun yolculuğundan önce iyi bir gece uykusuna ihtiyacın var."
+    ],
+    ["Mevsimlerin döngüsü her baharda yeniden başlar.", "Yağmur, su döngüsünün bir parçasıdır."],
+    ["Film iki saatten uzun sürüyor.", "Toplantımız yalnızca on dakika sürdü."],
+    ["Filmin başında bir adam anahtarlarını kaybeder.", "Bu kasabaya yılın başında taşındık."],
+    ["Gürültü yüzünden saat ikide hâlâ uyanıktım.", "Sert kahve beni geceleri uyanık tutar."],
+    ["Sürücü okulu görünce yavaşladı.", "Lütfen yavaşla; o kadar hızlı yürüyemem."],
+    ["Bebek arabada derin bir uykuya daldı.", "Telefon onu derin bir uykudan uyandırdı."],
+    ["Doktor bebeğin kalp atışını dikkatle dinledi.", "Yarıştan sonra kalp atışı çok hızlıydı."],
+    [
+      "Merdivenleri çıkarken nefes alıp vermesi ağırlaştı.",
+      "Yavaş nefes alıp vermek sakin hissetmene yardımcı olabilir."
+    ],
+    ["Yüzmek sırtındaki kasları güçlendirir.", "Uzun yürüyüşten sonra bacak kaslarım ağrıdı."],
+    [
+      "Sıcak bir banyo vücudunun gevşemesine yardımcı olur.",
+      "Gözlerini kapat ve omuzlarının gevşemesine izin ver."
+    ],
+    [
+      "İnşaat çalışması artık son aşamasında.",
+      "Hastalığın bu evresinde hastalar kendilerini çok yorgun hisseder."
+    ],
+    [
+      "Korktuğumuzda vücut bu hormonu üretir.",
+      "Kan testi hormon düzeylerinin normal olduğunu gösterdi."
+    ],
+    [
+      "Vücut ağrıyı azaltan bir madde salgılar.",
+      "Bu bitki böcekleri uzak tutmak için güçlü bir koku salar."
+    ],
+    ["Hasarlı arabayı çok az paraya sattılar.", "Mağaza hasarlı ürünleri ücretsiz değiştirecek."],
+    [
+      "Kanımız oksijen taşıyan minik hücrelerle doludur.",
+      "Bitki hücrelerini mikroskop altında görebilirsin."
+    ],
+    ["Bir adam kırık pencereyi onarmaya geldi.", "Eski saat onarıldı ve yine iyi çalışıyor."],
+    ["Yemeğin ardından kahve ve küçük pastalar gelir.", "Dersin ardından kısa bir sınav yapıldı."],
+    [
+      "UK harfleri United Kingdom'ın (Birleşik Krallık) kısaltmasıdır.",
+      "Adındaki T neyin kısaltması?"
+    ],
+    [
+      "Küçük tekne rüzgârda bir yandan öbür yana sallandı.",
+      "Köpeğin kuyruğu bir yandan öbür yana gidiyordu."
+    ],
+    ["Ev fiyatlarında hızlı bir artış oldu.", "Doktorlar onun hızlı iyileşmesine şaşırdı."],
+    ["Kedi kuşun her hareketini izledi.", "Ani bir hareket atları korkutabilir."],
+    [
+      "Baykuşlar gece etkindir, gündüz dinlenir.",
+      "Yanardağ hâlâ etkin, bu yüzden ziyaretçiler dikkatli olmalı."
+    ],
+    ["Kazaların çoğu evde meydana gelir.", "Yangın akşam geç saatlerde meydana geldi."],
+    ["İş sıkıcı; öte yandan maaşı iyi.", "Şehir hayatı heyecan verici. Öte yandan pahalı."],
+    ["Yoğun kar evden çıkmamızı önledi.", "Yüksek bir çit koyunların yola koşmasını önler."],
+    [
+      "Çocuklar hikâyeyi sınıfın önünde canlandırdı.",
+      "Öğretmen iki öğrenciden bir telefon konuşmasını canlandırmasını istedi."
+    ],
+    [
+      "İyi ayakkabılar birçok ayak sorununu önleyebilir.",
+      "Polis daha fazla kazayı önlemek için yolu kapattı."
+    ],
+    [
+      "İki aile evlilik yoluyla yakından bağlantılı.",
+      "Kasabanın tarihi denizle yakından bağlantılıdır."
+    ],
+    [
+      "Hastalığı iş yerindeki stresle bağlantılıydı.",
+      "İki işi var ve ikisi de müzikle bağlantılı."
+    ],
+    [
+      "Okul başarısı evde okumakla yakından ilişkilidir.",
+      "İki dil yakından akrabadır ve kulağa benzer gelir."
+    ],
+    [
+      "Çiftçiler tahıllarını kuru binalarda depolar.",
+      "Bu küçük cihaz binlerce fotoğraf saklayabilir."
+    ],
+    [
+      "İki nehir burada birleşir ve bir göl oluşturur.",
+      "Öğrenciler İngilizce pratik yapmak için küçük bir grup oluşturdu."
+    ],
+    [
+      "Hızlı bir onarıma değil, uzun vadeli bir çözüme ihtiyaçları var.",
+      "İlacın uzun vadeli etkileri bilinmiyor."
+    ],
+    [
+      "Bu şarkı yaz tatilimizin mutlu anılarını geri getiriyor.",
+      "İlk anım çiçeklerle dolu bir bahçeye ait."
+    ],
+    [
+      "Bebek sesini seviyor gibi görünüyor.",
+      "Bir sonraki trenin ne zaman kalkacağını kimse bilmiyor gibi görünüyor."
+    ],
+    [
+      "Taşınmadan önce bu eski kanepeden kurtulmalıyız.",
+      "Balık kokusundan kurtulmak için pencereyi açtım."
+    ],
+    [
+      "Fabrikaya, atıkları nehre gittiği için ceza kesildi.",
+      "Mutfak atıkları bahçeyi beslemek için kullanılabilir."
+    ],
+    [
+      "Çok geç saate kadar oturma; yarın işin var.",
+      "Maçı izlemek için gece yarısına kadar yatmadık."
+    ],
+    [
+      "Yandaki köpek bütün gece havladı, bu yüzden yorgunum.",
+      "Bütün gece yağmur yağdı ve bahçe su dolu."
+    ],
+    [
+      "Birçok insan kalabalık önünde konuşmakta zorlanır.",
+      "Telefonda aksanını anlamakta zorlandım."
+    ],
+    ["Yol kapalıydı; bu nedenle trene bindik.", "Bileti yoktu ve bu nedenle giremedi."],
+    ["Bitkiler su eksikliği yüzünden öldü.", "Proje para eksikliği yüzünden başarısız oldu."],
+    [
+      "Filmin gençler üzerinde güçlü bir etkisi oldu.",
+      "İlacın bu tür bir ağrı üzerinde etkisi yok."
+    ],
+    ["Şehirde ucuz daire eksikliği var.", "Deneyim eksikliği şirket için bir sorundu."],
+    [
+      "Gün batımından sonra gökyüzünde birkaç yıldız ortaya çıktı.",
+      "Hastalığın ilk belirtileri üç gün sonra ortaya çıkar."
+    ],
+    ["Dil öğrenirken herkes hata yapar.", "O kâğıdı imzalayarak ciddi bir hata yaptı."],
+    [
+      "Annemle babam küçük harfleri okumakta zorlanıyor.",
+      "İstasyonun yakınında park yeri bulmakta zorlandık."
+    ],
+    ["Cumadan önce karar vermelisin.", "Karar vermeden önce saatlerce konuştuk."],
+    ["Haberi verdiğinde patronun nasıl tepki verdi?", "Sürücü hızla tepki verip otobüsü durdurdu."],
+    ["İlk bilgisayarıyla biraz güçlük yaşadı.", "Evimizi hiç zorluk çekmeden buldular."],
+    ["Sık sık televizyonun karşısında uyuyakalırım.", "Çocuklar hikâye bitmeden uyuyakaldı."],
+    ["Bu sabah yolda çok araba vardı.", "Kar yağdığında trafikte dikkatli ol."],
+    ["Duvardaki yeni resmi fark ettin mi?", "Partiden erken ayrıldı ama kimse fark etmedi."],
+    [
+      "Yılanın ısırığı tedavi edilmezse ölümcül olabilir.",
+      "Dağda ölümcül bir kaza oldu ve iki dağcı öldü."
+    ],
+    [
+      "Yasal sınırın çok üzerinde hızla gidiyordu.",
+      "Fabrikadan gelen gürültü yasal sınırın üzerindeydi."
+    ],
+    [
+      "Yeni bir araştırma yürümenin kalbe iyi geldiğini gösteriyor.",
+      "Araştırmaya binden fazla insan katıldı."
+    ],
+    [
+      "Araba buzlu yollarda iyi performans gösterdi.",
+      "Kahvaltı yapan öğrenciler sınavlarda çoğunlukla daha iyi performans gösterir."
+    ],
+    [
+      "Pazar günleri buraya park etmek yasal mı?",
+      "Bu ülkede araba kullanmak için yasal yaş on sekizdir."
+    ],
+    ["Her yolcu için iki çanta sınırı var.", "Okulun yakınında hız sınırı otuzdur."],
+    ["Islak zeminler düşme riskini artırır.", "Bu yaz ormanda yangın riski yüksek."],
+    [
+      "Babası elli yaşındayken kalp hastalığından öldü.",
+      "Sigara içenlerde kalp hastalığı görülme olasılığı daha yüksektir."
+    ],
+    ["Paranı yatırmadan önce riski düşün.", "Nehrin yeniden taşması riski var."],
+    [
+      "Şeker hastalığı olanlar şekere dikkat etmek zorundadır.",
+      "Doktoru ona şeker hastalığı olduğunu söyledi."
+    ],
+    ["Hastalık köyden köye hızla yayıldı.", "Doktorlar bu nadir hastalığa bir çare arıyor."],
+    [
+      "Ziyaretçi sayısı her yaz artar.",
+      "Fiyatlar geçen yıl iki kez arttı ve insanlar şikâyet etti."
+    ],
+    ["Ağır kapıyı açamadı.", "Cumartesi yemeğe gelebilecek misin?"],
+    [
+      "Doktorlar bu ilacı enfeksiyonlarla mücadele etmek için kullanır.",
+      "Taze meyve vücudun enfeksiyonla mücadele etmesine yardımcı olur."
+    ],
+    [
+      "Kasaba hava kirliliğiyle mücadele etmek için çok çalışıyor.",
+      "Yıllarca hastalıkla mücadele etti ve sonunda iyileşti."
+    ],
+    [
+      "Kesiği iyice yıka, yoksa enfeksiyon kapabilirsin.",
+      "Hemşire ona kulak enfeksiyonu için ilaç verdi."
+    ],
+    ["Geç vardık ve müzeyi ertesi gün gezdik.", "Telefonunu kaybetti ama ertesi gün buldu."],
+    [
+      "Kapı düzgün kapanmıyor, bu yüzden oda soğuk.",
+      "Tavayı kullandıktan sonra gerektiği gibi temizlemelisin."
+    ],
+    ["Yarınki planlarımız havaya bağlı.", "Fiyat odanın büyüklüğüne bağlıdır."],
+    [
+      "Kayıp zamanı telafi etmek için hafta sonu çalıştık.",
+      "Grev, binlerce kayıp iş günü anlamına geliyordu."
+    ]
+  ]
+}

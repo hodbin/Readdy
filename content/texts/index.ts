@@ -33,6 +33,7 @@ import whenALanguageFallsSilent from './when-a-language-falls-silent.json';
 import whenTheGroundMoves from './when-the-ground-moves.json';
 import theMedicinesThatStopWorking from './the-medicines-that-stop-working.json';
 import whyCitiesAreHotter from './why-cities-are-hotter.json';
+import whyWeSleep from './why-we-sleep.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -68,4 +69,5 @@ export const TEXT_FILES: unknown[] = [
   whenTheGroundMoves,
   theMedicinesThatStopWorking,
   whyCitiesAreHotter,
+  whyWeSleep,
 ];

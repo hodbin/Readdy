@@ -1,0 +1,2566 @@
+{
+  "id": "why-we-sleep",
+  "title": "Why We Need Sleep",
+  "level": "B1",
+  "status": "draft",
+  "genre": "real",
+  "topic": "science",
+  "sources": [
+    {
+      "title": "What happens during sleep?",
+      "publisher": "National Institute of Child Health and Human Development (NICHD), USA",
+      "url": "https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens"
+    },
+    {
+      "title": "How Sleep Works: Sleep Phases and Stages",
+      "publisher": "National Heart, Lung, and Blood Institute (NHLBI), USA",
+      "url": "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep"
+    },
+    {
+      "title": "Sleep Deprivation and Deficiency: How Sleep Affects Your Health",
+      "publisher": "National Heart, Lung, and Blood Institute (NHLBI), USA",
+      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
+    },
+    {
+      "title": "The Sleep/Dream/Wake Cycle",
+      "publisher": "The Brain from Top to Bottom, McGill University",
+      "url": "https://thebrain.mcgill.ca/flash/i/i_11/i_11_p/i_11_p_cyc/i_11_p_cyc.html"
+    },
+    {
+      "title": "Sleep",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sleep"
+    },
+    {
+      "title": "Sleep in animals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sleep_in_animals"
+    },
+    {
+      "title": "Sleep deprivation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sleep_deprivation"
+    }
+  ],
+  "paragraphs": [
+    [
+      "People spend about a third of their lives asleep.",
+      "This means that a person who reaches the age of 75 has slept for about 25 years.",
+      "Animals need sleep too, although the amount varies widely from species to species.",
+      "Some bats sleep for up to 20 hours a day, whereas giraffes need only a few.",
+      "Even certain jellyfish, which have no brain at all, enter a state that looks like sleep."
+    ],
+    [
+      "A sleeping animal is less aware of danger, so such a long rest probably has important benefits.",
+      "Scientists still cannot explain exactly why sleep exists.",
+      "It is clear, however, that the body and the brain are not switched off at night.",
+      "In fact, both of them carry out work that is essential for health."
+    ],
+    [
+      "A good night's sleep is made up of four to six cycles, each of which lasts about 90 minutes.",
+      "At the beginning of a cycle, a person is between being awake and being asleep.",
+      "The heartbeat and breathing then slow down, the muscles relax, and deep sleep begins.",
+      "During this stage, a hormone that helps children grow is released, and damaged cells are repaired."
+    ],
+    [
+      "Deep sleep is followed by a different stage, which is called REM sleep.",
+      "The letters stand for \"rapid eye movement\", because the sleeper's eyes move quickly from side to side.",
+      "The brain is almost as active as during the day, and most dreams occur at this stage.",
+      "The arms and legs, on the other hand, cannot move, which prevents sleepers from acting out their dreams.",
+      "There is more deep sleep early in the night, whereas REM sleep becomes longer towards the morning."
+    ],
+    [
+      "Sleep is closely connected with learning.",
+      "While a person is asleep, the brain stores new information and forms long-term memories.",
+      "It also seems to get rid of waste more quickly than during the day.",
+      "Therefore, students who stay up all night before an exam may find it harder to remember their lessons."
+    ],
+    [
+      "The effects of a lack of sleep soon appear.",
+      "Tired people react more slowly, make more mistakes and have trouble making decisions.",
+      "They may even fall asleep for a few seconds without noticing, which can be fatal on the road.",
+      "In one study, drivers who had been awake for 17 to 19 hours performed worse than drivers at the legal alcohol limit of many European countries.",
+      "If a person sleeps too little for a long time, the risk of diabetes and heart disease may increase.",
+      "The body may also become less able to fight infections."
+    ],
+    [
+      "Unless the body and the brain get enough rest at night, neither can work properly the next day.",
+      "Sleep may look like lost time, but the hours spent awake depend on it."
+    ]
+  ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "All animals need roughly the same amount of sleep.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the text mention jellyfish?",
+      "options": [
+        "To show that sea animals sleep longer than land animals",
+        "To show that sleep is dangerous for small animals",
+        "To show that even an animal without a brain seems to sleep",
+        "To show that some animals never need any rest"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "In fact, both of them carry out work that is essential for health.",
+      "word": "them",
+      "options": ["the body and the brain", "sleeping animals", "scientists"],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "Repairs to damaged cells are made while a person is in deep sleep.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why do people not usually move their bodies the way they do in their dreams?",
+      "options": [
+        "Their brain is almost completely switched off",
+        "Their arms and legs cannot move during REM sleep",
+        "Their heartbeat becomes too slow",
+        "Their dreams last only a few seconds"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Most of the deep sleep of a night comes just before the morning.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "It also seems to get rid of waste more quickly than during the day.",
+      "word": "It",
+      "options": ["the new information", "the person", "the brain"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What can be concluded about a student who studies all night before an exam?",
+      "options": [
+        "The student will need less sleep after the exam",
+        "The student will learn faster than during the day",
+        "The student will dream about the lessons",
+        "The student loses time in which the brain could store the lessons"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "A tired person can fall asleep for a moment and not know that it has happened.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What did the study of drivers show?",
+      "options": [
+        "Being awake for too long can affect driving as badly as alcohol",
+        "Most accidents are caused by drivers who have drunk alcohol",
+        "Tired drivers are safe if they drive for less than 17 hours",
+        "Drivers in European countries sleep less than others"
+      ],
+      "answer": 0
+    }
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["Why", "function"],
+        ["We", "function"],
+        ["Need", "verb", "need"],
+        ["Sleep", "noun", "sleep"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["People", "noun", "people"],
+            ["spend", "verb", "spend"],
+            ["about", "function"],
+            ["a", "function"],
+            ["third", "noun", "third"],
+            ["of", "function"],
+            ["their", "function"],
+            ["lives", "noun", "life"],
+            ["asleep", "adjective", "asleep"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "a third of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["means", "verb", "mean"],
+            ["that", "function"],
+            ["a", "function"],
+            ["person", "noun", "person"],
+            ["who", "function"],
+            ["reaches", "verb", "reach"],
+            ["the", "function"],
+            ["age", "noun", "age"],
+            ["of", "function"],
+            ["75", "number"],
+            ["has", "function"],
+            ["slept", "verb", "sleep"],
+            ["for", "function"],
+            ["about", "function"],
+            ["25", "number"],
+            ["years", "noun", "year"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8, 9],
+              "kind": "collocation",
+              "base": "reach the age of"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "have/has + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Animals", "noun", "animal"],
+            ["need", "verb", "need"],
+            ["sleep", "noun", "sleep"],
+            ["too", "adverb", "too"],
+            ["although", "function"],
+            ["the", "function"],
+            ["amount", "noun", "amount"],
+            ["varies", "verb", "vary"],
+            ["widely", "adverb", "widely"],
+            ["from", "function"],
+            ["species", "noun", "species"],
+            ["to", "function"],
+            ["species", "noun", "species"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "collocation",
+              "base": "vary widely"
+            },
+            {
+              "words": [9, 10, 11, 12],
+              "kind": "fixed-phrase",
+              "base": "from species to species"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Some", "function"],
+            ["bats", "noun", "bat"],
+            ["sleep", "verb", "sleep"],
+            ["for", "function"],
+            ["up", "function"],
+            ["to", "function"],
+            ["20", "number"],
+            ["hours", "noun", "hour"],
+            ["a", "function"],
+            ["day", "noun", "day"],
+            ["whereas", "function"],
+            ["giraffes", "noun", "giraffe"],
+            ["need", "verb", "need"],
+            ["only", "adverb", "only"],
+            ["a", "function"],
+            ["few", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "fixed-phrase",
+              "base": "up to"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "a few"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Even", "adverb", "even"],
+            ["certain", "function"],
+            ["jellyfish", "noun", "jellyfish"],
+            ["which", "function"],
+            ["have", "verb", "have"],
+            ["no", "function"],
+            ["brain", "noun", "brain"],
+            ["at", "function"],
+            ["all", "function"],
+            ["enter", "verb", "enter"],
+            ["a", "function"],
+            ["state", "noun", "state"],
+            ["that", "function"],
+            ["looks", "verb", "look"],
+            ["like", "function"],
+            ["sleep", "noun", "sleep"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "fixed-phrase",
+              "base": "at all"
+            },
+            {
+              "words": [13, 14],
+              "kind": "phrasal-verb",
+              "base": "look like"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["A", "function"],
+            ["sleeping", "adjective", "sleeping"],
+            ["animal", "noun", "animal"],
+            ["is", "verb", "be"],
+            ["less", "adverb", "less"],
+            ["aware", "adjective", "aware"],
+            ["of", "function"],
+            ["danger", "noun", "danger"],
+            ["so", "function"],
+            ["such", "function"],
+            ["a", "function"],
+            ["long", "adjective", "long"],
+            ["rest", "noun", "rest"],
+            ["probably", "adverb", "probably"],
+            ["has", "verb", "have"],
+            ["important", "adjective", "important"],
+            ["benefits", "noun", "benefit"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "aware of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Scientists", "noun", "scientist"],
+            ["still", "adverb", "still"],
+            ["cannot", "function"],
+            ["explain", "verb", "explain"],
+            ["exactly", "adverb", "exactly"],
+            ["why", "function"],
+            ["sleep", "noun", "sleep"],
+            ["exists", "verb", "exist"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "cannot + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["is", "verb", "be"],
+            ["clear", "adjective", "clear"],
+            ["however", "adverb", "however"],
+            ["that", "function"],
+            ["the", "function"],
+            ["body", "noun", "body"],
+            ["and", "function"],
+            ["the", "function"],
+            ["brain", "noun", "brain"],
+            ["are", "function"],
+            ["not", "function"],
+            ["switched", "verb", "switch"],
+            ["off", "function"],
+            ["at", "function"],
+            ["night", "noun", "night"]
+          ],
+          "units": [
+            {
+              "words": [12, 13],
+              "kind": "phrasal-verb",
+              "base": "switch off"
+            },
+            {
+              "words": [10, 12, 13],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "at night"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["fact", "noun", "fact"],
+            ["both", "function"],
+            ["of", "function"],
+            ["them", "function"],
+            ["carry", "verb", "carry"],
+            ["out", "function"],
+            ["work", "noun", "work"],
+            ["that", "function"],
+            ["is", "verb", "be"],
+            ["essential", "adjective", "essential"],
+            ["for", "function"],
+            ["health", "noun", "health"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "in fact"
+            },
+            {
+              "words": [5, 6],
+              "kind": "phrasal-verb",
+              "base": "carry out"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["A", "function"],
+            ["good", "adjective", "good"],
+            ["night's", "noun", "night"],
+            ["sleep", "noun", "sleep"],
+            ["is", "function"],
+            ["made", "verb", "make"],
+            ["up", "function"],
+            ["of", "function"],
+            ["four", "number"],
+            ["to", "function"],
+            ["six", "number"],
+            ["cycles", "noun", "cycle"],
+            ["each", "function"],
+            ["of", "function"],
+            ["which", "function"],
+            ["lasts", "verb", "last"],
+            ["about", "function"],
+            ["90", "number"],
+            ["minutes", "noun", "minute"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6, 7],
+              "kind": "phrasal-verb",
+              "base": "be made up of"
+            },
+            {
+              "words": [1, 2, 3],
+              "kind": "collocation",
+              "base": "a good night's sleep"
+            },
+            {
+              "words": [12, 13, 14],
+              "kind": "grammar",
+              "base": "each of which"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["At", "function"],
+            ["the", "function"],
+            ["beginning", "noun", "beginning"],
+            ["of", "function"],
+            ["a", "function"],
+            ["cycle", "noun", "cycle"],
+            ["a", "function"],
+            ["person", "noun", "person"],
+            ["is", "verb", "be"],
+            ["between", "function"],
+            ["being", "verb", "be"],
+            ["awake", "adjective", "awake"],
+            ["and", "function"],
+            ["being", "verb", "be"],
+            ["asleep", "adjective", "asleep"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "at the beginning of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["heartbeat", "noun", "heartbeat"],
+            ["and", "function"],
+            ["breathing", "noun", "breathing"],
+            ["then", "adverb", "then"],
+            ["slow", "verb", "slow"],
+            ["down", "function"],
+            ["the", "function"],
+            ["muscles", "noun", "muscle"],
+            ["relax", "verb", "relax"],
+            ["and", "function"],
+            ["deep", "adjective", "deep"],
+            ["sleep", "noun", "sleep"],
+            ["begins", "verb", "begin"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "phrasal-verb",
+              "base": "slow down"
+            },
+            {
+              "words": [11, 12],
+              "kind": "collocation",
+              "base": "deep sleep"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["During", "function"],
+            ["this", "function"],
+            ["stage", "noun", "stage"],
+            ["a", "function"],
+            ["hormone", "noun", "hormone"],
+            ["that", "function"],
+            ["helps", "verb", "help"],
+            ["children", "noun", "child"],
+            ["grow", "verb", "grow"],
+            ["is", "function"],
+            ["released", "verb", "release"],
+            ["and", "function"],
+            ["damaged", "adjective", "damaged"],
+            ["cells", "noun", "cell"],
+            ["are", "function"],
+            ["repaired", "verb", "repair"]
+          ],
+          "units": [
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Deep", "adjective", "deep"],
+            ["sleep", "noun", "sleep"],
+            ["is", "function"],
+            ["followed", "verb", "follow"],
+            ["by", "function"],
+            ["a", "function"],
+            ["different", "adjective", "different"],
+            ["stage", "noun", "stage"],
+            ["which", "function"],
+            ["is", "function"],
+            ["called", "verb", "call"],
+            ["REM", "name"],
+            ["sleep", "noun", "sleep"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "collocation",
+              "base": "deep sleep"
+            },
+            {
+              "words": [2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "be followed by"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "collocation",
+              "base": "REM sleep"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["letters", "noun", "letter"],
+            ["stand", "verb", "stand"],
+            ["for", "function"],
+            ["rapid", "adjective", "rapid"],
+            ["eye", "noun", "eye"],
+            ["movement", "noun", "movement"],
+            ["because", "function"],
+            ["the", "function"],
+            ["sleeper's", "noun", "sleeper"],
+            ["eyes", "noun", "eye"],
+            ["move", "verb", "move"],
+            ["quickly", "adverb", "quickly"],
+            ["from", "function"],
+            ["side", "noun", "side"],
+            ["to", "function"],
+            ["side", "noun", "side"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "stand for"
+            },
+            {
+              "words": [13, 14, 15, 16],
+              "kind": "fixed-phrase",
+              "base": "from side to side"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["brain", "noun", "brain"],
+            ["is", "verb", "be"],
+            ["almost", "adverb", "almost"],
+            ["as", "function"],
+            ["active", "adjective", "active"],
+            ["as", "function"],
+            ["during", "function"],
+            ["the", "function"],
+            ["day", "noun", "day"],
+            ["and", "function"],
+            ["most", "function"],
+            ["dreams", "noun", "dream"],
+            ["occur", "verb", "occur"],
+            ["at", "function"],
+            ["this", "function"],
+            ["stage", "noun", "stage"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "as + adjective + as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["arms", "noun", "arm"],
+            ["and", "function"],
+            ["legs", "noun", "leg"],
+            ["on", "function"],
+            ["the", "function"],
+            ["other", "function"],
+            ["hand", "noun", "hand"],
+            ["cannot", "function"],
+            ["move", "verb", "move"],
+            ["which", "function"],
+            ["prevents", "verb", "prevent"],
+            ["sleepers", "noun", "sleeper"],
+            ["from", "function"],
+            ["acting", "verb", "act"],
+            ["out", "function"],
+            ["their", "function"],
+            ["dreams", "noun", "dream"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6, 7],
+              "kind": "fixed-phrase",
+              "base": "on the other hand"
+            },
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "cannot + verb"
+            },
+            {
+              "words": [11, 13],
+              "kind": "phrasal-verb",
+              "base": "prevent someone from doing something"
+            },
+            {
+              "words": [14, 15],
+              "kind": "phrasal-verb",
+              "base": "act out"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["There", "function"],
+            ["is", "verb", "be"],
+            ["more", "function"],
+            ["deep", "adjective", "deep"],
+            ["sleep", "noun", "sleep"],
+            ["early", "adverb", "early"],
+            ["in", "function"],
+            ["the", "function"],
+            ["night", "noun", "night"],
+            ["whereas", "function"],
+            ["REM", "name"],
+            ["sleep", "noun", "sleep"],
+            ["becomes", "verb", "become"],
+            ["longer", "adjective", "long"],
+            ["towards", "function"],
+            ["the", "function"],
+            ["morning", "noun", "morning"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "collocation",
+              "base": "deep sleep"
+            },
+            {
+              "words": [10, 11],
+              "kind": "collocation",
+              "base": "REM sleep"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Sleep", "noun", "sleep"],
+            ["is", "verb", "be"],
+            ["closely", "adverb", "closely"],
+            ["connected", "adjective", "connected"],
+            ["with", "function"],
+            ["learning", "noun", "learning"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "collocation",
+              "base": "closely connected"
+            },
+            {
+              "words": [3, 4],
+              "kind": "fixed-phrase",
+              "base": "connected with"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["While", "function"],
+            ["a", "function"],
+            ["person", "noun", "person"],
+            ["is", "verb", "be"],
+            ["asleep", "adjective", "asleep"],
+            ["the", "function"],
+            ["brain", "noun", "brain"],
+            ["stores", "verb", "store"],
+            ["new", "adjective", "new"],
+            ["information", "noun", "information"],
+            ["and", "function"],
+            ["forms", "verb", "form"],
+            ["long-term", "adjective", "long-term"],
+            ["memories", "noun", "memory"]
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["also", "adverb", "also"],
+            ["seems", "verb", "seem"],
+            ["to", "function"],
+            ["get", "verb", "get"],
+            ["rid", "adjective", "rid"],
+            ["of", "function"],
+            ["waste", "noun", "waste"],
+            ["more", "adverb", "more"],
+            ["quickly", "adverb", "quickly"],
+            ["than", "function"],
+            ["during", "function"],
+            ["the", "function"],
+            ["day", "noun", "day"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "seem to"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "idiom",
+              "base": "get rid of"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "grammar",
+              "base": "more + adverb + than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Therefore", "adverb", "therefore"],
+            ["students", "noun", "student"],
+            ["who", "function"],
+            ["stay", "verb", "stay"],
+            ["up", "function"],
+            ["all", "function"],
+            ["night", "noun", "night"],
+            ["before", "function"],
+            ["an", "function"],
+            ["exam", "noun", "exam"],
+            ["may", "function"],
+            ["find", "verb", "find"],
+            ["it", "function"],
+            ["harder", "adjective", "hard"],
+            ["to", "function"],
+            ["remember", "verb", "remember"],
+            ["their", "function"],
+            ["lessons", "noun", "lesson"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "stay up"
+            },
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "all night"
+            },
+            {
+              "words": [10, 11],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [11, 12, 13, 14],
+              "kind": "fixed-phrase",
+              "base": "find it hard to do something"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["effects", "noun", "effect"],
+            ["of", "function"],
+            ["a", "function"],
+            ["lack", "noun", "lack"],
+            ["of", "function"],
+            ["sleep", "noun", "sleep"],
+            ["soon", "adverb", "soon"],
+            ["appear", "verb", "appear"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "a lack of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Tired", "adjective", "tired"],
+            ["people", "noun", "people"],
+            ["react", "verb", "react"],
+            ["more", "adverb", "more"],
+            ["slowly", "adverb", "slowly"],
+            ["make", "verb", "make"],
+            ["more", "function"],
+            ["mistakes", "noun", "mistake"],
+            ["and", "function"],
+            ["have", "verb", "have"],
+            ["trouble", "noun", "trouble"],
+            ["making", "verb", "make"],
+            ["decisions", "noun", "decision"]
+          ],
+          "units": [
+            {
+              "words": [5, 7],
+              "kind": "collocation",
+              "base": "make a mistake"
+            },
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "have trouble doing something"
+            },
+            {
+              "words": [11, 12],
+              "kind": "collocation",
+              "base": "make a decision"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["may", "function"],
+            ["even", "adverb", "even"],
+            ["fall", "verb", "fall"],
+            ["asleep", "adjective", "asleep"],
+            ["for", "function"],
+            ["a", "function"],
+            ["few", "function"],
+            ["seconds", "noun", "second"],
+            ["without", "function"],
+            ["noticing", "verb", "notice"],
+            ["which", "function"],
+            ["can", "function"],
+            ["be", "verb", "be"],
+            ["fatal", "adjective", "fatal"],
+            ["on", "function"],
+            ["the", "function"],
+            ["road", "noun", "road"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [3, 4],
+              "kind": "collocation",
+              "base": "fall asleep"
+            },
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "a few"
+            },
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [15, 16, 17],
+              "kind": "fixed-phrase",
+              "base": "on the road"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["one", "number"],
+            ["study", "noun", "study"],
+            ["drivers", "noun", "driver"],
+            ["who", "function"],
+            ["had", "function"],
+            ["been", "verb", "be"],
+            ["awake", "adjective", "awake"],
+            ["for", "function"],
+            ["17", "number"],
+            ["to", "function"],
+            ["19", "number"],
+            ["hours", "noun", "hour"],
+            ["performed", "verb", "perform"],
+            ["worse", "adverb", "badly"],
+            ["than", "function"],
+            ["drivers", "noun", "driver"],
+            ["at", "function"],
+            ["the", "function"],
+            ["legal", "adjective", "legal"],
+            ["alcohol", "noun", "alcohol"],
+            ["limit", "noun", "limit"],
+            ["of", "function"],
+            ["many", "function"],
+            ["European", "adjective", "European"],
+            ["countries", "noun", "country"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "comparative + than"
+            },
+            {
+              "words": [19, 21],
+              "kind": "collocation",
+              "base": "legal limit"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["a", "function"],
+            ["person", "noun", "person"],
+            ["sleeps", "verb", "sleep"],
+            ["too", "adverb", "too"],
+            ["little", "adverb", "little"],
+            ["for", "function"],
+            ["a", "function"],
+            ["long", "adjective", "long"],
+            ["time", "noun", "time"],
+            ["the", "function"],
+            ["risk", "noun", "risk"],
+            ["of", "function"],
+            ["diabetes", "noun", "diabetes"],
+            ["and", "function"],
+            ["heart", "noun", "heart"],
+            ["disease", "noun", "disease"],
+            ["may", "function"],
+            ["increase", "verb", "increase"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8, 9],
+              "kind": "fixed-phrase",
+              "base": "for a long time"
+            },
+            {
+              "words": [11, 12],
+              "kind": "collocation",
+              "base": "risk of"
+            },
+            {
+              "words": [15, 16],
+              "kind": "collocation",
+              "base": "heart disease"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "may + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["body", "noun", "body"],
+            ["may", "function"],
+            ["also", "adverb", "also"],
+            ["become", "verb", "become"],
+            ["less", "adverb", "less"],
+            ["able", "adjective", "able"],
+            ["to", "function"],
+            ["fight", "verb", "fight"],
+            ["infections", "noun", "infection"]
+          ],
+          "units": [
+            {
+              "words": [2, 4],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "able to do something"
+            },
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "fight infection"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Unless", "function"],
+            ["the", "function"],
+            ["body", "noun", "body"],
+            ["and", "function"],
+            ["the", "function"],
+            ["brain", "noun", "brain"],
+            ["get", "verb", "get"],
+            ["enough", "function"],
+            ["rest", "noun", "rest"],
+            ["at", "function"],
+            ["night", "noun", "night"],
+            ["neither", "function"],
+            ["can", "function"],
+            ["work", "verb", "work"],
+            ["properly", "adverb", "properly"],
+            ["the", "function"],
+            ["next", "adjective", "next"],
+            ["day", "noun", "day"]
+          ],
+          "units": [
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "at night"
+            },
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [15, 16, 17],
+              "kind": "fixed-phrase",
+              "base": "the next day"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Sleep", "noun", "sleep"],
+            ["may", "function"],
+            ["look", "verb", "look"],
+            ["like", "function"],
+            ["lost", "adjective", "lost"],
+            ["time", "noun", "time"],
+            ["but", "function"],
+            ["the", "function"],
+            ["hours", "noun", "hour"],
+            ["spent", "verb", "spend"],
+            ["awake", "adjective", "awake"],
+            ["depend", "verb", "depend"],
+            ["on", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "look like"
+            },
+            {
+              "words": [11, 12],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "We have already eaten a third of the cake.",
+          "spans": [[22, 32]]
+        },
+        {
+          "text": "She spends a third of her salary on rent.",
+          "spans": [[11, 21]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [6, 7, 8, 9],
+      "sentences": [
+        {
+          "text": "Children start school when they reach the age of six.",
+          "spans": [[32, 48]]
+        },
+        {
+          "text": "My grandfather stopped driving when he reached the age of eighty.",
+          "spans": [[39, 57]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "The price of a hotel room varies widely from summer to winter.",
+          "spans": [[26, 39]]
+        },
+        {
+          "text": "Opinions about the new park vary widely, so nobody can agree.",
+          "spans": [[28, 39]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Add a small amount of salt to the soup.",
+          "spans": [[12, 18]]
+        },
+        {
+          "text": "The amount of rain was much higher than last year.",
+          "spans": [[4, 10]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The menu varies with the season, so come again in spring.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "Bus times vary at weekends, so check them before you go.",
+          "spans": [[10, 14]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Food prices differ widely between the two cities.",
+          "spans": [[19, 25]]
+        },
+        {
+          "text": "The two brothers have widely different ideas about money.",
+          "spans": [[22, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "This forest is home to more than fifty species of birds.",
+          "spans": [[39, 46]]
+        },
+        {
+          "text": "A new species of frog was discovered near the river.",
+          "spans": [[6, 13]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The lift can carry up to eight people.",
+          "spans": [[19, 24]]
+        },
+        {
+          "text": "You can borrow up to five books at the same time.",
+          "spans": [[15, 20]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "In the evening bats fly out of the cave to hunt insects.",
+          "spans": [[15, 19]]
+        },
+        {
+          "text": "A bat hangs upside down when it rests.",
+          "spans": [[2, 5]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "There was no milk at all in the fridge.",
+          "spans": [[18, 24]]
+        },
+        {
+          "text": "I am sorry, but I do not understand this question at all.",
+          "spans": [[50, 56]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "From far away, that cloud looks like a horse.",
+          "spans": [[26, 36]]
+        },
+        {
+          "text": "The new library looks like a big ship.",
+          "spans": [[16, 26]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "A jellyfish stung her while she was swimming in the sea.",
+          "spans": [[2, 11]]
+        },
+        {
+          "text": "The soft, clear body of a jellyfish is mostly water.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "After the storm, the old house was in a terrible state.",
+          "spans": [[49, 54]]
+        },
+        {
+          "text": "He was in a state of shock after the accident.",
+          "spans": [[12, 17]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "Drivers must be aware of children who play near the road.",
+          "spans": [[16, 24]]
+        },
+        {
+          "text": "I was not aware of the problem until you told me.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "She was aware that someone was standing behind her.",
+          "spans": [[8, 13]]
+        },
+        {
+          "text": "Are you aware that the shop closes at five today?",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "One of the benefits of cycling is that it keeps you healthy.",
+          "spans": [[11, 19]]
+        },
+        {
+          "text": "The new road brought many benefits to the village.",
+          "spans": [[26, 34]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "Many people believe that life exists on other planets.",
+          "spans": [[30, 36]]
+        },
+        {
+          "text": "The old bridge no longer exists; it was destroyed in the war.",
+          "spans": [[25, 31]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "Please switch off the lights before you leave the room.",
+          "spans": [[7, 17]]
+        },
+        {
+          "text": "He switched the television off and went to bed.",
+          "spans": [
+            [3, 11],
+            [27, 30]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [14, 15],
+      "sentences": [
+        {
+          "text": "The streets are very quiet at night.",
+          "spans": [[27, 35]]
+        },
+        {
+          "text": "It gets cold at night, so bring a warm jacket.",
+          "spans": [[13, 21]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The flat is small; however, it has a lovely view.",
+          "spans": [[19, 26]]
+        },
+        {
+          "text": "The team played well. They lost the game, however.",
+          "spans": [[42, 49]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "He is not poor; in fact, he owns three houses.",
+          "spans": [[16, 23]]
+        },
+        {
+          "text": "The exam was not difficult. In fact, it was quite easy.",
+          "spans": [[28, 35]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The workers will carry out the repairs next week.",
+          "spans": [[17, 26]]
+        },
+        {
+          "text": "Nurses carry out many different tasks every day.",
+          "spans": [[7, 16]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "Water is essential for all plants.",
+          "spans": [[9, 18]]
+        },
+        {
+          "text": "A good map is essential if you walk in these mountains.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [4, 5, 6, 7],
+      "sentences": [
+        {
+          "text": "The team is made up of five doctors and two nurses.",
+          "spans": [[9, 22]]
+        },
+        {
+          "text": "The country is made up of hundreds of small islands.",
+          "spans": [[12, 25]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [1, 2, 3],
+      "sentences": [
+        {
+          "text": "After a good night's sleep, she felt much better.",
+          "spans": [[8, 26]]
+        },
+        {
+          "text": "You need a good night's sleep before your long journey.",
+          "spans": [[11, 29]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The cycle of the seasons starts again every spring.",
+          "spans": [[4, 9]]
+        },
+        {
+          "text": "Rain is one part of the water cycle.",
+          "spans": [[30, 35]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "The film lasts more than two hours.",
+          "spans": [[9, 14]]
+        },
+        {
+          "text": "Our meeting lasted only ten minutes.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [0, 1, 2, 3],
+      "sentences": [
+        {
+          "text": "At the beginning of the film, a man loses his keys.",
+          "spans": [[0, 19]]
+        },
+        {
+          "text": "We moved to this town at the beginning of the year.",
+          "spans": [[22, 41]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "I was still awake at two o'clock because of the noise.",
+          "spans": [[12, 17]]
+        },
+        {
+          "text": "Strong coffee keeps me awake at night.",
+          "spans": [[23, 28]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The driver slowed down when he saw the school.",
+          "spans": [[11, 22]]
+        },
+        {
+          "text": "Please slow down; I can't walk so fast.",
+          "spans": [[7, 16]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "The baby fell into a deep sleep in the car.",
+          "spans": [[21, 31]]
+        },
+        {
+          "text": "The phone woke him from a deep sleep.",
+          "spans": [[26, 36]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The doctor listened carefully to the baby's heartbeat.",
+          "spans": [[44, 53]]
+        },
+        {
+          "text": "Her heartbeat was very fast after the race.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "His breathing became heavy as he climbed the stairs.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "Slow breathing can help you to feel calm.",
+          "spans": [[5, 14]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Swimming makes the muscles in your back stronger.",
+          "spans": [[19, 26]]
+        },
+        {
+          "text": "My leg muscles hurt after the long walk.",
+          "spans": [[7, 14]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "A hot bath helps your body to relax.",
+          "spans": [[30, 35]]
+        },
+        {
+          "text": "Close your eyes and let your shoulders relax.",
+          "spans": [[39, 44]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The building work is now in its final stage.",
+          "spans": [[38, 43]]
+        },
+        {
+          "text": "At this stage of the illness, patients feel very tired.",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The body produces this hormone when we are afraid.",
+          "spans": [[23, 30]]
+        },
+        {
+          "text": "A blood test showed that her hormone levels were normal.",
+          "spans": [[29, 36]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The body releases a substance that reduces pain.",
+          "spans": [[9, 17]]
+        },
+        {
+          "text": "This plant releases a strong smell to keep insects away.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "They sold the damaged car for very little money.",
+          "spans": [[14, 21]]
+        },
+        {
+          "text": "The shop will replace any damaged goods for free.",
+          "spans": [[26, 33]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Our blood is full of tiny cells that carry oxygen.",
+          "spans": [[26, 31]]
+        },
+        {
+          "text": "You can see plant cells under a microscope.",
+          "spans": [[18, 23]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "A man came to repair the broken window.",
+          "spans": [[14, 20]]
+        },
+        {
+          "text": "The old clock was repaired and works well again.",
+          "spans": [[18, 26]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "The meal is followed by coffee and small cakes.",
+          "spans": [[9, 23]]
+        },
+        {
+          "text": "The lesson was followed by a short test.",
+          "spans": [[11, 26]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "The letters UK stand for United Kingdom.",
+          "spans": [[15, 24]]
+        },
+        {
+          "text": "What does the T in your name stand for?",
+          "spans": [[29, 38]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [13, 14, 15, 16],
+      "sentences": [
+        {
+          "text": "The small boat moved from side to side in the wind.",
+          "spans": [[21, 38]]
+        },
+        {
+          "text": "The dog's tail was going from side to side.",
+          "spans": [[25, 42]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "There has been a rapid rise in house prices.",
+          "spans": [[17, 22]]
+        },
+        {
+          "text": "The doctors were surprised by her rapid recovery.",
+          "spans": [[34, 39]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The cat watched every movement of the bird.",
+          "spans": [[22, 30]]
+        },
+        {
+          "text": "A sudden movement can frighten the horses.",
+          "spans": [[9, 17]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "Owls are active at night and rest during the day.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "The volcano is still active, so visitors must be careful.",
+          "spans": [[21, 27]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Most accidents occur in the home.",
+          "spans": [[15, 20]]
+        },
+        {
+          "text": "The fire occurred late in the evening.",
+          "spans": [[9, 17]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [4, 5, 6, 7],
+      "sentences": [
+        {
+          "text": "The job is boring; on the other hand, the pay is good.",
+          "spans": [[19, 36]]
+        },
+        {
+          "text": "City life is exciting. On the other hand, it is expensive.",
+          "spans": [[23, 40]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [11, 13],
+      "sentences": [
+        {
+          "text": "The heavy snow prevented us from leaving the house.",
+          "spans": [
+            [15, 24],
+            [28, 32]
+          ]
+        },
+        {
+          "text": "A high fence prevents the sheep from running onto the road.",
+          "spans": [
+            [13, 21],
+            [32, 36]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [14, 15],
+      "sentences": [
+        {
+          "text": "The children acted out the story in front of the class.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "The teacher asked two students to act out a telephone call.",
+          "spans": [[34, 41]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Good shoes can prevent many foot problems.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "The police closed the road to prevent more accidents.",
+          "spans": [[30, 37]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "The two families are closely connected through marriage.",
+          "spans": [[21, 38]]
+        },
+        {
+          "text": "The history of the town is closely connected with the sea.",
+          "spans": [[27, 44]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "Her illness was connected with stress at work.",
+          "spans": [[16, 30]]
+        },
+        {
+          "text": "He has two jobs, and both are connected with music.",
+          "spans": [[30, 44]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "Success at school is closely linked to reading at home.",
+          "spans": [[21, 28]]
+        },
+        {
+          "text": "The two languages are closely related and sound similar.",
+          "spans": [[22, 29]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "Farmers store their grain in dry buildings.",
+          "spans": [[8, 13]]
+        },
+        {
+          "text": "This small device can store thousands of photos.",
+          "spans": [[22, 27]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The two rivers meet here and form a lake.",
+          "spans": [[29, 33]]
+        },
+        {
+          "text": "The students formed a small group to practise English.",
+          "spans": [[13, 19]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "They need a long-term solution, not a quick repair.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "The long-term effects of the medicine are not known.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "This song brings back happy memories of our summer holiday.",
+          "spans": [[28, 36]]
+        },
+        {
+          "text": "My earliest memory is of a garden full of flowers.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "The baby seems to like your voice.",
+          "spans": [[9, 17]]
+        },
+        {
+          "text": "Nobody seems to know when the next train leaves.",
+          "spans": [[7, 15]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "We must get rid of this old sofa before we move.",
+          "spans": [[8, 18]]
+        },
+        {
+          "text": "I opened the window to get rid of the smell of fish.",
+          "spans": [[23, 33]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The factory was fined because its waste went into the river.",
+          "spans": [[34, 39]]
+        },
+        {
+          "text": "Kitchen waste can be used to feed the garden.",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "Don't stay up too late; you have work tomorrow.",
+          "spans": [[6, 13]]
+        },
+        {
+          "text": "We stayed up until midnight to watch the match.",
+          "spans": [[3, 12]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The dog next door barked all night, so I am tired.",
+          "spans": [[25, 34]]
+        },
+        {
+          "text": "It rained all night, and the garden is full of water.",
+          "spans": [[10, 19]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [11, 12, 13, 14],
+      "sentences": [
+        {
+          "text": "Many people find it hard to speak in front of a crowd.",
+          "spans": [[12, 27]]
+        },
+        {
+          "text": "I found it hard to understand his accent on the phone.",
+          "spans": [[2, 18]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "The road was closed; therefore, we took the train.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "She had no ticket and therefore could not enter.",
+          "spans": [[22, 31]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "The plants died because of a lack of water.",
+          "spans": [[27, 36]]
+        },
+        {
+          "text": "The project failed through a lack of money.",
+          "spans": [[27, 36]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The film had a strong effect on young people.",
+          "spans": [[22, 28]]
+        },
+        {
+          "text": "The medicine has no effect on this kind of pain.",
+          "spans": [[20, 26]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "There is a lack of cheap flats in the city.",
+          "spans": [[11, 15]]
+        },
+        {
+          "text": "His lack of experience was a problem for the company.",
+          "spans": [[4, 8]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "A few stars appeared in the sky after sunset.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "The first signs of the illness appear after three days.",
+          "spans": [[31, 37]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [5, 7],
+      "sentences": [
+        {
+          "text": "Everybody makes mistakes when they learn a language.",
+          "spans": [[10, 24]]
+        },
+        {
+          "text": "He made a serious mistake when he signed the paper.",
+          "spans": [
+            [3, 7],
+            [18, 25]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "My parents have trouble reading small letters.",
+          "spans": [[11, 23]]
+        },
+        {
+          "text": "We had trouble finding a parking place near the station.",
+          "spans": [[3, 14]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "You must make a decision before Friday.",
+          "spans": [[9, 24]]
+        },
+        {
+          "text": "We talked for hours before we made a decision.",
+          "spans": [[30, 45]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "How did your boss react when you told him the news?",
+          "spans": [[18, 23]]
+        },
+        {
+          "text": "The driver reacted quickly and stopped the bus.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "She had some trouble with her first computer.",
+          "spans": [[13, 20]]
+        },
+        {
+          "text": "They found our house without any trouble.",
+          "spans": [[33, 40]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "I often fall asleep in front of the television.",
+          "spans": [[8, 19]]
+        },
+        {
+          "text": "The children fell asleep before the end of the story.",
+          "spans": [[13, 24]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [15, 16, 17],
+      "sentences": [
+        {
+          "text": "There were many cars on the road this morning.",
+          "spans": [[21, 32]]
+        },
+        {
+          "text": "Be careful on the road when it snows.",
+          "spans": [[11, 22]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "Did you notice the new picture on the wall?",
+          "spans": [[8, 14]]
+        },
+        {
+          "text": "He left the party early, but nobody noticed.",
+          "spans": [[36, 43]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The snake's bite can be fatal if it is not treated.",
+          "spans": [[24, 29]]
+        },
+        {
+          "text": "There was a fatal accident on the mountain, and two climbers died.",
+          "spans": [[12, 17]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [19, 21],
+      "sentences": [
+        {
+          "text": "He was driving far above the legal limit.",
+          "spans": [[29, 40]]
+        },
+        {
+          "text": "The noise from the factory was over the legal limit.",
+          "spans": [[40, 51]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "A new study shows that walking is good for the heart.",
+          "spans": [[6, 11]]
+        },
+        {
+          "text": "More than a thousand people took part in the study.",
+          "spans": [[45, 50]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The car performed well on the icy roads.",
+          "spans": [[8, 17]]
+        },
+        {
+          "text": "Students who eat breakfast often perform better in tests.",
+          "spans": [[33, 40]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "Is it legal to park here on Sundays?",
+          "spans": [[6, 11]]
+        },
+        {
+          "text": "In this country, eighteen is the legal age for driving.",
+          "spans": [[33, 38]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "There is a limit of two bags for each passenger.",
+          "spans": [[11, 16]]
+        },
+        {
+          "text": "The speed limit near the school is thirty.",
+          "spans": [[10, 15]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "Wet floors increase the risk of a fall.",
+          "spans": [[24, 31]]
+        },
+        {
+          "text": "There is a high risk of fire in the forest this summer.",
+          "spans": [[16, 23]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "His father died of heart disease when he was fifty.",
+          "spans": [[19, 32]]
+        },
+        {
+          "text": "People who smoke are more likely to have heart disease.",
+          "spans": [[41, 54]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Before you invest your money, think about the risk.",
+          "spans": [[46, 50]]
+        },
+        {
+          "text": "There is a risk that the river will flood again.",
+          "spans": [[11, 15]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "People with diabetes have to be careful with sugar.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "Her doctor told her that she had diabetes.",
+          "spans": [[33, 41]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The disease spread quickly from village to village.",
+          "spans": [[4, 11]]
+        },
+        {
+          "text": "Doctors are looking for a cure for this rare disease.",
+          "spans": [[45, 52]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "The number of visitors increases every summer.",
+          "spans": [[23, 32]]
+        },
+        {
+          "text": "Prices increased twice last year, and people complained.",
+          "spans": [[7, 16]]
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "She was not able to open the heavy door.",
+          "spans": [[12, 19]]
+        },
+        {
+          "text": "Will you be able to come to dinner on Saturday?",
+          "spans": [[12, 19]]
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "Doctors use this medicine to fight infections.",
+          "spans": [[29, 45]]
+        },
+        {
+          "text": "Fresh fruit helps the body to fight infection.",
+          "spans": [[30, 45]]
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The town is working hard to fight air pollution.",
+          "spans": [[28, 33]]
+        },
+        {
+          "text": "He fought the illness for years and finally got better.",
+          "spans": [[3, 9]]
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Wash the cut well, or you may get an infection.",
+          "spans": [[37, 46]]
+        },
+        {
+          "text": "The nurse gave him medicine for his ear infection.",
+          "spans": [[40, 49]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [15, 16, 17],
+      "sentences": [
+        {
+          "text": "We arrived late and visited the museum the next day.",
+          "spans": [[39, 51]]
+        },
+        {
+          "text": "He lost his phone, but found it the next day.",
+          "spans": [[32, 44]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The door does not close properly, so the room is cold.",
+          "spans": [[24, 32]]
+        },
+        {
+          "text": "You must clean the pan properly after you use it.",
+          "spans": [[23, 31]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "Our plans for tomorrow depend on the weather.",
+          "spans": [[23, 32]]
+        },
+        {
+          "text": "The price depends on the size of the room.",
+          "spans": [[10, 20]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "We worked at the weekend to make up for the lost time.",
+          "spans": [[44, 48]]
+        },
+        {
+          "text": "The strike meant thousands of lost working days.",
+          "spans": [[30, 34]]
+        }
+      ]
+    }
+  ]
+}
