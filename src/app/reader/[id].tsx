@@ -2010,6 +2010,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           ))}
         </View>
       )}
+      {text.quiz && (
+        <Pressable
+          style={[styles.readButton, styles.quizButton]}
+          onPress={() => notPulled() && router.push(`/quiz/${text.id}`)}
+        >
+          <Text style={styles.readButtonText}>{t('reader.quiz')}</Text>
+        </Pressable>
+      )}
       <Pressable
         style={[styles.readButton, isRead && styles.readButtonDone]}
         onPress={() => notPulled() && toggleRead()}
@@ -2824,6 +2832,7 @@ const makeStyles = (colors: Palette) =>
       borderWidth: 1,
       borderColor: colors.border,
     },
+    quizButton: { marginBottom: spacing.sm },
     readButtonDone: { borderColor: colors.text },
     readButtonText: { fontSize: 15, color: colors.text },
     readButtonTextDone: { color: colors.text, fontWeight: '600' },

@@ -36,7 +36,11 @@
     "read": "✓ Okundu",
     "minutes": "{{n}} dk",
     "percent": "%{{n}}",
-    "genre": { "story": "Hikâye", "real": "Gerçek olay", "article": "Yazı" },
+    "genre": {
+      "story": "Hikâye",
+      "real": "Gerçek olay",
+      "article": "Yazı"
+    },
     "topic": {
       "technology": "Teknoloji",
       "science": "Bilim",
@@ -49,7 +53,11 @@
     "suggested": "Sana göre",
     "ownText": "Kendi metnim",
     "allLevels": "Tümü",
-    "state": { "unread": "Okunmadı", "started": "Yarım", "read": "Okundu" },
+    "state": {
+      "unread": "Okunmadı",
+      "started": "Yarım",
+      "read": "Okundu"
+    },
     "noneInFilter": "Bu seçimde metin yok.",
     "clearFilter": "Süzgeci kaldır",
     "empty": "Henüz okunacak metin yok.",
@@ -118,7 +126,8 @@
     "saveFailed": "Kaydedilemedi. Tekrar dene.",
     "automatic": "Otomatik açıklama · kontrol edilmedi",
     "peekRelated": "Bu kelimenin kendisi depoda yok; türediği kelimenin anlamı gösteriliyor.",
-    "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin."
+    "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin.",
+    "quiz": "Sınav"
   },
   "words": {
     "title": "Kelimeler",
@@ -395,5 +404,23 @@
     "errorPdf": "Bu PDF dosyası okunamadı.",
     "errorPdfLocked": "Bu PDF şifreli ya da korumalı; okunamıyor.",
     "errorPdfNoText": "Bu PDF’te okunabilir metin yok (taranmış sayfa olabilir). Sayfaları kamerayla ekleyebilirsin."
+  },
+  "quiz": {
+    "title": "Sınav",
+    "progress": "{{at}} / {{of}}",
+    "trueFalse": "Metne göre doğru mu, yanlış mı?",
+    "true": "Doğru",
+    "false": "Yanlış",
+    "reference": "Bu cümlede “{{word}}” neyi kastediyor?",
+    "next": "Devam",
+    "finish": "Bitir",
+    "result": "{{of}} sorudan {{right}} doğru",
+    "percent": "%{{percent}}",
+    "missed": "Yanlış cevapladıkların",
+    "rightAnswer": "Doğrusu: {{answer}}",
+    "allRight": "Hepsi doğru.",
+    "again": "Baştan çöz",
+    "back": "Metne dön",
+    "none": "Bu metnin sınavı yok."
   }
 }

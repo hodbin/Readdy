@@ -28,6 +28,7 @@ function Screens() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="welcome" options={{ title: t('welcome.title') }} />
         <Stack.Screen name="reader/[id]" options={{ title: '' }} />
+        <Stack.Screen name="quiz/[id]" options={{ title: t('quiz.title') }} />
         <Stack.Screen name="add-word" options={{ title: t('addWord.title') }} />
         <Stack.Screen name="import" options={{ title: t('import.title') }} />
         <Stack.Screen name="capture" options={{ title: t('capture.title') }} />

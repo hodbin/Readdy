@@ -1,4 +1,5 @@
 import { validateExamples, type ExampleSet } from './examples';
+import { validateQuiz, type QuizItem } from './quiz';
 import {
   mergeGloss,
   validateTextAnalysis,
@@ -64,6 +65,8 @@ export interface ReadingText {
    * does.
    */
   analysis?: TextAnalysis;
+  /** Questions on the text, opened with a button after it; a text may have none. */
+  quiz?: QuizItem[];
   /** Extra sentences for words and units of the text, used by review. */
   examples?: ExampleSet[];
   /** Their translations in the app's language; added when the texts are loaded. */
@@ -120,6 +123,12 @@ export function validateText(value: unknown): string[] {
   if (!Array.isArray(text.paragraphs) || text.paragraphs.length === 0) {
     problems.push('paragraphs are missing');
   } else {
+    if (text.quiz !== undefined) {
+      const sentences = (text.paragraphs as unknown[]).flatMap((paragraph) =>
+        Array.isArray(paragraph) ? (paragraph as string[]) : [],
+      );
+      problems.push(...validateQuiz(text.quiz, sentences));
+    }
     text.paragraphs.forEach((paragraph, p) => {
       if (!Array.isArray(paragraph) || paragraph.length === 0) {
         problems.push(`paragraph ${p} is empty`);
