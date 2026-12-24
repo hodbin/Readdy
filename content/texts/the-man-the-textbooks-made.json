@@ -134,6 +134,94 @@
       "They were in excellent company."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "Gage lost consciousness for several days as soon as the bar had gone through his head.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What does the writer suggest about Bigelow's verdict that Gage was \"quite recovered\"?",
+      "options": [
+        "It was made up to please Harlow",
+        "It was delayed by twenty years",
+        "It rested on a rather superficial examination",
+        "It was based on a study of Gage's skull"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Harlow was able to study Gage's skull, but not his brain.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Which of these is a weakness that the writer finds in Harlow's account of the change in Gage?",
+      "options": [
+        "It does not say how long the change lasted",
+        "It leaves out the opinion of Gage's friends",
+        "It denies that Gage's character had altered",
+        "It was published while Gage could still object"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "What is the main point of the paragraph about storytellers?",
+      "options": [
+        "Gage earned a good living from his own legend",
+        "Ferrier was the first to invent stories about Gage",
+        "Doctors in the 1930s operated on people like Gage",
+        "People altered Gage's story to fit what they wanted to believe"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "What was in them, hidden in plain sight, was Chile.",
+      "word": "them",
+      "options": [
+        "the textbooks that told the story of Gage",
+        "the few original documents on the case",
+        "the exhibits in Barnum's museum"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The writer sees Gage's years as a coach driver as evidence that he was capable of steady, demanding work.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "It is an attractive idea, and for that very reason it should be handled with care, since here too the evidence is thin.",
+      "word": "It",
+      "options": [
+        "that Gage's mind was never affected by the accident",
+        "that epilepsy rather than drink killed Gage",
+        "that a regular routine helped Gage to regain some order"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Studies of the skull have all agreed that the bar damaged both sides of the brain.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What does the writer mean by saying that the two collectors \"were in excellent company\"?",
+      "options": [
+        "Many others, experts included, had also had a false picture of Gage",
+        "The photograph brought them into contact with famous scientists",
+        "Collectors of old photographs often help one another",
+        "Other owners of the picture had also taken him for a whaler"
+      ],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

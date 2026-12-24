@@ -87,6 +87,85 @@
       "He has a simple wish: every schoolchild should plant two trees and look after them until they leave school."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did the snakes on the sandbar die?",
+      "options": [
+        "The flood water was too deep for them",
+        "They could not get out of the hot sun",
+        "People from the village killed them",
+        "There was nothing there for them to eat"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "When Payeng saw the dead snakes, he was afraid that people could have the same fate one day.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "Accounts differ about who told him this, but he took the advice seriously.",
+      "word": "this",
+      "options": [
+        "that the snakes had died in the heat",
+        "that he should leave his home",
+        "that only bamboo would grow in the sand"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "Why did Payeng bring red ants to the sandbar?",
+      "options": [
+        "He thought they were good for the soil",
+        "He wanted them to keep people away",
+        "He needed them as food for the birds",
+        "He hoped they would kill the snakes"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "Payeng is angry with the tigers because they have killed many of his cows and buffaloes.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "How did the forest department find out about the forest?",
+      "options": [
+        "Payeng wrote to them and asked for help",
+        "They read about it in a national newspaper",
+        "Villagers invited them to come and see it",
+        "They went after some elephants that had damaged a village"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "Payeng told them that they would have to kill him first.",
+      "word": "them",
+      "options": ["the forest officials", "the angry villagers", "the wild elephants"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Payeng received a high award from India before he was called the \"Forest Man of India\".",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What does Payeng want schoolchildren to do?",
+      "options": [
+        "Visit the forest once a year",
+        "Give money to the forest",
+        "Plant trees and take care of them",
+        "Learn the names of the animals"
+      ],
+      "answer": 2
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

@@ -39,6 +39,74 @@
       "Go back to the sentence, read it again, and give your brain one more reason to keep the word."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "Forgetting a new word after a few days is a sign of a bad memory.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the writer talk about the cars you passed this morning?",
+      "options": [
+        "To show that colours are easy to remember",
+        "To give an example of information we do not need to keep",
+        "To explain how to learn words on the way to work",
+        "To show that the brain remembers everything"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "A word that you meet only once looks, to your brain, like one of those cars.",
+      "word": "those",
+      "options": [
+        "the cars you would like to buy",
+        "the cars in a story you read",
+        "the cars you passed this morning"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Each time you see a word again, your memory of it gets a little stronger.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Which way of learning a word works best, according to the text?",
+      "options": [
+        "Repeating it ten times in one evening",
+        "Reading it once and writing it down",
+        "Studying it every hour for one day",
+        "Repeating it a few times, with days or weeks in between"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "The best time to look at a word again is a long time after you have forgotten it.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why is a word from a story easier to remember than a word in a list?",
+      "options": [
+        "It is connected to other things, such as a picture or a feeling.",
+        "It is usually a shorter and simpler word.",
+        "You read a story more slowly than a list.",
+        "A story always repeats its new words."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "Go back to the sentence, read it again, and give your brain one more reason to keep the word.",
+      "word": "it",
+      "options": ["the word", "the sentence", "the list"],
+      "answer": 1
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

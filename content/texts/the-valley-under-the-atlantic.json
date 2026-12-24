@@ -140,6 +140,90 @@
       "You can't find anything bigger than that, she said, at least on this planet."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "Tharp had wanted to be a map-maker like her father since she was a child.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What made it possible for Tharp to study geology?",
+      "options": [
+        "Her family moved to Michigan.",
+        "An oil company paid for her studies.",
+        "The war meant that the university needed students to replace the men.",
+        "She already had a degree in mathematics."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "Why did Heezen collect the depth measurements while Tharp drew the maps?",
+      "options": [
+        "Women were not allowed on the research ships.",
+        "Tharp did not like travelling by sea.",
+        "Heezen was not able to draw.",
+        "Ewing wanted Tharp to work for him alone."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "Tharp had to use her knowledge of geology to decide what lay between the ships' routes.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "It could not be, he told her, because it looked too much like continental drift.",
+      "word": "he",
+      "options": ["Alfred Wegener", "Bruce Heezen", "Maurice Ewing"],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "For that work he had hired a man called Howard Foster to mark the centres of undersea earthquakes on a map of the same scale as Tharp's.",
+      "word": "that",
+      "options": [
+        "studying the breaks in telephone cables",
+        "drawing side views of the ocean floor",
+        "looking for proof of continental drift"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "What finally persuaded Heezen that the valley was real?",
+      "options": [
+        "A photograph taken from the Calypso",
+        "A new set of depth readings from another ocean",
+        "A talk he heard at a scientific meeting",
+        "A map showing that earthquakes happened along the same line"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "When the findings were announced in 1956, Tharp was named as the person who had discovered the valley.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What effect did Cousteau's film have?",
+      "options": [
+        "It proved that the ocean floor was flat.",
+        "It convinced many people who had doubted the valley.",
+        "It made Ewing and Heezen fall out.",
+        "It led Tharp to give up making maps."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Ewing dismissed Tharp because he was not able to dismiss Heezen.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

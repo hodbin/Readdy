@@ -141,6 +141,81 @@
       "Thanks to the mud, however, we are slowly getting to know the people who went down with her."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "The Mary Rose sank on her very first voyage.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why should we be careful about the French officer's story?",
+      "options": [
+        "He had not taken part in the battle",
+        "He told it many years after the event",
+        "His side would look good if people believed it",
+        "He changed his story several times"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "Why did so few of the crew escape?",
+      "options": [
+        "A net meant to stop enemies trapped them on the ship",
+        "The ship was too far from land for anyone to help",
+        "They had been told to stay beside their guns",
+        "The captain had locked the doors below deck"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The mud helped to preserve the part of the ship that it covered.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "It took him and a group of volunteers until 1971 to track her down.",
+      "word": "her",
+      "options": ["one of the volunteers", "the Mary Rose", "a French ship"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "More than half of the ship was still there when she was lifted out of the water.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "According to the text, why are the objects from the ship so valuable to historians?",
+      "options": [
+        "They prove why the ship sank",
+        "They show how rich King Henry VIII was",
+        "Many of them are made of silver and gold",
+        "They tell us about ordinary people whose lives were hardly written about"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "What did the study of the teeth suggest about the crew?",
+      "options": [
+        "They had all grown up near Portsmouth",
+        "Most of them had been badly fed",
+        "Some of them may have come from other countries",
+        "They were older than researchers had believed"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "The sprays that did this were not turned off until 2013.",
+      "word": "this",
+      "options": ["kept the wood wet", "made the wood shrink", "lifted the ship ashore"],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

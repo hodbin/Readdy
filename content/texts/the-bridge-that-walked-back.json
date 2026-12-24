@@ -145,6 +145,85 @@
       "The bridge feels it too; it has merely learnt, at considerable expense, to keep its feelings to itself."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why were the bridge's cables placed low, beneath the level of the deck?",
+      "options": [
+        "To keep the cost within the original budget",
+        "So that nothing would obstruct the view",
+        "To stop the deck from swinging sideways",
+        "Because the competition rules demanded it"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Letting fewer people onto the bridge at a time noticeably reduced the swaying.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "This one had lurched from side to side, and the throng upon it had been under nobody's orders at all.",
+      "word": "one",
+      "options": ["the Broughton Suspension Bridge", "the Albert Bridge", "the Millennium Bridge"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "According to the popular explanation published in Nature, how does the swaying build up?",
+      "options": [
+        "Marching groups deliberately keep time with one another.",
+        "The wind sets the deck moving and walkers lose their balance.",
+        "People push harder on the deck as they grow alarmed.",
+        "Chance movement of the deck leads more and more walkers to fall into step with it."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "What do the sceptics say about the famous film of the opening day?",
+      "options": [
+        "It does not show what people's feet were doing.",
+        "It was made after the bridge had been closed.",
+        "It shows only a fifth of the people on the deck.",
+        "It makes the swaying look worse than it was."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "On a moving deck we go on doing precisely the same thing, but the sums no longer come out even: our small corrections, averaged over many steps, tend to push the bridge the way it is already going.",
+      "word": "thing",
+      "options": [
+        "falling into step with those around us",
+        "placing each foot according to where our weight is and how it is drifting",
+        "pushing against the direction in which the deck is moving"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "In the view of the 2021 study, walking in step is generally something the swaying brings about, not what sets it off.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What does the writer illustrate with the straw that breaks the camel's back?",
+      "options": [
+        "That heavier pedestrians are more dangerous than light ones",
+        "That the bridge had been weakened by years of use",
+        "That swaying can set in suddenly once a certain number of walkers is passed",
+        "That the crowd ignored warnings about the bridge's limits"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The engineers solved the problem by making the bridge stiffer, even though this spoilt its appearance.",
+      "answer": false
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

@@ -40,6 +40,81 @@
       "But she also knew that one evening soon, she would miss it on purpose."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did Elif miss the last bus?",
+      "options": [
+        "She did not know when it left",
+        "She fell asleep at the bakery",
+        "A customer came in late and took a long time to choose",
+        "The bus left two minutes early"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Elif did not call her brother because the battery of her phone was already empty.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "Elif had worked for ten hours before she started to walk home.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What surprised Elif during her walk?",
+      "options": [
+        "How different the city looked at night",
+        "How dangerous the streets were",
+        "How quickly she got home",
+        "How many people she already knew"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "A man was painting the front of a cafe, and he waved at her as she passed.",
+      "word": "she",
+      "options": ["the owner of the bookshop", "Elif", "the old woman"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The old woman under the bridge was also on her way home from work.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "The woman said she walked here every night because she could not sleep, and that the city belonged to different people after midnight.",
+      "word": "here",
+      "options": ["near the bakery", "in front of Elif's flat", "near the river"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What was Elif like when she got home?",
+      "options": [
+        "Dry but very hungry",
+        "Wet, with feet that hurt",
+        "Angry with the customer",
+        "Worried about her brother"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "Why does Elif want to miss the bus again one evening?",
+      "options": [
+        "She wants to save the money for the ticket",
+        "She has to work longer at the bakery",
+        "She has promised to meet the old woman",
+        "She enjoyed seeing the city at night"
+      ],
+      "answer": 3
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

@@ -105,6 +105,81 @@
       "But one idea is as good as before: if people cannot get to the books, the books have to go to the people."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why was an ordinary library not very useful for many families in this area?",
+      "options": [
+        "They could not pay for books",
+        "They did not stay in one place",
+        "They did not like reading",
+        "They lived too close to the town"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The first camel library started in Garissa, and Wajir got one later.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "On the way to Ezekiel's school they crossed the Tana River and walked through the bush in the burning sun.",
+      "word": "they",
+      "options": ["the librarians and the camels", "the schoolchildren", "the nomad families"],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The librarians travelled with only one camel.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why did many young people borrow books that were not storybooks?",
+      "options": [
+        "To learn about life in other countries",
+        "To read them to their parents",
+        "To get ready for exams",
+        "To write notes to the givers"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What happened if one person lost a book?",
+      "options": [
+        "That person had to buy a new one",
+        "That person could borrow only one book next time",
+        "The library came back after two weeks to look for it",
+        "The library did not come to that village any more"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "One was \"misfortune\", which means bad luck.",
+      "word": "One",
+      "options": ["one of the books", "one of the new words", "one of the children"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "By 2007 most people in the region could read and write.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why do the camels no longer carry books?",
+      "options": [
+        "They were expensive and the work was hard, and motorbikes can now do the job",
+        "People in the region stopped borrowing books",
+        "All the families moved to towns with a library",
+        "The camels became ill in the heat"
+      ],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

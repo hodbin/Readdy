@@ -130,6 +130,86 @@
       "His advice to other people is short: trust yourself, believe, and whatever happens, do not give up."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did William have to leave school?",
+      "options": [
+        "He had to work in the fields",
+        "His parents could not pay for it",
+        "The school was closed because of the famine",
+        "His English was not good enough"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "William understood the science books mainly with the help of the pictures and diagrams.",
+      "answer": true
+    },
+    {
+      "kind": "true-false",
+      "statement": "The book \"Using Energy\" explained step by step how to build a windmill.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why was William most interested in pumping water?",
+      "options": [
+        "His family could sell clean water to the neighbours",
+        "The village had no water to drink",
+        "He had read that it was easier than making electricity",
+        "Water for the fields would protect his family from hunger"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "A friend got one for him.",
+      "word": "one",
+      "options": ["a bicycle dynamo", "a screwdriver", "a bicycle lamp"],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "William's windmill had one more blade than the windmill in the book.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What did the people of the village think while William was building?",
+      "options": [
+        "They were proud of him and helped him",
+        "They were afraid that the tower would fall",
+        "They thought that something was wrong with him",
+        "They wanted him to build windmills for them too"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "For some years the world knew nothing about it.",
+      "word": "it",
+      "options": ["the famine", "the windmill", "the library"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "William had already travelled to several countries before he spoke at the TED conference.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What happened as a result of William's talk at the conference?",
+      "options": [
+        "He got help to go back to school",
+        "He was given a job in Tanzania",
+        "He sold his windmill to a company",
+        "He wrote his first book on the stage"
+      ],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

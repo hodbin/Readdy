@@ -77,6 +77,86 @@
       "What she remembered was the cake, which she ate in her room that evening."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why was it easy to take the wrong suitcase?",
+      "options": [
+        "Nora's name was on the label inside it.",
+        "It looked the same as Nora's own suitcase.",
+        "There was only one suitcase left at the airport.",
+        "Somebody at the airport gave it to Nora."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Nora blamed the airline for the mistake.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "Nora found out from the card that the box was a birthday present.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "How did the man feel when he called Nora?",
+      "options": [
+        "He was angry because his boots were gone.",
+        "He was worried that she had opened the present.",
+        "He was sad because his sister was laughing at him.",
+        "He was friendly and thought it was funny."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "Why didn't the man bring the suitcase that evening?",
+      "options": [
+        "There was no bus, and he could not drive after drinking wine.",
+        "He did not know the name of the hotel.",
+        "He wanted to stay until his mother opened her present.",
+        "The village was too far away to reach in one day."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "\"She says she can wait one more day for it.",
+      "word": "it",
+      "options": ["the birthday dinner", "the call from Nora", "the present"],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The man came to the hotel alone the next morning.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "\"Everybody has one.\"",
+      "word": "one",
+      "options": ["a red ribbon", "a black suitcase", "a letter on the label"],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "Why did Mrs Okafor write a large N on Nora's label?",
+      "options": [
+        "She wanted Nora to remember her family.",
+        "She thought Nora's old label was too small.",
+        "She wanted to help Nora know her own suitcase next time.",
+        "She wanted to show the hotel who the guest was."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Later, Nora remembered the cake better than her own talk.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

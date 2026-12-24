@@ -125,6 +125,90 @@
       "For this clock every day is a day of two noons."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did every town have its own time long ago?",
+      "options": [
+        "Clocks in small towns were often broken",
+        "People told the time by the sun, and noon was not at the same moment everywhere",
+        "Each town wanted to be different from London",
+        "The railways gave every town a different time"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "But this happens earlier in the east than in the west, so every town had its own time.",
+      "word": "this",
+      "options": [
+        "the sun reaching its highest point",
+        "people looking at the town clock",
+        "a journey from one town to another"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The clock in Bristol got a second minute hand because the railway used a different time from the town.",
+      "answer": true
+    },
+    {
+      "kind": "true-false",
+      "statement": "London time became the law in Britain before Bristol stopped using its own time.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the writer tell us about the two trains in Rhode Island?",
+      "options": [
+        "To show that American trains were too fast",
+        "To explain why Fleming became an engineer",
+        "To show that differences in time could be dangerous",
+        "To explain why the railways needed more tracks"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What made Sandford Fleming start thinking about time?",
+      "options": [
+        "A long wait after he missed a train",
+        "A meeting with people from other countries",
+        "A train crash in Canada",
+        "A broken clock at a station in Ireland"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The American railways waited until the government gave them new times.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "The meeting set up no time zones, but one country after another accepted them.",
+      "word": "them",
+      "options": ["the twenty-two countries", "the people at the meeting", "time zones"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What did the meeting in Washington decide?",
+      "options": [
+        "How many time zones each country should have",
+        "That the railways had to change their clocks again",
+        "That every town could keep its own time",
+        "Where on the map world time should start"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "Today the old clock in Bristol still shows two different times.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

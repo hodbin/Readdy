@@ -140,6 +140,90 @@
       "A seed is, after all, a kind of promise, and this one had lain in a drawer for four decades without anyone suspecting that it was still good."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did Solowey not expect the stones to grow?",
+      "options": [
+        "She thought the soil she was using was too fresh for them.",
+        "She thought the food stored inside them would have spoiled.",
+        "She thought they had been damaged when they were dug up.",
+        "She thought they came from a palm that could not bear fruit."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "In the writer's view, what is known about the food at Masada is more certain than the story of how the rebels died.",
+      "answer": true
+    },
+    {
+      "kind": "true-false",
+      "statement": "The date palms grown in Israel's modern plantations are direct descendants of the famous Judean ones.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "It was a doctor, not a gardener, who refused to leave it at that.",
+      "word": "that",
+      "options": [
+        "the disappearance of the Judean dates",
+        "the doubt surrounding the story of Masada",
+        "the success of the modern plantations"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "On what condition did the hospital accept Sallon's plan?",
+      "options": [
+        "that the stones would be returned to the archaeologists",
+        "that scientists would first try to extract their DNA",
+        "that the hospital would share in any profits",
+        "that it would cost the hospital neither money nor its good name"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "Once she had got over her surprise, she went about the task methodically.",
+      "word": "she",
+      "options": ["the archaeologist in charge", "Sarah Sallon", "Elaine Solowey"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "How did the researchers find out how old Methuselah was?",
+      "options": [
+        "by comparing the shape of its leaves with modern palms",
+        "by studying the soil in which the stone had been found",
+        "by testing bits of the seed's shell left on the roots",
+        "by measuring how long the seed took to germinate"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The researchers worked out exactly which quality had allowed some of the ancient seeds to sprout.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What did the older seeds have in common, according to the geneticists?",
+      "options": [
+        "They were more closely related to eastern dates than the younger seeds were.",
+        "They were smaller than the stones of the dates we eat today.",
+        "They had been brought to Judea from North Africa.",
+        "They showed no sign of having been crossed with foreign varieties."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The dates picked in 2020 had parents that both came from ancient seeds.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

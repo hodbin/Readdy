@@ -148,6 +148,86 @@
       "He had said he wanted to take her home, and what he did instead was introduce her to the world."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did nobody worry at first when the Mona Lisa was not in its place?",
+      "options": [
+        "The museum was closed to the public that day",
+        "The painting was not considered valuable",
+        "Paintings were often removed for ordinary reasons",
+        "A guard said that it was being cleaned"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Peruggia had once worked on the glass case that was meant to protect the painting.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "How did Peruggia get through the locked door at the bottom of the stairs?",
+      "options": [
+        "A plumber who thought he worked there let him out",
+        "He broke the lock with a screwdriver",
+        "He used a key from his time at the museum",
+        "He hid until a guard opened it in the morning"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The fingerprint left behind led the police to a museum employee.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "Two of them had ended up with a friend of the poet's, a 29-year-old painter called Pablo Picasso.",
+      "word": "them",
+      "options": ["the detectives", "the paintings", "the small statues"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What effect did the theft have on the painting's fame?",
+      "options": [
+        "Critics began to call it a masterpiece for the first time",
+        "People who had never seen it came to know its face",
+        "Visitors stayed away from the Louvre once it reopened",
+        "It became less popular because it could not be seen"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "The writer, who signed himself \"Leonardo\", said that he had the Mona Lisa and that it belonged in Italy.",
+      "word": "The writer",
+      "options": ["Vincenzo Peruggia", "Alfredo Geri", "Giovanni Poggi"],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the text mention the letter Peruggia wrote to his father?",
+      "options": [
+        "To explain how the police finally found him",
+        "To prove that he had not acted alone",
+        "To show how much he missed his family in Italy",
+        "To suggest that he had hoped to become rich from the theft"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "Napoleon had taken the Mona Lisa from Italy, as Peruggia believed.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "The story about the six copies rests on the word of just one person.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

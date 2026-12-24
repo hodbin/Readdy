@@ -156,6 +156,86 @@
       "It was a fitting tribute, if a slightly ironic one, for his box had moved the docks so far out of sight that one wonders how many people ashore were there to hear it."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "reference",
+      "sentence": "It did so by solving a problem that had surprisingly little to do with ships.",
+      "word": "It",
+      "options": ["the internet", "world trade", "the metal box"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What was the main weakness of cargo shipping in the early 1950s?",
+      "options": [
+        "Steamships were still too slow to cross the oceans",
+        "Getting goods on and off a ship took a great deal of time and labour",
+        "There were too few dockers to fill the jobs on offer",
+        "Ships were too small to carry sacks and barrels together"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "In the 1950s, working in the docks was more dangerous than working in construction.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why did McLean sell his haulage firm?",
+      "options": [
+        "The law did not let him run both it and a shipping line",
+        "It had begun to lose money during the Depression",
+        "His brother and sister wanted to leave the business",
+        "The dockers' union refused to handle his lorries"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The Ideal X was the first ship ever to carry containers.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why did containers of different sizes hold the industry back?",
+      "options": [
+        "The larger ones were too heavy for the ships of the time",
+        "Customers could not work out what the transport would cost",
+        "A box was of limited use if it did not fit other companies' ships and vehicles",
+        "The unions agreed to handle only one size"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "Containers called for deep water, good roads and acres of open ground to stack them on, and harbours hemmed in by the very cities they had made rich had little of this to spare.",
+      "word": "they",
+      "options": ["containers", "harbours", "good roads"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Under the 1960 agreement, new dockers on the American west coast received the same guarantee of pay as established ones.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What does the text suggest about the effect of cheap shipping on shoppers?",
+      "options": [
+        "They noticed at once that prices in the shops had fallen",
+        "They began to buy more goods made close to home",
+        "They now know more about the people who make their clothes",
+        "They gained from it, but the change also had hidden costs"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "McLean lost his fortune because he had expected oil to stay expensive.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

@@ -127,6 +127,90 @@
       "He had seen his one swallow, for five minutes, on a sheet of painted glass, and it has taken the rest of us well over a century to grasp what sort of summer it was announcing."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did it matter that Richard Hodgson had also been observing the sun?",
+      "options": [
+        "He had better instruments and could correct Carrington's drawing.",
+        "His sighting meant that Carrington's report did not stand alone.",
+        "He had seen the lights last for much longer than Carrington had.",
+        "He was the witness whom Carrington had rushed off to fetch."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The most violent disturbance at Kew was recorded at the very moment the flare appeared.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What do the stories of the gold miners and the bricklayers illustrate?",
+      "options": [
+        "how frightened ordinary people were of the lights",
+        "how badly the storm interfered with people's work",
+        "how far south the northern lights could be seen",
+        "how brightly the lights lit up the night sky"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "The operators in Boston and Portland found that their line worked better once the batteries had been disconnected.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "That, however, was as far as he was prepared to go.",
+      "word": "That",
+      "options": [
+        "showing that the two events had happened close together",
+        "claiming that the flare had caused the storm",
+        "arguing that a single observation proves nothing"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "Where did Lord Kelvin go wrong?",
+      "options": [
+        "He made a mistake in calculating the energy of the storm.",
+        "He relied on records from Greenwich that were incomplete.",
+        "He took it for granted that there was nothing between the sun and the earth.",
+        "He believed that the sun took twenty-seven days to turn on its axis."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "It covered 150 million kilometres in under eighteen hours, a journey that normally takes several days.",
+      "word": "It",
+      "options": ["the light of the flare", "the cloud of magnetised gas", "the sun's rotation"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The British engineers expected longer power cuts in their country than the Lloyd's study did for the United States.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "A cloud that may have been as powerful as the one of 1859 left the sun in 2012 but did not hit the earth.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "In the final paragraph, what does the image of the 'summer' stand for?",
+      "options": [
+        "the wider danger of which the flare of 1859 was a first sign",
+        "the fame that Carrington enjoyed in the last years of his life",
+        "the warm weather that follows a period of strong solar activity",
+        "the end of the threat now that satellites watch the sun"
+      ],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

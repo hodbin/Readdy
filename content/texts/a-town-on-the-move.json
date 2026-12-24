@@ -135,6 +135,86 @@
       "The mine made Kiruna, and it is not finished with the town yet."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "People started the town of Kiruna because they wanted to take iron out of the ground there.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "They appeared in the hospital and in the town's biggest school.",
+      "word": "They",
+      "options": ["the miners", "the cracks", "the roads"],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "Why did the centre of Kiruna have to move?",
+      "options": [
+        "The old houses were too small for so many people.",
+        "The mine was closing and the jobs were going.",
+        "Digging for ore under the town made the ground unsafe.",
+        "The town wanted to be nearer to the port in Norway."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The mining company pays for everything, so the move costs the town nothing.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What happens to most of the old buildings in the town?",
+      "options": [
+        "They are taken down, and new ones are built.",
+        "They are moved in one piece on trailers.",
+        "They are left empty near the mine.",
+        "They are repaired and sold to new owners."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The church reached its new place on the same day that it started to move.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "This makes it harder to take the animals between their summer and winter fields.",
+      "word": "This",
+      "options": ["the snow in winter", "the name of the town", "the cutting up of the land"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What did people learn eight days after the church arrived?",
+      "options": [
+        "The church had been put in the wrong place.",
+        "The mine would close in about ten years.",
+        "The new hospital was ready to open.",
+        "Many more people would have to leave their homes."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "At the end of 2026 people could not yet go inside the church in its new place.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What does the writer want to say with the last sentence of the text?",
+      "options": [
+        "The mine will soon have nothing left to dig.",
+        "The mine will go on changing life in Kiruna.",
+        "The people of Kiruna want the mine to close.",
+        "The town can now live without the mine."
+      ],
+      "answer": 1
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

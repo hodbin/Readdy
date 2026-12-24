@@ -128,6 +128,86 @@
       "It is easy to shake our heads at the doctors of Vienna, and rather harder to say which of our own certainties will one day look just as foolish."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did some women give birth in the street on purpose?",
+      "options": [
+        "The hospital was too full to take them in",
+        "They wanted to avoid the clinic run by doctors",
+        "They could not afford to pay the midwives",
+        "They had been told that both clinics were closed"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "In 1846 the death rate among the midwives' patients was higher than in the doctors' clinic.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What does the third paragraph mainly show?",
+      "options": [
+        "How badly the two clinics worked together",
+        "Why the midwives' methods were old-fashioned",
+        "How religious customs harmed the patients",
+        "How Semmelweis tested possible causes and rejected them"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "What did Semmelweis conclude from the death of Kolletschka?",
+      "options": [
+        "Something from dead bodies was being carried to the mothers",
+        "Students should no longer be allowed to use knives",
+        "Childbed fever could spread from mothers to doctors",
+        "The professor had caught the disease in Venice"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "In May, therefore, Semmelweis gave orders that everyone should scrub their hands in a solution of chlorinated lime, for no better reason than that it got rid of the stench.",
+      "word": "it",
+      "options": ["the order", "the solution of chlorinated lime", "soap"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Semmelweis chose chlorinated lime because he already knew that it killed germs.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "Klein believed that better ventilation, not hand-washing, was the reason why fewer women were dying.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why was Semmelweis's explanation especially hard for doctors to accept?",
+      "options": [
+        "It praised the midwives as better scientists",
+        "It came from a foreigner with no medical post",
+        "It meant that they themselves had caused their patients' deaths",
+        "It depended on Lister's theory, which few of them had read"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "There, too, chlorine brought the deaths down, in one hospital to fewer than one in a hundred, and there, too, influential colleagues turned a deaf ear.",
+      "word": "There",
+      "options": ["in Vienna", "in Venice", "in Pest"],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Semmelweis died of an infection similar to the one that had killed his friend.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

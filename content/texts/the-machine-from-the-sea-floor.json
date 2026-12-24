@@ -123,6 +123,94 @@
       "It survived two thousand years at the bottom of the sea, and then came within a whisker of being overlooked on a museum shelf."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "The divers had travelled to Antikythera because they had heard of an ancient wreck there.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What did the “corpses” reported by the first diver turn out to be?",
+      "options": [
+        "The bodies of the ship's crew",
+        "Divers who had died earlier",
+        "Statues from the ship's cargo",
+        "Shapes his mind had invented at that depth"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "There it sat until May 1902.",
+      "word": "it",
+      "options": [
+        "the wreck of the merchant ship",
+        "the corroded lump of bronze and wood",
+        "the collection of marble statues"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "Why did the discovery of the toothed wheels come as such a surprise?",
+      "options": [
+        "Such fine gears were not thought to have existed in ancient Greece.",
+        "The wheels were made of a metal unknown to the Greeks.",
+        "The Greek writing on them could not be read.",
+        "The museum had claimed that the lump was made of wood."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "Around 1905 a scholar came near to understanding what the machine did, but his work never appeared in print.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why was it so important to count the teeth of the wheels?",
+      "options": [
+        "The number of teeth shows how old the machine is.",
+        "It proved which workshop had made the wheels.",
+        "It showed how many of the wheels were missing.",
+        "The relation between the numbers shows what the wheels were designed to work out."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "In 2005 the fragments were sent abroad, because the scanner was too heavy to be moved.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What is the purpose of the pin and slot linking two of the wheels?",
+      "options": [
+        "To let the user stop the machine at a chosen date",
+        "To imitate the changing speed of the moon",
+        "To correct the calendar every nineteen years",
+        "To move the pointers on the front and back at the same speed"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "Archimedes, who is said to have built something similar, was killed in 212 BC, probably too early to have had a hand in this one.",
+      "word": "one",
+      "options": [
+        "the machine found at Antikythera",
+        "the workshop on Rhodes",
+        "the theory of the moon"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The writer believes that similar machines were probably melted down for their metal.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

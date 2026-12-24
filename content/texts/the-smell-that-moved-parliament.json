@@ -128,6 +128,94 @@
       "But perhaps the truest tribute is a negative one, and anybody can pay it: stand beside the Thames on a hot afternoon in July, breathe in, and notice nothing at all."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why does the writer speak of a 'pleasing irony' in the second paragraph?",
+      "options": [
+        "The reformers were the first to complain about a smell that others tolerated.",
+        "The cesspits had been cleaner than anybody was prepared to admit.",
+        "Measures meant to rid homes of foul air had helped to foul the river.",
+        "The flushing lavatory had been invented to protect the river."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The writer regards the lime and carbolic acid as a treatment that failed to match the scale of the problem.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "How, according to the text, should we see the members who covered their noses?",
+      "options": [
+        "as fussy gentlemen who were unused to city life",
+        "as people who believed that their lives were at risk",
+        "as politicians hoping to win sympathy from the press",
+        "as followers of Snow who feared the river water"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The official committee accepted Snow's theory as soon as it had seen the evidence from Soho.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "That lofty position did not survive the summer.",
+      "word": "That",
+      "options": [
+        "the claim that the Thames was no concern of the government",
+        "the belief that cholera was carried by foul air",
+        "the refusal to remove the handle of the pump"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "What had delayed Bazalgette's plans before 1858?",
+      "options": [
+        "a second breakdown brought on by overwork",
+        "doubts about whether Portland cement was safe",
+        "a series of strikes, frosts and floods",
+        "a dispute about where the sewage should be discharged"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "The cholera outbreak that followed the opening of Crossness struck hardest where the new sewers were already in use.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "They were wrong about the mechanism and right, by sheer good fortune, about the remedy, since the filth that offended the nose was also poisoning the water, and nobody could cart away the one without the other.",
+      "word": "They",
+      "options": [
+        "the directors of the East End water company",
+        "the people behind the new sewers",
+        "the supporters of John Snow"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the writer refuse to treat the story as a case for 'muddling through'?",
+      "options": [
+        "The same mistaken belief had earlier made matters worse.",
+        "The tunnels turned out to be too small for the city.",
+        "Bazalgette had secretly known the real cause of cholera.",
+        "The scheme cost far more than Parliament had intended."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "For Londoners living today, the most fitting tribute to Bazalgette is, in the writer's eyes, the absence of any stench.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

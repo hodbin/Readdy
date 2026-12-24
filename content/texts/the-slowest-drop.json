@@ -114,6 +114,86 @@
       "Whoever happens to be looking when a drop finally falls freely in Brisbane will see something that two men waited some seventy years for between them, and missed."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "What did Thomas Parnell want his students to learn from the experiment?",
+      "options": [
+        "That science needs expensive equipment",
+        "That ordinary materials may not be what they seem",
+        "That pitch can make a boat waterproof",
+        "That solids break when they are hit"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Parnell opened the stem of the funnel as soon as he had poured in the hot pitch.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "Although Parnell started the experiment, he never saw a drop fall.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "In July 1988 the experiment was on show at the World Expo in Brisbane, and the next drop fell while he had stepped out to get a drink.",
+      "word": "he",
+      "options": ["Parnell", "Mainstone", "Andrew White"],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "By November 2000 a camera was pointed at the funnel, but it let him down and recorded nothing.",
+      "word": "it",
+      "options": ["the camera", "the funnel", "the drop"],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "How did people in Brisbane know when the earlier drops had fallen?",
+      "options": [
+        "A camera had recorded each of them.",
+        "They heard the drops land in the beaker.",
+        "They worked the dates out from the temperature.",
+        "They noticed that a hanging drop was no longer there."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "What is one possible reason why the drops began to take longer?",
+      "options": [
+        "The funnel had become blocked with dust.",
+        "The experiment had been moved to Dublin.",
+        "The pitch had become cooler.",
+        "More pitch had been added to the funnel."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The first falling drop of pitch ever caught on camera was filmed in Brisbane.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "Mainstone had already died by the time the ninth drop came down.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why was the ninth drop a disappointment for the people who wanted to watch it?",
+      "options": [
+        "It touched the drop below it instead of falling freely.",
+        "The webcams stopped working that day.",
+        "It fell twelve days earlier than expected.",
+        "The university did not let anyone watch."
+      ],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

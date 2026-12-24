@@ -86,6 +86,90 @@
       "A moment later, a little uncertainly, somebody downstairs joined in."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "The pianist upstairs kept making the same mistake at the same point in the tune.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why did Martin find the wrong note especially hard to bear?",
+      "options": [
+        "He was trying to learn the same tune himself.",
+        "The noise kept him awake late at night.",
+        "The estate agent had warned him about it.",
+        "He had once played seriously and knew what the note should be."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "Martin had given up the piano because his job in insurance left him no time for it.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "In the end he wrote a note, tore it up because it sounded sarcastic, wrote a politer one, and went upstairs to push it under the door before he could change his mind.",
+      "word": "one",
+      "options": ["a tune", "a note", "a door"],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "Why was Ronnie trying to learn the piano?",
+      "options": [
+        "He had promised to play at his granddaughter's wedding.",
+        "He had always dreamed of becoming a musician.",
+        "He wanted to surprise the new neighbour downstairs.",
+        "He had to test the piano before selling it."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "Ronnie had bought his piano new from a shop.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What did Martin say was causing Ronnie's mistake?",
+      "options": [
+        "The piano was out of tune.",
+        "The stool was too low for him.",
+        "He was putting his thumb in the wrong place.",
+        "His hands were too big for the keys."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "They settled on Tuesdays and Thursdays.",
+      "word": "They",
+      "options": [
+        "Ronnie and his granddaughter",
+        "the bride and the bridegroom",
+        "Martin and Ronnie"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Ronnie gave Martin practical help around the flat in return for the lessons.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What can we conclude from the end of the story?",
+      "options": [
+        "Ronnie has moved to the first floor.",
+        "Martin has started to play the piano again.",
+        "Ronnie has gone back to his old job.",
+        "Martin is annoyed by the music once more."
+      ],
+      "answer": 1
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

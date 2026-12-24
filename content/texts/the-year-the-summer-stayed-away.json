@@ -171,6 +171,90 @@
       "There is also one for the sun."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "The British on Java at first mistook the noise of the volcano for gunfire.",
+      "answer": true
+    },
+    {
+      "kind": "true-false",
+      "statement": "Most of the victims of the eruption were killed directly by fire and falling stones.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "There it formed a tenuous veil, which drifted round the globe and quietly skimmed off a fraction of the sunlight.",
+      "word": "it",
+      "options": ["the rain", "the volcanic ash on the ground", "the sulphur"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What point does the writer make about the fall of half a degree in the world's average temperature?",
+      "options": [
+        "It was too small to have had any real effect",
+        "It has been exaggerated by later scientists",
+        "It affected only the area around Tambora",
+        "It sounds slight but hid extreme weather in some places"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "People in Europe at the time soon worked out that a distant volcano was behind the bad weather.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "How did Frankenstein come to be written?",
+      "options": [
+        "Mary Shelley turned a fragment of Byron's into a novel",
+        "It grew out of a ghost-story challenge set during a rainy holiday",
+        "A publisher asked the group at the villa for a ghost story",
+        "Polidori told Mary about a patient he had treated"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "Two immortal monsters are not a bad return on one ruined holiday, and both, at one remove, were the offspring of a mountain that got none of the credit.",
+      "word": "both",
+      "options": [
+        "Frankenstein's monster and the vampire",
+        "Byron and Percy Shelley",
+        "Mary Shelley and Polidori"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the writer doubt that the eruption led to the invention of the bicycle?",
+      "options": [
+        "Drais built his machine before the eruption took place",
+        "Drais said that he had never owned any horses",
+        "The evidence is weak, and Drais was working on such machines before 1815",
+        "The idea was first put forward by a rival of Drais"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Drais said that skating had given him the idea for his machine.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What is the effect of returning to Sumbawa at the end of the text?",
+      "options": [
+        "It proves that the volcano may erupt again",
+        "It shows that the island soon recovered its former wealth",
+        "It suggests that Raffles was to blame for the island's losses",
+        "It reminds the reader that the people who suffered most gained nothing in return"
+      ],
+      "answer": 3
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

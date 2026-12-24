@@ -69,6 +69,81 @@
       "\"That,\" says Reeve, \"is the whole point of the map.\""
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "Reeve's map contains fewer places as the years go by.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why did Reeve give up his job in television?",
+      "options": [
+        "He was tired of getting up before sunrise",
+        "He had been paid too little for his recordings",
+        "The programmes no longer needed the sounds of nature",
+        "The natural sound he recorded was becoming harder and harder to find"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "If a single engine breaks in, however faint, it does not.",
+      "word": "it",
+      "options": ["the engine", "the place", "the microphone"],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "What does Reeve mean by a \"quiet\" place?",
+      "options": [
+        "A place without any sound at all",
+        "A place where birds sing softly",
+        "A place without sounds made by people and machines",
+        "A place where nobody is allowed to go"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Research has connected constant noise with health problems and with slower progress in reading.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What did Reeve do after visitors caused trouble at two of his locations?",
+      "options": [
+        "He stopped telling everyone exactly where the places were",
+        "He asked the farmers to close their fields",
+        "He took the two places off his map",
+        "He asked the newspaper to publish other places"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "He does not expect to find silence there.",
+      "word": "there",
+      "options": ["on the farmer's fields", "in the northern valley", "in cities"],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Reeve ignored the critics who called his project a hobby for the rich.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the text end with the story about Reeve's daughter?",
+      "options": [
+        "To show that young people cannot live without their phones",
+        "To show what a quiet place can do for a person",
+        "To explain why he wants to stop working on the map",
+        "To prove that the northern valley is no longer quiet"
+      ],
+      "answer": 1
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

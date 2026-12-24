@@ -113,6 +113,90 @@
       "All we can say is that by now our fingers would be lost without them."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "James Densmore put money into the typewriter before he had seen it.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What does the middle row of the keyboard still show us?",
+      "options": [
+        "that Remington's mechanics disliked the alphabet",
+        "that the vowels used to be in the middle",
+        "that the first model had only one row of keys",
+        "that the letters were once in alphabetical order"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "What is the writer's point about keeping common pairs of letters apart?",
+      "options": [
+        "If it prevented jams, it would have helped people to type faster.",
+        "It proves that Sholes wanted to slow typists down.",
+        "It made the machine cheaper to produce.",
+        "It worked so well that later machines never jammed."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "What is more, it was Remington's own mechanics who had put them there.",
+      "word": "them",
+      "options": ["T and H", "E and R", "the surviving machines"],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "They would hardly have put up with a keyboard that was designed to hold them back.",
+      "word": "They",
+      "options": [
+        "the two researchers from Kyoto",
+        "Remington's mechanics",
+        "the telegraph operators"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "According to the Yasuokas, Sholes followed one clear plan from beginning to end.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "Sholes was still looking for a better arrangement of the keys near the end of his life.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why should we be careful about the navy study of Dvorak's keyboard?",
+      "options": [
+        "It was carried out before the layout was finished.",
+        "It tested only people who had never typed before.",
+        "The man in charge of it owned the patent on the layout.",
+        "The typists in it were trained for only ten days."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "In the 1950s test, the typists who changed to Dvorak soon became faster than the QWERTY group.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "According to the text, why did most people stay with QWERTY?",
+      "options": [
+        "They had no way of getting the Dvorak layout.",
+        "Changing took a lot of effort and the benefit was uncertain.",
+        "Studies had proved that QWERTY was the fastest layout.",
+        "The metal arms would not work with another layout."
+      ],
+      "answer": 1
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

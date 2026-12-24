@@ -130,6 +130,94 @@
       "She had worked for some thirty years in a city where she could never trust herself to find the way, and few people have done more to explain how others can."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "What does the manual insist that candidates must do?",
+      "options": [
+        "learn the city from detailed maps before they set out",
+        "begin with the streets nearest to Charing Cross",
+        "go out and travel the routes themselves",
+        "memorise the routes in the order of their length"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The interviews become more frequent as a candidate gets further.",
+      "answer": true
+    },
+    {
+      "kind": "true-false",
+      "statement": "Maguire became interested in the subject because she herself had an excellent sense of direction.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What did the study published in 2000 show about the drivers?",
+      "options": [
+        "One part of the hippocampus was larger, but its overall size was not.",
+        "The whole hippocampus was larger than that of other men.",
+        "The front of the hippocampus grew with every year of driving.",
+        "The hippocampus was largest in those who had just started the job."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "To rule that out, the team turned to bus drivers, who put up with the same congestion but follow fixed routes, and in them they found no such change.",
+      "word": "that",
+      "options": [
+        "the idea that some brains were suited to the job from the start",
+        "the idea that driving in heavy traffic had caused the difference",
+        "the idea that following fixed routes was bad for the memory"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "Why did the researchers scan trainees before they had learned the Knowledge?",
+      "options": [
+        "to predict which of them would pass the examinations",
+        "to check that they were healthy enough to drive",
+        "to compare them with bus drivers of the same age",
+        "to find out whether the difference came before or after the training"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "The trainees who qualified had studied for more hours a week than those who did not.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "None of this comes free of charge.",
+      "word": "this",
+      "options": [
+        "the change that the training brings about in the brain",
+        "the scanning of so many people over several years",
+        "the licence that a candidate finally receives"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The driver whose hippocampus was damaged could no longer recognise London's landmarks.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "According to the findings published in 2025, how does a cabbie's planning differ from a satnav's?",
+      "options": [
+        "The cabbie checks every possible route, only more slowly.",
+        "The cabbie deals with the most difficult section first.",
+        "The cabbie works backwards from the destination.",
+        "The cabbie keeps to the main roads wherever possible."
+      ],
+      "answer": 1
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

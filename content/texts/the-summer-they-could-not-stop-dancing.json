@@ -110,6 +110,94 @@
       "What remains is a letter to a bishop, a handful of chronicles that refuse to agree, and a woman who may or may not have been called Troffea, still dancing, five hundred years on, to no music at all."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "What impression did the council's letter try to give the bishop?",
+      "options": [
+        "That the Church was to blame for the illness",
+        "That the matter was under control and almost finished",
+        "That the city needed his help urgently",
+        "That the reports of dancing had been invented"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Historians can be sure that the first dancer was called Frau Troffea.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "The doctors would have none of it.",
+      "word": "it",
+      "options": [
+        "the idea that a saint was behind the dancing",
+        "the plan to hire musicians",
+        "the claim that the heat was to blame"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "According to Specklin's chronicle, why were stages built and musicians hired?",
+      "options": [
+        "To earn money for the care of the sick",
+        "To honour Saint Vitus with a festival",
+        "To keep the dancers away from the city's churches",
+        "To let the sick dance until the illness had worn itself out"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "The council's change of policy ended with a ban that allowed no dancing of any kind.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "It is the detail that everybody remembers, and it is also the one that stands on the shakiest ground.",
+      "word": "It",
+      "options": [
+        "the use of red shoes",
+        "the journey to the shrine",
+        "the idea that people danced until they died"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The claims that dancers died come from sources written after the event, not from the city's own papers.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why does John Waller reject the theory about ergot?",
+      "options": [
+        "The bread in Strasbourg was not made from rye",
+        "The poison would have made such long dancing nearly impossible",
+        "The fungus was unknown in the sixteenth century",
+        "The harvests of those years had been too good"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "In Waller's view, people danced because of both their misery and what they believed.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What does the final paragraph make clear?",
+      "options": [
+        "Mass hysteria has now been proved to be the cause",
+        "Historians have lost interest in the question",
+        "No explanation so far has settled the matter",
+        "The chronicles agree on all the important points"
+      ],
+      "answer": 2
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

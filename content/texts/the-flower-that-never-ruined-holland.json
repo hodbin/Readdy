@@ -133,6 +133,90 @@
       "It has only the modest advantage, which the sailor never enjoyed, of having left a document behind."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "What does the writer suggest by remarking that the herring was “a red one”?",
+      "options": [
+        "That the sailor had been given poor food on purpose",
+        "That the merchant was wealthier than he admitted",
+        "That the story of the sailor is itself misleading",
+        "That the story was invented by fishermen"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The sailor in the story knew that he was taking a valuable tulip bulb and hoped to sell it.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "Clusius had noticed as early as the 1580s that the change was a bad omen, since the plant then went into a decline, and he fancied that it had put on its finery merely to bid its master farewell.",
+      "word": "change",
+      "options": [
+        "plain blooms turning feathered and flamed",
+        "the plant going into a decline",
+        "tulips arriving from the Ottoman Empire"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The most admired tulips owed their patterns to a disease that also made them slow to multiply.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why was the winter trade called “a trade in wind”?",
+      "options": [
+        "Because prices changed as quickly as the weather",
+        "Because people were dealing in bulbs that were still underground and not yet paid for",
+        "Because the bulbs were brought to Holland by sailing ships",
+        "Because the taverns where dealers met stood on the open coast"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "After the crash, the authorities stepped in quickly and made buyers pay most of what they had promised.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What did Anne Goldgar conclude from her work in the archives?",
+      "options": [
+        "Tulip dealers came from every level of society, including the poorest.",
+        "More than three hundred dealers lost their homes and businesses.",
+        "No one had in fact dealt in tulips before the crash.",
+        "The trade involved mainly well-off people, and none was found to have been bankrupted by it."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "choice",
+      "question": "How, according to the text, did the legend come to be accepted as fact?",
+      "options": [
+        "Satirical writing was copied from one author to the next until it seemed trustworthy.",
+        "Mackay interviewed descendants of the ruined merchants.",
+        "Economists in the 1980s relied on faulty price records.",
+        "The Dutch authorities spread it as a warning to speculators."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "Earl Thompson, unconvinced, suspected that buyers had got wind of a change in the rules that would let them off their contracts for a small fee, in which case they were not mad but merely well informed.",
+      "word": "they",
+      "options": ["the economists", "the buyers", "the rules"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The writer holds that the crash did more harm to people's faith in one another than to their fortunes.",
+      "answer": true
+    }
+  ],
   "analysis": {
     "title": {
       "words": [

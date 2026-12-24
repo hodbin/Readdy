@@ -754,6 +754,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   with the same `prompts/annotate.md` and applied with
   `npm run annotate-examples` (keys `e<set>.<sentence>`). Applying
   `npm run examples` again replaces the sets and drops these explanations.
+- **Questions after a text** (asked by the owner 2026-12-24, who wants
+  them only behind a button: some users just read): a text may carry
+  `quiz` (`src/content/quiz.ts`, checked with the text): true or false, a
+  choice of four, and what a word of one sentence refers to (the sentence
+  copied exactly from the text). The reader shows "Sınav" above the
+  "read" button of a text that has one (`src/app/quiz/[id].tsx`): one
+  question at a time, the right answer shown, a result with the missed
+  ones at the end. Nothing is stored. Written with `prompts/quiz.md` by
+  four Opus agents, 272 questions for the 28 texts; not read by the
+  owner, not seen in the browser or on the phone. An own text has none.
+  The owner offered a publisher's reading book (METU's "Reader at Work")
+  as a source of texts: refused, the copyright rule stands; only its
+  kinds of exercise were taken as ideas.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.

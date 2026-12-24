@@ -38,6 +38,90 @@
       "They are less a solution than a reminder that owning something used to mean knowing how to look after it."
     ]
   ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "The volunteers at the hall earn a little money by selling spare parts.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What is the main idea of a repair café?",
+      "options": [
+        "Broken things are collected and given to poor families",
+        "Volunteers help you to fix the thing you have brought",
+        "Old things are bought cheaply, repaired and sold",
+        "People learn to become professional repairers"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "They grew out of a frustration that most of us share.",
+      "word": "They",
+      "options": ["repair cafés", "broken things", "the volunteers"],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "According to the text, why do people usually throw a broken kettle away?",
+      "options": [
+        "They are not allowed to open it themselves",
+        "New kettles use much less electricity",
+        "They enjoy having new things in the kitchen",
+        "Having it repaired often costs more than a new one"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "Many products are hard to repair because their parts are glued and not screwed.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What do the retired engineers and the teenagers share?",
+      "options": [
+        "They learned their skills at the same place",
+        "They need the money that repairs bring in",
+        "They do not accept that one broken part is the end of an object",
+        "They prefer old machines to modern electronics"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "In most cases the volunteers find that the fault is serious and expensive to put right.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "In doing so, they find out how the objects around them actually work, and they tend to leave with a different attitude towards what they own.",
+      "word": "doing so",
+      "options": [
+        "dropping their things off and coming back later",
+        "sitting down and taking part in the repair",
+        "organising the repair café"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "According to the organisers, taking part matters more than the repair itself.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "How does the writer answer the critics?",
+      "options": [
+        "They are right about the amount of waste, but that is not the point of the cafés",
+        "They are wrong, because the cafés have greatly reduced electronic waste",
+        "They should visit a café before they say anything about it",
+        "They are right, so the cafés ought to repair larger machines"
+      ],
+      "answer": 0
+    }
+  ],
   "analysis": {
     "title": {
       "words": [
