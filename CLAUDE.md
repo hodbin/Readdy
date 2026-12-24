@@ -96,6 +96,24 @@ the owner to start the next.
   `the-flower-that-never-ruined-holland`, `the-man-the-textbooks-made`.
   Smithsonian, the Science Museum, History Today and Network Rail also
   refuse automated reading.
+- Added 2026-12-24 at the owner's request: **study texts**
+  (`prompts/write-text.md` version 3), which explain a subject the way a
+  university reading course does (one question, a term explained in the
+  sentence, passive, relative clauses, linking words; sentences a little
+  longer than in a story of the level). The style was measured on a
+  publisher's course book the owner uploaded (about 84,000 words: 21 words
+  a sentence, a passive in one sentence of four); none of its text or
+  topics' wording is used, and the book stays out of the repository. Eight
+  drafts by eight Opus agents in worktrees (6 to 9 minutes each), each with
+  explanations, example sentences (no word-by-word explanations of them)
+  and a quiz, awaiting the owner's read-through: B1 `why-we-sleep`,
+  `the-dance-of-the-bees`, `water-for-a-million-people`,
+  `when-the-ground-moves`; B2 `the-medicines-that-stop-working`,
+  `why-cities-are-hotter`, `the-lines-on-every-packet`,
+  `when-a-language-falls-silent`. The agents read long pages only in the
+  parts they used, and several figures rest on Wikipedia alone (their
+  reports name them): check facts when the owner asks. Britannica, the CDC,
+  Ethnologue, UNESCO and GS1 also refuse automated reading.
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
