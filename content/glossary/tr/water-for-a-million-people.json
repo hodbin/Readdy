@@ -1,0 +1,934 @@
+{
+  "id": "water-for-a-million-people",
+  "language": "tr",
+  "title": {
+    "text": "Bir Milyon İnsana Su",
+    "words": [["su", "su"], ["için, -a"], ["bir"], ["milyon"], ["insan, kişi", "insanlar"]]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "En parlak döneminde antik Roma, yaklaşık bir milyon insanın yaşadığı bir şehirdi.",
+        "words": [
+          ["(at its height: en parlak döneminde)"],
+          ["(at its height: en parlak döneminde)"],
+          ["(at its height: en parlak döneminde)", "doruk, zirve"],
+          ["antik, eski çağdaki", "antik, çok eski"],
+          ["Roma"],
+          ["-di, idi"],
+          ["bir"],
+          ["şehir", "şehir"],
+          ["-lik, -den oluşan"],
+          ["yaklaşık", "yaklaşık, aşağı yukarı"],
+          ["bir"],
+          ["milyon"],
+          ["insan, kişi", "insanlar"]
+        ],
+        "units": ["en parlak döneminde, doruğundayken"]
+      },
+      {
+        "text": "Nehir ve yerel kuyular bu kadar çok insana güvenli biçimde su sağlayamazdı, çünkü kalabalık bir şehirde su kolayca kirlenir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["nehir", "nehir"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["yerel, o çevredeki", "yerel"],
+          ["kuyular", "kuyu"],
+          ["(could not supply: sağlayamazdı)"],
+          ["(could not supply: sağlayamazdı)"],
+          ["güvenli biçimde", "güvenli biçimde"],
+          ["(su) sağlamak", "sağlamak, temin etmek"],
+          ["(so many: bu kadar çok kişi)"],
+          ["(so many: bu kadar çok kişi)"],
+          ["çünkü"],
+          ["su", "su"],
+          ["-de, içinde"],
+          ["bir"],
+          ["kalabalık", "kalabalık"],
+          ["şehir", "şehir"],
+          ["(is polluted: kirlenir)"],
+          ["kolayca", "kolayca"],
+          ["(is polluted: kirlenir)", "kirletmek"]
+        ],
+        "units": [
+          "sağlayamazdı (geçmişte bir şeyin mümkün olmaması)",
+          "kirlenir, kirletilir (edilgen)"
+        ]
+      },
+      {
+        "text": "Bu nedenle Romalılar, çoğu zaman kilometrelerce uzaktaki tepelerde bulunan kaynaklardan temiz su getirdiler.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Romalılar", "Romalı"],
+          ["bu nedenle", "bu nedenle, dolayısıyla"],
+          ["getirdiler", "getirmek"],
+          ["temiz", "temiz"],
+          ["su", "su"],
+          ["-den"],
+          ["su kaynakları, pınarlar", "su kaynağı, pınar"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["tepeler", "tepe"],
+          ["çoğu zaman", "sık sık, çoğu zaman"],
+          ["birçok"],
+          ["kilometre", "kilometre"],
+          ["uzakta", "uzakta"]
+        ]
+      },
+      {
+        "text": "Su, onu taşımak için yapılmış uzun kanallar olan su kemerlerinden geçerdi.",
+        "words": [
+          ["o (su)"],
+          ["yol alırdı, ilerlerdi", "yol almak"],
+          ["içinden, -den geçerek"],
+          ["su kemerleri, su yolları", "su kemeri, su yolu"],
+          ["ki onlar (su kemerleri)"],
+          ["-di, idi"],
+          ["uzun", "uzun"],
+          ["kanallar", "kanal, su yolu"],
+          ["yapılmış, inşa edilmiş", "inşa etmek"],
+          ["(amaç: -mek için)"],
+          ["taşımak", "taşımak"],
+          ["su", "su"]
+        ]
+      },
+      {
+        "text": "İlki MÖ 312'de yapıldı; yaklaşık beş yüz yıl sonra ise on bir tane vardı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ilki, birincisi"],
+          ["(was built: yapıldı)"],
+          ["(was built: yapıldı)", "inşa etmek"],
+          ["-de (tarihte)"],
+          ["312"],
+          ["MÖ, milattan önce", "milattan önce"],
+          ["ve"],
+          ["yaklaşık", "yaklaşık, aşağı yukarı"],
+          ["beş"],
+          ["yüz"],
+          ["yıl", "yıl"],
+          ["sonra", "sonra"],
+          ["(there were: vardı)"],
+          ["(there were: vardı)"],
+          ["on bir"]
+        ],
+        "units": ["yapıldı, inşa edildi (edilgen)", "vardı (bir şeyin var olduğunu söyler)"]
+      }
+    ],
+    [
+      {
+        "text": "Bu kadar çok suyu pompalamak elverişli değildi, bu yüzden su kemerleri yalnızca yerçekimine dayanıyordu.",
+        "words": [
+          ["pompalamak", "pompalamak"],
+          ["bu kadar"],
+          ["çok"],
+          ["su", "su"],
+          ["-di, idi"],
+          ["değil"],
+          ["elverişli, uygulanabilir", "elverişli, uygulanabilir"],
+          ["bu yüzden"],
+          ["(belirli tanımlık)"],
+          ["su kemerleri, su yolları", "su kemeri, su yolu"],
+          ["(depended on: -e dayanıyordu)", "bağlı olmak"],
+          ["(depended on: -e dayanıyordu)"],
+          ["yerçekimi", "yerçekimi"],
+          ["yalnızca, tek başına", "yalnızca, tek başına"]
+        ],
+        "units": ["-e dayanmak, -e bağlı olmak"]
+      },
+      {
+        "text": "Bu, bütün kanalın şehre doğru hafifçe aşağı eğimli olması gerektiği anlamına geliyordu.",
+        "words": [
+          ["bu, bu durum"],
+          ["anlamına geliyordu", "anlamına gelmek"],
+          ["-diği (yan cümle bağlacı)"],
+          ["(belirli tanımlık)"],
+          ["bütün", "bütün, tüm"],
+          ["kanal", "kanal, su yolu"],
+          ["(had to slope: eğimli olmalıydı)"],
+          ["(had to slope: eğimli olmalıydı)"],
+          ["(slope down: aşağı eğimli olmak)", "eğimli olmak"],
+          ["aşağı doğru"],
+          ["hafifçe", "hafifçe, biraz"],
+          ["-e doğru"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"]
+        ],
+        "units": ["aşağı doğru eğimli olmak", "eğimli olmalıydı (geçmişte zorunluluk)"]
+      },
+      {
+        "text": "Eğim çok dik olursa hızlı akan su kanala zarar verirdi, oysa çok az olursa su neredeyse hiç hareket etmezdi.",
+        "words": [
+          ["eğer, -sa"],
+          ["(belirli tanımlık)"],
+          ["eğim", "eğim, yokuş"],
+          ["-di, idi"],
+          ["gereğinden fazla", "gereğinden fazla"],
+          ["dik", "dik"],
+          ["(belirli tanımlık)"],
+          ["hızlı", "hızlı"],
+          ["su", "su"],
+          ["zarar verirdi", "zarar vermek"],
+          ["(belirli tanımlık)"],
+          ["kanal", "kanal, su yolu"],
+          ["oysa, -iken"],
+          ["eğer, -sa"],
+          ["o (eğim)"],
+          ["-di, idi"],
+          ["gereğinden fazla", "gereğinden fazla"],
+          ["hafif, az eğimli", "hafif, az eğimli"],
+          ["(belirli tanımlık)"],
+          ["su", "su"],
+          ["neredeyse hiç", "neredeyse hiç"],
+          ["hareket ederdi", "hareket etmek"]
+        ]
+      },
+      {
+        "text": "Örneğin Aqua Virgo yirmi kilometreden uzundu, ama yalnızca yaklaşık dört metre alçalıyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Aqua Virgo (bir su kemerinin adı)"],
+          ["Aqua Virgo (bir su kemerinin adı)"],
+          ["(for instance: örneğin)"],
+          ["(for instance: örneğin)", "örnek"],
+          ["-di, idi"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["yirmi"],
+          ["kilometre", "kilometre"],
+          ["uzunluğunda", "uzunluğunda"],
+          ["ama"],
+          ["o (su kemeri)"],
+          ["alçalıyordu", "alçalmak, düşmek"],
+          ["yalnızca", "yalnızca"],
+          ["yaklaşık", "yaklaşık, aşağı yukarı"],
+          ["dört"],
+          ["metre", "metre"]
+        ],
+        "units": ["örneğin", "-den fazla"]
+      },
+      {
+        "text": "Bu nedenle mühendisler, aletleri basit olmasına rağmen araziyi büyük bir özenle ölçmek zorundaydı.",
+        "words": [
+          ["mühendisler", "mühendis"],
+          ["bu nedenle", "bu nedenle, dolayısıyla"],
+          ["(had to measure: ölçmek zorundaydı)"],
+          ["(had to measure: ölçmek zorundaydı)"],
+          ["ölçmek", "ölçmek"],
+          ["(belirli tanımlık)"],
+          ["arazi", "arazi, toprak"],
+          ["ile"],
+          ["büyük", "büyük"],
+          ["özen, dikkat", "özen, dikkat"],
+          ["-e rağmen"],
+          ["onların"],
+          ["aletler", "alet, ölçü aleti"],
+          ["-di, idi"],
+          ["basit", "basit"]
+        ],
+        "units": ["ölçmek zorundaydı (geçmişte zorunluluk)", "büyük bir özenle, çok dikkatle"]
+      }
+    ],
+    [
+      {
+        "text": "Su kemerleri genellikle yüksek kemerleriyle hatırlanır, ama aslında çoğunlukla yerin altında gizliydiler.",
+        "words": [
+          ["su kemerleri, su yolları", "su kemeri, su yolu"],
+          ["(are remembered: hatırlanır)"],
+          ["genellikle", "genellikle"],
+          ["(are remembered: hatırlanır)", "hatırlamak"],
+          ["-den dolayı, ile"],
+          ["onların"],
+          ["yüksek", "yüksek"],
+          ["kemerler", "kemer"],
+          ["ama"],
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["onlar (su kemerleri)"],
+          ["(were hidden: gizliydi)"],
+          ["çoğunlukla", "çoğunlukla"],
+          ["(were hidden: gizliydi)", "gizlemek, saklamak"],
+          ["altında"],
+          ["(belirli tanımlık)"],
+          ["yer, toprak", "yer, toprak"]
+        ],
+        "units": ["hatırlanır (edilgen)", "aslında", "gizliydi, gizlenmişti (edilgen)"]
+      },
+      {
+        "text": "Roma'ya su sağlayan kabaca 800 kilometrelik kanalın yalnızca yaklaşık 50 kilometresi yerin üstündeydi.",
+        "words": [
+          ["-in, -den"],
+          ["(belirli tanımlık)"],
+          ["kabaca, yaklaşık", "kabaca, yaklaşık"],
+          ["800"],
+          ["kilometre", "kilometre"],
+          ["-lik"],
+          ["kanallar", "kanal, su yolu"],
+          ["-en, -an (ilgi zamiri)"],
+          ["su sağlayan", "sağlamak, temin etmek"],
+          ["Roma"],
+          ["yalnızca", "yalnızca"],
+          ["yaklaşık", "yaklaşık, aşağı yukarı"],
+          ["50"],
+          ["-di, idi"],
+          ["üstünde"],
+          ["(belirli tanımlık)"],
+          ["yer yüzeyi", "yüzey"]
+        ]
+      },
+      {
+        "text": "Yer altındaki bir kanal, düşmanlara ve kötü havaya karşı daha iyi korunuyordu.",
+        "words": [
+          ["bir"],
+          ["yer altındaki", "yer altındaki"],
+          ["kanal", "kanal, su yolu"],
+          ["(was protected: korunuyordu)"],
+          ["daha iyi", "iyi"],
+          ["(was protected: korunuyordu)", "korumak"],
+          ["-den, -e karşı"],
+          ["düşmanlar", "düşman"],
+          ["ve"],
+          ["kötü", "kötü"],
+          ["hava", "hava, hava durumu"]
+        ],
+        "units": ["korunuyordu (edilgen)", "-den korumak, -e karşı korumak", "kötü hava"]
+      },
+      {
+        "text": "Yolun üzerinde bir tepe varsa kanal ya onun etrafından dolaşırdı ya da bir tünelle içinden geçerdi.",
+        "words": [
+          ["-diği yerde"],
+          ["bir"],
+          ["tepe", "tepe"],
+          ["(stood in the way: engel oluyordu)", "durmak, bulunmak"],
+          ["(stood in the way: engel oluyordu)"],
+          ["(stood in the way: engel oluyordu)"],
+          ["(stood in the way: engel oluyordu)", "yol"],
+          ["(belirli tanımlık)"],
+          ["kanal", "kanal, su yolu"],
+          ["(went round: etrafından dolaşırdı)", "gitmek"],
+          ["(went round: etrafından dolaşırdı)"],
+          ["onun (tepe)"],
+          ["veya"],
+          ["(passed through: içinden geçerdi)", "geçmek"],
+          ["(passed through: içinden geçerdi)"],
+          ["onun (tepe)"],
+          ["ile, -de"],
+          ["bir"],
+          ["tünel", "tünel"]
+        ],
+        "units": ["yolu kapatmak, engel olmak", "etrafından dolaşmak", "içinden geçmek"]
+      },
+      {
+        "text": "Kemerler başlıca arazinin alçaldığı yerlerde gerekliydi, çünkü suyu şehre ulaşabilecek kadar yüksekte tutuyorlardı.",
+        "words": [
+          ["kemerler", "kemer"],
+          ["(were needed: gerekliydi)"],
+          ["(were needed: gerekliydi)", "ihtiyaç duymak"],
+          ["başlıca, çoğunlukla", "başlıca, çoğunlukla"],
+          ["-diği yerde"],
+          ["(belirli tanımlık)"],
+          ["arazi", "arazi, toprak"],
+          ["alçalıyordu", "alçalmak, düşmek"],
+          ["çünkü"],
+          ["onlar (kemerler)"],
+          ["tutuyordu", "tutmak"],
+          ["(belirli tanımlık)"],
+          ["su", "su"],
+          ["yüksekte", "yüksek"],
+          ["yeterince, -ecek kadar", "yeterince"],
+          ["(mastar eki: -mek)"],
+          ["ulaşmak", "ulaşmak, varmak"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"]
+        ],
+        "units": [
+          "gerekliydi, ihtiyaç duyuluyordu (edilgen)",
+          "ulaşacak kadar yüksek (bir şeye yetecek ölçüde)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Şehirde su önce büyük depolara akardı; kum ve kir orada dibe çökerdi.",
+        "words": [
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"],
+          ["(belirli tanımlık)"],
+          ["su", "su"],
+          ["önce, ilk olarak", "önce, ilk olarak"],
+          ["akardı", "akmak"],
+          ["içine, -e"],
+          ["büyük", "büyük"],
+          ["su depoları", "su deposu"],
+          ["ki orada"],
+          ["kum", "kum"],
+          ["ve"],
+          ["kir, pislik", "kir, pislik"],
+          ["dibe çökerdi", "batmak, dibe çökmek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["dip", "dip, alt kısım"]
+        ]
+      },
+      {
+        "text": "Sonra su borularla dağıtılırdı; bunların çoğu, bugün zararlı olduğu bilinen yumuşak bir metal olan kurşundan yapılmıştı.",
+        "words": [
+          ["o (su)"],
+          ["(was distributed: dağıtılırdı)"],
+          ["sonra", "sonra"],
+          ["(was distributed: dağıtılırdı)", "dağıtmak"],
+          ["aracılığıyla, içinden"],
+          ["borular", "boru"],
+          ["ki onlar (borular)"],
+          ["(were made of: -den yapılmıştı)"],
+          ["çoğunlukla", "çoğunlukla"],
+          ["(made of: -den yapılmış)", "yapmak"],
+          ["(made of: -den yapılmış)"],
+          ["kurşun", "kurşun"],
+          ["bir"],
+          ["yumuşak", "yumuşak"],
+          ["metal", "metal"],
+          ["bugün, artık", "şimdi, artık"],
+          ["bilinen", "bilmek"],
+          ["(known to be: olduğu bilinen)"],
+          ["(known to be: olduğu bilinen)"],
+          ["zararlı", "zararlı"]
+        ],
+        "units": [
+          "dağıtılırdı (edilgen)",
+          "-den yapılmış",
+          "olduğu bilinen (hakkında bilinen bir özellik)"
+        ]
+      },
+      {
+        "text": "Halka açık çeşmeler birinci, halk hamamları ikinci sıradaydı; genellikle para ödemesi gereken özel kullanıcılar ise en son gelirdi.",
+        "words": [
+          ["halka açık", "halka açık, kamuya ait"],
+          ["çeşmeler", "çeşme"],
+          ["(came first: birinci sırada gelirdi)", "gelmek"],
+          ["birinci sırada", "birinci olarak"],
+          ["ve"],
+          ["(public baths: halk hamamları)", "halka açık, kamuya ait"],
+          ["(public baths: halk hamamları)", "hamam"],
+          ["ikinci sırada", "ikinci olarak"],
+          ["ise, oysa"],
+          ["özel", "özel, kişiye ait"],
+          ["kullanıcılar", "kullanıcı"],
+          ["ki onlar, -en"],
+          ["genellikle", "genellikle"],
+          ["(had to pay: ödemek zorundaydı)"],
+          ["(had to pay: ödemek zorundaydı)"],
+          ["para ödemek", "ödemek"],
+          ["(came last: en son gelirdi)", "gelmek"],
+          ["en son", "en son"]
+        ],
+        "units": [
+          "birinci sırada gelmek, öncelikli olmak",
+          "halk hamamı",
+          "ödemek zorundaydı (geçmişte zorunluluk)",
+          "en son sırada gelmek"
+        ]
+      },
+      {
+        "text": "İnsanların çoğu, suyunu en yakın çeşmeden eve taşımak zorundaydı.",
+        "words": [
+          ["çoğu"],
+          ["insanlar", "insanlar"],
+          ["(had to carry: taşımak zorundaydı)"],
+          ["(had to carry: taşımak zorundaydı)"],
+          ["taşımak", "taşımak"],
+          ["onların, kendi"],
+          ["su", "su"],
+          ["eve", "eve"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["en yakın", "yakın"],
+          ["çeşme", "çeşme"]
+        ],
+        "units": ["taşımak zorundaydı (geçmişte zorunluluk)"]
+      },
+      {
+        "text": "Hamamlar yalnızca yıkanmak için değildi; insanlar orada konuşmak ve oyun oynamak için buluşurdu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["hamamlar", "hamam"],
+          ["-di, idi"],
+          ["değil"],
+          ["yalnızca", "yalnızca"],
+          ["için"],
+          ["yıkanma", "yıkanma"],
+          ["insanlar", "insanlar"],
+          ["buluşurdu", "buluşmak"],
+          ["orada", "orada"],
+          ["(amaç: -mek için)"],
+          ["konuşmak", "konuşmak"],
+          ["ve"],
+          ["oynamak", "oynamak"],
+          ["oyunlar", "oyun"]
+        ],
+        "units": ["oyun oynamak"]
+      },
+      {
+        "text": "Artan su, şehrin altındaki su yolları olan kanalizasyona akar ve atıkları nehre taşırdı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["su", "su"],
+          ["-en, -an (ilgi zamiri)"],
+          ["(was left over: artmıştı)"],
+          ["(left over: artmış)", "bırakmak"],
+          ["(left over: artmış)"],
+          ["akardı", "akmak"],
+          ["içine, -e"],
+          ["(belirli tanımlık)"],
+          ["kanalizasyon kanalları", "kanalizasyon kanalı"],
+          ["(belirli tanımlık)"],
+          ["pis su kanalları", "pis su kanalı, gider"],
+          ["altındaki"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"],
+          ["ve"],
+          ["taşırdı", "taşımak"],
+          ["atık", "atık"],
+          ["içine, -e"],
+          ["(belirli tanımlık)"],
+          ["nehir", "nehir"]
+        ],
+        "units": ["artmak, geriye kalmak"]
+      }
+    ],
+    [
+      {
+        "text": "Böyle bir sistem ancak bakımı yapıldığı sürece çalışabilirdi.",
+        "words": [
+          ["böyle"],
+          ["bir"],
+          ["sistem", "sistem"],
+          ["(could work: çalışabilirdi)"],
+          ["çalışmak, işlemek", "çalışmak, işlemek"],
+          ["ancak, yalnızca", "yalnızca"],
+          ["(as long as: -diği sürece)"],
+          ["(as long as: -diği sürece)"],
+          ["(as long as: -diği sürece)"],
+          ["o (sistem)"],
+          ["(was maintained: bakımı yapılıyordu)"],
+          ["(was maintained: bakımı yapılıyordu)", "bakımını yapmak"]
+        ],
+        "units": ["çalışabilirdi (olanak)", "-diği sürece", "bakımı yapılıyordu (edilgen)"]
+      },
+      {
+        "text": "Sudaki mineraller yavaş yavaş kanalların içinde sert bir tabaka oluştururdu ve bunun elle temizlenmesi gerekirdi.",
+        "words": [
+          ["mineraller", "mineral"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["su", "su"],
+          ["yavaş yavaş", "yavaş yavaş"],
+          ["oluştururdu", "oluşturmak"],
+          ["bir"],
+          ["sert", "sert"],
+          ["tabaka", "tabaka, katman"],
+          ["içinde"],
+          ["(belirli tanımlık)"],
+          ["kanallar", "kanal, su yolu"],
+          ["ve"],
+          ["bu (tabaka)"],
+          ["(had to be removed: temizlenmesi gerekirdi)"],
+          ["(had to be removed: temizlenmesi gerekirdi)"],
+          ["(had to be removed: temizlenmesi gerekirdi)"],
+          ["(had to be removed: temizlenmesi gerekirdi)", "çıkarmak, temizlemek"],
+          ["(by hand: elle)"],
+          ["(by hand: elle)", "el"]
+        ],
+        "units": [
+          "temizlenmesi gerekirdi (geçmişte zorunluluk, edilgen)",
+          "elle, makine kullanmadan"
+        ]
+      },
+      {
+        "text": "537'de Roma'ya saldıran bir ordu su kemerlerini kesti.",
+        "words": [
+          ["-de (tarihte)"],
+          ["537"],
+          ["bir"],
+          ["ordu", "ordu"],
+          ["-en, -an (ilgi zamiri)"],
+          ["(was attacking: saldırıyordu)"],
+          ["(was attacking: saldırıyordu)", "saldırmak"],
+          ["Roma"],
+          ["kesti", "kesmek"],
+          ["(belirli tanımlık)"],
+          ["su kemerleri, su yolları", "su kemeri, su yolu"]
+        ],
+        "units": ["saldırıyordu (geçmişte süren eylem)"]
+      },
+      {
+        "text": "Bazıları sonradan onarıldı, ama şehir artık çok daha küçük ve yoksuldu.",
+        "words": [
+          ["bazıları"],
+          ["(were repaired: onarıldı)"],
+          ["sonradan, daha sonra", "sonra"],
+          ["(were repaired: onarıldı)", "onarmak"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"],
+          ["-di, idi"],
+          ["çok daha", "çok daha"],
+          ["daha küçük", "küçük"],
+          ["ve"],
+          ["daha yoksul", "yoksul"]
+        ],
+        "units": ["onarıldı (edilgen)"]
+      },
+      {
+        "text": "Bunun sonucunda çoğu zamanla harabeye döndü.",
+        "words": [
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)", "sonuç"],
+          ["çoğu"],
+          ["-in, -den"],
+          ["onlar (su kemerleri)"],
+          ["zamanla, yavaş yavaş", "yavaş yavaş, zamanla"],
+          ["(fell into ruin: harabeye döndü)", "düşmek"],
+          ["(fell into ruin: harabeye döndü)"],
+          ["(fell into ruin: harabeye döndü)", "yıkıntı, harabe"]
+        ],
+        "units": ["bunun sonucunda", "harabeye dönmek, yıkılıp gitmek"]
+      },
+      {
+        "text": "Orta Çağ'ın sonuna gelindiğinde yalnızca Aqua Virgo hâlâ güvenilir biçimde su sağlıyordu.",
+        "words": [
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(by the end of: sonuna gelindiğinde)", "son"],
+          ["(by the end of: sonuna gelindiğinde)"],
+          ["(belirli tanımlık)"],
+          ["(Middle Ages: Orta Çağ)", "orta"],
+          ["(Middle Ages: Orta Çağ)", "çağ"],
+          ["yalnızca", "yalnızca"],
+          ["(belirli tanımlık)"],
+          ["Aqua Virgo (bir su kemerinin adı)"],
+          ["Aqua Virgo (bir su kemerinin adı)"],
+          ["hâlâ", "hâlâ"],
+          ["sağlıyordu", "sağlamak"],
+          ["bir"],
+          ["güvenilir", "güvenilir"],
+          ["su sağlama, su kaynağı", "sağlanan miktar, kaynak"]
+        ],
+        "units": ["-in sonuna gelindiğinde", "Orta Çağ"]
+      },
+      {
+        "text": "Birçok kez onarıldı ve bugün Roma'nın en ünlü turistik yerlerinden biri olan Trevi Çeşmesi'ne su veriyor.",
+        "words": [
+          ["o (Aqua Virgo)"],
+          ["(has been repaired: onarıldı)"],
+          ["(has been repaired: onarıldı)"],
+          ["(has been repaired: onarıldı)", "onarmak"],
+          ["birçok"],
+          ["kez, defa", "kez, defa"],
+          ["ve"],
+          ["bugün", "bugün"],
+          ["o (Aqua Virgo)"],
+          ["su veriyor, besliyor", "beslemek"],
+          ["(belirli tanımlık)"],
+          ["Trevi (Roma'da ünlü çeşme)"],
+          ["çeşme", "çeşme"],
+          ["biri"],
+          ["-den, -in"],
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["ünlü", "ünlü"],
+          ["görülecek yerler", "görülecek yer"],
+          ["-deki"],
+          ["Roma"]
+        ],
+        "units": ["onarıldı (geçmişten bugüne, edilgen)"]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "Fabrika en parlak döneminde iki bin kişiye iş veriyordu.",
+      "Eski imparatorluk en parlak döneminde çok zengin ve güçlüydü."
+    ],
+    ["Müzede antik Yunanistan'dan kalma paralar var.", "Üç bin yıllık antik bir mezar buldular."],
+    [
+      "Ekmeğimizi büyük süpermarketten değil, mahalledeki yerel fırıncıdan alırız.",
+      "Yerel halk bu ormandaki her patikayı bilir."
+    ],
+    ["Köylüler kuyudan kovayla su çekerdi.", "Bahçede derin bir kuyu kazdılar ve su buldular."],
+    ["İki çiftlik okula taze süt sağlıyor.", "Yeni binanın bütün boyasını şirket sağlayacak."],
+    [
+      "Fabrikalar nehri kimyasallarla kirletmemeli.",
+      "Eski arabalar havayı yenilerinden daha çok kirletir."
+    ],
+    [
+      "Yol kapalıydı; bu nedenle başka bir yoldan gitmek zorunda kaldık.",
+      "Hastaydı ve bu nedenle işe gelemedi."
+    ],
+    [
+      "Yürüyüşçüler dağdaki bir pınardan soğuk su içti.",
+      "Bu şişelenmiş su doğal bir su kaynağından geliyor."
+    ],
+    [
+      "Eski su kemeri bir zamanlar vadinin üzerinden su taşırdı.",
+      "Turistler su kemerinin yüksek taş kemerlerinin fotoğrafını çeker."
+    ],
+    [
+      "Çiftçi tarlalarına su getirmek için bir kanal kazdı.",
+      "Fırtınadan sonra yapraklar kanalı tıkadı ve su durdu."
+    ],
+    ["Pikniğin başarısı havaya bağlı olacak.", "Köy turizme dayanıyor, çünkü başka iş yok."],
+    [
+      "Kalp, kanı vücudun her yerine pompalar.",
+      "Bodrumdaki suyu dışarı pompalamak için bir makine kullandılar."
+    ],
+    [
+      "Bir kanepeyi eve otobüsle taşımak elverişli değildir.",
+      "İşe bisikletle gitmek ancak ofis yakınsa elverişlidir."
+    ],
+    [
+      "Bir fincan masadan düştüğünde onu yerçekimi aşağı çeker.",
+      "Ayda yerçekimi daha zayıftır, bu yüzden insanlar daha yükseğe zıplayabilir."
+    ],
+    ["Yüzmeyi yalnızca kitaplardan öğrenemezsin.", "Tek başına para insanları mutlu etmez."],
+    [
+      "Bahçeler, otelin arkasındaki göle doğru aşağı eğimlidir.",
+      "Yol, kiliseden plaja doğru hafifçe aşağı iner."
+    ],
+    [
+      "İkinci çanta biraz daha ağır, ama yalnızca birkaç gram.",
+      "İçeri biraz hava girsin diye pencereyi hafifçe açtı."
+    ],
+    [
+      "Çocuklar karlı yokuştan çantalarının üzerinde kaydı.",
+      "Top yuvarlanıp gitti, çünkü sokağın eğimi var."
+    ],
+    [
+      "Tepe o kadar dikti ki bisikletlerimizi itmek zorunda kaldık.",
+      "Merdivende dikkatli ol, çünkü çok dik."
+    ],
+    [
+      "Fırtına çatıya zarar verdi, şimdi içeri yağmur giriyor.",
+      "Fazla güneş cildine zarar verebilir."
+    ],
+    [
+      "Yeni başlayanlar kayak yapmayı hafif eğimli bir tepede öğrendi.",
+      "Yolun eğimi hafif, bu yüzden küçük çocuklar bile çıkabilir."
+    ],
+    [
+      "Hava o kadar karanlıktı ki yolu neredeyse hiç göremiyorduk.",
+      "O kadar yorgundu ki yemekte neredeyse hiç konuşmadı."
+    ],
+    [
+      "Bazı hayvanlar, örneğin baykuşlar, gece avlanır.",
+      "Biraz egzersiz yapabilirsin; örneğin işe yürüyebilirsin."
+    ],
+    ["Film çok uzundu; üç saatten fazla sürdü.", "Bir saatten fazla bekledik, sonra eve gittik."],
+    [
+      "Kıyıya yakın yerde arazi neredeyse deniz seviyesine kadar alçalır.",
+      "Geceleri sıcaklık sıfırın altına düşer."
+    ],
+    ["Eski cam vazoyu büyük bir özenle taşıdı.", "Doktor yarayı büyük bir özenle temizledi."],
+    [
+      "Ablam mühendis ve köprü tasarlıyor.",
+      "Fabrikadaki makineleri kontrol etmek için bir mühendis geldi."
+    ],
+    ["Perdeleri almadan önce pencereyi ölç.", "Hemşire bebeği ölçtü ve boyunu yazdı."],
+    [
+      "Bilim insanı deneyden sonra aletlerini temizledi.",
+      "Termometre, sıcaklığı ölçmeye yarayan bir alettir."
+    ],
+    [
+      "Genç görünüyor, ama aslında altmışın üzerinde.",
+      "Sınavın zor olduğunu sanıyordum, ama aslında kolaydı."
+    ],
+    [
+      "Eski şehre taş bir kemerin altından girdik.",
+      "Köprü, nehrin üzerinde beş yüksek kemer üstünde duruyor."
+    ],
+    [
+      "O eve gelmeden önce hediyeyi yatağın altına sakladı.",
+      "Anahtar, kapının yanındaki bir taşın altına gizlenmişti."
+    ],
+    [
+      "Saymadım, ama kabaca elli misafir vardı.",
+      "Yolculuk trafiğe göre yaklaşık iki saat sürüyor."
+    ],
+    ["Bir balık gölün yüzeyinin üstüne sıçradı.", "Masanın yüzeyi tozla kaplıydı."],
+    ["Bu krem cildini güneşten korur.", "Yüksek duvarlar kasabayı saldırılardan koruyordu."],
+    ["Uçuş kötü hava nedeniyle iptal edildi.", "Kötü havada çocuklar içeride oynar."],
+    [
+      "Arabayı dükkânların altındaki yer altı otoparkına bıraktılar.",
+      "Tavşanlar kendi kazdıkları yer altı yuvalarında yaşar."
+    ],
+    [
+      "Kral, düşmanlarını dışarıda tutmak için bir kale yaptırdı.",
+      "Okulda arkadaştılar, ama sonra düşman oldular."
+    ],
+    [
+      "Devrilmiş bir ağaç yolu kapatıyordu, bu yüzden otobüs geri dönmek zorunda kaldı.",
+      "Yurt dışında okumak istersen sana engel olmam."
+    ],
+    [
+      "Yolda büyük bir çukur vardı, biz de etrafından dolaştık.",
+      "Gölü geçemezsin; etrafından dolaşman gerekir."
+    ],
+    [
+      "Tren karanlık bir ormanın içinden geçip denizin yakınında çıktı.",
+      "Birkaç küçük köyün içinden geçtik ama durmadık."
+    ],
+    [
+      "Misafirler çoğunlukla öğrenciydi, yalnızca birkaç öğretmen vardı.",
+      "Yemek başlıca pirinç ve sebzeden yapılır."
+    ],
+    [
+      "Karanlık çökmeden köye ulaşmayı umuyoruz.",
+      "On saat yürüdükten sonra sonunda zirveye ulaştılar."
+    ],
+    ["Nehir üç ülkeden geçerek denize akar.", "Film sırasında yüzünden yaşlar aktı."],
+    [
+      "Çatıdan gelen yağmur suyu bahçedeki bir su deposunda tutulur.",
+      "Sıcak su deposu boş, bu yüzden kimse duş alamaz."
+    ],
+    [
+      "Bahçede çalıştıktan sonra çizmeleri kir içindeydi.",
+      "Patateslerin kirini musluğun altında yıkadı."
+    ],
+    [
+      "Tekne bir kayaya çarptı ve on dakikada battı.",
+      "Tahta suyun üstünde kalır, ama taşlar dibe çöker."
+    ],
+    ["Yüzüğüm havuzun dibinde duruyor.", "Fincanın dibinde biraz şeker kalmıştı."],
+    ["Kutu tahtadan yapılmış, bu yüzden yanabilir.", "Yumuşak yünden yapılmış bir atkı takıyordu."],
+    [
+      "Gönüllüler ailelere yiyecek ve battaniye dağıttı.",
+      "Öğretmen sınav kâğıtlarını dağıttı ve başlamamızı söyledi."
+    ],
+    [
+      "Mutfak lavabosunun altındaki bir boru patladı ve yeri su kapladı.",
+      "Gaz eve uzun bir boruyla geliyor."
+    ],
+    [
+      "Kurşun çok ağır, gri bir metaldir.",
+      "Eski boyalar bazen çocuklar için tehlikeli olan kurşun içerir."
+    ],
+    [
+      "Sigara içmek sağlığa zararlıdır.",
+      "Bazı böcekler çiftçilerin bitkilerini yediği için zararlıdır."
+    ],
+    [
+      "Annemle babam için eğitimimiz her zaman önce gelirdi.",
+      "Bu şirkette işçilerin güvenliği önce gelir."
+    ],
+    [
+      "Kasabada hâlâ insanların yıkanıp dinlendiği bir halk hamamı var.",
+      "Az sayıda evde banyo vardı, bu yüzden aileler halk hamamlarına giderdi."
+    ],
+    [
+      "Herkese yardım ederdi, kendi ihtiyaçları ise en son gelirdi.",
+      "Para azken yeni giysiler hep en son gelirdi."
+    ],
+    [
+      "Kale bahçesi halka açık, yani orada herkes yürüyebilir.",
+      "Okul ve hastane gibi kamuya ait binalarda sigara içmek yasaktır."
+    ],
+    [
+      "Kuşlar meydanın ortasındaki çeşmeden su içiyordu.",
+      "Şişelerimizi köydeki taş bir çeşmeden doldurduk."
+    ],
+    [
+      "Burası yalnızca otel misafirlerine ait özel bir plaj.",
+      "Aile kendi özel uçağıyla seyahat etti."
+    ],
+    [
+      "Kütüphane, kullanıcılarından kitapları zamanında getirmelerini istiyor.",
+      "Yeni telefon şimdiden bir milyon kullanıcı buldu."
+    ],
+    ["Yağmurlu günlerde evde kalıp oyun oynarız.", "Çocuklar plajda taşlarla bir oyun oynadı."],
+    ["Düğünden sonra çok yemek arttı.", "Boya artarsa onu kapı için kullanabiliriz."],
+    ["Sıcak su bu borulardan her odaya akar.", "Evimizin arkasından küçük bir nehir akardı."],
+    [
+      "Evlerden gelen kirli su, sokağın altındaki kanalizasyona gider.",
+      "Sıçanlar şehrin altındaki karanlık kanalizasyonlarda yaşar."
+    ],
+    [
+      "Lavaboya yağ dökme, çünkü gideri tıkayabilir.",
+      "Şiddetli yağmurdan sonra sokağımızdaki su kanalları doluydu."
+    ],
+    [
+      "Fabrika atıklarını denize atmamalı.",
+      "Patates kabuğu gibi mutfak atıkları bahçede kullanılabilir."
+    ],
+    [
+      "Dikkatli kullandığın sürece arabamı ödünç alabilirsin.",
+      "Bitkiler yeterince su aldıkları sürece yaşar."
+    ],
+    [
+      "Bisikletinin bakımını iyi yaparsan yıllarca dayanır.",
+      "Böyle eski bir evin bakımını yapmak çok paraya mal olur."
+    ],
+    [
+      "Çamaşır makinesi bozuktu, ben de gömleklerimi elde yıkadım.",
+      "Bu halılar makineyle değil, elle yapılır."
+    ],
+    [
+      "Tuz, insanların binlerce yıldır kullandığı bir mineraldir.",
+      "Süt, kemikleri güçlendiren mineraller içerir."
+    ],
+    [
+      "Düşen su, kayaların arasında küçük bir havuz oluşturdu.",
+      "Öğrenciler öğretmenin etrafında bir çember oluşturdu."
+    ],
+    [
+      "Bu sabah arabaları ince bir kar tabakası kaplıyordu.",
+      "Pastanın ortasında bir çikolata tabakası var."
+    ],
+    [
+      "Kapıyı yeniden boyamadan önce eski boyayı çıkar.",
+      "Bu sabun beyaz gömlekteki kahve lekelerini çıkarabilir."
+    ],
+    ["On sekiz yaşında orduya katılıp asker oldu.", "General, ordusunu dağların ötesine götürdü."],
+    ["Askerler kaleye gece saldırdı.", "Yavrularına yaklaşırsan aslan saldırır."],
+    [
+      "Tamirci arabamı iki saatte onardı.",
+      "Bu kırık sandalyeyi onarabilir misin, yoksa yenisini mi alayım?"
+    ],
+    [
+      "Hiç çalışmadı. Bunun sonucunda sınavda kaldı.",
+      "Köprü kapalıydı ve bunun sonucunda birçok kişi geç geldi."
+    ],
+    [
+      "Kalede kimse yaşamıyordu ve yavaş yavaş harabeye döndü.",
+      "Onarım yapılmazsa eski kilise harabeye dönecek."
+    ],
+    [
+      "Gökyüzü yavaş yavaş karardı ve yıldızlar çıktı.",
+      "İngilizcesi sonraki iki yıl içinde yavaş yavaş ilerledi."
+    ],
+    [
+      "Haftanın sonuna gelindiğinde bütün biletler satılmıştı.",
+      "Uzun yolculuğun sonuna gelindiğinde çok yorulmuştu."
+    ],
+    [
+      "Orta Çağ'da birçok şövalye kalelerde yaşardı.",
+      "Orta Çağ'da kitaplar nadirdi, çünkü elle yazılırdı."
+    ],
+    ["Otel her sabah temiz havlu sağlar.", "Ağaçlar sıcak yaz günlerinde gölge sağlar."],
+    [
+      "Eski otobüs güvenilir değil; her hafta bozuluyor.",
+      "Yardımı Ela'dan iste, çünkü o dürüst ve güvenilirdir."
+    ],
+    [
+      "Hastanenin kendi elektrik kaynağı var.",
+      "Köyün kış için yalnızca az miktarda yiyeceği vardı."
+    ],
+    ["İki küçük nehir bu gölü tatlı suyla besler.", "Eriyen kar ilkbaharda nehri besler."],
+    [
+      "Şehirdeki ilk günümüzde görülecek bütün ünlü yerleri gezdik.",
+      "Rehber turistlere eski şehrin görülecek yerlerini gösterdi."
+    ]
+  ]
+}

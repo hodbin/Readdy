@@ -28,6 +28,7 @@ import theFlowerThatNeverRuinedHolland from './the-flower-that-never-ruined-holl
 import theShipThatKeptItsCrew from './the-ship-that-kept-its-crew.json';
 import theManTheTextbooksMade from './the-man-the-textbooks-made.json';
 import theMachineFromTheSeaFloor from './the-machine-from-the-sea-floor.json';
+import waterForAMillionPeople from './water-for-a-million-people.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -58,4 +59,5 @@ export const TEXT_FILES: unknown[] = [
   theShipThatKeptItsCrew,
   theManTheTextbooksMade,
   theMachineFromTheSeaFloor,
+  waterForAMillionPeople,
 ];

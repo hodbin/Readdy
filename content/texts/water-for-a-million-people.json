@@ -1,0 +1,2233 @@
+{
+  "id": "water-for-a-million-people",
+  "title": "Water for a Million People",
+  "level": "B1",
+  "status": "draft",
+  "genre": "real",
+  "topic": "history",
+  "sources": [
+    {
+      "title": "Roman aqueduct",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roman_aqueduct"
+    },
+    {
+      "title": "Aqua Virgo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aqua_Virgo"
+    },
+    {
+      "title": "Watering Ancient Rome",
+      "publisher": "PBS NOVA",
+      "url": "https://www.pbs.org/wgbh/nova/article/roman-aqueducts/"
+    },
+    {
+      "title": "Roman Aqueducts",
+      "publisher": "National Geographic Society",
+      "url": "https://education.nationalgeographic.org/resource/roman-aqueducts/"
+    },
+    {
+      "title": "The Water System of Ancient Rome",
+      "publisher": "Engineering Rome",
+      "url": "https://engineeringrome.org/the-water-system-of-ancient-rome/"
+    },
+    {
+      "title": "The Aqueducts of Ancient Rome: A deeper look at the Aqua Claudia/Anio Novus and Aqua Virgo",
+      "publisher": "Engineering Rome",
+      "url": "https://engineeringrome.org/the-aqueducts-of-ancient-rome-a-deeper-look-at-the-aqua-claudia-anio-novus-and-aqua-virgo-2/"
+    },
+    {
+      "title": "Trevi Fountain",
+      "publisher": "Turismo Roma",
+      "url": "https://www.turismoroma.it/en/places/trevi-fountain"
+    }
+  ],
+  "paragraphs": [
+    [
+      "At its height, ancient Rome was a city of about a million people.",
+      "The river and the local wells could not safely supply so many, because water in a crowded city is easily polluted.",
+      "The Romans therefore brought clean water from springs in the hills, often many kilometres away.",
+      "It travelled through aqueducts, which were long channels built to carry water.",
+      "The first was built in 312 BC, and about five hundred years later there were eleven."
+    ],
+    [
+      "Pumping so much water was not practical, so the aqueducts depended on gravity alone.",
+      "This meant that the whole channel had to slope down slightly towards the city.",
+      "If the slope was too steep, the fast water damaged the channel, whereas if it was too gentle, the water hardly moved.",
+      "The Aqua Virgo, for instance, was more than twenty kilometres long, but it dropped only about four metres.",
+      "Engineers therefore had to measure the land with great care, although their instruments were simple."
+    ],
+    [
+      "Aqueducts are usually remembered for their high arches, but in fact they were mostly hidden under the ground.",
+      "Of the roughly 800 kilometres of channels that supplied Rome, only about 50 were above the surface.",
+      "An underground channel was better protected from enemies and bad weather.",
+      "Where a hill stood in the way, the channel went round it or passed through it in a tunnel.",
+      "Arches were needed mainly where the land dropped, because they kept the water high enough to reach the city."
+    ],
+    [
+      "In the city, the water first flowed into large tanks, where sand and dirt sank to the bottom.",
+      "It was then distributed through pipes, which were mostly made of lead, a soft metal now known to be harmful.",
+      "Public fountains came first and public baths second, while private users, who usually had to pay, came last.",
+      "Most people had to carry their water home from the nearest fountain.",
+      "The baths were not only for washing; people met there to talk and play games.",
+      "The water that was left over ran into the sewers, the drains under the city, and carried waste into the river."
+    ],
+    [
+      "Such a system could work only as long as it was maintained.",
+      "Minerals in the water slowly formed a hard layer inside the channels, and this had to be removed by hand.",
+      "In 537 an army that was attacking Rome cut the aqueducts.",
+      "Some were later repaired, but the city was much smaller and poorer.",
+      "As a result, most of them gradually fell into ruin.",
+      "By the end of the Middle Ages, only the Aqua Virgo still provided a reliable supply.",
+      "It has been repaired many times, and today it feeds the Trevi Fountain, one of the most famous sights in Rome."
+    ]
+  ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did Rome need water from outside the city?",
+      "options": [
+        "The river was too far from most houses",
+        "The Romans preferred the taste of cold water",
+        "The hills around the city were often flooded",
+        "The water in the city was not safe enough for so many people"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "All eleven aqueducts were built in 312 BC.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What could happen if the slope of a channel was too steep?",
+      "options": [
+        "The water stopped moving",
+        "The channel was damaged",
+        "The water became dirty",
+        "The city received too much water"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The start of the Aqua Virgo was only a few metres higher than its end.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What is the main point of the third paragraph?",
+      "options": [
+        "The parts of an aqueduct that people know best were only a small part of it",
+        "Arches were cheaper to build than tunnels",
+        "Most aqueducts were destroyed by enemies and bad weather",
+        "Roman engineers tried not to use tunnels"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "reference",
+      "sentence": "Arches were needed mainly where the land dropped, because they kept the water high enough to reach the city.",
+      "word": "they",
+      "options": ["the hills", "the arches", "the people of the city"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "Private users received their water before the public baths did.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What can be concluded about the homes of most people in Rome?",
+      "options": [
+        "They had their own small baths",
+        "They were built next to the river",
+        "They did not have their own water supply",
+        "They were kept clean by the state"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "Minerals in the water slowly formed a hard layer inside the channels, and this had to be removed by hand.",
+      "word": "this",
+      "options": ["the hard layer", "the water", "the channel"],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "One of the ancient aqueducts still brings water to Rome today.",
+      "answer": true
+    }
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["Water", "noun", "water"],
+        ["for", "function"],
+        ["a", "function"],
+        ["Million", "number"],
+        ["People", "noun", "people"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["At", "function"],
+            ["its", "function"],
+            ["height", "noun", "height"],
+            ["ancient", "adjective", "ancient"],
+            ["Rome", "name"],
+            ["was", "function"],
+            ["a", "function"],
+            ["city", "noun", "city"],
+            ["of", "function"],
+            ["about", "adverb", "about"],
+            ["a", "function"],
+            ["million", "number"],
+            ["people", "noun", "people"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "idiom",
+              "base": "at its height"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["river", "noun", "river"],
+            ["and", "function"],
+            ["the", "function"],
+            ["local", "adjective", "local"],
+            ["wells", "noun", "well"],
+            ["could", "function"],
+            ["not", "function"],
+            ["safely", "adverb", "safely"],
+            ["supply", "verb", "supply"],
+            ["so", "function"],
+            ["many", "function"],
+            ["because", "function"],
+            ["water", "noun", "water"],
+            ["in", "function"],
+            ["a", "function"],
+            ["crowded", "adjective", "crowded"],
+            ["city", "noun", "city"],
+            ["is", "function"],
+            ["easily", "adverb", "easily"],
+            ["polluted", "verb", "pollute"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 9],
+              "kind": "grammar",
+              "base": "could not + verb"
+            },
+            {
+              "words": [18, 20],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["Romans", "noun", "Roman"],
+            ["therefore", "adverb", "therefore"],
+            ["brought", "verb", "bring"],
+            ["clean", "adjective", "clean"],
+            ["water", "noun", "water"],
+            ["from", "function"],
+            ["springs", "noun", "spring"],
+            ["in", "function"],
+            ["the", "function"],
+            ["hills", "noun", "hill"],
+            ["often", "adverb", "often"],
+            ["many", "function"],
+            ["kilometres", "noun", "kilometre"],
+            ["away", "adverb", "away"]
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["travelled", "verb", "travel"],
+            ["through", "function"],
+            ["aqueducts", "noun", "aqueduct"],
+            ["which", "function"],
+            ["were", "function"],
+            ["long", "adjective", "long"],
+            ["channels", "noun", "channel"],
+            ["built", "verb", "build"],
+            ["to", "function"],
+            ["carry", "verb", "carry"],
+            ["water", "noun", "water"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["first", "function"],
+            ["was", "function"],
+            ["built", "verb", "build"],
+            ["in", "function"],
+            ["312", "number"],
+            ["BC", "adverb", "BC"],
+            ["and", "function"],
+            ["about", "adverb", "about"],
+            ["five", "number"],
+            ["hundred", "number"],
+            ["years", "noun", "year"],
+            ["later", "adverb", "later"],
+            ["there", "function"],
+            ["were", "function"],
+            ["eleven", "number"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [13, 14],
+              "kind": "grammar",
+              "base": "there is + noun"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Pumping", "verb", "pump"],
+            ["so", "function"],
+            ["much", "function"],
+            ["water", "noun", "water"],
+            ["was", "function"],
+            ["not", "function"],
+            ["practical", "adjective", "practical"],
+            ["so", "function"],
+            ["the", "function"],
+            ["aqueducts", "noun", "aqueduct"],
+            ["depended", "verb", "depend"],
+            ["on", "function"],
+            ["gravity", "noun", "gravity"],
+            ["alone", "adverb", "alone"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["meant", "verb", "mean"],
+            ["that", "function"],
+            ["the", "function"],
+            ["whole", "adjective", "whole"],
+            ["channel", "noun", "channel"],
+            ["had", "function"],
+            ["to", "function"],
+            ["slope", "verb", "slope"],
+            ["down", "function"],
+            ["slightly", "adverb", "slightly"],
+            ["towards", "function"],
+            ["the", "function"],
+            ["city", "noun", "city"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "slope down"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "grammar",
+              "base": "had to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["the", "function"],
+            ["slope", "noun", "slope"],
+            ["was", "function"],
+            ["too", "adverb", "too"],
+            ["steep", "adjective", "steep"],
+            ["the", "function"],
+            ["fast", "adjective", "fast"],
+            ["water", "noun", "water"],
+            ["damaged", "verb", "damage"],
+            ["the", "function"],
+            ["channel", "noun", "channel"],
+            ["whereas", "function"],
+            ["if", "function"],
+            ["it", "function"],
+            ["was", "function"],
+            ["too", "adverb", "too"],
+            ["gentle", "adjective", "gentle"],
+            ["the", "function"],
+            ["water", "noun", "water"],
+            ["hardly", "adverb", "hardly"],
+            ["moved", "verb", "move"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["Aqua", "name"],
+            ["Virgo", "name"],
+            ["for", "function"],
+            ["instance", "noun", "instance"],
+            ["was", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["twenty", "number"],
+            ["kilometres", "noun", "kilometre"],
+            ["long", "adjective", "long"],
+            ["but", "function"],
+            ["it", "function"],
+            ["dropped", "verb", "drop"],
+            ["only", "adverb", "only"],
+            ["about", "adverb", "about"],
+            ["four", "number"],
+            ["metres", "noun", "metre"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "fixed-phrase",
+              "base": "for instance"
+            },
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Engineers", "noun", "engineer"],
+            ["therefore", "adverb", "therefore"],
+            ["had", "function"],
+            ["to", "function"],
+            ["measure", "verb", "measure"],
+            ["the", "function"],
+            ["land", "noun", "land"],
+            ["with", "function"],
+            ["great", "adjective", "great"],
+            ["care", "noun", "care"],
+            ["although", "function"],
+            ["their", "function"],
+            ["instruments", "noun", "instrument"],
+            ["were", "function"],
+            ["simple", "adjective", "simple"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "grammar",
+              "base": "had to + verb"
+            },
+            {
+              "words": [7, 8, 9],
+              "kind": "collocation",
+              "base": "with great care"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Aqueducts", "noun", "aqueduct"],
+            ["are", "function"],
+            ["usually", "adverb", "usually"],
+            ["remembered", "verb", "remember"],
+            ["for", "function"],
+            ["their", "function"],
+            ["high", "adjective", "high"],
+            ["arches", "noun", "arch"],
+            ["but", "function"],
+            ["in", "function"],
+            ["fact", "noun", "fact"],
+            ["they", "function"],
+            ["were", "function"],
+            ["mostly", "adverb", "mostly"],
+            ["hidden", "verb", "hide"],
+            ["under", "function"],
+            ["the", "function"],
+            ["ground", "noun", "ground"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "in fact"
+            },
+            {
+              "words": [12, 14],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Of", "function"],
+            ["the", "function"],
+            ["roughly", "adverb", "roughly"],
+            ["800", "number"],
+            ["kilometres", "noun", "kilometre"],
+            ["of", "function"],
+            ["channels", "noun", "channel"],
+            ["that", "function"],
+            ["supplied", "verb", "supply"],
+            ["Rome", "name"],
+            ["only", "adverb", "only"],
+            ["about", "adverb", "about"],
+            ["50", "number"],
+            ["were", "function"],
+            ["above", "function"],
+            ["the", "function"],
+            ["surface", "noun", "surface"]
+          ]
+        },
+        {
+          "words": [
+            ["An", "function"],
+            ["underground", "adjective", "underground"],
+            ["channel", "noun", "channel"],
+            ["was", "function"],
+            ["better", "adverb", "well"],
+            ["protected", "verb", "protect"],
+            ["from", "function"],
+            ["enemies", "noun", "enemy"],
+            ["and", "function"],
+            ["bad", "adjective", "bad"],
+            ["weather", "noun", "weather"]
+          ],
+          "units": [
+            {
+              "words": [3, 5],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [5, 6],
+              "kind": "phrasal-verb",
+              "base": "protect from"
+            },
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "bad weather"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Where", "function"],
+            ["a", "function"],
+            ["hill", "noun", "hill"],
+            ["stood", "verb", "stand"],
+            ["in", "function"],
+            ["the", "function"],
+            ["way", "noun", "way"],
+            ["the", "function"],
+            ["channel", "noun", "channel"],
+            ["went", "verb", "go"],
+            ["round", "function"],
+            ["it", "function"],
+            ["or", "function"],
+            ["passed", "verb", "pass"],
+            ["through", "function"],
+            ["it", "function"],
+            ["in", "function"],
+            ["a", "function"],
+            ["tunnel", "noun", "tunnel"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5, 6],
+              "kind": "idiom",
+              "base": "stand in the way"
+            },
+            {
+              "words": [9, 10],
+              "kind": "phrasal-verb",
+              "base": "go round"
+            },
+            {
+              "words": [13, 14],
+              "kind": "phrasal-verb",
+              "base": "pass through"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Arches", "noun", "arch"],
+            ["were", "function"],
+            ["needed", "verb", "need"],
+            ["mainly", "adverb", "mainly"],
+            ["where", "function"],
+            ["the", "function"],
+            ["land", "noun", "land"],
+            ["dropped", "verb", "drop"],
+            ["because", "function"],
+            ["they", "function"],
+            ["kept", "verb", "keep"],
+            ["the", "function"],
+            ["water", "noun", "water"],
+            ["high", "adjective", "high"],
+            ["enough", "adverb", "enough"],
+            ["to", "function"],
+            ["reach", "verb", "reach"],
+            ["the", "function"],
+            ["city", "noun", "city"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [13, 14, 15, 16],
+              "kind": "grammar",
+              "base": "adjective + enough to + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["the", "function"],
+            ["city", "noun", "city"],
+            ["the", "function"],
+            ["water", "noun", "water"],
+            ["first", "adverb", "first"],
+            ["flowed", "verb", "flow"],
+            ["into", "function"],
+            ["large", "adjective", "large"],
+            ["tanks", "noun", "tank"],
+            ["where", "function"],
+            ["sand", "noun", "sand"],
+            ["and", "function"],
+            ["dirt", "noun", "dirt"],
+            ["sank", "verb", "sink"],
+            ["to", "function"],
+            ["the", "function"],
+            ["bottom", "noun", "bottom"]
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["was", "function"],
+            ["then", "adverb", "then"],
+            ["distributed", "verb", "distribute"],
+            ["through", "function"],
+            ["pipes", "noun", "pipe"],
+            ["which", "function"],
+            ["were", "function"],
+            ["mostly", "adverb", "mostly"],
+            ["made", "verb", "make"],
+            ["of", "function"],
+            ["lead", "noun", "lead"],
+            ["a", "function"],
+            ["soft", "adjective", "soft"],
+            ["metal", "noun", "metal"],
+            ["now", "adverb", "now"],
+            ["known", "verb", "know"],
+            ["to", "function"],
+            ["be", "function"],
+            ["harmful", "adjective", "harmful"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "made of"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "grammar",
+              "base": "known to be + adjective"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Public", "adjective", "public"],
+            ["fountains", "noun", "fountain"],
+            ["came", "verb", "come"],
+            ["first", "adverb", "first"],
+            ["and", "function"],
+            ["public", "adjective", "public"],
+            ["baths", "noun", "bath"],
+            ["second", "adverb", "second"],
+            ["while", "function"],
+            ["private", "adjective", "private"],
+            ["users", "noun", "user"],
+            ["who", "function"],
+            ["usually", "adverb", "usually"],
+            ["had", "function"],
+            ["to", "function"],
+            ["pay", "verb", "pay"],
+            ["came", "verb", "come"],
+            ["last", "adverb", "last"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "idiom",
+              "base": "come first"
+            },
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "public bath"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "had to + verb"
+            },
+            {
+              "words": [16, 17],
+              "kind": "idiom",
+              "base": "come last"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Most", "function"],
+            ["people", "noun", "people"],
+            ["had", "function"],
+            ["to", "function"],
+            ["carry", "verb", "carry"],
+            ["their", "function"],
+            ["water", "noun", "water"],
+            ["home", "adverb", "home"],
+            ["from", "function"],
+            ["the", "function"],
+            ["nearest", "adjective", "near"],
+            ["fountain", "noun", "fountain"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "grammar",
+              "base": "had to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["baths", "noun", "bath"],
+            ["were", "function"],
+            ["not", "function"],
+            ["only", "adverb", "only"],
+            ["for", "function"],
+            ["washing", "noun", "washing"],
+            ["people", "noun", "people"],
+            ["met", "verb", "meet"],
+            ["there", "adverb", "there"],
+            ["to", "function"],
+            ["talk", "verb", "talk"],
+            ["and", "function"],
+            ["play", "verb", "play"],
+            ["games", "noun", "game"]
+          ],
+          "units": [
+            {
+              "words": [13, 14],
+              "kind": "collocation",
+              "base": "play a game"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["water", "noun", "water"],
+            ["that", "function"],
+            ["was", "function"],
+            ["left", "verb", "leave"],
+            ["over", "function"],
+            ["ran", "verb", "run"],
+            ["into", "function"],
+            ["the", "function"],
+            ["sewers", "noun", "sewer"],
+            ["the", "function"],
+            ["drains", "noun", "drain"],
+            ["under", "function"],
+            ["the", "function"],
+            ["city", "noun", "city"],
+            ["and", "function"],
+            ["carried", "verb", "carry"],
+            ["waste", "noun", "waste"],
+            ["into", "function"],
+            ["the", "function"],
+            ["river", "noun", "river"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "phrasal-verb",
+              "base": "be left over"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Such", "function"],
+            ["a", "function"],
+            ["system", "noun", "system"],
+            ["could", "function"],
+            ["work", "verb", "work"],
+            ["only", "adverb", "only"],
+            ["as", "function"],
+            ["long", "function"],
+            ["as", "function"],
+            ["it", "function"],
+            ["was", "function"],
+            ["maintained", "verb", "maintain"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "fixed-phrase",
+              "base": "as long as"
+            },
+            {
+              "words": [10, 11],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Minerals", "noun", "mineral"],
+            ["in", "function"],
+            ["the", "function"],
+            ["water", "noun", "water"],
+            ["slowly", "adverb", "slowly"],
+            ["formed", "verb", "form"],
+            ["a", "function"],
+            ["hard", "adjective", "hard"],
+            ["layer", "noun", "layer"],
+            ["inside", "function"],
+            ["the", "function"],
+            ["channels", "noun", "channel"],
+            ["and", "function"],
+            ["this", "function"],
+            ["had", "function"],
+            ["to", "function"],
+            ["be", "function"],
+            ["removed", "verb", "remove"],
+            ["by", "function"],
+            ["hand", "noun", "hand"]
+          ],
+          "units": [
+            {
+              "words": [14, 15, 16, 17],
+              "kind": "grammar",
+              "base": "had to be + past participle"
+            },
+            {
+              "words": [18, 19],
+              "kind": "fixed-phrase",
+              "base": "by hand"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["537", "number"],
+            ["an", "function"],
+            ["army", "noun", "army"],
+            ["that", "function"],
+            ["was", "function"],
+            ["attacking", "verb", "attack"],
+            ["Rome", "name"],
+            ["cut", "verb", "cut"],
+            ["the", "function"],
+            ["aqueducts", "noun", "aqueduct"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "was + -ing"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Some", "function"],
+            ["were", "function"],
+            ["later", "adverb", "later"],
+            ["repaired", "verb", "repair"],
+            ["but", "function"],
+            ["the", "function"],
+            ["city", "noun", "city"],
+            ["was", "function"],
+            ["much", "adverb", "much"],
+            ["smaller", "adjective", "small"],
+            ["and", "function"],
+            ["poorer", "adjective", "poor"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["As", "function"],
+            ["a", "function"],
+            ["result", "noun", "result"],
+            ["most", "function"],
+            ["of", "function"],
+            ["them", "function"],
+            ["gradually", "adverb", "gradually"],
+            ["fell", "verb", "fall"],
+            ["into", "function"],
+            ["ruin", "noun", "ruin"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "as a result"
+            },
+            {
+              "words": [7, 8, 9],
+              "kind": "idiom",
+              "base": "fall into ruin"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["By", "function"],
+            ["the", "function"],
+            ["end", "noun", "end"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Middle", "adjective", "middle"],
+            ["Ages", "noun", "age"],
+            ["only", "adverb", "only"],
+            ["the", "function"],
+            ["Aqua", "name"],
+            ["Virgo", "name"],
+            ["still", "adverb", "still"],
+            ["provided", "verb", "provide"],
+            ["a", "function"],
+            ["reliable", "adjective", "reliable"],
+            ["supply", "noun", "supply"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "by the end of"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "fixed-phrase",
+              "base": "the Middle Ages"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["has", "function"],
+            ["been", "function"],
+            ["repaired", "verb", "repair"],
+            ["many", "function"],
+            ["times", "noun", "time"],
+            ["and", "function"],
+            ["today", "adverb", "today"],
+            ["it", "function"],
+            ["feeds", "verb", "feed"],
+            ["the", "function"],
+            ["Trevi", "name"],
+            ["Fountain", "noun", "fountain"],
+            ["one", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["most", "function"],
+            ["famous", "adjective", "famous"],
+            ["sights", "noun", "sight"],
+            ["in", "function"],
+            ["Rome", "name"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "grammar",
+              "base": "have been + past participle"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "At its height, the factory gave work to two thousand people.",
+          "spans": [[0, 13]]
+        },
+        {
+          "text": "The old empire was very rich and powerful at its height.",
+          "spans": [[42, 55]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The museum has coins from ancient Greece.",
+          "spans": [[26, 33]]
+        },
+        {
+          "text": "They found an ancient grave that was three thousand years old.",
+          "spans": [[14, 21]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "We buy our bread from the local baker, not the big supermarket.",
+          "spans": [[26, 31]]
+        },
+        {
+          "text": "The local people know every path in this forest.",
+          "spans": [[4, 9]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The villagers pulled up water from the well in a bucket.",
+          "spans": [[39, 43]]
+        },
+        {
+          "text": "They dug a deep well in the garden and found water.",
+          "spans": [[16, 20]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Two farms supply the school with fresh milk.",
+          "spans": [[10, 16]]
+        },
+        {
+          "text": "The company will supply all the paint for the new building.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "Factories must not pollute the river with chemicals.",
+          "spans": [[19, 26]]
+        },
+        {
+          "text": "Old cars pollute the air more than new ones.",
+          "spans": [[9, 16]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The road was closed; therefore, we had to take another way.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "He was ill and therefore could not come to work.",
+          "spans": [[15, 24]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The walkers drank cold water from a spring in the mountains.",
+          "spans": [[36, 42]]
+        },
+        {
+          "text": "This bottled water comes from a natural spring.",
+          "spans": [[40, 46]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The old aqueduct once carried water across the valley.",
+          "spans": [[8, 16]]
+        },
+        {
+          "text": "Tourists take photos of the high stone arches of the aqueduct.",
+          "spans": [[53, 61]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The farmer dug a channel to bring water to his fields.",
+          "spans": [[17, 24]]
+        },
+        {
+          "text": "After the storm, leaves blocked the channel and the water stopped.",
+          "spans": [[36, 43]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "The success of the picnic will depend on the weather.",
+          "spans": [[31, 40]]
+        },
+        {
+          "text": "The village depends on tourism, because there are no other jobs.",
+          "spans": [[12, 22]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "The heart pumps blood to every part of the body.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "They used a machine to pump the water out of the cellar.",
+          "spans": [[23, 27]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "It is not practical to carry a sofa home on a bus.",
+          "spans": [[10, 19]]
+        },
+        {
+          "text": "Cycling to work is practical only if the office is near.",
+          "spans": [[19, 28]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "When a cup falls from a table, gravity pulls it down.",
+          "spans": [[31, 38]]
+        },
+        {
+          "text": "On the moon, gravity is weaker, so people can jump higher.",
+          "spans": [[13, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "You cannot learn to swim from books alone.",
+          "spans": [[36, 41]]
+        },
+        {
+          "text": "Money alone does not make people happy.",
+          "spans": [[6, 11]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "The gardens slope down to the lake behind the hotel.",
+          "spans": [[12, 22]]
+        },
+        {
+          "text": "The path slopes down gently from the church to the beach.",
+          "spans": [[9, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The second bag is slightly heavier, but only by a few grams.",
+          "spans": [[18, 26]]
+        },
+        {
+          "text": "She opened the window slightly to let in some air.",
+          "spans": [[22, 30]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The children slid down the snowy slope on their bags.",
+          "spans": [[33, 38]]
+        },
+        {
+          "text": "The ball rolled away because the street has a slope.",
+          "spans": [[46, 51]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The hill was so steep that we had to push our bikes.",
+          "spans": [[16, 21]]
+        },
+        {
+          "text": "Be careful on the stairs, because they are very steep.",
+          "spans": [[48, 53]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The storm damaged the roof, and now rain comes in.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "Too much sun can damage your skin.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The beginners learned to ski on a gentle hill.",
+          "spans": [[34, 40]]
+        },
+        {
+          "text": "The path has a gentle slope, so even small children can climb it.",
+          "spans": [[15, 21]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "It was so dark that we could hardly see the road.",
+          "spans": [[29, 35]]
+        },
+        {
+          "text": "He was so tired that he hardly spoke at dinner.",
+          "spans": [[24, 30]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "Some animals, for instance owls, hunt at night.",
+          "spans": [[14, 26]]
+        },
+        {
+          "text": "You could do some exercise; for instance, you could walk to work.",
+          "spans": [[28, 40]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "The film was very long; it lasted more than three hours.",
+          "spans": [[34, 43]]
+        },
+        {
+          "text": "We waited for more than an hour, and then we went home.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Near the coast, the land drops almost to the level of the sea.",
+          "spans": [[25, 30]]
+        },
+        {
+          "text": "At night the temperature drops below zero.",
+          "spans": [[25, 30]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [7, 8, 9],
+      "sentences": [
+        {
+          "text": "She carried the old glass vase with great care.",
+          "spans": [[31, 46]]
+        },
+        {
+          "text": "The doctor cleaned the wound with great care.",
+          "spans": [[29, 44]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "My sister is an engineer and designs bridges.",
+          "spans": [[16, 24]]
+        },
+        {
+          "text": "An engineer came to check the machines in the factory.",
+          "spans": [[3, 11]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Measure the window before you buy the curtains.",
+          "spans": [[0, 7]]
+        },
+        {
+          "text": "The nurse measured the baby and wrote down her height.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The scientist cleaned her instruments after the experiment.",
+          "spans": [[26, 37]]
+        },
+        {
+          "text": "A thermometer is an instrument for measuring temperature.",
+          "spans": [[20, 30]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "He looks young, but in fact he is over sixty.",
+          "spans": [[20, 27]]
+        },
+        {
+          "text": "I thought the test was hard, but in fact it was easy.",
+          "spans": [[33, 40]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "We walked into the old town through a stone arch.",
+          "spans": [[44, 48]]
+        },
+        {
+          "text": "The bridge stands on five high arches over the river.",
+          "spans": [[31, 37]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "She hid the present under the bed before he came home.",
+          "spans": [[4, 7]]
+        },
+        {
+          "text": "The key was hidden under a stone near the door.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "I did not count them, but there were roughly fifty guests.",
+          "spans": [[37, 44]]
+        },
+        {
+          "text": "The journey takes roughly two hours, depending on the traffic.",
+          "spans": [[18, 25]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "A fish jumped above the surface of the lake.",
+          "spans": [[24, 31]]
+        },
+        {
+          "text": "The surface of the table was covered with dust.",
+          "spans": [[4, 11]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "This cream will protect your skin from the sun.",
+          "spans": [
+            [16, 23],
+            [34, 38]
+          ]
+        },
+        {
+          "text": "High walls protected the town from attacks.",
+          "spans": [
+            [11, 20],
+            [30, 34]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The flight was cancelled because of bad weather.",
+          "spans": [[36, 47]]
+        },
+        {
+          "text": "In bad weather the children play inside.",
+          "spans": [[3, 14]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "They left the car in an underground car park below the shops.",
+          "spans": [[24, 35]]
+        },
+        {
+          "text": "Rabbits live in underground homes that they dig themselves.",
+          "spans": [[16, 27]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The king built a castle to keep his enemies out.",
+          "spans": [[36, 43]]
+        },
+        {
+          "text": "They were friends at school, but later they became enemies.",
+          "spans": [[51, 58]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [3, 4, 5, 6],
+      "sentences": [
+        {
+          "text": "A fallen tree stood in the way, so the bus had to turn back.",
+          "spans": [[14, 30]]
+        },
+        {
+          "text": "If you want to study abroad, I will not stand in the way.",
+          "spans": [[40, 56]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "There was a big hole in the road, so we went round it.",
+          "spans": [[40, 50]]
+        },
+        {
+          "text": "You cannot cross the lake; you have to go round it.",
+          "spans": [[39, 47]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "The train passed through a dark forest and came out near the sea.",
+          "spans": [[10, 24]]
+        },
+        {
+          "text": "We passed through several small villages but did not stop.",
+          "spans": [[3, 17]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The guests were mainly students, with only a few teachers.",
+          "spans": [[16, 22]]
+        },
+        {
+          "text": "The dish is made mainly from rice and vegetables.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "We hope to reach the village before dark.",
+          "spans": [[11, 16]]
+        },
+        {
+          "text": "After ten hours of walking, they finally reached the top.",
+          "spans": [[41, 48]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The river flows through three countries to the sea.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "Tears flowed down his face during the film.",
+          "spans": [[6, 12]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Rainwater from the roof is kept in a tank in the garden.",
+          "spans": [[37, 41]]
+        },
+        {
+          "text": "The hot water tank is empty, so nobody can take a shower.",
+          "spans": [[14, 18]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "His boots were covered in dirt after work in the garden.",
+          "spans": [[26, 30]]
+        },
+        {
+          "text": "She washed the dirt off the potatoes under the tap.",
+          "spans": [[15, 19]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The boat hit a rock and sank in ten minutes.",
+          "spans": [[24, 28]]
+        },
+        {
+          "text": "Wood stays on the water, but stones sink.",
+          "spans": [[36, 40]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "My ring is lying at the bottom of the pool.",
+          "spans": [[24, 30]]
+        },
+        {
+          "text": "There was a little sugar left at the bottom of the cup.",
+          "spans": [[37, 43]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The box is made of wood, so it can burn.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "She was wearing a scarf made of soft wool.",
+          "spans": [[24, 31]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "Volunteers distributed food and blankets to the families.",
+          "spans": [[11, 22]]
+        },
+        {
+          "text": "The teacher distributed the exam papers and told us to begin.",
+          "spans": [[12, 23]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "A pipe under the kitchen sink broke and water covered the floor.",
+          "spans": [[2, 6]]
+        },
+        {
+          "text": "The gas comes to the house through a long pipe.",
+          "spans": [[42, 46]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Lead is a very heavy, grey metal.",
+          "spans": [[0, 4]]
+        },
+        {
+          "text": "Old paint sometimes contains lead, which is dangerous for children.",
+          "spans": [[29, 33]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "Smoking is harmful to your health.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "Some insects are harmful because they eat the farmers' plants.",
+          "spans": [[17, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "For my parents, our education always came first.",
+          "spans": [[37, 47]]
+        },
+        {
+          "text": "In this company, the safety of the workers comes first.",
+          "spans": [[43, 54]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The town still has a public bath where people wash and relax.",
+          "spans": [[21, 32]]
+        },
+        {
+          "text": "Few homes had a bathroom, so families went to the public baths.",
+          "spans": [[50, 62]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "He helped everybody else, and his own needs came last.",
+          "spans": [[44, 53]]
+        },
+        {
+          "text": "When money was short, new clothes always came last.",
+          "spans": [[41, 50]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "The castle garden is public, so anyone can walk there.",
+          "spans": [[21, 27]]
+        },
+        {
+          "text": "You must not smoke in public buildings such as schools and hospitals.",
+          "spans": [[22, 28]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Birds were drinking from the fountain in the middle of the square.",
+          "spans": [[29, 37]]
+        },
+        {
+          "text": "We filled our bottles at a stone fountain in the village.",
+          "spans": [[33, 41]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "This is a private beach, only for guests of the hotel.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "The family travelled in their own private plane.",
+          "spans": [[34, 41]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The library asks its users to return books on time.",
+          "spans": [[21, 26]]
+        },
+        {
+          "text": "The new phone has already found a million users.",
+          "spans": [[42, 47]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "On rainy days we stay at home and play games.",
+          "spans": [[34, 44]]
+        },
+        {
+          "text": "The children played a game with stones on the beach.",
+          "spans": [[13, 26]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "A lot of food was left over after the wedding.",
+          "spans": [[14, 27]]
+        },
+        {
+          "text": "If any paint is left over, we can use it for the door.",
+          "spans": [[13, 25]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Hot water runs through these pipes to every room.",
+          "spans": [[10, 14]]
+        },
+        {
+          "text": "A small river ran past the back of our house.",
+          "spans": [[14, 17]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Dirty water from the houses goes into the sewer under the street.",
+          "spans": [[42, 47]]
+        },
+        {
+          "text": "Rats live in the dark sewers below the city.",
+          "spans": [[22, 28]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Do not pour oil into the sink, because it can block the drain.",
+          "spans": [[56, 61]]
+        },
+        {
+          "text": "After the heavy rain, the drains in our street were full.",
+          "spans": [[26, 32]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The factory must not throw its waste into the sea.",
+          "spans": [[31, 36]]
+        },
+        {
+          "text": "Kitchen waste such as potato skins can be used in the garden.",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [6, 7, 8],
+      "sentences": [
+        {
+          "text": "You can borrow my car as long as you drive carefully.",
+          "spans": [[22, 32]]
+        },
+        {
+          "text": "The plants will live as long as they get enough water.",
+          "spans": [[21, 31]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "If you maintain your bike well, it will last for years.",
+          "spans": [[7, 15]]
+        },
+        {
+          "text": "It costs a lot of money to maintain such an old house.",
+          "spans": [[27, 35]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [18, 19],
+      "sentences": [
+        {
+          "text": "The washing machine was broken, so I washed my shirts by hand.",
+          "spans": [[54, 61]]
+        },
+        {
+          "text": "These carpets are made by hand, not by machines.",
+          "spans": [[23, 30]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "Salt is a mineral that people have used for thousands of years.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "Milk contains minerals that make your bones strong.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The falling water formed a small pool between the rocks.",
+          "spans": [[18, 24]]
+        },
+        {
+          "text": "The students formed a circle around the teacher.",
+          "spans": [[13, 19]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "A thin layer of snow covered the cars this morning.",
+          "spans": [[7, 12]]
+        },
+        {
+          "text": "The cake has a layer of chocolate in the middle.",
+          "spans": [[15, 20]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "Remove the old paint before you paint the door again.",
+          "spans": [[0, 6]]
+        },
+        {
+          "text": "This soap can remove coffee stains from a white shirt.",
+          "spans": [[14, 20]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "He joined the army and became a soldier at eighteen.",
+          "spans": [[14, 18]]
+        },
+        {
+          "text": "The general led his army across the mountains.",
+          "spans": [[20, 24]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The soldiers attacked the castle at night.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "A lion will attack if you go near its babies.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The mechanic repaired my car in two hours.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "Can you repair this broken chair, or should I buy a new one?",
+          "spans": [[8, 14]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "He did not study at all. As a result, he failed the exam.",
+          "spans": [[25, 36]]
+        },
+        {
+          "text": "The bridge was closed, and as a result many people arrived late.",
+          "spans": [[27, 38]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [7, 8, 9],
+      "sentences": [
+        {
+          "text": "Nobody lived in the castle, and it slowly fell into ruin.",
+          "spans": [[42, 56]]
+        },
+        {
+          "text": "Without repairs, the old church will fall into ruin.",
+          "spans": [[37, 51]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The sky gradually became dark, and the stars appeared.",
+          "spans": [[8, 17]]
+        },
+        {
+          "text": "Her English improved gradually over the next two years.",
+          "spans": [[21, 30]]
+        }
+      ]
+    },
+    {
+      "at": [4, 5],
+      "words": [0, 1, 2, 3],
+      "sentences": [
+        {
+          "text": "By the end of the week, all the tickets were sold.",
+          "spans": [[0, 13]]
+        },
+        {
+          "text": "She was very tired by the end of the long journey.",
+          "spans": [[19, 32]]
+        }
+      ]
+    },
+    {
+      "at": [4, 5],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "In the Middle Ages, many knights lived in castles.",
+          "spans": [[3, 18]]
+        },
+        {
+          "text": "Books were rare in the Middle Ages, because they were written by hand.",
+          "spans": [[19, 34]]
+        }
+      ]
+    },
+    {
+      "at": [4, 5],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The hotel provides clean towels every morning.",
+          "spans": [[10, 18]]
+        },
+        {
+          "text": "The trees provide shade on hot summer days.",
+          "spans": [[10, 17]]
+        }
+      ]
+    },
+    {
+      "at": [4, 5],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The old bus is not reliable; it breaks down every week.",
+          "spans": [[19, 27]]
+        },
+        {
+          "text": "Ask Ela for help, because she is honest and reliable.",
+          "spans": [[44, 52]]
+        }
+      ]
+    },
+    {
+      "at": [4, 5],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "The hospital has its own supply of electricity.",
+          "spans": [[25, 31]]
+        },
+        {
+          "text": "The village had only a small supply of food for the winter.",
+          "spans": [[29, 35]]
+        }
+      ]
+    },
+    {
+      "at": [4, 6],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Two small rivers feed this lake with fresh water.",
+          "spans": [[17, 21]]
+        },
+        {
+          "text": "Melting snow feeds the river in spring.",
+          "spans": [[13, 18]]
+        }
+      ]
+    },
+    {
+      "at": [4, 6],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "On our first day in the city, we visited all the famous sights.",
+          "spans": [[56, 62]]
+        },
+        {
+          "text": "The guide showed the tourists the sights of the old town.",
+          "spans": [[34, 40]]
+        }
+      ]
+    }
+  ]
+}
