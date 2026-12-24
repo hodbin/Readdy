@@ -1,0 +1,1502 @@
+{
+  "id": "why-cities-are-hotter",
+  "language": "tr",
+  "title": {
+    "text": "Şehirler neden daha sıcak?",
+    "words": [
+      ["neden, niçin"],
+      ["şehirler", "şehir"],
+      ["-dır, -dir", "olmak"],
+      ["daha sıcak", "sıcak"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Sakin bir yaz akşamında büyük bir şehrin merkezi, çevresindeki tarlalardan ve köylerden birkaç derece daha sıcak olabilir.",
+        "words": [
+          ["-de, -da"],
+          ["bir"],
+          ["sakin, rüzgârsız", "sakin"],
+          ["yaz", "yaz"],
+          ["akşam", "akşam"],
+          ["(belirli tanımlık)"],
+          ["merkezi", "merkez"],
+          ["-in"],
+          ["bir"],
+          ["büyük", "büyük"],
+          ["şehir", "şehir"],
+          ["(may be: olabilir)"],
+          ["(may be: olabilir)", "olmak"],
+          ["birkaç"],
+          ["derece", "derece"],
+          ["daha sıcak", "sıcak, ılık"],
+          ["-den daha"],
+          ["(belirli tanımlık)"],
+          ["tarlalar", "tarla"],
+          ["ve"],
+          ["köyler", "köy"],
+          ["çevresindeki"],
+          ["onun (şehrin)"]
+        ],
+        "units": ["olabilir (olasılık)", "-den daha sıcak (karşılaştırma)"]
+      },
+      {
+        "text": "Bu farkı daha 1810'larda, Londra'da gecelerin çevredeki kırsal bölgedeki gecelerden daha sıcak olduğunu bulan Luke Howard fark etmişti.",
+        "words": [
+          ["bu"],
+          ["fark", "fark"],
+          ["(was noticed: fark edildi)"],
+          ["fark edildi", "fark etmek"],
+          ["(as early as: daha … gibi erken bir tarihte)"],
+          ["(as early as: daha … gibi erken bir tarihte)", "erken"],
+          ["(as early as: daha … gibi erken bir tarihte)"],
+          ["(belirli tanımlık)"],
+          ["1810'lar"],
+          ["tarafından"],
+          ["Luke (erkek adı)"],
+          ["Howard (soyadı)"],
+          ["(o kişi) ki"],
+          ["buldu, saptadı", "bulmak, saptamak"],
+          ["-diğini"],
+          ["geceler", "gece"],
+          ["-de, -da"],
+          ["Londra"],
+          ["-idi", "olmak"],
+          ["daha sıcak", "sıcak, ılık"],
+          ["-den daha"],
+          ["geceler", "gece"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["çevredeki", "çevredeki"],
+          ["kırsal bölge", "kırsal bölge, kır"]
+        ],
+        "units": [
+          "fark edildi (edilgen)",
+          "daha … gibi erken bir tarihte",
+          "-den daha sıcak (karşılaştırma)"
+        ]
+      },
+      {
+        "text": "Böyle bir alana artık kentsel ısı adası deniyor, çünkü daha serin bir bölgenin ortasında bir sıcaklık adası gibidir.",
+        "words": [
+          ["bir"],
+          ["alan, bölge", "alan, bölge"],
+          ["(of this kind: bu tür)"],
+          ["bu"],
+          ["tür", "tür"],
+          ["(is called: denir)"],
+          ["artık, şimdi", "şimdi"],
+          ["(is called: denir)", "adlandırmak"],
+          ["bir"],
+          ["kentsel", "kentsel"],
+          ["ısı", "ısı"],
+          ["ada", "ada"],
+          ["çünkü"],
+          ["o"],
+          ["-dir", "olmak"],
+          ["gibi"],
+          ["bir"],
+          ["ada", "ada"],
+          ["-in"],
+          ["sıcaklık", "sıcaklık"],
+          ["(in the middle of: ortasında)"],
+          ["(belirli tanımlık)"],
+          ["(in the middle of: ortasında)", "orta"],
+          ["-in"],
+          ["bir"],
+          ["daha serin", "serin"],
+          ["bölge", "bölge"]
+        ],
+        "units": [
+          "bu tür, böyle",
+          "denir, adlandırılır (edilgen)",
+          "kentsel ısı adası",
+          "-in ortasında"
+        ]
+      },
+      {
+        "text": "Bu etki yerden yere değişir, ama başlıca nedenleri iyi bilinmektedir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["etki", "etki"],
+          ["değişir", "değişmek, farklılık göstermek"],
+          ["-den"],
+          ["yer", "yer"],
+          ["-e"],
+          ["yer", "yer"],
+          ["ama"],
+          ["onun"],
+          ["başlıca, ana", "başlıca, ana"],
+          ["nedenleri", "neden"],
+          ["(are understood: anlaşılmıştır)"],
+          ["iyi", "iyi"],
+          ["(are understood: anlaşılmıştır)", "anlamak"]
+        ],
+        "units": ["yerden yere", "anlaşılmış, biliniyor (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "En önemli neden, doğal arazinin yerini asfalt ve beton gibi sert yüzeylerin almasıdır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["önemli", "önemli"],
+          ["neden", "neden"],
+          ["-dir", "olmak"],
+          ["(belirli tanımlık)"],
+          ["yerini başka bir şeyin alması", "yerine başkasını koyma"],
+          ["-in"],
+          ["doğal", "doğal"],
+          ["arazi, toprak", "arazi, toprak"],
+          ["tarafından, ile"],
+          ["sert", "sert"],
+          ["yüzeyler", "yüzey"],
+          ["(such as: gibi)"],
+          ["(such as: gibi)"],
+          ["asfalt", "asfalt"],
+          ["ve"],
+          ["beton", "beton"]
+        ],
+        "units": ["gibi, örneğin"]
+      },
+      {
+        "text": "Bunların birçoğu koyu renklidir ve koyu yüzeyler güneş enerjisinin çoğunu emer, oysa açık renkli olanlar büyük bölümünü yansıtır.",
+        "words": [
+          ["birçoğu"],
+          ["-in"],
+          ["bunlar"],
+          ["-dir", "olmak"],
+          ["koyu renkli", "koyu"],
+          ["ve"],
+          ["koyu renkli", "koyu"],
+          ["yüzeyler", "yüzey"],
+          ["emer", "emmek, soğurmak"],
+          ["çoğu"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["güneşin", "güneş"],
+          ["enerjisi", "enerji"],
+          ["oysa, -iken"],
+          ["açık renkli", "açık renkli"],
+          ["olanlar (yüzeyler)"],
+          ["yansıtır", "yansıtmak"],
+          ["bir"],
+          ["büyük", "büyük"],
+          ["bölüm", "bölüm, parça"],
+          ["-in"],
+          ["onun (enerjinin)"]
+        ]
+      },
+      {
+        "text": "Örneğin geleneksel koyu renkli bir çatı, güneş ışığının ancak yaklaşık beşte birini yansıtır ve üzerindeki havadan çok daha sıcak hâle gelebilir.",
+        "words": [
+          ["bir"],
+          ["geleneksel", "geleneksel"],
+          ["koyu renkli", "koyu"],
+          ["çatı", "çatı"],
+          ["(for instance: örneğin)"],
+          ["(for instance: örneğin)", "örnek"],
+          ["yansıtır", "yansıtmak"],
+          ["ancak, yalnızca", "yalnızca"],
+          ["yaklaşık", "yaklaşık"],
+          ["bir"],
+          ["beşte bir", "beşte bir"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["güneş ışığı", "güneş ışığı"],
+          ["ve"],
+          ["-ebilir"],
+          ["hâle gelmek", "olmak, hâle gelmek"],
+          ["çok", "çok, epey"],
+          ["daha sıcak", "sıcak"],
+          ["-den daha"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava"],
+          ["üzerindeki"],
+          ["onun (çatının)"]
+        ],
+        "units": [
+          "örneğin",
+          "hâle gelebilir (olasılık)",
+          "-den çok daha sıcak (güçlü karşılaştırma)"
+        ]
+      },
+      {
+        "text": "Beton ve asfalt ayrıca gündüz ısı depolar ve bunu gün battıktan sonra yavaş yavaş bırakır.",
+        "words": [
+          ["beton", "beton"],
+          ["ve"],
+          ["asfalt", "asfalt"],
+          ["ayrıca", "ayrıca, de"],
+          ["depolar", "depolamak"],
+          ["ısı", "ısı"],
+          ["boyunca"],
+          ["(belirli tanımlık)"],
+          ["gündüz", "gündüz"],
+          ["ve"],
+          ["salar, bırakır", "salmak, bırakmak"],
+          ["onu (ısıyı)"],
+          ["yavaşça", "yavaşça"],
+          ["-den sonra"],
+          ["gün batımı", "gün batımı"]
+        ]
+      },
+      {
+        "text": "Bu nedenle şehirle kır arasındaki fark genellikle en çok gece büyüktür; o saatlerde açık arazi hızla soğurken sokaklar ve duvarlar hâlâ öğleden sonranın sıcaklığını yayar.",
+        "words": [
+          ["(for this reason: bu nedenle)"],
+          ["bu"],
+          ["neden", "neden"],
+          ["(belirli tanımlık)"],
+          ["fark", "fark"],
+          ["arasındaki"],
+          ["şehir", "şehir"],
+          ["ile, ve"],
+          ["kır, kırsal kesim", "kır, kırsal kesim"],
+          ["-dir", "olmak"],
+          ["genellikle", "genellikle"],
+          ["en büyük", "büyük"],
+          ["(at night: geceleyin)"],
+          ["gece", "gece"],
+          ["-diği zaman"],
+          ["açık", "açık"],
+          ["arazi", "arazi, toprak"],
+          ["(cools down: soğur)", "soğumak"],
+          ["(cools down: soğur)"],
+          ["hızla", "hızla"],
+          ["ama"],
+          ["sokaklar", "sokak"],
+          ["ve"],
+          ["duvarlar", "duvar"],
+          ["hâlâ", "hâlâ"],
+          ["(give off: yayar)", "vermek"],
+          ["(give off: yayar)"],
+          ["(belirli tanımlık)"],
+          ["sıcaklık", "sıcaklık"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["öğleden sonra", "öğleden sonra"]
+        ],
+        "units": ["bu nedenle", "geceleyin", "soğumak, serinlemek", "yaymak, çıkarmak (ısı, koku)"]
+      }
+    ],
+    [
+      {
+        "text": "İkinci neden, bitki ve su eksikliğidir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ikinci", "ikinci"],
+          ["neden", "neden"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["eksiklik", "eksiklik, yokluk"],
+          ["-in"],
+          ["bitkiler", "bitki"],
+          ["ve"],
+          ["su", "su"]
+        ],
+        "units": ["… eksikliği"]
+      },
+      {
+        "text": "Ağaçlar suyu kökleriyle alır ve yaprakları yoluyla kaybeder; su orada buharlaşır, yani sıvı hâlden gaz hâline geçer.",
+        "words": [
+          ["ağaçlar", "ağaç"],
+          ["(take up: emerek alır)", "almak"],
+          ["(take up: emerek alır)"],
+          ["su", "su"],
+          ["yoluyla"],
+          ["onların"],
+          ["kökler", "kök"],
+          ["ve"],
+          ["kaybeder", "kaybetmek"],
+          ["onu (suyu)"],
+          ["yoluyla"],
+          ["(belirli tanımlık)"],
+          ["yapraklar", "yaprak"],
+          ["orada, ki orada"],
+          ["o (su)"],
+          ["buharlaşır", "buharlaşmak"],
+          ["ki bu"],
+          ["anlamına gelir", "anlamına gelmek"],
+          ["-diği"],
+          ["o (su)"],
+          ["(turns into: dönüşür)", "dönmek"],
+          ["-den"],
+          ["bir"],
+          ["sıvı", "sıvı"],
+          ["(turns into: dönüşür)"],
+          ["bir"],
+          ["gaz", "gaz"]
+        ],
+        "units": ["emerek almak, çekmek", "-e dönüşmek"]
+      },
+      {
+        "text": "Bu süreç havadaki ısıyı kullanır; böylece bir park, ıslak cildin kururken serinlemesiyle hemen hemen aynı şekilde serinler.",
+        "words": [
+          ["bu"],
+          ["süreç", "süreç"],
+          ["kullanır", "kullanmak"],
+          ["ısı", "ısı"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava"],
+          ["bu yüzden, böylece"],
+          ["bir"],
+          ["park", "park"],
+          ["(is cooled: serinletilir)"],
+          ["serinletilir", "serinletmek, soğutmak"],
+          ["(in much the same way: hemen hemen aynı şekilde)"],
+          ["hemen hemen", "hemen hemen"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["şekilde", "yol, biçim"],
+          ["gibi"],
+          ["ıslak", "ıslak"],
+          ["cilt", "cilt, deri"],
+          ["(is cooled: serinletilir)"],
+          ["-diğinde"],
+          ["o (cilt)"],
+          ["kurur", "kurumak"]
+        ],
+        "units": ["serinletilir (edilgen)", "… ile hemen hemen aynı şekilde"]
+      },
+      {
+        "text": "Oysa bir şehirde zeminin büyük bölümü kaplıdır ve yağmurun büyük bir kısmı, buharlaşamadan borularla taşınıp götürülür.",
+        "words": [
+          ["-de, -da"],
+          ["bir"],
+          ["şehir", "şehir"],
+          ["oysa, ancak", "ancak, bununla birlikte"],
+          ["büyük bölümü"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["zemin", "zemin, yer"],
+          ["(is sealed: kaplıdır)"],
+          ["(su geçirmeyecek biçimde) kaplanmış", "su geçirmeyecek biçimde kapatmak"],
+          ["ve"],
+          ["bir"],
+          ["(a great deal of: büyük bir kısmı)", "büyük"],
+          ["(a great deal of: büyük bir kısmı)", "miktar"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["yağmur", "yağmur"],
+          ["(is carried away: götürülür)"],
+          ["(is carried away: götürülür)", "taşımak"],
+          ["(carried away: götürülür)"],
+          ["içinden"],
+          ["borular", "boru"],
+          ["-meden önce"],
+          ["o (yağmur)"],
+          ["-ebilir"],
+          ["buharlaşmak", "buharlaşmak"]
+        ],
+        "units": [
+          "kaplanmıştır (edilgen)",
+          "çok miktarda, büyük bir kısmı",
+          "taşınır (edilgen)",
+          "taşıyıp götürmek",
+          "buharlaşabilir (olanak)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Şehrin biçimi de önemlidir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["biçim", "biçim, şekil"],
+          ["-in"],
+          ["bir"],
+          ["şehir", "şehir"],
+          ["önem taşır", "önemli olmak"],
+          ["(as well: de, da)"],
+          ["(as well: de, da)", "de, da"]
+        ],
+        "units": ["de, da, ayrıca"]
+      },
+      {
+        "text": "Dar bir sokağın iki yanındaki yüksek binalar kentsel kanyon denen yapıyı oluşturur; bunun duvarları, normalde kaçıp gidecek olan ısıyı hapseder ve sıcak havayı uzaklaştırabilecek rüzgârın önünü keser.",
+        "words": [
+          ["yüksek", "yüksek, uzun"],
+          ["binalar", "bina"],
+          ["-de, -da"],
+          ["her iki"],
+          ["yanları", "yan, taraf"],
+          ["-in"],
+          ["bir"],
+          ["dar", "dar"],
+          ["sokak", "sokak"],
+          ["oluşturur", "oluşturmak"],
+          ["bir"],
+          ["denen, adı verilen", "denen, adı verilen"],
+          ["kentsel", "kentsel"],
+          ["kanyon", "kanyon"],
+          ["ki onun"],
+          ["duvarları", "duvar"],
+          ["hapseder", "hapsetmek, tutmak"],
+          ["ısı", "ısı"],
+          ["(o) ki, -en"],
+          ["-ecekti"],
+          ["aksi takdirde", "aksi takdirde"],
+          ["kaçmak", "kaçmak, dışarı çıkmak"],
+          ["ve"],
+          ["engeller", "engellemek, önünü kesmek"],
+          ["(belirli tanımlık)"],
+          ["rüzgâr", "rüzgâr"],
+          ["(o) ki, -en"],
+          ["-ebilir"],
+          ["(carry away: götürmek)", "taşımak"],
+          ["(belirli tanımlık)"],
+          ["sıcak", "sıcak, ılık"],
+          ["hava", "hava"],
+          ["(carry away: götürmek)"]
+        ],
+        "units": [
+          "kentsel kanyon (yüksek binalar arasındaki dar sokak)",
+          "kaçacaktı (gerçekleşmeyen durum)",
+          "taşıyabilir (zayıf olasılık)",
+          "taşıyıp götürmek"
+        ]
+      },
+      {
+        "text": "Son olarak arabalar, fabrikalar ve her türden makine atık ısı üretir, yani kullanılmadan dışarı salınan ısı.",
+        "words": [
+          ["son olarak", "son olarak"],
+          ["arabalar", "araba"],
+          ["fabrikalar", "fabrika"],
+          ["ve"],
+          ["makineler", "makine"],
+          ["-den"],
+          ["her"],
+          ["türler", "tür"],
+          ["üretir", "üretmek"],
+          ["atık", "atık"],
+          ["ısı", "ısı"],
+          ["(that is: yani)"],
+          ["(that is: yani)", "olmak"],
+          ["ısı", "ısı"],
+          ["(o) ki, -en"],
+          ["(is released: salınır)"],
+          ["salınır", "salmak, bırakmak"],
+          ["-meden"],
+          ["(being used: kullanılma)"],
+          ["kullanılma", "kullanmak"]
+        ],
+        "units": ["her türden", "atık ısı", "yani", "salınır (edilgen)", "kullanılmadan (edilgen)"]
+      },
+      {
+        "text": "Klima çarpıcı bir örnektir, çünkü bir odayı ısıyı dışarıya, sokağa atarak serinletir.",
+        "words": [
+          ["(air conditioning: klima)", "hava"],
+          ["(air conditioning: klima)", "istenen duruma getirme"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["çarpıcı", "çarpıcı"],
+          ["örnek", "örnek"],
+          ["çünkü, -diği için"],
+          ["o"],
+          ["serinletir", "serinletmek, soğutmak"],
+          ["bir"],
+          ["oda", "oda"],
+          ["-erek"],
+          ["iterek, atarak", "itmek"],
+          ["(belirli tanımlık)"],
+          ["ısı", "ısı"],
+          ["dışarı"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["sokak", "sokak"]
+        ],
+        "units": ["klima", "çarpıcı bir örnek", "iterek (yol, yöntem)"]
+      },
+      {
+        "text": "Phoenix'te çok sıcak geçen on günü incelemek için bir bilgisayar modeli kullanan Arizona Eyalet Üniversitesi araştırmacıları, bunun bazı semtlerde gece sıcaklığını bir santigrat dereceden fazla yükseltebileceğini hesapladı.",
+        "words": [
+          ["araştırmacılar", "araştırmacı"],
+          ["-deki"],
+          ["Arizona (ABD eyaleti)"],
+          ["(Arizona State University: Arizona Eyalet Üniversitesi)"],
+          ["(Arizona State University: Arizona Eyalet Üniversitesi)"],
+          ["(o kişiler) ki"],
+          ["kullandı", "kullanmak"],
+          ["bir"],
+          ["bilgisayar", "bilgisayar"],
+          ["model", "model"],
+          ["-mek için"],
+          ["incelemek", "incelemek"],
+          ["on"],
+          ["çok", "çok"],
+          ["sıcak", "sıcak"],
+          ["gün", "gün"],
+          ["-de, -da"],
+          ["Phoenix (ABD'de şehir)"],
+          ["hesapladı", "hesaplamak"],
+          ["-diğini"],
+          ["bu"],
+          ["-ebilir"],
+          ["yükseltmek", "yükseltmek"],
+          ["(belirli tanımlık)"],
+          ["gece vakti", "gece vakti"],
+          ["sıcaklık", "sıcaklık"],
+          ["-de, -da"],
+          ["bazı"],
+          ["semtler", "semt, bölge"],
+          ["(artış miktarı: … kadar)"],
+          ["daha fazla"],
+          ["-den"],
+          ["bir"],
+          ["derece", "derece"],
+          ["santigrat", "santigrat"]
+        ],
+        "units": ["bilgisayar modeli", "yükseltebilir (olasılık)", "-den fazla"]
+      }
+    ],
+    [
+      {
+        "text": "Sonuç bir tür döngüdür: Şehir ısındıkça insanlar klimaya daha çok bel bağlar ve sokaklara daha çok ısı eklenir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sonuç", "sonuç"],
+          ["-dir", "olmak"],
+          ["(a kind of: bir tür)"],
+          ["tür", "tür"],
+          ["(a kind of: bir tür)"],
+          ["döngü", "çember, döngü"],
+          ["(the … the …: ne kadar … o kadar …)"],
+          ["daha sıcak", "sıcak, ılık"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"],
+          ["olur", "olmak, hâle gelmek"],
+          ["(the … the …: ne kadar … o kadar …)"],
+          ["daha çok"],
+          ["insanlar", "insanlar"],
+          ["(rely on: güvenir)", "güvenmek"],
+          ["(rely on: güvenir)"],
+          ["(air conditioning: klima)", "hava"],
+          ["(air conditioning: klima)", "istenen duruma getirme"],
+          ["ve"],
+          ["(the … the …: ne kadar … o kadar …)"],
+          ["daha çok"],
+          ["ısı", "ısı"],
+          ["(is added: eklenir)"],
+          ["eklenir", "eklemek"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["sokaklar", "sokak"]
+        ],
+        "units": [
+          "bir tür",
+          "ne kadar sıcaksa o kadar çok (birlikte artış)",
+          "-e bel bağlamak, -e dayanmak",
+          "klima",
+          "eklenir (edilgen)"
+        ]
+      },
+      {
+        "text": "Bu nedenle sıcak öğleden sonralarında elektrik talebi hızla yükselir ve aşırı durumlarda elektrik arzı çökebilir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["talep", "talep"],
+          ["-e yönelik"],
+          ["elektrik", "elektrik"],
+          ["bu nedenle", "bu nedenle"],
+          ["yükselir", "yükselmek, artmak"],
+          ["keskin biçimde, hızla", "keskin biçimde"],
+          ["-de, -da"],
+          ["sıcak", "sıcak"],
+          ["öğleden sonraları", "öğleden sonra"],
+          ["ve"],
+          ["-de, -da"],
+          ["aşırı", "aşırı, uç"],
+          ["durumlar", "durum"],
+          ["(belirli tanımlık)"],
+          ["arz, sağlanan elektrik", "arz, tedarik"],
+          ["-ebilir"],
+          ["(break down: çökmek)", "kırılmak, bozulmak"],
+          ["(break down: çökmek)"]
+        ],
+        "units": [
+          "… talebi",
+          "hızla yükselmek",
+          "aşırı durumlarda",
+          "bozulabilir (olasılık)",
+          "çökmek, işlemez olmak"
+        ]
+      },
+      {
+        "text": "Bu elektriğin kömürden, petrolden veya gazdan üretildiği yerlerde havaya daha fazla karbondioksit ve başka zararlı maddeler de karışır.",
+        "words": [
+          ["-diği yerde"],
+          ["bu"],
+          ["elektrik", "elektrik"],
+          ["(is generated: üretilir)"],
+          ["üretilir", "üretmek"],
+          ["-den"],
+          ["kömür", "kömür"],
+          ["petrol", "petrol"],
+          ["veya"],
+          ["gaz", "gaz"],
+          ["daha fazla"],
+          ["(carbon dioxide: karbondioksit)", "karbon"],
+          ["(carbon dioxide: karbondioksit)", "dioksit"],
+          ["ve"],
+          ["başka, diğer"],
+          ["zararlı", "zararlı"],
+          ["maddeler", "madde"],
+          ["girer, karışır", "girmek"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava"],
+          ["(as well: de, da)"],
+          ["(as well: de, da)", "de, da"]
+        ],
+        "units": ["üretilir (edilgen)", "karbondioksit", "de, da, ayrıca"]
+      }
+    ],
+    [
+      {
+        "text": "Sağlık açısından sonuçlar daha da ciddi olabilir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sonuçlar", "sonuç"],
+          ["için"],
+          ["sağlık", "sağlık"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["daha"],
+          ["ciddi", "ciddi"],
+          ["daha da", "daha da"]
+        ],
+        "units": ["olabilir (olasılık)", "daha da ciddi (güçlü karşılaştırma)"]
+      },
+      {
+        "text": "Isı vücudu baskı altına sokar ve vücut gece toparlanamazsa tehlike, sıcak hava dalgasının sürdüğü her gün artar.",
+        "words": [
+          ["ısı, sıcak", "ısı, sıcak"],
+          ["(puts under stress: zorlar)", "koymak"],
+          ["(belirli tanımlık)"],
+          ["vücut", "vücut"],
+          ["altına"],
+          ["baskı, zorlanma", "baskı, zorlanma"],
+          ["ve"],
+          ["-medikçe, -mezse"],
+          ["o (vücut)"],
+          ["-ebilir"],
+          ["toparlanmak", "toparlanmak, kendine gelmek"],
+          ["boyunca, sırasında"],
+          ["(belirli tanımlık)"],
+          ["gece", "gece"],
+          ["(belirli tanımlık)"],
+          ["tehlike", "tehlike"],
+          ["artar", "artmak, büyümek"],
+          ["ile"],
+          ["her"],
+          ["gün", "gün"],
+          ["-diği"],
+          ["bir"],
+          ["sıcak hava dalgası", "sıcak hava dalgası"],
+          ["sürer", "sürmek"]
+        ],
+        "units": ["zorlamak, baskı altına sokmak", "toparlanabilir (yapabilme)"]
+      },
+      {
+        "text": "Şehirlerde yaşayanlar çoğu zaman bu rahatlamadan yoksun kalır, çünkü geceleri sıcak geçmeye devam eder.",
+        "words": [
+          ["insanlar", "insanlar"],
+          ["-deki"],
+          ["şehirler", "şehir"],
+          ["(are denied: yoksun bırakılır)"],
+          ["çoğu zaman", "sık sık, çoğu zaman"],
+          ["yoksun bırakılır", "yoksun bırakmak, esirgemek"],
+          ["bu"],
+          ["rahatlama", "rahatlama"],
+          ["çünkü"],
+          ["onların"],
+          ["geceleri", "gece"],
+          ["kalır", "kalmak"],
+          ["sıcak", "sıcak, ılık"]
+        ],
+        "units": ["yoksun bırakılır (edilgen)"]
+      },
+      {
+        "text": "En çok risk altında olanlar yaşlılar, küçük çocuklar, zaten hasta olanlar ve açık havada çalışanlardır.",
+        "words": [
+          ["(o) kişiler"],
+          ["en çok", "en çok"],
+          ["(at risk: risk altında)"],
+          ["risk", "risk, tehlike"],
+          ["-dir", "olmak"],
+          ["(the elderly: yaşlılar)"],
+          ["yaşlılar", "yaşlılar"],
+          ["küçük", "genç, küçük"],
+          ["çocuklar", "çocuk"],
+          ["insanlar", "insanlar"],
+          ["(o kişiler) ki, -en"],
+          ["-dir", "olmak"],
+          ["zaten", "zaten, çoktan"],
+          ["hasta", "hasta"],
+          ["ve"],
+          ["(o) kişiler"],
+          ["(o kişiler) ki, -en"],
+          ["çalışır", "çalışmak"],
+          ["açık havada", "açık havada"]
+        ],
+        "units": ["risk altında", "yaşlılar"]
+      },
+      {
+        "text": "Sıcağın ne kadar ölümcül olabileceği, Avrupa'da yaklaşık 70.000 kişinin tek bir sıcak yaz yüzünden öldüğü 2003'te görüldü.",
+        "words": [
+          ["ne kadar"],
+          ["ölümcül", "ölümcül"],
+          ["sıcak", "ısı, sıcak"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["(was shown: gösterildi)"],
+          ["gösterildi, görüldü", "göstermek"],
+          ["-de, -da"],
+          ["2003"],
+          ["-diği zaman"],
+          ["yaklaşık", "yaklaşık"],
+          ["yetmiş"],
+          ["bin"],
+          ["kişi", "insanlar"],
+          ["-de, -da"],
+          ["Avrupa"],
+          ["öldü", "ölmek"],
+          ["(as a result of: sonucunda)"],
+          ["(as a result of: sonucunda)"],
+          ["sonuç", "sonuç"],
+          ["(as a result of: sonucunda)"],
+          ["bir"],
+          ["tek", "tek"],
+          ["sıcak", "sıcak"],
+          ["yaz", "yaz"]
+        ],
+        "units": ["olabilir (olasılık)", "gösterildi (edilgen)", "-in sonucunda, … yüzünden"]
+      },
+      {
+        "text": "Daha yoksul aileler genellikle ötekilerden daha çok etkilenir, çünkü evleri kötü yapılmış olabilir, klima onlar için fazla pahalı olabilir ve semtlerinde çoğu zaman daha az ağaç vardır.",
+        "words": [
+          ["daha yoksul", "yoksul"],
+          ["aileler", "aile"],
+          ["(tend to: genellikle -er)", "eğiliminde olmak"],
+          ["(mastar eki: -mek)"],
+          ["zarar görmek, acı çekmek", "zarar görmek, acı çekmek"],
+          ["daha çok", "daha çok"],
+          ["-den"],
+          ["başkaları"],
+          ["çünkü, -diği için"],
+          ["onların"],
+          ["evleri", "ev"],
+          ["-ebilir"],
+          ["(be built: yapılmış olmak)"],
+          ["kötü biçimde", "kötü biçimde"],
+          ["yapılmış", "inşa etmek, yapmak"],
+          ["(air conditioning: klima)", "hava"],
+          ["(air conditioning: klima)", "istenen duruma getirme"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["fazla, aşırı", "fazla, aşırı"],
+          ["pahalı", "pahalı"],
+          ["ve"],
+          ["onların"],
+          ["semtleri", "semt, bölge"],
+          ["çoğu zaman", "sık sık, çoğu zaman"],
+          ["sahiptir", "sahip olmak"],
+          ["daha az"],
+          ["ağaç", "ağaç"]
+        ],
+        "units": [
+          "genellikle -mek, -me eğiliminde olmak",
+          "yapılmış olabilir (edilgen, olasılık)",
+          "klima",
+          "olabilir (olasılık)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bir şehri daha serin yapmanın birkaç yolu vardır.",
+        "words": [
+          ["(there are: var)"],
+          ["(there are: var)", "olmak"],
+          ["birkaç"],
+          ["yollar", "yol, biçim"],
+          ["(in which: ki onunla)"],
+          ["(in which: ki onunla)"],
+          ["bir"],
+          ["şehir", "şehir"],
+          ["-ebilir"],
+          ["(be made: yapılmak)"],
+          ["(be made: hâle getirilmek)", "yapmak, hâle getirmek"],
+          ["daha serin", "serin"]
+        ],
+        "units": ["hâle getirilebilir (edilgen, olanak)"]
+      },
+      {
+        "text": "Bunlardan biri, hem gölge hem de nem sağlayan ağaçlar dikmektir.",
+        "words": [
+          ["biri"],
+          ["-den"],
+          ["bunlar"],
+          ["-dir", "olmak"],
+          ["(mastar eki: -mek)"],
+          ["dikmek", "dikmek"],
+          ["ağaçlar", "ağaç"],
+          ["(onlar) ki, -en"],
+          ["sağlar", "sağlamak"],
+          ["gölge", "gölge"],
+          ["(as well as: hem … hem de)"],
+          ["(as well as: hem … hem de)", "de, da"],
+          ["(as well as: hem … hem de)"],
+          ["nem", "nem"]
+        ],
+        "units": ["ağaç dikmek", "hem … hem de, -in yanı sıra"]
+      },
+      {
+        "text": "300'den fazla çalışmanın incelendiği bir derlemeye göre kent ormanları, şehrin hiç yeşil alanı olmayan bölümlerinden ortalama 1,6 derece daha serindir.",
+        "words": [
+          ["(according to: -e göre)"],
+          ["(according to: -e göre)"],
+          ["bir"],
+          ["derleme, inceleme", "derleme, inceleme"],
+          ["-in"],
+          ["daha fazla"],
+          ["-den"],
+          ["üç yüz"],
+          ["araştırmalar", "araştırma, çalışma"],
+          ["kentsel", "kentsel"],
+          ["ormanlar", "orman"],
+          ["-dir", "olmak"],
+          ["(on average: ortalama olarak)"],
+          ["ortalama", "ortalama"],
+          ["bir"],
+          ["altı"],
+          ["derece", "derece"],
+          ["daha serin", "serin"],
+          ["-den daha"],
+          ["bölümler", "bölüm, parça"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["şehir", "şehir"],
+          ["olmayan, -siz"],
+          ["hiçbir"],
+          ["yeşil", "yeşil"],
+          ["alan", "alan, yer"]
+        ],
+        "units": [
+          "-e göre",
+          "-den fazla",
+          "ortalama olarak",
+          "-den daha serin (karşılaştırma)",
+          "yeşil alan"
+        ]
+      },
+      {
+        "text": "Ancak etkileri yerel iklime ve yeterli su bulunmasına bağlıdır; su ise tam da havanın en sıcak olduğu zamanda kıt olabilir.",
+        "words": [
+          ["ancak", "ancak, bununla birlikte"],
+          ["onların"],
+          ["etkisi", "etki"],
+          ["(depends on: bağlıdır)", "bağlı olmak"],
+          ["(depends on: bağlıdır)"],
+          ["(belirli tanımlık)"],
+          ["yerel", "yerel"],
+          ["iklim", "iklim"],
+          ["ve"],
+          ["(depends on: bağlıdır)"],
+          ["bir"],
+          ["yeterli", "yeterli"],
+          ["kaynak, sağlanan miktar", "arz, tedarik"],
+          ["-in"],
+          ["su", "su"],
+          ["ki o"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["kıt", "kıt"],
+          ["tam da", "tam olarak"],
+          ["-diği zaman"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava"],
+          ["-dir", "olmak"],
+          ["en sıcak", "sıcak"]
+        ],
+        "units": ["-e bağlı olmak", "olabilir (olasılık)"]
+      }
+    ],
+    [
+      {
+        "text": "Bir başka yöntem, çatıları beyaza boyamak veya güneş ışığını yansıtan bir malzemeyle kaplamaktır.",
+        "words": [
+          ["başka bir"],
+          ["yöntem", "yöntem"],
+          ["-dir", "olmak"],
+          ["(mastar eki: -mek)"],
+          ["boyamak", "boyamak"],
+          ["çatılar", "çatı"],
+          ["beyaza", "beyaz"],
+          ["veya"],
+          ["(mastar eki: -mek)"],
+          ["(cover with: ile kaplamak)", "kaplamak"],
+          ["onları (çatıları)"],
+          ["ile"],
+          ["bir"],
+          ["malzeme", "malzeme"],
+          ["(o) ki, -en"],
+          ["yansıtır", "yansıtmak"],
+          ["güneş ışığı", "güneş ışığı"]
+        ],
+        "units": ["ile kaplamak"]
+      },
+      {
+        "text": "Bir yaz öğleden sonrasında yapılan bir karşılaştırmada, beyaz bir çatı siyah bir çatıdan 30 derece daha serindi.",
+        "words": [
+          ["-de, -da"],
+          ["bir"],
+          ["karşılaştırma", "karşılaştırma"],
+          ["yapılan", "yapmak"],
+          ["-de, -da"],
+          ["bir"],
+          ["yaz", "yaz"],
+          ["öğleden sonra", "öğleden sonra"],
+          ["bir"],
+          ["beyaz", "beyaz"],
+          ["çatı", "çatı"],
+          ["-idi", "olmak"],
+          ["otuz"],
+          ["derece", "derece"],
+          ["daha serin", "serin"],
+          ["-den daha"],
+          ["bir"],
+          ["siyah", "siyah"],
+          ["olan (çatı)"]
+        ],
+        "units": ["-den daha serin (karşılaştırma)"]
+      },
+      {
+        "text": "Böyle bir çatının altındaki odalar daha rahat kalır ve onları serinletmek için daha az enerji gerekir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["odalar", "oda"],
+          ["altındaki"],
+          ["böyle"],
+          ["bir"],
+          ["çatı", "çatı"],
+          ["kalır", "kalmak"],
+          ["daha"],
+          ["rahat", "rahat"],
+          ["ve"],
+          ["daha az"],
+          ["enerji", "enerji"],
+          ["(is needed: gerekir)"],
+          ["gerekir", "gerek duymak"],
+          ["-mek için"],
+          ["serinletmek", "serinletmek, soğutmak"],
+          ["onları (odaları)"]
+        ],
+        "units": ["gerekir (edilgen)"]
+      },
+      {
+        "text": "Açık renkli çatıların bir sakıncası vardır: Kışın da güneşin ısısını geri çevirirler.",
+        "words": [
+          ["açık renkli", "açık renkli"],
+          ["çatılar", "çatı"],
+          ["sahiptir", "sahip olmak"],
+          ["bir"],
+          ["sakınca, dezavantaj", "sakınca, dezavantaj"],
+          ["onlar"],
+          ["de, da, ayrıca", "ayrıca, de"],
+          ["(turn away: geri çevirir)", "çevirmek"],
+          ["(turn away: geri çevirir)"],
+          ["(belirli tanımlık)"],
+          ["güneşin", "güneş"],
+          ["ısı", "ısı"],
+          ["-de, -da"],
+          ["kış", "kış"]
+        ],
+        "units": ["geri çevirmek"]
+      },
+      {
+        "text": "Ancak Amerika Birleşik Devletleri'nde yapılan çalışmalar, bu kaybın yazın yapılan tasarrufa kıyasla genellikle küçük olduğunu gösteriyor.",
+        "words": [
+          ["araştırmalar", "araştırma, çalışma"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["(United States: Amerika Birleşik Devletleri)"],
+          ["(United States: Amerika Birleşik Devletleri)"],
+          ["gösteriyor, düşündürüyor", "düşündürmek, işaret etmek"],
+          ["ancak", "ancak, bununla birlikte"],
+          ["-diğini"],
+          ["bu"],
+          ["kayıp", "kayıp"],
+          ["-dir", "olmak"],
+          ["genellikle", "genellikle"],
+          ["küçük", "küçük"],
+          ["(compared with: -e kıyasla)", "karşılaştırmak"],
+          ["(compared with: -e kıyasla)"],
+          ["(belirli tanımlık)"],
+          ["tasarruf", "tasarruf"],
+          ["yapılan", "yapmak"],
+          ["-de, -da"],
+          ["yaz", "yaz"]
+        ],
+        "units": ["-e kıyasla", "tasarruf yapmak"]
+      }
+    ],
+    [
+      {
+        "text": "Su da işe yarayabilir: Fıskiyeler çevrelerindeki sıcaklığı düşürür ve akan su bunu durgun sudan daha etkili biçimde yapar.",
+        "words": [
+          ["su", "su"],
+          ["-ebilir"],
+          ["yardımcı olmak", "yardım etmek"],
+          ["de, da", "de, da"],
+          ["fıskiyeler, çeşmeler", "fıskiye, çeşme"],
+          ["düşürür", "düşürmek"],
+          ["(belirli tanımlık)"],
+          ["sıcaklık", "sıcaklık"],
+          ["çevresindeki"],
+          ["onların (fıskiyelerin)"],
+          ["ve"],
+          ["akan, hareketli", "hareketli"],
+          ["su", "su"],
+          ["(does so: bunu yapar)", "yapmak"],
+          ["(does so: bunu yapar)"],
+          ["daha"],
+          ["etkili biçimde", "etkili biçimde"],
+          ["-den daha"],
+          ["durgun", "durgun, hareketsiz"],
+          ["su", "su"]
+        ],
+        "units": ["yardımcı olabilir (olanak)", "bunu yapmak"]
+      },
+      {
+        "text": "Bir vadide yer alan ve az rüzgâr alan Alman şehri Stuttgart, yukarıdan gelen serin hava merkeze inebilsin diye bazı yamaçları binasız bırakıyor.",
+        "words": [
+          ["Stuttgart (Almanya'da şehir)"],
+          ["bir"],
+          ["Alman", "Alman"],
+          ["şehir", "şehir"],
+          ["(o) ki, -en"],
+          ["bulunur, yer alır", "bulunmak, yer almak"],
+          ["-de, -da"],
+          ["bir"],
+          ["vadi", "vadi"],
+          ["ve"],
+          ["sahiptir", "sahip olmak"],
+          ["az"],
+          ["rüzgâr", "rüzgâr"],
+          ["tutar", "tutmak"],
+          ["bazı, belirli"],
+          ["yamaçlar", "yamaç"],
+          ["(free of: -siz)", "serbest, boş"],
+          ["(free of: -siz)"],
+          ["binalar", "bina"],
+          ["(so that: -sin diye)"],
+          ["(so that: -sin diye)"],
+          ["serin", "serin"],
+          ["hava", "hava"],
+          ["-den"],
+          ["yukarıdan", "yukarı"],
+          ["-ebilir"],
+          ["akmak", "akmak"],
+          ["aşağı"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["merkez", "merkez"]
+        ],
+        "units": [
+          "-den arınmış tutmak, -siz bırakmak",
+          "-sin diye, -mesi için",
+          "akabilir (olanak)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Hiçbir önlem tek başına her şehre uygun değildir, ama hepsine duyulan ihtiyaç büyük olasılıkla artacaktır.",
+        "words": [
+          ["hiçbir"],
+          ["tek", "tek"],
+          ["önlem", "önlem"],
+          ["-dir", "olmak"],
+          ["uygun", "uygun"],
+          ["için"],
+          ["her"],
+          ["şehir", "şehir"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["ihtiyaç", "ihtiyaç"],
+          ["-e yönelik"],
+          ["hepsi"],
+          ["-in"],
+          ["onların (önlemlerin)"],
+          ["(is likely to: muhtemelen -ecek)", "olmak"],
+          ["olası", "olası, muhtemel"],
+          ["(mastar eki: -mek)"],
+          ["artmak", "artmak, büyümek"]
+        ],
+        "units": ["-e duyulan ihtiyaç", "büyük olasılıkla -mek"]
+      },
+      {
+        "text": "Dünya nüfusunun yarısından fazlası zaten şehirlerde yaşıyor ve bu payın 2050'ye kadar yaklaşık yüzde 70'e ulaşması bekleniyor.",
+        "words": [
+          ["daha fazla"],
+          ["-den"],
+          ["yarı", "yarı"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["dünyanın", "dünya"],
+          ["nüfus", "nüfus"],
+          ["zaten, şimdiden", "zaten, çoktan"],
+          ["yaşıyor", "yaşamak"],
+          ["-de, -da"],
+          ["şehirler", "şehir"],
+          ["ve"],
+          ["bu"],
+          ["pay, oran", "pay"],
+          ["(is expected: bekleniyor)"],
+          ["bekleniyor", "beklemek"],
+          ["(mastar eki: -mek)"],
+          ["ulaşmak", "ulaşmak"],
+          ["yaklaşık", "yaklaşık"],
+          ["yetmiş"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde"],
+          ["-e kadar"],
+          ["2050"]
+        ],
+        "units": ["-den fazla", "-mesi bekleniyor (edilgen, beklenti)", "yüzde"]
+      },
+      {
+        "text": "Kentsel ısı adaları küresel ısınmanın nedeni değildir, ama bir şehirde birincinin etkileri ikincininkilere eklenir.",
+        "words": [
+          ["kentsel", "kentsel"],
+          ["ısı", "ısı"],
+          ["adalar", "ada"],
+          ["-dir", "olmak"],
+          ["değil"],
+          ["(belirli tanımlık)"],
+          ["neden", "neden"],
+          ["-in"],
+          ["küresel", "küresel"],
+          ["ısınma", "ısınma"],
+          ["ama"],
+          ["-de, -da"],
+          ["bir"],
+          ["şehir", "şehir"],
+          ["(belirli tanımlık)"],
+          ["etkileri", "etki"],
+          ["-in"],
+          ["(the former: birincisi)"],
+          ["(iki şeyden) birincisi", "ilk anılan, birincisi"],
+          ["(are added: eklenir)"],
+          ["eklenir", "eklemek"],
+          ["-e, -a"],
+          ["onlara (etkilere)"],
+          ["-in"],
+          ["(the latter: ikincisi)"],
+          ["(iki şeyden) ikincisi", "son anılan, ikincisi"]
+        ],
+        "units": [
+          "kentsel ısı adası",
+          "küresel ısınma",
+          "(iki şeyden) birincisi",
+          "eklenir (edilgen)",
+          "(iki şeyden) ikincisi"
+        ]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "İlk ziyaretçiler daha sabahın altısında geldi.",
+      "İnsanlar burada daha onuncu yüzyılda buğday yetiştiriyordu."
+    ],
+    [
+      "Gürültü çevredeki sokaklardan duyulabiliyordu.",
+      "Kasaba ve çevredeki köyler tek bir hastaneyi paylaşıyor."
+    ],
+    [
+      "Şehirden ayrılıp kırsal bölgede bir çiftlik evi aldılar.",
+      "Neredeyse hiç ev olmayan sakin kırlarda bisiklet sürdük."
+    ],
+    ["Bu tür kazalar her kış olur.", "Daha önce hiç böyle bir bina görmedim."],
+    [
+      "Kentsel ısı adası en kolay, rüzgârsız bir gecede fark edilir.",
+      "Yeni parklar şehrimizdeki kentsel ısı adasını zayıflatabilir."
+    ],
+    ["Meydanın ortasında yüksek bir saat duruyor.", "Gölün ortasında küçük bir ada var."],
+    [
+      "Trafik, kent yaşamının başlıca sorunlarından biridir.",
+      "Şehirli ailelerin birçoğu bahçesiz dairelerde yaşıyor."
+    ],
+    [
+      "Ateşe yakın oturup sıcaklığının tadını çıkardık.",
+      "İyi bir palto vücudunun sıcaklığını içeride tutar."
+    ],
+    ["Ekmeğin fiyatı yerden yere değişir.", "Aile iş arayarak bir yerden bir yere taşınıp durdu."],
+    ["Fiyat odanın büyüklüğüne göre değişir.", "Açılış saatleri dükkândan dükkâna değişir."],
+    [
+      "Resim yapmak ve okumak gibi sakin uğraşları sever.",
+      "Tilki gibi hayvanlar hava karardıktan sonra ortaya çıkar."
+    ],
+    [
+      "Eski pencerelerin yenileriyle değiştirilmesi üç gün sürdü.",
+      "İşçilerin yerini makinelerin alması birçok kişiyi endişelendiriyor."
+    ],
+    ["Köprü çelik ve betondan yapılmış.", "Garajın zemini için beton döktüler."],
+    ["Kuru toprak çok yağmur emebilir.", "Bu bez suyu kâğıttan daha iyi emer."],
+    ["Yatak odasını açık maviye boyadı.", "Koyu bir kravat açık renkli bir gömlekle iyi durur."],
+    [
+      "Kar o kadar çok ışık yansıtır ki gözleri acıtır.",
+      "Sakin göl dağları ayna gibi yansıtıyordu."
+    ],
+    ["Bazı kuşlar, örneğin penguenler, uçamaz.", "Bir çalgı öğrenebilirsin, örneğin piyano."],
+    [
+      "Çiftçiler patatesleri serin, karanlık bir odada depolar.",
+      "Bu pil bütün bir güne yetecek enerjiyi depolayabilir."
+    ],
+    ["Eski ısıtıcı ısısını yavaşça salar.", "Fabrika nehre kirli su bıraktı."],
+    [
+      "Yol buzluydu. Bu nedenle otobüs geç kaldı.",
+      "Yüksekten korkar; bu nedenle hiç uçağa binmez."
+    ],
+    ["Müze geceleyin kapalıdır.", "Baykuşlar geceleyin avlanır, gündüz uyur."],
+    [
+      "Çorbayı içmeden önce soğumasını bekle.",
+      "Dokunabilmemiz için önce motorun soğuması gerekir."
+    ],
+    ["Bu eski lambalar çok ısı yayar.", "Çiçekler akşamları tatlı bir koku yayıyordu."],
+    [
+      "Su hızla yükseldi ve bir saatte evlere ulaştı.",
+      "İrlanda'ya taşındıktan sonra İngilizcesi hızla gelişti."
+    ],
+    [
+      "Plan para eksikliği yüzünden başarısız oldu.",
+      "Uyku eksikliği dikkati toplamayı zorlaştırır."
+    ],
+    ["Bitkiler topraktan su çeker.", "Kuru sünger bütün sütü çabucak emdi."],
+    ["Sıfırın altında su buza dönüşür.", "Yağmur patikayı çamura dönüştürdü."],
+    [
+      "Yaşlı meşenin kökleri toprağın derinlerine iner.",
+      "Yabani otu kökleriyle çek, yoksa yeniden büyür."
+    ],
+    ["Tenceredeki su buharlaştı ve pilav yandı.", "Şişe açık bırakılırsa parfüm çabuk buharlaşır."],
+    ["Yağ bir sıvıdır ama suyla karışmaz.", "Arabanın altından berrak bir sıvı damlıyordu."],
+    [
+      "Annesiyle hemen hemen aynı şekilde ders veriyor.",
+      "Yeni makine eskisiyle hemen hemen aynı şekilde çalışıyor."
+    ],
+    ["Peynir yapmak yavaş bir süreçtir.", "Bütün süreç baştan sona üç hafta sürer."],
+    ["Yeni iş çok zaman aldı.", "Düğüne çok para harcadılar."],
+    ["Sel tahta bir köprüyü alıp götürdü.", "İki adam gelip eski kanepeyi taşıyıp götürdü."],
+    [
+      "İşçiler su girmesin diye çatlakları kapattı.",
+      "Banyonun zemini su geçirmeyecek biçimde kaplanmalı."
+    ],
+    [
+      "Borular dondu, bu yüzden iki gün susuz kaldık.",
+      "Kırık bir boru mutfağı su altında bıraktı."
+    ],
+    ["Fransızca, biraz da Arapça konuşur.", "Müsaitse kardeşini de getir."],
+    ["Fiyat önemlidir ama kalite daha önemlidir.", "Tartışmayı kimin başlattığı önemli değil."],
+    [
+      "Sokak, az güneş alan kentsel bir kanyondur.",
+      "Bunun gibi kentsel bir kanyonda kirli hava saatlerce kalır."
+    ],
+    [
+      "Evler küçük bir bahçenin etrafında bir daire oluşturur.",
+      "Üç kısa nehir parkın sınırını oluşturur."
+    ],
+    [
+      "Hızlı denen tren dört saatte gidiyor.",
+      "Geceleri kalkan, uyurgezer denen kişilerden biriydi."
+    ],
+    [
+      "Kalın perdeler sıcak havayı odanın içinde tutar.",
+      "Yün, havayı hapsettiği için bizi sıcak tutar."
+    ],
+    [
+      "Haritayı al, aksi takdirde kayboluruz.",
+      "Burs, aksi takdirde okuyamayacak öğrencilere yardım ediyor."
+    ],
+    ["Devrilen bir ağaç bütün sabah yolu kapattı.", "Yeni bina deniz manzaramızın önünü kesiyor."],
+    ["Dükkân her türden alet satar.", "Festivale her türden insan geldi."],
+    [
+      "Havuz, bir elektrik santralinin atık ısısıyla ısıtılıyor.",
+      "Fırın, dükkânı ısıtmak için ocaklarının atık ısısını kullanıyor."
+    ],
+    [
+      "Artık yılda, yani 366 günlük bir yılda doğdu.",
+      "Yarı zamanlı, yani haftada yirmi saat çalışıyor."
+    ],
+    ["Ofisteki klima bana göre fazla soğuk.", "Klimasız araba fırın gibiydi."],
+    [
+      "Kule, modern yapı sanatının çarpıcı bir örneğidir.",
+      "Kariyeri, çok çalışmanın neler yapabileceğinin çarpıcı bir örneğidir."
+    ],
+    [
+      "Ekip nehrin bir bilgisayar modelini yaptı.",
+      "Bir bilgisayar modeli yangının nasıl yayılabileceğini gösteriyor."
+    ],
+    ["Yolculuk dokuz saatten fazla sürdü.", "İşe yüzden fazla kişi başvurdu."],
+    ["Yeni kazan havuzun sıcaklığını yükseltti.", "Tavanı yarım metre yükseltmeye karar verdiler."],
+    [
+      "Şehrin dış semtlerinde kiralar daha düşüktür.",
+      "Burası kasabanın en eski semtlerinden biridir."
+    ],
+    ["Domates aslında bir tür meyvedir.", "Undan yapılmış bir tür yapıştırıcı kullandılar."],
+    ["Birçok köy tek bir otobüse bel bağlıyor.", "Nisan havasına güvenemezsin."],
+    ["Şemsiye talebi sonbaharda artar.", "Bu şehirde büyük arabalara talep az."],
+    [
+      "Ziyaretçi sayısı temmuzda hızla artar.",
+      "Yeni istasyon açıldıktan sonra ev fiyatları hızla yükseldi."
+    ],
+    [
+      "Hastalık, aşırı durumlarda körlüğe yol açabilir.",
+      "Aşırı durumlarda okul bir öğrenciden ayrılmasını isteyebilir."
+    ],
+    ["Asansör, içinde altı kişi varken bozuldu.", "Eski makineler bütün gün kullanılınca bozulur."],
+    ["Fırtına bütün sokağın gaz akışını kesti.", "Balık arzı düşük olunca fiyatlar yükselir."],
+    [
+      "Ağaçlar karbondioksit alır ve bize oksijen verir.",
+      "Gazlı içeceklerdeki kabarcıklar karbondioksittir."
+    ],
+    ["Rüzgâr santrali iki kasaba için elektrik üretir.", "Elektriğimizin çoğu sudan üretiliyor."],
+    ["Fazla güneş cilde zararlıdır.", "Fabrika zararlı duman yüzünden kapatıldı."],
+    ["Şişede tehlikeli bir madde var.", "Bazı doğal maddeler zehirli olabilir."],
+    [
+      "Çok hızlı araba kullandı ve sonuçlarına katlanmak zorunda kaldı.",
+      "Grevin şirket için ciddi sonuçları oldu."
+    ],
+    [
+      "Yeni bir bebek anne babayı zorlayabilir.",
+      "Uzun çalışma saatleri hemşireleri baskı altına soktu."
+    ],
+    [
+      "Gripten sonra toparlanması bir ay sürdü.",
+      "Koşucuların toparlanmak için bir gün dinlenmeye ihtiyacı vardır."
+    ],
+    [
+      "Sıcak hava dalgası sırasında okullar öğlen kapandı.",
+      "Sıcak hava dalgası şiddetli bir fırtınayla sona erdi."
+    ],
+    [
+      "Mahkûmlar aileleriyle her türlü temastan yoksun bırakıldı.",
+      "Hiçbir çocuk iyi bir eğitimden yoksun bırakılmamalı."
+    ],
+    [
+      "Serin yağmur, bir haftalık sıcaktan sonra rahatlama getirdi.",
+      "Haplar ağrısını biraz rahatlattı."
+    ],
+    ["Lütfen otobüs durana kadar yerlerinizde kalın.", "Yangının nedeni bilinmemeye devam ediyor."],
+    [
+      "Yeni bir çatı olmazsa tablolar risk altında.",
+      "Sigara içenler diğer insanlardan daha çok risk altındadır."
+    ],
+    ["Otobüs yaşlılara ücretsizdir.", "Gönüllüler kışın yaşlılara sıcak yemek götürür."],
+    ["Sis yüzünden iki uçuş iptal edildi.", "Kötü bir soğuk algınlığı yüzünden sesi kısıldı."],
+    ["Bu yılanın ısırığı ölümcül olabilir.", "Buz, dağ yolunu ölümcül hâle getirdi."],
+    [
+      "İnsanlar soğuk havada genellikle daha çok yer.",
+      "Küçük dükkânlar genellikle daha pahalıdır."
+    ],
+    [
+      "Yeni bir otoyol açılınca en çok küçük dükkânlar zarar görür.",
+      "Ekinler kurak ilkbaharda çok zarar gördü."
+    ],
+    [
+      "Çocuklar okulun arkasına bir ağaç dikti.",
+      "Gönüllüler her sonbahar nehir boyunca ağaç diker."
+    ],
+    ["Otelin hem havuzu hem de özel plajı var.", "Şarkıları söylemenin yanı sıra yazıyor da."],
+    ["Otel plaj için havlu sağlıyor.", "Bu inekler bütün köye süt sağlıyor."],
+    [
+      "Öğle yemeğimizi büyük bir ağacın gölgesinde yedik.",
+      "Arabayı gölgeye bırak, yoksa çok ısınır."
+    ],
+    ["Duvardaki fazla nem boyanın dökülmesine yol açtı.", "Bu bitkiler az nem, çok güneş ister."],
+    ["Tarifeye göre son tren onda kalkıyor.", "Doktoruna göre daha çok dinlenmesi gerekiyor."],
+    ["Ortalama olarak ayda iki kitap okurum.", "Bir ziyaretçi müzede ortalama bir saat geçirir."],
+    [
+      "Ofisin, insanların öğle yemeği yediği küçük bir yeşil alanı var.",
+      "Son yeşil alanımıza otopark yapmak istiyorlar."
+    ],
+    [
+      "Kırk çalışmanın incelendiği bir derleme kahvede tehlike bulmadı.",
+      "Doktorlar uyku üzerine bütün araştırmaların bir derlemesini yayımladı."
+    ],
+    ["Fiyat pencerenin büyüklüğüne bağlıdır.", "Gezimiz ne kadar zamanımız olduğuna bağlı."],
+    ["Bu oda için küçük bir lamba yeterli.", "Sınavı bitirmek için yeterli zamanımız yoktu."],
+    ["Savaş sırasında yiyecek kıttı.", "Küçük kasabalarda iyi işler kıttır."],
+    ["Telefon tam da ben banyoya girdiğimde çaldı.", "Söylemeye çalıştığım tam olarak buydu."],
+    ["Masayı beyaz bir örtüyle kapladı.", "Boyamadan önce yeri gazetelerle kapladılar."],
+    [
+      "İki telefonun karşılaştırması pek fark olmadığını gösterdi.",
+      "Dergi on çamaşır makinesinin karşılaştırmasını yayımladı."
+    ],
+    [
+      "Kulüp on sekiz yaşından küçükleri geri çevirdi.",
+      "Otel doluydu ve bizi geri çevirmek zorunda kaldı."
+    ],
+    ["Dairenin tek sakıncası gürültü.", "Burada yaşamanın bir sakıncası, işe giden uzun yoldur."],
+    ["Başkente kıyasla burada yiyecek ucuz.", "Geçen yıla kıyasla daha az ziyaretçimiz oldu."],
+    [
+      "Şirket daha küçük bir ofise taşınarak tasarruf yaptı.",
+      "Evde yemek yaparsak tasarruf edebiliriz."
+    ],
+    ["Sonuçlar ilacın işe yaradığını gösteriyor.", "Yorgun yüzü uyumadığını düşündürüyordu."],
+    [
+      "Şirket iki milyon sterlinlik bir kayıp açıkladı.",
+      "Küçük bir delik büyük bir su kaybına yol açabilir."
+    ],
+    [
+      "Şikâyet etmek istiyorsanız lütfen bunu yazılı olarak yapın.",
+      "Arayacağına söz verdi ama bunu hiç yapmadı."
+    ],
+    ["Çocuklar fıskiyenin suyunda oynuyordu.", "Meydanda, kilisenin önünde büyük bir fıskiye var."],
+    [
+      "Yeni pencereler yatak odasındaki gürültüyü azalttı.",
+      "Dükkân tatilden önce fiyatlarını düşürdü."
+    ],
+    [
+      "İki ekip birlikte çok etkili biçimde çalıştı.",
+      "Tuz bu tür tavaları etkili biçimde temizler."
+    ],
+    [
+      "Göl o kadar durgundu ki dibini görebiliyorduk.",
+      "Böcekler yumurtalarını durgun suya bırakır."
+    ],
+    ["Masasında hiç kâğıt bulundurmaz.", "Tuz yolları buzsuz tutar."],
+    ["Herkes seni anlayabilsin diye yavaş konuş.", "Treni kaçırmasın diye erken çıktı."],
+    ["Köy bir dağın eteğinde yer alır.", "Otelimiz istasyonla deniz arasında yer alıyor."],
+    ["Yeşil yamaçta koyunlar otluyordu.", "Kuru yamaçları zeytin ağaçları kaplar."],
+    ["Nehir üç ülkeden akıp geçer.", "Musluğu aç ve suyun bir dakika akmasına izin ver."],
+    [
+      "Bu şehirde hemşirelere gerçekten ihtiyaç var.",
+      "Rapor daha iyi yollara duyulan ihtiyacı gösteriyor."
+    ],
+    [
+      "Bu öğleden sonra büyük olasılıkla yağmur yağacak.",
+      "Fiyatlar gelecek yıl büyük olasılıkla yine artacak."
+    ],
+    ["Yeni önlemler yolları daha güvenli hâle getirdi.", "Plajı kapatmak gerekli bir önlemdi."],
+    ["Bu ayakkabılar dağ için uygun değil.", "Film on yaşından büyük çocuklar için uygundur."],
+    ["Öğrencilerin yüzde altmışı otobüsle geliyor.", "Dükkân fiyatlarını yüzde on indirdi."],
+    ["Paranın büyük bir payı okullara gidiyor.", "Şirketteki kadınların payı iki katına çıktı."],
+    [
+      "Küresel ısınma yüzünden birçok buzul eriyor.",
+      "Sınıf küresel ısınma üzerine bir rapor yazdı."
+    ],
+    [
+      "Çayımız ve kahvemiz var; ben birincisini tercih ederim.",
+      "Kedilerle köpeklerden birinciler daha az bakım ister."
+    ],
+    [
+      "Arabayı tamir edebilir ya da satabilirdi; ikincisini seçti.",
+      "Kırmızı paltoyla mavi palto arasından ikincisini aldı."
+    ]
+  ]
+}

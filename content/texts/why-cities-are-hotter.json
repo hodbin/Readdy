@@ -1,0 +1,3542 @@
+{
+  "id": "why-cities-are-hotter",
+  "title": "Why Cities Are Hotter",
+  "level": "B2",
+  "status": "draft",
+  "genre": "real",
+  "topic": "geography",
+  "sources": [
+    {
+      "title": "What Are Heat Islands?",
+      "publisher": "United States Environmental Protection Agency",
+      "url": "https://www.epa.gov/heatislands/what-are-heat-islands"
+    },
+    {
+      "title": "Benefits of Trees and Vegetation",
+      "publisher": "United States Environmental Protection Agency",
+      "url": "https://www.epa.gov/heatislands/benefits-trees-and-vegetation"
+    },
+    {
+      "title": "Using Cool Roofs to Reduce Heat Islands",
+      "publisher": "United States Environmental Protection Agency",
+      "url": "https://www.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands"
+    },
+    {
+      "title": "Cool Roofs",
+      "publisher": "Lawrence Berkeley National Laboratory, Heat Island Group",
+      "url": "https://heatisland.lbl.gov/coolscience/cool-roofs"
+    },
+    {
+      "title": "Urban Heat Islands",
+      "publisher": "UCAR Center for Science Education",
+      "url": "https://scied.ucar.edu/learning-zone/climate-change-impacts/urban-heat-islands"
+    },
+    {
+      "title": "Excess heat from air conditioners causes higher nighttime temperatures",
+      "publisher": "Arizona State University News",
+      "url": "https://news.asu.edu/content/excess-heat-air-conditioners-causes-higher-nighttime-temperatures"
+    },
+    {
+      "title": "Heat and health",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"
+    },
+    {
+      "title": "Using water to cope with heat waves in cities",
+      "publisher": "Climate-ADAPT, European Environment Agency",
+      "url": "https://climate-adapt.eea.europa.eu/en/metadata/adaptation-options/water-uses-to-cope-with-heat-waves-in-cities"
+    },
+    {
+      "title": "Stuttgart: combating the heat island effect and poor air quality with ventilation corridors and green-blue infrastructure",
+      "publisher": "Climate-ADAPT, European Environment Agency",
+      "url": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/stuttgart-combating-the-heat-island-effect-and-poor-air-quality-with-green-ventilation-corridors"
+    },
+    {
+      "title": "Urban heat island",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Urban_heat_island"
+    }
+  ],
+  "paragraphs": [
+    [
+      "On a calm summer evening, the centre of a large city may be several degrees warmer than the fields and villages around it.",
+      "This difference was noticed as early as the 1810s by Luke Howard, who found that nights in London were warmer than nights in the surrounding countryside.",
+      "An area of this kind is now called an urban heat island, because it is like an island of warmth in the middle of a cooler region.",
+      "The effect varies from place to place, but its main causes are well understood."
+    ],
+    [
+      "The most important cause is the replacement of natural land by hard surfaces such as asphalt and concrete.",
+      "Many of these are dark, and dark surfaces absorb most of the sun's energy, whereas pale ones reflect a large part of it.",
+      "A traditional dark roof, for instance, reflects only about a fifth of the sunlight and can become far hotter than the air above it.",
+      "Concrete and asphalt also store heat during the day and release it slowly after sunset.",
+      "For this reason, the difference between city and country is usually greatest at night, when open land cools down rapidly but streets and walls still give off the warmth of the afternoon."
+    ],
+    [
+      "The second cause is a lack of plants and water.",
+      "Trees take up water through their roots and lose it through the leaves, where it evaporates, which means that it turns from a liquid into a gas.",
+      "This process uses heat from the air, so a park is cooled in much the same way as wet skin is when it dries.",
+      "In a city, however, much of the ground is sealed, and a great deal of the rain is carried away through pipes before it can evaporate."
+    ],
+    [
+      "The shape of a city matters as well.",
+      "Tall buildings on both sides of a narrow street form a so-called urban canyon, whose walls trap heat that would otherwise escape and block the wind that might carry the warm air away.",
+      "Finally, cars, factories and machines of all kinds produce waste heat, that is, heat which is released without being used.",
+      "Air conditioning is a striking example, since it cools a room by pushing the heat out into the street.",
+      "Researchers at Arizona State University, who used a computer model to study ten very hot days in Phoenix, calculated that this could raise the night-time temperature in some districts by more than one degree Celsius."
+    ],
+    [
+      "The result is a kind of circle: the warmer the city becomes, the more people rely on air conditioning, and the more heat is added to the streets.",
+      "The demand for electricity therefore rises sharply on hot afternoons, and in extreme cases the supply may break down.",
+      "Where this electricity is generated from coal, oil or gas, more carbon dioxide and other harmful substances enter the air as well."
+    ],
+    [
+      "The consequences for health can be more serious still.",
+      "Heat puts the body under stress, and unless it can recover during the night, the danger grows with every day that a heatwave lasts.",
+      "People in cities are often denied this relief, because their nights remain warm.",
+      "Those most at risk are the elderly, young children, people who are already ill and those who work outdoors.",
+      "How deadly heat can be was shown in 2003, when about 70,000 people in Europe died as a result of a single hot summer.",
+      "Poorer families tend to suffer more than others, since their homes may be badly built, air conditioning may be too expensive, and their districts often have fewer trees."
+    ],
+    [
+      "There are several ways in which a city can be made cooler.",
+      "One of these is to plant trees, which provide shade as well as moisture.",
+      "According to a review of more than 300 studies, urban forests are on average 1.6 degrees cooler than parts of the city without any green space.",
+      "However, their effect depends on the local climate and on a sufficient supply of water, which may be scarce precisely when the weather is hottest."
+    ],
+    [
+      "Another method is to paint roofs white or to cover them with a material that reflects sunlight.",
+      "In one comparison, made on a summer afternoon, a white roof was 30 degrees cooler than a black one.",
+      "The rooms below such a roof stay more comfortable, and less energy is needed to cool them.",
+      "Pale roofs have one disadvantage: they also turn away the sun's heat in winter.",
+      "Studies in the United States suggest, however, that this loss is usually small compared with the savings made in summer."
+    ],
+    [
+      "Water can help too: fountains lower the temperature around them, and moving water does so more effectively than still water.",
+      "Stuttgart, a German city that lies in a valley and has little wind, keeps certain hillsides free of buildings so that cool air from above can flow down into the centre."
+    ],
+    [
+      "No single measure is suitable for every city, but the need for all of them is likely to grow.",
+      "More than half of the world's population already lives in cities, and this share is expected to reach about 70 per cent by 2050.",
+      "Urban heat islands are not the cause of global warming, but in a city the effects of the former are added to those of the latter."
+    ]
+  ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "The difference in temperature between city and country is usually largest around midday.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What do we learn about concrete and asphalt?",
+      "options": [
+        "They reflect more sunlight than natural land does.",
+        "They lose their heat faster than open land after sunset.",
+        "They keep part of the day's heat and give it back at night.",
+        "They become hot only when they are wet."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "Why is a park cooler than the streets around it?",
+      "options": [
+        "Evaporating water takes heat out of the air.",
+        "Trees reflect sunlight as white surfaces do.",
+        "The rain there is carried away through pipes.",
+        "Parks are built where the wind is strongest."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The study of Phoenix found that air conditioning could make some parts of the city warmer at night.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the writer describe the use of air conditioning as a kind of circle?",
+      "options": [
+        "The same air is used again and again inside a building.",
+        "It heats the streets, and the extra heat makes people use it more.",
+        "Its use rises in summer and falls in winter.",
+        "Electricity stations have to be built around the city."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "reference",
+      "sentence": "People in cities are often denied this relief, because their nights remain warm.",
+      "word": "this relief",
+      "options": [
+        "being able to afford air conditioning",
+        "leaving the city during a heatwave",
+        "the body's chance to recover at night"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Trees cool a city equally well wherever they are planted, even in very dry periods.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What does the text say about pale roofs?",
+      "options": [
+        "They are useful only in countries with cold winters.",
+        "They make a building warmer in winter and cooler in summer.",
+        "They cost more than they save in the long run.",
+        "They usually save more in summer than they lose in winter."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "In Stuttgart, some land is left without buildings to let cool air reach the centre.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "Urban heat islands are not the cause of global warming, but in a city the effects of the former are added to those of the latter.",
+      "word": "the latter",
+      "options": ["global warming", "urban heat islands", "the world's population"],
+      "answer": 0
+    }
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["Why", "function"],
+        ["Cities", "noun", "city"],
+        ["Are", "verb", "be"],
+        ["Hotter", "adjective", "hot"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["On", "function"],
+            ["a", "function"],
+            ["calm", "adjective", "calm"],
+            ["summer", "noun", "summer"],
+            ["evening", "noun", "evening"],
+            ["the", "function"],
+            ["centre", "noun", "centre"],
+            ["of", "function"],
+            ["a", "function"],
+            ["large", "adjective", "large"],
+            ["city", "noun", "city"],
+            ["may", "function"],
+            ["be", "verb", "be"],
+            ["several", "function"],
+            ["degrees", "noun", "degree"],
+            ["warmer", "adjective", "warm"],
+            ["than", "function"],
+            ["the", "function"],
+            ["fields", "noun", "field"],
+            ["and", "function"],
+            ["villages", "noun", "village"],
+            ["around", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [15, 16],
+              "kind": "grammar",
+              "base": "comparative + than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["difference", "noun", "difference"],
+            ["was", "function"],
+            ["noticed", "verb", "notice"],
+            ["as", "function"],
+            ["early", "adverb", "early"],
+            ["as", "function"],
+            ["the", "function"],
+            ["1810s", "number"],
+            ["by", "function"],
+            ["Luke", "name"],
+            ["Howard", "name"],
+            ["who", "function"],
+            ["found", "verb", "find"],
+            ["that", "function"],
+            ["nights", "noun", "night"],
+            ["in", "function"],
+            ["London", "name"],
+            ["were", "verb", "be"],
+            ["warmer", "adjective", "warm"],
+            ["than", "function"],
+            ["nights", "noun", "night"],
+            ["in", "function"],
+            ["the", "function"],
+            ["surrounding", "adjective", "surrounding"],
+            ["countryside", "noun", "countryside"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "fixed-phrase",
+              "base": "as early as"
+            },
+            {
+              "words": [19, 20],
+              "kind": "grammar",
+              "base": "comparative + than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["An", "function"],
+            ["area", "noun", "area"],
+            ["of", "function"],
+            ["this", "function"],
+            ["kind", "noun", "kind"],
+            ["is", "function"],
+            ["now", "adverb", "now"],
+            ["called", "verb", "call"],
+            ["an", "function"],
+            ["urban", "adjective", "urban"],
+            ["heat", "noun", "heat"],
+            ["island", "noun", "island"],
+            ["because", "function"],
+            ["it", "function"],
+            ["is", "verb", "be"],
+            ["like", "function"],
+            ["an", "function"],
+            ["island", "noun", "island"],
+            ["of", "function"],
+            ["warmth", "noun", "warmth"],
+            ["in", "function"],
+            ["the", "function"],
+            ["middle", "noun", "middle"],
+            ["of", "function"],
+            ["a", "function"],
+            ["cooler", "adjective", "cool"],
+            ["region", "noun", "region"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "of this kind"
+            },
+            {
+              "words": [5, 7],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [9, 10, 11],
+              "kind": "collocation",
+              "base": "urban heat island"
+            },
+            {
+              "words": [20, 21, 22, 23],
+              "kind": "fixed-phrase",
+              "base": "in the middle of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["effect", "noun", "effect"],
+            ["varies", "verb", "vary"],
+            ["from", "function"],
+            ["place", "noun", "place"],
+            ["to", "function"],
+            ["place", "noun", "place"],
+            ["but", "function"],
+            ["its", "function"],
+            ["main", "adjective", "main"],
+            ["causes", "noun", "cause"],
+            ["are", "function"],
+            ["well", "adverb", "well"],
+            ["understood", "verb", "understand"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5, 6],
+              "kind": "fixed-phrase",
+              "base": "from place to place"
+            },
+            {
+              "words": [11, 13],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["most", "function"],
+            ["important", "adjective", "important"],
+            ["cause", "noun", "cause"],
+            ["is", "verb", "be"],
+            ["the", "function"],
+            ["replacement", "noun", "replacement"],
+            ["of", "function"],
+            ["natural", "adjective", "natural"],
+            ["land", "noun", "land"],
+            ["by", "function"],
+            ["hard", "adjective", "hard"],
+            ["surfaces", "noun", "surface"],
+            ["such", "function"],
+            ["as", "function"],
+            ["asphalt", "noun", "asphalt"],
+            ["and", "function"],
+            ["concrete", "noun", "concrete"]
+          ],
+          "units": [
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "such as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Many", "function"],
+            ["of", "function"],
+            ["these", "function"],
+            ["are", "verb", "be"],
+            ["dark", "adjective", "dark"],
+            ["and", "function"],
+            ["dark", "adjective", "dark"],
+            ["surfaces", "noun", "surface"],
+            ["absorb", "verb", "absorb"],
+            ["most", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["sun's", "noun", "sun"],
+            ["energy", "noun", "energy"],
+            ["whereas", "function"],
+            ["pale", "adjective", "pale"],
+            ["ones", "function"],
+            ["reflect", "verb", "reflect"],
+            ["a", "function"],
+            ["large", "adjective", "large"],
+            ["part", "noun", "part"],
+            ["of", "function"],
+            ["it", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["traditional", "adjective", "traditional"],
+            ["dark", "adjective", "dark"],
+            ["roof", "noun", "roof"],
+            ["for", "function"],
+            ["instance", "noun", "instance"],
+            ["reflects", "verb", "reflect"],
+            ["only", "adverb", "only"],
+            ["about", "adverb", "about"],
+            ["a", "function"],
+            ["fifth", "noun", "fifth"],
+            ["of", "function"],
+            ["the", "function"],
+            ["sunlight", "noun", "sunlight"],
+            ["and", "function"],
+            ["can", "function"],
+            ["become", "verb", "become"],
+            ["far", "adverb", "far"],
+            ["hotter", "adjective", "hot"],
+            ["than", "function"],
+            ["the", "function"],
+            ["air", "noun", "air"],
+            ["above", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "fixed-phrase",
+              "base": "for instance"
+            },
+            {
+              "words": [15, 16],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "grammar",
+              "base": "far + comparative + than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Concrete", "noun", "concrete"],
+            ["and", "function"],
+            ["asphalt", "noun", "asphalt"],
+            ["also", "adverb", "also"],
+            ["store", "verb", "store"],
+            ["heat", "noun", "heat"],
+            ["during", "function"],
+            ["the", "function"],
+            ["day", "noun", "day"],
+            ["and", "function"],
+            ["release", "verb", "release"],
+            ["it", "function"],
+            ["slowly", "adverb", "slowly"],
+            ["after", "function"],
+            ["sunset", "noun", "sunset"]
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["this", "function"],
+            ["reason", "noun", "reason"],
+            ["the", "function"],
+            ["difference", "noun", "difference"],
+            ["between", "function"],
+            ["city", "noun", "city"],
+            ["and", "function"],
+            ["country", "noun", "country"],
+            ["is", "verb", "be"],
+            ["usually", "adverb", "usually"],
+            ["greatest", "adjective", "great"],
+            ["at", "function"],
+            ["night", "noun", "night"],
+            ["when", "function"],
+            ["open", "adjective", "open"],
+            ["land", "noun", "land"],
+            ["cools", "verb", "cool"],
+            ["down", "function"],
+            ["rapidly", "adverb", "rapidly"],
+            ["but", "function"],
+            ["streets", "noun", "street"],
+            ["and", "function"],
+            ["walls", "noun", "wall"],
+            ["still", "adverb", "still"],
+            ["give", "verb", "give"],
+            ["off", "function"],
+            ["the", "function"],
+            ["warmth", "noun", "warmth"],
+            ["of", "function"],
+            ["the", "function"],
+            ["afternoon", "noun", "afternoon"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "for this reason"
+            },
+            {
+              "words": [12, 13],
+              "kind": "fixed-phrase",
+              "base": "at night"
+            },
+            {
+              "words": [17, 18],
+              "kind": "phrasal-verb",
+              "base": "cool down"
+            },
+            {
+              "words": [25, 26],
+              "kind": "phrasal-verb",
+              "base": "give off"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["second", "adjective", "second"],
+            ["cause", "noun", "cause"],
+            ["is", "verb", "be"],
+            ["a", "function"],
+            ["lack", "noun", "lack"],
+            ["of", "function"],
+            ["plants", "noun", "plant"],
+            ["and", "function"],
+            ["water", "noun", "water"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "collocation",
+              "base": "a lack of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Trees", "noun", "tree"],
+            ["take", "verb", "take"],
+            ["up", "function"],
+            ["water", "noun", "water"],
+            ["through", "function"],
+            ["their", "function"],
+            ["roots", "noun", "root"],
+            ["and", "function"],
+            ["lose", "verb", "lose"],
+            ["it", "function"],
+            ["through", "function"],
+            ["the", "function"],
+            ["leaves", "noun", "leaf"],
+            ["where", "function"],
+            ["it", "function"],
+            ["evaporates", "verb", "evaporate"],
+            ["which", "function"],
+            ["means", "verb", "mean"],
+            ["that", "function"],
+            ["it", "function"],
+            ["turns", "verb", "turn"],
+            ["from", "function"],
+            ["a", "function"],
+            ["liquid", "noun", "liquid"],
+            ["into", "function"],
+            ["a", "function"],
+            ["gas", "noun", "gas"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "phrasal-verb",
+              "base": "take up"
+            },
+            {
+              "words": [20, 24],
+              "kind": "phrasal-verb",
+              "base": "turn into"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["process", "noun", "process"],
+            ["uses", "verb", "use"],
+            ["heat", "noun", "heat"],
+            ["from", "function"],
+            ["the", "function"],
+            ["air", "noun", "air"],
+            ["so", "function"],
+            ["a", "function"],
+            ["park", "noun", "park"],
+            ["is", "function"],
+            ["cooled", "verb", "cool"],
+            ["in", "function"],
+            ["much", "adverb", "much"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["way", "noun", "way"],
+            ["as", "function"],
+            ["wet", "adjective", "wet"],
+            ["skin", "noun", "skin"],
+            ["is", "function"],
+            ["when", "function"],
+            ["it", "function"],
+            ["dries", "verb", "dry"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [12, 13, 14, 15, 16, 17],
+              "kind": "fixed-phrase",
+              "base": "in much the same way as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["a", "function"],
+            ["city", "noun", "city"],
+            ["however", "adverb", "however"],
+            ["much", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["ground", "noun", "ground"],
+            ["is", "function"],
+            ["sealed", "verb", "seal"],
+            ["and", "function"],
+            ["a", "function"],
+            ["great", "adjective", "great"],
+            ["deal", "noun", "deal"],
+            ["of", "function"],
+            ["the", "function"],
+            ["rain", "noun", "rain"],
+            ["is", "function"],
+            ["carried", "verb", "carry"],
+            ["away", "function"],
+            ["through", "function"],
+            ["pipes", "noun", "pipe"],
+            ["before", "function"],
+            ["it", "function"],
+            ["can", "function"],
+            ["evaporate", "verb", "evaporate"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [11, 12, 13, 14],
+              "kind": "fixed-phrase",
+              "base": "a great deal of"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [18, 19],
+              "kind": "phrasal-verb",
+              "base": "carry away"
+            },
+            {
+              "words": [24, 25],
+              "kind": "grammar",
+              "base": "can + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["shape", "noun", "shape"],
+            ["of", "function"],
+            ["a", "function"],
+            ["city", "noun", "city"],
+            ["matters", "verb", "matter"],
+            ["as", "function"],
+            ["well", "adverb", "well"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "as well"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Tall", "adjective", "tall"],
+            ["buildings", "noun", "building"],
+            ["on", "function"],
+            ["both", "function"],
+            ["sides", "noun", "side"],
+            ["of", "function"],
+            ["a", "function"],
+            ["narrow", "adjective", "narrow"],
+            ["street", "noun", "street"],
+            ["form", "verb", "form"],
+            ["a", "function"],
+            ["so-called", "adjective", "so-called"],
+            ["urban", "adjective", "urban"],
+            ["canyon", "noun", "canyon"],
+            ["whose", "function"],
+            ["walls", "noun", "wall"],
+            ["trap", "verb", "trap"],
+            ["heat", "noun", "heat"],
+            ["that", "function"],
+            ["would", "function"],
+            ["otherwise", "adverb", "otherwise"],
+            ["escape", "verb", "escape"],
+            ["and", "function"],
+            ["block", "verb", "block"],
+            ["the", "function"],
+            ["wind", "noun", "wind"],
+            ["that", "function"],
+            ["might", "function"],
+            ["carry", "verb", "carry"],
+            ["the", "function"],
+            ["warm", "adjective", "warm"],
+            ["air", "noun", "air"],
+            ["away", "function"]
+          ],
+          "units": [
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "urban canyon"
+            },
+            {
+              "words": [19, 21],
+              "kind": "grammar",
+              "base": "would + verb"
+            },
+            {
+              "words": [27, 28],
+              "kind": "grammar",
+              "base": "might + verb"
+            },
+            {
+              "words": [28, 32],
+              "kind": "phrasal-verb",
+              "base": "carry away"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Finally", "adverb", "finally"],
+            ["cars", "noun", "car"],
+            ["factories", "noun", "factory"],
+            ["and", "function"],
+            ["machines", "noun", "machine"],
+            ["of", "function"],
+            ["all", "function"],
+            ["kinds", "noun", "kind"],
+            ["produce", "verb", "produce"],
+            ["waste", "adjective", "waste"],
+            ["heat", "noun", "heat"],
+            ["that", "function"],
+            ["is", "verb", "be"],
+            ["heat", "noun", "heat"],
+            ["which", "function"],
+            ["is", "function"],
+            ["released", "verb", "release"],
+            ["without", "function"],
+            ["being", "function"],
+            ["used", "verb", "use"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "fixed-phrase",
+              "base": "of all kinds"
+            },
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "waste heat"
+            },
+            {
+              "words": [11, 12],
+              "kind": "fixed-phrase",
+              "base": "that is"
+            },
+            {
+              "words": [15, 16],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "grammar",
+              "base": "without being + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Air", "noun", "air"],
+            ["conditioning", "noun", "conditioning"],
+            ["is", "verb", "be"],
+            ["a", "function"],
+            ["striking", "adjective", "striking"],
+            ["example", "noun", "example"],
+            ["since", "function"],
+            ["it", "function"],
+            ["cools", "verb", "cool"],
+            ["a", "function"],
+            ["room", "noun", "room"],
+            ["by", "function"],
+            ["pushing", "verb", "push"],
+            ["the", "function"],
+            ["heat", "noun", "heat"],
+            ["out", "function"],
+            ["into", "function"],
+            ["the", "function"],
+            ["street", "noun", "street"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "air conditioning"
+            },
+            {
+              "words": [4, 5],
+              "kind": "collocation",
+              "base": "a striking example"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "by + -ing"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Researchers", "noun", "researcher"],
+            ["at", "function"],
+            ["Arizona", "name"],
+            ["State", "name"],
+            ["University", "name"],
+            ["who", "function"],
+            ["used", "verb", "use"],
+            ["a", "function"],
+            ["computer", "noun", "computer"],
+            ["model", "noun", "model"],
+            ["to", "function"],
+            ["study", "verb", "study"],
+            ["ten", "number"],
+            ["very", "adverb", "very"],
+            ["hot", "adjective", "hot"],
+            ["days", "noun", "day"],
+            ["in", "function"],
+            ["Phoenix", "name"],
+            ["calculated", "verb", "calculate"],
+            ["that", "function"],
+            ["this", "function"],
+            ["could", "function"],
+            ["raise", "verb", "raise"],
+            ["the", "function"],
+            ["night-time", "noun", "night-time"],
+            ["temperature", "noun", "temperature"],
+            ["in", "function"],
+            ["some", "function"],
+            ["districts", "noun", "district"],
+            ["by", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["one", "number"],
+            ["degree", "noun", "degree"],
+            ["Celsius", "noun", "Celsius"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "computer model"
+            },
+            {
+              "words": [21, 22],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [30, 31],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["result", "noun", "result"],
+            ["is", "verb", "be"],
+            ["a", "function"],
+            ["kind", "noun", "kind"],
+            ["of", "function"],
+            ["circle", "noun", "circle"],
+            ["the", "function"],
+            ["warmer", "adjective", "warm"],
+            ["the", "function"],
+            ["city", "noun", "city"],
+            ["becomes", "verb", "become"],
+            ["the", "function"],
+            ["more", "function"],
+            ["people", "noun", "people"],
+            ["rely", "verb", "rely"],
+            ["on", "function"],
+            ["air", "noun", "air"],
+            ["conditioning", "noun", "conditioning"],
+            ["and", "function"],
+            ["the", "function"],
+            ["more", "function"],
+            ["heat", "noun", "heat"],
+            ["is", "function"],
+            ["added", "verb", "add"],
+            ["to", "function"],
+            ["the", "function"],
+            ["streets", "noun", "street"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "a kind of"
+            },
+            {
+              "words": [7, 8, 12, 13],
+              "kind": "grammar",
+              "base": "the + comparative … the + comparative"
+            },
+            {
+              "words": [15, 16],
+              "kind": "phrasal-verb",
+              "base": "rely on"
+            },
+            {
+              "words": [17, 18],
+              "kind": "fixed-phrase",
+              "base": "air conditioning"
+            },
+            {
+              "words": [23, 24],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["demand", "noun", "demand"],
+            ["for", "function"],
+            ["electricity", "noun", "electricity"],
+            ["therefore", "adverb", "therefore"],
+            ["rises", "verb", "rise"],
+            ["sharply", "adverb", "sharply"],
+            ["on", "function"],
+            ["hot", "adjective", "hot"],
+            ["afternoons", "noun", "afternoon"],
+            ["and", "function"],
+            ["in", "function"],
+            ["extreme", "adjective", "extreme"],
+            ["cases", "noun", "case"],
+            ["the", "function"],
+            ["supply", "noun", "supply"],
+            ["may", "function"],
+            ["break", "verb", "break"],
+            ["down", "function"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "collocation",
+              "base": "demand for"
+            },
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "rise sharply"
+            },
+            {
+              "words": [11, 12, 13],
+              "kind": "fixed-phrase",
+              "base": "in extreme cases"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [17, 18],
+              "kind": "phrasal-verb",
+              "base": "break down"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Where", "function"],
+            ["this", "function"],
+            ["electricity", "noun", "electricity"],
+            ["is", "function"],
+            ["generated", "verb", "generate"],
+            ["from", "function"],
+            ["coal", "noun", "coal"],
+            ["oil", "noun", "oil"],
+            ["or", "function"],
+            ["gas", "noun", "gas"],
+            ["more", "function"],
+            ["carbon", "noun", "carbon"],
+            ["dioxide", "noun", "dioxide"],
+            ["and", "function"],
+            ["other", "function"],
+            ["harmful", "adjective", "harmful"],
+            ["substances", "noun", "substance"],
+            ["enter", "verb", "enter"],
+            ["the", "function"],
+            ["air", "noun", "air"],
+            ["as", "function"],
+            ["well", "adverb", "well"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "fixed-phrase",
+              "base": "carbon dioxide"
+            },
+            {
+              "words": [20, 21],
+              "kind": "fixed-phrase",
+              "base": "as well"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["consequences", "noun", "consequence"],
+            ["for", "function"],
+            ["health", "noun", "health"],
+            ["can", "function"],
+            ["be", "verb", "be"],
+            ["more", "function"],
+            ["serious", "adjective", "serious"],
+            ["still", "adverb", "still"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "grammar",
+              "base": "comparative + still"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Heat", "noun", "heat"],
+            ["puts", "verb", "put"],
+            ["the", "function"],
+            ["body", "noun", "body"],
+            ["under", "function"],
+            ["stress", "noun", "stress"],
+            ["and", "function"],
+            ["unless", "function"],
+            ["it", "function"],
+            ["can", "function"],
+            ["recover", "verb", "recover"],
+            ["during", "function"],
+            ["the", "function"],
+            ["night", "noun", "night"],
+            ["the", "function"],
+            ["danger", "noun", "danger"],
+            ["grows", "verb", "grow"],
+            ["with", "function"],
+            ["every", "function"],
+            ["day", "noun", "day"],
+            ["that", "function"],
+            ["a", "function"],
+            ["heatwave", "noun", "heatwave"],
+            ["lasts", "verb", "last"]
+          ],
+          "units": [
+            {
+              "words": [1, 4, 5],
+              "kind": "collocation",
+              "base": "put under stress"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "can + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["People", "noun", "people"],
+            ["in", "function"],
+            ["cities", "noun", "city"],
+            ["are", "function"],
+            ["often", "adverb", "often"],
+            ["denied", "verb", "deny"],
+            ["this", "function"],
+            ["relief", "noun", "relief"],
+            ["because", "function"],
+            ["their", "function"],
+            ["nights", "noun", "night"],
+            ["remain", "verb", "remain"],
+            ["warm", "adjective", "warm"]
+          ],
+          "units": [
+            {
+              "words": [3, 5],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Those", "function"],
+            ["most", "adverb", "most"],
+            ["at", "function"],
+            ["risk", "noun", "risk"],
+            ["are", "verb", "be"],
+            ["the", "function"],
+            ["elderly", "noun", "elderly"],
+            ["young", "adjective", "young"],
+            ["children", "noun", "child"],
+            ["people", "noun", "people"],
+            ["who", "function"],
+            ["are", "verb", "be"],
+            ["already", "adverb", "already"],
+            ["ill", "adjective", "ill"],
+            ["and", "function"],
+            ["those", "function"],
+            ["who", "function"],
+            ["work", "verb", "work"],
+            ["outdoors", "adverb", "outdoors"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "at risk"
+            },
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "the elderly"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["How", "function"],
+            ["deadly", "adjective", "deadly"],
+            ["heat", "noun", "heat"],
+            ["can", "function"],
+            ["be", "verb", "be"],
+            ["was", "function"],
+            ["shown", "verb", "show"],
+            ["in", "function"],
+            ["2003", "number"],
+            ["when", "function"],
+            ["about", "adverb", "about"],
+            ["70", "number"],
+            ["000", "number"],
+            ["people", "noun", "people"],
+            ["in", "function"],
+            ["Europe", "name"],
+            ["died", "verb", "die"],
+            ["as", "function"],
+            ["a", "function"],
+            ["result", "noun", "result"],
+            ["of", "function"],
+            ["a", "function"],
+            ["single", "adjective", "single"],
+            ["hot", "adjective", "hot"],
+            ["summer", "noun", "summer"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [17, 18, 19, 20],
+              "kind": "fixed-phrase",
+              "base": "as a result of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Poorer", "adjective", "poor"],
+            ["families", "noun", "family"],
+            ["tend", "verb", "tend"],
+            ["to", "function"],
+            ["suffer", "verb", "suffer"],
+            ["more", "adverb", "more"],
+            ["than", "function"],
+            ["others", "function"],
+            ["since", "function"],
+            ["their", "function"],
+            ["homes", "noun", "home"],
+            ["may", "function"],
+            ["be", "function"],
+            ["badly", "adverb", "badly"],
+            ["built", "verb", "build"],
+            ["air", "noun", "air"],
+            ["conditioning", "noun", "conditioning"],
+            ["may", "function"],
+            ["be", "verb", "be"],
+            ["too", "adverb", "too"],
+            ["expensive", "adjective", "expensive"],
+            ["and", "function"],
+            ["their", "function"],
+            ["districts", "noun", "district"],
+            ["often", "adverb", "often"],
+            ["have", "verb", "have"],
+            ["fewer", "function"],
+            ["trees", "noun", "tree"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "tend to"
+            },
+            {
+              "words": [11, 12, 14],
+              "kind": "grammar",
+              "base": "may be + past participle"
+            },
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "air conditioning"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "may + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["There", "function"],
+            ["are", "verb", "be"],
+            ["several", "function"],
+            ["ways", "noun", "way"],
+            ["in", "function"],
+            ["which", "function"],
+            ["a", "function"],
+            ["city", "noun", "city"],
+            ["can", "function"],
+            ["be", "function"],
+            ["made", "verb", "make"],
+            ["cooler", "adjective", "cool"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10],
+              "kind": "grammar",
+              "base": "can be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "function"],
+            ["of", "function"],
+            ["these", "function"],
+            ["is", "verb", "be"],
+            ["to", "function"],
+            ["plant", "verb", "plant"],
+            ["trees", "noun", "tree"],
+            ["which", "function"],
+            ["provide", "verb", "provide"],
+            ["shade", "noun", "shade"],
+            ["as", "function"],
+            ["well", "adverb", "well"],
+            ["as", "function"],
+            ["moisture", "noun", "moisture"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "plant a tree"
+            },
+            {
+              "words": [10, 11, 12],
+              "kind": "fixed-phrase",
+              "base": "as well as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["According", "function"],
+            ["to", "function"],
+            ["a", "function"],
+            ["review", "noun", "review"],
+            ["of", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["300", "number"],
+            ["studies", "noun", "study"],
+            ["urban", "adjective", "urban"],
+            ["forests", "noun", "forest"],
+            ["are", "verb", "be"],
+            ["on", "function"],
+            ["average", "noun", "average"],
+            ["1", "number"],
+            ["6", "number"],
+            ["degrees", "noun", "degree"],
+            ["cooler", "adjective", "cool"],
+            ["than", "function"],
+            ["parts", "noun", "part"],
+            ["of", "function"],
+            ["the", "function"],
+            ["city", "noun", "city"],
+            ["without", "function"],
+            ["any", "function"],
+            ["green", "adjective", "green"],
+            ["space", "noun", "space"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "according to"
+            },
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            },
+            {
+              "words": [12, 13],
+              "kind": "fixed-phrase",
+              "base": "on average"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "comparative + than"
+            },
+            {
+              "words": [25, 26],
+              "kind": "collocation",
+              "base": "green space"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["However", "adverb", "however"],
+            ["their", "function"],
+            ["effect", "noun", "effect"],
+            ["depends", "verb", "depend"],
+            ["on", "function"],
+            ["the", "function"],
+            ["local", "adjective", "local"],
+            ["climate", "noun", "climate"],
+            ["and", "function"],
+            ["on", "function"],
+            ["a", "function"],
+            ["sufficient", "adjective", "sufficient"],
+            ["supply", "noun", "supply"],
+            ["of", "function"],
+            ["water", "noun", "water"],
+            ["which", "function"],
+            ["may", "function"],
+            ["be", "verb", "be"],
+            ["scarce", "adjective", "scarce"],
+            ["precisely", "adverb", "precisely"],
+            ["when", "function"],
+            ["the", "function"],
+            ["weather", "noun", "weather"],
+            ["is", "verb", "be"],
+            ["hottest", "adjective", "hot"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "may + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Another", "function"],
+            ["method", "noun", "method"],
+            ["is", "verb", "be"],
+            ["to", "function"],
+            ["paint", "verb", "paint"],
+            ["roofs", "noun", "roof"],
+            ["white", "adjective", "white"],
+            ["or", "function"],
+            ["to", "function"],
+            ["cover", "verb", "cover"],
+            ["them", "function"],
+            ["with", "function"],
+            ["a", "function"],
+            ["material", "noun", "material"],
+            ["that", "function"],
+            ["reflects", "verb", "reflect"],
+            ["sunlight", "noun", "sunlight"]
+          ],
+          "units": [
+            {
+              "words": [9, 11],
+              "kind": "phrasal-verb",
+              "base": "cover with"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["one", "function"],
+            ["comparison", "noun", "comparison"],
+            ["made", "verb", "make"],
+            ["on", "function"],
+            ["a", "function"],
+            ["summer", "noun", "summer"],
+            ["afternoon", "noun", "afternoon"],
+            ["a", "function"],
+            ["white", "adjective", "white"],
+            ["roof", "noun", "roof"],
+            ["was", "verb", "be"],
+            ["30", "number"],
+            ["degrees", "noun", "degree"],
+            ["cooler", "adjective", "cool"],
+            ["than", "function"],
+            ["a", "function"],
+            ["black", "adjective", "black"],
+            ["one", "function"]
+          ],
+          "units": [
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "comparative + than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["rooms", "noun", "room"],
+            ["below", "function"],
+            ["such", "function"],
+            ["a", "function"],
+            ["roof", "noun", "roof"],
+            ["stay", "verb", "stay"],
+            ["more", "function"],
+            ["comfortable", "adjective", "comfortable"],
+            ["and", "function"],
+            ["less", "function"],
+            ["energy", "noun", "energy"],
+            ["is", "function"],
+            ["needed", "verb", "need"],
+            ["to", "function"],
+            ["cool", "verb", "cool"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Pale", "adjective", "pale"],
+            ["roofs", "noun", "roof"],
+            ["have", "verb", "have"],
+            ["one", "function"],
+            ["disadvantage", "noun", "disadvantage"],
+            ["they", "function"],
+            ["also", "adverb", "also"],
+            ["turn", "verb", "turn"],
+            ["away", "function"],
+            ["the", "function"],
+            ["sun's", "noun", "sun"],
+            ["heat", "noun", "heat"],
+            ["in", "function"],
+            ["winter", "noun", "winter"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "turn away"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Studies", "noun", "study"],
+            ["in", "function"],
+            ["the", "function"],
+            ["United", "name"],
+            ["States", "name"],
+            ["suggest", "verb", "suggest"],
+            ["however", "adverb", "however"],
+            ["that", "function"],
+            ["this", "function"],
+            ["loss", "noun", "loss"],
+            ["is", "verb", "be"],
+            ["usually", "adverb", "usually"],
+            ["small", "adjective", "small"],
+            ["compared", "verb", "compare"],
+            ["with", "function"],
+            ["the", "function"],
+            ["savings", "noun", "saving"],
+            ["made", "verb", "make"],
+            ["in", "function"],
+            ["summer", "noun", "summer"]
+          ],
+          "units": [
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "compared with"
+            },
+            {
+              "words": [16, 17],
+              "kind": "collocation",
+              "base": "make savings"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Water", "noun", "water"],
+            ["can", "function"],
+            ["help", "verb", "help"],
+            ["too", "adverb", "too"],
+            ["fountains", "noun", "fountain"],
+            ["lower", "verb", "lower"],
+            ["the", "function"],
+            ["temperature", "noun", "temperature"],
+            ["around", "function"],
+            ["them", "function"],
+            ["and", "function"],
+            ["moving", "adjective", "moving"],
+            ["water", "noun", "water"],
+            ["does", "verb", "do"],
+            ["so", "function"],
+            ["more", "function"],
+            ["effectively", "adverb", "effectively"],
+            ["than", "function"],
+            ["still", "adjective", "still"],
+            ["water", "noun", "water"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "do so"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Stuttgart", "name"],
+            ["a", "function"],
+            ["German", "adjective", "German"],
+            ["city", "noun", "city"],
+            ["that", "function"],
+            ["lies", "verb", "lie"],
+            ["in", "function"],
+            ["a", "function"],
+            ["valley", "noun", "valley"],
+            ["and", "function"],
+            ["has", "verb", "have"],
+            ["little", "function"],
+            ["wind", "noun", "wind"],
+            ["keeps", "verb", "keep"],
+            ["certain", "function"],
+            ["hillsides", "noun", "hillside"],
+            ["free", "adjective", "free"],
+            ["of", "function"],
+            ["buildings", "noun", "building"],
+            ["so", "function"],
+            ["that", "function"],
+            ["cool", "adjective", "cool"],
+            ["air", "noun", "air"],
+            ["from", "function"],
+            ["above", "adverb", "above"],
+            ["can", "function"],
+            ["flow", "verb", "flow"],
+            ["down", "function"],
+            ["into", "function"],
+            ["the", "function"],
+            ["centre", "noun", "centre"]
+          ],
+          "units": [
+            {
+              "words": [13, 16, 17],
+              "kind": "collocation",
+              "base": "keep free of"
+            },
+            {
+              "words": [19, 20],
+              "kind": "fixed-phrase",
+              "base": "so that"
+            },
+            {
+              "words": [25, 26],
+              "kind": "grammar",
+              "base": "can + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["No", "function"],
+            ["single", "adjective", "single"],
+            ["measure", "noun", "measure"],
+            ["is", "verb", "be"],
+            ["suitable", "adjective", "suitable"],
+            ["for", "function"],
+            ["every", "function"],
+            ["city", "noun", "city"],
+            ["but", "function"],
+            ["the", "function"],
+            ["need", "noun", "need"],
+            ["for", "function"],
+            ["all", "function"],
+            ["of", "function"],
+            ["them", "function"],
+            ["is", "verb", "be"],
+            ["likely", "adjective", "likely"],
+            ["to", "function"],
+            ["grow", "verb", "grow"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "collocation",
+              "base": "need for"
+            },
+            {
+              "words": [15, 16, 17],
+              "kind": "fixed-phrase",
+              "base": "be likely to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["More", "function"],
+            ["than", "function"],
+            ["half", "noun", "half"],
+            ["of", "function"],
+            ["the", "function"],
+            ["world's", "noun", "world"],
+            ["population", "noun", "population"],
+            ["already", "adverb", "already"],
+            ["lives", "verb", "live"],
+            ["in", "function"],
+            ["cities", "noun", "city"],
+            ["and", "function"],
+            ["this", "function"],
+            ["share", "noun", "share"],
+            ["is", "function"],
+            ["expected", "verb", "expect"],
+            ["to", "function"],
+            ["reach", "verb", "reach"],
+            ["about", "adverb", "about"],
+            ["70", "number"],
+            ["per", "function"],
+            ["cent", "noun", "cent"],
+            ["by", "function"],
+            ["2050", "number"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            },
+            {
+              "words": [14, 15, 16],
+              "kind": "grammar",
+              "base": "be expected to + verb"
+            },
+            {
+              "words": [20, 21],
+              "kind": "fixed-phrase",
+              "base": "per cent"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Urban", "adjective", "urban"],
+            ["heat", "noun", "heat"],
+            ["islands", "noun", "island"],
+            ["are", "verb", "be"],
+            ["not", "function"],
+            ["the", "function"],
+            ["cause", "noun", "cause"],
+            ["of", "function"],
+            ["global", "adjective", "global"],
+            ["warming", "noun", "warming"],
+            ["but", "function"],
+            ["in", "function"],
+            ["a", "function"],
+            ["city", "noun", "city"],
+            ["the", "function"],
+            ["effects", "noun", "effect"],
+            ["of", "function"],
+            ["the", "function"],
+            ["former", "noun", "former"],
+            ["are", "function"],
+            ["added", "verb", "add"],
+            ["to", "function"],
+            ["those", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["latter", "noun", "latter"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "collocation",
+              "base": "urban heat island"
+            },
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "global warming"
+            },
+            {
+              "words": [17, 18],
+              "kind": "fixed-phrase",
+              "base": "the former"
+            },
+            {
+              "words": [19, 20],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [24, 25],
+              "kind": "fixed-phrase",
+              "base": "the latter"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 1],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "The first visitors arrived as early as six in the morning.",
+          "spans": [[27, 38]]
+        },
+        {
+          "text": "People grew wheat here as early as the tenth century.",
+          "spans": [[23, 34]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "The noise could be heard in the surrounding streets.",
+          "spans": [[32, 43]]
+        },
+        {
+          "text": "The town and the surrounding villages share one hospital.",
+          "spans": [[17, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [25],
+      "sentences": [
+        {
+          "text": "They left the city and bought a farmhouse in the countryside.",
+          "spans": [[49, 60]]
+        },
+        {
+          "text": "We cycled through quiet countryside with hardly any houses.",
+          "spans": [[24, 35]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "Accidents of this kind happen every winter.",
+          "spans": [[10, 22]]
+        },
+        {
+          "text": "I have never seen a building of this kind before.",
+          "spans": [[29, 41]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [9, 10, 11],
+      "sentences": [
+        {
+          "text": "An urban heat island is easiest to notice on a still night.",
+          "spans": [[3, 20]]
+        },
+        {
+          "text": "New parks may weaken the urban heat island in our town.",
+          "spans": [[25, 42]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [20, 21, 22, 23],
+      "sentences": [
+        {
+          "text": "A tall clock stands in the middle of the square.",
+          "spans": [[20, 36]]
+        },
+        {
+          "text": "There is a small island in the middle of the lake.",
+          "spans": [[24, 40]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Traffic is one of the main problems of urban life.",
+          "spans": [[39, 44]]
+        },
+        {
+          "text": "Many urban families live in flats without a garden.",
+          "spans": [[5, 10]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "We sat close to the fire and enjoyed its warmth.",
+          "spans": [[41, 47]]
+        },
+        {
+          "text": "A good coat keeps the warmth of your body in.",
+          "spans": [[22, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [3, 4, 5, 6],
+      "sentences": [
+        {
+          "text": "The price of bread differs from place to place.",
+          "spans": [[27, 46]]
+        },
+        {
+          "text": "The family moved from place to place, looking for work.",
+          "spans": [[17, 36]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The price varies with the size of the room.",
+          "spans": [[10, 16]]
+        },
+        {
+          "text": "Opening hours vary from shop to shop.",
+          "spans": [[14, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "She enjoys quiet hobbies such as painting and reading.",
+          "spans": [[25, 32]]
+        },
+        {
+          "text": "Animals such as foxes come out after dark.",
+          "spans": [[8, 15]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The replacement of the old windows took three days.",
+          "spans": [[4, 15]]
+        },
+        {
+          "text": "The replacement of workers by machines worries many people.",
+          "spans": [[4, 15]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The bridge is made of steel and concrete.",
+          "spans": [[32, 40]]
+        },
+        {
+          "text": "They poured concrete for the floor of the garage.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Dry earth can absorb a lot of rain.",
+          "spans": [[14, 20]]
+        },
+        {
+          "text": "This cloth absorbs water better than paper does.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "She painted the bedroom a pale blue.",
+          "spans": [[26, 30]]
+        },
+        {
+          "text": "A dark tie looks good with a pale shirt.",
+          "spans": [[29, 33]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "Snow reflects so much light that it hurts the eyes.",
+          "spans": [[5, 13]]
+        },
+        {
+          "text": "The calm lake reflected the mountains like a mirror.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Some birds, for instance penguins, cannot fly.",
+          "spans": [[12, 24]]
+        },
+        {
+          "text": "You could learn an instrument, for instance the piano.",
+          "spans": [[31, 43]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Farmers store the potatoes in a cool, dark room.",
+          "spans": [[8, 13]]
+        },
+        {
+          "text": "This battery can store enough energy for a whole day.",
+          "spans": [[17, 22]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The old heater releases its heat slowly.",
+          "spans": [[15, 23]]
+        },
+        {
+          "text": "The factory released dirty water into the river.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "The road was icy. For this reason, the bus was late.",
+          "spans": [[18, 33]]
+        },
+        {
+          "text": "He is afraid of heights; for this reason, he never flies.",
+          "spans": [[25, 40]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "The museum is closed at night.",
+          "spans": [[21, 29]]
+        },
+        {
+          "text": "Owls hunt at night and sleep during the day.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [17, 18],
+      "sentences": [
+        {
+          "text": "Wait until the soup cools down before you eat it.",
+          "spans": [[20, 30]]
+        },
+        {
+          "text": "The engine must cool down before we can touch it.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [25, 26],
+      "sentences": [
+        {
+          "text": "These old lamps give off a lot of heat.",
+          "spans": [[16, 24]]
+        },
+        {
+          "text": "The flowers gave off a sweet smell in the evening.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "The water rose rapidly and reached the houses in an hour.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "His English improved rapidly after he moved to Ireland.",
+          "spans": [[21, 28]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "The plan failed because of a lack of money.",
+          "spans": [[27, 36]]
+        },
+        {
+          "text": "A lack of sleep makes it hard to concentrate.",
+          "spans": [[0, 9]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "Plants take up water from the soil.",
+          "spans": [[7, 14]]
+        },
+        {
+          "text": "The dry sponge quickly took up all the milk.",
+          "spans": [[23, 30]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [20, 24],
+      "sentences": [
+        {
+          "text": "Below zero, water turns into ice.",
+          "spans": [[18, 28]]
+        },
+        {
+          "text": "The rain turned the path into mud.",
+          "spans": [
+            [9, 15],
+            [25, 29]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The roots of the old oak go deep into the ground.",
+          "spans": [[4, 9]]
+        },
+        {
+          "text": "Pull the weed out with its roots, or it will grow again.",
+          "spans": [[27, 32]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "The water in the pan evaporated and the rice burned.",
+          "spans": [[21, 31]]
+        },
+        {
+          "text": "Perfume evaporates quickly if the bottle is left open.",
+          "spans": [[8, 18]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "Oil is a liquid, but it does not mix with water.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "A clear liquid was dripping from under the car.",
+          "spans": [[8, 14]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [12, 13, 14, 15, 16, 17],
+      "sentences": [
+        {
+          "text": "She teaches in much the same way as her mother did.",
+          "spans": [[12, 35]]
+        },
+        {
+          "text": "The new machine works in much the same way as the old one.",
+          "spans": [[22, 45]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Making cheese is a slow process.",
+          "spans": [[24, 31]]
+        },
+        {
+          "text": "The whole process takes three weeks from start to finish.",
+          "spans": [[10, 17]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [11, 12, 13, 14],
+      "sentences": [
+        {
+          "text": "The new job took a great deal of time.",
+          "spans": [[17, 32]]
+        },
+        {
+          "text": "They spent a great deal of money on the wedding.",
+          "spans": [[11, 26]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [18, 19],
+      "sentences": [
+        {
+          "text": "The flood carried away a wooden bridge.",
+          "spans": [[10, 22]]
+        },
+        {
+          "text": "Two men came and carried the old sofa away.",
+          "spans": [
+            [17, 24],
+            [38, 42]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The workers sealed the cracks so that no water could enter.",
+          "spans": [[12, 18]]
+        },
+        {
+          "text": "The floor of the bathroom must be sealed against water.",
+          "spans": [[34, 40]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "The pipes froze, so we had no water for two days.",
+          "spans": [[4, 9]]
+        },
+        {
+          "text": "A broken pipe flooded the kitchen.",
+          "spans": [[9, 13]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "She speaks French and a little Arabic as well.",
+          "spans": [[38, 45]]
+        },
+        {
+          "text": "Bring your brother as well if he is free.",
+          "spans": [[19, 26]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "Price matters, but quality is more important.",
+          "spans": [[6, 13]]
+        },
+        {
+          "text": "It does not matter who started the argument.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "The street is an urban canyon that gets little sun.",
+          "spans": [[17, 29]]
+        },
+        {
+          "text": "Dirty air stays for hours in an urban canyon like this one.",
+          "spans": [[32, 44]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The houses form a circle around a small garden.",
+          "spans": [[11, 15]]
+        },
+        {
+          "text": "Three short rivers form the border of the park.",
+          "spans": [[19, 23]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The so-called fast train takes four hours.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "He was one of the so-called sleepwalkers, who rise at night.",
+          "spans": [[18, 27]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "Thick curtains trap warm air inside the room.",
+          "spans": [[15, 19]]
+        },
+        {
+          "text": "Wool keeps us warm because it traps air.",
+          "spans": [[30, 35]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "Take the map; otherwise we will get lost.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "The grant helps students who could not otherwise study.",
+          "spans": [[39, 48]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "A fallen tree blocked the road all morning.",
+          "spans": [[14, 21]]
+        },
+        {
+          "text": "The new building blocks our view of the sea.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [5, 6, 7],
+      "sentences": [
+        {
+          "text": "The shop sells tools of all kinds.",
+          "spans": [[21, 33]]
+        },
+        {
+          "text": "People of all kinds came to the festival.",
+          "spans": [[7, 19]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The pool is warmed by waste heat from a power station.",
+          "spans": [[22, 32]]
+        },
+        {
+          "text": "The bakery uses the waste heat of its ovens to warm the shop.",
+          "spans": [[20, 30]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "He was born in a leap year, that is, a year of 366 days.",
+          "spans": [[28, 35]]
+        },
+        {
+          "text": "She works part-time, that is, twenty hours a week.",
+          "spans": [[21, 28]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "The air conditioning in the office is too cold for me.",
+          "spans": [[4, 20]]
+        },
+        {
+          "text": "Without air conditioning, the car was like an oven.",
+          "spans": [[8, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The tower is a striking example of modern building.",
+          "spans": [[15, 31]]
+        },
+        {
+          "text": "His career is a striking example of what hard work can do.",
+          "spans": [[16, 32]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "The team built a computer model of the river.",
+          "spans": [[17, 31]]
+        },
+        {
+          "text": "A computer model shows how the fire could spread.",
+          "spans": [[2, 16]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [30, 31],
+      "sentences": [
+        {
+          "text": "The journey took more than nine hours.",
+          "spans": [[17, 26]]
+        },
+        {
+          "text": "More than a hundred people applied for the job.",
+          "spans": [[0, 9]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "The new boiler raised the temperature of the pool.",
+          "spans": [[15, 21]]
+        },
+        {
+          "text": "They decided to raise the ceiling by half a metre.",
+          "spans": [[16, 21]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [28],
+      "sentences": [
+        {
+          "text": "Rents are lower in the outer districts of the city.",
+          "spans": [[29, 38]]
+        },
+        {
+          "text": "This is one of the oldest districts of the town.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "A tomato is really a kind of fruit.",
+          "spans": [[19, 28]]
+        },
+        {
+          "text": "They used a kind of glue made from flour.",
+          "spans": [[10, 19]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "Many villages rely on a single bus.",
+          "spans": [[14, 21]]
+        },
+        {
+          "text": "You cannot rely on the weather in April.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "The demand for umbrellas rises in autumn.",
+          "spans": [[4, 14]]
+        },
+        {
+          "text": "There is little demand for large cars in this town.",
+          "spans": [[16, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The number of visitors rises sharply in July.",
+          "spans": [[23, 36]]
+        },
+        {
+          "text": "House prices rose sharply after the new station opened.",
+          "spans": [[13, 25]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [11, 12, 13],
+      "sentences": [
+        {
+          "text": "The illness can, in extreme cases, lead to blindness.",
+          "spans": [[17, 33]]
+        },
+        {
+          "text": "In extreme cases, the school may ask a pupil to leave.",
+          "spans": [[0, 16]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [17, 18],
+      "sentences": [
+        {
+          "text": "The lift broke down with six people inside.",
+          "spans": [[9, 19]]
+        },
+        {
+          "text": "Old machines break down when they are used all day.",
+          "spans": [[13, 23]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "The storm cut the gas supply to the whole street.",
+          "spans": [[22, 28]]
+        },
+        {
+          "text": "When the supply of fish is low, prices go up.",
+          "spans": [[9, 15]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "Trees take in carbon dioxide and give us oxygen.",
+          "spans": [[14, 28]]
+        },
+        {
+          "text": "The bubbles in fizzy drinks are carbon dioxide.",
+          "spans": [[32, 46]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The wind farm generates power for two towns.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "Most of our electricity is generated from water.",
+          "spans": [[27, 36]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Too much sun is harmful to the skin.",
+          "spans": [[16, 23]]
+        },
+        {
+          "text": "The factory was closed because of harmful smoke.",
+          "spans": [[34, 41]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The bottle contains a dangerous substance.",
+          "spans": [[32, 41]]
+        },
+        {
+          "text": "Some natural substances can be poisonous.",
+          "spans": [[13, 23]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "He drove too fast and had to face the consequences.",
+          "spans": [[38, 50]]
+        },
+        {
+          "text": "The strike had serious consequences for the company.",
+          "spans": [[23, 35]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [1, 4, 5],
+      "sentences": [
+        {
+          "text": "A new baby can put parents under stress.",
+          "spans": [
+            [15, 18],
+            [27, 39]
+          ]
+        },
+        {
+          "text": "Long hours put the nurses under stress.",
+          "spans": [
+            [11, 14],
+            [26, 38]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "It took her a month to recover from the flu.",
+          "spans": [[23, 30]]
+        },
+        {
+          "text": "Runners need a day of rest to recover.",
+          "spans": [[30, 37]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "During the heatwave, the schools closed at noon.",
+          "spans": [[11, 19]]
+        },
+        {
+          "text": "The heatwave ended with a heavy storm.",
+          "spans": [[4, 12]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The prisoners were denied any contact with their families.",
+          "spans": [[19, 25]]
+        },
+        {
+          "text": "No child should be denied a good education.",
+          "spans": [[19, 25]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The cool rain brought relief after a week of heat.",
+          "spans": [[22, 28]]
+        },
+        {
+          "text": "The tablets gave him some relief from the pain.",
+          "spans": [[26, 32]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Please remain in your seats until the bus stops.",
+          "spans": [[7, 13]]
+        },
+        {
+          "text": "The cause of the fire remains unknown.",
+          "spans": [[22, 29]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "Without a new roof, the paintings are at risk.",
+          "spans": [[38, 45]]
+        },
+        {
+          "text": "Smokers are more at risk than other people.",
+          "spans": [[17, 24]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The bus is free for the elderly.",
+          "spans": [[20, 31]]
+        },
+        {
+          "text": "Volunteers bring hot meals to the elderly in winter.",
+          "spans": [[30, 41]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [17, 18, 19, 20],
+      "sentences": [
+        {
+          "text": "Two flights were cancelled as a result of the fog.",
+          "spans": [[27, 41]]
+        },
+        {
+          "text": "She lost her voice as a result of a bad cold.",
+          "spans": [[19, 33]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The bite of this snake can be deadly.",
+          "spans": [[30, 36]]
+        },
+        {
+          "text": "The ice made the mountain road deadly.",
+          "spans": [[31, 37]]
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "People tend to eat more in cold weather.",
+          "spans": [[7, 14]]
+        },
+        {
+          "text": "Small shops tend to be more expensive.",
+          "spans": [[12, 19]]
+        }
+      ]
+    },
+    {
+      "at": [5, 5],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Small shops suffer most when a new motorway opens.",
+          "spans": [[12, 18]]
+        },
+        {
+          "text": "The crops suffered badly during the dry spring.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The children planted a tree behind the school.",
+          "spans": [
+            [13, 20],
+            [23, 27]
+          ]
+        },
+        {
+          "text": "Volunteers plant trees along the river every autumn.",
+          "spans": [[11, 22]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [10, 11, 12],
+      "sentences": [
+        {
+          "text": "The hotel has a pool as well as a private beach.",
+          "spans": [[21, 31]]
+        },
+        {
+          "text": "She writes songs as well as singing them.",
+          "spans": [[17, 27]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The hotel provides towels for the beach.",
+          "spans": [[10, 18]]
+        },
+        {
+          "text": "These cows provide milk for the whole village.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "We ate our lunch in the shade of a big tree.",
+          "spans": [[24, 29]]
+        },
+        {
+          "text": "Leave the car in the shade, or it will get too hot.",
+          "spans": [[21, 26]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Too much moisture in the wall caused the paint to fall off.",
+          "spans": [[9, 17]]
+        },
+        {
+          "text": "These plants need little moisture and a lot of sun.",
+          "spans": [[25, 33]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "According to the timetable, the last train leaves at ten.",
+          "spans": [[0, 12]]
+        },
+        {
+          "text": "According to her doctor, she needs more rest.",
+          "spans": [[0, 12]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "On average, I read two books a month.",
+          "spans": [[0, 10]]
+        },
+        {
+          "text": "A visitor spends, on average, one hour in the museum.",
+          "spans": [[18, 28]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [25, 26],
+      "sentences": [
+        {
+          "text": "The office has a small green space where people eat lunch.",
+          "spans": [[23, 34]]
+        },
+        {
+          "text": "They want to build a car park on our last green space.",
+          "spans": [[42, 53]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "A review of forty studies found no danger in coffee.",
+          "spans": [[2, 8]]
+        },
+        {
+          "text": "The doctors published a review of all the research on sleep.",
+          "spans": [[24, 30]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "The price depends on the size of the window.",
+          "spans": [[10, 20]]
+        },
+        {
+          "text": "Our trip depends on how much time we have.",
+          "spans": [[9, 19]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "One small lamp is sufficient for this room.",
+          "spans": [[18, 28]]
+        },
+        {
+          "text": "We did not have sufficient time to finish the test.",
+          "spans": [[16, 26]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "Food was scarce during the war.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "Good jobs are scarce in small towns.",
+          "spans": [[14, 20]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "The phone rang precisely when I got into the bath.",
+          "spans": [[15, 24]]
+        },
+        {
+          "text": "That is precisely what I was trying to say.",
+          "spans": [[8, 17]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [9, 11],
+      "sentences": [
+        {
+          "text": "She covered the table with a white cloth.",
+          "spans": [
+            [4, 11],
+            [22, 26]
+          ]
+        },
+        {
+          "text": "They covered the floor with newspapers before painting.",
+          "spans": [
+            [5, 12],
+            [23, 27]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "A comparison of the two phones showed little difference.",
+          "spans": [[2, 12]]
+        },
+        {
+          "text": "The magazine published a comparison of ten washing machines.",
+          "spans": [[25, 35]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "The club turned away anyone under eighteen.",
+          "spans": [[9, 20]]
+        },
+        {
+          "text": "The hotel was full and had to turn us away.",
+          "spans": [
+            [30, 34],
+            [38, 42]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The only disadvantage of the flat is the noise.",
+          "spans": [[9, 21]]
+        },
+        {
+          "text": "One disadvantage of living here is the long journey to work.",
+          "spans": [[4, 16]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "Food is cheap here compared with the capital.",
+          "spans": [[19, 32]]
+        },
+        {
+          "text": "Compared with last year, we had fewer visitors.",
+          "spans": [[0, 13]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "The company made savings by moving to a smaller office.",
+          "spans": [[12, 24]]
+        },
+        {
+          "text": "We can make savings if we cook at home.",
+          "spans": [[7, 19]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The results suggest that the medicine works.",
+          "spans": [[12, 19]]
+        },
+        {
+          "text": "Her tired face suggested that she had not slept.",
+          "spans": [[15, 24]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The company reported a loss of two million pounds.",
+          "spans": [[23, 27]]
+        },
+        {
+          "text": "A small hole can cause a great loss of water.",
+          "spans": [[31, 35]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "If you want to complain, please do so in writing.",
+          "spans": [[32, 37]]
+        },
+        {
+          "text": "He promised to call, but he never did so.",
+          "spans": [[34, 40]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Children were playing in the water of the fountain.",
+          "spans": [[42, 50]]
+        },
+        {
+          "text": "The square has a large fountain in front of the church.",
+          "spans": [[23, 31]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The new windows lowered the noise in the bedroom.",
+          "spans": [[16, 23]]
+        },
+        {
+          "text": "The shop lowered its prices before the holiday.",
+          "spans": [[9, 16]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The two teams worked together very effectively.",
+          "spans": [[35, 46]]
+        },
+        {
+          "text": "Salt cleans this kind of pan effectively.",
+          "spans": [[29, 40]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "The lake was so still that we could see the bottom.",
+          "spans": [[16, 21]]
+        },
+        {
+          "text": "Insects lay their eggs in still water.",
+          "spans": [[26, 31]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [13, 16, 17],
+      "sentences": [
+        {
+          "text": "She keeps her desk free of papers.",
+          "spans": [
+            [4, 9],
+            [19, 26]
+          ]
+        },
+        {
+          "text": "Salt keeps the roads free of ice.",
+          "spans": [
+            [5, 10],
+            [21, 28]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [19, 20],
+      "sentences": [
+        {
+          "text": "Speak slowly so that everyone can understand you.",
+          "spans": [[13, 20]]
+        },
+        {
+          "text": "He left early so that he would not miss the train.",
+          "spans": [[14, 21]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The village lies at the foot of a mountain.",
+          "spans": [[12, 16]]
+        },
+        {
+          "text": "Our hotel lies between the station and the sea.",
+          "spans": [[10, 14]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Sheep were grazing on the green hillside.",
+          "spans": [[32, 40]]
+        },
+        {
+          "text": "Olive trees cover the dry hillsides.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [26],
+      "sentences": [
+        {
+          "text": "The river flows through three countries.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "Open the tap and let the water flow for a minute.",
+          "spans": [[31, 35]]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "There is a real need for nurses in this town.",
+          "spans": [[16, 24]]
+        },
+        {
+          "text": "The report shows the need for better roads.",
+          "spans": [[21, 29]]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [15, 16, 17],
+      "sentences": [
+        {
+          "text": "It is likely to rain this afternoon.",
+          "spans": [[3, 15]]
+        },
+        {
+          "text": "Prices are likely to rise again next year.",
+          "spans": [[7, 20]]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The new measures made the roads safer.",
+          "spans": [[8, 16]]
+        },
+        {
+          "text": "Closing the beach was a necessary measure.",
+          "spans": [[34, 41]]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "These shoes are not suitable for the mountains.",
+          "spans": [[20, 28]]
+        },
+        {
+          "text": "The film is suitable for children over ten.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [9, 1],
+      "words": [20, 21],
+      "sentences": [
+        {
+          "text": "Sixty per cent of the students come by bus.",
+          "spans": [[6, 14]]
+        },
+        {
+          "text": "The shop cut its prices by ten per cent.",
+          "spans": [[31, 39]]
+        }
+      ]
+    },
+    {
+      "at": [9, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "A large share of the money goes to schools.",
+          "spans": [[8, 13]]
+        },
+        {
+          "text": "The share of women in the company has doubled.",
+          "spans": [[4, 9]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "Many glaciers are melting because of global warming.",
+          "spans": [[37, 51]]
+        },
+        {
+          "text": "The class wrote a report on global warming.",
+          "spans": [[28, 42]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [17, 18],
+      "sentences": [
+        {
+          "text": "We have tea and coffee; I prefer the former.",
+          "spans": [[33, 43]]
+        },
+        {
+          "text": "Of cats and dogs, the former need less care.",
+          "spans": [[18, 28]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [24, 25],
+      "sentences": [
+        {
+          "text": "He could repair the car or sell it, and he chose the latter.",
+          "spans": [[49, 59]]
+        },
+        {
+          "text": "Between the red coat and the blue one, she took the latter.",
+          "spans": [[48, 58]]
+        }
+      ]
+    }
+  ]
+}
