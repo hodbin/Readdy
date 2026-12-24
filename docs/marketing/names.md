@@ -74,3 +74,28 @@ Değerlendirme:
   biraz uzun.
 - **Plainpage:** sadelik tonunu doğrudan adında taşıyor, ama okumayı anlatıp
   kelime öğrenmeyi anlatmıyor.
+
+## Google Play'de doğrudan arama (2026-12-24)
+
+Web araması mağazadaki küçük uygulamaları kaçırdı: sahibi Play'de bir
+"SideNote" buldu. Bunun üzerine adaylar Play'in kendi aramasında (İngilizce,
+ABD) tek tek arandı. Bundan sonra her aday önce burada aranır.
+
+| Ad         | Play'de aynı adla çıkan                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| Readdy     | Yok. En yakını "Reedy. Intelligent reader"                                               |
+| Derkenar   | Yok                                                                                      |
+| Kenarnot   | Yok                                                                                      |
+| Satırarası | Uygulama yok; "Satır Arası Kur'an-ı Kerim" adlı bir meal uygulaması var                  |
+| Stillpage  | Yok; "Still" adlı dua ve meditasyon uygulamaları var                                     |
+| Pagenote   | Yok; çevresi not uygulamalarıyla dolu                                                    |
+| Marjin     | "Marjin" adlı bir uygulama var                                                           |
+| Sidenote   | SideNote (yüzen notlar, 50+ indirme), Side Notes, Side-Note, SideNote: Personality Tests |
+| Pencilmark | Pencilmark: Sudoku & Variants, Pencilmark: Logic Puzzles                                 |
+| Plainpage  | PlainPage: PDF Scanner & OCR                                                             |
+| Scholia    | Scholia: Reading Companion                                                               |
+| Margent    | Margent: Reading Compass                                                                 |
+
+Sonuç: sade İngilizce birleşik kelimelerin neredeyse hepsi alınmış. Sidenote,
+Pencilmark, Plainpage ve Marjin elendi. Play'de boş olanlar: Readdy, Derkenar,
+Kenarnot, Satırarası.
