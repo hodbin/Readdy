@@ -1,4 +1,4 @@
-# Writing an in-app text (version 2)
+# Writing an in-app text (version 3)
 
 A text retells something real in our own words, for adults whose English is
 B1 to C2. The facts come from sources that were opened and read; the wording
@@ -40,6 +40,34 @@ never does.
   makes clear, varied rhythm. Hard because the writing is rich, never
   because it is muddled or shows off.
 - British spelling. No headings, lists or footnotes inside the text.
+
+## Study texts
+
+Asked by the owner 2026-12-24: besides texts told as a story, texts that
+explain a subject the way a university reading course does, because that is
+what many readers will meet in exams and course books. The profile below was
+measured on such a course book (about 84,000 running words); nothing of its
+wording is used, and no text retells one of its texts. A study text has
+sources and a fact sheet like any other `real` text, and instead of
+following one person it follows one question: what something is, how it
+works, why it happens, what follows from it.
+
+- One idea a paragraph: a sentence that states it, then the explanation, an
+  example or a figure, and where it fits a sentence that leads on.
+- A term is explained where it first comes up, inside the sentence ("the
+  water table, which is the level of the water under the ground").
+- The passive where the doer does not matter (about one sentence in four),
+  relative clauses with which, who and whose (about one in six), and linking
+  words that show the reasoning: however, therefore, as a result, for
+  instance, in fact, although, whereas, unless (about one sentence in seven).
+- Words that point back, so that the reader has to keep the thread: this,
+  these, such, the former, the latter, one of these, both.
+- Figures, comparisons and cause and effect stated plainly; modal verbs for
+  what is likely or possible (may, might, could).
+- Sentences a little longer than in a story of the same level: B1 about
+  14–17 words on average and none over 28, B2 about 18–22 and none over 38.
+  Lengths as for an ordinary text of the level.
+- No "you" addressed to the reader, no rhetorical openings, no jokes.
 
 ## Stories
 
