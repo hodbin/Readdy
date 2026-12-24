@@ -715,8 +715,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   **Other languages** (`prompts/lexicon-translate.md`,
   `LANGUAGE_CODE=<code> npm run lexicon`): `content/lexicon/es.json`
   (neutral international Spanish) and `pt-BR.json` hold the meanings and
-  example translations by the same keys, each slice written by an Opus
-  agent and reviewed by a second one. They are drafts no native speaker
+  example translations by the same keys for all 28,664 entries, each
+  slice written by an Opus agent and reviewed by a second one (about 14 to
+  48 corrections in a slice of 780). Spanish words without a form common
+  to Spain and Latin America (coche/auto, patata/papa, ordenador/
+  computadora) are mixed: a native reader has to choose one region. They are drafts no native speaker
   has read, and the app does not load them (not in
   `content/lexicon/index.ts`, so the bundle does not grow); a test checks
   them against the entries. The two languages were the candidates noted
