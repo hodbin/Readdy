@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { meaningOf } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
+import { listQuizResultsBetween, summariseQuizzes, type QuizResult } from '@/db/quizResults';
 import { getActivity } from '@/db/reviewCards';
 import { listWords, type SavedWord } from '@/db/savedWords';
 import {
@@ -30,6 +31,7 @@ export default function SummaryScreen() {
   const [back, setBack] = useState(0);
   const [weeks, setWeeks] = useState<[WeekSummary, WeekSummary] | null>(null);
   const [words, setWords] = useState<SavedWord[]>([]);
+  const [quizzes, setQuizzes] = useState<QuizResult[]>([]);
 
   useFocusEffect(
     useCallback(() => {
@@ -37,13 +39,18 @@ export default function SummaryScreen() {
       const now = Date.now();
       const thisWeek = startOfStudyWeek(now);
       const lastWeek = startOfStudyWeek(now, 1);
-      Promise.all([getActivity(db, lastWeek, endOfStudyWeek(thisWeek)), listWords(db)])
-        .then(([activity, all]) => {
+      Promise.all([
+        getActivity(db, lastWeek, endOfStudyWeek(thisWeek)),
+        listWords(db),
+        listQuizResultsBetween(db, lastWeek, endOfStudyWeek(thisWeek)),
+      ])
+        .then(([activity, all, taken]) => {
           if (cancelled) return;
           const of = (start: number) =>
             summariseWeek(start, activity.answers, activity.addedAt, activity.readAt);
           setWeeks([of(thisWeek), of(lastWeek)]);
           setWords(all);
+          setQuizzes(taken);
         })
         .catch(() => {
           // The screen stays empty; nothing here can be lost.
@@ -62,6 +69,9 @@ export default function SummaryScreen() {
   const hardest = week.hardest
     .map((entry) => ({ ...entry, word: words.find((word) => word.id === entry.wordId) }))
     .filter((entry): entry is typeof entry & { word: SavedWord } => entry.word !== undefined);
+  const quizWeek = summariseQuizzes(
+    quizzes.filter((result) => result.takenAt >= week.start && result.takenAt < week.end),
+  );
   const figures: [string, number | string][] = [
     [t('summary.answers'), week.answers],
     [
@@ -70,6 +80,8 @@ export default function SummaryScreen() {
     ],
     [t('summary.wordsAdded'), week.wordsAdded],
     [t('summary.textsRead'), week.textsRead],
+    [t('summary.quizzes'), quizWeek.taken],
+    [t('summary.quizScore'), quizWeek.percent === null ? '–' : `%${quizWeek.percent}`],
   ];
 
   return (

@@ -251,7 +251,9 @@
     "hardest": "En çok zorlayanlar",
     "misses": "{{n}} kez",
     "noMisses": "Bu hafta hiçbir kelimeyi kaçırmadın.",
-    "nothing": "Bu hafta henüz tekrar yapılmadı."
+    "nothing": "Bu hafta henüz tekrar yapılmadı.",
+    "quizzes": "Çözülen sınav",
+    "quizScore": "Sınav doğru oranı"
   },
   "capture": {
     "title": "Kamerayla ekle",
@@ -421,6 +423,8 @@
     "allRight": "Hepsi doğru.",
     "again": "Baştan çöz",
     "back": "Metne dön",
-    "none": "Bu metnin sınavı yok."
+    "none": "Bu metnin sınavı yok.",
+    "earlier": "Önceki denemelerin",
+    "earlierRun": "{{date}}: {{of}} sorudan {{right}} doğru (%{{percent}})"
   }
 }

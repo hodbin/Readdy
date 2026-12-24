@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { placeOf, scoreOf, type QuizItem } from '@/content/quiz';
+import { useDb } from '@/db/DbProvider';
+import { addQuizResult, listQuizResults, type QuizResult } from '@/db/quizResults';
 
 /** One question as the screen shows it, whatever its kind: a prompt and options. */
 interface Shown {
@@ -52,6 +54,28 @@ export default function QuizScreen() {
   const [at, setAt] = useState(0);
   /** The option picked for each question so far. */
   const [picked, setPicked] = useState<number[]>([]);
+  const db = useDb();
+  /** The earlier runs of this text, the latest first; read when a run is finished. */
+  const [earlier, setEarlier] = useState<QuizResult[]>([]);
+  const finished = shown.length > 0 && at >= shown.length;
+  useEffect(() => {
+    if (!finished || !text) return;
+    const right = shown.filter((item, index) => picked[index] === item.answer).length;
+    let cancelled = false;
+    listQuizResults(db, text.id)
+      .then((before) => {
+        if (!cancelled) setEarlier(before);
+        return addQuizResult(db, text.id, right, shown.length);
+      })
+      .catch(() => {
+        // The result is shown all the same; only the record of it is missing.
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Written once, when the last question has been answered.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
 
   const side = { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right };
   if (!text || shown.length === 0) {
@@ -88,6 +112,24 @@ export default function QuizScreen() {
                   {t('quiz.rightAnswer', { answer: item.options[item.answer] })}
                 </Text>
               </View>
+            ))}
+          </>
+        )}
+        {earlier.length > 0 && (
+          <>
+            <Text style={styles.heading}>{t('quiz.earlier')}</Text>
+            {earlier.slice(0, 5).map((result) => (
+              <Text key={result.takenAt} style={styles.note}>
+                {t('quiz.earlierRun', {
+                  date: new Date(result.takenAt).toLocaleDateString('tr-TR', {
+                    day: 'numeric',
+                    month: 'long',
+                  }),
+                  right: result.right,
+                  of: result.asked,
+                  percent: scoreOf(result.right, result.asked),
+                })}
+              </Text>
             ))}
           </>
         )}

@@ -761,7 +761,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   copied exactly from the text). The reader shows "Sınav" above the
   "read" button of a text that has one (`src/app/quiz/[id].tsx`): one
   question at a time, the right answer shown, a result with the missed
-  ones at the end. Nothing is stored. Written with `prompts/quiz.md` by
+  ones at the end. Every finished run is kept as statistics (asked by the
+  owner 2026-12-24; table `quiz_results`, `src/db/quizResults.ts`): the
+  result screen lists the earlier runs of that text, the weekly summary
+  shows how many quizzes were taken and the share right. Not in the backup
+  file. Written with `prompts/quiz.md` by
   four Opus agents, 272 questions for the 28 texts; not read by the
   owner, not seen in the browser or on the phone. An own text has none.
   The owner offered a publisher's reading book (METU's "Reader at Work")

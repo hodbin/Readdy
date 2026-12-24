@@ -182,6 +182,20 @@ export const MIGRATIONS: Migration[] = [
     version: 11,
     sql: `ALTER TABLE own_texts ADD COLUMN kinds TEXT;`,
   },
+  {
+    // Every finished run through the questions of a text, kept as statistics.
+    version: 12,
+    sql: `
+      CREATE TABLE quiz_results (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        text_id TEXT NOT NULL,
+        taken_at INTEGER NOT NULL,
+        right_count INTEGER NOT NULL,
+        asked INTEGER NOT NULL
+      );
+      CREATE INDEX quiz_results_text ON quiz_results (text_id, taken_at);
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {
