@@ -124,6 +124,7 @@ TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into 
 TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can be written for
 TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
 DRAFT=<file> npm run lexicon              # put drafted entries into the word store (OUT lists what it knows)
+LANGUAGE_CODE=es DRAFT=<file> npm run lexicon   # meanings of the word store in another language (OUT lists what it lacks)
 TEXT=<id> OUT=<file> npm run annotate-examples    # list the example sentences without an explanation
 TEXT=<id> DRAFT=<file> npm run annotate-examples  # put drafted explanations of example sentences in
 OWN=<txt> OUT=<file> npm run own-text             # list the sentences of a text of the user's own
@@ -698,6 +699,32 @@ docs/checklists/ step-by-step lists for first-time tasks
   5,004 entries more: 12,870 prepared entries, about 3 MB with the levels.
   On the owner's article 90% of the running words are known; the rest is
   names, abbreviations and narrow terms.
+  Third round 2026-12-24 (the owner asked for a seriously good store,
+  other languages too, with parallel agents; two workflows): every one of
+  the 12,870 entries was read again by a reviewer (20 slices; 538
+  corrected, 36 taken out: false friends, calques, wrong first senses,
+  inflected forms entered as words), and 18 Opus writers by field (derived
+  words, C1 to C2 vocabulary, phrasal verbs, collocations, idioms, fixed
+  phrases, six subject fields) wrote 15,830 new entries, each draft read
+  whole by a second agent on the session's model. The writers checked
+  candidates against a list of the known words with `grep`. Now 28,664
+  prepared entries, about 6.7 MB with the levels; building the store took
+  288 ms under Node (not measured on the phone: watch the start time). On
+  the owner's article 326 units are found (244 before); known running
+  words stay at 90%, the rest is names and narrow terms.
+  **Other languages** (`prompts/lexicon-translate.md`,
+  `LANGUAGE_CODE=<code> npm run lexicon`): `content/lexicon/es.json`
+  (neutral international Spanish) and `pt-BR.json` hold the meanings and
+  example translations by the same keys, each slice written by an Opus
+  agent and reviewed by a second one. They are drafts no native speaker
+  has read, and the app does not load them (not in
+  `content/lexicon/index.ts`, so the bundle does not grow); a test checks
+  them against the entries. The two languages were the candidates noted
+  for M8; the owner has not confirmed the choice. `REPLACE=1` puts
+  corrected entries in and drops their meanings in the other languages,
+  so that `OUT` with a language code lists what must be written again.
+  Agents leave backup files beside their output: collect drafts with an
+  exact pattern (`out-[0-9][0-9].txt`).
   The example sentences are used since 2026-12-23 (`storeExamples`, found
   by the picked word's dictionary form, with the place of the word in the
   sentence): the reader shows one under a looked-up word of an own text,
