@@ -1,0 +1,3778 @@
+{
+  "id": "the-lines-on-every-packet",
+  "title": "The Lines on Every Packet",
+  "level": "B2",
+  "status": "draft",
+  "genre": "real",
+  "topic": "technology",
+  "sources": [
+    {
+      "title": "The UPC",
+      "publisher": "IBM",
+      "url": "https://www.ibm.com/history/upc"
+    },
+    {
+      "title": "Barcodes and barcode scanners (Chris Woodford)",
+      "publisher": "Explain that Stuff",
+      "url": "https://www.explainthatstuff.com/barcodescanners.html"
+    },
+    {
+      "title": "N. Joseph Woodland",
+      "publisher": "National Inventors Hall of Fame",
+      "url": "https://www.invent.org/inductees/n-joseph-woodland"
+    },
+    {
+      "title": "Barcode",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Barcode"
+    },
+    {
+      "title": "Universal Product Code",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Universal_Product_Code"
+    },
+    {
+      "title": "Norman Joseph Woodland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Norman_Joseph_Woodland"
+    },
+    {
+      "title": "Barcode reader",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Barcode_reader"
+    }
+  ],
+  "paragraphs": [
+    [
+      "Almost everything that is sold in a supermarket carries a small rectangle of black and white lines.",
+      "This pattern, which is known as a barcode, is a number written in a form that a machine can read.",
+      "The idea behind it dates from the late 1940s, yet today's type of code was not scanned in a shop until 1974.",
+      "This long delay shows that a good idea may be of little use until other technologies have caught up with it."
+    ],
+    [
+      "The barcode was developed to solve a problem that grew along with the supermarket.",
+      "Prices had to be attached to the goods by hand, and at the checkout a cashier had to type them in, one item after another.",
+      "This work was slow, and mistakes were common: it is estimated that a person typing numbers makes about one error in every 300 characters.",
+      "In addition, large shops had little exact information about what was being sold, so it was difficult to decide how much to order."
+    ],
+    [
+      "An important step towards a solution was taken in 1948, when the head of a food company asked a technical college in Philadelphia to find a way of collecting product information automatically.",
+      "His request was turned down, but a student called Bernard Silver, who had overheard the conversation, mentioned it to his friend Joseph Woodland.",
+      "Woodland, who had learned Morse code as a boy, came up with an answer on a beach in Florida.",
+      "He drew dots and dashes in the sand and then pulled them downwards with his fingers, so that the former became narrow lines and the latter wide ones.",
+      "In other words, information could be stored in the width of a line.",
+      "The two men applied for a patent, which is a legal right to an invention, in 1949."
+    ],
+    [
+      "However, the means of putting the idea into practice did not yet exist.",
+      "Woodland's equipment depended on a 500-watt light bulb and on a tube taken from a film projector.",
+      "The computer company IBM, where Woodland had found a job, had the idea examined by experts.",
+      "They concluded that it could work, but that the machines needed to process the information would not be available for some time.",
+      "By the early 1970s, two developments had changed the situation.",
+      "One of these was the laser, whose beam could read a code from as far as a metre away.",
+      "The other was the falling cost of computers, since a number on a packet is useless unless a machine can look it up quickly."
+    ],
+    [
+      "There was also the question of a common standard.",
+      "Food manufacturers could not be expected to print a different code for every chain of shops, and therefore in 1970 the American grocery trade set up a committee to choose a single one.",
+      "One of the designs that were proposed was a set of circles, one inside another, which could be read from any angle.",
+      "When it was tested in a shop, however, the ink was sometimes smeared by the printer, which made the code impossible to read.",
+      "Straight lines are less likely to be damaged in this way: if the ink spreads in the direction of the lines, they simply become slightly longer.",
+      "In 1973 the committee chose a design of this kind, which had been developed at IBM by a team under the engineer George Laurer."
+    ],
+    [
+      "In this system, each type of product is identified by a number of twelve digits.",
+      "Every digit is represented by two black bars and two white spaces, which vary in width but always take up the same amount of room in total.",
+      "When a beam of light moves across the pattern, the white spaces reflect most of it, whereas the black bars absorb it.",
+      "A sensor, which is an electronic part that reacts to light, turns these changes into electrical signals, and a computer works out the number from them.",
+      "The price itself is not contained in the barcode but kept in the shop's own computer."
+    ],
+    [
+      "The first product to be sold with the new code, a packet of chewing gum costing 67 cents, was scanned in a supermarket in Ohio in June 1974.",
+      "Nevertheless, the system was slow to catch on.",
+      "Shops were unwilling to invest in expensive scanners unless most goods carried a code, while manufacturers saw little point in printing codes that few shops could read.",
+      "In 1976 one business magazine went so far as to describe the supermarket scanner as a failure."
+    ],
+    [
+      "Once enough shops and manufacturers had joined in, however, the benefits became obvious.",
+      "Queues at the checkout moved about 40 per cent faster, and a price could be changed in the computer without a new label on every packet.",
+      "More importantly, each sale was now recorded, so that a shop could see which goods were running low and order more in time.",
+      "As a result, supply could be matched more closely to demand.",
+      "Research suggests that the barcode even helped networks of suppliers to spread across national borders."
+    ],
+    [
+      "Today barcodes are also found on library books, on boarding passes and on the wristbands of hospital patients.",
+      "The principle, however, has remained the same: an object is given a number, and a machine does the reading.",
+      "In 1949 the invention still lacked a suitable light to read it by, a cheap computer to make sense of it and an industry that was ready to agree on a single code."
+    ]
+  ],
+  "quiz": [
+    {
+      "kind": "true-false",
+      "statement": "Before the barcode, the work of putting prices on goods and entering them at the checkout was done by people.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "Why was it hard for large shops to decide how much to order?",
+      "options": [
+        "Their suppliers often changed the prices.",
+        "They did not know precisely what customers were buying.",
+        "They had too few workers to receive the goods.",
+        "Their cashiers refused to count the stock."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The technical college asked Silver and Woodland to find a solution for the food company.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "He drew dots and dashes in the sand and then pulled them downwards with his fingers, so that the former became narrow lines and the latter wide ones.",
+      "word": "the latter",
+      "options": ["the fingers", "the dots", "the dashes"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What did the experts who examined the idea for IBM conclude?",
+      "options": [
+        "It was possible, but it had come too early.",
+        "It would never work outside a laboratory.",
+        "It should be tested in a shop immediately.",
+        "It was too similar to Morse code."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "What was the weakness of the design made of circles?",
+      "options": [
+        "It could be read from only one direction.",
+        "It could not hold a number of twelve digits.",
+        "It could not be read with a laser.",
+        "It was easily spoiled when it was printed."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "When a beam of light moves across the pattern, the white spaces reflect most of it, whereas the black bars absorb it.",
+      "word": "it",
+      "options": ["the light", "the pattern", "the number"],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "When a price goes up, the shop needs packets with a different barcode.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why did the system spread slowly in its first years?",
+      "options": [
+        "The first scanners made too many mistakes.",
+        "Customers preferred to see a price on every packet.",
+        "Shops and manufacturers were each waiting for the other to act.",
+        "The committee had not yet chosen a standard."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "According to the last paragraph, the invention needed more than a clever idea before it could succeed.",
+      "answer": true
+    }
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Lines", "noun", "line"],
+        ["on", "function"],
+        ["Every", "function"],
+        ["Packet", "noun", "packet"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["Almost", "adverb", "almost"],
+            ["everything", "function"],
+            ["that", "function"],
+            ["is", "function"],
+            ["sold", "verb", "sell"],
+            ["in", "function"],
+            ["a", "function"],
+            ["supermarket", "noun", "supermarket"],
+            ["carries", "verb", "carry"],
+            ["a", "function"],
+            ["small", "adjective", "small"],
+            ["rectangle", "noun", "rectangle"],
+            ["of", "function"],
+            ["black", "adjective", "black"],
+            ["and", "function"],
+            ["white", "adjective", "white"],
+            ["lines", "noun", "line"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["pattern", "noun", "pattern"],
+            ["which", "function"],
+            ["is", "function"],
+            ["known", "verb", "know"],
+            ["as", "function"],
+            ["a", "function"],
+            ["barcode", "noun", "barcode"],
+            ["is", "verb", "be"],
+            ["a", "function"],
+            ["number", "noun", "number"],
+            ["written", "verb", "write"],
+            ["in", "function"],
+            ["a", "function"],
+            ["form", "noun", "form"],
+            ["that", "function"],
+            ["a", "function"],
+            ["machine", "noun", "machine"],
+            ["can", "function"],
+            ["read", "verb", "read"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "be known as"
+            },
+            {
+              "words": [18, 19],
+              "kind": "grammar",
+              "base": "can + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["idea", "noun", "idea"],
+            ["behind", "function"],
+            ["it", "function"],
+            ["dates", "verb", "date"],
+            ["from", "function"],
+            ["the", "function"],
+            ["late", "adjective", "late"],
+            ["1940s", "number"],
+            ["yet", "function"],
+            ["today's", "noun", "today"],
+            ["type", "noun", "type"],
+            ["of", "function"],
+            ["code", "noun", "code"],
+            ["was", "function"],
+            ["not", "function"],
+            ["scanned", "verb", "scan"],
+            ["in", "function"],
+            ["a", "function"],
+            ["shop", "noun", "shop"],
+            ["until", "function"],
+            ["1974", "number"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "date from"
+            },
+            {
+              "words": [14, 15, 16],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [15, 20],
+              "kind": "grammar",
+              "base": "not … until"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["long", "adjective", "long"],
+            ["delay", "noun", "delay"],
+            ["shows", "verb", "show"],
+            ["that", "function"],
+            ["a", "function"],
+            ["good", "adjective", "good"],
+            ["idea", "noun", "idea"],
+            ["may", "function"],
+            ["be", "verb", "be"],
+            ["of", "function"],
+            ["little", "function"],
+            ["use", "noun", "use"],
+            ["until", "function"],
+            ["other", "adjective", "other"],
+            ["technologies", "noun", "technology"],
+            ["have", "function"],
+            ["caught", "verb", "catch"],
+            ["up", "function"],
+            ["with", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [10, 11, 12],
+              "kind": "fixed-phrase",
+              "base": "of little use"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "phrasal-verb",
+              "base": "catch up with"
+            },
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "have + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["barcode", "noun", "barcode"],
+            ["was", "function"],
+            ["developed", "verb", "develop"],
+            ["to", "function"],
+            ["solve", "verb", "solve"],
+            ["a", "function"],
+            ["problem", "noun", "problem"],
+            ["that", "function"],
+            ["grew", "verb", "grow"],
+            ["along", "function"],
+            ["with", "function"],
+            ["the", "function"],
+            ["supermarket", "noun", "supermarket"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "collocation",
+              "base": "solve a problem"
+            },
+            {
+              "words": [10, 11],
+              "kind": "fixed-phrase",
+              "base": "along with"
+            },
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Prices", "noun", "price"],
+            ["had", "function"],
+            ["to", "function"],
+            ["be", "function"],
+            ["attached", "verb", "attach"],
+            ["to", "function"],
+            ["the", "function"],
+            ["goods", "noun", "goods"],
+            ["by", "function"],
+            ["hand", "noun", "hand"],
+            ["and", "function"],
+            ["at", "function"],
+            ["the", "function"],
+            ["checkout", "noun", "checkout"],
+            ["a", "function"],
+            ["cashier", "noun", "cashier"],
+            ["had", "function"],
+            ["to", "function"],
+            ["type", "verb", "type"],
+            ["them", "function"],
+            ["in", "function"],
+            ["one", "function"],
+            ["item", "noun", "item"],
+            ["after", "function"],
+            ["another", "function"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "fixed-phrase",
+              "base": "by hand"
+            },
+            {
+              "words": [18, 20],
+              "kind": "phrasal-verb",
+              "base": "type in"
+            },
+            {
+              "words": [21, 23, 24],
+              "kind": "fixed-phrase",
+              "base": "one after another"
+            },
+            {
+              "words": [1, 2, 3, 4],
+              "kind": "grammar",
+              "base": "have to + be + past participle"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "grammar",
+              "base": "have to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["work", "noun", "work"],
+            ["was", "verb", "be"],
+            ["slow", "adjective", "slow"],
+            ["and", "function"],
+            ["mistakes", "noun", "mistake"],
+            ["were", "verb", "be"],
+            ["common", "adjective", "common"],
+            ["it", "function"],
+            ["is", "function"],
+            ["estimated", "verb", "estimate"],
+            ["that", "function"],
+            ["a", "function"],
+            ["person", "noun", "person"],
+            ["typing", "verb", "type"],
+            ["numbers", "noun", "number"],
+            ["makes", "verb", "make"],
+            ["about", "adverb", "about"],
+            ["one", "number"],
+            ["error", "noun", "error"],
+            ["in", "function"],
+            ["every", "function"],
+            ["300", "number"],
+            ["characters", "noun", "character"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10, 11],
+              "kind": "fixed-phrase",
+              "base": "it is estimated that"
+            },
+            {
+              "words": [16, 19],
+              "kind": "collocation",
+              "base": "make an error"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["addition", "noun", "addition"],
+            ["large", "adjective", "large"],
+            ["shops", "noun", "shop"],
+            ["had", "verb", "have"],
+            ["little", "function"],
+            ["exact", "adjective", "exact"],
+            ["information", "noun", "information"],
+            ["about", "function"],
+            ["what", "function"],
+            ["was", "function"],
+            ["being", "function"],
+            ["sold", "verb", "sell"],
+            ["so", "function"],
+            ["it", "function"],
+            ["was", "verb", "be"],
+            ["difficult", "adjective", "difficult"],
+            ["to", "function"],
+            ["decide", "verb", "decide"],
+            ["how", "function"],
+            ["much", "function"],
+            ["to", "function"],
+            ["order", "verb", "order"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "in addition"
+            },
+            {
+              "words": [10, 11, 12],
+              "kind": "grammar",
+              "base": "was being + past participle"
+            },
+            {
+              "words": [14, 15, 16, 17],
+              "kind": "grammar",
+              "base": "it is + adjective + to + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["An", "function"],
+            ["important", "adjective", "important"],
+            ["step", "noun", "step"],
+            ["towards", "function"],
+            ["a", "function"],
+            ["solution", "noun", "solution"],
+            ["was", "function"],
+            ["taken", "verb", "take"],
+            ["in", "function"],
+            ["1948", "number"],
+            ["when", "function"],
+            ["the", "function"],
+            ["head", "noun", "head"],
+            ["of", "function"],
+            ["a", "function"],
+            ["food", "noun", "food"],
+            ["company", "noun", "company"],
+            ["asked", "verb", "ask"],
+            ["a", "function"],
+            ["technical", "adjective", "technical"],
+            ["college", "noun", "college"],
+            ["in", "function"],
+            ["Philadelphia", "name"],
+            ["to", "function"],
+            ["find", "verb", "find"],
+            ["a", "function"],
+            ["way", "noun", "way"],
+            ["of", "function"],
+            ["collecting", "verb", "collect"],
+            ["product", "noun", "product"],
+            ["information", "noun", "information"],
+            ["automatically", "adverb", "automatically"]
+          ],
+          "units": [
+            {
+              "words": [2, 6, 7],
+              "kind": "collocation",
+              "base": "take a step"
+            },
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [17, 23, 24],
+              "kind": "grammar",
+              "base": "ask someone to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["His", "function"],
+            ["request", "noun", "request"],
+            ["was", "function"],
+            ["turned", "verb", "turn"],
+            ["down", "function"],
+            ["but", "function"],
+            ["a", "function"],
+            ["student", "noun", "student"],
+            ["called", "verb", "call"],
+            ["Bernard", "name"],
+            ["Silver", "name"],
+            ["who", "function"],
+            ["had", "function"],
+            ["overheard", "verb", "overhear"],
+            ["the", "function"],
+            ["conversation", "noun", "conversation"],
+            ["mentioned", "verb", "mention"],
+            ["it", "function"],
+            ["to", "function"],
+            ["his", "function"],
+            ["friend", "noun", "friend"],
+            ["Joseph", "name"],
+            ["Woodland", "name"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "turn down"
+            },
+            {
+              "words": [2, 3, 4],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Woodland", "name"],
+            ["who", "function"],
+            ["had", "function"],
+            ["learned", "verb", "learn"],
+            ["Morse", "name"],
+            ["code", "noun", "code"],
+            ["as", "function"],
+            ["a", "function"],
+            ["boy", "noun", "boy"],
+            ["came", "verb", "come"],
+            ["up", "function"],
+            ["with", "function"],
+            ["an", "function"],
+            ["answer", "noun", "answer"],
+            ["on", "function"],
+            ["a", "function"],
+            ["beach", "noun", "beach"],
+            ["in", "function"],
+            ["Florida", "name"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "fixed-phrase",
+              "base": "Morse code"
+            },
+            {
+              "words": [9, 10, 11],
+              "kind": "phrasal-verb",
+              "base": "come up with"
+            },
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["drew", "verb", "draw"],
+            ["dots", "noun", "dot"],
+            ["and", "function"],
+            ["dashes", "noun", "dash"],
+            ["in", "function"],
+            ["the", "function"],
+            ["sand", "noun", "sand"],
+            ["and", "function"],
+            ["then", "adverb", "then"],
+            ["pulled", "verb", "pull"],
+            ["them", "function"],
+            ["downwards", "adverb", "downwards"],
+            ["with", "function"],
+            ["his", "function"],
+            ["fingers", "noun", "finger"],
+            ["so", "function"],
+            ["that", "function"],
+            ["the", "function"],
+            ["former", "noun", "former"],
+            ["became", "verb", "become"],
+            ["narrow", "adjective", "narrow"],
+            ["lines", "noun", "line"],
+            ["and", "function"],
+            ["the", "function"],
+            ["latter", "noun", "latter"],
+            ["wide", "adjective", "wide"],
+            ["ones", "function"]
+          ],
+          "units": [
+            {
+              "words": [16, 17],
+              "kind": "fixed-phrase",
+              "base": "so that"
+            },
+            {
+              "words": [18, 19],
+              "kind": "fixed-phrase",
+              "base": "the former"
+            },
+            {
+              "words": [24, 25],
+              "kind": "fixed-phrase",
+              "base": "the latter"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["other", "adjective", "other"],
+            ["words", "noun", "word"],
+            ["information", "noun", "information"],
+            ["could", "function"],
+            ["be", "function"],
+            ["stored", "verb", "store"],
+            ["in", "function"],
+            ["the", "function"],
+            ["width", "noun", "width"],
+            ["of", "function"],
+            ["a", "function"],
+            ["line", "noun", "line"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "in other words"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "could be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["two", "number"],
+            ["men", "noun", "man"],
+            ["applied", "verb", "apply"],
+            ["for", "function"],
+            ["a", "function"],
+            ["patent", "noun", "patent"],
+            ["which", "function"],
+            ["is", "verb", "be"],
+            ["a", "function"],
+            ["legal", "adjective", "legal"],
+            ["right", "noun", "right"],
+            ["to", "function"],
+            ["an", "function"],
+            ["invention", "noun", "invention"],
+            ["in", "function"],
+            ["1949", "number"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "apply for"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["However", "adverb", "however"],
+            ["the", "function"],
+            ["means", "noun", "means"],
+            ["of", "function"],
+            ["putting", "verb", "put"],
+            ["the", "function"],
+            ["idea", "noun", "idea"],
+            ["into", "function"],
+            ["practice", "noun", "practice"],
+            ["did", "function"],
+            ["not", "function"],
+            ["yet", "adverb", "yet"],
+            ["exist", "verb", "exist"]
+          ],
+          "units": [
+            {
+              "words": [4, 7, 8],
+              "kind": "idiom",
+              "base": "put into practice"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Woodland's", "name"],
+            ["equipment", "noun", "equipment"],
+            ["depended", "verb", "depend"],
+            ["on", "function"],
+            ["a", "function"],
+            ["500-watt", "adjective", "500-watt"],
+            ["light", "noun", "light"],
+            ["bulb", "noun", "bulb"],
+            ["and", "function"],
+            ["on", "function"],
+            ["a", "function"],
+            ["tube", "noun", "tube"],
+            ["taken", "verb", "take"],
+            ["from", "function"],
+            ["a", "function"],
+            ["film", "noun", "film"],
+            ["projector", "noun", "projector"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            },
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "light bulb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["computer", "noun", "computer"],
+            ["company", "noun", "company"],
+            ["IBM", "name"],
+            ["where", "function"],
+            ["Woodland", "name"],
+            ["had", "function"],
+            ["found", "verb", "find"],
+            ["a", "function"],
+            ["job", "noun", "job"],
+            ["had", "function"],
+            ["the", "function"],
+            ["idea", "noun", "idea"],
+            ["examined", "verb", "examine"],
+            ["by", "function"],
+            ["experts", "noun", "expert"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9],
+              "kind": "collocation",
+              "base": "find a job"
+            },
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [6, 13],
+              "kind": "grammar",
+              "base": "have something + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["concluded", "verb", "conclude"],
+            ["that", "function"],
+            ["it", "function"],
+            ["could", "function"],
+            ["work", "verb", "work"],
+            ["but", "function"],
+            ["that", "function"],
+            ["the", "function"],
+            ["machines", "noun", "machine"],
+            ["needed", "verb", "need"],
+            ["to", "function"],
+            ["process", "verb", "process"],
+            ["the", "function"],
+            ["information", "noun", "information"],
+            ["would", "function"],
+            ["not", "function"],
+            ["be", "verb", "be"],
+            ["available", "adjective", "available"],
+            ["for", "function"],
+            ["some", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [19, 20, 21],
+              "kind": "fixed-phrase",
+              "base": "for some time"
+            },
+            {
+              "words": [4, 5],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [15, 16, 17],
+              "kind": "grammar",
+              "base": "would + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["By", "function"],
+            ["the", "function"],
+            ["early", "adjective", "early"],
+            ["1970s", "number"],
+            ["two", "number"],
+            ["developments", "noun", "development"],
+            ["had", "function"],
+            ["changed", "verb", "change"],
+            ["the", "function"],
+            ["situation", "noun", "situation"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "function"],
+            ["of", "function"],
+            ["these", "function"],
+            ["was", "verb", "be"],
+            ["the", "function"],
+            ["laser", "noun", "laser"],
+            ["whose", "function"],
+            ["beam", "noun", "beam"],
+            ["could", "function"],
+            ["read", "verb", "read"],
+            ["a", "function"],
+            ["code", "noun", "code"],
+            ["from", "function"],
+            ["as", "function"],
+            ["far", "adverb", "far"],
+            ["as", "function"],
+            ["a", "function"],
+            ["metre", "noun", "metre"],
+            ["away", "adverb", "away"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "as + adverb + as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["other", "function"],
+            ["was", "verb", "be"],
+            ["the", "function"],
+            ["falling", "adjective", "falling"],
+            ["cost", "noun", "cost"],
+            ["of", "function"],
+            ["computers", "noun", "computer"],
+            ["since", "function"],
+            ["a", "function"],
+            ["number", "noun", "number"],
+            ["on", "function"],
+            ["a", "function"],
+            ["packet", "noun", "packet"],
+            ["is", "verb", "be"],
+            ["useless", "adjective", "useless"],
+            ["unless", "function"],
+            ["a", "function"],
+            ["machine", "noun", "machine"],
+            ["can", "function"],
+            ["look", "verb", "look"],
+            ["it", "function"],
+            ["up", "function"],
+            ["quickly", "adverb", "quickly"]
+          ],
+          "units": [
+            {
+              "words": [20, 22],
+              "kind": "phrasal-verb",
+              "base": "look up"
+            },
+            {
+              "words": [19, 20],
+              "kind": "grammar",
+              "base": "can + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["There", "function"],
+            ["was", "verb", "be"],
+            ["also", "adverb", "also"],
+            ["the", "function"],
+            ["question", "noun", "question"],
+            ["of", "function"],
+            ["a", "function"],
+            ["common", "adjective", "common"],
+            ["standard", "noun", "standard"]
+          ]
+        },
+        {
+          "words": [
+            ["Food", "noun", "food"],
+            ["manufacturers", "noun", "manufacturer"],
+            ["could", "function"],
+            ["not", "function"],
+            ["be", "function"],
+            ["expected", "verb", "expect"],
+            ["to", "function"],
+            ["print", "verb", "print"],
+            ["a", "function"],
+            ["different", "adjective", "different"],
+            ["code", "noun", "code"],
+            ["for", "function"],
+            ["every", "function"],
+            ["chain", "noun", "chain"],
+            ["of", "function"],
+            ["shops", "noun", "shop"],
+            ["and", "function"],
+            ["therefore", "adverb", "therefore"],
+            ["in", "function"],
+            ["1970", "number"],
+            ["the", "function"],
+            ["American", "adjective", "American"],
+            ["grocery", "noun", "grocery"],
+            ["trade", "noun", "trade"],
+            ["set", "verb", "set"],
+            ["up", "function"],
+            ["a", "function"],
+            ["committee", "noun", "committee"],
+            ["to", "function"],
+            ["choose", "verb", "choose"],
+            ["a", "function"],
+            ["single", "adjective", "single"],
+            ["one", "function"]
+          ],
+          "units": [
+            {
+              "words": [24, 25],
+              "kind": "phrasal-verb",
+              "base": "set up"
+            },
+            {
+              "words": [2, 3, 4, 5],
+              "kind": "grammar",
+              "base": "could not be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["designs", "noun", "design"],
+            ["that", "function"],
+            ["were", "function"],
+            ["proposed", "verb", "propose"],
+            ["was", "verb", "be"],
+            ["a", "function"],
+            ["set", "noun", "set"],
+            ["of", "function"],
+            ["circles", "noun", "circle"],
+            ["one", "function"],
+            ["inside", "function"],
+            ["another", "function"],
+            ["which", "function"],
+            ["could", "function"],
+            ["be", "function"],
+            ["read", "verb", "read"],
+            ["from", "function"],
+            ["any", "function"],
+            ["angle", "noun", "angle"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "grammar",
+              "base": "could be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["it", "function"],
+            ["was", "function"],
+            ["tested", "verb", "test"],
+            ["in", "function"],
+            ["a", "function"],
+            ["shop", "noun", "shop"],
+            ["however", "adverb", "however"],
+            ["the", "function"],
+            ["ink", "noun", "ink"],
+            ["was", "function"],
+            ["sometimes", "adverb", "sometimes"],
+            ["smeared", "verb", "smear"],
+            ["by", "function"],
+            ["the", "function"],
+            ["printer", "noun", "printer"],
+            ["which", "function"],
+            ["made", "verb", "make"],
+            ["the", "function"],
+            ["code", "noun", "code"],
+            ["impossible", "adjective", "impossible"],
+            ["to", "function"],
+            ["read", "verb", "read"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [2, 12],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [17, 20],
+              "kind": "grammar",
+              "base": "make something + adjective"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Straight", "adjective", "straight"],
+            ["lines", "noun", "line"],
+            ["are", "verb", "be"],
+            ["less", "adverb", "less"],
+            ["likely", "adjective", "likely"],
+            ["to", "function"],
+            ["be", "function"],
+            ["damaged", "verb", "damage"],
+            ["in", "function"],
+            ["this", "function"],
+            ["way", "noun", "way"],
+            ["if", "function"],
+            ["the", "function"],
+            ["ink", "noun", "ink"],
+            ["spreads", "verb", "spread"],
+            ["in", "function"],
+            ["the", "function"],
+            ["direction", "noun", "direction"],
+            ["of", "function"],
+            ["the", "function"],
+            ["lines", "noun", "line"],
+            ["they", "function"],
+            ["simply", "adverb", "simply"],
+            ["become", "verb", "become"],
+            ["slightly", "adverb", "slightly"],
+            ["longer", "adjective", "long"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10],
+              "kind": "fixed-phrase",
+              "base": "in this way"
+            },
+            {
+              "words": [3, 4, 5, 6, 7],
+              "kind": "grammar",
+              "base": "less likely to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1973", "number"],
+            ["the", "function"],
+            ["committee", "noun", "committee"],
+            ["chose", "verb", "choose"],
+            ["a", "function"],
+            ["design", "noun", "design"],
+            ["of", "function"],
+            ["this", "function"],
+            ["kind", "noun", "kind"],
+            ["which", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["developed", "verb", "develop"],
+            ["at", "function"],
+            ["IBM", "name"],
+            ["by", "function"],
+            ["a", "function"],
+            ["team", "noun", "team"],
+            ["under", "function"],
+            ["the", "function"],
+            ["engineer", "noun", "engineer"],
+            ["George", "name"],
+            ["Laurer", "name"]
+          ],
+          "units": [
+            {
+              "words": [11, 12, 13],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["this", "function"],
+            ["system", "noun", "system"],
+            ["each", "function"],
+            ["type", "noun", "type"],
+            ["of", "function"],
+            ["product", "noun", "product"],
+            ["is", "function"],
+            ["identified", "verb", "identify"],
+            ["by", "function"],
+            ["a", "function"],
+            ["number", "noun", "number"],
+            ["of", "function"],
+            ["twelve", "number"],
+            ["digits", "noun", "digit"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Every", "function"],
+            ["digit", "noun", "digit"],
+            ["is", "function"],
+            ["represented", "verb", "represent"],
+            ["by", "function"],
+            ["two", "number"],
+            ["black", "adjective", "black"],
+            ["bars", "noun", "bar"],
+            ["and", "function"],
+            ["two", "number"],
+            ["white", "adjective", "white"],
+            ["spaces", "noun", "space"],
+            ["which", "function"],
+            ["vary", "verb", "vary"],
+            ["in", "function"],
+            ["width", "noun", "width"],
+            ["but", "function"],
+            ["always", "adverb", "always"],
+            ["take", "verb", "take"],
+            ["up", "function"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["amount", "noun", "amount"],
+            ["of", "function"],
+            ["room", "noun", "room"],
+            ["in", "function"],
+            ["total", "noun", "total"]
+          ],
+          "units": [
+            {
+              "words": [18, 19],
+              "kind": "phrasal-verb",
+              "base": "take up"
+            },
+            {
+              "words": [25, 26],
+              "kind": "fixed-phrase",
+              "base": "in total"
+            },
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["a", "function"],
+            ["beam", "noun", "beam"],
+            ["of", "function"],
+            ["light", "noun", "light"],
+            ["moves", "verb", "move"],
+            ["across", "function"],
+            ["the", "function"],
+            ["pattern", "noun", "pattern"],
+            ["the", "function"],
+            ["white", "adjective", "white"],
+            ["spaces", "noun", "space"],
+            ["reflect", "verb", "reflect"],
+            ["most", "function"],
+            ["of", "function"],
+            ["it", "function"],
+            ["whereas", "function"],
+            ["the", "function"],
+            ["black", "adjective", "black"],
+            ["bars", "noun", "bar"],
+            ["absorb", "verb", "absorb"],
+            ["it", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["sensor", "noun", "sensor"],
+            ["which", "function"],
+            ["is", "verb", "be"],
+            ["an", "function"],
+            ["electronic", "adjective", "electronic"],
+            ["part", "noun", "part"],
+            ["that", "function"],
+            ["reacts", "verb", "react"],
+            ["to", "function"],
+            ["light", "noun", "light"],
+            ["turns", "verb", "turn"],
+            ["these", "function"],
+            ["changes", "noun", "change"],
+            ["into", "function"],
+            ["electrical", "adjective", "electrical"],
+            ["signals", "noun", "signal"],
+            ["and", "function"],
+            ["a", "function"],
+            ["computer", "noun", "computer"],
+            ["works", "verb", "work"],
+            ["out", "function"],
+            ["the", "function"],
+            ["number", "noun", "number"],
+            ["from", "function"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "react to"
+            },
+            {
+              "words": [11, 14],
+              "kind": "phrasal-verb",
+              "base": "turn into"
+            },
+            {
+              "words": [20, 21],
+              "kind": "phrasal-verb",
+              "base": "work out"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["price", "noun", "price"],
+            ["itself", "function"],
+            ["is", "function"],
+            ["not", "function"],
+            ["contained", "verb", "contain"],
+            ["in", "function"],
+            ["the", "function"],
+            ["barcode", "noun", "barcode"],
+            ["but", "function"],
+            ["kept", "verb", "keep"],
+            ["in", "function"],
+            ["the", "function"],
+            ["shop's", "noun", "shop"],
+            ["own", "adjective", "own"],
+            ["computer", "noun", "computer"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["first", "adjective", "first"],
+            ["product", "noun", "product"],
+            ["to", "function"],
+            ["be", "function"],
+            ["sold", "verb", "sell"],
+            ["with", "function"],
+            ["the", "function"],
+            ["new", "adjective", "new"],
+            ["code", "noun", "code"],
+            ["a", "function"],
+            ["packet", "noun", "packet"],
+            ["of", "function"],
+            ["chewing", "noun", "chewing"],
+            ["gum", "noun", "gum"],
+            ["costing", "verb", "cost"],
+            ["67", "number"],
+            ["cents", "noun", "cent"],
+            ["was", "function"],
+            ["scanned", "verb", "scan"],
+            ["in", "function"],
+            ["a", "function"],
+            ["supermarket", "noun", "supermarket"],
+            ["in", "function"],
+            ["Ohio", "name"],
+            ["in", "function"],
+            ["June", "name"],
+            ["1974", "number"]
+          ],
+          "units": [
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "chewing gum"
+            },
+            {
+              "words": [1, 3, 4, 5],
+              "kind": "grammar",
+              "base": "the first + noun + to + verb"
+            },
+            {
+              "words": [18, 19],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Nevertheless", "adverb", "nevertheless"],
+            ["the", "function"],
+            ["system", "noun", "system"],
+            ["was", "verb", "be"],
+            ["slow", "adjective", "slow"],
+            ["to", "function"],
+            ["catch", "verb", "catch"],
+            ["on", "function"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "phrasal-verb",
+              "base": "catch on"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "be slow to + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Shops", "noun", "shop"],
+            ["were", "verb", "be"],
+            ["unwilling", "adjective", "unwilling"],
+            ["to", "function"],
+            ["invest", "verb", "invest"],
+            ["in", "function"],
+            ["expensive", "adjective", "expensive"],
+            ["scanners", "noun", "scanner"],
+            ["unless", "function"],
+            ["most", "function"],
+            ["goods", "noun", "goods"],
+            ["carried", "verb", "carry"],
+            ["a", "function"],
+            ["code", "noun", "code"],
+            ["while", "function"],
+            ["manufacturers", "noun", "manufacturer"],
+            ["saw", "verb", "see"],
+            ["little", "function"],
+            ["point", "noun", "point"],
+            ["in", "function"],
+            ["printing", "verb", "print"],
+            ["codes", "noun", "code"],
+            ["that", "function"],
+            ["few", "function"],
+            ["shops", "noun", "shop"],
+            ["could", "function"],
+            ["read", "verb", "read"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "invest in"
+            },
+            {
+              "words": [16, 17, 18, 19],
+              "kind": "collocation",
+              "base": "see little point in"
+            },
+            {
+              "words": [25, 26],
+              "kind": "grammar",
+              "base": "could + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1976", "number"],
+            ["one", "function"],
+            ["business", "noun", "business"],
+            ["magazine", "noun", "magazine"],
+            ["went", "verb", "go"],
+            ["so", "function"],
+            ["far", "adverb", "far"],
+            ["as", "function"],
+            ["to", "function"],
+            ["describe", "verb", "describe"],
+            ["the", "function"],
+            ["supermarket", "noun", "supermarket"],
+            ["scanner", "noun", "scanner"],
+            ["as", "function"],
+            ["a", "function"],
+            ["failure", "noun", "failure"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7, 8, 9],
+              "kind": "idiom",
+              "base": "go so far as to"
+            },
+            {
+              "words": [10, 14],
+              "kind": "phrasal-verb",
+              "base": "describe as"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Once", "function"],
+            ["enough", "function"],
+            ["shops", "noun", "shop"],
+            ["and", "function"],
+            ["manufacturers", "noun", "manufacturer"],
+            ["had", "function"],
+            ["joined", "verb", "join"],
+            ["in", "function"],
+            ["however", "adverb", "however"],
+            ["the", "function"],
+            ["benefits", "noun", "benefit"],
+            ["became", "verb", "become"],
+            ["obvious", "adjective", "obvious"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "phrasal-verb",
+              "base": "join in"
+            },
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Queues", "noun", "queue"],
+            ["at", "function"],
+            ["the", "function"],
+            ["checkout", "noun", "checkout"],
+            ["moved", "verb", "move"],
+            ["about", "adverb", "about"],
+            ["40", "number"],
+            ["per", "function"],
+            ["cent", "noun", "cent"],
+            ["faster", "adverb", "fast"],
+            ["and", "function"],
+            ["a", "function"],
+            ["price", "noun", "price"],
+            ["could", "function"],
+            ["be", "function"],
+            ["changed", "verb", "change"],
+            ["in", "function"],
+            ["the", "function"],
+            ["computer", "noun", "computer"],
+            ["without", "function"],
+            ["a", "function"],
+            ["new", "adjective", "new"],
+            ["label", "noun", "label"],
+            ["on", "function"],
+            ["every", "function"],
+            ["packet", "noun", "packet"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "fixed-phrase",
+              "base": "per cent"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "could be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["More", "adverb", "more"],
+            ["importantly", "adverb", "importantly"],
+            ["each", "function"],
+            ["sale", "noun", "sale"],
+            ["was", "function"],
+            ["now", "adverb", "now"],
+            ["recorded", "verb", "record"],
+            ["so", "function"],
+            ["that", "function"],
+            ["a", "function"],
+            ["shop", "noun", "shop"],
+            ["could", "function"],
+            ["see", "verb", "see"],
+            ["which", "function"],
+            ["goods", "noun", "goods"],
+            ["were", "function"],
+            ["running", "verb", "run"],
+            ["low", "adjective", "low"],
+            ["and", "function"],
+            ["order", "verb", "order"],
+            ["more", "function"],
+            ["in", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "more importantly"
+            },
+            {
+              "words": [7, 8],
+              "kind": "fixed-phrase",
+              "base": "so that"
+            },
+            {
+              "words": [16, 17],
+              "kind": "collocation",
+              "base": "run low"
+            },
+            {
+              "words": [21, 22],
+              "kind": "fixed-phrase",
+              "base": "in time"
+            },
+            {
+              "words": [4, 6],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [15, 16],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["As", "function"],
+            ["a", "function"],
+            ["result", "noun", "result"],
+            ["supply", "noun", "supply"],
+            ["could", "function"],
+            ["be", "function"],
+            ["matched", "verb", "match"],
+            ["more", "adverb", "more"],
+            ["closely", "adverb", "closely"],
+            ["to", "function"],
+            ["demand", "noun", "demand"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "as a result"
+            },
+            {
+              "words": [6, 9],
+              "kind": "phrasal-verb",
+              "base": "match to"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "could be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Research", "noun", "research"],
+            ["suggests", "verb", "suggest"],
+            ["that", "function"],
+            ["the", "function"],
+            ["barcode", "noun", "barcode"],
+            ["even", "adverb", "even"],
+            ["helped", "verb", "help"],
+            ["networks", "noun", "network"],
+            ["of", "function"],
+            ["suppliers", "noun", "supplier"],
+            ["to", "function"],
+            ["spread", "verb", "spread"],
+            ["across", "function"],
+            ["national", "adjective", "national"],
+            ["borders", "noun", "border"]
+          ],
+          "units": [
+            {
+              "words": [6, 10, 11],
+              "kind": "grammar",
+              "base": "help someone to + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Today", "adverb", "today"],
+            ["barcodes", "noun", "barcode"],
+            ["are", "function"],
+            ["also", "adverb", "also"],
+            ["found", "verb", "find"],
+            ["on", "function"],
+            ["library", "noun", "library"],
+            ["books", "noun", "book"],
+            ["on", "function"],
+            ["boarding", "noun", "boarding"],
+            ["passes", "noun", "pass"],
+            ["and", "function"],
+            ["on", "function"],
+            ["the", "function"],
+            ["wristbands", "noun", "wristband"],
+            ["of", "function"],
+            ["hospital", "noun", "hospital"],
+            ["patients", "noun", "patient"]
+          ],
+          "units": [
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "boarding pass"
+            },
+            {
+              "words": [2, 4],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["principle", "noun", "principle"],
+            ["however", "adverb", "however"],
+            ["has", "function"],
+            ["remained", "verb", "remain"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["an", "function"],
+            ["object", "noun", "object"],
+            ["is", "function"],
+            ["given", "verb", "give"],
+            ["a", "function"],
+            ["number", "noun", "number"],
+            ["and", "function"],
+            ["a", "function"],
+            ["machine", "noun", "machine"],
+            ["does", "verb", "do"],
+            ["the", "function"],
+            ["reading", "noun", "reading"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "collocation",
+              "base": "remain the same"
+            },
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1949", "number"],
+            ["the", "function"],
+            ["invention", "noun", "invention"],
+            ["still", "adverb", "still"],
+            ["lacked", "verb", "lack"],
+            ["a", "function"],
+            ["suitable", "adjective", "suitable"],
+            ["light", "noun", "light"],
+            ["to", "function"],
+            ["read", "verb", "read"],
+            ["it", "function"],
+            ["by", "function"],
+            ["a", "function"],
+            ["cheap", "adjective", "cheap"],
+            ["computer", "noun", "computer"],
+            ["to", "function"],
+            ["make", "verb", "make"],
+            ["sense", "noun", "sense"],
+            ["of", "function"],
+            ["it", "function"],
+            ["and", "function"],
+            ["an", "function"],
+            ["industry", "noun", "industry"],
+            ["that", "function"],
+            ["was", "verb", "be"],
+            ["ready", "adjective", "ready"],
+            ["to", "function"],
+            ["agree", "verb", "agree"],
+            ["on", "function"],
+            ["a", "function"],
+            ["single", "adjective", "single"],
+            ["code", "noun", "code"]
+          ],
+          "units": [
+            {
+              "words": [17, 18, 19],
+              "kind": "idiom",
+              "base": "make sense of"
+            },
+            {
+              "words": [28, 29],
+              "kind": "phrasal-verb",
+              "base": "agree on"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The garden is a long rectangle with a tree in each corner.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "Draw a rectangle that is twice as long as it is wide.",
+          "spans": [[7, 16]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "This narrow street is known as the Street of Cats.",
+          "spans": [[19, 30]]
+        },
+        {
+          "text": "My uncle is known as the best cook in the family.",
+          "spans": [[9, 20]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Her dress has a pattern of small blue flowers.",
+          "spans": [[16, 23]]
+        },
+        {
+          "text": "The tiles on the floor make a pretty pattern.",
+          "spans": [[37, 44]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The machine could not read the barcode on the milk bottle.",
+          "spans": [[31, 38]]
+        },
+        {
+          "text": "Every book in the library has a barcode on the back.",
+          "spans": [[32, 39]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The old bridge in our village dates from the sixteenth century.",
+          "spans": [[30, 40]]
+        },
+        {
+          "text": "This recipe dates from a time when sugar was very expensive.",
+          "spans": [[12, 22]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The guard scanned my ticket and opened the gate.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "Please scan your card at the door before you enter.",
+          "spans": [[7, 11]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [10, 11, 12],
+      "sentences": [
+        {
+          "text": "An umbrella is of little use in such a strong wind.",
+          "spans": [[15, 28]]
+        },
+        {
+          "text": "The old map was of little use because the roads had changed.",
+          "spans": [[16, 29]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "She walked so fast that I never caught up with her.",
+          "spans": [[32, 46]]
+        },
+        {
+          "text": "He missed a month of school but soon caught up with the others.",
+          "spans": [[37, 51]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "There was a two-hour delay because of the fog.",
+          "spans": [[21, 26]]
+        },
+        {
+          "text": "We apologise for the delay in answering your letter.",
+          "spans": [[21, 26]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [5, 6, 7],
+      "sentences": [
+        {
+          "text": "Shouting has never solved a problem in this family.",
+          "spans": [[19, 35]]
+        },
+        {
+          "text": "We solved the problem by moving the table nearer the window.",
+          "spans": [[3, 21]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "She sent me a photo along with a long letter.",
+          "spans": [[20, 30]]
+        },
+        {
+          "text": "The keys were stolen along with his wallet.",
+          "spans": [[21, 31]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The company has developed a lighter battery for electric bikes.",
+          "spans": [[16, 25]]
+        },
+        {
+          "text": "Scientists are trying to develop a new medicine for the disease.",
+          "spans": [[25, 32]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "This sweater must be washed by hand in cold water.",
+          "spans": [[28, 35]]
+        },
+        {
+          "text": "My grandmother made all these plates by hand.",
+          "spans": [[37, 44]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [18, 20],
+      "sentences": [
+        {
+          "text": "Type your password in and press the green button.",
+          "spans": [
+            [0, 4],
+            [19, 21]
+          ]
+        },
+        {
+          "text": "He typed in the wrong address and got lost.",
+          "spans": [[3, 11]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [21, 23, 24],
+      "sentences": [
+        {
+          "text": "The children fell asleep one after another on the long journey.",
+          "spans": [[25, 42]]
+        },
+        {
+          "text": "He ate the biscuits one after another until the box was empty.",
+          "spans": [[20, 37]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "She attached a note to the front of the parcel.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "Please attach the label to your suitcase before the flight.",
+          "spans": [[7, 13]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The lorry was carrying goods from the port to the shops.",
+          "spans": [[23, 28]]
+        },
+        {
+          "text": "All the goods in the window are half price this week.",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "There was a long line at the checkout, so I left my basket.",
+          "spans": [[29, 37]]
+        },
+        {
+          "text": "Sweets are often placed near the checkout to attract children.",
+          "spans": [[33, 41]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "The cashier counted the coins and gave me a receipt.",
+          "spans": [[4, 11]]
+        },
+        {
+          "text": "She worked as a cashier in a supermarket every summer.",
+          "spans": [[16, 23]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "You can carry only one item of luggage onto the bus.",
+          "spans": [[23, 27]]
+        },
+        {
+          "text": "The most expensive item in the shop was an old clock.",
+          "spans": [[19, 23]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [8, 9, 10, 11],
+      "sentences": [
+        {
+          "text": "It is estimated that half of the food is thrown away.",
+          "spans": [[0, 20]]
+        },
+        {
+          "text": "It is estimated that ten thousand people came to the concert.",
+          "spans": [[0, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [16, 19],
+      "sentences": [
+        {
+          "text": "I made an error in the first line and had to start again.",
+          "spans": [[2, 15]]
+        },
+        {
+          "text": "Even a careful accountant sometimes makes an error.",
+          "spans": [[36, 50]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The builder estimated that the work would take three weeks.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "Can you estimate how many guests will need a room?",
+          "spans": [[8, 16]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "Your password must have at least eight characters.",
+          "spans": [[39, 49]]
+        },
+        {
+          "text": "The message was too long by twenty characters.",
+          "spans": [[35, 45]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "The hotel is cheap. In addition, it is close to the station.",
+          "spans": [[20, 31]]
+        },
+        {
+          "text": "She speaks French well. In addition, she can read Arabic.",
+          "spans": [[24, 35]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "I know he is about forty, but not his exact age.",
+          "spans": [[38, 43]]
+        },
+        {
+          "text": "We need the exact size of the window before we buy glass.",
+          "spans": [[12, 17]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "We ordered two new chairs, but only one arrived.",
+          "spans": [[3, 10]]
+        },
+        {
+          "text": "You can order the book online and collect it tomorrow.",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [2, 6, 7],
+      "sentences": [
+        {
+          "text": "Learning to say no is a step you have to take yourself.",
+          "spans": [
+            [24, 28],
+            [41, 45]
+          ]
+        },
+        {
+          "text": "The city took a step towards cleaner air by closing the old factory.",
+          "spans": [[9, 20]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The best solution was to sell the car and buy bicycles.",
+          "spans": [[9, 17]]
+        },
+        {
+          "text": "Nobody could find a solution to the noise at night.",
+          "spans": [[20, 28]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The head of the hospital thanked all the nurses.",
+          "spans": [[4, 8]]
+        },
+        {
+          "text": "She became head of the sales team at thirty.",
+          "spans": [[11, 15]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [31],
+      "sentences": [
+        {
+          "text": "The lights go off automatically when the room is empty.",
+          "spans": [[18, 31]]
+        },
+        {
+          "text": "The doors open automatically, so you do not need to push.",
+          "spans": [[15, 28]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "He turned down the job because the office was too far away.",
+          "spans": [[3, 14]]
+        },
+        {
+          "text": "I offered them some cake, but they politely turned it down.",
+          "spans": [
+            [44, 50],
+            [54, 58]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The hotel agreed to our request for a quieter room.",
+          "spans": [[24, 31]]
+        },
+        {
+          "text": "At the teacher's request, the parents brought some old newspapers.",
+          "spans": [[17, 24]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "I overheard two men on the train talking about our street.",
+          "spans": [[2, 11]]
+        },
+        {
+          "text": "She spoke quietly so that nobody would overhear her.",
+          "spans": [[39, 47]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "He mentioned his new job but did not say where it was.",
+          "spans": [[3, 12]]
+        },
+        {
+          "text": "Please do not mention the party to her; it is a surprise.",
+          "spans": [[14, 21]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The sailor sent a message in Morse code with a lamp.",
+          "spans": [[29, 39]]
+        },
+        {
+          "text": "In Morse code, every letter is made of short and long signals.",
+          "spans": [[3, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [9, 10, 11],
+      "sentences": [
+        {
+          "text": "We came up with a name for the dog after two days.",
+          "spans": [[3, 15]]
+        },
+        {
+          "text": "Can anyone come up with a better plan for Sunday?",
+          "spans": [[11, 23]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "She left early so that she could catch the last train.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "Speak a little louder so that everyone can hear you.",
+          "spans": [[22, 29]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [18, 19],
+      "sentences": [
+        {
+          "text": "We have tea and coffee, but most guests prefer the former.",
+          "spans": [[47, 57]]
+        },
+        {
+          "text": "He studied law and music; the former pleased his parents.",
+          "spans": [[26, 36]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [24, 25],
+      "sentences": [
+        {
+          "text": "She offered me money or advice, and I chose the latter.",
+          "spans": [[44, 54]]
+        },
+        {
+          "text": "We can walk or take the bus, but the latter costs money.",
+          "spans": [[33, 43]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The path is marked on the map with a line of dashes.",
+          "spans": [[45, 51]]
+        },
+        {
+          "text": "Write the phone number with dashes between the groups of numbers.",
+          "spans": [[28, 34]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The path goes downwards to the river.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "Hold the brush with the hair pointing downwards.",
+          "spans": [[38, 47]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "The street was too narrow for the bus to pass.",
+          "spans": [[19, 25]]
+        },
+        {
+          "text": "A narrow bed was the only furniture in the room.",
+          "spans": [[2, 8]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "The shop closes in ten minutes. In other words, we should hurry.",
+          "spans": [[32, 46]]
+        },
+        {
+          "text": "He says he is thinking about it; in other words, the answer is no.",
+          "spans": [[33, 47]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "We store our winter clothes under the bed.",
+          "spans": [[3, 8]]
+        },
+        {
+          "text": "All your photos are stored on this small card.",
+          "spans": [[20, 26]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Measure the width of the door before you buy the sofa.",
+          "spans": [[12, 17]]
+        },
+        {
+          "text": "The river is thirty metres in width near the village.",
+          "spans": [[30, 35]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "She has applied for a job at the new hospital.",
+          "spans": [[8, 19]]
+        },
+        {
+          "text": "You must apply for a visa at least a month before you travel.",
+          "spans": [[9, 18]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The engineer got a patent, so nobody could copy her machine.",
+          "spans": [[19, 25]]
+        },
+        {
+          "text": "A patent protects a new product for a number of years.",
+          "spans": [[2, 8]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "It is not legal to park in front of the fire station.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "He needed legal advice before he signed the contract.",
+          "spans": [[10, 15]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Every citizen over eighteen has the right to vote.",
+          "spans": [[36, 41]]
+        },
+        {
+          "text": "You have no right to read my letters.",
+          "spans": [[12, 17]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The wheel is perhaps the most useful invention in history.",
+          "spans": [[37, 46]]
+        },
+        {
+          "text": "His strangest invention was a hat with a small fan inside.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [4, 7, 8],
+      "sentences": [
+        {
+          "text": "She finally put her plan into practice and opened a café.",
+          "spans": [
+            [12, 15],
+            [25, 38]
+          ]
+        },
+        {
+          "text": "These rules sound good, but they are hard to put into practice.",
+          "spans": [[45, 62]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The boat was their only means of leaving the island.",
+          "spans": [[24, 29]]
+        },
+        {
+          "text": "Email is a quick means of sending documents.",
+          "spans": [[17, 22]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "Dinosaurs stopped existing millions of years ago.",
+          "spans": [[18, 26]]
+        },
+        {
+          "text": "The small shop on the corner no longer exists.",
+          "spans": [[39, 45]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "The whole village depends on this river for its water.",
+          "spans": [[18, 28]]
+        },
+        {
+          "text": "As a child he depended on his older sister for everything.",
+          "spans": [[14, 25]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "The room is dark because the light bulb is broken.",
+          "spans": [[29, 39]]
+        },
+        {
+          "text": "Stand on this chair and change the light bulb, please.",
+          "spans": [[35, 45]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The hospital needs new equipment for its operating rooms.",
+          "spans": [[23, 32]]
+        },
+        {
+          "text": "They carried their camping equipment up the hill.",
+          "spans": [[27, 36]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [7, 8, 9],
+      "sentences": [
+        {
+          "text": "He found a job in a bakery a week after he moved.",
+          "spans": [[3, 14]]
+        },
+        {
+          "text": "It is not easy to find a job without any experience.",
+          "spans": [[18, 28]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The doctor examined my knee and told me to rest.",
+          "spans": [[11, 19]]
+        },
+        {
+          "text": "The police examined every room for signs of the thief.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Even the experts could not agree about the age of the painting.",
+          "spans": [[9, 16]]
+        },
+        {
+          "text": "Ask an expert before you repair the roof yourself.",
+          "spans": [[7, 13]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [19, 20, 21],
+      "sentences": [
+        {
+          "text": "The house had been empty for some time when we bought it.",
+          "spans": [[25, 38]]
+        },
+        {
+          "text": "She stood at the window for some time without speaking.",
+          "spans": [[24, 37]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "After a long search, we concluded that the ring was lost.",
+          "spans": [[24, 33]]
+        },
+        {
+          "text": "The report concluded that the bridge was not safe.",
+          "spans": [[11, 20]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The computer processes thousands of orders every hour.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "It took the office two weeks to process my form.",
+          "spans": [[32, 39]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "The book is now available in every shop in town.",
+          "spans": [[16, 25]]
+        },
+        {
+          "text": "No tickets were available for the evening show.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "New developments in medicine have helped people to live longer.",
+          "spans": [[4, 16]]
+        },
+        {
+          "text": "The news programme reported the latest developments in the election.",
+          "spans": [[39, 51]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The beam of his torch lit up the back of the cave.",
+          "spans": [[4, 8]]
+        },
+        {
+          "text": "A beam of sunlight came through the hole in the curtain.",
+          "spans": [[2, 6]]
+        }
+      ]
+    },
+    {
+      "at": [3, 6],
+      "words": [20, 22],
+      "sentences": [
+        {
+          "text": "If you do not know a word, look it up in a dictionary.",
+          "spans": [
+            [27, 31],
+            [35, 37]
+          ]
+        },
+        {
+          "text": "I looked up the train times before leaving home.",
+          "spans": [[2, 11]]
+        }
+      ]
+    },
+    {
+      "at": [3, 6],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "A torch is useless without batteries.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "These old keys are useless now that we have changed the locks.",
+          "spans": [[19, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [24, 25],
+      "sentences": [
+        {
+          "text": "Two friends set up a small company in their garage.",
+          "spans": [[12, 18]]
+        },
+        {
+          "text": "The school wants to set up a chess club next year.",
+          "spans": [[20, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The manufacturer will repair the washing machine free of charge.",
+          "spans": [[4, 16]]
+        },
+        {
+          "text": "Car manufacturers are now building more electric models.",
+          "spans": [[4, 17]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "She owns a chain of cafés with shops in ten cities.",
+          "spans": [[11, 16]]
+        },
+        {
+          "text": "The hotel belongs to a large international chain.",
+          "spans": [[43, 48]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "His family has been in the fruit trade for sixty years.",
+          "spans": [[33, 38]]
+        },
+        {
+          "text": "The tourist trade suffers when the summer is wet.",
+          "spans": [[12, 17]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [27],
+      "sentences": [
+        {
+          "text": "The committee meets once a month to discuss the club's money.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "A committee of parents organised the school trip.",
+          "spans": [[2, 11]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "She proposed a new route that would save us an hour.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "The mayor has proposed building a park beside the river.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "From this angle you can see both the sea and the castle.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "She photographed the statue from every possible angle.",
+          "spans": [[48, 53]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "My pen has run out of ink, so I need another one.",
+          "spans": [[22, 25]]
+        },
+        {
+          "text": "There was a blue ink stain on his shirt pocket.",
+          "spans": [[17, 20]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The rain smeared the writing on the envelope.",
+          "spans": [[9, 16]]
+        },
+        {
+          "text": "Do not touch the wet paint, or you will smear it.",
+          "spans": [[40, 45]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "Cut the paper into small squares; in this way, nothing is wasted.",
+          "spans": [[34, 45]]
+        },
+        {
+          "text": "She walks to work and in this way saves money every month.",
+          "spans": [[22, 33]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The storm damaged the roofs of several houses.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "Too much sun can damage your skin.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The smell of coffee spread slowly through the house.",
+          "spans": [[20, 26]]
+        },
+        {
+          "text": "The fire spread quickly because the grass was dry.",
+          "spans": [[9, 15]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "This room is slightly bigger than the other one.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "The soup is good, but it is slightly salty.",
+          "spans": [[28, 36]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "A witness identified the driver by his red beard.",
+          "spans": [[10, 20]]
+        },
+        {
+          "text": "Each bird is identified by a small ring on its leg.",
+          "spans": [[13, 23]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The last three digits of my phone number are the same.",
+          "spans": [[15, 21]]
+        },
+        {
+          "text": "Choose a secret number with four digits for your card.",
+          "spans": [[33, 39]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [18, 19],
+      "sentences": [
+        {
+          "text": "This old piano takes up half of the living room.",
+          "spans": [[15, 23]]
+        },
+        {
+          "text": "Cooking takes up too much of my evening.",
+          "spans": [[8, 16]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [25, 26],
+      "sentences": [
+        {
+          "text": "We were away for nine days in total.",
+          "spans": [[27, 35]]
+        },
+        {
+          "text": "The three meals cost forty pounds in total.",
+          "spans": [[34, 42]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "On this map, each red dot represents a hospital.",
+          "spans": [[26, 36]]
+        },
+        {
+          "text": "In the drawing, the birds represent freedom.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Prices vary from one shop to another.",
+          "spans": [[7, 11]]
+        },
+        {
+          "text": "The answers varied a lot, although the question was simple.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "There is no room in the car for another suitcase.",
+          "spans": [[12, 16]]
+        },
+        {
+          "text": "Move over a little and make room for your brother.",
+          "spans": [[28, 32]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The quiet lake reflected the mountains like a mirror.",
+          "spans": [[15, 24]]
+        },
+        {
+          "text": "White walls reflect the sunlight and keep the house cool.",
+          "spans": [[12, 19]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "Dark clothes absorb more heat than light ones.",
+          "spans": [[13, 19]]
+        },
+        {
+          "text": "This towel absorbs water very quickly.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "The baby reacts to her mother's voice with a smile.",
+          "spans": [[9, 18]]
+        },
+        {
+          "text": "How did your boss react to the bad news?",
+          "spans": [[18, 26]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [11, 14],
+      "sentences": [
+        {
+          "text": "They turned the old school into a small hotel.",
+          "spans": [
+            [5, 11],
+            [27, 31]
+          ]
+        },
+        {
+          "text": "This machine turns old newspapers into new paper.",
+          "spans": [
+            [13, 18],
+            [34, 38]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [20, 21],
+      "sentences": [
+        {
+          "text": "Can you work out how much each of us has to pay?",
+          "spans": [[8, 16]]
+        },
+        {
+          "text": "She worked out the answer without using a calculator.",
+          "spans": [[4, 14]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "A sensor in the ceiling turns the light on when someone enters.",
+          "spans": [[2, 8]]
+        },
+        {
+          "text": "The car has a sensor that warns you about objects behind it.",
+          "spans": [[14, 20]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The old box contained letters from three different countries.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "This drink contains a lot of sugar.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "There was chewing gum stuck to the bottom of my shoe.",
+          "spans": [[10, 21]]
+        },
+        {
+          "text": "The teacher does not allow chewing gum in class.",
+          "spans": [[27, 38]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "The new dance caught on quickly among teenagers.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "I do not think square plates will ever catch on.",
+          "spans": [[39, 47]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "It rained all day. Nevertheless, we enjoyed the walk.",
+          "spans": [[19, 31]]
+        },
+        {
+          "text": "The exam was very hard; nevertheless, most students passed.",
+          "spans": [[24, 36]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The town should invest in better roads, not another shopping centre.",
+          "spans": [[16, 25]]
+        },
+        {
+          "text": "He invested in his friend's restaurant and lost everything.",
+          "spans": [[3, 14]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [16, 17, 18, 19],
+      "sentences": [
+        {
+          "text": "I saw little point in waiting, so I went home.",
+          "spans": [[2, 21]]
+        },
+        {
+          "text": "She sees little point in ironing clothes that nobody will notice.",
+          "spans": [[4, 24]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "He was unwilling to lend me his new car.",
+          "spans": [[7, 16]]
+        },
+        {
+          "text": "Many people are unwilling to talk about their salaries.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [5, 6, 7, 8, 9],
+      "sentences": [
+        {
+          "text": "He went so far as to call the police about the noise.",
+          "spans": [[3, 20]]
+        },
+        {
+          "text": "She went so far as to say that I had lied.",
+          "spans": [[4, 21]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [10, 14],
+      "sentences": [
+        {
+          "text": "The guide described the village as the prettiest in the country.",
+          "spans": [
+            [10, 19],
+            [32, 34]
+          ]
+        },
+        {
+          "text": "Friends describe him as a quiet and patient man.",
+          "spans": [
+            [8, 16],
+            [21, 23]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The party was a complete failure, because only two people came.",
+          "spans": [[25, 32]]
+        },
+        {
+          "text": "After the failure of his first shop, he opened another one.",
+          "spans": [[10, 17]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "When she started to sing, everybody joined in.",
+          "spans": [[36, 45]]
+        },
+        {
+          "text": "The other children were playing, but he did not want to join in.",
+          "spans": [[56, 63]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "One of the benefits of living here is the clean air.",
+          "spans": [[11, 19]]
+        },
+        {
+          "text": "Regular exercise has many benefits for older people.",
+          "spans": [[26, 34]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "It was obvious from his face that he had not slept.",
+          "spans": [[7, 14]]
+        },
+        {
+          "text": "The obvious answer is not always the right one.",
+          "spans": [[4, 11]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "Only twenty per cent of the students walk to school.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "The price of bread has gone up by ten per cent.",
+          "spans": [[38, 46]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "We stood in a queue for an hour to buy tickets.",
+          "spans": [[14, 19]]
+        },
+        {
+          "text": "There was a long queue outside the baker's on Sunday morning.",
+          "spans": [[17, 22]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "Read the label on the bottle before you take the medicine.",
+          "spans": [[9, 14]]
+        },
+        {
+          "text": "The label says that the shirt is made of cotton.",
+          "spans": [[4, 9]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "The flat is cheap and, more importantly, it is close to my work.",
+          "spans": [[23, 39]]
+        },
+        {
+          "text": "He is a good driver. More importantly, he never gets angry.",
+          "spans": [[21, 37]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "We are running low on milk, so please buy some today.",
+          "spans": [[7, 18]]
+        },
+        {
+          "text": "The phone warned me that its battery was running low.",
+          "spans": [[41, 52]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [21, 22],
+      "sentences": [
+        {
+          "text": "The doctor arrived just in time to save his life.",
+          "spans": [[24, 31]]
+        },
+        {
+          "text": "If we leave now, we will be home in time for dinner.",
+          "spans": [[33, 40]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The nurse recorded my temperature every two hours.",
+          "spans": [[10, 18]]
+        },
+        {
+          "text": "All visitors are recorded in a book at the entrance.",
+          "spans": [[17, 25]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "It snowed all night. As a result, the schools were closed.",
+          "spans": [[21, 32]]
+        },
+        {
+          "text": "He did not water the plants and, as a result, they all died.",
+          "spans": [[33, 44]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [6, 9],
+      "sentences": [
+        {
+          "text": "The teacher matches each book to the age of the child.",
+          "spans": [
+            [12, 19],
+            [30, 32]
+          ]
+        },
+        {
+          "text": "We try to match the work to each person's skills.",
+          "spans": [
+            [10, 15],
+            [25, 27]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "When the supply of oranges falls, their price goes up.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "There is a large supply of cheap flats in this town.",
+          "spans": [[17, 23]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "There is a big demand for ice cream in August.",
+          "spans": [[15, 21]]
+        },
+        {
+          "text": "Demand for tickets was so high that they added a second concert.",
+          "spans": [[0, 6]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The empty fridge suggests that nobody has been here for weeks.",
+          "spans": [[17, 25]]
+        },
+        {
+          "text": "His accent suggests that he grew up in the north.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The city has a large network of cycle paths.",
+          "spans": [[21, 28]]
+        },
+        {
+          "text": "She built up a network of friends who help each other.",
+          "spans": [[15, 22]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The restaurant buys its fish from a local supplier.",
+          "spans": [[42, 50]]
+        },
+        {
+          "text": "Our paper supplier has raised its prices again.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "They crossed the border into Greece early in the morning.",
+          "spans": [[17, 23]]
+        },
+        {
+          "text": "The guards at the border asked to see our passports.",
+          "spans": [[18, 24]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "Please show your boarding pass and passport at the gate.",
+          "spans": [[17, 30]]
+        },
+        {
+          "text": "She lost her boarding pass and nearly missed the plane.",
+          "spans": [[13, 26]]
+        }
+      ]
+    },
+    {
+      "at": [8, 0],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The doctor sees about thirty patients a day.",
+          "spans": [[29, 37]]
+        },
+        {
+          "text": "Patients are asked to arrive ten minutes before their appointment.",
+          "spans": [[0, 8]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "The town has grown, but the main square has remained the same.",
+          "spans": [[44, 61]]
+        },
+        {
+          "text": "Prices went up, while our wages remained the same.",
+          "spans": [[32, 49]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The machine works on a very simple principle.",
+          "spans": [[35, 44]]
+        },
+        {
+          "text": "The basic principle of the game is easy to understand.",
+          "spans": [[10, 19]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "A heavy object fell from the shelf and broke the glass.",
+          "spans": [[8, 14]]
+        },
+        {
+          "text": "The museum shows everyday objects from the last century.",
+          "spans": [[26, 33]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "I could not make sense of his strange message.",
+          "spans": [[12, 25]]
+        },
+        {
+          "text": "Scientists are still trying to make sense of these results.",
+          "spans": [[31, 44]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [28, 29],
+      "sentences": [
+        {
+          "text": "We could not agree on a name for the baby.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "The two sides finally agreed on a price for the house.",
+          "spans": [[22, 31]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The young singer lacked confidence on the stage.",
+          "spans": [[17, 23]]
+        },
+        {
+          "text": "The soup lacks flavour, so add some salt and lemon.",
+          "spans": [[9, 14]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "These shoes are not suitable for walking in the mountains.",
+          "spans": [[20, 28]]
+        },
+        {
+          "text": "The film is suitable for children of all ages.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "The film industry gives work to thousands of people here.",
+          "spans": [[9, 17]]
+        },
+        {
+          "text": "Tourism is the most important industry on the island.",
+          "spans": [[30, 38]]
+        }
+      ]
+    }
+  ]
+}

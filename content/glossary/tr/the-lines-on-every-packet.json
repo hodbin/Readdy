@@ -1,0 +1,1682 @@
+{
+  "id": "the-lines-on-every-packet",
+  "language": "tr",
+  "title": {
+    "text": "Her Paketin Üzerindeki Çizgiler",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["çizgiler", "çizgi"],
+      ["üzerindeki"],
+      ["her"],
+      ["paket", "paket"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Süpermarkette satılan neredeyse her şeyin üzerinde siyah beyaz çizgilerden oluşan küçük bir dikdörtgen bulunur.",
+        "words": [
+          ["neredeyse", "neredeyse"],
+          ["her şey"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(is sold: satılıyor)"],
+          ["(is sold: satılıyor)", "satmak"],
+          ["-de, -da"],
+          ["bir"],
+          ["süpermarket", "süpermarket"],
+          ["üzerinde taşır", "üzerinde taşımak, üzerinde bulundurmak"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["dikdörtgen", "dikdörtgen"],
+          ["-den oluşan"],
+          ["siyah", "siyah"],
+          ["ve"],
+          ["beyaz", "beyaz"],
+          ["çizgiler", "çizgi"]
+        ],
+        "units": ["satılıyor (edilgen yapı)"]
+      },
+      {
+        "text": "Barkod olarak bilinen bu desen, bir makinenin okuyabileceği biçimde yazılmış bir sayıdır.",
+        "words": [
+          ["bu"],
+          ["desen", "desen"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(is known as: olarak bilinir)"],
+          ["(is known as: olarak bilinir)", "bilmek"],
+          ["(is known as: olarak bilinir)"],
+          ["bir"],
+          ["barkod", "barkod"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["sayı", "sayı"],
+          ["yazılmış", "yazmak"],
+          ["-de, -da"],
+          ["bir"],
+          ["biçim", "biçim"],
+          ["(ilgi zamiri: -eceği)"],
+          ["bir"],
+          ["makine", "makine"],
+          ["(can read: okuyabilir)"],
+          ["(can read: okuyabilir)", "okumak"]
+        ],
+        "units": ["olarak bilinmek, diye adlandırılmak", "okuyabilir (yapabilme)"]
+      },
+      {
+        "text": "Arkasındaki fikir 1940'ların sonlarına uzanır, ancak bugünkü kod türü bir mağazada 1974'e kadar taranmamıştır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fikir", "fikir"],
+          ["arkasındaki"],
+          ["onun (barkodun)"],
+          ["(dates from: -den kalma, -e uzanır)", "belli bir tarihten kalmak"],
+          ["(dates from: -e uzanır)"],
+          ["(belirli tanımlık)"],
+          ["sonları", "son, sonlarındaki"],
+          ["1940'lar"],
+          ["ancak, yine de"],
+          ["bugünkü", "bugün"],
+          ["tür", "tür"],
+          ["-in"],
+          ["kod", "kod"],
+          ["(was not scanned: taranmadı)"],
+          ["(was not scanned: taranmadı)"],
+          ["(was not scanned: taranmadı)", "taramak, okutmak"],
+          ["-de, -da"],
+          ["bir"],
+          ["mağaza", "mağaza, dükkân"],
+          ["-e kadar"],
+          ["1974"]
+        ],
+        "units": [
+          "(belli bir tarihten) kalmak, -e uzanmak",
+          "taranmadı (edilgen yapı)",
+          "ancak … -de (o zamana kadar olmama)"
+        ]
+      },
+      {
+        "text": "Bu uzun gecikme, iyi bir fikrin, başka teknolojiler ona yetişene kadar pek işe yaramayabileceğini gösterir.",
+        "words": [
+          ["bu"],
+          ["uzun", "uzun"],
+          ["gecikme", "gecikme"],
+          ["gösterir", "göstermek"],
+          ["(bağlaç: -diğini)"],
+          ["bir"],
+          ["iyi", "iyi"],
+          ["fikir", "fikir"],
+          ["(may be: olabilir)"],
+          ["(may be: olabilir)", "olmak"],
+          ["(of little use: pek işe yaramayan)"],
+          ["(of little use: pek işe yaramayan)"],
+          ["(of little use: pek işe yaramayan)", "yarar, fayda"],
+          ["-ene kadar"],
+          ["başka", "başka, diğer"],
+          ["teknolojiler", "teknoloji"],
+          ["(have caught up: yetişmiş)"],
+          ["(caught up with: -e yetişmiş)", "yakalamak"],
+          ["(caught up with: -e yetişmiş)"],
+          ["(caught up with: -e yetişmiş)"],
+          ["ona"]
+        ],
+        "units": [
+          "pek işe yaramayan",
+          "-e yetişmek, aradaki farkı kapatmak",
+          "olabilir (olasılık)",
+          "yetişmiş (o ana kadar tamamlanmış eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Barkod, süpermarketle birlikte büyüyen bir sorunu çözmek için geliştirildi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["barkod", "barkod"],
+          ["(was developed: geliştirildi)"],
+          ["(was developed: geliştirildi)", "geliştirmek"],
+          ["-mek için"],
+          ["çözmek", "çözmek"],
+          ["bir"],
+          ["sorun", "sorun"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["büyüdü", "büyümek"],
+          ["(along with: ile birlikte)"],
+          ["(along with: ile birlikte)"],
+          ["(belirli tanımlık)"],
+          ["süpermarket", "süpermarket"]
+        ],
+        "units": ["bir sorunu çözmek", "ile birlikte", "geliştirildi (edilgen yapı)"]
+      },
+      {
+        "text": "Fiyatların ürünlere elle yapıştırılması, kasada da bir kasiyerin bunları ürün ürün, tek tek girmesi gerekiyordu.",
+        "words": [
+          ["fiyatlar", "fiyat"],
+          ["(had to be attached: iliştirilmesi gerekiyordu)"],
+          ["(had to be attached: iliştirilmesi gerekiyordu)"],
+          ["(be attached: iliştirilmek)"],
+          ["(be attached: iliştirilmek)", "iliştirmek, takmak"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["ürünler", "mal, ürün"],
+          ["(by hand: elle)"],
+          ["(by hand: elle)", "el"],
+          ["ve"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["kasa", "kasa"],
+          ["bir"],
+          ["kasiyer", "kasiyer"],
+          ["(had to type in: girmek zorundaydı)"],
+          ["(had to type in: girmek zorundaydı)"],
+          ["(type in: girmek)", "tuşlamak, yazmak"],
+          ["onları (fiyatları)"],
+          ["(type in: girmek)"],
+          ["(one after another: birbiri ardına)"],
+          ["ürün", "ürün, parça"],
+          ["(one after another: birbiri ardına)"],
+          ["(one after another: birbiri ardına)"]
+        ],
+        "units": [
+          "elle",
+          "(klavyeyle) girmek, tuşlamak",
+          "birbiri ardına, peş peşe",
+          "iliştirilmesi gerekiyordu (edilgen zorunluluk)",
+          "girmek zorundaydı (zorunluluk)"
+        ]
+      },
+      {
+        "text": "Bu iş yavaştı ve hatalar sık görülüyordu: sayı giren bir kişinin yaklaşık her 300 karakterde bir hata yaptığı tahmin edilmektedir.",
+        "words": [
+          ["bu"],
+          ["iş", "iş"],
+          ["-di", "olmak"],
+          ["yavaş", "yavaş"],
+          ["ve"],
+          ["hatalar", "hata"],
+          ["-di", "olmak"],
+          ["yaygın, sık görülen", "yaygın, sık görülen"],
+          ["(it is estimated that: tahmin ediliyor ki)"],
+          ["(is estimated: tahmin ediliyor)"],
+          ["(is estimated: tahmin ediliyor)", "tahmin etmek"],
+          ["(bağlaç: -diği)"],
+          ["bir"],
+          ["kişi", "kişi"],
+          ["tuşlayan", "tuşlamak, yazmak"],
+          ["sayılar", "sayı"],
+          ["(makes error: hata yapar)", "yapmak"],
+          ["yaklaşık", "yaklaşık"],
+          ["bir"],
+          ["hata", "hata"],
+          ["-de, -da"],
+          ["her"],
+          ["300"],
+          ["karakter", "karakter"]
+        ],
+        "units": ["… olduğu tahmin edilmektedir", "hata yapmak", "tahmin ediliyor (edilgen yapı)"]
+      },
+      {
+        "text": "Ayrıca büyük mağazaların neyin satıldığı konusunda pek kesin bilgisi yoktu, bu yüzden ne kadar sipariş verileceğine karar vermek zordu.",
+        "words": [
+          ["(in addition: ayrıca)"],
+          ["(in addition: ayrıca)", "ek, ilave"],
+          ["büyük", "büyük"],
+          ["mağazalar", "mağaza, dükkân"],
+          ["vardı", "sahip olmak"],
+          ["pek az"],
+          ["kesin", "kesin, tam"],
+          ["bilgi", "bilgi"],
+          ["hakkında"],
+          ["neyin"],
+          ["(was being sold: satılıyordu)"],
+          ["(was being sold: satılıyordu)"],
+          ["(was being sold: satılıyordu)", "satmak"],
+          ["bu yüzden"],
+          ["(it was difficult to: -mek zordu)"],
+          ["-di", "olmak"],
+          ["zor", "zor"],
+          ["(mastar eki: -mek)"],
+          ["karar vermek", "karar vermek"],
+          ["ne kadar"],
+          ["(how much: ne kadar)"],
+          ["(mastar eki: -eceği)"],
+          ["sipariş vermek", "sipariş vermek"]
+        ],
+        "units": [
+          "ayrıca, buna ek olarak",
+          "satılıyordu (süren edilgen eylem)",
+          "-mek zordu (yapılan işi niteleme)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Çözüme doğru önemli bir adım 1948'de atıldı: bir gıda şirketinin başkanı, Philadelphia'daki bir teknik yüksekokuldan ürün bilgilerini otomatik olarak toplamanın bir yolunu bulmasını istedi.",
+        "words": [
+          ["bir"],
+          ["önemli", "önemli"],
+          ["adım", "adım"],
+          ["-e doğru"],
+          ["bir"],
+          ["çözüm", "çözüm"],
+          ["(was taken: atıldı)"],
+          ["(step was taken: adım atıldı)", "(adım) atmak"],
+          ["-de, -da"],
+          ["1948"],
+          ["-diğinde"],
+          ["(belirli tanımlık)"],
+          ["başkan, yönetici", "başkan, yönetici"],
+          ["-in"],
+          ["bir"],
+          ["gıda", "gıda"],
+          ["şirket", "şirket"],
+          ["istedi", "istemek, rica etmek"],
+          ["bir"],
+          ["teknik", "teknik"],
+          ["yüksekokul", "yüksekokul"],
+          ["-de, -da"],
+          ["Philadelphia (ABD'de şehir)"],
+          ["(mastar eki: -mesini)"],
+          ["bulmak", "bulmak"],
+          ["bir"],
+          ["yol", "yol, yöntem"],
+          ["-menin"],
+          ["toplamak", "toplamak"],
+          ["ürün", "ürün"],
+          ["bilgi", "bilgi"],
+          ["otomatik olarak", "otomatik olarak"]
+        ],
+        "units": [
+          "adım atmak",
+          "atıldı (edilgen yapı)",
+          "bulmasını istedi (birinden bir şey yapmasını isteme)"
+        ]
+      },
+      {
+        "text": "İsteği geri çevrildi, ama konuşmaya kulak misafiri olan Bernard Silver adlı bir öğrenci bundan arkadaşı Joseph Woodland'a söz etti.",
+        "words": [
+          ["onun (erkek)"],
+          ["istek", "istek, rica"],
+          ["(was turned down: geri çevrildi)"],
+          ["(turned down: geri çevrildi)", "çevirmek"],
+          ["(turned down: geri çevrildi)"],
+          ["ama"],
+          ["bir"],
+          ["öğrenci", "öğrenci"],
+          ["adlı", "ad vermek"],
+          ["Bernard (erkek adı)"],
+          ["Silver (soyadı)"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(had overheard: kulak misafiri olmuştu)"],
+          ["(had overheard: kulak misafiri olmuştu)", "kulak misafiri olmak"],
+          ["(belirli tanımlık)"],
+          ["konuşma", "konuşma"],
+          ["söz etti", "söz etmek"],
+          ["ondan (istekten)"],
+          ["-e, -a"],
+          ["onun (erkek)"],
+          ["arkadaş", "arkadaş"],
+          ["Joseph (erkek adı)"],
+          ["Woodland (soyadı)"]
+        ],
+        "units": [
+          "geri çevirmek, reddetmek",
+          "geri çevrildi (edilgen yapı)",
+          "kulak misafiri olmuştu (daha önce olmuş bitmiş)"
+        ]
+      },
+      {
+        "text": "Çocukken Mors alfabesini öğrenmiş olan Woodland, Florida'da bir kumsalda bir çözüm buldu.",
+        "words": [
+          ["Woodland (soyadı)"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(had learned: öğrenmişti)"],
+          ["(had learned: öğrenmişti)", "öğrenmek"],
+          ["(Morse code: Mors alfabesi)"],
+          ["(Morse code: Mors alfabesi)", "kod"],
+          ["-ken"],
+          ["bir"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["(came up with: buldu)", "gelmek"],
+          ["(came up with: buldu)"],
+          ["(came up with: buldu)"],
+          ["bir"],
+          ["çözüm", "çözüm, yanıt"],
+          ["-de, -da"],
+          ["bir"],
+          ["kumsal", "kumsal, plaj"],
+          ["-de, -da"],
+          ["Florida (ABD'de eyalet)"]
+        ],
+        "units": [
+          "Mors alfabesi",
+          "(fikir, çözüm) bulmak, ortaya atmak",
+          "öğrenmişti (daha önce olmuş bitmiş)"
+        ]
+      },
+      {
+        "text": "Kuma noktalar ve kısa çizgiler çizdi, sonra bunları parmaklarıyla aşağı doğru uzattı; böylece ilki ince çizgilere, ikincisi kalın çizgilere dönüştü.",
+        "words": [
+          ["o (erkek)"],
+          ["çizdi", "çizmek"],
+          ["noktalar", "nokta"],
+          ["ve"],
+          ["kısa çizgiler", "kısa çizgi"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["kum", "kum"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["çekti", "çekmek"],
+          ["onları"],
+          ["aşağı doğru", "aşağı doğru"],
+          ["ile"],
+          ["onun (erkek)"],
+          ["parmaklar", "parmak"],
+          ["(so that: böylece)"],
+          ["(so that: böylece)"],
+          ["(belirli tanımlık)"],
+          ["ilki (noktalar)", "ilki, birincisi"],
+          ["oldu, dönüştü", "olmak, dönüşmek"],
+          ["ince, dar", "dar, ince"],
+          ["çizgiler", "çizgi"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ikincisi (kısa çizgiler)", "ikincisi, sonuncusu"],
+          ["kalın, geniş", "geniş, kalın"],
+          ["(wide ones: kalın olanlar)"]
+        ],
+        "units": ["böylece, öyle ki", "(iki şeyden) ilki", "(iki şeyden) ikincisi"]
+      },
+      {
+        "text": "Başka bir deyişle, bilgi bir çizginin genişliğinde saklanabilirdi.",
+        "words": [
+          ["(in other words: başka bir deyişle)"],
+          ["(in other words: başka bir deyişle)", "başka, diğer"],
+          ["(in other words: başka bir deyişle)", "sözcük"],
+          ["bilgi", "bilgi"],
+          ["(could be stored: saklanabilirdi)"],
+          ["(could be stored: saklanabilirdi)"],
+          ["(could be stored: saklanabilirdi)", "saklamak, depolamak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["genişlik", "genişlik"],
+          ["-in"],
+          ["bir"],
+          ["çizgi", "çizgi"]
+        ],
+        "units": ["başka bir deyişle", "saklanabilirdi (edilgen olanak)"]
+      },
+      {
+        "text": "İki adam, bir buluş üzerindeki yasal hak demek olan patent için 1949'da başvurdu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["adam", "adam"],
+          ["(applied for: için başvurdu)", "başvurmak"],
+          ["(applied for: için başvurdu)"],
+          ["bir"],
+          ["patent", "patent"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["yasal", "yasal"],
+          ["hak", "hak"],
+          ["üzerindeki"],
+          ["bir"],
+          ["buluş", "buluş, icat"],
+          ["-de, -da"],
+          ["1949"]
+        ],
+        "units": ["-e başvurmak, için başvuruda bulunmak"]
+      }
+    ],
+    [
+      {
+        "text": "Ancak fikri uygulamaya geçirecek araçlar henüz yoktu.",
+        "words": [
+          ["ancak", "ancak, bununla birlikte"],
+          ["(belirli tanımlık)"],
+          ["araç, yol", "araç, yol"],
+          ["-menin"],
+          ["(putting into practice: uygulamaya geçirmek)", "koymak"],
+          ["(belirli tanımlık)"],
+          ["fikir", "fikir"],
+          ["(putting into practice: uygulamaya geçirmek)"],
+          ["(putting into practice: uygulamaya geçirmek)", "uygulama"],
+          ["(did not exist: yoktu)"],
+          ["(did not exist: yoktu)"],
+          ["henüz", "henüz"],
+          ["(did not exist: yoktu)", "var olmak"]
+        ],
+        "units": ["uygulamaya geçirmek, hayata geçirmek"]
+      },
+      {
+        "text": "Woodland'ın düzeneği, 500 vatlık bir ampule ve bir film makinesinden alınmış bir tüpe dayanıyordu.",
+        "words": [
+          ["Woodland'ın (soyadı)"],
+          ["düzenek, donanım", "donanım, ekipman"],
+          ["(depended on: -e dayanıyordu)", "bağlı olmak"],
+          ["(depended on: -e dayanıyordu)"],
+          ["bir"],
+          ["500 vatlık", "500 vatlık"],
+          ["(light bulb: ampul)", "ışık"],
+          ["(light bulb: ampul)", "ampul"],
+          ["ve"],
+          ["(depended on: -e dayanıyordu)"],
+          ["bir"],
+          ["tüp", "tüp"],
+          ["alınmış", "almak"],
+          ["-den, -dan"],
+          ["bir"],
+          ["film", "film"],
+          ["projeksiyon makinesi", "projeksiyon makinesi"]
+        ],
+        "units": ["-e bağlı olmak, -e dayanmak", "ampul"]
+      },
+      {
+        "text": "Woodland'ın iş bulduğu bilgisayar şirketi IBM, fikri uzmanlara inceletti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["bilgisayar", "bilgisayar"],
+          ["şirket", "şirket"],
+          ["IBM (şirket adı)"],
+          ["-diği (yer)"],
+          ["Woodland (soyadı)"],
+          ["(had found: bulmuştu)"],
+          ["(had found: bulmuştu)", "bulmak"],
+          ["bir"],
+          ["iş", "iş"],
+          ["(had examined: inceletti)"],
+          ["(belirli tanımlık)"],
+          ["fikir", "fikir"],
+          ["(had examined: inceletti)", "incelemek"],
+          ["tarafından"],
+          ["uzmanlar", "uzman"]
+        ],
+        "units": [
+          "iş bulmak",
+          "bulmuştu (daha önce olmuş bitmiş)",
+          "inceletti (işi başkasına yaptırma)"
+        ]
+      },
+      {
+        "text": "Uzmanlar bunun işe yarayabileceği, ancak bilgiyi işlemek için gereken makinelerin bir süre daha bulunamayacağı sonucuna vardı.",
+        "words": [
+          ["onlar (uzmanlar)"],
+          ["sonucuna vardı", "sonucuna varmak"],
+          ["(bağlaç: -diği)"],
+          ["o (fikir)"],
+          ["(could work: işe yarayabilirdi)"],
+          ["(could work: işe yarayabilirdi)", "işe yaramak"],
+          ["ama"],
+          ["(bağlaç: -diği)"],
+          ["(belirli tanımlık)"],
+          ["makineler", "makine"],
+          ["gereken", "gerekmek, gereksinim duymak"],
+          ["-mek için"],
+          ["işlemek", "(bilgi) işlemek"],
+          ["(belirli tanımlık)"],
+          ["bilgi", "bilgi"],
+          ["(would not be: olmayacaktı)"],
+          ["(would not be: olmayacaktı)"],
+          ["(would not be: olmayacaktı)", "olmak"],
+          ["bulunabilir, hazır", "bulunabilir, elde edilebilir"],
+          ["(for some time: bir süre)"],
+          ["(for some time: bir süre)"],
+          ["(for some time: bir süre)", "süre, zaman"]
+        ],
+        "units": [
+          "bir süre, epey bir zaman",
+          "işe yarayabilirdi (olanak)",
+          "olmayacaktı (geçmişten bakınca gelecek)"
+        ]
+      },
+      {
+        "text": "1970'lerin başına gelindiğinde iki gelişme durumu değiştirmişti.",
+        "words": [
+          ["-e gelindiğinde"],
+          ["(belirli tanımlık)"],
+          ["başları", "erken, başlarındaki"],
+          ["1970'ler"],
+          ["iki"],
+          ["gelişme", "gelişme"],
+          ["(had changed: değiştirmişti)"],
+          ["(had changed: değiştirmişti)", "değiştirmek"],
+          ["(belirli tanımlık)"],
+          ["durum", "durum"]
+        ],
+        "units": ["değiştirmişti (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Bunlardan biri, ışını bir kodu bir metre öteden bile okuyabilen lazerdi.",
+        "words": [
+          ["biri"],
+          ["-den, -dan"],
+          ["bunlar"],
+          ["-di", "olmak"],
+          ["(belirli tanımlık)"],
+          ["lazer", "lazer"],
+          ["(ilgi zamiri: onun … -si)"],
+          ["ışın", "ışın, ışık demeti"],
+          ["(could read: okuyabiliyordu)"],
+          ["(could read: okuyabiliyordu)", "okumak"],
+          ["bir"],
+          ["kod", "kod"],
+          ["-den, -dan"],
+          ["(as far as: -e kadar uzaktan)"],
+          ["(as far as: -e kadar uzaktan)", "uzak"],
+          ["(as far as: -e kadar uzaktan)"],
+          ["bir"],
+          ["metre", "metre"],
+          ["öteden, uzaktan", "uzakta, ötede"]
+        ],
+        "units": ["okuyabiliyordu (yapabilme)", "-e kadar uzaktan (uzaklığı vurgulama)"]
+      },
+      {
+        "text": "Diğeri bilgisayarların ucuzlamasıydı, çünkü bir makine hızla bulup çıkaramadıkça paketin üzerindeki bir sayı işe yaramaz.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["(the other: diğeri)"],
+          ["-di", "olmak"],
+          ["(belirli tanımlık)"],
+          ["düşen", "düşen, azalan"],
+          ["maliyet", "maliyet"],
+          ["-in"],
+          ["bilgisayarlar", "bilgisayar"],
+          ["çünkü, -diği için"],
+          ["bir"],
+          ["sayı", "sayı"],
+          ["üzerindeki"],
+          ["bir"],
+          ["paket", "paket"],
+          ["-dir", "olmak"],
+          ["işe yaramaz", "işe yaramaz"],
+          ["-medikçe"],
+          ["bir"],
+          ["makine", "makine"],
+          ["(can look up: bulup bakabilir)"],
+          ["(look up: kayıtlardan bulmak)", "bakmak"],
+          ["onu"],
+          ["(look up: kayıtlardan bulmak)"],
+          ["hızla", "hızla"]
+        ],
+        "units": ["(sözlükte, listede) arayıp bulmak", "bakabilir (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Bir de ortak bir standart sorunu vardı.",
+        "words": [
+          ["(there was: vardı)"],
+          ["(there was: vardı)", "olmak"],
+          ["ayrıca, bir de", "ayrıca, de"],
+          ["(belirli tanımlık)"],
+          ["sorun, konu", "sorun, konu"],
+          ["-in"],
+          ["bir"],
+          ["ortak", "ortak"],
+          ["standart", "standart"]
+        ]
+      },
+      {
+        "text": "Gıda üreticilerinin her mağaza zinciri için ayrı bir kod basması beklenemezdi; bu nedenle Amerikan market sektörü 1970'te tek bir kod seçmek üzere bir komite kurdu.",
+        "words": [
+          ["gıda", "gıda"],
+          ["üreticiler", "üretici"],
+          ["(could not be expected: beklenemezdi)"],
+          ["(could not be expected: beklenemezdi)"],
+          ["(could not be expected: beklenemezdi)"],
+          ["(could not be expected: beklenemezdi)", "beklemek"],
+          ["(mastar eki: -mesi)"],
+          ["basmak", "basmak"],
+          ["bir"],
+          ["farklı", "farklı"],
+          ["kod", "kod"],
+          ["için"],
+          ["her"],
+          ["(chain of shops: mağaza zinciri)", "zincir"],
+          ["-in"],
+          ["(chain of shops: mağaza zinciri)", "mağaza, dükkân"],
+          ["ve"],
+          ["bu nedenle", "bu nedenle"],
+          ["-de, -da"],
+          ["1970"],
+          ["(belirli tanımlık)"],
+          ["Amerikan", "Amerikan"],
+          ["market, bakkaliye", "market, bakkaliye"],
+          ["sektör, ticaret", "ticaret, sektör"],
+          ["(set up: kurdu)", "koymak, yerleştirmek"],
+          ["(set up: kurdu)"],
+          ["bir"],
+          ["komite, kurul", "komite, kurul"],
+          ["-mek için"],
+          ["seçmek", "seçmek"],
+          ["bir"],
+          ["tek", "tek"],
+          ["(kod yerine: olanı)"]
+        ],
+        "units": ["kurmak", "beklenemezdi (edilgen olanaksızlık)"]
+      },
+      {
+        "text": "Önerilen tasarımlardan biri, herhangi bir açıdan okunabilen iç içe dairelerden oluşuyordu.",
+        "words": [
+          ["biri"],
+          ["-den, -dan"],
+          ["(belirli tanımlık)"],
+          ["tasarımlar", "tasarım"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(were proposed: önerildi)"],
+          ["(were proposed: önerildi)", "önermek"],
+          ["-di", "olmak"],
+          ["bir"],
+          ["takım, küme", "takım, küme"],
+          ["-in"],
+          ["daireler", "daire"],
+          ["biri"],
+          ["içinde"],
+          ["diğeri"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(could be read: okunabiliyordu)"],
+          ["(could be read: okunabiliyordu)"],
+          ["(could be read: okunabiliyordu)", "okumak"],
+          ["-den, -dan"],
+          ["herhangi bir"],
+          ["açı", "açı"]
+        ],
+        "units": ["önerildi (edilgen yapı)", "okunabiliyordu (edilgen olanak)"]
+      },
+      {
+        "text": "Ancak bir mağazada denendiğinde yazıcı mürekkebi bazen bulaştırıyordu, bu da kodu okunamaz hale getiriyordu.",
+        "words": [
+          ["-diğinde"],
+          ["o (tasarım)"],
+          ["(was tested: denendi)"],
+          ["(was tested: denendi)", "denemek, sınamak"],
+          ["-de, -da"],
+          ["bir"],
+          ["mağaza", "mağaza, dükkân"],
+          ["ancak", "ancak, bununla birlikte"],
+          ["(belirli tanımlık)"],
+          ["mürekkep", "mürekkep"],
+          ["(was smeared: bulaştırıldı)"],
+          ["bazen", "bazen"],
+          ["(was smeared: bulaştırıldı)", "bulaştırmak, dağıtmak"],
+          ["tarafından"],
+          ["(belirli tanımlık)"],
+          ["yazıcı", "yazıcı"],
+          ["bu da (önceki durum)"],
+          ["hale getirdi", "hale getirmek"],
+          ["(belirli tanımlık)"],
+          ["kod", "kod"],
+          ["olanaksız", "olanaksız, imkânsız"],
+          ["(mastar eki: -mek)"],
+          ["okumak", "okumak"]
+        ],
+        "units": [
+          "denendi (edilgen yapı)",
+          "bulaştırıldı (edilgen yapı)",
+          "olanaksız hale getirdi (bir duruma sokma)"
+        ]
+      },
+      {
+        "text": "Düz çizgilerin bu şekilde bozulma olasılığı daha düşüktür: mürekkep çizgilerin yönünde yayılırsa çizgiler yalnızca biraz uzar.",
+        "words": [
+          ["düz", "düz"],
+          ["çizgiler", "çizgi"],
+          ["-dir", "olmak"],
+          ["daha az", "daha az"],
+          ["olası", "olası, muhtemel"],
+          ["(mastar eki: -mek)"],
+          ["(be damaged: bozulmak)"],
+          ["(be damaged: bozulmak)", "zarar vermek, bozmak"],
+          ["(in this way: bu şekilde)"],
+          ["(in this way: bu şekilde)"],
+          ["(in this way: bu şekilde)", "biçim, yol"],
+          ["eğer, -se"],
+          ["(belirli tanımlık)"],
+          ["mürekkep", "mürekkep"],
+          ["yayılır", "yayılmak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["yön", "yön"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["çizgiler", "çizgi"],
+          ["onlar (çizgiler)"],
+          ["yalnızca", "yalnızca, sadece"],
+          ["olur", "olmak, haline gelmek"],
+          ["biraz", "biraz, hafifçe"],
+          ["daha uzun", "uzun"]
+        ],
+        "units": ["bu şekilde, böylece", "bozulma olasılığı daha düşük (daha az olasılık)"]
+      },
+      {
+        "text": "1973'te komite, IBM'de mühendis George Laurer yönetimindeki bir ekibin geliştirdiği bu tür bir tasarımı seçti.",
+        "words": [
+          ["-de, -da"],
+          ["1973"],
+          ["(belirli tanımlık)"],
+          ["komite, kurul", "komite, kurul"],
+          ["seçti", "seçmek"],
+          ["bir"],
+          ["tasarım", "tasarım"],
+          ["-den"],
+          ["bu"],
+          ["tür", "tür, çeşit"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(had been developed: geliştirilmişti)"],
+          ["(had been developed: geliştirilmişti)"],
+          ["(had been developed: geliştirilmişti)", "geliştirmek"],
+          ["-de, -da"],
+          ["IBM (şirket adı)"],
+          ["tarafından"],
+          ["bir"],
+          ["ekip", "ekip, takım"],
+          ["yönetiminde"],
+          ["(belirli tanımlık)"],
+          ["mühendis", "mühendis"],
+          ["George (erkek adı)"],
+          ["Laurer (soyadı)"]
+        ],
+        "units": ["geliştirilmişti (daha önce tamamlanmış edilgen eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "Bu sistemde her ürün çeşidi on iki basamaklı bir sayıyla tanımlanır.",
+        "words": [
+          ["-de, -da"],
+          ["bu"],
+          ["sistem", "sistem"],
+          ["her bir"],
+          ["tür, çeşit", "tür, çeşit"],
+          ["-in"],
+          ["ürün", "ürün"],
+          ["(is identified: tanımlanır)"],
+          ["(is identified: tanımlanır)", "tanımlamak, kimliğini belirlemek"],
+          ["ile"],
+          ["bir"],
+          ["sayı", "sayı"],
+          ["-den oluşan"],
+          ["on iki"],
+          ["basamak, rakam", "rakam, basamak"]
+        ],
+        "units": ["tanımlanır (edilgen yapı)"]
+      },
+      {
+        "text": "Her rakam iki siyah çubuk ve iki beyaz boşlukla gösterilir; bunların genişliği değişir ama toplamda hep aynı yeri kaplarlar.",
+        "words": [
+          ["her"],
+          ["rakam", "rakam, basamak"],
+          ["(is represented: gösterilir)"],
+          ["(is represented: gösterilir)", "göstermek, temsil etmek"],
+          ["ile"],
+          ["iki"],
+          ["siyah", "siyah"],
+          ["çubuk", "çubuk"],
+          ["ve"],
+          ["iki"],
+          ["beyaz", "beyaz"],
+          ["boşluk", "boşluk"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["değişir", "değişmek, farklılık göstermek"],
+          ["bakımından"],
+          ["genişlik", "genişlik"],
+          ["ama"],
+          ["her zaman", "her zaman"],
+          ["(take up: kaplar)", "almak"],
+          ["(take up: kaplar)"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["miktar", "miktar"],
+          ["-in"],
+          ["yer", "yer, alan"],
+          ["(in total: toplamda)"],
+          ["(in total: toplamda)", "toplam"]
+        ],
+        "units": ["(yer, zaman) kaplamak", "toplamda", "gösterilir (edilgen yapı)"]
+      },
+      {
+        "text": "Desenin üzerinden bir ışık demeti geçtiğinde beyaz boşluklar ışığın çoğunu yansıtırken siyah çubuklar onu soğurur.",
+        "words": [
+          ["-diğinde"],
+          ["bir"],
+          ["demet", "ışın, ışık demeti"],
+          ["-in"],
+          ["ışık", "ışık"],
+          ["hareket eder", "hareket etmek"],
+          ["üzerinden, boydan boya"],
+          ["(belirli tanımlık)"],
+          ["desen", "desen"],
+          ["(belirli tanımlık)"],
+          ["beyaz", "beyaz"],
+          ["boşluklar", "boşluk"],
+          ["yansıtır", "yansıtmak"],
+          ["çoğu"],
+          ["-in"],
+          ["onun (ışığın)"],
+          ["oysa, -iken"],
+          ["(belirli tanımlık)"],
+          ["siyah", "siyah"],
+          ["çubuklar", "çubuk"],
+          ["soğurur, emer", "soğurmak, emmek"],
+          ["onu (ışığı)"]
+        ]
+      },
+      {
+        "text": "Işığa tepki veren elektronik bir parça olan algılayıcı bu değişimleri elektrik sinyallerine dönüştürür, bilgisayar da bunlardan sayıyı bulur.",
+        "words": [
+          ["bir"],
+          ["algılayıcı, sensör", "algılayıcı, sensör"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["elektronik", "elektronik"],
+          ["parça", "parça"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(reacts to: -e tepki verir)", "tepki vermek"],
+          ["(reacts to: -e tepki verir)"],
+          ["ışık", "ışık"],
+          ["(turns into: -e dönüştürür)", "dönüştürmek, çevirmek"],
+          ["bu"],
+          ["değişimler", "değişim, değişiklik"],
+          ["(turns into: -e dönüştürür)"],
+          ["elektriksel", "elektriksel, elektrikli"],
+          ["sinyaller", "sinyal"],
+          ["ve"],
+          ["bir"],
+          ["bilgisayar", "bilgisayar"],
+          ["(works out: bulur)", "çalışmak"],
+          ["(works out: bulur)"],
+          ["(belirli tanımlık)"],
+          ["sayı", "sayı"],
+          ["-den, -dan"],
+          ["onlar (sinyaller)"]
+        ],
+        "units": ["-e tepki vermek", "-e dönüştürmek", "(hesaplayarak) bulmak, çözmek"]
+      },
+      {
+        "text": "Fiyatın kendisi barkodda yer almaz, mağazanın kendi bilgisayarında tutulur.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["fiyat", "fiyat"],
+          ["kendisi"],
+          ["(is contained: içinde bulunur)"],
+          ["değil (olumsuzluk)"],
+          ["(is contained: içinde bulunur)", "içermek"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["barkod", "barkod"],
+          ["ama, aksine"],
+          ["tutulur", "tutmak, saklamak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["mağazanın", "mağaza, dükkân"],
+          ["kendi", "kendi"],
+          ["bilgisayar", "bilgisayar"]
+        ],
+        "units": ["içinde bulunmaz (edilgen yapı)"]
+      }
+    ],
+    [
+      {
+        "text": "Yeni kodla satılan ilk ürün olan 67 sentlik bir paket sakız, Haziran 1974'te Ohio'daki bir süpermarkette tarandı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk"],
+          ["ürün", "ürün"],
+          ["(to be sold: satılan)"],
+          ["(to be sold: satılan)"],
+          ["(to be sold: satılan)", "satmak"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["yeni", "yeni"],
+          ["kod", "kod"],
+          ["bir"],
+          ["paket", "paket"],
+          ["-in"],
+          ["(chewing gum: sakız)", "çiğneme"],
+          ["(chewing gum: sakız)", "sakız"],
+          ["fiyatı … olan", "(fiyatı) olmak, tutmak"],
+          ["67"],
+          ["sent", "sent"],
+          ["(was scanned: tarandı)"],
+          ["(was scanned: tarandı)", "taramak, okutmak"],
+          ["-de, -da"],
+          ["bir"],
+          ["süpermarket", "süpermarket"],
+          ["-de, -da"],
+          ["Ohio (ABD'de eyalet)"],
+          ["-de, -da"],
+          ["Haziran"],
+          ["1974"]
+        ],
+        "units": ["sakız", "satılan ilk (sıra bildirme)", "tarandı (edilgen yapı)"]
+      },
+      {
+        "text": "Yine de sistemin yaygınlaşması zaman aldı.",
+        "words": [
+          ["yine de", "yine de, buna karşın"],
+          ["(belirli tanımlık)"],
+          ["sistem", "sistem"],
+          ["-di", "olmak"],
+          ["yavaş, geç", "yavaş"],
+          ["(mastar eki: -mek)"],
+          ["(catch on: tutulmak, yaygınlaşmak)", "yakalamak"],
+          ["(catch on: tutulmak, yaygınlaşmak)"]
+        ],
+        "units": ["tutulmak, yaygınlaşmak", "yaygınlaşması uzun sürdü (bir şeyi geç yapma)"]
+      },
+      {
+        "text": "Mağazalar, ürünlerin çoğunda kod olmadıkça pahalı tarayıcılara yatırım yapmak istemiyordu; üreticiler ise pek az mağazanın okuyabildiği kodları basmayı anlamlı bulmuyordu.",
+        "words": [
+          ["mağazalar", "mağaza, dükkân"],
+          ["-di", "olmak"],
+          ["isteksiz", "isteksiz, gönülsüz"],
+          ["(mastar eki: -mek)"],
+          ["(invest in: -e yatırım yapmak)", "yatırım yapmak"],
+          ["(invest in: -e yatırım yapmak)"],
+          ["pahalı", "pahalı"],
+          ["tarayıcılar", "tarayıcı"],
+          ["-medikçe"],
+          ["çoğu"],
+          ["ürünler", "mal, ürün"],
+          ["üzerinde taşıyordu", "üzerinde taşımak, üzerinde bulundurmak"],
+          ["bir"],
+          ["kod", "kod"],
+          ["ise, -iken"],
+          ["üreticiler", "üretici"],
+          ["(saw little point: pek anlam görmedi)", "görmek"],
+          ["pek az"],
+          ["(saw little point: pek anlam görmedi)", "anlam, amaç"],
+          ["-mekte"],
+          ["basmak", "basmak"],
+          ["kodlar", "kod"],
+          ["(ilgi zamiri: -diği)"],
+          ["pek az"],
+          ["mağaza", "mağaza, dükkân"],
+          ["(could read: okuyabiliyordu)"],
+          ["(could read: okuyabiliyordu)", "okumak"]
+        ],
+        "units": ["-e yatırım yapmak", "-mekte pek anlam görmemek", "okuyabiliyordu (yapabilme)"]
+      },
+      {
+        "text": "1976'da bir iş dünyası dergisi, süpermarket tarayıcısını bir başarısızlık olarak nitelendirecek kadar ileri gitti.",
+        "words": [
+          ["-de, -da"],
+          ["1976"],
+          ["bir"],
+          ["iş dünyası", "iş dünyası, ticaret"],
+          ["dergi", "dergi"],
+          ["(went so far as to: -ecek kadar ileri gitti)", "gitmek"],
+          ["(went so far as to: -ecek kadar ileri gitti)"],
+          ["(went so far as to: -ecek kadar ileri gitti)", "uzak"],
+          ["(went so far as to: -ecek kadar ileri gitti)"],
+          ["(went so far as to: -ecek kadar ileri gitti)"],
+          ["(describe as: olarak nitelemek)", "tanımlamak, nitelemek"],
+          ["(belirli tanımlık)"],
+          ["süpermarket", "süpermarket"],
+          ["tarayıcı", "tarayıcı"],
+          ["(describe as: olarak nitelemek)"],
+          ["bir"],
+          ["başarısızlık", "başarısızlık"]
+        ],
+        "units": ["-ecek kadar ileri gitmek", "… olarak nitelemek, tanımlamak"]
+      }
+    ],
+    [
+      {
+        "text": "Ancak yeterince mağaza ve üretici katıldıktan sonra yararlar açıkça görülür oldu.",
+        "words": [
+          ["-dikten sonra, -ince"],
+          ["yeterince"],
+          ["mağaza", "mağaza, dükkân"],
+          ["ve"],
+          ["üretici", "üretici"],
+          ["(had joined in: katılmıştı)"],
+          ["(joined in: katıldı)", "katılmak"],
+          ["(joined in: katıldı)"],
+          ["ancak", "ancak, bununla birlikte"],
+          ["(belirli tanımlık)"],
+          ["yararlar", "yarar, fayda"],
+          ["oldu", "olmak, haline gelmek"],
+          ["açık, belli", "açık, belli"]
+        ],
+        "units": ["(bir etkinliğe) katılmak", "katılmıştı (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Kasadaki kuyruklar yaklaşık yüzde 40 daha hızlı ilerliyordu ve bir fiyat, her pakete yeni etiket konmadan bilgisayarda değiştirilebiliyordu.",
+        "words": [
+          ["kuyruklar", "kuyruk, sıra"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["kasa", "kasa"],
+          ["ilerledi", "ilerlemek, hareket etmek"],
+          ["yaklaşık", "yaklaşık"],
+          ["40"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde"],
+          ["daha hızlı", "hızlı"],
+          ["ve"],
+          ["bir"],
+          ["fiyat", "fiyat"],
+          ["(could be changed: değiştirilebiliyordu)"],
+          ["(could be changed: değiştirilebiliyordu)"],
+          ["(could be changed: değiştirilebiliyordu)", "değiştirmek"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["bilgisayar", "bilgisayar"],
+          ["olmadan"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["etiket", "etiket"],
+          ["üzerinde"],
+          ["her"],
+          ["paket", "paket"]
+        ],
+        "units": ["yüzde", "değiştirilebiliyordu (edilgen olanak)"]
+      },
+      {
+        "text": "Daha da önemlisi, artık her satış kaydediliyordu; böylece bir mağaza hangi ürünlerin azaldığını görüp zamanında yenilerini sipariş edebiliyordu.",
+        "words": [
+          ["(more importantly: daha da önemlisi)", "daha, daha çok"],
+          ["(more importantly: daha da önemlisi)", "önemli olarak"],
+          ["her bir"],
+          ["satış", "satış"],
+          ["(was recorded: kaydediliyordu)"],
+          ["artık", "şimdi, artık"],
+          ["(was recorded: kaydediliyordu)", "kaydetmek"],
+          ["(so that: böylece)"],
+          ["(so that: böylece)"],
+          ["bir"],
+          ["mağaza", "mağaza, dükkân"],
+          ["(could see: görebiliyordu)"],
+          ["(could see: görebiliyordu)", "görmek"],
+          ["hangi"],
+          ["ürünler", "mal, ürün"],
+          ["(were running low: azalıyordu)"],
+          ["(running low: azalıyor)", "hale gelmek"],
+          ["(running low: azalıyor)", "az, düşük"],
+          ["ve"],
+          ["sipariş etmek", "sipariş vermek"],
+          ["daha fazlası"],
+          ["(in time: zamanında)"],
+          ["(in time: zamanında)", "süre, zaman"]
+        ],
+        "units": [
+          "daha da önemlisi",
+          "böylece, öyle ki",
+          "azalmak, tükenmek üzere olmak",
+          "zamanında, geç olmadan",
+          "kaydediliyordu (edilgen yapı)",
+          "görebiliyordu (yapabilme)",
+          "azalıyordu (o sırada süren eylem)"
+        ]
+      },
+      {
+        "text": "Bunun sonucunda arz, talebe daha yakın biçimde uydurulabildi.",
+        "words": [
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)", "sonuç"],
+          ["arz", "arz"],
+          ["(could be matched: uydurulabildi)"],
+          ["(could be matched: uydurulabildi)"],
+          ["(could be matched: uydurulabildi)", "uydurmak, denk getirmek"],
+          ["daha", "daha, daha çok"],
+          ["yakından", "yakından"],
+          ["-e, -a"],
+          ["talep", "talep"]
+        ],
+        "units": [
+          "bunun sonucunda, sonuç olarak",
+          "-e uydurmak, -e göre ayarlamak",
+          "uydurulabildi (edilgen olanak)"
+        ]
+      },
+      {
+        "text": "Araştırmalar, barkodun tedarikçi ağlarının ulusal sınırların ötesine yayılmasına bile yardımcı olduğunu düşündürüyor.",
+        "words": [
+          ["araştırmalar", "araştırma"],
+          ["düşündürüyor, gösteriyor", "düşündürmek, işaret etmek"],
+          ["(bağlaç: -diğini)"],
+          ["(belirli tanımlık)"],
+          ["barkod", "barkod"],
+          ["bile", "bile, hatta"],
+          ["yardımcı oldu", "yardım etmek"],
+          ["ağlar", "ağ"],
+          ["-in"],
+          ["tedarikçiler", "tedarikçi"],
+          ["(mastar eki: -mesine)"],
+          ["yayılmak", "yayılmak"],
+          ["ötesine, boyunca"],
+          ["ulusal", "ulusal"],
+          ["sınırlar", "sınır"]
+        ],
+        "units": ["yayılmasına yardımcı oldu (bir şeyin olmasına katkı)"]
+      }
+    ],
+    [
+      {
+        "text": "Bugün barkodlar kütüphane kitaplarında, uçağa biniş kartlarında ve hastaların bilekliklerinde de bulunuyor.",
+        "words": [
+          ["bugün", "bugün"],
+          ["barkodlar", "barkod"],
+          ["(are found: bulunur)"],
+          ["de, ayrıca", "ayrıca, de"],
+          ["(are found: bulunur)", "bulmak"],
+          ["üzerinde"],
+          ["kütüphane", "kütüphane"],
+          ["kitaplar", "kitap"],
+          ["üzerinde"],
+          ["(boarding passes: biniş kartları)", "biniş"],
+          ["(boarding passes: biniş kartları)", "giriş kartı"],
+          ["ve"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["bileklikler", "bileklik"],
+          ["-in"],
+          ["hastane", "hastane"],
+          ["hastalar", "hasta"]
+        ],
+        "units": ["(uçağa) biniş kartı", "bulunur (edilgen yapı)"]
+      },
+      {
+        "text": "Ancak ilke aynı kaldı: bir nesneye bir sayı verilir, okuma işini de makine yapar.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ilke", "ilke"],
+          ["ancak", "ancak, bununla birlikte"],
+          ["(has remained: kaldı)"],
+          ["(has remained: kaldı)", "kalmak"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["bir"],
+          ["nesne", "nesne, cisim"],
+          ["(is given: verilir)"],
+          ["(is given: verilir)", "vermek"],
+          ["bir"],
+          ["sayı", "sayı"],
+          ["ve"],
+          ["bir"],
+          ["makine", "makine"],
+          ["yapar", "yapmak"],
+          ["(belirli tanımlık)"],
+          ["okuma işi", "okuma"]
+        ],
+        "units": ["aynı kalmak", "kaldı (geçmişten bugüne süren durum)", "verilir (edilgen yapı)"]
+      },
+      {
+        "text": "1949'da bu buluşun eksiği, onu okuyacak uygun bir ışık, onu anlamlandıracak ucuz bir bilgisayar ve tek bir kod üzerinde anlaşmaya hazır bir sektördü.",
+        "words": [
+          ["-de, -da"],
+          ["1949"],
+          ["(belirli tanımlık)"],
+          ["buluş", "buluş, icat"],
+          ["hâlâ, henüz", "hâlâ"],
+          ["-den yoksundu", "-den yoksun olmak"],
+          ["bir"],
+          ["uygun", "uygun"],
+          ["ışık", "ışık"],
+          ["-mek için"],
+          ["okumak", "okumak"],
+          ["onu"],
+          ["-in yardımıyla"],
+          ["bir"],
+          ["ucuz", "ucuz"],
+          ["bilgisayar", "bilgisayar"],
+          ["-mek için"],
+          ["(make sense of: anlamlandırmak)", "yapmak"],
+          ["(make sense of: anlamlandırmak)", "anlam"],
+          ["(make sense of: anlamlandırmak)"],
+          ["onu"],
+          ["ve"],
+          ["bir"],
+          ["sektör", "sektör, sanayi"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["-di", "olmak"],
+          ["hazır", "hazır"],
+          ["(mastar eki: -mek)"],
+          ["(agree on: üzerinde anlaşmak)", "anlaşmak"],
+          ["(agree on: üzerinde anlaşmak)"],
+          ["bir"],
+          ["tek", "tek"],
+          ["kod", "kod"]
+        ],
+        "units": ["anlamlandırmak, bir anlam çıkarmak", "üzerinde anlaşmak"]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "Bahçe, her köşesinde bir ağaç olan uzun bir dikdörtgendir.",
+      "Uzunluğu genişliğinin iki katı olan bir dikdörtgen çiz."
+    ],
+    ["Bu dar sokak Kediler Sokağı olarak bilinir.", "Amcam ailenin en iyi aşçısı olarak bilinir."],
+    [
+      "Elbisesinin küçük mavi çiçeklerden oluşan bir deseni var.",
+      "Yerdeki karolar güzel bir desen oluşturuyor."
+    ],
+    [
+      "Makine süt şişesinin üzerindeki barkodu okuyamadı.",
+      "Kütüphanedeki her kitabın arkasında bir barkod var."
+    ],
+    [
+      "Köyümüzdeki eski köprü on altıncı yüzyıldan kalma.",
+      "Bu tarif, şekerin çok pahalı olduğu bir dönemden kalma."
+    ],
+    ["Görevli biletimi okuttu ve kapıyı açtı.", "Lütfen girmeden önce kartınızı kapıda okutun."],
+    [
+      "Bu kadar güçlü bir rüzgârda şemsiye pek işe yaramaz.",
+      "Yollar değiştiği için eski harita pek işe yaramadı."
+    ],
+    [
+      "O kadar hızlı yürüdü ki ona hiç yetişemedim.",
+      "Okuldan bir ay geri kaldı ama kısa sürede diğerlerine yetişti."
+    ],
+    [
+      "Sis yüzünden iki saatlik bir gecikme oldu.",
+      "Mektubunuzu yanıtlamaktaki gecikme için özür dileriz."
+    ],
+    [
+      "Bu ailede bağırmak hiçbir zaman bir sorunu çözmedi.",
+      "Masayı pencereye yaklaştırarak sorunu çözdük."
+    ],
+    [
+      "Bana uzun bir mektupla birlikte bir fotoğraf gönderdi.",
+      "Anahtarlar cüzdanıyla birlikte çalındı."
+    ],
+    [
+      "Şirket elektrikli bisikletler için daha hafif bir pil geliştirdi.",
+      "Bilim insanları hastalık için yeni bir ilaç geliştirmeye çalışıyor."
+    ],
+    ["Bu kazak soğuk suda elle yıkanmalı.", "Büyükannem bu tabakların hepsini elle yaptı."],
+    ["Parolanızı girin ve yeşil düğmeye basın.", "Yanlış adresi girdi ve kayboldu."],
+    [
+      "Uzun yolculukta çocuklar birbiri ardına uyuyakaldı.",
+      "Kutu boşalana kadar bisküvileri peş peşe yedi."
+    ],
+    ["Paketin önüne bir not iliştirdi.", "Lütfen uçuştan önce etiketi bavulunuza takın."],
+    ["Kamyon limandan mağazalara mal taşıyordu.", "Bu hafta vitrindeki tüm ürünler yarı fiyatına."],
+    [
+      "Kasada uzun bir sıra vardı, ben de sepetimi bıraktım.",
+      "Çocukları çekmek için şekerler çoğu zaman kasanın yanına konur."
+    ],
+    [
+      "Kasiyer bozuklukları saydı ve bana bir fiş verdi.",
+      "Her yaz bir süpermarkette kasiyer olarak çalışırdı."
+    ],
+    [
+      "Otobüse yalnızca bir parça bagaj alabilirsiniz.",
+      "Dükkândaki en pahalı ürün eski bir saatti."
+    ],
+    [
+      "Yiyeceklerin yarısının çöpe atıldığı tahmin edilmektedir.",
+      "Konsere on bin kişinin geldiği tahmin edilmektedir."
+    ],
+    [
+      "İlk satırda bir hata yaptım ve yeniden başlamam gerekti.",
+      "Dikkatli bir muhasebeci bile bazen hata yapar."
+    ],
+    [
+      "Usta işin üç hafta süreceğini tahmin etti.",
+      "Kaç konuğun odaya ihtiyacı olacağını tahmin edebilir misin?"
+    ],
+    ["Parolanız en az sekiz karakterden oluşmalı.", "Mesaj yirmi karakter fazla uzundu."],
+    [
+      "Otel ucuz. Ayrıca istasyona yakın.",
+      "Fransızcayı iyi konuşur. Buna ek olarak Arapça okuyabilir."
+    ],
+    [
+      "Kırk yaşlarında olduğunu biliyorum ama kesin yaşını bilmiyorum.",
+      "Cam almadan önce pencerenin tam ölçüsünü bilmemiz gerekiyor."
+    ],
+    [
+      "İki yeni sandalye sipariş ettik ama yalnızca biri geldi.",
+      "Kitabı internetten sipariş edip yarın alabilirsin."
+    ],
+    [
+      "Hayır demeyi öğrenmek, kendin atman gereken bir adımdır.",
+      "Şehir, eski fabrikayı kapatarak daha temiz havaya doğru bir adım attı."
+    ],
+    [
+      "En iyi çözüm arabayı satıp bisiklet almaktı.",
+      "Kimse geceleri olan gürültüye bir çözüm bulamadı."
+    ],
+    [
+      "Hastanenin başkanı bütün hemşirelere teşekkür etti.",
+      "Otuz yaşında satış ekibinin yöneticisi oldu."
+    ],
+    [
+      "Oda boş olduğunda ışıklar otomatik olarak söner.",
+      "Kapılar otomatik olarak açılır, bu yüzden itmenize gerek yok."
+    ],
+    [
+      "Ofis çok uzakta olduğu için işi geri çevirdi.",
+      "Onlara biraz kek ikram ettim ama kibarca geri çevirdiler."
+    ],
+    [
+      "Otel daha sessiz bir oda isteğimizi kabul etti.",
+      "Öğretmenin isteği üzerine veliler eski gazeteler getirdi."
+    ],
+    [
+      "Trende iki adamın sokağımızdan söz ettiğine kulak misafiri oldum.",
+      "Kimse konuştuklarına kulak misafiri olmasın diye alçak sesle konuştu."
+    ],
+    [
+      "Yeni işinden söz etti ama nerede olduğunu söylemedi.",
+      "Lütfen ona partiden söz etme; bu bir sürpriz."
+    ],
+    [
+      "Denizci bir lambayla Mors alfabesiyle mesaj gönderdi.",
+      "Mors alfabesinde her harf kısa ve uzun sinyallerden oluşur."
+    ],
+    [
+      "İki gün sonra köpek için bir isim bulduk.",
+      "Pazar günü için daha iyi bir plan bulabilecek olan var mı?"
+    ],
+    [
+      "Son trene yetişebilsin diye erken çıktı.",
+      "Biraz daha yüksek sesle konuş ki herkes seni duyabilsin."
+    ],
+    [
+      "Çayımız ve kahvemiz var ama konukların çoğu ilkini tercih ediyor.",
+      "Hukuk ve müzik okudu; ilki anne babasını memnun etti."
+    ],
+    [
+      "Bana para ya da öğüt önerdi, ben ikincisini seçtim.",
+      "Yürüyebilir ya da otobüse binebiliriz ama ikincisi paralı."
+    ],
+    [
+      "Yol haritada kısa çizgilerden oluşan bir hatla gösterilmiş.",
+      "Telefon numarasını sayı grupları arasına kısa çizgiler koyarak yaz."
+    ],
+    ["Patika aşağı doğru, nehre iner.", "Fırçayı kılları aşağı bakacak şekilde tut."],
+    ["Sokak otobüsün geçemeyeceği kadar dardı.", "Odadaki tek mobilya dar bir yataktı."],
+    [
+      "Dükkân on dakika sonra kapanıyor. Başka bir deyişle, acele etmeliyiz.",
+      "Düşündüğünü söylüyor; başka bir deyişle, yanıt hayır."
+    ],
+    [
+      "Kışlık giysilerimizi yatağın altında saklarız.",
+      "Bütün fotoğrafların bu küçük kartta saklanıyor."
+    ],
+    [
+      "Kanepeyi almadan önce kapının genişliğini ölç.",
+      "Nehrin genişliği köyün yakınında otuz metredir."
+    ],
+    ["Yeni hastanede bir işe başvurdu.", "Yolculuktan en az bir ay önce vizeye başvurmalısın."],
+    [
+      "Mühendis patent aldı, böylece kimse makinesini kopyalayamadı.",
+      "Patent, yeni bir ürünü belli bir süre korur."
+    ],
+    [
+      "İtfaiyenin önüne park etmek yasal değil.",
+      "Sözleşmeyi imzalamadan önce yasal danışmanlığa ihtiyacı vardı."
+    ],
+    [
+      "On sekiz yaşından büyük her yurttaşın oy verme hakkı vardır.",
+      "Mektuplarımı okumaya hakkın yok."
+    ],
+    [
+      "Tekerlek belki de tarihteki en yararlı buluştur.",
+      "En tuhaf buluşu, içinde küçük bir vantilatör olan bir şapkaydı."
+    ],
+    [
+      "Sonunda planını uygulamaya geçirdi ve bir kafe açtı.",
+      "Bu kurallar kulağa hoş geliyor ama uygulamaya geçirmesi zor."
+    ],
+    [
+      "Tekne, adadan ayrılmak için tek araçlarıydı.",
+      "E-posta, belge göndermenin hızlı bir yoludur."
+    ],
+    ["Dinozorlar milyonlarca yıl önce var olmaktan çıktı.", "Köşedeki küçük dükkân artık yok."],
+    ["Bütün köy, su için bu nehre bağlı.", "Çocukken her konuda ablasına bağlıydı."],
+    ["Ampul bozuk olduğu için oda karanlık.", "Lütfen bu sandalyeye çıkıp ampulü değiştir."],
+    [
+      "Hastanenin ameliyathaneleri için yeni donanıma ihtiyacı var.",
+      "Kamp ekipmanlarını tepeye taşıdılar."
+    ],
+    [
+      "Taşındıktan bir hafta sonra bir fırında iş buldu.",
+      "Hiç deneyimi olmadan iş bulmak kolay değil."
+    ],
+    [
+      "Doktor dizimi inceledi ve dinlenmemi söyledi.",
+      "Polis hırsızın izlerini bulmak için her odayı inceledi."
+    ],
+    [
+      "Uzmanlar bile tablonun yaşı konusunda anlaşamadı.",
+      "Çatıyı kendin onarmadan önce bir uzmana sor."
+    ],
+    [
+      "Biz satın aldığımızda ev bir süredir boştu.",
+      "Hiç konuşmadan bir süre pencerenin önünde durdu."
+    ],
+    [
+      "Uzun bir aramadan sonra yüzüğün kaybolduğu sonucuna vardık.",
+      "Rapor köprünün güvenli olmadığı sonucuna vardı."
+    ],
+    [
+      "Bilgisayar her saat binlerce siparişi işler.",
+      "Ofisin formumu işleme koyması iki hafta sürdü."
+    ],
+    [
+      "Kitap artık şehirdeki her dükkânda bulunabiliyor.",
+      "Akşam gösterisi için bilet bulunmuyordu."
+    ],
+    [
+      "Tıptaki yeni gelişmeler insanların daha uzun yaşamasına yardımcı oldu.",
+      "Haber programı seçimdeki son gelişmeleri bildirdi."
+    ],
+    [
+      "El fenerinin ışını mağaranın arkasını aydınlattı.",
+      "Perdedeki delikten bir güneş ışını giriyordu."
+    ],
+    ["Bir sözcüğü bilmiyorsan sözlükte ara.", "Evden çıkmadan önce tren saatlerine baktım."],
+    [
+      "Pilsiz bir el feneri işe yaramaz.",
+      "Kilitleri değiştirdiğimize göre bu eski anahtarlar işe yaramaz."
+    ],
+    [
+      "İki arkadaş garajlarında küçük bir şirket kurdu.",
+      "Okul gelecek yıl bir satranç kulübü kurmak istiyor."
+    ],
+    [
+      "Üretici çamaşır makinesini ücretsiz onaracak.",
+      "Araba üreticileri artık daha fazla elektrikli model yapıyor."
+    ],
+    [
+      "On şehirde şubesi olan bir kafe zincirinin sahibi.",
+      "Otel büyük bir uluslararası zincire ait."
+    ],
+    [
+      "Ailesi altmış yıldır meyve ticaretinin içinde.",
+      "Yaz yağışlı geçince turizm sektörü zarar görür."
+    ],
+    [
+      "Kurul, kulübün parasını görüşmek için ayda bir toplanır.",
+      "Okul gezisini velilerden oluşan bir komite düzenledi."
+    ],
+    [
+      "Bize bir saat kazandıracak yeni bir yol önerdi.",
+      "Belediye başkanı nehrin yanına bir park yapılmasını önerdi."
+    ],
+    [
+      "Bu açıdan hem denizi hem de kaleyi görebilirsin.",
+      "Heykelin olabilecek her açıdan fotoğrafını çekti."
+    ],
+    [
+      "Kalemimin mürekkebi bitti, bu yüzden başka bir kalem lazım.",
+      "Gömleğinin cebinde mavi bir mürekkep lekesi vardı."
+    ],
+    ["Yağmur zarfın üzerindeki yazıyı dağıttı.", "Yaş boyaya dokunma, yoksa bulaştırırsın."],
+    [
+      "Kâğıdı küçük karelere kes; bu şekilde hiçbir şey boşa gitmez.",
+      "İşe yürüyerek gider ve böylece her ay para biriktirir."
+    ],
+    ["Fırtına birkaç evin çatısına zarar verdi.", "Fazla güneş cildinize zarar verebilir."],
+    ["Kahve kokusu yavaşça evin içine yayıldı.", "Otlar kuru olduğu için yangın hızla yayıldı."],
+    ["Bu oda diğerinden biraz daha büyük.", "Çorba güzel ama biraz tuzlu."],
+    [
+      "Bir tanık, sürücünün kimliğini kızıl sakalından belirledi.",
+      "Her kuşun kimliği bacağındaki küçük bir halkayla belirlenir."
+    ],
+    ["Telefon numaramın son üç rakamı aynı.", "Kartınız için dört basamaklı gizli bir sayı seçin."],
+    [
+      "Bu eski piyano oturma odasının yarısını kaplıyor.",
+      "Yemek yapmak akşamımın çok fazlasını alıyor."
+    ],
+    ["Toplamda dokuz gün uzaktaydık.", "Üç yemek toplamda kırk sterlin tuttu."],
+    [
+      "Bu haritada her kırmızı nokta bir hastaneyi gösterir.",
+      "Çizimde kuşlar özgürlüğü temsil eder."
+    ],
+    [
+      "Fiyatlar dükkândan dükkâna değişir.",
+      "Soru basit olmasına karşın yanıtlar çok farklılık gösterdi."
+    ],
+    ["Arabada bir bavul için daha yer yok.", "Biraz kay da kardeşine yer aç."],
+    [
+      "Durgun göl dağları ayna gibi yansıtıyordu.",
+      "Beyaz duvarlar güneş ışığını yansıtır ve evi serin tutar."
+    ],
+    ["Koyu renk giysiler açık renklilerden daha çok ısı soğurur.", "Bu havlu suyu çok çabuk emer."],
+    ["Bebek annesinin sesine gülümseyerek tepki verir.", "Patronun kötü habere nasıl tepki verdi?"],
+    [
+      "Eski okulu küçük bir otele dönüştürdüler.",
+      "Bu makine eski gazeteleri yeni kâğıda dönüştürür."
+    ],
+    [
+      "Her birimizin ne kadar ödemesi gerektiğini hesaplayabilir misin?",
+      "Yanıtı hesap makinesi kullanmadan buldu."
+    ],
+    [
+      "Tavandaki bir algılayıcı, biri girdiğinde ışığı açar.",
+      "Arabada, arkasındaki nesneler konusunda sizi uyaran bir sensör var."
+    ],
+    ["Eski kutuda üç ayrı ülkeden mektuplar vardı.", "Bu içecek çok şeker içeriyor."],
+    ["Ayakkabımın altına sakız yapışmıştı.", "Öğretmen sınıfta sakıza izin vermiyor."],
+    [
+      "Yeni dans gençler arasında hızla yaygınlaştı.",
+      "Kare tabakların bir gün tutulacağını sanmıyorum."
+    ],
+    [
+      "Bütün gün yağmur yağdı. Yine de yürüyüşten keyif aldık.",
+      "Sınav çok zordu; buna karşın öğrencilerin çoğu geçti."
+    ],
+    [
+      "Kent, yeni bir alışveriş merkezine değil, daha iyi yollara yatırım yapmalı.",
+      "Arkadaşının restoranına yatırım yaptı ve her şeyini kaybetti."
+    ],
+    [
+      "Beklemekte pek anlam görmedim, bu yüzden eve gittim.",
+      "Kimsenin fark etmeyeceği giysileri ütülemekte pek anlam görmüyor."
+    ],
+    [
+      "Yeni arabasını bana ödünç vermeye isteksizdi.",
+      "Birçok kişi maaşı hakkında konuşmaya isteksizdir."
+    ],
+    [
+      "Gürültü yüzünden polisi arayacak kadar ileri gitti.",
+      "Yalan söylediğimi öne sürecek kadar ileri gitti."
+    ],
+    [
+      "Rehber, köyü ülkenin en güzel köyü olarak tanımladı.",
+      "Arkadaşları onu sakin ve sabırlı bir adam olarak tanımlıyor."
+    ],
+    [
+      "Parti tam bir başarısızlıktı, çünkü yalnızca iki kişi geldi.",
+      "İlk dükkânının başarısızlığından sonra bir başkasını açtı."
+    ],
+    [
+      "O şarkı söylemeye başlayınca herkes katıldı.",
+      "Diğer çocuklar oynuyordu ama o katılmak istemedi."
+    ],
+    [
+      "Burada yaşamanın yararlarından biri temiz havadır.",
+      "Düzenli egzersizin yaşlılar için birçok yararı vardır."
+    ],
+    ["Uyumadığı yüzünden belliydi.", "Açık görünen yanıt her zaman doğru yanıt değildir."],
+    [
+      "Öğrencilerin yalnızca yüzde yirmisi okula yürüyerek gidiyor.",
+      "Ekmeğin fiyatı yüzde on arttı."
+    ],
+    [
+      "Bilet almak için bir saat kuyrukta bekledik.",
+      "Pazar sabahı fırının önünde uzun bir kuyruk vardı."
+    ],
+    [
+      "İlacı almadan önce şişenin üzerindeki etiketi oku.",
+      "Etikette gömleğin pamuktan yapıldığı yazıyor."
+    ],
+    [
+      "Daire ucuz ve daha da önemlisi işime yakın.",
+      "İyi bir sürücü. Daha da önemlisi, hiç sinirlenmez."
+    ],
+    ["Sütümüz azalıyor, lütfen bugün biraz al.", "Telefon pilinin azaldığı konusunda beni uyardı."],
+    [
+      "Doktor onun hayatını kurtaracak kadar zamanında geldi.",
+      "Şimdi çıkarsak akşam yemeği için zamanında evde oluruz."
+    ],
+    [
+      "Hemşire her iki saatte bir ateşimi kaydetti.",
+      "Bütün ziyaretçiler girişteki bir deftere kaydedilir."
+    ],
+    [
+      "Bütün gece kar yağdı. Bunun sonucunda okullar kapandı.",
+      "Bitkileri sulamadı ve bunun sonucunda hepsi kurudu."
+    ],
+    [
+      "Öğretmen her kitabı çocuğun yaşına göre ayarlar.",
+      "İşi her kişinin becerilerine uydurmaya çalışıyoruz."
+    ],
+    ["Portakal arzı düştüğünde fiyatı artar.", "Bu şehirde ucuz daire arzı fazla."],
+    [
+      "Ağustosta dondurmaya büyük talep olur.",
+      "Bilet talebi o kadar yüksekti ki ikinci bir konser eklediler."
+    ],
+    [
+      "Boş buzdolabı haftalardır burada kimsenin olmadığını düşündürüyor.",
+      "Aksanı kuzeyde büyüdüğünü düşündürüyor."
+    ],
+    [
+      "Şehrin geniş bir bisiklet yolu ağı var.",
+      "Birbirine yardım eden arkadaşlardan oluşan bir ağ kurdu."
+    ],
+    [
+      "Restoran balığını yerel bir tedarikçiden alıyor.",
+      "Kâğıt tedarikçimiz fiyatlarını yine artırdı."
+    ],
+    [
+      "Sabah erkenden sınırı geçip Yunanistan'a girdiler.",
+      "Sınırdaki görevliler pasaportlarımızı görmek istedi."
+    ],
+    [
+      "Lütfen kapıda biniş kartınızı ve pasaportunuzu gösterin.",
+      "Biniş kartını kaybetti ve az kalsın uçağı kaçırıyordu."
+    ],
+    [
+      "Doktor günde yaklaşık otuz hastaya bakıyor.",
+      "Hastalardan randevularından on dakika önce gelmeleri isteniyor."
+    ],
+    ["Kasaba büyüdü ama ana meydan aynı kaldı.", "Fiyatlar arttı, oysa ücretlerimiz aynı kaldı."],
+    ["Makine çok basit bir ilkeyle çalışır.", "Oyunun temel ilkesini anlamak kolaydır."],
+    [
+      "Raftan ağır bir nesne düştü ve camı kırdı.",
+      "Müze, geçen yüzyıldan gündelik nesneler sergiliyor."
+    ],
+    [
+      "Tuhaf mesajına bir anlam veremedim.",
+      "Bilim insanları hâlâ bu sonuçları anlamlandırmaya çalışıyor."
+    ],
+    ["Bebeğin adı üzerinde anlaşamadık.", "İki taraf sonunda evin fiyatı üzerinde anlaştı."],
+    [
+      "Genç şarkıcı sahnede özgüvenden yoksundu.",
+      "Çorba lezzetten yoksun, biraz tuz ve limon ekle."
+    ],
+    ["Bu ayakkabılar dağda yürümek için uygun değil.", "Film her yaştan çocuk için uygun."],
+    ["Film sektörü burada binlerce kişiye iş veriyor.", "Turizm adadaki en önemli sektördür."]
+  ]
+}
