@@ -128,8 +128,6 @@ export function parseMeaningDraft(
     if (!known.has(key)) problems.push(`${at}: no entry "${key}"`);
     else if (seen.has(key)) problems.push(`${at}: twice`);
     else if (!meaning || !example) problems.push(`${at}: a part is empty`);
-    else if (meaning.toLowerCase() === word && word.length > 3)
-      problems.push(`${at}: the meaning is the English word`);
     else {
       seen.add(key);
       meanings.push({ key, meaning, example });
