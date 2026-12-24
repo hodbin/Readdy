@@ -1,0 +1,836 @@
+{
+  "id": "the-dance-of-the-bees",
+  "language": "tr",
+  "title": {
+    "text": "Arıların Dansı",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["dans", "dans"],
+      ["-in, -nın"],
+      ["(belirli tanımlık)"],
+      ["arılar", "arı"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "İyi bir yiyecek kaynağı bulan bal arısı bu keşfi kendine saklamaz.",
+        "words": [
+          ["bir"],
+          ["bal arısı", "bal arısı"],
+          ["(tanımlayan bağlaç: -en, -an)"],
+          ["(has found: bulmuş)"],
+          ["bulmuş", "bulmak"],
+          ["bir"],
+          ["iyi, bol", "iyi"],
+          ["kaynak, miktar", "kaynak, stok"],
+          ["(a supply of: … kaynağı)"],
+          ["yiyecek", "yiyecek"],
+          ["(olumsuzluk yardımcısı)"],
+          ["(olumsuzluk: -mez)"],
+          ["(keep … to herself: kendine saklamak)", "saklamak"],
+          ["(belirli tanımlık)"],
+          ["keşif", "keşif"],
+          ["(keep … to herself: kendine saklamak)"],
+          ["kendine"]
+        ],
+        "units": [
+          "bulmuş (sonucu şimdi de süren eylem)",
+          "bir şeyi kendine saklamak, kimseye söylememek"
+        ]
+      },
+      {
+        "text": "Kovana döndükten kısa süre sonra başka arılar da aynı çiçeklere uçar.",
+        "words": [
+          ["kısa süre", "çok geçmeden"],
+          ["-dikten sonra"],
+          ["o (arı)"],
+          ["döner", "dönmek"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["kovan", "arı kovanı"],
+          ["başka, diğer"],
+          ["arılar", "arı"],
+          ["uçar", "uçmak"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["çiçekler", "çiçek"]
+        ],
+        "units": ["-dikten kısa süre sonra"]
+      },
+      {
+        "text": "Asıl soru, bu bilgiyi onlara nasıl aktardığıdır.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["soru", "soru"],
+          ["-dir"],
+          ["nasıl"],
+          ["o (arı)"],
+          ["(passes … on: aktarır)", "geçirmek, vermek"],
+          ["bu"],
+          ["bilgi", "bilgi"],
+          ["(passes … on: aktarır)"],
+          ["-e, -a"],
+          ["onlara (diğer arılara)"]
+        ],
+        "units": ["bir şeyi birine aktarmak, iletmek"]
+      }
+    ],
+    [
+      {
+        "text": "Avusturyalı bilim insanı Karl von Frisch onlarca yılını bu sorunun cevabını arayarak geçirdi.",
+        "words": [
+          ["Karl (erkek adı)"],
+          ["von (soyadının parçası)"],
+          ["Frisch (soyadı)"],
+          ["bir"],
+          ["Avusturyalı", "Avusturyalı"],
+          ["bilim insanı", "bilim insanı"],
+          ["geçirdi, harcadı", "geçirmek"],
+          ["onlarca yıl", "on yıl"],
+          ["(looking for: arayarak)", "bakmak"],
+          ["(looking for: arayarak)"],
+          ["(belirli tanımlık)"],
+          ["cevap", "cevap"]
+        ],
+        "units": ["aramak", "arayarak geçirdi (zamanını bir şey yaparak geçirmek)"]
+      },
+      {
+        "text": "Cam pencereli bir kovanda küçük bir koloni besledi ve arıları tanımak için üzerlerine renkli noktalar koydu.",
+        "words": [
+          ["o (erkek)"],
+          ["besledi, tuttu", "beslemek, bakmak"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["koloni", "koloni"],
+          ["-de, içinde"],
+          ["bir"],
+          ["kovan", "arı kovanı"],
+          ["-li, ile"],
+          ["cam", "cam"],
+          ["pencereler", "pencere"],
+          ["ve"],
+          ["koydu", "koymak"],
+          ["noktalar, benekler", "nokta, benek"],
+          ["(spots of colour: renkli noktalar)"],
+          ["renk", "renk"],
+          ["üzerine"],
+          ["(belirli tanımlık)"],
+          ["arılar", "arı"],
+          ["-mek için"],
+          ["tanımak", "tanımak"],
+          ["onları (arıları)"]
+        ]
+      },
+      {
+        "text": "Dönen arılar, balın depolandığı balmumu yapı olan peteğin üzerinde düzenli bir şekil çizerek koşuyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["dönen", "geri dönen"],
+          ["arılar", "arı"],
+          ["koştu, koşuyordu", "koşmak"],
+          ["(in a regular pattern: düzenli bir şekilde)"],
+          ["bir"],
+          ["düzenli", "düzenli"],
+          ["düzen, şekil", "düzen, örüntü"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["petek", "petek"],
+          ["(ek bilgi veren bağlaç: ki o)"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["balmumu", "balmumu"],
+          ["yapı", "yapı"],
+          ["(yer bildiren bağlaç: -diği yer)"],
+          ["bal", "bal"],
+          ["(is stored: depolanır)"],
+          ["depolanan", "depolamak, saklamak"]
+        ],
+        "units": ["depolanır (edilgen)"]
+      },
+      {
+        "text": "Bu harekete dans denir ve diğer arılar dansçıyı yakından izler.",
+        "words": [
+          ["bu"],
+          ["hareket", "hareket"],
+          ["(is called: denir)"],
+          ["denir, adlandırılır", "adlandırmak, demek"],
+          ["bir"],
+          ["dans", "dans"],
+          ["ve"],
+          ["diğer"],
+          ["arılar", "arı"],
+          ["izler, takip eder", "takip etmek"],
+          ["(belirli tanımlık)"],
+          ["dansçı, dans eden arı", "dansçı"],
+          ["yakından", "yakından"]
+        ],
+        "units": ["denir, adlandırılır (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "İki ana dans türü vardır ve hangisinin seçileceği mesafeye bağlıdır.",
+        "words": [
+          ["(there are: vardır)"],
+          ["(there are: vardır)"],
+          ["iki"],
+          ["ana, başlıca", "ana, başlıca"],
+          ["türler", "tür"],
+          ["(types of: … türleri)"],
+          ["dans", "dans"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["seçim", "seçim"],
+          ["arasında"],
+          ["onlar (iki dans türü)"],
+          ["(depends on: bağlıdır)", "bağlı olmak"],
+          ["(depends on: bağlıdır)"],
+          ["mesafe, uzaklık", "mesafe, uzaklık"]
+        ],
+        "units": ["vardır (bir şeyin var olduğunu söyler)", "-e bağlı olmak"]
+      },
+      {
+        "text": "Yiyecek kovana yakınsa arı küçük daireler çizerek koşar.",
+        "words": [
+          ["eğer, -se"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"],
+          ["-dir"],
+          ["yakın", "yakın"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["kovan", "arı kovanı"],
+          ["(belirli tanımlık)"],
+          ["arı", "arı"],
+          ["koşar", "koşmak"],
+          ["(in circles: daireler çizerek)"],
+          ["küçük", "küçük"],
+          ["daireler", "daire, çember"]
+        ],
+        "units": ["-e yakın"]
+      },
+      {
+        "text": "Bu yuvarlak dans diğerlerine yakınlarda aramalarını söyler ama yön göstermez.",
+        "words": [
+          ["bu"],
+          ["yuvarlak, dairesel", "yuvarlak"],
+          ["dans", "dans"],
+          ["söyler", "söylemek"],
+          ["(the others: diğerleri)"],
+          ["diğerleri"],
+          ["(mastar eki: -mek)"],
+          ["aramak", "aramak"],
+          ["yakınlarda", "yakınlarda"],
+          ["ama"],
+          ["o (bu dans)"],
+          ["gösterir", "göstermek"],
+          ["hiçbir, hiç"],
+          ["yön", "yön"]
+        ]
+      },
+      {
+        "text": "Yiyecek daha uzaktaysa arı, sekiz rakamı biçiminde olan sallanma dansını yapar.",
+        "words": [
+          ["eğer, -se"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"],
+          ["-dir"],
+          ["daha", "uzak"],
+          ["uzakta", "uzakta"],
+          ["o (arı)"],
+          ["yapar, sergiler", "yapmak, sergilemek"],
+          ["(belirli tanımlık)"],
+          ["(waggle dance: sallanma dansı)", "sallanma"],
+          ["dans", "dans"],
+          ["(ek bilgi veren bağlaç: ki o)"],
+          ["sahiptir", "sahip olmak"],
+          ["(belirli tanımlık)"],
+          ["biçim, şekil", "biçim, şekil"],
+          ["-in, -nın"],
+          ["bir"],
+          ["rakam", "rakam"],
+          ["sekiz"]
+        ],
+        "units": ["daha uzakta", "sallanma dansı (arıların yön bildiren dansı)", "sekiz şekli"]
+      },
+      {
+        "text": "Bu şeklin ortasında, vücudunu bir yandan öbür yana sallayarak düz bir çizgi boyunca koşar.",
+        "words": [
+          ["(in the middle of: ortasında)"],
+          ["(belirli tanımlık)"],
+          ["orta", "orta"],
+          ["-in, -nın"],
+          ["bu"],
+          ["şekil", "şekil"],
+          ["o (arı)"],
+          ["koşar", "koşmak"],
+          ["(in a straight line: düz bir çizgide)"],
+          ["bir"],
+          ["düz", "düz"],
+          ["çizgi", "çizgi"],
+          ["sallayarak", "sallamak"],
+          ["onun (arının)"],
+          ["vücut", "vücut"],
+          ["(from side to side: bir yandan öbür yana)"],
+          ["yan", "yan, taraf"],
+          ["(from side to side: bir yandan öbür yana)"],
+          ["yan", "yan, taraf"]
+        ],
+        "units": ["-in ortasında", "düz bir çizgide, dosdoğru", "bir yandan öbür yana, sağa sola"]
+      }
+    ],
+    [
+      {
+        "text": "Bu düz koşu iki bilgi içerir.",
+        "words": [
+          ["bu"],
+          ["düz", "düz"],
+          ["koşu", "koşu"],
+          ["içerir", "içermek"],
+          ["iki"],
+          ["(pieces of information: bilgiler)", "parça"],
+          ["(pieces of information: bilgiler)"],
+          ["bilgi", "bilgi"]
+        ],
+        "units": ["(tek bir) bilgi"]
+      },
+      {
+        "text": "Birincisi mesafedir: Yiyecek ne kadar uzaktaysa koşu o kadar uzun sürer.",
+        "words": [
+          ["(the first: birincisi)"],
+          ["birincisi (iki bilgiden)"],
+          ["-dir"],
+          ["mesafe, uzaklık", "mesafe, uzaklık"],
+          ["(the … the …: ne kadar … o kadar)"],
+          ["daha uzakta", "uzak"],
+          ["uzakta", "uzakta"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"],
+          ["-dir"],
+          ["(the … the …: ne kadar … o kadar)"],
+          ["daha uzun", "uzun süre"],
+          ["(belirli tanımlık)"],
+          ["koşu", "koşu"],
+          ["sürer", "sürmek"]
+        ],
+        "units": ["ne kadar uzaksa o kadar uzun (birlikte artma)", "daha uzakta"]
+      },
+      {
+        "text": "Örneğin yarım saniye yaklaşık 200 metre demektir, dört saniye ise dört kilometreden fazlası anlamına gelir.",
+        "words": [
+          ["(for instance: örneğin)"],
+          ["(for instance: örneğin)", "örnek"],
+          ["yarım"],
+          ["bir"],
+          ["saniye", "saniye"],
+          ["demektir, anlamına gelir", "anlamına gelmek"],
+          ["yaklaşık olarak", "yaklaşık olarak"],
+          ["iki yüz"],
+          ["metre", "metre"],
+          ["oysa, ise"],
+          ["dört"],
+          ["saniye", "saniye"],
+          ["demektir, anlamına gelir", "anlamına gelmek"],
+          ["daha fazla"],
+          ["-den, -dan"],
+          ["dört"],
+          ["kilometre", "kilometre"]
+        ],
+        "units": ["örneğin", "-den fazla"]
+      },
+      {
+        "text": "İkincisi yöndür; bu da koşunun açısıyla gösterilir.",
+        "words": [
+          ["(the second: ikincisi)"],
+          ["ikincisi (iki bilgiden)"],
+          ["-dir"],
+          ["yön", "yön"],
+          ["(ek bilgi veren bağlaç: ki o)"],
+          ["(is shown: gösterilir)"],
+          ["gösterilir", "göstermek"],
+          ["ile, yoluyla"],
+          ["(belirli tanımlık)"],
+          ["açı", "açı"],
+          ["-in, -nın"],
+          ["(belirli tanımlık)"],
+          ["koşu", "koşu"]
+        ],
+        "units": ["gösterilir (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Karanlık kovanın içinde güneş görülemez ve petek bir duvar gibi asılı durur.",
+        "words": [
+          ["içinde"],
+          ["(belirli tanımlık)"],
+          ["karanlık", "karanlık"],
+          ["kovan", "arı kovanı"],
+          ["(belirli tanımlık)"],
+          ["güneş", "güneş"],
+          ["(cannot be seen: görülemez)"],
+          ["(cannot be seen: görülemez)"],
+          ["görülen", "görmek"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["petek", "petek"],
+          ["asılı durur", "asılı durmak"],
+          ["gibi"],
+          ["bir"],
+          ["duvar", "duvar"]
+        ],
+        "units": ["görülemez (edilgen, olanaksızlık)"]
+      },
+      {
+        "text": "Bu nedenle, petek üzerinde dosdoğru yukarı bir koşu, yiyeceğin güneşle aynı yönde olduğu anlamına gelir.",
+        "words": [
+          ["(for this reason: bu nedenle)"],
+          ["bu"],
+          ["neden", "neden, sebep"],
+          ["bir"],
+          ["koşu", "koşu"],
+          ["dosdoğru", "dosdoğru"],
+          ["yukarı doğru"],
+          ["(belirli tanımlık)"],
+          ["petek", "petek"],
+          ["anlamına gelir", "anlamına gelmek"],
+          ["(bağlaç: -diği, -ki)"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"],
+          ["bulunur", "bulunmak, yer almak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["yön", "yön"],
+          ["(the same … as: ile aynı)"],
+          ["(belirli tanımlık)"],
+          ["güneş", "güneş"]
+        ],
+        "units": ["bu nedenle, bu yüzden", "ile aynı"]
+      },
+      {
+        "text": "Bu çizginin 40 derece solunda koşarsa yiyecek güneşin 40 derece solundadır.",
+        "words": [
+          ["eğer, -se"],
+          ["o (arı)"],
+          ["koşar", "koşmak"],
+          ["kırk"],
+          ["derece", "derece"],
+          ["(to the left of: solunda)"],
+          ["(belirli tanımlık)"],
+          ["sol", "sol"],
+          ["-in, -nın"],
+          ["bu"],
+          ["çizgi", "çizgi"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"],
+          ["-dir"],
+          ["kırk"],
+          ["derece", "derece"],
+          ["(to the left of: solunda)"],
+          ["(belirli tanımlık)"],
+          ["sol", "sol"],
+          ["-in, -nın"],
+          ["(belirli tanımlık)"],
+          ["güneş", "güneş"]
+        ],
+        "units": ["-in solunda"]
+      },
+      {
+        "text": "Açı gün boyunca da değişir, çünkü güneş gökyüzünde ilerlerken çiçekler yerinden kıpırdamaz.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["açı", "açı"],
+          ["ayrıca, da", "ayrıca, da"],
+          ["değişir", "değişmek"],
+          ["boyunca, sırasında"],
+          ["(belirli tanımlık)"],
+          ["gün, gündüz", "gün"],
+          ["çünkü"],
+          ["(belirli tanımlık)"],
+          ["güneş", "güneş"],
+          ["hareket eder, ilerler", "hareket etmek"],
+          ["bir ucundan öbürüne"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü", "gökyüzü"],
+          ["iken, oysa"],
+          ["(belirli tanımlık)"],
+          ["çiçekler", "çiçek"],
+          ["(do not: olumsuzluk, hareket etmez)"],
+          ["(olumsuzluk: -mez)"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ancak bir grup Amerikalı biyolog, arıların yiyeceği yalnızca kokuyla bulduğunu savundu.",
+        "words": [
+          ["ancak, bununla birlikte", "ancak, bununla birlikte"],
+          ["(a group of: bir grup)"],
+          ["grup", "grup"],
+          ["(a group of: bir grup)"],
+          ["Amerikalı", "Amerikalı"],
+          ["biyologlar", "biyolog"],
+          ["savundu, öne sürdü", "savunmak, öne sürmek"],
+          ["(bağlaç: -diğini)"],
+          ["(belirli tanımlık)"],
+          ["arılar", "arı"],
+          ["buldu", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"],
+          ["ile, yoluyla"],
+          ["koku", "koku"],
+          ["yalnızca", "yalnızca, tek başına"]
+        ],
+        "units": ["bir grup"]
+      },
+      {
+        "text": "Bir deneyde von Frisch bir kovanı yan yatırdı ve gökyüzünü gizledi; böylece dansçılar yön gösteremiyordu.",
+        "words": [
+          ["-de, -da"],
+          ["bir"],
+          ["deney", "deney"],
+          ["von (soyadının parçası)"],
+          ["Frisch (soyadı)"],
+          ["çevirdi", "çevirmek"],
+          ["bir"],
+          ["kovan", "arı kovanı"],
+          ["(on its side: yan yatmış)"],
+          ["onun (kovanın)"],
+          ["yan", "yan, taraf"],
+          ["ve"],
+          ["gizledi, kapattı", "gizlemek, saklamak"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü", "gökyüzü"],
+          ["(so that: -sin diye, böylece)"],
+          ["(so that: -sin diye, böylece)"],
+          ["(belirli tanımlık)"],
+          ["dansçılar, dans eden arılar", "dansçı"],
+          ["(could not show: gösteremiyordu)"],
+          ["(could not show: gösteremiyordu)"],
+          ["göstermek", "göstermek"],
+          ["bir"],
+          ["yön", "yön"]
+        ],
+        "units": [
+          "yan yatmış, yan tarafı üzerinde",
+          "-sin diye, böylece",
+          "gösteremiyordu (geçmişte yapamama)"
+        ]
+      },
+      {
+        "text": "O zaman onları izleyen arılar her yanı aradı.",
+        "words": [
+          ["onların (dansçıların)"],
+          ["takipçiler, izleyen arılar", "takipçi"],
+          ["o zaman, bunun üzerine", "o zaman"],
+          ["aradı", "aramak"],
+          ["-de, -da"],
+          ["bütün, her"],
+          ["yanlar", "yan, taraf"]
+        ],
+        "units": ["her yanda, dört bir yanda"]
+      },
+      {
+        "text": "Kovan normal konumuna geri getirilince arılar kısa sürede yalnızca yiyeceğe doğru uçmaya başladı.",
+        "words": [
+          ["-ince, -dığında"],
+          ["(belirli tanımlık)"],
+          ["kovan", "arı kovanı"],
+          ["(was put back: geri kondu)"],
+          ["(put back: geri konmuş)", "koymak"],
+          ["geri", "geri"],
+          ["-e, -a"],
+          ["onun (kovanın)"],
+          ["normal", "normal"],
+          ["konum", "konum"],
+          ["onlar (izleyen arılar)"],
+          ["(were flying: uçuyorlardı)"],
+          ["kısa sürede", "çok geçmeden"],
+          ["uçuyor", "uçmak"],
+          ["yalnızca", "yalnızca"],
+          ["-e doğru"],
+          ["(belirli tanımlık)"],
+          ["yiyecek", "yiyecek"]
+        ],
+        "units": [
+          "geri koymak, yerine koymak",
+          "kondu (geçmiş zaman, edilgen)",
+          "uçuyorlardı (geçmişte süren eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bugün çoğu bilim insanı her iki açıklamanın da kısmen doğru olduğunu kabul ediyor.",
+        "words": [
+          ["çoğu"],
+          ["bilim insanları", "bilim insanı"],
+          ["bugün, artık", "şimdi, artık"],
+          ["kabul ediyor", "kabul etmek"],
+          ["(bağlaç: -diğini)"],
+          ["her iki, ikisi de"],
+          ["açıklamalar", "açıklama"],
+          ["-dir"],
+          ["kısmen", "kısmen"],
+          ["doğru, haklı", "doğru"]
+        ]
+      },
+      {
+        "text": "Dans arıları doğru bölgeye getirir, sonra da çiçeklerin kokusu onları tam yerine yönlendirir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["dans", "dans"],
+          ["getirir", "getirmek"],
+          ["(belirli tanımlık)"],
+          ["arılar", "arı"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["doğru", "doğru"],
+          ["bölge", "bölge, alan"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["koku", "koku"],
+          ["-in, -nın"],
+          ["(belirli tanımlık)"],
+          ["çiçekler", "çiçek"],
+          ["sonra", "sonra"],
+          ["yönlendirir, yol gösterir", "yol göstermek, yönlendirmek"],
+          ["onları (arıları)"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["tam, kesin", "tam, kesin"],
+          ["yer", "yer"]
+        ]
+      },
+      {
+        "text": "1973'te von Frisch'e, iki başka bilim insanıyla paylaştığı bir Nobel Ödülü verildi.",
+        "words": [
+          ["-de, -da"],
+          ["bin dokuz yüz yetmiş üç"],
+          ["von (soyadının parçası)"],
+          ["Frisch (soyadı)"],
+          ["(was awarded: verildi)"],
+          ["(ödül) verildi", "ödül vermek"],
+          ["bir"],
+          ["Nobel (ödülün adı)"],
+          ["ödül", "ödül"],
+          ["(ek bilgi veren bağlaç: ki onu)"],
+          ["o (erkek)"],
+          ["paylaştı", "paylaşmak"],
+          ["ile"],
+          ["iki"],
+          ["başka, diğer"],
+          ["bilim insanları", "bilim insanı"]
+        ],
+        "units": [
+          "(ona) verildi (geçmiş zaman, edilgen)",
+          "ödül vermek",
+          "bir şeyi biriyle paylaşmak"
+        ]
+      },
+      {
+        "text": "Çalışmaları, minicik bir böceğin bile gözden uzak bir yeri tarif edebildiğini göstermişti.",
+        "words": [
+          ["onun (erkek)"],
+          ["çalışma, çalışmalar", "çalışma"],
+          ["(had shown: göstermişti)"],
+          ["göstermiş", "göstermek"],
+          ["(bağlaç: -diğini)"],
+          ["bile", "bile"],
+          ["bir"],
+          ["minicik", "minicik"],
+          ["böcek", "böcek"],
+          ["(can describe: tarif edebilir)"],
+          ["tarif etmek", "tarif etmek, anlatmak"],
+          ["bir"],
+          ["yer", "yer"],
+          ["(out of sight: gözden uzak)"],
+          ["(out of sight: gözden uzak)"],
+          ["(out of sight: gözden uzak)", "görüş, görme alanı"]
+        ],
+        "units": [
+          "göstermişti (daha önce olmuş bitmiş)",
+          "tarif edebilir (yapabilme)",
+          "gözden uzak, görünmeyen"
+        ]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "Cevabı biliyordu ama kendine saklamaya karar verdi.",
+      "Kötü bir haber duyarsan lütfen kendine saklama."
+    ],
+    [
+      "Bir bal arısı çiçeğe kondu ve yiyecek toplamaya başladı.",
+      "Çiftçilerin bal arılarına ihtiyacı vardır, çünkü arılar meyve ağaçlarının meyve vermesine yardım eder."
+    ],
+    [
+      "Köyün, dağdan gelen bol bir temiz su kaynağı var.",
+      "Uzun yolculuk için yanımıza bol miktarda yiyecek aldık."
+    ],
+    [
+      "Eski bir geminin keşfi dalgıçları şaşırttı.",
+      "Genç doktor uyku hakkında önemli bir keşif yaptı."
+    ],
+    [
+      "Biz vardıktan kısa süre sonra yağmur başladı.",
+      "Üniversiteyi bitirdikten kısa süre sonra yeni bir iş buldu."
+    ],
+    [
+      "Arılar yağmur başlamadan kovanlarına geri uçtu.",
+      "Amcam kovanı dikkatle açtı ve biraz bal aldı."
+    ],
+    ["Mesajınızı yarın sabah müdüre ileteceğim.", "İyi haberi anne babasına iletti."],
+    ["Bu sabah bir saat anahtarlarımı aradım.", "İstasyona yakın, daha ucuz bir daire arıyorlar."],
+    ["Annemle babam otuz yıldır bu evde yaşıyor.", "Kasaba son on yılda çok değişti."],
+    [
+      "Bu yaşlı ağacın altında büyük bir karınca kolonisi yaşıyor.",
+      "Adada binlerce kuş bir koloni hâlinde birlikte yaşıyor."
+    ],
+    [
+      "Kedi beyaz ve sırtında küçük siyah benekler var.",
+      "İşaretlemek için her kutuya yeşil bir nokta çizdi."
+    ],
+    [
+      "Eski öğretmenimi tanıyamadım, çünkü sakalı vardı.",
+      "Köpekler sahiplerini kokularından kolayca tanıyabilir."
+    ],
+    [
+      "Işıklar gece boyunca düzenli aralıklarla yanıp söndü.",
+      "Kalbi yavaş ve düzenli bir şekilde atıyordu."
+    ],
+    [
+      "Doktor onun uyku şeklinde belirgin bir düzen fark etti.",
+      "Kuşlar sonbaharda hep aynı düzende uçar."
+    ],
+    ["Arılar peteğin her yerini balla doldurmuştu.", "Petekten bir parça kesti ve bal aktı."],
+    ["Bu mumlar arılardan gelen balmumundan yapılır.", "Ateşin yanına koyunca balmumu yumuşadı."],
+    [
+      "Köprü, nehrin üzerinde basit bir ahşap yapıdır.",
+      "Tepedeki eski taş yapı bir zamanlar kaleydi."
+    ],
+    [
+      "Elmaları bütün kış serin ve karanlık bir odada saklarız.",
+      "Bütün eski kâğıtlar merdivenin altındaki kutularda saklanıyor."
+    ],
+    [
+      "Polis siyah arabayı şehir boyunca yakından takip etti.",
+      "Çocuklar öğretmenin yanında kaldı ve onu yakından izledi."
+    ],
+    ["Bilet fiyatı günün saatine bağlıdır.", "Yarınki planımız havaya bağlı."],
+    [
+      "İki köy arasındaki mesafe yaklaşık on kilometredir.",
+      "Her sabah okula uzun bir mesafe yürüyor."
+    ],
+    [
+      "Otelimiz plaja yakındı, bu yüzden oraya yürüdük.",
+      "Ateşe çok yakın oturma, yoksa çok ısınırsın."
+    ],
+    ["Her yeri aradık ama yüzüğü bulamadık.", "Köpekler kayıp çocuk için ormanda arama yapıyor."],
+    [
+      "Plaj sandığımızdan daha uzaktaydı, bu yüzden taksiye bindik.",
+      "Bu okul yakın ama öbürü daha uzakta."
+    ],
+    [
+      "Arı eve döndü ve diğerleri için sallanma dansına başladı.",
+      "Filmde bir arının sallanma dansını çok yavaş izledik."
+    ],
+    [
+      "Patenci buzun üzerine kusursuz bir sekiz çizdi.",
+      "İki gölün çevresindeki yol sekiz şekline benziyor."
+    ],
+    [
+      "Çocuklar anne babaları için kısa bir dans sergiledi.",
+      "Grup bu gece iki yeni şarkı seslendirecek."
+    ],
+    [
+      "Çocuklar düz bir sıra hâlinde durup öğle yemeğini bekledi.",
+      "O kadar yorgundu ki düz bir çizgide yürüyemiyordu."
+    ],
+    [
+      "Küçük tekne sert rüzgârda bir yandan öbür yana sallandı.",
+      "Köpek o kadar mutluydu ki kuyruğu sağa sola sallanıyordu."
+    ],
+    ["Açmadan önce şişeyi iyice salla.", "Ağacı salladı ve üç elma düştü."],
+    [
+      "Polisin araba hakkında bir bilgiye daha ihtiyacı var.",
+      "Bu sayfa müze hakkında üç faydalı bilgi veriyor."
+    ],
+    ["Bu küçük kutunun içinde bütün eski fotoğraflarım var.", "Bu kekte süt veya yumurta var mı?"],
+    [
+      "Film üç saatten uzun sürüyor, o yüzden yiyecek getir.",
+      "Toplantı bütün sabah sürdü ve öğle yemeğini kaçırdık."
+    ],
+    [
+      "Bazı hayvanlar bütün kış uyur; örneğin ayılar neredeyse hiç uyanmaz.",
+      "Evde yardım edebilirsin; örneğin bulaşıkları yıkayabilirsin."
+    ],
+    ["Yolculuk yaklaşık iki saat sürer ama trafiğe bağlıdır.", "Odada yaklaşık elli kişi vardı."],
+    [
+      "İki duvar doğru açıyla birleşmiyor.",
+      "Lambanın açısını, kitabı aydınlatacak şekilde değiştir."
+    ],
+    ["Mutfak duvarında büyük, eski bir saat asılı duruyor.", "Paltosu kapının arkasında asılıydı."],
+    [
+      "Yol çok dar. Bu nedenle otobüsler onu kullanamıyor.",
+      "Uçmaktan korkuyor ve bu yüzden trene biniyor."
+    ],
+    ["Kız kardeşiyle aynı elbiseyi giydi.", "Telefonum seninkiyle aynı renk."],
+    ["Köy iki yüksek dağın arasında yer alır.", "Ada, büyük bir gölün ortasında bulunur."],
+    ["Banka, postanenin solundadır.", "Fotoğrafta erkek kardeşimin solunda duruyorum."],
+    ["Tekerleği doksan derece çevir ve sonra dur.", "Tam bir dairede 360 derece vardır."],
+    ["Biyolog, göldeki balıkları yıllarca inceledi.", "İki biyolog adadaki kuşları sayıyor."],
+    [
+      "Bazı öğretmenler çocuklara çok fazla ödev verildiğini savunuyor.",
+      "Yeni yolun gerekli olmadığını savundu."
+    ],
+    ["Yüzmeyi yalnızca kitaplardan öğrenemezsin.", "Yalnızca para seni mutlu etmez."],
+    ["Kamyon kazadan sonra yan yatmış duruyordu.", "Buzdolabına sığması için şişeyi yan yatır."],
+    ["Herkes seni anlayabilsin diye yavaş konuş.", "Unutmayayım diye numarasını yazdım."],
+    [
+      "Deneyde bitkilerin yarısı hiç ışık almadı.",
+      "Fen öğretmenimiz buz ve tuzla bir deney yaptı."
+    ],
+    [
+      "Lider konuştu ve takipçileri sessizce dinledi.",
+      "Yaşlı şarkıcının hâlâ birçok sadık takipçisi var."
+    ],
+    ["Küçük evin dört bir yanında uzun ağaçlar var.", "Adanın her yanı denizdir."],
+    ["Lütfen sütü buzdolabına geri koy.", "Mektubu okudu ve çekmeceye geri koydu."],
+    [
+      "Sandalye pencerenin yanındaki her zamanki konumunda değildi.",
+      "Lambayı daha iyi bir konuma getirdi."
+    ],
+    ["Sonunda erkek kardeşinin haklı olduğunu kabul etti.", "Hata yaptığını kabul edemiyor."],
+    ["Tuhaf sesin iki olası açıklaması var.", "Geç kalmasıyla ilgili hiçbir açıklama yapmadı."],
+    [
+      "Kaza kısmen benim hatamdı ama öbür sürücü de hatalıydı.",
+      "Pencere yalnızca kısmen açıktı, bu yüzden kedi çıkamadı."
+    ],
+    [
+      "Yoldaki ışıklar sürücüleri siste yönlendirir.",
+      "Yaşlı bir adam dar sokaklarda bize yol gösterdi."
+    ],
+    [
+      "Sokağı biliyorum ama tam adresi hatırlamıyorum.",
+      "Bana kazanın tam saatini söyleyebilir misiniz?"
+    ],
+    ["Okul her yıl en iyi öğrenciye bir ödül verir.", "İlk kitabı için ona bir ödül verildi."],
+    [
+      "Şehir, cesur davranışı için ona bir madalya verdi.",
+      "Üniversite en iyi genç bilim insanlarına para ödülü verir."
+    ],
+    [
+      "Öğle yemeğinde sandviçimi bir arkadaşımla paylaştım.",
+      "Küçük bir daireyi iki öğrenciyle paylaşıyor."
+    ],
+    ["Bebek minicik elini elime koydu.", "Yalnızca bir odası olan minicik bir dairede yaşıyorlar."],
+    ["Odama bir böcek girdi ve lambaya kondu.", "Hava soğuyunca birçok böcek ölür."],
+    ["Çantanızı alan adamı tarif edebilir misiniz?", "Yeni evini uzun bir mektupta anlattı."],
+    ["Tren gözden kaybolana kadar el salladık.", "Yolculuk ederken paranı gözden uzak tut."]
+  ]
+}

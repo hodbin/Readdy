@@ -34,6 +34,7 @@ import whenTheGroundMoves from './when-the-ground-moves.json';
 import theMedicinesThatStopWorking from './the-medicines-that-stop-working.json';
 import whyCitiesAreHotter from './why-cities-are-hotter.json';
 import whyWeSleep from './why-we-sleep.json';
+import theDanceOfTheBees from './the-dance-of-the-bees.json';
 
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
@@ -70,4 +71,5 @@ export const TEXT_FILES: unknown[] = [
   theMedicinesThatStopWorking,
   whyCitiesAreHotter,
   whyWeSleep,
+  theDanceOfTheBees,
 ];

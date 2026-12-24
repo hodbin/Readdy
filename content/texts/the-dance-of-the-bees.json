@@ -1,0 +1,1932 @@
+{
+  "id": "the-dance-of-the-bees",
+  "title": "The Dance of the Bees",
+  "level": "B1",
+  "status": "draft",
+  "genre": "real",
+  "topic": "nature",
+  "sources": [
+    {
+      "title": "Decoding the Language of the Bee (Nobel Lecture, 12 December 1973)",
+      "publisher": "Karl von Frisch, The Nobel Foundation",
+      "url": "https://www.nobelprize.org/uploads/2018/06/frisch-lecture.pdf"
+    },
+    {
+      "title": "The Honey Bee Dance Language",
+      "publisher": "NC State Extension, North Carolina State University",
+      "url": "https://content.ces.ncsu.edu/honey-bee-dance-language"
+    },
+    {
+      "title": "The Nobel Prize in Physiology or Medicine 1973: Press release",
+      "publisher": "The Nobel Foundation",
+      "url": "https://www.nobelprize.org/prizes/medicine/1973/press-release/"
+    },
+    {
+      "title": "Waggle dance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Waggle_dance"
+    }
+  ],
+  "paragraphs": [
+    [
+      "A honeybee that has found a good supply of food does not keep the discovery to herself.",
+      "Soon after she returns to the hive, other bees fly to the same flowers.",
+      "The question is how she passes this information on to them."
+    ],
+    [
+      "Karl von Frisch, an Austrian scientist, spent decades looking for the answer.",
+      "He kept a small colony in a hive with glass windows and put spots of colour on the bees to recognise them.",
+      "The returning bees ran in a regular pattern over the comb, which is the wax structure where honey is stored.",
+      "This movement is called a dance, and other bees follow the dancer closely."
+    ],
+    [
+      "There are two main types of dance, and the choice between them depends on distance.",
+      "If the food is close to the hive, the bee runs in small circles.",
+      "This round dance tells the others to search nearby, but it shows no direction.",
+      "If the food is further away, she performs the waggle dance, which has the shape of a figure eight.",
+      "In the middle of this figure she runs in a straight line, shaking her body from side to side."
+    ],
+    [
+      "This straight run contains two pieces of information.",
+      "The first is distance: the further away the food is, the longer the run lasts.",
+      "For instance, half a second means roughly 200 metres, whereas four seconds means more than four kilometres.",
+      "The second is direction, which is shown by the angle of the run."
+    ],
+    [
+      "Inside the dark hive the sun cannot be seen, and the comb hangs like a wall.",
+      "For this reason, a run straight up the comb means that the food lies in the same direction as the sun.",
+      "If she runs 40 degrees to the left of this line, the food is 40 degrees to the left of the sun.",
+      "The angle also changes during the day, because the sun moves across the sky while the flowers do not."
+    ],
+    [
+      "However, a group of American biologists argued that the bees found the food by smell alone.",
+      "In one experiment, von Frisch turned a hive on its side and hid the sky, so that the dancers could not show a direction.",
+      "Their followers then searched on all sides.",
+      "When the hive was put back in its normal position, they were soon flying only towards the food."
+    ],
+    [
+      "Most scientists now accept that both explanations are partly right.",
+      "The dance brings the bees to the right area, and the smell of the flowers then guides them to the exact place.",
+      "In 1973 von Frisch was awarded a Nobel Prize, which he shared with two other scientists.",
+      "His work had shown that even a tiny insect can describe a place out of sight."
+    ]
+  ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why did von Frisch put spots of colour on his bees?",
+      "options": [
+        "To see whether bees like bright colours",
+        "To help the bees find the right hive",
+        "To keep two colonies apart",
+        "To know which bee was which when they came back"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "The question is how she passes this information on to them.",
+      "word": "them",
+      "options": ["the flowers", "the other bees", "the scientists"],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The round dance shows the other bees which way they should fly.",
+      "answer": false
+    },
+    {
+      "kind": "true-false",
+      "statement": "A bee dances in a different way when the food is a long way from the hive.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "One bee's straight run takes one second, and another bee's run takes three seconds. What can the others learn from this?",
+      "options": [
+        "The first bee has found better food",
+        "The second bee's food is further away",
+        "The second bee is more tired",
+        "The first bee's food is nearer to the sun"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "choice",
+      "question": "A bee runs straight down the comb. According to the rule in the text, where is the food?",
+      "options": [
+        "On the ground below the hive",
+        "Very close to the hive",
+        "In the opposite direction to the sun",
+        "To the left of the sun"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The angle of the dance is different in the morning and in the afternoon because the bees have moved to other flowers.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "When the hive was put back in its normal position, they were soon flying only towards the food.",
+      "word": "they",
+      "options": [
+        "the bees that followed the dancers",
+        "the American biologists",
+        "the bees that were dancing"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "What did the experiment with the hive on its side show?",
+      "options": [
+        "Bees need the dance in order to know which way to fly",
+        "Bees can find food only by its smell",
+        "Bees cannot live in a hive that has been moved",
+        "Bees dance better when the comb is flat"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "Today most scientists think that bees use both the dance and the smell of the flowers.",
+      "answer": true
+    }
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Dance", "noun", "dance"],
+        ["of", "function"],
+        ["the", "function"],
+        ["Bees", "noun", "bee"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["A", "function"],
+            ["honeybee", "noun", "honeybee"],
+            ["that", "function"],
+            ["has", "function"],
+            ["found", "verb", "find"],
+            ["a", "function"],
+            ["good", "adjective", "good"],
+            ["supply", "noun", "supply"],
+            ["of", "function"],
+            ["food", "noun", "food"],
+            ["does", "function"],
+            ["not", "function"],
+            ["keep", "verb", "keep"],
+            ["the", "function"],
+            ["discovery", "noun", "discovery"],
+            ["to", "function"],
+            ["herself", "function"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "have/has + past participle"
+            },
+            {
+              "words": [12, 15, 16],
+              "kind": "idiom",
+              "base": "keep something to yourself"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Soon", "adverb", "soon"],
+            ["after", "function"],
+            ["she", "function"],
+            ["returns", "verb", "return"],
+            ["to", "function"],
+            ["the", "function"],
+            ["hive", "noun", "hive"],
+            ["other", "function"],
+            ["bees", "noun", "bee"],
+            ["fly", "verb", "fly"],
+            ["to", "function"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["flowers", "noun", "flower"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "soon after"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["question", "noun", "question"],
+            ["is", "function"],
+            ["how", "function"],
+            ["she", "function"],
+            ["passes", "verb", "pass"],
+            ["this", "function"],
+            ["information", "noun", "information"],
+            ["on", "function"],
+            ["to", "function"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [5, 8, 9],
+              "kind": "phrasal-verb",
+              "base": "pass something on to somebody"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Karl", "name"],
+            ["von", "name"],
+            ["Frisch", "name"],
+            ["an", "function"],
+            ["Austrian", "adjective", "Austrian"],
+            ["scientist", "noun", "scientist"],
+            ["spent", "verb", "spend"],
+            ["decades", "noun", "decade"],
+            ["looking", "verb", "look"],
+            ["for", "function"],
+            ["the", "function"],
+            ["answer", "noun", "answer"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "look for"
+            },
+            {
+              "words": [6, 8],
+              "kind": "grammar",
+              "base": "spend time + -ing"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["kept", "verb", "keep"],
+            ["a", "function"],
+            ["small", "adjective", "small"],
+            ["colony", "noun", "colony"],
+            ["in", "function"],
+            ["a", "function"],
+            ["hive", "noun", "hive"],
+            ["with", "function"],
+            ["glass", "noun", "glass"],
+            ["windows", "noun", "window"],
+            ["and", "function"],
+            ["put", "verb", "put"],
+            ["spots", "noun", "spot"],
+            ["of", "function"],
+            ["colour", "noun", "colour"],
+            ["on", "function"],
+            ["the", "function"],
+            ["bees", "noun", "bee"],
+            ["to", "function"],
+            ["recognise", "verb", "recognise"],
+            ["them", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["returning", "adjective", "returning"],
+            ["bees", "noun", "bee"],
+            ["ran", "verb", "run"],
+            ["in", "function"],
+            ["a", "function"],
+            ["regular", "adjective", "regular"],
+            ["pattern", "noun", "pattern"],
+            ["over", "function"],
+            ["the", "function"],
+            ["comb", "noun", "comb"],
+            ["which", "function"],
+            ["is", "function"],
+            ["the", "function"],
+            ["wax", "noun", "wax"],
+            ["structure", "noun", "structure"],
+            ["where", "function"],
+            ["honey", "noun", "honey"],
+            ["is", "function"],
+            ["stored", "verb", "store"]
+          ],
+          "units": [
+            {
+              "words": [18, 19],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["movement", "noun", "movement"],
+            ["is", "function"],
+            ["called", "verb", "call"],
+            ["a", "function"],
+            ["dance", "noun", "dance"],
+            ["and", "function"],
+            ["other", "function"],
+            ["bees", "noun", "bee"],
+            ["follow", "verb", "follow"],
+            ["the", "function"],
+            ["dancer", "noun", "dancer"],
+            ["closely", "adverb", "closely"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["There", "function"],
+            ["are", "function"],
+            ["two", "number"],
+            ["main", "adjective", "main"],
+            ["types", "noun", "type"],
+            ["of", "function"],
+            ["dance", "noun", "dance"],
+            ["and", "function"],
+            ["the", "function"],
+            ["choice", "noun", "choice"],
+            ["between", "function"],
+            ["them", "function"],
+            ["depends", "verb", "depend"],
+            ["on", "function"],
+            ["distance", "noun", "distance"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "grammar",
+              "base": "there is / there are"
+            },
+            {
+              "words": [12, 13],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["is", "function"],
+            ["close", "adjective", "close"],
+            ["to", "function"],
+            ["the", "function"],
+            ["hive", "noun", "hive"],
+            ["the", "function"],
+            ["bee", "noun", "bee"],
+            ["runs", "verb", "run"],
+            ["in", "function"],
+            ["small", "adjective", "small"],
+            ["circles", "noun", "circle"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "fixed-phrase",
+              "base": "close to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["This", "function"],
+            ["round", "adjective", "round"],
+            ["dance", "noun", "dance"],
+            ["tells", "verb", "tell"],
+            ["the", "function"],
+            ["others", "function"],
+            ["to", "function"],
+            ["search", "verb", "search"],
+            ["nearby", "adverb", "nearby"],
+            ["but", "function"],
+            ["it", "function"],
+            ["shows", "verb", "show"],
+            ["no", "function"],
+            ["direction", "noun", "direction"]
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["is", "function"],
+            ["further", "adverb", "far"],
+            ["away", "adverb", "away"],
+            ["she", "function"],
+            ["performs", "verb", "perform"],
+            ["the", "function"],
+            ["waggle", "noun", "waggle"],
+            ["dance", "noun", "dance"],
+            ["which", "function"],
+            ["has", "verb", "have"],
+            ["the", "function"],
+            ["shape", "noun", "shape"],
+            ["of", "function"],
+            ["a", "function"],
+            ["figure", "noun", "figure"],
+            ["eight", "number"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "fixed-phrase",
+              "base": "further away"
+            },
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "waggle dance"
+            },
+            {
+              "words": [17, 18],
+              "kind": "collocation",
+              "base": "figure eight"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["the", "function"],
+            ["middle", "noun", "middle"],
+            ["of", "function"],
+            ["this", "function"],
+            ["figure", "noun", "figure"],
+            ["she", "function"],
+            ["runs", "verb", "run"],
+            ["in", "function"],
+            ["a", "function"],
+            ["straight", "adjective", "straight"],
+            ["line", "noun", "line"],
+            ["shaking", "verb", "shake"],
+            ["her", "function"],
+            ["body", "noun", "body"],
+            ["from", "function"],
+            ["side", "noun", "side"],
+            ["to", "function"],
+            ["side", "noun", "side"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "in the middle of"
+            },
+            {
+              "words": [8, 9, 10, 11],
+              "kind": "collocation",
+              "base": "in a straight line"
+            },
+            {
+              "words": [15, 16, 17, 18],
+              "kind": "fixed-phrase",
+              "base": "from side to side"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["This", "function"],
+            ["straight", "adjective", "straight"],
+            ["run", "noun", "run"],
+            ["contains", "verb", "contain"],
+            ["two", "number"],
+            ["pieces", "noun", "piece"],
+            ["of", "function"],
+            ["information", "noun", "information"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "collocation",
+              "base": "a piece of information"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["first", "function"],
+            ["is", "function"],
+            ["distance", "noun", "distance"],
+            ["the", "function"],
+            ["further", "adverb", "far"],
+            ["away", "adverb", "away"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["is", "function"],
+            ["the", "function"],
+            ["longer", "adverb", "long"],
+            ["the", "function"],
+            ["run", "noun", "run"],
+            ["lasts", "verb", "last"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 10, 11],
+              "kind": "grammar",
+              "base": "the + comparative …, the + comparative …"
+            },
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "further away"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["instance", "noun", "instance"],
+            ["half", "function"],
+            ["a", "function"],
+            ["second", "noun", "second"],
+            ["means", "verb", "mean"],
+            ["roughly", "adverb", "roughly"],
+            ["200", "number"],
+            ["metres", "noun", "metre"],
+            ["whereas", "function"],
+            ["four", "number"],
+            ["seconds", "noun", "second"],
+            ["means", "verb", "mean"],
+            ["more", "function"],
+            ["than", "function"],
+            ["four", "number"],
+            ["kilometres", "noun", "kilometre"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "for instance"
+            },
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["second", "function"],
+            ["is", "function"],
+            ["direction", "noun", "direction"],
+            ["which", "function"],
+            ["is", "function"],
+            ["shown", "verb", "show"],
+            ["by", "function"],
+            ["the", "function"],
+            ["angle", "noun", "angle"],
+            ["of", "function"],
+            ["the", "function"],
+            ["run", "noun", "run"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Inside", "function"],
+            ["the", "function"],
+            ["dark", "adjective", "dark"],
+            ["hive", "noun", "hive"],
+            ["the", "function"],
+            ["sun", "noun", "sun"],
+            ["cannot", "function"],
+            ["be", "function"],
+            ["seen", "verb", "see"],
+            ["and", "function"],
+            ["the", "function"],
+            ["comb", "noun", "comb"],
+            ["hangs", "verb", "hang"],
+            ["like", "function"],
+            ["a", "function"],
+            ["wall", "noun", "wall"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8],
+              "kind": "grammar",
+              "base": "cannot be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["this", "function"],
+            ["reason", "noun", "reason"],
+            ["a", "function"],
+            ["run", "noun", "run"],
+            ["straight", "adverb", "straight"],
+            ["up", "function"],
+            ["the", "function"],
+            ["comb", "noun", "comb"],
+            ["means", "verb", "mean"],
+            ["that", "function"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["lies", "verb", "lie"],
+            ["in", "function"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["direction", "noun", "direction"],
+            ["as", "function"],
+            ["the", "function"],
+            ["sun", "noun", "sun"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "for this reason"
+            },
+            {
+              "words": [15, 16, 18],
+              "kind": "fixed-phrase",
+              "base": "the same … as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["she", "function"],
+            ["runs", "verb", "run"],
+            ["40", "number"],
+            ["degrees", "noun", "degree"],
+            ["to", "function"],
+            ["the", "function"],
+            ["left", "noun", "left"],
+            ["of", "function"],
+            ["this", "function"],
+            ["line", "noun", "line"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["is", "function"],
+            ["40", "number"],
+            ["degrees", "noun", "degree"],
+            ["to", "function"],
+            ["the", "function"],
+            ["left", "noun", "left"],
+            ["of", "function"],
+            ["the", "function"],
+            ["sun", "noun", "sun"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7, 8],
+              "kind": "fixed-phrase",
+              "base": "to the left of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["angle", "noun", "angle"],
+            ["also", "adverb", "also"],
+            ["changes", "verb", "change"],
+            ["during", "function"],
+            ["the", "function"],
+            ["day", "noun", "day"],
+            ["because", "function"],
+            ["the", "function"],
+            ["sun", "noun", "sun"],
+            ["moves", "verb", "move"],
+            ["across", "function"],
+            ["the", "function"],
+            ["sky", "noun", "sky"],
+            ["while", "function"],
+            ["the", "function"],
+            ["flowers", "noun", "flower"],
+            ["do", "function"],
+            ["not", "function"]
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["However", "adverb", "however"],
+            ["a", "function"],
+            ["group", "noun", "group"],
+            ["of", "function"],
+            ["American", "adjective", "American"],
+            ["biologists", "noun", "biologist"],
+            ["argued", "verb", "argue"],
+            ["that", "function"],
+            ["the", "function"],
+            ["bees", "noun", "bee"],
+            ["found", "verb", "find"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["by", "function"],
+            ["smell", "noun", "smell"],
+            ["alone", "adverb", "alone"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "a group of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["one", "number"],
+            ["experiment", "noun", "experiment"],
+            ["von", "name"],
+            ["Frisch", "name"],
+            ["turned", "verb", "turn"],
+            ["a", "function"],
+            ["hive", "noun", "hive"],
+            ["on", "function"],
+            ["its", "function"],
+            ["side", "noun", "side"],
+            ["and", "function"],
+            ["hid", "verb", "hide"],
+            ["the", "function"],
+            ["sky", "noun", "sky"],
+            ["so", "function"],
+            ["that", "function"],
+            ["the", "function"],
+            ["dancers", "noun", "dancer"],
+            ["could", "function"],
+            ["not", "function"],
+            ["show", "verb", "show"],
+            ["a", "function"],
+            ["direction", "noun", "direction"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10],
+              "kind": "fixed-phrase",
+              "base": "on its side"
+            },
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "so that"
+            },
+            {
+              "words": [19, 20, 21],
+              "kind": "grammar",
+              "base": "could not + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Their", "function"],
+            ["followers", "noun", "follower"],
+            ["then", "adverb", "then"],
+            ["searched", "verb", "search"],
+            ["on", "function"],
+            ["all", "function"],
+            ["sides", "noun", "side"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "fixed-phrase",
+              "base": "on all sides"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["the", "function"],
+            ["hive", "noun", "hive"],
+            ["was", "function"],
+            ["put", "verb", "put"],
+            ["back", "adverb", "back"],
+            ["in", "function"],
+            ["its", "function"],
+            ["normal", "adjective", "normal"],
+            ["position", "noun", "position"],
+            ["they", "function"],
+            ["were", "function"],
+            ["soon", "adverb", "soon"],
+            ["flying", "verb", "fly"],
+            ["only", "adverb", "only"],
+            ["towards", "function"],
+            ["the", "function"],
+            ["food", "noun", "food"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "put back"
+            },
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "was/were + past participle"
+            },
+            {
+              "words": [11, 13],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Most", "function"],
+            ["scientists", "noun", "scientist"],
+            ["now", "adverb", "now"],
+            ["accept", "verb", "accept"],
+            ["that", "function"],
+            ["both", "function"],
+            ["explanations", "noun", "explanation"],
+            ["are", "function"],
+            ["partly", "adverb", "partly"],
+            ["right", "adjective", "right"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["dance", "noun", "dance"],
+            ["brings", "verb", "bring"],
+            ["the", "function"],
+            ["bees", "noun", "bee"],
+            ["to", "function"],
+            ["the", "function"],
+            ["right", "adjective", "right"],
+            ["area", "noun", "area"],
+            ["and", "function"],
+            ["the", "function"],
+            ["smell", "noun", "smell"],
+            ["of", "function"],
+            ["the", "function"],
+            ["flowers", "noun", "flower"],
+            ["then", "adverb", "then"],
+            ["guides", "verb", "guide"],
+            ["them", "function"],
+            ["to", "function"],
+            ["the", "function"],
+            ["exact", "adjective", "exact"],
+            ["place", "noun", "place"]
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1973", "number"],
+            ["von", "name"],
+            ["Frisch", "name"],
+            ["was", "function"],
+            ["awarded", "verb", "award"],
+            ["a", "function"],
+            ["Nobel", "name"],
+            ["Prize", "noun", "prize"],
+            ["which", "function"],
+            ["he", "function"],
+            ["shared", "verb", "share"],
+            ["with", "function"],
+            ["two", "number"],
+            ["other", "function"],
+            ["scientists", "noun", "scientist"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "grammar",
+              "base": "was/were + past participle"
+            },
+            {
+              "words": [5, 8],
+              "kind": "collocation",
+              "base": "award a prize"
+            },
+            {
+              "words": [11, 12],
+              "kind": "phrasal-verb",
+              "base": "share something with somebody"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["His", "function"],
+            ["work", "noun", "work"],
+            ["had", "function"],
+            ["shown", "verb", "show"],
+            ["that", "function"],
+            ["even", "adverb", "even"],
+            ["a", "function"],
+            ["tiny", "adjective", "tiny"],
+            ["insect", "noun", "insect"],
+            ["can", "function"],
+            ["describe", "verb", "describe"],
+            ["a", "function"],
+            ["place", "noun", "place"],
+            ["out", "function"],
+            ["of", "function"],
+            ["sight", "noun", "sight"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "fixed-phrase",
+              "base": "out of sight"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [12, 15, 16],
+      "sentences": [
+        {
+          "text": "She knew the answer but decided to keep it to herself.",
+          "spans": [
+            [35, 39],
+            [43, 53]
+          ]
+        },
+        {
+          "text": "If you hear any bad news, please don't keep it to yourself.",
+          "spans": [
+            [39, 43],
+            [47, 58]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "A honeybee landed on the flower and began to collect food.",
+          "spans": [[2, 10]]
+        },
+        {
+          "text": "Farmers need honeybees because they help fruit trees to produce fruit.",
+          "spans": [[13, 22]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The village has a good supply of clean water from the mountain.",
+          "spans": [[23, 29]]
+        },
+        {
+          "text": "We took a large supply of food for the long trip.",
+          "spans": [[16, 22]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The discovery of an old ship surprised the divers.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "The young doctor made an important discovery about sleep.",
+          "spans": [[35, 44]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "Soon after we arrived, it started to rain.",
+          "spans": [[0, 10]]
+        },
+        {
+          "text": "She found a new job soon after she finished university.",
+          "spans": [[20, 30]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The bees flew back to their hive before the rain started.",
+          "spans": [[28, 32]]
+        },
+        {
+          "text": "My uncle opened the hive carefully and took out some honey.",
+          "spans": [[20, 24]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [5, 8, 9],
+      "sentences": [
+        {
+          "text": "I will pass your message on to the manager tomorrow morning.",
+          "spans": [
+            [7, 11],
+            [25, 30]
+          ]
+        },
+        {
+          "text": "She passed the good news on to her parents.",
+          "spans": [
+            [4, 10],
+            [25, 30]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "I spent an hour looking for my keys this morning.",
+          "spans": [[16, 27]]
+        },
+        {
+          "text": "They are looking for a cheaper flat near the station.",
+          "spans": [[9, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "My parents have lived in this house for three decades.",
+          "spans": [[46, 53]]
+        },
+        {
+          "text": "The town has changed a lot in the last decade.",
+          "spans": [[39, 45]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "A large colony of ants lives under this old tree.",
+          "spans": [[8, 14]]
+        },
+        {
+          "text": "Thousands of birds live together in a colony on the island.",
+          "spans": [[38, 44]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The cat is white with small black spots on its back.",
+          "spans": [[34, 39]]
+        },
+        {
+          "text": "She drew a green spot on each box to mark it.",
+          "spans": [[17, 21]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "I didn't recognise my old teacher because he had a beard.",
+          "spans": [[9, 18]]
+        },
+        {
+          "text": "Dogs can easily recognise their owners by their smell.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The lights went on and off at regular times during the night.",
+          "spans": [[30, 37]]
+        },
+        {
+          "text": "Her heart was beating in a slow and regular way.",
+          "spans": [[36, 43]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The doctor noticed a clear pattern in the way he slept.",
+          "spans": [[27, 34]]
+        },
+        {
+          "text": "The birds always fly in the same pattern in autumn.",
+          "spans": [[33, 40]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The bees had filled every part of the comb with honey.",
+          "spans": [[38, 42]]
+        },
+        {
+          "text": "He cut a piece of the comb and the honey ran out.",
+          "spans": [[22, 26]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "These candles are made of wax that comes from bees.",
+          "spans": [[26, 29]]
+        },
+        {
+          "text": "The wax became soft when we put it near the fire.",
+          "spans": [[4, 7]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "The bridge is a simple wooden structure over the river.",
+          "spans": [[30, 39]]
+        },
+        {
+          "text": "The old stone structure on the hill was once a castle.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "We store the apples in a cool, dark room all winter.",
+          "spans": [[3, 8]]
+        },
+        {
+          "text": "All the old papers are stored in boxes under the stairs.",
+          "spans": [[23, 29]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The police followed the black car closely through the city.",
+          "spans": [[34, 41]]
+        },
+        {
+          "text": "The children stayed near the teacher and followed her closely.",
+          "spans": [[54, 61]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "The price of the ticket depends on the time of day.",
+          "spans": [[24, 34]]
+        },
+        {
+          "text": "Our plan for tomorrow depends on the weather.",
+          "spans": [[22, 32]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The distance between the two villages is about ten kilometres.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "She walks a long distance to school every morning.",
+          "spans": [[17, 25]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Our hotel was close to the beach, so we walked there.",
+          "spans": [[14, 22]]
+        },
+        {
+          "text": "Don't sit too close to the fire, or you will get hot.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "We searched everywhere, but we couldn't find the ring.",
+          "spans": [[3, 11]]
+        },
+        {
+          "text": "The dogs are searching in the forest for the lost child.",
+          "spans": [[13, 22]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The beach was further away than we thought, so we took a taxi.",
+          "spans": [[14, 26]]
+        },
+        {
+          "text": "This school is near, but the other one is further away.",
+          "spans": [[42, 54]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The bee came home and began a waggle dance for the others.",
+          "spans": [[30, 42]]
+        },
+        {
+          "text": "In the film we saw a bee's waggle dance very slowly.",
+          "spans": [[27, 39]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [17, 18],
+      "sentences": [
+        {
+          "text": "The skater drew a perfect figure eight on the ice.",
+          "spans": [[26, 38]]
+        },
+        {
+          "text": "The road around the two lakes looks like a figure eight.",
+          "spans": [[43, 55]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The children performed a short dance for their parents.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "The band will perform two new songs tonight.",
+          "spans": [[14, 21]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [8, 9, 10, 11],
+      "sentences": [
+        {
+          "text": "The children stood in a straight line and waited for their lunch.",
+          "spans": [[19, 37]]
+        },
+        {
+          "text": "He was so tired that he couldn't walk in a straight line.",
+          "spans": [[38, 56]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [15, 16, 17, 18],
+      "sentences": [
+        {
+          "text": "The small boat moved from side to side in the strong wind.",
+          "spans": [[21, 38]]
+        },
+        {
+          "text": "The dog was so happy that its tail went from side to side.",
+          "spans": [[40, 57]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "Shake the bottle well before you open it.",
+          "spans": [[0, 5]]
+        },
+        {
+          "text": "He shook the tree and three apples fell down.",
+          "spans": [[3, 8]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [5, 6, 7],
+      "sentences": [
+        {
+          "text": "The police need one more piece of information about the car.",
+          "spans": [[25, 45]]
+        },
+        {
+          "text": "This page gives three useful pieces of information about the museum.",
+          "spans": [[29, 50]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "This small box contains all my old photos.",
+          "spans": [[15, 23]]
+        },
+        {
+          "text": "Does this cake contain milk or eggs?",
+          "spans": [[15, 22]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The film lasts more than three hours, so bring some food.",
+          "spans": [[9, 14]]
+        },
+        {
+          "text": "The meeting lasted all morning, and we missed our lunch.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "Some animals sleep all winter; bears, for instance, hardly wake up.",
+          "spans": [[38, 50]]
+        },
+        {
+          "text": "You can help at home; for instance, you can wash the dishes.",
+          "spans": [[22, 34]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The journey takes roughly two hours, but it depends on the traffic.",
+          "spans": [[18, 25]]
+        },
+        {
+          "text": "There were roughly fifty people in the room.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The two walls do not meet at the right angle.",
+          "spans": [[39, 44]]
+        },
+        {
+          "text": "Change the angle of the lamp so that it lights the book.",
+          "spans": [[11, 16]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "A big old clock hangs on the kitchen wall.",
+          "spans": [[16, 21]]
+        },
+        {
+          "text": "Her coat was hanging behind the door.",
+          "spans": [[13, 20]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "The road is very narrow. For this reason, buses cannot use it.",
+          "spans": [[25, 40]]
+        },
+        {
+          "text": "He is afraid of flying, and for this reason he takes the train.",
+          "spans": [[28, 43]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [15, 16, 18],
+      "sentences": [
+        {
+          "text": "She wore the same dress as her sister.",
+          "spans": [
+            [9, 17],
+            [24, 26]
+          ]
+        },
+        {
+          "text": "My phone is the same colour as yours.",
+          "spans": [
+            [12, 20],
+            [28, 30]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The village lies between two high mountains.",
+          "spans": [[12, 16]]
+        },
+        {
+          "text": "The island lies in the middle of a large lake.",
+          "spans": [[11, 15]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [5, 6, 7, 8],
+      "sentences": [
+        {
+          "text": "The bank is to the left of the post office.",
+          "spans": [[12, 26]]
+        },
+        {
+          "text": "In the photo, I am standing to the left of my brother.",
+          "spans": [[28, 42]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Turn the wheel ninety degrees and then stop.",
+          "spans": [[22, 29]]
+        },
+        {
+          "text": "A full circle has 360 degrees.",
+          "spans": [[22, 29]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The biologist studied fish in the lake for many years.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "Two biologists are counting the birds on the island.",
+          "spans": [[4, 14]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Some teachers argue that children get too much homework.",
+          "spans": [[14, 19]]
+        },
+        {
+          "text": "He argued that the new road was not necessary.",
+          "spans": [[3, 9]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "You can't learn to swim from books alone.",
+          "spans": [[35, 40]]
+        },
+        {
+          "text": "Money alone will not make you happy.",
+          "spans": [[6, 11]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "The lorry was lying on its side after the accident.",
+          "spans": [[20, 31]]
+        },
+        {
+          "text": "Put the bottle on its side so that it fits in the fridge.",
+          "spans": [[15, 26]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "Speak slowly so that everyone can understand you.",
+          "spans": [[13, 20]]
+        },
+        {
+          "text": "I wrote down her number so that I wouldn't forget it.",
+          "spans": [[24, 31]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "In the experiment, half of the plants got no light.",
+          "spans": [[7, 17]]
+        },
+        {
+          "text": "Our science teacher did an experiment with ice and salt.",
+          "spans": [[27, 37]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The leader spoke, and his followers listened quietly.",
+          "spans": [[26, 35]]
+        },
+        {
+          "text": "The old singer still has many loyal followers.",
+          "spans": [[36, 45]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "The small house has tall trees on all sides.",
+          "spans": [[31, 43]]
+        },
+        {
+          "text": "The island has sea on all sides.",
+          "spans": [[19, 31]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Please put the milk back in the fridge.",
+          "spans": [
+            [7, 10],
+            [20, 24]
+          ]
+        },
+        {
+          "text": "She read the letter and put it back in the drawer.",
+          "spans": [
+            [24, 27],
+            [31, 35]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The chair was not in its usual position by the window.",
+          "spans": [[31, 39]]
+        },
+        {
+          "text": "He moved the lamp to a better position.",
+          "spans": [[30, 38]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "In the end she accepted that her brother was right.",
+          "spans": [[15, 23]]
+        },
+        {
+          "text": "He can't accept that he made a mistake.",
+          "spans": [[9, 15]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "There are two possible explanations for the strange noise.",
+          "spans": [[23, 35]]
+        },
+        {
+          "text": "He gave no explanation for being late.",
+          "spans": [[11, 22]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "The accident was partly my fault, but the other driver was also wrong.",
+          "spans": [[17, 23]]
+        },
+        {
+          "text": "The window was only partly open, so the cat couldn't get out.",
+          "spans": [[20, 26]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The lights on the road guide drivers through the fog.",
+          "spans": [[23, 28]]
+        },
+        {
+          "text": "An old man guided us through the narrow streets.",
+          "spans": [[11, 17]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "I know the street, but I don't remember the exact address.",
+          "spans": [[44, 49]]
+        },
+        {
+          "text": "Can you tell me the exact time of the accident?",
+          "spans": [[20, 25]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [5, 8],
+      "sentences": [
+        {
+          "text": "The school awards a prize to the best student every year.",
+          "spans": [
+            [11, 17],
+            [20, 25]
+          ]
+        },
+        {
+          "text": "She was awarded a prize for her first book.",
+          "spans": [
+            [8, 15],
+            [18, 23]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The city awarded him a medal for his brave act.",
+          "spans": [[9, 16]]
+        },
+        {
+          "text": "The university awards money to its best young scientists.",
+          "spans": [[15, 21]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "I shared my sandwich with a friend at lunch.",
+          "spans": [
+            [2, 8],
+            [21, 25]
+          ]
+        },
+        {
+          "text": "She shares a small flat with two other students.",
+          "spans": [
+            [4, 10],
+            [24, 28]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The baby put her tiny hand in mine.",
+          "spans": [[17, 21]]
+        },
+        {
+          "text": "They live in a tiny flat with only one room.",
+          "spans": [[15, 19]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "An insect flew into my room and landed on the lamp.",
+          "spans": [[3, 9]]
+        },
+        {
+          "text": "Many insects die when the weather gets cold.",
+          "spans": [[5, 12]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "Can you describe the man who took your bag?",
+          "spans": [[8, 16]]
+        },
+        {
+          "text": "She described her new house in a long letter.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [13, 14, 15],
+      "sentences": [
+        {
+          "text": "We waved until the train was out of sight.",
+          "spans": [[29, 41]]
+        },
+        {
+          "text": "Keep your money out of sight when you travel.",
+          "spans": [[16, 28]]
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,7 @@ import trWhenTheGroundMoves from './tr/when-the-ground-moves.json';
 import trTheMedicinesThatStopWorking from './tr/the-medicines-that-stop-working.json';
 import trWhyCitiesAreHotter from './tr/why-cities-are-hotter.json';
 import trWhyWeSleep from './tr/why-we-sleep.json';
+import trTheDanceOfTheBees from './tr/the-dance-of-the-bees.json';
 
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
@@ -72,5 +73,6 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheMedicinesThatStopWorking,
     trWhyCitiesAreHotter,
     trWhyWeSleep,
+    trTheDanceOfTheBees,
   ],
 };
