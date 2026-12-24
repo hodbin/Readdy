@@ -1,0 +1,1591 @@
+{
+  "id": "when-a-language-falls-silent",
+  "language": "tr",
+  "title": {
+    "text": "Bir Dil Sustuğunda",
+    "words": [
+      ["-diğinde, -ince"],
+      ["bir"],
+      ["dil", "dil"],
+      ["(fall silent: susmak)", "olmak, (bir duruma) girmek"],
+      ["sessiz", "sessiz"]
+    ],
+    "units": ["susmak, sessizliğe gömülmek"]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Dünyada yaklaşık 7.000 dil konuşuluyor; ancak kesin sayıyı kimse bilmiyor, çünkü bir dilin nerede bitip diğerinin nerede başladığı her zaman belli değil.",
+        "words": [
+          ["yaklaşık"],
+          ["(7,000: yedi bin)"],
+          ["(7,000: yedi bin)"],
+          ["diller", "dil"],
+          ["(are spoken: konuşuluyor)"],
+          ["konuşulan", "konuşmak"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"],
+          ["-se de, ancak"],
+          ["hiç kimse"],
+          ["biliyor", "bilmek"],
+          ["(belirli tanımlık)"],
+          ["kesin, tam", "kesin, tam"],
+          ["sayı", "sayı"],
+          ["çünkü"],
+          ["(biçimsel özne)"],
+          ["-dir", "olmak"],
+          ["değil"],
+          ["her zaman", "her zaman"],
+          ["belli, açık", "açık, belli"],
+          ["nerede"],
+          ["bir"],
+          ["dil", "dil"],
+          ["bitiyor", "bitmek"],
+          ["ve"],
+          ["bir diğeri"],
+          ["başlıyor", "başlamak"]
+        ],
+        "units": ["konuşuluyor (edilgen)"]
+      },
+      {
+        "text": "Dünya nüfusunun yarısı bunlardan yalnızca yirmisinden birini konuşurken dillerin çoğunun her birinin 10.000'den az konuşanı var.",
+        "words": [
+          ["yarısı", "yarı"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["dünyanın", "dünya"],
+          ["nüfus", "nüfus"],
+          ["konuşuyor", "konuşmak"],
+          ["biri"],
+          ["-den"],
+          ["yalnızca", "yalnızca, sadece"],
+          ["yirmi"],
+          ["-den"],
+          ["bunlar (diller)"],
+          ["oysa, -iken"],
+          ["çoğu"],
+          ["diller", "dil"],
+          ["var, sahip", "sahip olmak"],
+          ["daha az"],
+          ["-den"],
+          ["(10,000: on bin)"],
+          ["(10,000: on bin)"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["her birinin"]
+        ],
+        "units": ["-den az"]
+      },
+      {
+        "text": "Dili inceleyen bilim insanları olan dilbilimcilere göre bütün dillerin neredeyse yarısı şu anda yok olma tehlikesi altında.",
+        "words": [
+          ["(according to: -e göre)"],
+          ["(according to: -e göre)"],
+          ["dilbilimciler", "dilbilimci"],
+          ["(belirli tanımlık)"],
+          ["bilim insanları", "bilim insanı"],
+          ["(ki onlar) -en"],
+          ["inceleyen", "incelemek"],
+          ["dil", "dil"],
+          ["neredeyse", "neredeyse"],
+          ["yarısı", "yarı"],
+          ["-in"],
+          ["bütün"],
+          ["diller", "dil"],
+          ["-dir", "olmak"],
+          ["şu anda", "şimdi"],
+          ["(in danger of: tehlikesi altında)"],
+          ["tehlike", "tehlike"],
+          ["(in danger of: tehlikesi altında)"],
+          ["yok olma", "yok olmak"]
+        ],
+        "units": ["-e göre", "-me tehlikesi altında"]
+      },
+      {
+        "text": "Bu, memelilere ya da kuşlara kıyasla daha yüksek bir oran; 6.500'den fazla dili kapsayan bir araştırma da önlem alınmazsa yüzyılın sonuna kadar 1.500'den fazla dilin yitirilebileceği uyarısında bulundu.",
+        "words": [
+          ["bu"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["daha yüksek", "yüksek"],
+          ["oran", "oran"],
+          ["-den, -e kıyasla"],
+          ["için"],
+          ["memeliler", "memeli"],
+          ["ya da"],
+          ["kuşlar", "kuş"],
+          ["ve"],
+          ["bir"],
+          ["araştırma", "araştırma"],
+          ["(konusu) -in"],
+          ["daha fazla"],
+          ["-den"],
+          ["(6,500: altı bin beş yüz)"],
+          ["(6,500: altı bin beş yüz)"],
+          ["dil", "dil"],
+          ["(has warned: uyardı)"],
+          ["uyarmış", "uyarmak"],
+          ["(ki) -diği"],
+          ["-den fazla"],
+          ["(1,500: bin beş yüz)"],
+          ["(1,500: bin beş yüz)"],
+          ["-ebilir"],
+          ["(could be lost: yitirilebilir)"],
+          ["yitirilmiş", "yitirmek"],
+          ["-e kadar"],
+          ["(belirli tanımlık)"],
+          ["son", "son"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["yüzyıl", "yüzyıl"],
+          ["-mezse, -medikçe"],
+          ["önlem", "eylem, önlem"],
+          ["(is taken: alınır)"],
+          ["alınmış", "almak"]
+        ],
+        "units": [
+          "-den fazla",
+          "uyardı (sonucu bugün de geçerli olan)",
+          "yitirilebilir (olasılık, edilgen)",
+          "-in sonuna kadar",
+          "harekete geçmek, önlem almak",
+          "alınırsa (edilgen)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bir dilin güvende olup olmadığını tek başına konuşan sayısı göstermez.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sayı", "sayı"],
+          ["-in"],
+          ["onun"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["(olumsuz için yardımcı fiil)"],
+          ["-mez"],
+          ["(by itself: tek başına)"],
+          ["(by itself: tek başına)"],
+          ["göstermek", "göstermek"],
+          ["-ip -mediği"],
+          ["bir"],
+          ["dil", "dil"],
+          ["-dir", "olmak"],
+          ["güvende", "güvende"]
+        ],
+        "units": ["tek başına, kendi başına"]
+      },
+      {
+        "text": "Yalnızca birkaç yüz konuşanı olan bir dil, topluluktaki her çocuk onu konuşarak büyüyorsa gayet sağlıklı olabilir.",
+        "words": [
+          ["bir"],
+          ["dil", "dil"],
+          ["-li, sahip olan"],
+          ["yalnızca", "yalnızca"],
+          ["(a few: birkaç)"],
+          ["(a few: birkaç)"],
+          ["yüz"],
+          ["konuşan", "bir dili konuşan kişi"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["gayet, tamamen", "tamamen, gayet"],
+          ["sağlıklı", "sağlıklı"],
+          ["eğer"],
+          ["her"],
+          ["çocuk", "çocuk"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["topluluk", "topluluk"],
+          ["(grow up: büyümek)", "büyümek"],
+          ["(grow up: büyümek)"],
+          ["konuşarak", "konuşmak"],
+          ["onu"]
+        ],
+        "units": ["birkaç", "olabilir (olasılık)", "büyümek, yetişmek"]
+      },
+      {
+        "text": "Buna karşılık, on binlerce konuşanı olan bir dil, çocukları artık onu öğrenmiyorsa ciddi risk altında olabilir.",
+        "words": [
+          ["(in contrast: buna karşılık)"],
+          ["(in contrast: buna karşılık)", "karşıtlık"],
+          ["bir"],
+          ["dil", "dil"],
+          ["-li, sahip olan"],
+          ["on (binlerce)", "on"],
+          ["(tens of thousands of: on binlerce)"],
+          ["binlerce", "bin"],
+          ["(tens of thousands of: on binlerce)"],
+          ["konuşan", "bir dili konuşan kişi"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["(at risk: risk altında)"],
+          ["ciddi", "ciddi"],
+          ["risk", "risk"],
+          ["eğer"],
+          ["onun"],
+          ["çocukları", "çocuk"],
+          ["(are learning: öğreniyor)"],
+          ["(no longer: artık değil)"],
+          ["(no longer: artık değil)", "uzun süre"],
+          ["öğreniyor", "öğrenmek"],
+          ["onu"]
+        ],
+        "units": [
+          "buna karşılık",
+          "on binlerce",
+          "olabilir (olasılık)",
+          "risk altında",
+          "artık … değil",
+          "öğreniyor (şu sıralar süren eylem)"
+        ]
+      },
+      {
+        "text": "Bu nedenle Birleşmiş Milletler'in kültür kuruluşu UNESCO, tehlikeyi büyük ölçüde konuşanların yaşına göre ölçer.",
+        "words": [
+          ["(for this reason: bu nedenle)"],
+          ["bu"],
+          ["neden", "neden"],
+          ["UNESCO (BM kültür kuruluşu)"],
+          ["(belirli tanımlık)"],
+          ["kültürel", "kültürel"],
+          ["kuruluş", "kuruluş, örgüt"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["(United Nations: Birleşmiş Milletler)"],
+          ["(United Nations: Birleşmiş Milletler)"],
+          ["ölçer", "ölçmek"],
+          ["(belirli tanımlık)"],
+          ["tehlike", "tehlike"],
+          ["büyük ölçüde", "büyük ölçüde"],
+          ["-e göre"],
+          ["(belirli tanımlık)"],
+          ["yaş", "yaş"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["konuşanlar", "bir dili konuşan kişi"]
+        ],
+        "units": ["bu nedenle"]
+      },
+      {
+        "text": "Bir dil, çocuklar onu artık evde öğrenmediğinde \"kesin olarak tehlikede\", onu konuşan en genç kişiler çoktan büyükanne ya da büyükbaba olduğunda ise \"kritik düzeyde tehlikede\" diye tanımlanır.",
+        "words": [
+          ["bir"],
+          ["dil", "dil"],
+          ["(is described: tanımlanır)"],
+          ["tanımlanan", "tanımlamak"],
+          ["olarak, diye"],
+          ["kesin olarak", "kesinlikle"],
+          ["tehlikede", "tehlike altında"],
+          ["-diğinde"],
+          ["çocuklar", "çocuk"],
+          ["(no longer: artık değil)"],
+          ["(no longer: artık değil)", "uzun süre"],
+          ["öğreniyor", "öğrenmek"],
+          ["onu"],
+          ["-de"],
+          ["ev", "ev"],
+          ["ve"],
+          ["olarak, diye"],
+          ["kritik düzeyde", "kritik derecede"],
+          ["tehlikede", "tehlike altında"],
+          ["-diğinde"],
+          ["(belirli tanımlık)"],
+          ["en genç", "genç"],
+          ["insanlar", "kişi, insan"],
+          ["(ki onlar) -en"],
+          ["konuşan", "konuşmak"],
+          ["onu"],
+          ["-dir", "olmak"],
+          ["çoktan", "çoktan, zaten"],
+          ["büyükanne ve büyükbabalar", "büyükanne veya büyükbaba"]
+        ],
+        "units": ["tanımlanır (edilgen)", "… olarak tanımlamak", "artık … değil"]
+      }
+    ],
+    [
+      {
+        "text": "Bir dil, konuşanları savaş, hastalık ya da felaket yüzünden öldüğünde aniden yok olabilir; ama en yaygın neden bu değildir.",
+        "words": [
+          ["bir"],
+          ["dil", "dil"],
+          ["-ebilir"],
+          ["ölmek, yok olmak", "ölmek"],
+          ["aniden", "aniden"],
+          ["-diğinde"],
+          ["onun"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["(are killed: öldürülür)"],
+          ["öldürülen", "öldürmek"],
+          ["tarafından, yüzünden"],
+          ["savaş", "savaş"],
+          ["hastalık", "hastalık"],
+          ["ya da"],
+          ["felaket", "felaket"],
+          ["ama"],
+          ["bu"],
+          ["-dir", "olmak"],
+          ["değil"],
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["yaygın", "yaygın"],
+          ["neden", "neden, sebep"]
+        ],
+        "units": ["ölebilir (olasılık)", "öldürülür (edilgen)"]
+      },
+      {
+        "text": "Çok daha sık görülen durumda insanlar hayatta kalır ama dil kalmaz, çünkü anne babalar onu aktarmayı yavaş yavaş bırakır.",
+        "words": [
+          ["çok (daha)", "çok, epey"],
+          ["daha"],
+          ["sık", "sık sık"],
+          ["(belirli tanımlık)"],
+          ["insanlar", "kişi, insan"],
+          ["hayatta kalır", "hayatta kalmak"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["dil", "dil"],
+          ["(survive yerine geçer)"],
+          ["-mez"],
+          ["çünkü"],
+          ["anne babalar", "anne ya da baba"],
+          ["yavaş yavaş", "yavaş yavaş"],
+          ["bırakır", "bırakmak, durmak"],
+          ["(pass on: aktarmak)", "geçirmek, vermek"],
+          ["onu"],
+          ["(pass on: aktarmak)"]
+        ],
+        "units": ["(sonrakilere) aktarmak", "çok daha"]
+      },
+      {
+        "text": "Bu durum genellikle, okulda ve işte başka bir dile gerek duyulduğunda, kendi dilleri ise yoksullukla ilişkilendirilmeye başladığında yaşanır.",
+        "words": [
+          ["bu"],
+          ["eğilimindedir, genellikle -ir", "eğiliminde olmak"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak, meydana gelmek"],
+          ["-diğinde"],
+          ["başka bir"],
+          ["dil", "dil"],
+          ["(is needed: gerek duyulur)"],
+          ["gerekli olan", "ihtiyaç duymak"],
+          ["-de"],
+          ["okul", "okul"],
+          ["ve"],
+          ["-de"],
+          ["iş yeri", "iş"],
+          ["-iken"],
+          ["onların"],
+          ["kendi (dilleri)"],
+          ["(come to be: haline gelmek)", "gelmek"],
+          ["(come to be: haline gelmek)"],
+          ["(be associated with: ilişkilendirilmek)"],
+          ["ilişkilendirilen", "ilişkilendirmek"],
+          ["ile"],
+          ["yoksulluk", "yoksulluk"]
+        ],
+        "units": [
+          "genellikle -mek, -me eğiliminde olmak",
+          "gerek duyulur (edilgen)",
+          "ilişkilendirilir hale gelir (zamanla gelişen durum)",
+          "… ile ilişkilendirmek"
+        ]
+      },
+      {
+        "text": "Bu yüzden çocuklarının hayatta başarılı olmasını isteyen anne babalar, onları daha güçlü olan dilde yetiştirmeye karar verebilir.",
+        "words": [
+          ["anne babalar", "anne ya da baba"],
+          ["(ki onlar) -en"],
+          ["isteyen", "istemek"],
+          ["onların, kendi"],
+          ["çocuklar", "çocuk"],
+          ["(mastar eki: -mek)"],
+          ["(get on: başarılı olmak)", "olmak, gelmek"],
+          ["(get on: başarılı olmak)"],
+          ["-de"],
+          ["hayat", "hayat"],
+          ["-ebilir"],
+          ["bu yüzden", "bu yüzden"],
+          ["karar vermek", "karar vermek"],
+          ["(mastar eki: -mek)"],
+          ["(bring up: yetiştirmek)", "getirmek"],
+          ["onları"],
+          ["(bring up: yetiştirmek)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["daha"],
+          ["güçlü", "güçlü"],
+          ["dil", "dil"]
+        ],
+        "units": [
+          "başarılı olmak, ilerlemek",
+          "karar verebilir (olasılık)",
+          "(çocuk) yetiştirmek, büyütmek"
+        ]
+      },
+      {
+        "text": "Değişim hızlı olabilir: Papua Yeni Gine'de 6.190 öğrenciyle yapılan bir ankette, öğrencilerin anne babalarının yüzde 91'i yerel bir dili akıcı konuşurken öğrencilerin yalnızca yüzde 58'i konuşabiliyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["değişim", "değişim"],
+          ["-ebilir"],
+          ["olmak", "olmak"],
+          ["hızlı", "hızlı"],
+          ["-de"],
+          ["bir"],
+          ["anket", "anket, araştırma"],
+          ["(kapsadığı kişiler) -in"],
+          ["(6,190: altı bin yüz doksan)"],
+          ["(6,190: altı bin yüz doksan)"],
+          ["öğrenci", "öğrenci"],
+          ["-de"],
+          ["(Papua New Guinea: Papua Yeni Gine)"],
+          ["(Papua New Guinea: Papua Yeni Gine)"],
+          ["(Papua New Guinea: Papua Yeni Gine)"],
+          ["doksan bir"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde (birlik)"],
+          ["-in"],
+          ["onların"],
+          ["anne babalar", "anne ya da baba"],
+          ["-di", "olmak"],
+          ["akıcı konuşan", "(bir dilde) akıcı"],
+          ["-de"],
+          ["bir"],
+          ["yerel", "yerel"],
+          ["dil", "dil"],
+          ["oysa, -iken"],
+          ["yalnızca", "yalnızca"],
+          ["elli sekiz"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde (birlik)"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["öğrenciler", "öğrenci"],
+          ["öyleydi", "olmak"]
+        ],
+        "units": ["olabilir (olasılık)", "(bir dili) akıcı konuşan"]
+      }
+    ],
+    [
+      {
+        "text": "Yukarıda sözü edilen büyük araştırma, dillerin en çok hangi koşullarda tehlikeye girdiğine de baktı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["büyük", "büyük"],
+          ["araştırma", "araştırma"],
+          ["sözü edilen", "sözünü etmek"],
+          ["yukarıda", "yukarıda"],
+          ["ayrıca, de", "ayrıca"],
+          ["(look for: aramak)", "bakmak"],
+          ["(look for: aramak)"],
+          ["(belirli tanımlık)"],
+          ["koşullar", "koşul"],
+          ["altında"],
+          ["(ki) hangi"],
+          ["diller", "dil"],
+          ["-dir", "olmak"],
+          ["en"],
+          ["olası, muhtemel", "olası, muhtemel"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["(in danger: tehlikede)"],
+          ["tehlike", "tehlike"]
+        ],
+        "units": ["aramak", "-mesi muhtemel", "tehlikede"]
+      },
+      {
+        "text": "Başka dillerle temas bunlardan biri değildi; aslında çok komşusu olan diller genellikle daha az tehlikedeydi, belki de böyle yerlerdeki insanlar birkaç dil konuşmaya alışkın olduğu için.",
+        "words": [
+          ["temas", "temas"],
+          ["ile"],
+          ["başka"],
+          ["diller", "dil"],
+          ["-di", "olmak"],
+          ["değil"],
+          ["biri"],
+          ["-den"],
+          ["bunlar (koşullar)"],
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["diller", "dil"],
+          ["-li, sahip olan"],
+          ["çok"],
+          ["komşular", "komşu"],
+          ["genellikle -di", "eğiliminde olmak"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["daha az"],
+          ["tehlikede", "tehlike altında"],
+          ["belki", "belki"],
+          ["çünkü, -diği için"],
+          ["insanlar", "kişi, insan"],
+          ["-deki"],
+          ["böyle"],
+          ["yerler", "yer"],
+          ["-dir", "olmak"],
+          ["(used to: alışkın)", "alışkın"],
+          ["-e"],
+          ["konuşmaya", "konuşmak"],
+          ["birkaç (dil)"]
+        ],
+        "units": ["aslında", "genellikle -mek, -me eğiliminde olmak", "-e alışkın"]
+      },
+      {
+        "text": "Yollar ise kötü bir işaretti, çünkü insanları köylerinden çekip uzaklaştırabilir ve dışarıdan gelenleri getirebilir.",
+        "words": [
+          ["yollar", "yol"],
+          ["ise, ancak", "ancak"],
+          ["-di", "olmak"],
+          ["bir"],
+          ["kötü", "kötü"],
+          ["işaret", "işaret"],
+          ["çünkü"],
+          ["onlar (yollar)"],
+          ["-ebilir"],
+          ["çekmek", "çekmek"],
+          ["insanlar", "kişi, insan"],
+          ["uzağa", "uzağa"],
+          ["-den"],
+          ["onların"],
+          ["köyler", "köy"],
+          ["ve"],
+          ["getirmek", "getirmek"],
+          ["dışarıdan gelenler", "dışarıdan gelen kişi, yabancı"],
+          ["içeriye"]
+        ],
+        "units": ["çekip uzaklaştırmak", "çekebilir (olasılık)"]
+      },
+      {
+        "text": "Okulda geçirilen ortalama yıl sayısının yüksek olması da öyleydi; bunun, özellikle derslerin yerel dilde yapılmadığı yerlerde etkisi olabilir.",
+        "words": [
+          ["de öyle"],
+          ["-di", "olmak"],
+          ["bir"],
+          ["yüksek", "yüksek"],
+          ["ortalama", "ortalama"],
+          ["sayı", "sayı"],
+          ["-in"],
+          ["yıllar", "yıl"],
+          ["geçirilen", "(zaman) geçirmek"],
+          ["-de"],
+          ["okul", "okul"],
+          ["ki bu"],
+          ["-ebilir"],
+          ["sahip olmak", "sahip olmak"],
+          ["bir"],
+          ["etki", "etki"],
+          ["özellikle", "özellikle"],
+          ["-diği yerlerde"],
+          ["dersler", "ders"],
+          ["(are given: verilir)"],
+          ["-mez"],
+          ["verilen", "vermek"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["yerel", "yerel"],
+          ["dil", "dil"]
+        ],
+        "units": [
+          "… da öyleydi (aynısının başka biri veya bir şey için de geçerli olması)",
+          "etkisi olmak",
+          "olabilir (olasılık)",
+          "verilir (edilgen)"
+        ]
+      },
+      {
+        "text": "Geçmişte bazı okullar çok daha ileri gitti.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["geçmiş", "geçmiş"],
+          ["bazı"],
+          ["okullar", "okul"],
+          ["gitti", "gitmek"],
+          ["çok (daha)", "çok"],
+          ["daha ileri", "ileri, uzak"]
+        ],
+        "units": ["geçmişte", "daha ileri gitmek, bununla yetinmemek"]
+      },
+      {
+        "text": "Örneğin yirminci yüzyılın başlarında Yeni Zelanda'da Māori çocukları okulda, hatta oyun bahçesinde bile kendi dillerini konuştukları için dövülebiliyordu.",
+        "words": [
+          ["-de"],
+          ["(New Zealand: Yeni Zelanda)"],
+          ["(New Zealand: Yeni Zelanda)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["başları", "erken, ilk dönem"],
+          ["yirminci", "yirminci"],
+          ["yüzyıl", "yüzyıl"],
+          ["(for instance: örneğin)"],
+          ["(for instance: örneğin)", "örnek"],
+          ["Māori (Yeni Zelanda'nın yerli halkı)"],
+          ["çocuklar", "çocuk"],
+          ["-ebiliyordu"],
+          ["(could be beaten: dövülebiliyordu)"],
+          ["dövülen", "dövmek"],
+          ["-diği için"],
+          ["konuşma", "konuşmak"],
+          ["onların"],
+          ["kendi"],
+          ["dil", "dil"],
+          ["-de"],
+          ["okul", "okul"],
+          ["hatta, bile", "hatta, bile"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["oyun bahçesi", "oyun bahçesi"]
+        ],
+        "units": ["örneğin", "dövülebiliyordu (geçmişte olabilen durum, edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Bir dil yok olduğunda bir dizi sözcükten çok daha fazlası yitirilir.",
+        "words": [
+          ["-diğinde"],
+          ["bir"],
+          ["dil", "dil"],
+          ["yok olur", "yok olmak"],
+          ["çok (daha)", "çok"],
+          ["daha fazlası"],
+          ["(is lost: yitirilir)"],
+          ["yitirilen", "yitirmek"],
+          ["-den"],
+          ["bir"],
+          ["dizi, takım", "takım, dizi"],
+          ["-lik"],
+          ["sözcükler", "sözcük"]
+        ],
+        "units": ["yitirilir (edilgen)"]
+      },
+      {
+        "text": "Hiç yazıya geçirilmemiş şarkılar, öyküler ve şiirler onunla birlikte gidebilir; bunların bir topluluğa verdiği kimlik duygusu da öyle.",
+        "words": [
+          ["şarkılar", "şarkı"],
+          ["öyküler", "öykü"],
+          ["ve"],
+          ["şiirler", "şiir"],
+          ["(ki onlar) -en"],
+          ["(were written down: yazıya geçirildi)"],
+          ["hiç, asla", "hiç, asla"],
+          ["(write down: yazıya geçirmek)", "yazmak"],
+          ["(write down: yazıya geçirmek)"],
+          ["-ebilir"],
+          ["gitmek", "gitmek"],
+          ["ile birlikte"],
+          ["onun (dilin)"],
+          ["ve"],
+          ["de öyle"],
+          ["-ebilir"],
+          ["(belirli tanımlık)"],
+          ["duygu", "duygu, his"],
+          ["-in"],
+          ["kimlik", "kimlik"],
+          ["(ki onu) -diği"],
+          ["onlar (şarkılar, öyküler, şiirler)"],
+          ["verdi", "vermek"],
+          ["-e"],
+          ["bir"],
+          ["topluluk", "topluluk"]
+        ],
+        "units": [
+          "yazıya geçirmek, not etmek",
+          "yazıldı (edilgen)",
+          "gidebilir (olasılık)",
+          "… da öyle olabilir (aynısının başka bir şey için de geçerli olması)",
+          "kimlik duygusu"
+        ]
+      },
+      {
+        "text": "Pratik bilgiler de risk altındadır.",
+        "words": [
+          ["pratik, işe yarar", "pratik, uygulamaya dönük"],
+          ["bilgi", "bilgi"],
+          ["-dir", "olmak"],
+          ["de, ayrıca", "ayrıca"],
+          ["(at risk: risk altında)"],
+          ["risk", "risk"]
+        ],
+        "units": ["risk altında"]
+      },
+      {
+        "text": "Bir araştırma, Kuzey Amerika, Amazon ve Yeni Gine'deki 236 yerli dili konuşanların bildiği şifalı bitki kullanımlarını inceledi.",
+        "words": [
+          ["bir"],
+          ["araştırma", "araştırma"],
+          ["inceledi", "incelemek"],
+          ["(belirli tanımlık)"],
+          ["kullanımlar", "kullanım"],
+          ["-in"],
+          ["şifalı, tıbbi", "tıbbi, şifalı"],
+          ["bitkiler", "bitki"],
+          ["(ki onlar) -en"],
+          ["-di", "olmak"],
+          ["bilinen", "bilinen"],
+          ["tarafından, -ce"],
+          ["(belirli tanımlık)"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["-in"],
+          ["iki yüz otuz altı"],
+          ["yerli", "yerli"],
+          ["diller", "dil"],
+          ["-deki"],
+          ["(North America: Kuzey Amerika)"],
+          ["(North America: Kuzey Amerika)"],
+          ["(belirli tanımlık)"],
+          ["Amazon (Güney Amerika'da bölge)"],
+          ["ve"],
+          ["(New Guinea: Yeni Gine)"],
+          ["(New Guinea: Yeni Gine)"]
+        ],
+        "units": ["şifalı bitki"]
+      },
+      {
+        "text": "Bu kullanımların dörtte üçünden fazlası yalnızca tek bir dilde biliniyordu.",
+        "words": [
+          ["daha fazla"],
+          ["-den"],
+          ["üç"],
+          ["dörtte (üç)", "dörtte bir"],
+          ["-in"],
+          ["bu"],
+          ["kullanımlar", "kullanım"],
+          ["(were known: biliniyordu)"],
+          ["bilinen", "bilmek"],
+          ["-de"],
+          ["bir, tek"],
+          ["dil", "dil"],
+          ["yalnızca", "yalnızca"]
+        ],
+        "units": ["-den fazla", "dörtte üç", "biliniyordu (edilgen)"]
+      },
+      {
+        "text": "Bu bitkilerin çoğunun tehlikede olduğu düşünülmüyor, oysa dillerin birçoğu tehlikede.",
+        "words": [
+          ["çoğu"],
+          ["-in"],
+          ["bu"],
+          ["bitkiler", "bitki"],
+          ["(are thought: düşünülüyor)"],
+          ["değil, -mez"],
+          ["düşünülen, sanılan", "düşünmek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["(in danger: tehlikede)"],
+          ["tehlike", "tehlike"],
+          ["oysa"],
+          ["birçoğu"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["diller", "dil"],
+          ["öyle, -dir", "olmak"]
+        ],
+        "units": ["… olduğu düşünülüyor (genel kanı, edilgen)", "tehlikede"]
+      },
+      {
+        "text": "Sonuç olarak, bir bitki varlığını sürdürürken neyi tedavi edebildiğinin bilgisi yitip gidebilir.",
+        "words": [
+          ["(as a result: sonuç olarak)"],
+          ["(as a result: sonuç olarak)"],
+          ["(as a result: sonuç olarak)", "sonuç"],
+          ["bir"],
+          ["bitki", "bitki"],
+          ["-ebilir"],
+          ["varlığını sürdürmek", "hayatta kalmak"],
+          ["-iken"],
+          ["(belirli tanımlık)"],
+          ["bilgi", "bilgi"],
+          ["-in"],
+          ["neyi"],
+          ["o (bitki)"],
+          ["-ebilir"],
+          ["tedavi etmek", "tedavi etmek"],
+          ["(is lost: yitirilir)"],
+          ["yitirilen", "yitirmek"]
+        ],
+        "units": ["sonuç olarak", "varlığını sürdürebilir (olasılık)", "yitirilir (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Ancak iki örneğin de gösterdiği gibi, bu kayıp her zaman kalıcı değildir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kayıp", "kayıp"],
+          ["-dir", "olmak"],
+          ["değil"],
+          ["her zaman", "her zaman"],
+          ["kalıcı", "kalıcı"],
+          ["ancak", "ancak"],
+          ["gibi"],
+          ["iki"],
+          ["örnekler", "örnek"],
+          ["gösteriyor", "göstermek"]
+        ]
+      },
+      {
+        "text": "1980'lere gelindiğinde Māori halkının beşte birinden azı dilini gerçekten iyi konuşuyordu.",
+        "words": [
+          ["-e gelindiğinde"],
+          ["(belirli tanımlık)"],
+          ["1980'ler"],
+          ["daha az"],
+          ["-den"],
+          ["bir"],
+          ["(one in five: beşte bir)"],
+          ["beş"],
+          ["Māori (Yeni Zelanda'nın yerli halkı)"],
+          ["insanlar", "kişi, insan"],
+          ["konuşuyordu", "konuşmak"],
+          ["onların"],
+          ["dil", "dil"],
+          ["gerçekten", "gerçekten"],
+          ["iyi", "iyi"]
+        ],
+        "units": ["-den az", "beşte bir"]
+      },
+      {
+        "text": "1982'de Māori önderleri ilk \"dil yuvası\"nı kurdu; bu, küçük çocukların günü dili konuşan yaşlılarla geçirdiği ve Māori dilinden başka bir şey duymadığı bir kreşti.",
+        "words": [
+          ["-de"],
+          ["bin dokuz yüz seksen iki"],
+          ["Māori (Yeni Zelanda'nın yerli halkı)"],
+          ["önderler", "önder, lider"],
+          ["(set up: kurmak)", "koymak, kurmak"],
+          ["(set up: kurmak)"],
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk"],
+          ["dil", "dil"],
+          ["yuva", "yuva"],
+          ["bir"],
+          ["kreş", "kreş"],
+          ["(ki orada) -diği"],
+          ["küçük", "küçük"],
+          ["çocuklar", "çocuk"],
+          ["geçiriyor", "(zaman) geçirmek"],
+          ["(belirli tanımlık)"],
+          ["gün", "gün"],
+          ["ile"],
+          ["yaşça büyük", "yaşlı"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["ve"],
+          ["duyuyor", "duymak"],
+          ["hiçbir şey"],
+          ["-den başka"],
+          ["Māori (dili)"]
+        ],
+        "units": ["kurmak", "dil yuvası", "-den başka hiçbir şey, yalnızca"]
+      },
+      {
+        "text": "Üç yıl sonra bunlardan 300'den fazla vardı ve kısa süre içinde Māori dilinde eğitim veren okullar da bunları izledi.",
+        "words": [
+          ["üç"],
+          ["yıl", "yıl"],
+          ["sonra", "geç"],
+          ["(there were: vardı)"],
+          ["(there were: vardı)", "olmak"],
+          ["daha fazla"],
+          ["-den"],
+          ["üç yüz"],
+          ["-den"],
+          ["bunlar (dil yuvaları)"],
+          ["ve"],
+          ["okullar", "okul"],
+          ["(ki onlar) -en"],
+          ["eğitim veren", "öğretmek"],
+          ["-de"],
+          ["Māori (dili)"],
+          ["kısa sürede", "yakında, kısa sürede"],
+          ["izledi, ardından geldi", "izlemek, ardından gelmek"]
+        ],
+        "units": ["-den fazla"]
+      },
+      {
+        "text": "1987'de Māori dili ülkenin resmî dillerinden biri yapıldı.",
+        "words": [
+          ["-de"],
+          ["bin dokuz yüz seksen yedi"],
+          ["Māori (dili)"],
+          ["(was made: yapıldı)"],
+          ["yapılan, haline getirilen", "yapmak"],
+          ["bir"],
+          ["resmî", "resmî"],
+          ["dil", "dil"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ülke", "ülke"]
+        ],
+        "units": ["yapıldı (edilgen)", "resmî dil"]
+      },
+      {
+        "text": "Hâlâ tehlikede sayılıyor, ama 2018'e gelindiğinde yaklaşık 190.000 kişi bu dilde günlük bir sohbeti sürdürebiliyordu.",
+        "words": [
+          ["o (Māori dili)"],
+          ["(is considered: sayılıyor)"],
+          ["hâlâ", "hâlâ"],
+          ["sayılan", "saymak, kabul etmek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["tehlikede", "tehlike altında"],
+          ["ama"],
+          ["-e gelindiğinde"],
+          ["iki bin on sekiz"],
+          ["yaklaşık"],
+          ["(190,000: yüz doksan bin)"],
+          ["(190,000: yüz doksan bin)"],
+          ["kişi", "kişi, insan"],
+          ["-di", "olmak"],
+          ["(able to: -ebilen)", "yapabilen"],
+          ["(mastar eki: -mek)"],
+          ["sürdürmek", "(sohbet) sürdürmek"],
+          ["bir"],
+          ["günlük", "günlük"],
+          ["sohbet", "konuşma, sohbet"],
+          ["-de"],
+          ["onunla (o dilde)"]
+        ],
+        "units": [
+          "… sayılıyor (genel kabul, edilgen)",
+          "-ebiliyordu (yapabilme)",
+          "sohbet etmek, konuşma sürdürmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Diğer örnek daha da dikkat çekici, çünkü söz konusu dilin hiç konuşanı kalmamıştı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["diğer"],
+          ["örnek", "örnek"],
+          ["-dir", "olmak"],
+          ["daha da", "daha da, bile"],
+          ["daha"],
+          ["dikkat çekici", "dikkat çekici, olağanüstü"],
+          ["çünkü"],
+          ["(belirli tanımlık)"],
+          ["dil", "dil"],
+          ["(in question: söz konusu)"],
+          ["(in question: söz konusu)", "soru, konu"],
+          ["vardı", "sahip olmak"],
+          ["hiç"],
+          ["konuşan", "bir dili konuşan kişi"],
+          ["kalan, geriye kalmış", "kalan, artmış"],
+          ["(at all: hiç)"],
+          ["(at all: hiç)"]
+        ],
+        "units": ["söz konusu", "hiç"]
+      },
+      {
+        "text": "Bir zamanlar bugünkü Amerika Birleşik Devletleri'nin kuzeydoğusunda on binlerce kişinin konuştuğu Wampanoag dili on dokuzuncu yüzyılda sustu.",
+        "words": [
+          ["Wampanoag (Kuzey Amerika yerli dili)"],
+          ["bir zamanlar", "bir zamanlar"],
+          ["konuşulan", "konuşmak"],
+          ["tarafından"],
+          ["on (binlerce)", "on"],
+          ["(tens of thousands of: on binlerce)"],
+          ["binlerce", "bin"],
+          ["(tens of thousands of: on binlerce)"],
+          ["insan", "kişi, insan"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kuzeydoğu", "kuzeydoğu"],
+          ["-in"],
+          ["(what is now: bugünkü)"],
+          ["-dir", "olmak"],
+          ["şimdi", "şimdi"],
+          ["(belirli tanımlık)"],
+          ["(United States: Amerika Birleşik Devletleri)"],
+          ["(United States: Amerika Birleşik Devletleri)"],
+          ["(fall silent: susmak)", "olmak, (bir duruma) girmek"],
+          ["sessiz", "sessiz"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["on dokuzuncu", "on dokuzuncu"],
+          ["yüzyıl", "yüzyıl"]
+        ],
+        "units": ["on binlerce", "bugünkü, şimdi … olan yer", "susmak, sessizliğe gömülmek"]
+      },
+      {
+        "text": "Ancak ardında mektuplar, resmî belgeler ve 1663'te basılmış bir Kutsal Kitap çevirisi bırakmıştı.",
+        "words": [
+          ["o (Wampanoag dili)"],
+          ["(had left: bırakmıştı)"],
+          ["ancak", "ancak"],
+          ["bırakmış", "bırakmak"],
+          ["(leave behind: ardında bırakmak)"],
+          ["mektuplar", "mektup"],
+          ["resmî", "resmî"],
+          ["belgeler", "belge"],
+          ["ve"],
+          ["bir"],
+          ["çeviri", "çeviri"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Kutsal Kitap, İncil"],
+          ["basılmış", "basmak"],
+          ["-de"],
+          ["bin altı yüz altmış üç"]
+        ],
+        "units": ["bırakmıştı (daha önce olmuş bitmiş)", "ardında bırakmak"]
+      },
+      {
+        "text": "1993'te, sonradan dilbilimci olarak yetişen Wampanoag kadını Jessie Little Doe Baird, bu metinleri kullanarak dili geri getirmek için bir proje başlattı.",
+        "words": [
+          ["-de"],
+          ["bin dokuz yüz doksan üç"],
+          ["Jessie (kadın adı)"],
+          ["Little (adın parçası)"],
+          ["Doe (adın parçası)"],
+          ["Baird (soyadı)"],
+          ["bir"],
+          ["Wampanoag (Kuzey Amerika yerli halkı)"],
+          ["kadın", "kadın"],
+          ["(ki o) -en"],
+          ["sonradan", "geç"],
+          ["eğitim aldı", "eğitim almak"],
+          ["olarak"],
+          ["bir"],
+          ["dilbilimci", "dilbilimci"],
+          ["başlattı", "başlamak, başlatmak"],
+          ["bir"],
+          ["proje", "proje"],
+          ["(mastar eki: -mek için)"],
+          ["(bring back: geri getirmek)", "getirmek"],
+          ["onu (dili)"],
+          ["(bring back: geri getirmek)"],
+          ["kullanarak", "kullanmak"],
+          ["bu"],
+          ["metinler", "metin"]
+        ],
+        "units": ["… olmak üzere eğitim almak", "geri getirmek, yeniden canlandırmak"]
+      },
+      {
+        "text": "Metinlerin dil bilgisini ya da telaffuzu açıklığa kavuşturmadığı yerlerde, o ve hocası yol göstermesi için akraba dillere başvurdu.",
+        "words": [
+          ["-diği yerlerde"],
+          ["onlar (metinler)"],
+          ["(olumsuz geçmiş için yardımcı fiil)"],
+          ["-medi"],
+          ["(make clear: açıklığa kavuşturmak)", "yapmak"],
+          ["(belirli tanımlık)"],
+          ["dil bilgisi", "dil bilgisi"],
+          ["ya da"],
+          ["(belirli tanımlık)"],
+          ["telaffuz", "telaffuz"],
+          ["açık, anlaşılır", "açık, belli"],
+          ["o (kadın)"],
+          ["ve"],
+          ["onun (kadın)"],
+          ["hoca, öğretmen", "öğretmen"],
+          ["(turn to: başvurmak)", "dönmek"],
+          ["(turn to: başvurmak)"],
+          ["akraba, ilişkili", "akraba, ilişkili"],
+          ["diller", "dil"],
+          ["için"],
+          ["yol gösterme", "rehberlik, yol gösterme"]
+        ],
+        "units": ["açıklığa kavuşturmak, netleştirmek", "-e başvurmak, -den yardım almak"]
+      },
+      {
+        "text": "2014'e gelindiğinde bir avuç çocuk, yüzyılı aşkın bir sürenin ardından dilin ilk ana dili konuşurları olarak büyüyordu.",
+        "words": [
+          ["-e gelindiğinde"],
+          ["iki bin on dört"],
+          ["(a handful of: bir avuç)"],
+          ["bir avuç", "avuç, az sayıda"],
+          ["(a handful of: bir avuç)"],
+          ["çocuk", "çocuk"],
+          ["(were growing up: büyüyordu)"],
+          ["(grow up: büyümek)", "büyümek"],
+          ["(grow up: büyümek)"],
+          ["olarak"],
+          ["onun"],
+          ["ilk", "ilk"],
+          ["ana dili olan", "ana dili olan, yerli"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["-dir (süre)"],
+          ["daha fazla"],
+          ["-den"],
+          ["bir"],
+          ["yüzyıl", "yüzyıl"]
+        ],
+        "units": [
+          "bir avuç, çok az sayıda",
+          "büyüyordu (geçmişte süren eylem)",
+          "büyümek, yetişmek",
+          "ana dili konuşuru",
+          "-den fazla"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Her iki örnek de aynı sonuca işaret ediyor.",
+        "words": [
+          ["her iki"],
+          ["örnekler, durumlar", "durum, örnek"],
+          ["işaret ediyor", "işaret etmek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["sonuç", "sonuç, çıkarım"]
+        ],
+        "units": ["-e işaret etmek, -i göstermek"]
+      },
+      {
+        "text": "Sözlükler, ses kayıtları ve yasalar değerlidir, çünkü geri dönüş olasılığını açık tutarlar; ancak bir dili tek başlarına yaşatamazlar.",
+        "words": [
+          ["sözlükler", "sözlük"],
+          ["(ses) kayıtları", "ses kaydı"],
+          ["ve"],
+          ["yasalar", "yasa"],
+          ["-dir", "olmak"],
+          ["değerli", "değerli"],
+          ["çünkü"],
+          ["onlar (sözlükler, kayıtlar, yasalar)"],
+          ["tutuyor", "tutmak"],
+          ["(belirli tanımlık)"],
+          ["olasılık", "olasılık, imkân"],
+          ["-in"],
+          ["bir"],
+          ["geri dönüş", "dönüş"],
+          ["açık", "açık"],
+          ["ama"],
+          ["onlar (sözlükler, kayıtlar, yasalar)"],
+          ["-emez"],
+          ["tutmak", "tutmak"],
+          ["bir"],
+          ["dil", "dil"],
+          ["canlı", "canlı, hayatta"],
+          ["(on their own: tek başlarına)"],
+          ["(on their own: tek başlarına)"],
+          ["(on their own: tek başlarına)"]
+        ],
+        "units": ["açık tutmak", "yaşatmak, canlı tutmak", "tek başına"]
+      },
+      {
+        "text": "Bir dilin geleceğini belirleyen, çocukların onu duyup duymadığı, kullanıp kullanmadığı ve bir gün kendi çocuklarına aktarıp aktarmadığıdır.",
+        "words": [
+          ["(o şey ki) -en"],
+          ["belirleyen", "belirlemek"],
+          ["onun"],
+          ["gelecek", "gelecek"],
+          ["-dir", "olmak"],
+          ["-ip -mediği"],
+          ["çocuklar", "çocuk"],
+          ["duyuyor", "duymak"],
+          ["onu"],
+          ["kullanıyor", "kullanmak"],
+          ["onu"],
+          ["ve"],
+          ["(one day: bir gün)"],
+          ["gün", "gün"],
+          ["(pass on: aktarmak)", "geçirmek, vermek"],
+          ["onu"],
+          ["(pass on: aktarmak)"],
+          ["-e"],
+          ["onların"],
+          ["kendi"],
+          ["çocuklar", "çocuk"]
+        ],
+        "units": ["bir gün", "(sonrakilere) aktarmak"]
+      },
+      {
+        "text": "İşte bu yüzden birçok topluluk, konuşanı kalmamış bir dile \"ölü\" değil \"uyuyan\" demeyi yeğliyor: yazıya geçirildiği ya da kaydedildiği sürece bir gün uyandırılabilir.",
+        "words": [
+          ["bu"],
+          ["-dir", "olmak"],
+          ["neden, niçin"],
+          ["birçok"],
+          ["topluluklar", "topluluk"],
+          ["yeğliyor", "yeğlemek, tercih etmek"],
+          ["(mastar eki: -mek)"],
+          ["adlandırmak, demek", "adlandırmak"],
+          ["bir"],
+          ["dil", "dil"],
+          ["-siz"],
+          ["konuşanlar", "bir dili konuşan kişi"],
+          ["değil"],
+          ["ölü", "ölü"],
+          ["aksine, ama"],
+          ["uyuyan", "uyuyan"],
+          ["(as long as: -diği sürece)"],
+          ["(as long as: -diği sürece)", "uzun süre"],
+          ["(as long as: -diği sürece)"],
+          ["o (dil)"],
+          ["(has been written down: yazıya geçirilmiş)"],
+          ["(has been written down: yazıya geçirilmiş)"],
+          ["(write down: yazıya geçirmek)", "yazmak"],
+          ["(write down: yazıya geçirmek)"],
+          ["ya da"],
+          ["kaydedilmiş", "kaydetmek"],
+          ["o (dil)"],
+          ["-ebilir"],
+          ["(one day: bir gün)"],
+          ["gün", "gün"],
+          ["(may be woken up: uyandırılabilir)"],
+          ["(wake up: uyandırmak)", "uyandırmak"],
+          ["(wake up: uyandırmak)"]
+        ],
+        "units": [
+          "işte bu yüzden",
+          "-diği sürece",
+          "yazılmış (sonucu bugün de geçerli olan, edilgen)",
+          "yazıya geçirmek, not etmek",
+          "bir gün",
+          "uyandırılabilir (olasılık, edilgen)",
+          "uyandırmak"
+        ]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "Treninin geleceği kesin saati söyleyebilir misin?",
+      "Pahalı olduğunu biliyorum ama tam fiyatını unuttum."
+    ],
+    ["Toplantıda ondan az kişi vardı.", "Dükkân ayda yirmiden az palto satıyor."],
+    ["Kasabamızın nüfusu on yılda iki katına çıktı.", "Ada nüfusunun yarısı otellerde çalışıyor."],
+    ["Tarifeye göre son otobüs on birde kalkıyor.", "Doktoruma göre daha çok yürümeliyim."],
+    [
+      "Eski köprü nehre yıkılma tehlikesi altında.",
+      "O kadar sık hastalanıyor ki işini kaybetme tehlikesi altında."
+    ],
+    [
+      "Dilbilimci köydeki insanların nasıl konuştuğunu kaydetti.",
+      "Bir dilbilimci olarak farklı dillerin dil bilgisini karşılaştırıyor."
+    ],
+    ["Eve varmamız iki değil, neredeyse üç saat sürdü.", "Şişe neredeyse boş, lütfen süt al."],
+    ["Sokağımızdaki küçük dükkânlar yavaş yavaş yok oluyor.", "Güneş çıkar çıkmaz kar yok oldu."],
+    [
+      "Bu raporu haftanın sonuna kadar bitirmem gerekiyor.",
+      "Akşamın sonuna kadar hepimiz iyi arkadaş olmuştuk."
+    ],
+    [
+      "Bu yolda biri yaralanmadan belediye önlem almalı.",
+      "Müşteriler şikâyet eder etmez müdür harekete geçti."
+    ],
+    ["Maaşımın büyük bir oranı kiraya gidiyor.", "Şirketteki kadınların oranı yarıya yükseldi."],
+    [
+      "Balinalar denizde yaşar ama balık değil memelidir.",
+      "Bütün memeliler gibi yarasalar da yavrularını sütle besler."
+    ],
+    [
+      "Tabela sürücüleri yolda buz olduğu konusunda uyarıyordu.",
+      "Kız kardeşim filmin çok hüzünlü olduğu konusunda beni uyardı."
+    ],
+    [
+      "Kapı kendi başına kapanıyor, itmene gerek yok.",
+      "İyi beslenme tek başına seni güçlü yapmaz."
+    ],
+    ["Eski radyo hâlâ gayet iyi çalışıyor.", "Sınavdan önce gergin hissetmek gayet normaldir."],
+    ["Oğulları büyüyünce pilot olmak istiyor.", "Deniz kenarına yakın bir köyde büyüdüm."],
+    [
+      "Köy okulunu yeniden yapmak için bütün topluluk yardım etti.",
+      "Bizimki gibi küçük bir toplulukta herkes herkesi tanır."
+    ],
+    [
+      "Erkek kardeşim kalabalığı sever. Buna karşılık ben sessiz yerleri severim.",
+      "Sahil güneşliydi. Buna karşılık dağlar bulutla kaplıydı."
+    ],
+    ["Konser on binlerce insanı şehre getirdi.", "Şirket bir günde on binlerce sterlin kaybetti."],
+    [
+      "Kask takmazsan hayatını riske atarsın.",
+      "Hiç egzersiz yapmayan insanlar daha büyük kalp hastalığı riski altındadır."
+    ],
+    [
+      "Artık burada çalışmıyor; mayısta ayrıldı.",
+      "Artık her hafta dışarıda yemek yemeye paramız yetmiyor."
+    ],
+    [
+      "Yol buzlu. Bu nedenle okul servisi gecikti.",
+      "Uçmaktan nefret eder. Bu nedenle hep trene biner."
+    ],
+    [
+      "Kaza büyük ölçüde diğer sürücünün hatasıydı.",
+      "Bölge büyük ölçüde tarım arazisi, yalnızca iki küçük kasaba var."
+    ],
+    [
+      "Komşular onu sessiz, cana yakın bir adam olarak tanımladı.",
+      "Otel modern olarak tanımlanıyor ama otuz yaşında."
+    ],
+    [
+      "Kazada iki kişi kritik derecede yaralandı; hayatta kalamayabilirler.",
+      "Uzun yazın ardından su kritik derecede az."
+    ],
+    [
+      "Avcılar, nesli tehlike altında olan bir hayvanı öldürdükleri için cezalandırıldı.",
+      "Park, nesli tehlike altındaki kuşları korumak için kuruldu."
+    ],
+    ["Sigara kalp hastalığına yol açabilir.", "Su kirli olduğu için hastalık hızla yayıldı."],
+    ["Sel, kasabanın gördüğü en kötü felaketti.", "Felaketten sonra binlerce insan evsiz kaldı."],
+    ["Yeni telefon eskisinden çok daha pahalı.", "Sınav beklediğimizden çok daha zordu."],
+    ["Kazadan yalnızca iki yolcu sağ kurtuldu.", "Kimse susuz uzun süre hayatta kalamaz."],
+    [
+      "Ağrı sonraki birkaç gün içinde yavaş yavaş geçti.",
+      "İngilizcem yavaş yavaş, her hafta biraz ilerliyor."
+    ],
+    [
+      "Büyükannem bu tarifi anneme aktardı.",
+      "Becerilerini daha genç çalışanlara aktarmak istiyor."
+    ],
+    [
+      "Burada genellikle öğleden sonraları yağmur yağar.",
+      "İsimleri unutma eğilimim var, lütfen adını yaz."
+    ],
+    [
+      "Çoğu insan bu kokuyu hastanelerle ilişkilendirir.",
+      "Yedi sayısı iyi şansla ilişkilendirilir."
+    ],
+    [
+      "Aile yoksulluk içinde yaşıyordu ve çoğu zaman yiyecekleri yoktu.",
+      "Hükümet iş yaratarak yoksullukla mücadele etme sözü verdi."
+    ],
+    [
+      "Bu şirkette ilerlemek için iyi bilgisayar becerilerin olmalı.",
+      "Hayatta başarılı olmak istediği için çok çalıştı."
+    ],
+    [
+      "Tam zamanlı çalışırken üç çocuk büyüttü.",
+      "Annesi öldükten sonra onu büyükannesiyle büyükbabası büyüttü."
+    ],
+    [
+      "Roma'da on yıl yaşadıktan sonra İtalyancayı akıcı konuşuyor.",
+      "İki dili akıcı konuşan bir rehbere ihtiyacımız var."
+    ],
+    [
+      "Kentin hızlı büyümesi korkunç trafik sorunlarına yol açtı.",
+      "Hemşire kalp atışının fazla hızlı olduğunu fark etti."
+    ],
+    [
+      "Yakın tarihli bir ankette müşterilerin çoğu kartla ödemeyi yeğlediğini söyledi.",
+      "Nasıl yolculuk ettiklerini öğrenmek için öğrenciler arasında bir anket yaptık."
+    ],
+    ["Bir erkek kardeşi olduğundan hiç söz etmedi.", "Toplantıda fiyattan söz eden oldu mu?"],
+    ["Bir otel aradık ama her yer doluydu.", "Polis kırmızı ceketli bir adam arıyor."],
+    [
+      "Bitkiler bu koşullarda, yani ılık hava ve bol suyla hızla büyür.",
+      "Kar yüzünden sürüş koşulları tehlikeliydi."
+    ],
+    ["Şemsiye al; yağmur yağması muhtemel.", "Yorgunken hata yapman daha muhtemeldir."],
+    [
+      "Teknenin motoru bozulmuştu ve adamlar tehlikedeydi.",
+      "Kendini tehlikede hissedersen bu numarayı ara."
+    ],
+    [
+      "Eski okul arkadaşlarıyla artık hiç teması yok.",
+      "Bu iş müşterilerle her gün temas gerektiriyor."
+    ],
+    [
+      "Yirmi yaşlarında görünüyor ama aslında otuz beş yaşında.",
+      "Ondan hoşlanmıyor değilim; aslında iyi arkadaşız."
+    ],
+    ["Erken kalkmaya alışkınım, saat altı bana uyar.", "Böyle soğuk kışlara alışkın değiller."],
+    [
+      "Yeni alışveriş merkezi müşterileri eski çarşıdan çekip uzaklaştırdı.",
+      "Yurt dışındaki daha yüksek maaşlar birçok genç doktoru çekip götürüyor."
+    ],
+    [
+      "Köylüler cana yakındı ama dışarıdan gelenler oraya hiçbir zaman tam ait olamazdı.",
+      "İşi yalnızca yerlilere verirlerdi, dışarıdan gelenlere asla."
+    ],
+    [
+      "Oyuncuların ortalama yaşı yalnızca yirmi iki.",
+      "Ortalama elektrik faturamız ayda kırk sterlin."
+    ],
+    [
+      "Kötü haberin onun işine bir etkisi olmadı.",
+      "Fazla kahvenin uykun üzerinde kötü bir etkisi olabilir."
+    ],
+    [
+      "Bütün meyveleri severim, özellikle elmayı.",
+      "Buradaki yollar tehlikelidir, özellikle geceleri."
+    ],
+    [
+      "Geçmişte insanlar mektup yazardı; şimdi mesaj gönderiyorlar.",
+      "Bu bina geçmişte bir fabrikaydı."
+    ],
+    [
+      "O garsona şikâyet etti; karısı daha ileri gidip müdürü çağırdı.",
+      "İlk rapor planı eleştirdi ama ikincisi daha da ileri gitti."
+    ],
+    [
+      "Bazı hayvanlar, örneğin ayılar, kışı uyuyarak geçirir.",
+      "Uygulamaya dönük bir şey okuyabilirsin, örneğin hemşirelik."
+    ],
+    [
+      "Adamlar onu sopalarla dövmüş ve parasını almıştı.",
+      "Kimsenin bir çocuğu dövmeye hakkı yoktur."
+    ],
+    ["Numarasını bir biletin arkasına not ettim.", "Onu yazmazsan unutursun."],
+    [
+      "Yurt dışına taşınmak onu kendi kimlik duygusu üzerine düşündürdü.",
+      "Yerel futbol takımı kasabaya güçlü bir kimlik duygusu veriyor."
+    ],
+    [
+      "Kurs öğrencilere yalnızca kuram değil, uygulamaya dönük deneyim de kazandırıyor.",
+      "Amcam bana ikinci el araba almakla ilgili işe yarar öğütler verdi."
+    ],
+    [
+      "Tarih bilgisi öğretmeninkinden daha iyi.",
+      "Bu programı kullanmak için özel bir bilgiye gerek yok."
+    ],
+    [
+      "Doktor dizimi inceledi ve bir sorun bulmadı.",
+      "Uzmanlar gerçek olup olmadığını anlamak için tabloyu inceliyor."
+    ],
+    [
+      "Bahçesinde öksürük ve baş ağrısı için şifalı bitkiler yetiştiriyor.",
+      "Yaşlı adam ormandaki her şifalı bitkiyi bilirdi."
+    ],
+    [
+      "Adanın yerli halkı, denizciler gelmeden çok önce oradaydı.",
+      "Müze, Arktik bölgesinin yerli halklarının yaptığı giysileri sergiliyor."
+    ],
+    [
+      "Sınıfın yaklaşık dörtte üçü sınavı geçti.",
+      "Deponun dörtte üçü dolu, benzin için durmamıza gerek yok."
+    ],
+    [
+      "Treni kaçırdı. Sonuç olarak görüşmeye geç kaldı.",
+      "Bu yıl neredeyse hiç yağmur yağmadı ve sonuç olarak ekmek daha pahalı."
+    ],
+    [
+      "Doktorlar artık bu hastalığı basit bir hapla tedavi edebiliyor.",
+      "Kırık kolu için hastanede tedavi edildi."
+    ],
+    [
+      "İşini kaybetmesi aile için büyük bir şok oldu.",
+      "Yangın pek çok değerli kitabın kaybına yol açtı."
+    ],
+    [
+      "Üç kısa sözleşmeden sonra nihayet kalıcı bir işi var.",
+      "Kaza işitme duyusunda kalıcı hasara yol açtı."
+    ],
+    [
+      "Müşterilerimizin yalnızca beşte biri nakit ödüyor.",
+      "Okuldaki çocukların beşte biri yüzemiyor."
+    ],
+    [
+      "Garajlarında küçük bir şirket kurdular.",
+      "Öğretmenler anne babalar için bir okuma kulübü kurdu."
+    ],
+    [
+      "Oğlumu sekizde kreşe bırakıp sonra işe gidiyorum.",
+      "Kreşte üç yaşındakiler öğle yemeğinden sonra uyur."
+    ],
+    [
+      "O eski arabayla sorundan başka bir şey yaşamadık.",
+      "Üç gün boyunca pirinçten başka hiçbir şey yemedi."
+    ],
+    [
+      "Fırtına öğlen geldi, ardından kısa sürede şiddetli yağmur başladı.",
+      "İlk kafe mayısta açıldı, ardından iki tane daha geldi."
+    ],
+    [
+      "İngilizce, Afrika'daki birçok ülkenin resmî dilidir.",
+      "Mahkemeye yazılan mektuplar resmî dilde olmalıdır."
+    ],
+    [
+      "Köprü güvensiz sayılıyor, bu yüzden kimse kullanmıyor.",
+      "Kasabanın en iyi aşçısı sayılıyor."
+    ],
+    [
+      "Müzik o kadar yüksekti ki sohbet edemiyorduk.",
+      "Artık İspanyolca basit bir sohbeti sürdürebiliyor."
+    ],
+    [
+      "Düşüşte kimsenin yaralanmaması dikkat çekici.",
+      "Altı yaşında bir çocuk için çizimi olağanüstüydü."
+    ],
+    ["Söz konusu gece evde değildim.", "Söz konusu para hiç bulunamadı."],
+    ["O kadar yorgundum ki pazar günü hiçbir şey yapmadım.", "Kar yüzünden hiç tren yoktu."],
+    [
+      "Büyükbabam bugün otel olan yerde doğmuş.",
+      "Şimdi şehir merkezi olan yerde eskiden bir çiftlik vardı."
+    ],
+    ["Müdür içeri girince çocuklar sustu.", "Fırtınadan hemen önce kuşlar sustu."],
+    [
+      "Lütfen pasaportunuzu ve diğer bütün belgeleri getirin.",
+      "Avukat benden iki belge imzalamamı istedi."
+    ],
+    [
+      "Aile yangından kaçarken sahip olduğu her şeyi ardında bıraktı.",
+      "Son kiracılar arkalarında eski bir piyano bıraktı."
+    ],
+    [
+      "Yazar olmadan önce hemşirelik eğitimi aldı.",
+      "Teyzem mühendislik eğitimi aldı ama hiç mühendis olarak çalışmadı."
+    ],
+    [
+      "Belediye eski tramvayları geri getirmek istiyor.",
+      "Birçok müşteri kafeden limonlu keki geri getirmesini istedi."
+    ],
+    [
+      "Hiç yardım istemediğini açıkça belirtti.",
+      "Basit bir resim zor bir fikri açıklığa kavuşturabilir."
+    ],
+    [
+      "Banka reddedince para için kardeşine başvurdu.",
+      "Zor zamanlarda hep en iyi arkadaşına başvurur."
+    ],
+    [
+      "İspanyolca ile İtalyanca akraba dillerdir, bu yüzden birçok sözcükleri ortaktır.",
+      "Kurtlarla köpekler yakın akraba hayvanlardır."
+    ],
+    [
+      "Yeni çalışanların deneyimli birinin yol göstermesine ihtiyacı var.",
+      "Öğretmeninin rehberliğiyle doğru kursu seçti."
+    ],
+    [
+      "Konuşmaya yalnızca bir avuç insan geldi, bu yüzden iptal edildi.",
+      "Burada bir avuç ev var ama dükkân yok."
+    ],
+    [
+      "Aksanı o kadar iyi ki insanlar onu ana dili konuşuru sanıyor.",
+      "Dilin ana dili konuşurlarıyla pratik yapmak işe yarar."
+    ],
+    [
+      "Bütün kanıtlar sürücünün bir hatasına işaret ediyor.",
+      "Bu rakamlar okullarımızda ciddi bir soruna işaret ediyor."
+    ],
+    [
+      "Doğruyu söylemediği sonucuna vardım.",
+      "Raporun vardığı sonuç, binanın onarılması gerektiği."
+    ],
+    ["Yüzüğü güvenli bir yerde sakla; çok değerli.", "Yaz işi ona değerli bir deneyim kazandırdı."],
+    [
+      "Henüz karar vermedim; iki olasılığı da açık tutmak istiyorum.",
+      "Görüşmeler sürüyor, bu da barış yolunu açık tutuyor."
+    ],
+    [
+      "Aile her bahar birlikte yemek pişirerek geleneği yaşatıyor.",
+      "Evden gelen mektuplar umutlarını canlı tuttu."
+    ],
+    [
+      "Çocuklar okula tek başlarına yürüyecek kadar büyük.",
+      "Çatıyı hiç yardım almadan tek başına onardı."
+    ],
+    [
+      "İçeride mi dışarıda mı yiyeceğimizi hava belirleyecek.",
+      "Hangi üniversiteye girebileceğini sınav sonuçların belirler."
+    ],
+    ["Bir gün kuzey ışıklarını görmeyi umuyorum.", "Bir gün bu öğüt için bana teşekkür edeceksin."],
+    [
+      "Kalorifer bozuk. İşte bu yüzden herkes palto giyiyor.",
+      "Hiç dinlemiyor; insanlar işte bu yüzden onunla konuşmayı bırakıyor."
+    ],
+    [
+      "Dikkatli sürdüğün sürece arabamı ödünç alabilirsin.",
+      "Ayakları temiz olduğu sürece köpek içeri girebilir."
+    ],
+    [
+      "Büyükbabasının öykülerini telefonuna kaydetti.",
+      "Grup şarkıyı bir öğleden sonrada kaydetti."
+    ],
+    ["Sokaktaki yüksek bir ses bizi uyandırdı.", "Lütfen beni yarın yedide uyandır."]
+  ]
+}
