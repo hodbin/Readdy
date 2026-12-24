@@ -42,3 +42,35 @@ Değerlendirme:
 - **Derkenar:** güzel ve kitabi, ama az bilinen bir kelime ve bir yayıneviyle
   aynı ad.
 - **Glossa:** uluslararası ve doğru anlamda, ama kalabalık.
+
+## İkinci tur: İngilizce adlar
+
+Sahibi İngilizce yönde öneri istedi (2026-12-24). Aramalar yalnızca okuma ve
+dil öğrenme alanında yapıldı; aynı adı taşıyan başka türden ürünler (not
+uygulaması, tarayıcı eklentisi) olabilir.
+
+| Ad         | Anlamı                                | Aramada çıkan                                                  |
+| ---------- | ------------------------------------- | -------------------------------------------------------------- |
+| Sidenote   | Kenar notu; metnin yanındaki açıklama | Bu alanda aynı adlı uygulama çıkmadı                           |
+| Pencilmark | Kitapta kurşun kalemle alınan işaret  | Aynı adlı uygulama çıkmadı                                     |
+| Plainpage  | Sade sayfa                            | Aynı adlı uygulama çıkmadı; Plainread (Mac EPUB okuyucu) yakın |
+| Stillpage  | Durgun, sakin sayfa                   | Aynı adlı uygulama çıkmadı; Still ve Still Reads yakın         |
+| Pagenote   | Sayfa notu                            | Bu alanda aynı adlı uygulama çıkmadı                           |
+| Slowpage   | Acele etmeden okumak                  | Aynı adlı uygulama çıkmadı; SlowRead adlı iki ürün var         |
+| Wordkeep   | Kelimeyi saklamak                     | WordKeep (kelime kartı) ve WordKeeper var: elendi              |
+| Underline  | Altını çizmek                         | Underline: Language learning (kelime kartı uygulaması): elendi |
+| Wordbook   | Kelime defteri                        | Wordbook A.I. ve Word Notebook var: elendi                     |
+| Quietpage  | Sessiz sayfa                          | QuietPages (okuma takibi) var: elendi                          |
+| Inkline    | Mürekkep satırı                       | Inkline - English Dictation, Inkword, Inklingo var: elendi     |
+
+İlk turdaki Marjin için not: App Store'da "Margin: Multilingual Flashcards"
+adlı bir kelime kartı uygulaması var. Yazımı farklı, ama alan aynı.
+
+Değerlendirme:
+
+- **Sidenote:** uygulamanın yaptığı işi anlatıyor (kelimenin açıklaması metnin
+  yanında durur), sakin bir kelime, yazımı tek, Türkçe konuşan kolayca söyler.
+- **Pencilmark:** kâğıt kitap ve kelime defteri alışkanlığına en yakın imge;
+  biraz uzun.
+- **Plainpage:** sadelik tonunu doğrudan adında taşıyor, ama okumayı anlatıp
+  kelime öğrenmeyi anlatmıyor.
