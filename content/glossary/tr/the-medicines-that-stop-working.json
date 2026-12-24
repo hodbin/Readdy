@@ -1,0 +1,1471 @@
+{
+  "id": "the-medicines-that-stop-working",
+  "language": "tr",
+  "title": {
+    "text": "Etkisini Yitiren İlaçlar",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["ilaçlar", "ilaç"],
+      ["(tamlama: -en, -an)"],
+      ["artık … -meyen, bırakan", "bırakmak, durmak"],
+      ["işe yaramak, etki etmek", "işe yaramak, etki etmek"]
+    ],
+    "units": ["işe yaramaz olmak (bir şeyi yapmayı bırakma)"]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Antibiyotiklerin ilk kez yaygın olarak kullanılmaya başlandığı 1940'lara kadar, birçok sıradan bakteri enfeksiyonu ölümcül olabiliyordu.",
+        "words": [
+          ["-e kadar"],
+          ["(belirli tanımlık)"],
+          ["1940'lar"],
+          ["(tamlama: -dığı zaman)"],
+          ["antibiyotikler", "antibiyotik"],
+          ["ilk kez", "ilk kez"],
+          ["(came into use: kullanılmaya başlandı)", "gelmek"],
+          ["(came into use: kullanılmaya başlandı)"],
+          ["genel, yaygın", "genel, yaygın"],
+          ["kullanım", "kullanım"],
+          ["birçok"],
+          ["sıradan, olağan", "sıradan, olağan"],
+          ["bakteriyel, bakteri", "bakteriyel"],
+          ["enfeksiyonlar", "enfeksiyon"],
+          ["-ebilirdi"],
+          ["olmak"],
+          ["ölümcül", "ölümcül"]
+        ],
+        "units": [
+          "kullanılmaya başlanmak",
+          "bakteri enfeksiyonu",
+          "olabiliyordu (geçmişte olasılık)"
+        ]
+      },
+      {
+        "text": "Bakterileri öldüren ya da çoğalmalarını durduran ilaçlar olan antibiyotikler bu durumu tamamen değiştirdi ve milyonlarca hayat kurtardı.",
+        "words": [
+          ["antibiyotikler", "antibiyotik"],
+          ["(ek bilgi: ki onlar)"],
+          ["-dir"],
+          ["ilaçlar", "ilaç"],
+          ["(tamlama: -en, -an)"],
+          ["öldürür", "öldürmek"],
+          ["bakteriler", "bakteri"],
+          ["ya da"],
+          ["durdurur, engeller", "durdurmak, engellemek"],
+          ["onları"],
+          ["(stop … from: -mesini engellemek)"],
+          ["çoğalmak", "çoğalmak"],
+          ["değiştirdi", "değiştirmek"],
+          ["bu"],
+          ["durum", "durum"],
+          ["tamamen", "tamamen"],
+          ["ve"],
+          ["(have saved: kurtardı)"],
+          ["kurtardı", "kurtarmak"],
+          ["milyonlarca", "milyon"],
+          ["-in"],
+          ["hayatlar", "hayat"]
+        ],
+        "units": [
+          "çoğalmalarını engellemek (birinin bir şeyi yapmasını önleme)",
+          "kurtardı (sonucu bugüne uzanan eylem)",
+          "hayat kurtarmak",
+          "milyonlarca"
+        ]
+      },
+      {
+        "text": "Modern tıbbı da daha güvenli hâle getirdiler, çünkü hem karmaşık ameliyatlar hem de kanser tedavisi yüksek enfeksiyon riski taşır.",
+        "words": [
+          ["onlar"],
+          ["(have made: yaptı)"],
+          ["de, ayrıca", "de, ayrıca"],
+          ["yaptı, hâle getirdi", "hâle getirmek"],
+          ["modern", "modern"],
+          ["tıp", "tıp"],
+          ["daha güvenli", "güvenli"],
+          ["çünkü, -diği için"],
+          ["(both … and: hem … hem de)"],
+          ["karmaşık", "karmaşık"],
+          ["ameliyat", "ameliyat"],
+          ["(both … and: hem … hem de)"],
+          ["kanser", "kanser"],
+          ["tedavi", "tedavi"],
+          ["taşır", "taşımak"],
+          ["bir"],
+          ["yüksek", "yüksek"],
+          ["risk", "risk"],
+          ["-in"],
+          ["enfeksiyon", "enfeksiyon"]
+        ],
+        "units": [
+          "hâle getirdi (sonucu bugüne uzanan eylem)",
+          "hem … hem de",
+          "risk taşımak",
+          "yüksek risk"
+        ]
+      },
+      {
+        "text": "Ne var ki bu ilaçlar giderek gücünü yitiriyor, çünkü bakteriler onlara karşı dirençli hâle geliyor; bu da ilaçların artık hiçbir etkisi olmadığı anlamına geliyor.",
+        "words": [
+          ["ne var ki, ancak", "ne var ki, ancak"],
+          ["bu"],
+          ["ilaçlar", "ilaç"],
+          ["(are losing: yitiriyor)"],
+          ["yavaş yavaş, giderek", "yavaş yavaş, giderek"],
+          ["yitiriyor", "yitirmek, kaybetmek"],
+          ["onların"],
+          ["güç, etki", "güç, etki"],
+          ["çünkü, -diği için"],
+          ["bakteriler", "bakteri"],
+          ["(are becoming: hâle geliyor)"],
+          ["hâle geliyor, oluyor", "hâline gelmek, olmak"],
+          ["dirençli", "dirençli"],
+          ["-e karşı"],
+          ["onlar"],
+          ["bu da, ki bu"],
+          ["anlamına gelir", "anlamına gelmek"],
+          ["(yan cümle: -dığı)"],
+          ["(belirli tanımlık)"],
+          ["ilaçlar", "ilaç"],
+          ["(no longer: artık … değil)"],
+          ["(no longer: artık … değil)", "uzun süre"],
+          ["var, sahipler", "sahip olmak"],
+          ["hiçbir"],
+          ["etki", "etki"]
+        ],
+        "units": [
+          "yitiriyor (şu sıralar süren gelişme)",
+          "hâle geliyor (şu sıralar süren gelişme)",
+          "-e karşı dirençli",
+          "artık … değil",
+          "etkisi olmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bir antibiyotik etkilidir, çünkü bakterilerde bulunan ama insan hücrelerinde olmayan bir şeye saldırır.",
+        "words": [
+          ["bir"],
+          ["antibiyotik", "antibiyotik"],
+          ["-dir"],
+          ["etkili", "etkili"],
+          ["çünkü, -diği için"],
+          ["o"],
+          ["saldırır", "saldırmak"],
+          ["bir şey"],
+          ["(tamlama: -dığı)"],
+          ["bakteriler", "bakteri"],
+          ["sahiptir", "sahip olmak"],
+          ["ve, ama"],
+          ["insan, insana ait", "insana ait"],
+          ["hücreler", "hücre"],
+          ["-den yoksundur", "yoksun olmak"]
+        ]
+      },
+      {
+        "text": "Örneğin birçok bakteri koruyucu bir duvarla çevrilidir, oysa insan hücrelerinde böyle bir duvar yoktur.",
+        "words": [
+          ["birçok"],
+          ["bakteriler", "bakteri"],
+          ["(for instance: örneğin)"],
+          ["(for instance: örneğin)", "örnek"],
+          ["-dir"],
+          ["çevrili", "çevrelemek, kuşatmak"],
+          ["ile, tarafından"],
+          ["bir"],
+          ["koruyucu", "koruyucu"],
+          ["duvar", "duvar"],
+          ["oysa, -ken"],
+          ["insan, insana ait", "insana ait"],
+          ["hücreler", "hücre"],
+          ["sahiptir", "sahip olmak"],
+          ["hiç (yok)"]
+        ],
+        "units": ["örneğin", "çevrilidir (edilgen)", "ile çevrili"]
+      },
+      {
+        "text": "Penisilin bakterilerin bu duvarı örmesini engeller; bunun sonucunda hücrenin içindeki basınç öyle büyür ki hücre patlar.",
+        "words": [
+          ["penisilin", "penisilin"],
+          ["engeller", "engellemek, önlemek"],
+          ["bakteriler", "bakteri"],
+          ["(prevent … from: -mesini engellemek)"],
+          ["inşa etmek, örmek", "inşa etmek"],
+          ["bu"],
+          ["duvar", "duvar"],
+          ["ve"],
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)"],
+          ["(as a result: bunun sonucunda)", "sonuç"],
+          ["(belirli tanımlık)"],
+          ["basınç", "basınç"],
+          ["içindeki"],
+          ["(belirli tanımlık)"],
+          ["hücre", "hücre"],
+          ["olur", "olmak"],
+          ["öyle, o kadar"],
+          ["büyük", "büyük"],
+          ["ki"],
+          ["o"],
+          ["patlar", "patlamak"]
+        ],
+        "units": [
+          "bakterilerin inşa etmesini engeller (birinin bir şeyi yapmasını önleme)",
+          "bunun sonucunda",
+          "öyle büyük ki (sonuç bildirme)"
+        ]
+      },
+      {
+        "text": "Başka antibiyotikler bakterilerin protein üretme ya da DNA'larını kopyalama biçimini bozar.",
+        "words": [
+          ["başka, diğer"],
+          ["antibiyotikler", "antibiyotik"],
+          ["bozar, müdahale eder", "müdahale etmek, engel olmak"],
+          ["(interfere with: -i bozmak)"],
+          ["(belirli tanımlık)"],
+          ["biçim, yol", "biçim, yol"],
+          ["(in which: -dığı)"],
+          ["(in which: -dığı)"],
+          ["bakteriler", "bakteri"],
+          ["üretir, yapar", "yapmak, üretmek"],
+          ["proteinler", "protein"],
+          ["ya da"],
+          ["kopyalar", "kopyalamak"],
+          ["onların"],
+          ["DNA", "DNA, genetik madde"]
+        ],
+        "units": ["-i bozmak, -e engel olmak", "-me biçimi (nasıl yapıldığını anlatma)"]
+      },
+      {
+        "text": "Öte yandan virüsler antibiyotiklerden hiç etkilenmez; bu tür ilaçların soğuk algınlığına ve gribe karşı işe yaramamasının nedeni de budur.",
+        "words": [
+          ["virüsler", "virüs"],
+          ["(on the other hand: öte yandan)"],
+          ["(on the other hand: öte yandan)"],
+          ["(on the other hand: öte yandan)"],
+          ["(on the other hand: öte yandan)", "el, taraf"],
+          ["(are affected: etkilenir)"],
+          ["değil, -mez"],
+          ["etkilenmiş", "etkilemek"],
+          ["tarafından"],
+          ["antibiyotikler", "antibiyotik"],
+          ["(at all: hiç)"],
+          ["(at all: hiç)"],
+          ["ve"],
+          ["bu, o"],
+          ["-dir"],
+          ["(-in) nedeni"],
+          ["böyle, bu tür"],
+          ["ilaçlar", "ilaç"],
+          ["-dir"],
+          ["işe yaramaz", "işe yaramaz"],
+          ["-e karşı"],
+          ["soğuk algınlığı", "soğuk algınlığı"],
+          ["ve"],
+          ["grip", "grip"]
+        ],
+        "units": [
+          "öte yandan",
+          "etkilenmez (edilgen)",
+          "hiç, kesinlikle değil",
+          "bu yüzden, nedeni budur"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Direnç çoğu zaman tesadüfen başlar.",
+        "words": [
+          ["direnç", "direnç"],
+          ["çoğu zaman", "çoğu zaman, sık sık"],
+          ["başlar", "başlamak"],
+          ["(by chance: tesadüfen)"],
+          ["(by chance: tesadüfen)", "tesadüf, şans"]
+        ],
+        "units": ["tesadüfen"]
+      },
+      {
+        "text": "Bir bakteri her bölündüğünde DNA'sını kopyalamak zorundadır ve bazen mutasyon denen küçük hatalar ortaya çıkar.",
+        "words": [
+          ["her … -dığında"],
+          ["bir"],
+          ["bakteri", "bakteri"],
+          ["bölünür", "bölünmek"],
+          ["o"],
+          ["(has to: -mek zorunda)"],
+          ["(has to: -mek zorunda)"],
+          ["kopyalamak", "kopyalamak"],
+          ["onun"],
+          ["DNA", "DNA, genetik madde"],
+          ["ve"],
+          ["küçük", "küçük"],
+          ["hatalar", "hata"],
+          ["bilinen", "bilmek"],
+          ["olarak"],
+          ["mutasyonlar", "mutasyon"],
+          ["bazen", "bazen"],
+          ["ortaya çıkar, olur", "ortaya çıkmak, meydana gelmek"]
+        ],
+        "units": ["kopyalamak zorundadır (zorunluluk)", "olarak bilinen, … denen"]
+      },
+      {
+        "text": "Bunların bazıları bakteriye zararlıdır, ama ara sıra bir tanesi onu belirli bir antibiyotikten koruyuverir.",
+        "words": [
+          ["bazıları"],
+          ["-in, -den"],
+          ["bunlar"],
+          ["-dir"],
+          ["zararlı", "zararlı"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["bakteri", "bakteri"],
+          ["ama"],
+          ["ara sıra", "ara sıra"],
+          ["biri, bir tanesi"],
+          ["(happens to: tesadüfen -er)", "tesadüfen olmak"],
+          ["(happens to: tesadüfen -er)"],
+          ["korumak", "korumak"],
+          ["onu"],
+          ["-den"],
+          ["bir"],
+          ["belirli", "belirli"],
+          ["antibiyotik", "antibiyotik"]
+        ],
+        "units": ["-e zararlı", "tesadüfen korur (rastlantıyla olma)", "-den korumak"]
+      },
+      {
+        "text": "Bazı dirençli bakteriler ilacı daha zarar veremeden dışarı pompalar, bazıları ise onu parçalayan bir madde üretir.",
+        "words": [
+          ["bazı"],
+          ["dirençli", "dirençli"],
+          ["bakteriler", "bakteri"],
+          ["pompalar", "pompalamak"],
+          ["(belirli tanımlık)"],
+          ["ilaç", "ilaç"],
+          ["(pump out: dışarı pompalamak)"],
+          ["-meden önce"],
+          ["o"],
+          ["-ebilir"],
+          ["(do damage: zarar vermek)", "yapmak"],
+          ["herhangi bir, hiç"],
+          ["zarar, hasar", "zarar, hasar"],
+          ["ise, -ken"],
+          ["diğerleri"],
+          ["üretir", "üretmek"],
+          ["bir"],
+          ["madde", "madde"],
+          ["(tamlama: -en, -an)"],
+          ["(breaks down: parçalar)", "kırmak, parçalamak"],
+          ["onu"],
+          ["(breaks down: parçalar)"]
+        ],
+        "units": [
+          "dışarı pompalamak",
+          "verebilir (olanak)",
+          "zarar vermek",
+          "parçalamak, ayrıştırmak"
+        ]
+      },
+      {
+        "text": "Antibiyotik alındığında sıradan bakteriler yok olur, ama dirençli olanlar hayatta kalır ve karşılarında neredeyse hiç rakip kalmaz.",
+        "words": [
+          ["-dığında"],
+          ["(belirli tanımlık)"],
+          ["antibiyotik", "antibiyotik"],
+          ["(is taken: alınır)"],
+          ["alınmış", "almak, içmek"],
+          ["(belirli tanımlık)"],
+          ["sıradan, olağan", "sıradan, olağan"],
+          ["bakteriler", "bakteri"],
+          ["(are wiped out: yok edilir)"],
+          ["(wiped out: yok edilmiş)", "silmek"],
+          ["(wiped out: yok edilmiş)"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["dirençli", "dirençli"],
+          ["olanlar"],
+          ["hayatta kalır", "hayatta kalmak"],
+          ["ve"],
+          ["(are left with: elinde … kalır)"],
+          ["kalmış, bırakılmış", "bırakmak"],
+          ["(left with: elinde … kalmış)"],
+          ["neredeyse hiç", "neredeyse hiç"],
+          ["(hardly any: neredeyse hiç)"],
+          ["rekabet, rakipler", "rekabet"]
+        ],
+        "units": [
+          "alınır (edilgen)",
+          "yok edilir (edilgen)",
+          "yok etmek, kökünü kazımak",
+          "elinde … kalmak",
+          "neredeyse hiç"
+        ]
+      },
+      {
+        "text": "Birçok bakteri birkaç saat içinde çoğalabildiği için, hayatta kalan bu bakteriler kısa sürede topluluğun neredeyse tamamını oluşturabilir.",
+        "words": [
+          ["-diği için"],
+          ["birçok"],
+          ["bakteriler", "bakteri"],
+          ["-ebilir"],
+          ["çoğalmak", "çoğalmak"],
+          ["içinde"],
+          ["saatler", "saat"],
+          ["bu"],
+          ["hayatta kalanlar", "hayatta kalan"],
+          ["-ebilir"],
+          ["kısa sürede", "kısa sürede, yakında"],
+          ["(make up: oluşturmak)", "yapmak"],
+          ["(make up: oluşturmak)"],
+          ["neredeyse", "neredeyse"],
+          ["(belirli tanımlık)"],
+          ["tüm, bütün", "tüm, bütün"],
+          ["topluluk, nüfus", "topluluk, nüfus"]
+        ],
+        "units": ["çoğalabilir (yapabilme)", "oluşturabilir (olasılık)", "oluşturmak"]
+      }
+    ],
+    [
+      {
+        "text": "Sorunu daha da kötüleştiren şey, bakterilerin genlerini sonraki kuşağa aktarmakla kalmamasıdır.",
+        "words": [
+          ["-en şey"],
+          ["hâle getirir", "hâle getirmek"],
+          ["(belirli tanımlık)"],
+          ["sorun", "sorun"],
+          ["daha kötü", "kötü"],
+          ["-dir"],
+          ["(yan cümle: -dığı)"],
+          ["bakteriler", "bakteri"],
+          ["(do not pass: aktarmaz)"],
+          ["(do not pass: aktarmaz)"],
+          ["yalnızca", "yalnızca"],
+          ["(pass on: aktarmak)", "geçirmek, uzatmak"],
+          ["(pass on: aktarmak)"],
+          ["kendi"],
+          ["genler", "gen"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["sonraki", "sonraki"],
+          ["kuşak", "kuşak"]
+        ],
+        "units": ["… yapan şey şudur (vurgu)", "aktarmak, iletmek"]
+      },
+      {
+        "text": "Onları komşularına, hatta farklı türden olanlara da verebilirler.",
+        "words": [
+          ["onlar"],
+          ["-ebilir"],
+          ["de, ayrıca", "de, ayrıca"],
+          ["(hand over: vermek)", "vermek, uzatmak"],
+          ["onları"],
+          ["(hand over: vermek)"],
+          ["-e"],
+          ["kendi"],
+          ["komşular", "komşu"],
+          ["hatta", "hatta, bile"],
+          ["-e"],
+          ["olanlar"],
+          ["-den, -in"],
+          ["bir"],
+          ["farklı", "farklı"],
+          ["tür", "tür"]
+        ],
+        "units": ["verebilir (yapabilme)", "vermek, teslim etmek"]
+      },
+      {
+        "text": "Bu nedenle zararsız bir bakteri direnç geni taşıyabilir ve onu tehlikeli bir bakteriye aktarabilir.",
+        "words": [
+          ["bir"],
+          ["zararsız", "zararsız"],
+          ["bakteri", "bakteri"],
+          ["-ebilir"],
+          ["bu nedenle", "bu nedenle"],
+          ["taşımak", "taşımak"],
+          ["bir"],
+          ["gen", "gen"],
+          ["için, -e yönelik"],
+          ["direnç", "direnç"],
+          ["ve"],
+          ["aktarmak", "aktarmak"],
+          ["onu"],
+          ["-e"],
+          ["bir"],
+          ["tehlikeli", "tehlikeli"],
+          ["olan (bakteri)"]
+        ],
+        "units": ["taşıyabilir (olasılık)"]
+      },
+      {
+        "text": "Bütün bu durumlarda dirençli hâle gelen, ilacı alan kişi değil, bakterilerdir.",
+        "words": [
+          ["-de"],
+          ["bütün"],
+          ["bu"],
+          ["durumlar", "durum"],
+          ["(it is … that: vurgu)"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["bakteriler", "bakteri"],
+          ["(tamlama: -en, -an)"],
+          ["hâline gelir, olur", "hâline gelmek, olmak"],
+          ["dirençli", "dirençli"],
+          ["değil"],
+          ["(belirli tanımlık)"],
+          ["kişi", "kişi"],
+          ["(tamlama: -en, -an)"],
+          ["alır, içer", "almak, içmek"],
+          ["(belirli tanımlık)"],
+          ["ilaç", "ilaç"]
+        ],
+        "units": ["… olan bakterilerdir (vurgu)"]
+      }
+    ],
+    [
+      {
+        "text": "Direnç doğal bir süreçtir, ama insan davranışı onu epeyce hızlandırdı.",
+        "words": [
+          ["direnç", "direnç"],
+          ["-dir"],
+          ["bir"],
+          ["doğal", "doğal"],
+          ["süreç", "süreç"],
+          ["ama"],
+          ["insan, insana ait", "insana ait"],
+          ["davranış", "davranış"],
+          ["(has speeded up: hızlandırdı)"],
+          ["(speeded up: hızlandırdı)", "hızlandırmak"],
+          ["onu"],
+          ["(speeded up: hızlandırdı)"],
+          ["epeyce, önemli ölçüde", "epeyce, önemli ölçüde"]
+        ],
+        "units": ["hızlandırdı (sonucu bugüne uzanan eylem)", "hızlandırmak"]
+      },
+      {
+        "text": "Antibiyotikler ne kadar sık kullanılırsa, dirençli bakterilere diğerleri karşısında o kadar sık üstünlük sağlanmış olur.",
+        "words": [
+          ["(the more … the more: ne kadar … o kadar)"],
+          ["daha çok", "çok"],
+          ["sık sık", "sık sık"],
+          ["antibiyotikler", "antibiyotik"],
+          ["(are used: kullanılır)"],
+          ["kullanılmış", "kullanmak"],
+          ["(the more … the more: ne kadar … o kadar)"],
+          ["daha çok", "çok"],
+          ["sık sık", "sık sık"],
+          ["dirençli", "dirençli"],
+          ["bakteriler", "bakteri"],
+          ["(are given: verilir)"],
+          ["verilmiş", "vermek"],
+          ["bir"],
+          ["üstünlük, avantaj", "üstünlük, avantaj"],
+          ["karşısında, -e göre"],
+          ["(belirli tanımlık)"],
+          ["geri kalanlar", "geri kalan"]
+        ],
+        "units": [
+          "ne kadar … o kadar (birlikte artma)",
+          "kullanılır (edilgen)",
+          "verilir (edilgen)",
+          "-e karşı üstünlük"
+        ]
+      },
+      {
+        "text": "Tıpta birçok reçete gereksizdir: Amerikan verilerine dayanan bir tahmine göre, neredeyse her üç reçeteden biri.",
+        "words": [
+          ["-de"],
+          ["tıp", "tıp"],
+          ["birçok"],
+          ["reçeteler", "reçete"],
+          ["-dir"],
+          ["gereksiz", "gereksiz"],
+          ["(according to: -e göre)"],
+          ["(according to: -e göre)"],
+          ["bir"],
+          ["tahmin", "tahmin"],
+          ["dayanan", "dayandırmak"],
+          ["(based on: -e dayanan)"],
+          ["Amerikan", "Amerikan"],
+          ["rakamlar, veriler", "rakam, veri"],
+          ["(as many as: … kadar çok)"],
+          ["(as many as: … kadar çok)"],
+          ["(as many as: … kadar çok)"],
+          ["bir"],
+          ["-de (üçte bir)"],
+          ["üç"]
+        ],
+        "units": [
+          "-e göre",
+          "-e dayanan",
+          "… kadar çok (sayının büyüklüğünü vurgular)",
+          "üçte biri"
+        ]
+      },
+      {
+        "text": "Antibiyotikler soğuk algınlığı için sık sık yazılır; bunun nedeni bazen hastaların ya da hasta çocukların anne babalarının kendilerine antibiyotik verilmesini beklemesidir.",
+        "words": [
+          ["antibiyotikler", "antibiyotik"],
+          ["(are prescribed: yazılır)"],
+          ["sık sık", "sık sık"],
+          ["reçeteyle yazılmış", "reçete yazmak"],
+          ["için"],
+          ["soğuk algınlığı", "soğuk algınlığı"],
+          ["bazen", "bazen"],
+          ["çünkü, -diği için"],
+          ["hastalar", "hasta"],
+          ["ya da"],
+          ["(belirli tanımlık)"],
+          ["anne babalar", "anne ya da baba"],
+          ["-in"],
+          ["hasta", "hasta"],
+          ["çocuklar", "çocuk"],
+          ["bekler", "beklemek"],
+          ["(mastar eki: -mek)"],
+          ["(be given: verilmek)"],
+          ["verilmiş", "vermek"],
+          ["onları"]
+        ],
+        "units": ["yazılır (edilgen)", "verilmesini (edilgen mastar)"]
+      },
+      {
+        "text": "Üstelik birçok ülkede reçetesiz satın alınabilirler; bu da yanlış kullanılmalarını daha da kolaylaştırır.",
+        "words": [
+          ["-de"],
+          ["birçok"],
+          ["ülkeler", "ülke"],
+          ["üstelik", "üstelik"],
+          ["onlar"],
+          ["-ebilir"],
+          ["(be bought: satın alınmak)"],
+          ["satın alınmış", "satın almak"],
+          ["-siz, olmadan"],
+          ["bir"],
+          ["reçete", "reçete"],
+          ["bu da, ki bu"],
+          ["hâle getirir", "hâle getirmek"],
+          ["(ön özne: -mek)"],
+          ["daha da", "daha da"],
+          ["daha kolay", "kolay"],
+          ["(mastar eki: -mek)"],
+          ["yanlış kullanmak", "yanlış kullanmak, kötüye kullanmak"],
+          ["onları"]
+        ],
+        "units": [
+          "satın alınabilir (edilgen olanak)",
+          "yanlış kullanmayı kolaylaştırır (bir şeyi kolay, zor vb. kılma)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Sorunun büyük bir bölümünden tarım ve hayvancılık da sorumludur.",
+        "words": [
+          ["tarım ve hayvancılık", "tarım ve hayvancılık"],
+          ["-dir"],
+          ["de, ayrıca", "de, ayrıca"],
+          ["sorumlu", "sorumlu"],
+          ["-den"],
+          ["bir"],
+          ["büyük", "büyük"],
+          ["bölüm", "bölüm, parça"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sorun", "sorun"]
+        ],
+        "units": ["-den sorumlu"]
+      },
+      {
+        "text": "Dünyada satılan bütün antibiyotiklerin yaklaşık yüzde 73'ünün, gıda için yetiştirilen hayvanlarda kullanıldığı tahmin edilmektedir.",
+        "words": [
+          ["(ön özne)"],
+          ["(has been estimated: tahmin edilmektedir)"],
+          ["(has been estimated: tahmin edilmektedir)"],
+          ["tahmin edilmiş", "tahmin etmek"],
+          ["(yan cümle: -dığı)"],
+          ["yaklaşık", "yaklaşık"],
+          ["73 (yetmiş üç)"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde"],
+          ["-in"],
+          ["bütün"],
+          ["(belirli tanımlık)"],
+          ["antibiyotikler", "antibiyotik"],
+          ["satılan", "satmak"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"],
+          ["(are used: kullanılır)"],
+          ["kullanılmış", "kullanmak"],
+          ["-de"],
+          ["hayvanlar", "hayvan"],
+          ["yetiştirilen", "yetiştirmek, büyütmek"],
+          ["için"],
+          ["gıda", "gıda, yiyecek"]
+        ],
+        "units": ["-dığı tahmin edilmektedir (kişisiz edilgen)", "yüzde", "kullanılır (edilgen)"]
+      },
+      {
+        "text": "Bu hayvanların hepsi hasta değildir: birçok durumda, hastalığı önlemek ya da daha hızlı büyümelerini sağlamak için yemlerine küçük miktarlar eklenir.",
+        "words": [
+          ["değil"],
+          ["hepsi"],
+          ["-in"],
+          ["bu"],
+          ["hayvanlar", "hayvan"],
+          ["-dir"],
+          ["hasta", "hasta"],
+          ["-de"],
+          ["birçok"],
+          ["durumlar", "durum"],
+          ["küçük", "küçük"],
+          ["miktarlar", "miktar"],
+          ["(are added: eklenir)"],
+          ["eklenmiş", "eklemek"],
+          ["-e"],
+          ["onların"],
+          ["yem", "yem"],
+          ["(in order to: -mek için)"],
+          ["(in order to: -mek için)", "amaç, düzen"],
+          ["(in order to: -mek için)"],
+          ["önlemek", "engellemek, önlemek"],
+          ["hastalık", "hastalık"],
+          ["ya da"],
+          ["(mastar eki: -mek)"],
+          ["sağlamak, -tirmek", "-mesini sağlamak"],
+          ["onları"],
+          ["büyümek", "büyümek"],
+          ["daha hızlı", "hızlı"]
+        ],
+        "units": [
+          "eklenir (edilgen)",
+          "-e eklemek",
+          "-mek için",
+          "büyümelerini sağlamak (ettirgen)"
+        ]
+      },
+      {
+        "text": "Bu koşullarda dirençli bakterilerin işleri iyi gider; ardından et yoluyla, hayvanlarla doğrudan temasla ya da çiftliklerden akan suyla insanlara ulaşabilirler.",
+        "words": [
+          ["altında, -de"],
+          ["böyle, bu tür"],
+          ["koşullar", "koşul"],
+          ["dirençli", "dirençli"],
+          ["bakteriler", "bakteri"],
+          ["(do well: iyi gelişmek)", "durumda olmak, gitmek"],
+          ["iyi", "iyi"],
+          ["ve"],
+          ["onlar"],
+          ["-ebilir"],
+          ["sonra, ardından", "sonra, ardından"],
+          ["ulaşmak", "ulaşmak"],
+          ["insanlar", "insan"],
+          ["yoluyla"],
+          ["et", "et"],
+          ["yoluyla"],
+          ["doğrudan", "doğrudan"],
+          ["temas", "temas"],
+          ["ile"],
+          ["hayvanlar", "hayvan"],
+          ["ya da"],
+          ["yoluyla"],
+          ["su", "su"],
+          ["(tamlama: -en, -an)"],
+          ["akar", "akmak"],
+          ["-den (uzağa)"],
+          ["çiftlikler", "çiftlik"]
+        ],
+        "units": [
+          "bu koşullarda",
+          "iyi gelişmek, başarılı olmak",
+          "ulaşabilir (olasılık)",
+          "ile doğrudan temas"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Sonuçlar şimdiden hissediliyor.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sonuçlar", "sonuç"],
+          ["(are being felt: hissediliyor)"],
+          ["şimdiden", "şimdiden, zaten"],
+          ["(are being felt: hissediliyor)"],
+          ["hissedilen", "hissetmek"]
+        ],
+        "units": ["hissediliyor (şu an süren edilgen)"]
+      },
+      {
+        "text": "Dünya Sağlık Örgütü'ne göre, 2023'te laboratuvarda doğrulanan bakteri enfeksiyonlarının yaklaşık altıda biri antibiyotik tedavisine dirençliydi.",
+        "words": [
+          ["(according to: -e göre)"],
+          ["(according to: -e göre)"],
+          ["(belirli tanımlık)"],
+          ["Dünya (Dünya Sağlık Örgütü)"],
+          ["Sağlık (Dünya Sağlık Örgütü)"],
+          ["Örgüt (Dünya Sağlık Örgütü)"],
+          ["yaklaşık", "yaklaşık"],
+          ["bir"],
+          ["-de (altıda bir)"],
+          ["altı"],
+          ["bakteriyel, bakteri", "bakteriyel"],
+          ["enfeksiyonlar", "enfeksiyon"],
+          ["doğrulanan", "doğrulamak"],
+          ["-de"],
+          ["laboratuvarlar", "laboratuvar"],
+          ["-de"],
+          ["2023"],
+          ["-di"],
+          ["dirençli", "dirençli"],
+          ["-e karşı"],
+          ["antibiyotik", "antibiyotik"],
+          ["tedavi", "tedavi"]
+        ],
+        "units": ["-e göre", "altıda biri", "bakteri enfeksiyonu", "-e karşı dirençli"]
+      },
+      {
+        "text": "2019'da dirençli bakteriler bir milyondan fazla insanın ölümünden doğrudan sorumluydu.",
+        "words": [
+          ["-de"],
+          ["2019"],
+          ["dirençli", "dirençli"],
+          ["bakteriler", "bakteri"],
+          ["-di"],
+          ["doğrudan", "doğrudan"],
+          ["sorumlu", "sorumlu"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["ölümler", "ölüm"],
+          ["-in"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["bir"],
+          ["milyon"],
+          ["insanlar", "insan, kişi"]
+        ],
+        "units": ["-den sorumlu", "-den fazla"]
+      },
+      {
+        "text": "Bu arada çok az yeni antibiyotik geliştiriliyor ve bunun nedenleri büyük ölçüde ekonomik.",
+        "words": [
+          ["bu arada", "bu arada"],
+          ["çok az"],
+          ["yeni", "yeni"],
+          ["antibiyotikler", "antibiyotik"],
+          ["(are being developed: geliştiriliyor)"],
+          ["(are being developed: geliştiriliyor)"],
+          ["geliştirilen", "geliştirmek"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["nedenler", "neden"],
+          ["(reason for: -in nedeni)"],
+          ["bu"],
+          ["-dir"],
+          ["büyük ölçüde", "büyük ölçüde"],
+          ["ekonomik", "ekonomik"]
+        ],
+        "units": ["geliştiriliyor (şu an süren edilgen)", "-in nedeni"]
+      },
+      {
+        "text": "Antibiyotikler yalnızca kısa bir süre alındığı için, uzun süreli hastalıklarda kullanılan ilaçlardan çok daha az kâr getirir.",
+        "words": [
+          ["çünkü, -diği için"],
+          ["antibiyotikler", "antibiyotik"],
+          ["(are taken: alınır)"],
+          ["alınmış", "almak, içmek"],
+          ["boyunca"],
+          ["yalnızca", "yalnızca"],
+          ["bir"],
+          ["kısa", "kısa"],
+          ["süre", "süre, zaman"],
+          ["onlar"],
+          ["(bring in: kazandırmak)", "getirmek"],
+          ["(bring in: kazandırmak)"],
+          ["çok (daha)", "çok, epey"],
+          ["daha az"],
+          ["kâr", "kâr"],
+          ["-den"],
+          ["ilaçlar", "ilaç"],
+          ["için"],
+          ["uzun süreli", "uzun süreli"],
+          ["hastalıklar", "hastalık"]
+        ],
+        "units": [
+          "alınır (edilgen)",
+          "kazandırmak, (para) getirmek",
+          "-den çok daha az (karşılaştırma)"
+        ]
+      },
+      {
+        "text": "Üstelik doktorlar, olabildiğince uzun süre etkili kalsın diye yeni bir antibiyotiği en ağır vakalar için yedekte tutma eğilimindedir.",
+        "words": [
+          ["üstelik", "üstelik"],
+          ["doktorlar", "doktor"],
+          ["(tend to: -me eğiliminde olmak)", "eğiliminde olmak"],
+          ["(tend to: -me eğiliminde olmak)"],
+          ["tutmak, saklamak", "tutmak, saklamak"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["antibiyotik", "antibiyotik"],
+          ["(in reserve: yedekte)"],
+          ["yedek", "yedek"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["en", "en"],
+          ["ağır, ciddi", "ağır, ciddi"],
+          ["vakalar", "vaka"],
+          ["(so that: -sin diye)"],
+          ["(so that: -sin diye)"],
+          ["o"],
+          ["kalır", "kalmak"],
+          ["etkili", "etkili"],
+          ["boyunca"],
+          ["(as long as possible: olabildiğince uzun)"],
+          ["uzun", "uzun"],
+          ["(as long as possible: olabildiğince uzun)"],
+          ["mümkün", "mümkün"]
+        ],
+        "units": [
+          "tutma eğilimindedir (genel eğilim)",
+          "yedekte tutmak",
+          "-sin diye",
+          "olabildiğince uzun (süre)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Yine de pek çok şey yapılabilir ve bazı önlemler şimdiden başarılı oldu.",
+        "words": [
+          ["yine de", "yine de"],
+          ["(a great deal: pek çok şey)"],
+          ["(a great deal: pek çok şey)", "büyük"],
+          ["(a great deal: pek çok şey)", "miktar"],
+          ["-ebilir"],
+          ["(be done: yapılmak)"],
+          ["yapılmış", "yapmak"],
+          ["ve"],
+          ["bazı"],
+          ["önlemler", "önlem"],
+          ["(have proved: olduğu görüldü)"],
+          ["şimdiden", "şimdiden, zaten"],
+          ["… olduğu görüldü", "… olduğu ortaya çıkmak"],
+          ["başarılı", "başarılı"]
+        ],
+        "units": [
+          "pek çok (şey)",
+          "yapılabilir (edilgen olanak)",
+          "olduğu görüldü (sonucu bugüne uzanan eylem)"
+        ]
+      },
+      {
+        "text": "2006'da Avrupa Birliği, çiftlik hayvanlarını daha hızlı büyütmek için antibiyotik kullanılmasını yasakladı.",
+        "words": [
+          ["-de"],
+          ["2006"],
+          ["(belirli tanımlık)"],
+          ["Avrupa (Avrupa Birliği)"],
+          ["Birlik (Avrupa Birliği)"],
+          ["yasakladı", "yasaklamak"],
+          ["(belirli tanımlık)"],
+          ["kullanım", "kullanım"],
+          ["-in"],
+          ["antibiyotikler", "antibiyotik"],
+          ["-mek için"],
+          ["sağlamak, -tirmek", "-mesini sağlamak"],
+          ["çiftlik", "çiftlik"],
+          ["hayvanlar", "hayvan"],
+          ["büyümek", "büyümek"],
+          ["daha hızlı", "hızlı"]
+        ],
+        "units": ["çiftlik hayvanlarının büyümesini sağlamak (ettirgen)", "çiftlik hayvanı"]
+      },
+      {
+        "text": "Britanya'da bu tür hayvanlar için antibiyotik satışları, büyük ölçüde yeni yasalar olmadan, beş yılda yaklaşık yarı yarıya azaltıldı.",
+        "words": [
+          ["-de"],
+          ["Britanya"],
+          ["satışlar", "satış"],
+          ["-in"],
+          ["antibiyotikler", "antibiyotik"],
+          ["için"],
+          ["böyle, bu tür"],
+          ["hayvanlar", "hayvan"],
+          ["(were cut: azaltıldı)"],
+          ["azaltılmış", "azaltmak, kısmak"],
+          ["oranında"],
+          ["yaklaşık", "yaklaşık"],
+          ["yarı", "yarı"],
+          ["içinde"],
+          ["beş"],
+          ["yıllar", "yıl"],
+          ["büyük ölçüde", "büyük ölçüde"],
+          ["-siz, olmadan"],
+          ["yeni", "yeni"],
+          ["yasalar", "yasa"]
+        ],
+        "units": ["azaltıldı (edilgen)"]
+      },
+      {
+        "text": "2024'te dünya liderleri, dirençle bağlantılı ölümlerin sayısını 2030'a kadar yüzde on azaltma konusunda anlaştı.",
+        "words": [
+          ["-de"],
+          ["2024"],
+          ["dünya", "dünya"],
+          ["liderler", "lider"],
+          ["anlaştı, kabul etti", "anlaşmak, kabul etmek"],
+          ["(mastar eki: -mek)"],
+          ["azaltmak", "azaltmak"],
+          ["(belirli tanımlık)"],
+          ["sayı", "sayı"],
+          ["-in"],
+          ["ölümler", "ölüm"],
+          ["bağlantılı", "bağlamak, ilişkilendirmek"],
+          ["(linked to: ile bağlantılı)"],
+          ["direnç", "direnç"],
+          ["oranında"],
+          ["on"],
+          ["(per cent: yüzde)"],
+          ["(per cent: yüzde)", "yüzde"],
+          ["-e kadar"],
+          ["2030"]
+        ],
+        "units": ["-in sayısı", "ile bağlantılı", "yüzde"]
+      },
+      {
+        "text": "Başarılı olup olmayacakları birkaç şeye bağlı olacak: her şeyden önce enfeksiyonları önleyen daha iyi hijyen ve aşılara, bir antibiyotiğin gerçekten gerekip gerekmediğini çabucak gösteren testlere ve yeni ilaçların geliştirilmesi için mali desteğe.",
+        "words": [
+          ["-ip -mediği"],
+          ["onlar"],
+          ["başarır", "başarmak"],
+          ["-ecek"],
+          ["bağlı olmak", "bağlı olmak"],
+          ["(depend on: -e bağlı olmak)"],
+          ["birkaç"],
+          ["şeyler", "şey"],
+          ["daha iyi", "iyi"],
+          ["hijyen", "hijyen"],
+          ["ve"],
+          ["aşılar", "aşı"],
+          ["(ek bilgi: ki onlar)"],
+          ["önler", "engellemek, önlemek"],
+          ["enfeksiyonlar", "enfeksiyon"],
+          ["(in the first place: en baştan)"],
+          ["(in the first place: en baştan)"],
+          ["(in the first place: en baştan)", "ilk"],
+          ["(in the first place: en baştan)", "yer"],
+          ["testler", "test"],
+          ["(tamlama: -en, -an)"],
+          ["gösterir", "göstermek"],
+          ["çabucak", "çabucak"],
+          ["-ip -mediği"],
+          ["bir"],
+          ["antibiyotik", "antibiyotik"],
+          ["(is needed: gerekir)"],
+          ["gerçekten", "gerçekten"],
+          ["gerekli", "ihtiyaç duymak, gerektirmek"],
+          ["ve"],
+          ["mali", "mali"],
+          ["destek", "destek"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["geliştirme", "geliştirme, gelişme"],
+          ["-in"],
+          ["yeni", "yeni"],
+          ["ilaçlar", "ilaç"]
+        ],
+        "units": [
+          "bağlı olacak (gelecek)",
+          "-e bağlı olmak",
+          "en baştan, her şeyden önce",
+          "gerekir (edilgen)",
+          "mali destek"
+        ]
+      },
+      {
+        "text": "Direnç evrimin bir parçası olduğu için tümüyle durdurulamaz, ama yavaşlatılabilir.",
+        "words": [
+          ["direnç", "direnç"],
+          ["-emez"],
+          ["(be stopped: durdurulmak)"],
+          ["durdurulmuş", "durdurmak, engellemek"],
+          ["tümüyle", "tümüyle, büsbütün"],
+          ["çünkü, -diği için"],
+          ["o"],
+          ["-dir"],
+          ["parça", "bölüm, parça"],
+          ["-in"],
+          ["evrim", "evrim"],
+          ["ama"],
+          ["o"],
+          ["-ebilir"],
+          ["(be slowed down: yavaşlatılmak)"],
+          ["yavaşlatılmış", "yavaşlatmak"],
+          ["(slowed down: yavaşlatılmış)"]
+        ],
+        "units": [
+          "durdurulamaz (edilgen olanaksızlık)",
+          "-in parçası",
+          "yavaşlatılabilir (edilgen olanak)",
+          "yavaşlatmak"
+        ]
+      },
+      {
+        "text": "Ancak antibiyotikler daha özenli kullanılmazsa, bugün kolayca tedavi edilen enfeksiyonlar bir gün yeniden ölümcül hâle gelebilir.",
+        "words": [
+          ["-mezse, -medikçe"],
+          ["antibiyotikler", "antibiyotik"],
+          ["(are used: kullanılır)"],
+          ["kullanılmış", "kullanmak"],
+          ["ile"],
+          ["daha büyük, daha çok", "büyük"],
+          ["özen, dikkat", "özen, dikkat"],
+          ["ne var ki, ancak", "ne var ki, ancak"],
+          ["enfeksiyonlar", "enfeksiyon"],
+          ["(tamlama: -en, -an)"],
+          ["-dir"],
+          ["kolay", "kolay"],
+          ["(mastar eki: -mek)"],
+          ["tedavi etmek", "tedavi etmek"],
+          ["bugün", "bugün"],
+          ["-ebilir"],
+          ["(one day: bir gün)"],
+          ["(one day: bir gün)", "gün"],
+          ["hâline gelmek", "hâline gelmek, olmak"],
+          ["ölümcül", "ölümcül"],
+          ["yeniden", "yeniden, tekrar"]
+        ],
+        "units": ["kullanılır (edilgen)", "bir gün", "hâline gelebilir (olasılık)"]
+      }
+    ]
+  ],
+  "examples": [
+    [
+      "Cep telefonları babam gençken kullanılmaya başlandı.",
+      "Yeni köprü önümüzdeki bahar kullanılmaya başlanacak."
+    ],
+    [
+      "Kulağındaki bakteri enfeksiyonu için ona antibiyotik verildi.",
+      "Kirli eller mutfakta bakteri enfeksiyonlarını yayabilir."
+    ],
+    [
+      "Otoyoldaki ölümcül kazada üç kişi öldü.",
+      "Çabucak yardım almazsanız yılanın ısırığı ölümcül olabilir."
+    ],
+    [
+      "Emniyet kemerleri her yıl binlerce hayat kurtarır.",
+      "İtfaiyeciye iki hayat kurtardığı için teşekkür edildi."
+    ],
+    [
+      "Finali televizyonda milyonlarca insan izledi.",
+      "Şirket dünyanın her yerinde milyonlarca araba sattı."
+    ],
+    [
+      "Tavşanlar öyle hızlı çoğalır ki çiftçi onları sayamadı.",
+      "Süt, içinde mikroplar çoğaldığı için bozulur."
+    ],
+    ["İşte hem Fransızca hem de Almanca konuşuyor.", "Film hem komik hem de hüzünlüydü."],
+    ["Her ameliyat küçük bir risk taşır.", "Yeni bir şirkete yatırım yapmak ciddi bir risk taşır."],
+    ["Kurak yazlarda yangın riski yüksektir.", "Sigara içenlerde kalp hastalığı riski yüksektir."],
+    ["Kurallar o kadar karmaşık ki kimse anlamıyor.", "Beyin vücudun en karmaşık bölümüdür."],
+    ["Kazadan sonra dizinden ameliyat olması gerekti.", "Ameliyattan iki saat sonra uyandı."],
+    ["Bu nadir hastalığın hâlâ bir tedavisi yok.", "Bir haftalık tedaviden sonra sırtı düzeldi."],
+    ["Bu bitkiler soğuk havaya dayanıklıdır.", "Bazı böcekler zehre karşı dirençli hâle geldi."],
+    ["Artık burada çalışmıyor; mayısta ayrıldı.", "Eski köprü artık kamyonlar için güvenli değil."],
+    [
+      "İlacın baş ağrısına hiçbir etkisi olmadı.",
+      "Yüksek sesli müziğin kulaklarınıza kötü bir etkisi olabilir."
+    ],
+    [
+      "Güneş doğarken gökyüzü yavaş yavaş aydınlandı.",
+      "İngilizcesi yıllar içinde yavaş yavaş gelişti."
+    ],
+    ["Kısa bir yürüyüş rahatlamanın etkili bir yoludur.", "Yeni krem kuru cilde karşı çok etkili."],
+    [
+      "Kanımızda kırmızı ve beyaz hücreler bulunur.",
+      "Tek bir hücreyi görmek için mikroskop gerekir."
+    ],
+    ["Birçok köy hâlâ temiz içme suyundan yoksun.", "Zeki biri ama deneyimi yok."],
+    [
+      "Bazı hayvanlar, örneğin ayılar, kışı uyuyarak geçirir.",
+      "Yeni bir beceri öğrenebilirsin; örneğin yemek yapmayı."
+    ],
+    ["Ev yüksek ağaçlarla çevrili.", "Ada, suyla çevrili bir kara parçasıdır."],
+    [
+      "Çalışanlar bu odada koruyucu gözlük takmak zorunda.",
+      "Telefon koruyucu bir kılıfla geliyor."
+    ],
+    [
+      "Otobüsü kaçırdı ve bunun sonucunda işe geç kaldı.",
+      "Bir hafta yağmur yağdı. Bunun sonucunda tarlalar su altında kaldı."
+    ],
+    [
+      "İyi bir kilit hırsızların içeri girmesini engeller.",
+      "Yoğun kar köyden ayrılmamızı engelledi."
+    ],
+    [
+      "Uzun bir yolculuktan önce lastiklerinizin hava basıncını kontrol edin.",
+      "En üst katta su basıncı çok düşük."
+    ],
+    ["Daha fazla hava üflersen balon patlar.", "Bir su borusu patladı ve mutfağı su bastı."],
+    ["Fazla kahve uykunuzu bozabilir.", "Hobilerinin işine engel olmasına izin verme."],
+    ["Adresi defterine kopyaladı.", "Öğretmen tahtadaki kelimeleri kopyalamamızı istedi."],
+    ["Daire küçük; öte yandan çok ucuz.", "Şehri seviyorum. Öte yandan gürültü beni yoruyor."],
+    ["Filmi hiç anlamadım.", "Otel hiç temiz değildi."],
+    ["Arabam bozuldu; bu yüzden geç kaldım.", "Denizi çok seviyor. Sahile taşınmasının nedeni bu."],
+    ["Grev binlerce yolcuyu etkiledi.", "Uykusuzluk hafızanızı etkileyebilir."],
+    ["Pili bittiğinde telefon işe yaramaz.", "Yollar değiştiği için eski harita işe yaramazdı."],
+    [
+      "Bir kitapçıda tesadüfen tanıştık ve arkadaş olduk.",
+      "Eski mektubu temizlik yaparken tesadüfen buldu."
+    ],
+    [
+      "İyi beslenmek hastalığa karşı direncinizi artırır.",
+      "Bilim insanları bitkinin hastalığa karşı direncini inceliyor."
+    ],
+    [
+      "Eski bina rengi yüzünden Kırmızı Ev olarak bilinir.",
+      "Bu çiçek sabah yıldızı olarak da bilinir."
+    ],
+    ["Nehir denizden hemen önce ikiye bölünür.", "Yol burada ikiye ayrılıyor, tabelaları izleyin."],
+    [
+      "Tek bir mutasyon bir çiçeğin rengini değiştirebilir.",
+      "Hastalığa bir gendeki mutasyon neden olur."
+    ],
+    [
+      "Kazaların çoğu evde, genellikle de mutfakta meydana gelir.",
+      "Fırtına herkes uyurken meydana geldi."
+    ],
+    ["Fazla güneş cildinize zararlıdır.", "Bu kimyasallar balıklara zararlıdır."],
+    ["Bu şapka seni güneşten korur.", "Duvar bahçeyi rüzgârdan korur."],
+    [
+      "Ara sıra dışarıda yeriz ama genellikle evde pişiririz.",
+      "Eski okulunu ara sıra, belki yılda bir ziyaret eder."
+    ],
+    [
+      "Duvarlar için istediğiniz belirli bir renk var mı?",
+      "Özellikle bu tren bizim istasyonda durmuyor."
+    ],
+    [
+      "Bodrumdaki suyu dışarı pompalamak zorunda kaldılar.",
+      "Denizciler tekne batmadan suyu dışarı pompaladı."
+    ],
+    ["Fırtına çatıya çok zarar verdi.", "Küçük bir yangın bir ormana ciddi zarar verebilir."],
+    [
+      "Mideniz yiyeceği daha küçük parçalara ayırır.",
+      "Güneş ışığı bazı plastik türlerini yavaş yavaş parçalar."
+    ],
+    ["Kutunun dibini yapışkan bir madde kaplıyordu.", "Polis çantasında beyaz bir madde buldu."],
+    [
+      "Hastalık köyün yarısını yok etti.",
+      "Soğuk bir kış çiftçinin bütün zeytin ağaçlarını yok etti."
+    ],
+    [
+      "Faturaları ödedikten sonra elimizde on sterlin kaldı.",
+      "Arabayı satarsan elinde yalnızca bir bisiklet kalır."
+    ],
+    ["Buzdolabında neredeyse hiç yiyecek kalmamıştı.", "Geçen yaz neredeyse hiç yağmur yağmadı."],
+    [
+      "Uçak kazasında yalnızca iki yolcu hayatta kaldı.",
+      "Çok az bitki aylarca susuz hayatta kalabilir."
+    ],
+    [
+      "Küçük dükkânlar süpermarketlerin güçlü rekabetiyle karşı karşıya.",
+      "Bu şehirde işler için çok rekabet var."
+    ],
+    [
+      "Çalışanlarımızın yarısından fazlasını kadınlar oluşturuyor.",
+      "Bir futbol takımını on bir oyuncu oluşturur."
+    ],
+    [
+      "Kurtarma ekipleri binanın altından iki kişiyi sağ çıkardı.",
+      "Gemi kazasından sağ kurtulanlar haftalarca balıkla beslendi."
+    ],
+    [
+      "Bütün pastayı yedi ve bize hiçbir şey bırakmadı.",
+      "Tatilimizin bütün haftası boyunca yağmur yağdı."
+    ],
+    ["Müzik sevgisini çocuklarına aktardı.", "Bu mesajı müdürünüze iletir misiniz?"],
+    [
+      "Babasının genlerini taşıyor, o yüzden çok uzun boylu.",
+      "Göz rengi hem annenin hem babanın genlerine bağlıdır."
+    ],
+    ["Büyükannemlerin kuşağı televizyonsuz büyüdü.", "Bu tarif bir kuşaktan ötekine geçti."],
+    [
+      "Anahtarları teslim etti ve daireden temelli ayrıldı.",
+      "Hırsız parayı polise teslim etmek zorunda kaldı."
+    ],
+    ["Bu adada yaklaşık on kuş türü yaşıyor.", "Panda, korumamıza ihtiyaç duyan bir türdür."],
+    ["Korkma; bu örümcek tamamen zararsız.", "Yalnızca zararsız bir şakaydı ama o kızdı."],
+    ["Bu fotoğrafları yeni telefonuma aktarmam gerekiyor.", "Banka parayı yanlış hesaba aktardı."],
+    ["Yeni makine işi hızlandırdı.", "Ilık su eklemek süreci hızlandırır."],
+    ["Fiyatlar epeyce arttı, bu yüzden daha az alıyoruz.", "Yeni yol eskisinden epeyce kısa."],
+    [
+      "Basketbolda uzun oyuncuların kısalara karşı üstünlüğü vardır.",
+      "İki dil konuşması ona diğer adaylara karşı üstünlük sağladı."
+    ],
+    ["Hava tahminine göre bu gece kar yağacak.", "Kız kardeşime göre restoran onda kapanıyor."],
+    ["Film gerçek bir hikâyeye dayanıyor.", "Kararı yılların deneyimine dayanıyordu."],
+    ["Küçük konsere tam beş yüz kişi geldi.", "Günde on bardağa kadar çay içebilir."],
+    [
+      "Okulumuzda her üç öğrenciden biri derse yürüyerek gider.",
+      "Bu sokaktaki her üç daireden biri boş."
+    ],
+    ["Bu ilacı reçetesiz alamazsınız.", "Doktor bana ağrı için bir reçete yazdı."],
+    [
+      "Ustanın tahmini, son maliyetten çok daha düşüktü.",
+      "Bu yalnızca bir tahmin; kesin sayıyı kimse bilmiyor."
+    ],
+    [
+      "Son veriler bu yıl daha az turist geldiğini gösteriyor.",
+      "Toplantıdan önce satış rakamlarını kontrol etti."
+    ],
+    [
+      "Burada otobüsler sık sık, yaklaşık beş dakikada bir geçer.",
+      "Sık sık hastalanıyor, bu yüzden birçok dersi kaçırıyor."
+    ],
+    [
+      "Doktor boğaz ağrım için birkaç hap yazdı.",
+      "Güçlü ağrı kesicileri yalnızca doktor yazabilir."
+    ],
+    ["Oda soğuktu; üstelik berbat kokuyordu.", "İş eve yakın. Üstelik maaşı da iyi."],
+    [
+      "Bu aleti yanlış kullananlar kendilerini yaralayabilir.",
+      "Şirketin parasını kötüye kullandığı için işini kaybetti."
+    ],
+    ["Mutfaktaki bu dağınıklıktan kim sorumlu?", "Kazadan sürücü sorumluydu."],
+    ["Çiftçilik zor iştir, özellikle kışın.", "Vadideki ailelerin çoğu tarımla geçinir."],
+    [
+      "Bugün mağazadaki her şey yüzde yirmi daha ucuz.",
+      "Öğrencilerin yalnızca yüzde onu sınavda kaldı."
+    ],
+    [
+      "Polis meydanda on bin kişi olduğunu tahmin etti.",
+      "Onarımın ne kadar süreceğini tahmin etmek zor."
+    ],
+    ["Amcam tavuk yetiştirir ve yumurtalarını satar.", "Koyunlar yünleri için yetiştiriliyor."],
+    [
+      "Geçen yıl eve yeni bir yatak odası eklendi.",
+      "Servis etmeden önce çorbaya biraz tuz ekleyin."
+    ],
+    ["İlk trene yetişmek için erken kalktı.", "Borçlarını ödemek için arabasını sattı."],
+    ["Çiftçi tavuklara iki çuval yem taşıdı.", "Hayvan yemi bu kış çok pahalandı."],
+    [
+      "Maden sıcak ve karanlık; bu koşullarda kimse uzun süre çalışamaz.",
+      "Yol buzla kaplıydı. Bu koşullarda araba kullanmak tehlikelidir."
+    ],
+    [
+      "Domatesler güneşli bir bahçede iyi gelişir.",
+      "Şirketin geçen yıl işleri iyi gitti ve iki yeni mağaza açtı."
+    ],
+    [
+      "Sıcak yüzeyle doğrudan temastan kaçının.",
+      "Yöneticilerin müşterileriyle doğrudan teması olmalı."
+    ],
+    [
+      "Patronuna yalan söyledi ve sonuçlarına katlanmak zorunda kaldı.",
+      "Küçük bir hatanın ciddi sonuçları olabilir."
+    ],
+    [
+      "İkinci bir test doktorun ilk görüşünü doğruladı.",
+      "Lütfen rezervasyonumuzu doğrulamak için oteli arayın."
+    ],
+    ["Yolculuk altı saatten fazla sürdü.", "Yüzden fazla çift ayakkabısı var."],
+    ["Tuhaf davranışının nedenini kimse bilmiyordu.", "İşinden ayrılmasının iki nedenini söyledi."],
+    [
+      "Ben salatayı yaptım. Bu arada Ali sofrayı kurdu.",
+      "Otobüs altıda gelecek; bu arada bir kahve içelim."
+    ],
+    [
+      "Kış olduğu için otel büyük ölçüde boştu.",
+      "Başarıları büyük ölçüde sıkı çalışma sayesindeydi."
+    ],
+    [
+      "Küçük kafe haftada yaklaşık beş yüz sterlin kazandırıyor.",
+      "Boş odayı kiraya vermek biraz ek para getirebilir."
+    ],
+    ["Dükkân ilk yılında küçük bir kâr etti.", "Evi ucuza aldı ve kârla sattı."],
+    ["Yazlık iş değil, uzun süreli bir iş arıyor.", "İlacın uzun süreli etkileri hâlâ bilinmiyor."],
+    [
+      "Kötü günler için hep biraz parayı yedekte tutarım.",
+      "Antrenör en iyi oyuncusunu ikinci yarı için yedekte tuttu."
+    ],
+    ["Herkes seni anlayabilsin diye yavaş konuş.", "Unutmasın diye numarayı yazdı."],
+    ["Sahilde olabildiğince uzun kaldık.", "Kapıyı olabildiğince uzun süre kapalı tut."],
+    ["Yaşlılar erken uyanma eğilimindedir.", "Fiyatlar tatillerden önce genellikle yükselir."],
+    ["Lütfen uçak durana kadar yerlerinizde kalın.", "Dükkân pazartesiye kadar kapalı kalacak."],
+    ["Eski öğretmenimizden pek çok şey öğrendik.", "Fırtına havaalanında pek çok soruna yol açtı."],
+    ["Şiddetli yağmur yağıyordu. Yine de maçı bitirdiler.", "Araba eski; yine de hiç bozulmadı."],
+    [
+      "Okul zorbalığı durdurmak için önlemler aldı.",
+      "Yangından sonra yeni güvenlik önlemleri getirildi."
+    ],
+    [
+      "Görevin beklediğimizden zor olduğu ortaya çıktı.",
+      "Öğüdünün çok yararlı olduğu sonunda ortaya çıktı."
+    ],
+    [
+      "İnekler ve koyunlar yaygın çiftlik hayvanlarıdır.",
+      "Çocuklar kahvaltıdan önce çiftlik hayvanlarını besledi."
+    ],
+    ["Bütün kamu binalarında sigara içmek yasaktır.", "Okul derste cep telefonlarını yasakladı."],
+    ["Şirket masraflarını yüzde on azalttı.", "Yediğimiz şeker miktarını azaltmalıyız."],
+    [
+      "Ziyaretçilerin sayısı geçen yıldan beri iki katına çıktı.",
+      "Şehirdeki arabaların sayısı artıyor."
+    ],
+    [
+      "Kalp hastalığı çoğu zaman sigarayla bağlantılıdır.",
+      "İki soygun birbiriyle bağlantılı olabilir."
+    ],
+    [
+      "Işıkları kapatmak elektrik faturanızı azaltır.",
+      "Sürücüler okulların yakınında hızlarını azaltmalıdır."
+    ],
+    ["Pikniğimiz havaya bağlı olacak.", "Fiyat odanın büyüklüğüne bağlı."],
+    ["Ona en baştan borç vermemeliydin.", "Haritayı en baştan getirseydin kaybolmazdık."],
+    [
+      "Yoksul ailelerden gelen öğrenciler devletten mali destek alıyor.",
+      "Tiyatro mali destek olmadan açık kalamaz."
+    ],
+    [
+      "Denemeye devam edersen sonunda başarırsın.",
+      "İlk denemeleri başarısız oldu ama ikincisi başarılı oldu."
+    ],
+    [
+      "Bir restoran mutfağında iyi hijyen şarttır.",
+      "Diş hekimi bize hijyen ve temiz dişler üzerine bir konuşma yaptı."
+    ],
+    [
+      "Aşı çocukları kızamığa karşı korur.",
+      "Doktorlar altmış yaşın üstündeki herkese grip aşısı yaptı."
+    ],
+    [
+      "Hata yapmak dil öğrenmenin bir parçasıdır.",
+      "Bahçe bir zamanlar büyük bir parkın parçasıydı."
+    ],
+    [
+      "Ağır çantalar eve dönerken bizi yavaşlattı.",
+      "Çok sayıda açık program bilgisayarı yavaşlatır."
+    ],
+    [
+      "Önce daha az şeker yedi, sonra onu tümüyle bıraktı.",
+      "Eski fabrika sonunda tümüyle kapatıldı."
+    ],
+    [
+      "Müze yaşamın balıklardan insana evrimini gösteriyor.",
+      "Öğretmenimiz evrimin zürafaları nasıl bu kadar uzun yaptığını anlattı."
+    ],
+    ["Bir gün deniz kenarında yaşamak isterim.", "Bu öğüt için bir gün bana teşekkür edeceksin."],
+    [
+      "Lütfen bu bardakları büyük bir özenle taşıyın.",
+      "Mektup tek bir hata olmadan, özenle yazılmıştı."
+    ],
+    [
+      "Hastane tren kazasından sonra otuz kişiyi tedavi etti.",
+      "Doktorlar bu hastalığı basit haplarla tedavi edebilir."
+    ]
+  ]
+}

@@ -1,0 +1,3640 @@
+{
+  "id": "the-medicines-that-stop-working",
+  "title": "The Medicines That Stop Working",
+  "level": "B2",
+  "status": "draft",
+  "genre": "real",
+  "topic": "science",
+  "sources": [
+    {
+      "title": "Antimicrobial resistance",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+    },
+    {
+      "title": "Stop using antibiotics in healthy animals to prevent the spread of antibiotic resistance",
+      "publisher": "World Health Organization, 7 November 2017",
+      "url": "https://www.who.int/news/item/07-11-2017-stop-using-antibiotics-in-healthy-animals-to-prevent-the-spread-of-antibiotic-resistance"
+    },
+    {
+      "title": "Antibiotics",
+      "publisher": "University of Utah, Genetic Science Learning Center",
+      "url": "https://learn.genetics.utah.edu/content/microbiome/antibiotics"
+    },
+    {
+      "title": "How do antibiotics work?",
+      "publisher": "ReAct – Action on Antibiotic Resistance",
+      "url": "https://www.reactgroup.org/toolbox/understand/antibiotics/how-do-antibiotics-work/"
+    },
+    {
+      "title": "Resistance mechanisms in bacteria",
+      "publisher": "ReAct – Action on Antibiotic Resistance",
+      "url": "https://www.reactgroup.org/toolbox/understand/antibiotic-resistance/resistance-mechanisms-in-bacteria/"
+    },
+    {
+      "title": "Mutation and selection",
+      "publisher": "ReAct – Action on Antibiotic Resistance",
+      "url": "https://www.reactgroup.org/toolbox/understand/antibiotic-resistance/mutation-and-selection/"
+    },
+    {
+      "title": "Transfer of antibiotic resistance",
+      "publisher": "ReAct – Action on Antibiotic Resistance",
+      "url": "https://www.reactgroup.org/toolbox/understand/antibiotic-resistance/transfer-of-antibiotic-resistance/"
+    },
+    {
+      "title": "The Antibiotic Resistance Crisis. Part 1: Causes and Threats",
+      "publisher": "Pharmacy and Therapeutics, 2015 (PubMed Central)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4378521/"
+    },
+    {
+      "title": "Antimicrobial resistance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Antimicrobial_resistance"
+    },
+    {
+      "title": "Antibiotic use in livestock",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Antibiotic_use_in_livestock"
+    }
+  ],
+  "paragraphs": [
+    [
+      "Until the 1940s, when antibiotics first came into general use, many ordinary bacterial infections could be fatal.",
+      "Antibiotics, which are medicines that kill bacteria or stop them from multiplying, changed this situation completely and have saved millions of lives.",
+      "They have also made modern medicine safer, since both complex surgery and cancer treatment carry a high risk of infection.",
+      "However, these medicines are gradually losing their power, because bacteria are becoming resistant to them, which means that the drugs no longer have any effect."
+    ],
+    [
+      "An antibiotic is effective because it attacks something that bacteria have and human cells lack.",
+      "Many bacteria, for instance, are surrounded by a protective wall, whereas human cells have none.",
+      "Penicillin prevents bacteria from building this wall, and as a result the pressure inside the cell becomes so great that it bursts.",
+      "Other antibiotics interfere with the way in which bacteria make proteins or copy their DNA.",
+      "Viruses, on the other hand, are not affected by antibiotics at all, and that is why such medicines are useless against colds and flu."
+    ],
+    [
+      "Resistance often begins by chance.",
+      "Whenever a bacterium divides, it has to copy its DNA, and small mistakes, known as mutations, sometimes occur.",
+      "Some of these are harmful to the bacterium, but occasionally one happens to protect it from a particular antibiotic.",
+      "Some resistant bacteria pump the drug out before it can do any damage, while others produce a substance that breaks it down.",
+      "When the antibiotic is taken, the ordinary bacteria are wiped out, but the resistant ones survive and are left with hardly any competition.",
+      "Since many bacteria can multiply within hours, these survivors may soon make up almost the entire population."
+    ],
+    [
+      "What makes the problem worse is that bacteria do not only pass on their genes to the next generation.",
+      "They can also hand them over to their neighbours, even to those of a different species.",
+      "A harmless bacterium may therefore carry a gene for resistance and transfer it to a dangerous one.",
+      "In all these cases, it is the bacteria that become resistant, not the person who takes the medicine."
+    ],
+    [
+      "Resistance is a natural process, but human behaviour has speeded it up considerably.",
+      "The more often antibiotics are used, the more often resistant bacteria are given an advantage over the rest.",
+      "In medicine, many prescriptions are unnecessary: according to one estimate based on American figures, as many as one in three.",
+      "Antibiotics are frequently prescribed for colds, sometimes because patients, or the parents of sick children, expect to be given them.",
+      "In many countries, moreover, they can be bought without a prescription, which makes it even easier to misuse them."
+    ],
+    [
+      "Farming is also responsible for a large part of the problem.",
+      "It has been estimated that about 73 per cent of all the antibiotics sold in the world are used in animals raised for food.",
+      "Not all of these animals are ill: in many cases, small amounts are added to their feed in order to prevent disease or to make them grow faster.",
+      "Under such conditions resistant bacteria do well, and they may then reach humans through meat, through direct contact with animals or through water that runs off farms."
+    ],
+    [
+      "The consequences are already being felt.",
+      "According to the World Health Organization, about one in six bacterial infections confirmed in laboratories in 2023 was resistant to antibiotic treatment.",
+      "In 2019, resistant bacteria were directly responsible for the deaths of more than a million people.",
+      "Meanwhile, few new antibiotics are being developed, and the reasons for this are largely economic.",
+      "Because antibiotics are taken for only a short time, they bring in far less profit than drugs for long-term illnesses.",
+      "Moreover, doctors tend to keep a new antibiotic in reserve for the most serious cases, so that it remains effective for as long as possible."
+    ],
+    [
+      "Nevertheless, a great deal can be done, and some measures have already proved successful.",
+      "In 2006, the European Union banned the use of antibiotics to make farm animals grow faster.",
+      "In Britain, sales of antibiotics for such animals were cut by about half in five years, largely without new laws.",
+      "In 2024, world leaders agreed to reduce the number of deaths linked to resistance by ten per cent by 2030.",
+      "Whether they succeed will depend on several things: better hygiene and vaccines, which prevent infections in the first place, tests which show quickly if an antibiotic is really needed, and financial support for the development of new drugs.",
+      "Resistance cannot be stopped altogether, since it is part of evolution, but it can be slowed down.",
+      "Unless antibiotics are used with greater care, however, infections that are easy to treat today may one day become fatal again."
+    ]
+  ],
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "Why does penicillin not damage human cells?",
+      "options": [
+        "They repair their walls very quickly.",
+        "They pump the medicine out.",
+        "They do not have the wall that it attacks.",
+        "They are too large to be affected."
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "Antibiotics can shorten a cold, but only if they are taken early.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "Some of these are harmful to the bacterium, but occasionally one happens to protect it from a particular antibiotic.",
+      "word": "one",
+      "options": ["a mutation", "a bacterium", "an antibiotic"],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "What happens when an antibiotic is used where a few resistant bacteria are present?",
+      "options": [
+        "They lose their resistance.",
+        "They can multiply with few rivals left.",
+        "They are killed more slowly than the others.",
+        "They change the ordinary bacteria into viruses."
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "A bacterium that does no harm itself can give resistance to one that causes disease.",
+      "answer": true
+    },
+    {
+      "kind": "reference",
+      "sentence": "They can also hand them over to their neighbours, even to those of a different species.",
+      "word": "those",
+      "options": ["genes", "generations", "neighbours"],
+      "answer": 2
+    },
+    {
+      "kind": "choice",
+      "question": "What is the main point of the paragraph about medicine?",
+      "options": [
+        "Doctors do not know enough about colds.",
+        "Antibiotics have become too expensive.",
+        "Many people cannot get the medicines they need.",
+        "Antibiotics are often taken when they are not needed."
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "Farm animals receive antibiotics only when they are ill.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why do companies have little reason to develop new antibiotics?",
+      "options": [
+        "They earn more from medicines that are taken for a long time.",
+        "The European Union has banned most of them.",
+        "Resistant bacteria are too rare to study.",
+        "Doctors prefer to use vaccines."
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "In Britain, sales of antibiotics for farm animals fell sharply, although few new laws were made.",
+      "answer": true
+    }
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Medicines", "noun", "medicine"],
+        ["That", "function"],
+        ["Stop", "verb", "stop"],
+        ["Working", "verb", "work"]
+      ],
+      "units": [
+        {
+          "words": [3, 4],
+          "kind": "grammar",
+          "base": "stop + -ing"
+        }
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["Until", "function"],
+            ["the", "function"],
+            ["1940s", "number"],
+            ["when", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["first", "adverb", "first"],
+            ["came", "verb", "come"],
+            ["into", "function"],
+            ["general", "adjective", "general"],
+            ["use", "noun", "use"],
+            ["many", "function"],
+            ["ordinary", "adjective", "ordinary"],
+            ["bacterial", "adjective", "bacterial"],
+            ["infections", "noun", "infection"],
+            ["could", "function"],
+            ["be", "function"],
+            ["fatal", "adjective", "fatal"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 9],
+              "kind": "collocation",
+              "base": "come into use"
+            },
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "bacterial infection"
+            },
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "could + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Antibiotics", "noun", "antibiotic"],
+            ["which", "function"],
+            ["are", "function"],
+            ["medicines", "noun", "medicine"],
+            ["that", "function"],
+            ["kill", "verb", "kill"],
+            ["bacteria", "noun", "bacterium"],
+            ["or", "function"],
+            ["stop", "verb", "stop"],
+            ["them", "function"],
+            ["from", "function"],
+            ["multiplying", "verb", "multiply"],
+            ["changed", "verb", "change"],
+            ["this", "function"],
+            ["situation", "noun", "situation"],
+            ["completely", "adverb", "completely"],
+            ["and", "function"],
+            ["have", "function"],
+            ["saved", "verb", "save"],
+            ["millions", "noun", "million"],
+            ["of", "function"],
+            ["lives", "noun", "life"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10, 11],
+              "kind": "grammar",
+              "base": "stop … from + -ing"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [18, 21],
+              "kind": "collocation",
+              "base": "save lives"
+            },
+            {
+              "words": [19, 20],
+              "kind": "fixed-phrase",
+              "base": "millions of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["have", "function"],
+            ["also", "adverb", "also"],
+            ["made", "verb", "make"],
+            ["modern", "adjective", "modern"],
+            ["medicine", "noun", "medicine"],
+            ["safer", "adjective", "safe"],
+            ["since", "function"],
+            ["both", "function"],
+            ["complex", "adjective", "complex"],
+            ["surgery", "noun", "surgery"],
+            ["and", "function"],
+            ["cancer", "noun", "cancer"],
+            ["treatment", "noun", "treatment"],
+            ["carry", "verb", "carry"],
+            ["a", "function"],
+            ["high", "adjective", "high"],
+            ["risk", "noun", "risk"],
+            ["of", "function"],
+            ["infection", "noun", "infection"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [8, 11],
+              "kind": "fixed-phrase",
+              "base": "both … and"
+            },
+            {
+              "words": [14, 15, 17],
+              "kind": "collocation",
+              "base": "carry a risk"
+            },
+            {
+              "words": [16, 17],
+              "kind": "collocation",
+              "base": "high risk"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["However", "adverb", "however"],
+            ["these", "function"],
+            ["medicines", "noun", "medicine"],
+            ["are", "function"],
+            ["gradually", "adverb", "gradually"],
+            ["losing", "verb", "lose"],
+            ["their", "function"],
+            ["power", "noun", "power"],
+            ["because", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["are", "function"],
+            ["becoming", "verb", "become"],
+            ["resistant", "adjective", "resistant"],
+            ["to", "function"],
+            ["them", "function"],
+            ["which", "function"],
+            ["means", "verb", "mean"],
+            ["that", "function"],
+            ["the", "function"],
+            ["drugs", "noun", "drug"],
+            ["no", "function"],
+            ["longer", "adverb", "long"],
+            ["have", "verb", "have"],
+            ["any", "function"],
+            ["effect", "noun", "effect"]
+          ],
+          "units": [
+            {
+              "words": [3, 5],
+              "kind": "grammar",
+              "base": "be + -ing"
+            },
+            {
+              "words": [10, 11],
+              "kind": "grammar",
+              "base": "be + -ing"
+            },
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "resistant to"
+            },
+            {
+              "words": [20, 21],
+              "kind": "fixed-phrase",
+              "base": "no longer"
+            },
+            {
+              "words": [22, 24],
+              "kind": "collocation",
+              "base": "have an effect"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["An", "function"],
+            ["antibiotic", "noun", "antibiotic"],
+            ["is", "function"],
+            ["effective", "adjective", "effective"],
+            ["because", "function"],
+            ["it", "function"],
+            ["attacks", "verb", "attack"],
+            ["something", "function"],
+            ["that", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["have", "verb", "have"],
+            ["and", "function"],
+            ["human", "adjective", "human"],
+            ["cells", "noun", "cell"],
+            ["lack", "verb", "lack"]
+          ]
+        },
+        {
+          "words": [
+            ["Many", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["for", "function"],
+            ["instance", "noun", "instance"],
+            ["are", "function"],
+            ["surrounded", "verb", "surround"],
+            ["by", "function"],
+            ["a", "function"],
+            ["protective", "adjective", "protective"],
+            ["wall", "noun", "wall"],
+            ["whereas", "function"],
+            ["human", "adjective", "human"],
+            ["cells", "noun", "cell"],
+            ["have", "verb", "have"],
+            ["none", "function"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "for instance"
+            },
+            {
+              "words": [4, 5],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "surrounded by"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Penicillin", "noun", "penicillin"],
+            ["prevents", "verb", "prevent"],
+            ["bacteria", "noun", "bacterium"],
+            ["from", "function"],
+            ["building", "verb", "build"],
+            ["this", "function"],
+            ["wall", "noun", "wall"],
+            ["and", "function"],
+            ["as", "function"],
+            ["a", "function"],
+            ["result", "noun", "result"],
+            ["the", "function"],
+            ["pressure", "noun", "pressure"],
+            ["inside", "function"],
+            ["the", "function"],
+            ["cell", "noun", "cell"],
+            ["becomes", "verb", "become"],
+            ["so", "function"],
+            ["great", "adjective", "great"],
+            ["that", "function"],
+            ["it", "function"],
+            ["bursts", "verb", "burst"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3, 4],
+              "kind": "grammar",
+              "base": "prevent … from + -ing"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "fixed-phrase",
+              "base": "as a result"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "grammar",
+              "base": "so + adjective + that"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Other", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["interfere", "verb", "interfere"],
+            ["with", "function"],
+            ["the", "function"],
+            ["way", "noun", "way"],
+            ["in", "function"],
+            ["which", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["make", "verb", "make"],
+            ["proteins", "noun", "protein"],
+            ["or", "function"],
+            ["copy", "verb", "copy"],
+            ["their", "function"],
+            ["DNA", "noun", "DNA"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "interfere with"
+            },
+            {
+              "words": [4, 5, 6, 7],
+              "kind": "grammar",
+              "base": "the way in which + clause"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Viruses", "noun", "virus"],
+            ["on", "function"],
+            ["the", "function"],
+            ["other", "function"],
+            ["hand", "noun", "hand"],
+            ["are", "function"],
+            ["not", "function"],
+            ["affected", "verb", "affect"],
+            ["by", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["at", "function"],
+            ["all", "function"],
+            ["and", "function"],
+            ["that", "function"],
+            ["is", "function"],
+            ["why", "function"],
+            ["such", "function"],
+            ["medicines", "noun", "medicine"],
+            ["are", "function"],
+            ["useless", "adjective", "useless"],
+            ["against", "function"],
+            ["colds", "noun", "cold"],
+            ["and", "function"],
+            ["flu", "noun", "flu"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "on the other hand"
+            },
+            {
+              "words": [5, 6, 7],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [6, 10, 11],
+              "kind": "fixed-phrase",
+              "base": "not at all"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "fixed-phrase",
+              "base": "that is why"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Resistance", "noun", "resistance"],
+            ["often", "adverb", "often"],
+            ["begins", "verb", "begin"],
+            ["by", "function"],
+            ["chance", "noun", "chance"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "fixed-phrase",
+              "base": "by chance"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Whenever", "function"],
+            ["a", "function"],
+            ["bacterium", "noun", "bacterium"],
+            ["divides", "verb", "divide"],
+            ["it", "function"],
+            ["has", "function"],
+            ["to", "function"],
+            ["copy", "verb", "copy"],
+            ["its", "function"],
+            ["DNA", "noun", "DNA"],
+            ["and", "function"],
+            ["small", "adjective", "small"],
+            ["mistakes", "noun", "mistake"],
+            ["known", "verb", "know"],
+            ["as", "function"],
+            ["mutations", "noun", "mutation"],
+            ["sometimes", "adverb", "sometimes"],
+            ["occur", "verb", "occur"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "grammar",
+              "base": "have to + verb"
+            },
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "known as"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Some", "function"],
+            ["of", "function"],
+            ["these", "function"],
+            ["are", "function"],
+            ["harmful", "adjective", "harmful"],
+            ["to", "function"],
+            ["the", "function"],
+            ["bacterium", "noun", "bacterium"],
+            ["but", "function"],
+            ["occasionally", "adverb", "occasionally"],
+            ["one", "function"],
+            ["happens", "verb", "happen"],
+            ["to", "function"],
+            ["protect", "verb", "protect"],
+            ["it", "function"],
+            ["from", "function"],
+            ["a", "function"],
+            ["particular", "adjective", "particular"],
+            ["antibiotic", "noun", "antibiotic"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "collocation",
+              "base": "harmful to"
+            },
+            {
+              "words": [11, 12, 13],
+              "kind": "grammar",
+              "base": "happen to + verb"
+            },
+            {
+              "words": [13, 15],
+              "kind": "collocation",
+              "base": "protect from"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Some", "function"],
+            ["resistant", "adjective", "resistant"],
+            ["bacteria", "noun", "bacterium"],
+            ["pump", "verb", "pump"],
+            ["the", "function"],
+            ["drug", "noun", "drug"],
+            ["out", "function"],
+            ["before", "function"],
+            ["it", "function"],
+            ["can", "function"],
+            ["do", "verb", "do"],
+            ["any", "function"],
+            ["damage", "noun", "damage"],
+            ["while", "function"],
+            ["others", "function"],
+            ["produce", "verb", "produce"],
+            ["a", "function"],
+            ["substance", "noun", "substance"],
+            ["that", "function"],
+            ["breaks", "verb", "break"],
+            ["it", "function"],
+            ["down", "function"]
+          ],
+          "units": [
+            {
+              "words": [3, 6],
+              "kind": "phrasal-verb",
+              "base": "pump out"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [10, 12],
+              "kind": "collocation",
+              "base": "do damage"
+            },
+            {
+              "words": [19, 21],
+              "kind": "phrasal-verb",
+              "base": "break down"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["the", "function"],
+            ["antibiotic", "noun", "antibiotic"],
+            ["is", "function"],
+            ["taken", "verb", "take"],
+            ["the", "function"],
+            ["ordinary", "adjective", "ordinary"],
+            ["bacteria", "noun", "bacterium"],
+            ["are", "function"],
+            ["wiped", "verb", "wipe"],
+            ["out", "function"],
+            ["but", "function"],
+            ["the", "function"],
+            ["resistant", "adjective", "resistant"],
+            ["ones", "function"],
+            ["survive", "verb", "survive"],
+            ["and", "function"],
+            ["are", "function"],
+            ["left", "verb", "leave"],
+            ["with", "function"],
+            ["hardly", "adverb", "hardly"],
+            ["any", "function"],
+            ["competition", "noun", "competition"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "phrasal-verb",
+              "base": "wipe out"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "phrasal-verb",
+              "base": "be left with"
+            },
+            {
+              "words": [20, 21],
+              "kind": "fixed-phrase",
+              "base": "hardly any"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Since", "function"],
+            ["many", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["can", "function"],
+            ["multiply", "verb", "multiply"],
+            ["within", "function"],
+            ["hours", "noun", "hour"],
+            ["these", "function"],
+            ["survivors", "noun", "survivor"],
+            ["may", "function"],
+            ["soon", "adverb", "soon"],
+            ["make", "verb", "make"],
+            ["up", "function"],
+            ["almost", "adverb", "almost"],
+            ["the", "function"],
+            ["entire", "adjective", "entire"],
+            ["population", "noun", "population"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [9, 11, 12],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [11, 12],
+              "kind": "phrasal-verb",
+              "base": "make up"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["What", "function"],
+            ["makes", "verb", "make"],
+            ["the", "function"],
+            ["problem", "noun", "problem"],
+            ["worse", "adjective", "bad"],
+            ["is", "function"],
+            ["that", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["do", "function"],
+            ["not", "function"],
+            ["only", "adverb", "only"],
+            ["pass", "verb", "pass"],
+            ["on", "function"],
+            ["their", "function"],
+            ["genes", "noun", "gene"],
+            ["to", "function"],
+            ["the", "function"],
+            ["next", "adjective", "next"],
+            ["generation", "noun", "generation"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 5, 6],
+              "kind": "grammar",
+              "base": "what + clause + is that"
+            },
+            {
+              "words": [11, 12],
+              "kind": "phrasal-verb",
+              "base": "pass on"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["can", "function"],
+            ["also", "adverb", "also"],
+            ["hand", "verb", "hand"],
+            ["them", "function"],
+            ["over", "function"],
+            ["to", "function"],
+            ["their", "function"],
+            ["neighbours", "noun", "neighbour"],
+            ["even", "adverb", "even"],
+            ["to", "function"],
+            ["those", "function"],
+            ["of", "function"],
+            ["a", "function"],
+            ["different", "adjective", "different"],
+            ["species", "noun", "species"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [3, 5],
+              "kind": "phrasal-verb",
+              "base": "hand over"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["harmless", "adjective", "harmless"],
+            ["bacterium", "noun", "bacterium"],
+            ["may", "function"],
+            ["therefore", "adverb", "therefore"],
+            ["carry", "verb", "carry"],
+            ["a", "function"],
+            ["gene", "noun", "gene"],
+            ["for", "function"],
+            ["resistance", "noun", "resistance"],
+            ["and", "function"],
+            ["transfer", "verb", "transfer"],
+            ["it", "function"],
+            ["to", "function"],
+            ["a", "function"],
+            ["dangerous", "adjective", "dangerous"],
+            ["one", "function"]
+          ],
+          "units": [
+            {
+              "words": [3, 5],
+              "kind": "grammar",
+              "base": "may + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["all", "function"],
+            ["these", "function"],
+            ["cases", "noun", "case"],
+            ["it", "function"],
+            ["is", "function"],
+            ["the", "function"],
+            ["bacteria", "noun", "bacterium"],
+            ["that", "function"],
+            ["become", "verb", "become"],
+            ["resistant", "adjective", "resistant"],
+            ["not", "function"],
+            ["the", "function"],
+            ["person", "noun", "person"],
+            ["who", "function"],
+            ["takes", "verb", "take"],
+            ["the", "function"],
+            ["medicine", "noun", "medicine"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6, 7, 8],
+              "kind": "grammar",
+              "base": "it is … that"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Resistance", "noun", "resistance"],
+            ["is", "function"],
+            ["a", "function"],
+            ["natural", "adjective", "natural"],
+            ["process", "noun", "process"],
+            ["but", "function"],
+            ["human", "adjective", "human"],
+            ["behaviour", "noun", "behaviour"],
+            ["has", "function"],
+            ["speeded", "verb", "speed"],
+            ["it", "function"],
+            ["up", "function"],
+            ["considerably", "adverb", "considerably"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [9, 11],
+              "kind": "phrasal-verb",
+              "base": "speed up"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["more", "adverb", "much"],
+            ["often", "adverb", "often"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["are", "function"],
+            ["used", "verb", "use"],
+            ["the", "function"],
+            ["more", "adverb", "much"],
+            ["often", "adverb", "often"],
+            ["resistant", "adjective", "resistant"],
+            ["bacteria", "noun", "bacterium"],
+            ["are", "function"],
+            ["given", "verb", "give"],
+            ["an", "function"],
+            ["advantage", "noun", "advantage"],
+            ["over", "function"],
+            ["the", "function"],
+            ["rest", "noun", "rest"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 6, 7],
+              "kind": "grammar",
+              "base": "the more … the more"
+            },
+            {
+              "words": [4, 5],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "collocation",
+              "base": "an advantage over"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["medicine", "noun", "medicine"],
+            ["many", "function"],
+            ["prescriptions", "noun", "prescription"],
+            ["are", "function"],
+            ["unnecessary", "adjective", "unnecessary"],
+            ["according", "function"],
+            ["to", "function"],
+            ["one", "function"],
+            ["estimate", "noun", "estimate"],
+            ["based", "verb", "base"],
+            ["on", "function"],
+            ["American", "adjective", "American"],
+            ["figures", "noun", "figure"],
+            ["as", "function"],
+            ["many", "function"],
+            ["as", "function"],
+            ["one", "number"],
+            ["in", "function"],
+            ["three", "number"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "according to"
+            },
+            {
+              "words": [10, 11],
+              "kind": "collocation",
+              "base": "based on"
+            },
+            {
+              "words": [14, 15, 16],
+              "kind": "fixed-phrase",
+              "base": "as many as"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "fixed-phrase",
+              "base": "one in three"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Antibiotics", "noun", "antibiotic"],
+            ["are", "function"],
+            ["frequently", "adverb", "frequently"],
+            ["prescribed", "verb", "prescribe"],
+            ["for", "function"],
+            ["colds", "noun", "cold"],
+            ["sometimes", "adverb", "sometimes"],
+            ["because", "function"],
+            ["patients", "noun", "patient"],
+            ["or", "function"],
+            ["the", "function"],
+            ["parents", "noun", "parent"],
+            ["of", "function"],
+            ["sick", "adjective", "sick"],
+            ["children", "noun", "child"],
+            ["expect", "verb", "expect"],
+            ["to", "function"],
+            ["be", "function"],
+            ["given", "verb", "give"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [1, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "grammar",
+              "base": "to be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["many", "function"],
+            ["countries", "noun", "country"],
+            ["moreover", "adverb", "moreover"],
+            ["they", "function"],
+            ["can", "function"],
+            ["be", "function"],
+            ["bought", "verb", "buy"],
+            ["without", "function"],
+            ["a", "function"],
+            ["prescription", "noun", "prescription"],
+            ["which", "function"],
+            ["makes", "verb", "make"],
+            ["it", "function"],
+            ["even", "adverb", "even"],
+            ["easier", "adjective", "easy"],
+            ["to", "function"],
+            ["misuse", "verb", "misuse"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "grammar",
+              "base": "can be + past participle"
+            },
+            {
+              "words": [12, 13, 15, 16, 17],
+              "kind": "grammar",
+              "base": "make it + adjective + to + verb"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Farming", "noun", "farming"],
+            ["is", "function"],
+            ["also", "adverb", "also"],
+            ["responsible", "adjective", "responsible"],
+            ["for", "function"],
+            ["a", "function"],
+            ["large", "adjective", "large"],
+            ["part", "noun", "part"],
+            ["of", "function"],
+            ["the", "function"],
+            ["problem", "noun", "problem"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "collocation",
+              "base": "responsible for"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["has", "function"],
+            ["been", "function"],
+            ["estimated", "verb", "estimate"],
+            ["that", "function"],
+            ["about", "adverb", "about"],
+            ["73", "number"],
+            ["per", "function"],
+            ["cent", "noun", "per cent"],
+            ["of", "function"],
+            ["all", "function"],
+            ["the", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["sold", "verb", "sell"],
+            ["in", "function"],
+            ["the", "function"],
+            ["world", "noun", "world"],
+            ["are", "function"],
+            ["used", "verb", "use"],
+            ["in", "function"],
+            ["animals", "noun", "animal"],
+            ["raised", "verb", "raise"],
+            ["for", "function"],
+            ["food", "noun", "food"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3, 4],
+              "kind": "grammar",
+              "base": "it has been + past participle + that"
+            },
+            {
+              "words": [7, 8],
+              "kind": "fixed-phrase",
+              "base": "per cent"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Not", "function"],
+            ["all", "function"],
+            ["of", "function"],
+            ["these", "function"],
+            ["animals", "noun", "animal"],
+            ["are", "function"],
+            ["ill", "adjective", "ill"],
+            ["in", "function"],
+            ["many", "function"],
+            ["cases", "noun", "case"],
+            ["small", "adjective", "small"],
+            ["amounts", "noun", "amount"],
+            ["are", "function"],
+            ["added", "verb", "add"],
+            ["to", "function"],
+            ["their", "function"],
+            ["feed", "noun", "feed"],
+            ["in", "function"],
+            ["order", "noun", "order"],
+            ["to", "function"],
+            ["prevent", "verb", "prevent"],
+            ["disease", "noun", "disease"],
+            ["or", "function"],
+            ["to", "function"],
+            ["make", "verb", "make"],
+            ["them", "function"],
+            ["grow", "verb", "grow"],
+            ["faster", "adverb", "fast"]
+          ],
+          "units": [
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [13, 14],
+              "kind": "collocation",
+              "base": "add to"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "fixed-phrase",
+              "base": "in order to"
+            },
+            {
+              "words": [24, 25, 26],
+              "kind": "grammar",
+              "base": "make + object + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Under", "function"],
+            ["such", "function"],
+            ["conditions", "noun", "condition"],
+            ["resistant", "adjective", "resistant"],
+            ["bacteria", "noun", "bacterium"],
+            ["do", "verb", "do"],
+            ["well", "adverb", "well"],
+            ["and", "function"],
+            ["they", "function"],
+            ["may", "function"],
+            ["then", "adverb", "then"],
+            ["reach", "verb", "reach"],
+            ["humans", "noun", "human"],
+            ["through", "function"],
+            ["meat", "noun", "meat"],
+            ["through", "function"],
+            ["direct", "adjective", "direct"],
+            ["contact", "noun", "contact"],
+            ["with", "function"],
+            ["animals", "noun", "animal"],
+            ["or", "function"],
+            ["through", "function"],
+            ["water", "noun", "water"],
+            ["that", "function"],
+            ["runs", "verb", "run"],
+            ["off", "function"],
+            ["farms", "noun", "farm"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "under such conditions"
+            },
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "do well"
+            },
+            {
+              "words": [9, 11],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "collocation",
+              "base": "direct contact with"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["consequences", "noun", "consequence"],
+            ["are", "function"],
+            ["already", "adverb", "already"],
+            ["being", "function"],
+            ["felt", "verb", "feel"]
+          ],
+          "units": [
+            {
+              "words": [2, 4, 5],
+              "kind": "grammar",
+              "base": "be being + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["According", "function"],
+            ["to", "function"],
+            ["the", "function"],
+            ["World", "name"],
+            ["Health", "name"],
+            ["Organization", "name"],
+            ["about", "adverb", "about"],
+            ["one", "number"],
+            ["in", "function"],
+            ["six", "number"],
+            ["bacterial", "adjective", "bacterial"],
+            ["infections", "noun", "infection"],
+            ["confirmed", "verb", "confirm"],
+            ["in", "function"],
+            ["laboratories", "noun", "laboratory"],
+            ["in", "function"],
+            ["2023", "number"],
+            ["was", "function"],
+            ["resistant", "adjective", "resistant"],
+            ["to", "function"],
+            ["antibiotic", "adjective", "antibiotic"],
+            ["treatment", "noun", "treatment"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "according to"
+            },
+            {
+              "words": [7, 8, 9],
+              "kind": "fixed-phrase",
+              "base": "one in six"
+            },
+            {
+              "words": [10, 11],
+              "kind": "collocation",
+              "base": "bacterial infection"
+            },
+            {
+              "words": [18, 19],
+              "kind": "collocation",
+              "base": "resistant to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["2019", "number"],
+            ["resistant", "adjective", "resistant"],
+            ["bacteria", "noun", "bacterium"],
+            ["were", "function"],
+            ["directly", "adverb", "directly"],
+            ["responsible", "adjective", "responsible"],
+            ["for", "function"],
+            ["the", "function"],
+            ["deaths", "noun", "death"],
+            ["of", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["a", "function"],
+            ["million", "number"],
+            ["people", "noun", "person"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "collocation",
+              "base": "responsible for"
+            },
+            {
+              "words": [11, 12],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Meanwhile", "adverb", "meanwhile"],
+            ["few", "function"],
+            ["new", "adjective", "new"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["are", "function"],
+            ["being", "function"],
+            ["developed", "verb", "develop"],
+            ["and", "function"],
+            ["the", "function"],
+            ["reasons", "noun", "reason"],
+            ["for", "function"],
+            ["this", "function"],
+            ["are", "function"],
+            ["largely", "adverb", "largely"],
+            ["economic", "adjective", "economic"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "be being + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "reason for"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Because", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["are", "function"],
+            ["taken", "verb", "take"],
+            ["for", "function"],
+            ["only", "adverb", "only"],
+            ["a", "function"],
+            ["short", "adjective", "short"],
+            ["time", "noun", "time"],
+            ["they", "function"],
+            ["bring", "verb", "bring"],
+            ["in", "function"],
+            ["far", "adverb", "far"],
+            ["less", "function"],
+            ["profit", "noun", "profit"],
+            ["than", "function"],
+            ["drugs", "noun", "drug"],
+            ["for", "function"],
+            ["long-term", "adjective", "long-term"],
+            ["illnesses", "noun", "illness"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [10, 11],
+              "kind": "phrasal-verb",
+              "base": "bring in"
+            },
+            {
+              "words": [12, 13, 15],
+              "kind": "grammar",
+              "base": "far less … than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Moreover", "adverb", "moreover"],
+            ["doctors", "noun", "doctor"],
+            ["tend", "verb", "tend"],
+            ["to", "function"],
+            ["keep", "verb", "keep"],
+            ["a", "function"],
+            ["new", "adjective", "new"],
+            ["antibiotic", "noun", "antibiotic"],
+            ["in", "function"],
+            ["reserve", "noun", "reserve"],
+            ["for", "function"],
+            ["the", "function"],
+            ["most", "adverb", "most"],
+            ["serious", "adjective", "serious"],
+            ["cases", "noun", "case"],
+            ["so", "function"],
+            ["that", "function"],
+            ["it", "function"],
+            ["remains", "verb", "remain"],
+            ["effective", "adjective", "effective"],
+            ["for", "function"],
+            ["as", "function"],
+            ["long", "adjective", "long"],
+            ["as", "function"],
+            ["possible", "adjective", "possible"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "grammar",
+              "base": "tend to + verb"
+            },
+            {
+              "words": [4, 8, 9],
+              "kind": "collocation",
+              "base": "keep in reserve"
+            },
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "so that"
+            },
+            {
+              "words": [21, 22, 23, 24],
+              "kind": "fixed-phrase",
+              "base": "as long as possible"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Nevertheless", "adverb", "nevertheless"],
+            ["a", "function"],
+            ["great", "adjective", "great"],
+            ["deal", "noun", "deal"],
+            ["can", "function"],
+            ["be", "function"],
+            ["done", "verb", "do"],
+            ["and", "function"],
+            ["some", "function"],
+            ["measures", "noun", "measure"],
+            ["have", "function"],
+            ["already", "adverb", "already"],
+            ["proved", "verb", "prove"],
+            ["successful", "adjective", "successful"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "a great deal"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "can be + past participle"
+            },
+            {
+              "words": [10, 12],
+              "kind": "grammar",
+              "base": "have + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["2006", "number"],
+            ["the", "function"],
+            ["European", "name"],
+            ["Union", "name"],
+            ["banned", "verb", "ban"],
+            ["the", "function"],
+            ["use", "noun", "use"],
+            ["of", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["to", "function"],
+            ["make", "verb", "make"],
+            ["farm", "noun", "farm"],
+            ["animals", "noun", "animal"],
+            ["grow", "verb", "grow"],
+            ["faster", "adverb", "fast"]
+          ],
+          "units": [
+            {
+              "words": [11, 12, 13, 14],
+              "kind": "grammar",
+              "base": "make + object + verb"
+            },
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "farm animal"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["Britain", "name"],
+            ["sales", "noun", "sale"],
+            ["of", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["for", "function"],
+            ["such", "function"],
+            ["animals", "noun", "animal"],
+            ["were", "function"],
+            ["cut", "verb", "cut"],
+            ["by", "function"],
+            ["about", "adverb", "about"],
+            ["half", "noun", "half"],
+            ["in", "function"],
+            ["five", "number"],
+            ["years", "noun", "year"],
+            ["largely", "adverb", "largely"],
+            ["without", "function"],
+            ["new", "adjective", "new"],
+            ["laws", "noun", "law"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["2024", "number"],
+            ["world", "noun", "world"],
+            ["leaders", "noun", "leader"],
+            ["agreed", "verb", "agree"],
+            ["to", "function"],
+            ["reduce", "verb", "reduce"],
+            ["the", "function"],
+            ["number", "noun", "number"],
+            ["of", "function"],
+            ["deaths", "noun", "death"],
+            ["linked", "verb", "link"],
+            ["to", "function"],
+            ["resistance", "noun", "resistance"],
+            ["by", "function"],
+            ["ten", "number"],
+            ["per", "function"],
+            ["cent", "noun", "per cent"],
+            ["by", "function"],
+            ["2030", "number"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9],
+              "kind": "collocation",
+              "base": "the number of"
+            },
+            {
+              "words": [11, 12],
+              "kind": "collocation",
+              "base": "linked to"
+            },
+            {
+              "words": [16, 17],
+              "kind": "fixed-phrase",
+              "base": "per cent"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Whether", "function"],
+            ["they", "function"],
+            ["succeed", "verb", "succeed"],
+            ["will", "function"],
+            ["depend", "verb", "depend"],
+            ["on", "function"],
+            ["several", "function"],
+            ["things", "noun", "thing"],
+            ["better", "adjective", "good"],
+            ["hygiene", "noun", "hygiene"],
+            ["and", "function"],
+            ["vaccines", "noun", "vaccine"],
+            ["which", "function"],
+            ["prevent", "verb", "prevent"],
+            ["infections", "noun", "infection"],
+            ["in", "function"],
+            ["the", "function"],
+            ["first", "adjective", "first"],
+            ["place", "noun", "place"],
+            ["tests", "noun", "test"],
+            ["which", "function"],
+            ["show", "verb", "show"],
+            ["quickly", "adverb", "quickly"],
+            ["if", "function"],
+            ["an", "function"],
+            ["antibiotic", "noun", "antibiotic"],
+            ["is", "function"],
+            ["really", "adverb", "really"],
+            ["needed", "verb", "need"],
+            ["and", "function"],
+            ["financial", "adjective", "financial"],
+            ["support", "noun", "support"],
+            ["for", "function"],
+            ["the", "function"],
+            ["development", "noun", "development"],
+            ["of", "function"],
+            ["new", "adjective", "new"],
+            ["drugs", "noun", "drug"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "will + verb"
+            },
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            },
+            {
+              "words": [15, 16, 17, 18],
+              "kind": "fixed-phrase",
+              "base": "in the first place"
+            },
+            {
+              "words": [26, 28],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [30, 31],
+              "kind": "collocation",
+              "base": "financial support"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Resistance", "noun", "resistance"],
+            ["cannot", "function"],
+            ["be", "function"],
+            ["stopped", "verb", "stop"],
+            ["altogether", "adverb", "altogether"],
+            ["since", "function"],
+            ["it", "function"],
+            ["is", "function"],
+            ["part", "noun", "part"],
+            ["of", "function"],
+            ["evolution", "noun", "evolution"],
+            ["but", "function"],
+            ["it", "function"],
+            ["can", "function"],
+            ["be", "function"],
+            ["slowed", "verb", "slow"],
+            ["down", "function"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "grammar",
+              "base": "cannot be + past participle"
+            },
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "part of"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "can be + past participle"
+            },
+            {
+              "words": [15, 16],
+              "kind": "phrasal-verb",
+              "base": "slow down"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Unless", "function"],
+            ["antibiotics", "noun", "antibiotic"],
+            ["are", "function"],
+            ["used", "verb", "use"],
+            ["with", "function"],
+            ["greater", "adjective", "great"],
+            ["care", "noun", "care"],
+            ["however", "adverb", "however"],
+            ["infections", "noun", "infection"],
+            ["that", "function"],
+            ["are", "function"],
+            ["easy", "adjective", "easy"],
+            ["to", "function"],
+            ["treat", "verb", "treat"],
+            ["today", "adverb", "today"],
+            ["may", "function"],
+            ["one", "function"],
+            ["day", "noun", "day"],
+            ["become", "verb", "become"],
+            ["fatal", "adjective", "fatal"],
+            ["again", "adverb", "again"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [16, 17],
+              "kind": "fixed-phrase",
+              "base": "one day"
+            },
+            {
+              "words": [15, 18],
+              "kind": "grammar",
+              "base": "may + verb"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [6, 7, 9],
+      "sentences": [
+        {
+          "text": "Mobile phones came into use when my father was young.",
+          "spans": [[14, 27]]
+        },
+        {
+          "text": "The new bridge will come into use next spring.",
+          "spans": [[20, 33]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "She was given antibiotics for a bacterial infection in her ear.",
+          "spans": [[32, 51]]
+        },
+        {
+          "text": "Dirty hands can spread bacterial infections in a kitchen.",
+          "spans": [[23, 43]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "Three people died in the fatal accident on the motorway.",
+          "spans": [[25, 30]]
+        },
+        {
+          "text": "The snake's bite can be fatal if you don't get help quickly.",
+          "spans": [[24, 29]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [18, 21],
+      "sentences": [
+        {
+          "text": "Seat belts save thousands of lives every year.",
+          "spans": [
+            [11, 15],
+            [29, 34]
+          ]
+        },
+        {
+          "text": "The firefighter was thanked for saving two lives.",
+          "spans": [
+            [32, 38],
+            [43, 48]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [19, 20],
+      "sentences": [
+        {
+          "text": "Millions of people watched the final on television.",
+          "spans": [[0, 11]]
+        },
+        {
+          "text": "The company has sold millions of cars all over the world.",
+          "spans": [[21, 32]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Rabbits multiply so fast that the farmer could not count them.",
+          "spans": [[8, 16]]
+        },
+        {
+          "text": "Milk goes bad because germs multiply in it.",
+          "spans": [[28, 36]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [8, 11],
+      "sentences": [
+        {
+          "text": "She speaks both French and German at work.",
+          "spans": [
+            [11, 15],
+            [23, 26]
+          ]
+        },
+        {
+          "text": "The film was both funny and sad.",
+          "spans": [
+            [13, 17],
+            [24, 27]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [14, 15, 17],
+      "sentences": [
+        {
+          "text": "Every operation carries a small risk.",
+          "spans": [
+            [16, 25],
+            [32, 36]
+          ]
+        },
+        {
+          "text": "Investing in a new company carries a serious risk.",
+          "spans": [
+            [27, 36],
+            [45, 49]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "There is a high risk of fire in dry summers.",
+          "spans": [[11, 20]]
+        },
+        {
+          "text": "Smokers have a high risk of heart disease.",
+          "spans": [[15, 24]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The rules are so complex that nobody understands them.",
+          "spans": [[17, 24]]
+        },
+        {
+          "text": "The brain is the most complex part of the body.",
+          "spans": [[22, 29]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "He needed surgery on his knee after the accident.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "She woke up two hours after the surgery.",
+          "spans": [[32, 39]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "There is still no treatment for this rare disease.",
+          "spans": [[18, 27]]
+        },
+        {
+          "text": "His back felt better after a week of treatment.",
+          "spans": [[37, 46]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "These plants are resistant to cold weather.",
+          "spans": [[17, 29]]
+        },
+        {
+          "text": "Some insects have become resistant to the poison.",
+          "spans": [[25, 37]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [20, 21],
+      "sentences": [
+        {
+          "text": "He no longer works here; he left in May.",
+          "spans": [[3, 12]]
+        },
+        {
+          "text": "The old bridge is no longer safe for lorries.",
+          "spans": [[18, 27]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [22, 24],
+      "sentences": [
+        {
+          "text": "The medicine did not have any effect on his headache.",
+          "spans": [
+            [21, 25],
+            [30, 36]
+          ]
+        },
+        {
+          "text": "Loud music can have a bad effect on your ears.",
+          "spans": [
+            [15, 19],
+            [26, 32]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The sky gradually became lighter as the sun came up.",
+          "spans": [[8, 17]]
+        },
+        {
+          "text": "Her English has gradually improved over the years.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "A short walk is an effective way to relax.",
+          "spans": [[19, 28]]
+        },
+        {
+          "text": "The new cream is very effective against dry skin.",
+          "spans": [[22, 31]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Our blood contains red and white cells.",
+          "spans": [[33, 38]]
+        },
+        {
+          "text": "You need a microscope to see a single cell.",
+          "spans": [[38, 42]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "Many villages still lack clean drinking water.",
+          "spans": [[20, 24]]
+        },
+        {
+          "text": "He is clever, but he lacks experience.",
+          "spans": [[21, 26]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "Some animals, for instance bears, sleep through the winter.",
+          "spans": [[14, 26]]
+        },
+        {
+          "text": "You could learn a new skill: cooking, for instance.",
+          "spans": [[38, 50]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "The house is surrounded by tall trees.",
+          "spans": [[13, 26]]
+        },
+        {
+          "text": "An island is a piece of land surrounded by water.",
+          "spans": [[29, 42]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Workers must wear protective glasses in this room.",
+          "spans": [[18, 28]]
+        },
+        {
+          "text": "The phone comes in a protective case.",
+          "spans": [[21, 31]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "He missed the bus and, as a result, was late for work.",
+          "spans": [[23, 34]]
+        },
+        {
+          "text": "It rained for a week. As a result, the fields were under water.",
+          "spans": [[22, 33]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "A good lock prevents thieves from getting in.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "The heavy snow prevented us from leaving the village.",
+          "spans": [[15, 24]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "Check the air pressure in your tyres before a long trip.",
+          "spans": [[14, 22]]
+        },
+        {
+          "text": "The water pressure is too low on the top floor.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "The balloon will burst if you blow any more air into it.",
+          "spans": [[17, 22]]
+        },
+        {
+          "text": "A water pipe burst and the kitchen was flooded.",
+          "spans": [[13, 18]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "Too much coffee can interfere with your sleep.",
+          "spans": [[20, 34]]
+        },
+        {
+          "text": "Don't let your hobbies interfere with your work.",
+          "spans": [[23, 37]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "She copied the address into her notebook.",
+          "spans": [[4, 10]]
+        },
+        {
+          "text": "The teacher asked us to copy the words from the board.",
+          "spans": [[24, 28]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [1, 2, 3, 4],
+      "sentences": [
+        {
+          "text": "The flat is small; on the other hand, it is very cheap.",
+          "spans": [[19, 36]]
+        },
+        {
+          "text": "I like the city. The noise, on the other hand, makes me tired.",
+          "spans": [[28, 45]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [6, 10, 11],
+      "sentences": [
+        {
+          "text": "I did not understand the film at all.",
+          "spans": [
+            [6, 9],
+            [30, 36]
+          ]
+        },
+        {
+          "text": "The hotel was not clean at all.",
+          "spans": [
+            [14, 17],
+            [24, 30]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [13, 14, 15],
+      "sentences": [
+        {
+          "text": "My car broke down, and that is why I was late.",
+          "spans": [[23, 34]]
+        },
+        {
+          "text": "She loves the sea. That is why she moved to the coast.",
+          "spans": [[19, 30]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The strike affected thousands of passengers.",
+          "spans": [[11, 19]]
+        },
+        {
+          "text": "Lack of sleep can affect your memory.",
+          "spans": [[18, 24]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "A phone is useless when its battery is empty.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "The old map was useless because the roads had changed.",
+          "spans": [[16, 23]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "We met by chance in a bookshop and became friends.",
+          "spans": [[7, 16]]
+        },
+        {
+          "text": "He found the old letter by chance while he was cleaning.",
+          "spans": [[24, 33]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "Eating well increases your resistance to illness.",
+          "spans": [[27, 37]]
+        },
+        {
+          "text": "Scientists are studying the plant's resistance to disease.",
+          "spans": [[36, 46]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "The old building is known as the Red House because of its colour.",
+          "spans": [[20, 28]]
+        },
+        {
+          "text": "This flower is also known as the morning star.",
+          "spans": [[20, 28]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The river divides into two just before the sea.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "The road divides here, so follow the signs.",
+          "spans": [[9, 16]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "A single mutation can change the colour of a flower.",
+          "spans": [[9, 17]]
+        },
+        {
+          "text": "The illness is caused by a mutation in one gene.",
+          "spans": [[27, 35]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "Most accidents occur at home, usually in the kitchen.",
+          "spans": [[15, 20]]
+        },
+        {
+          "text": "The storm occurred while everybody was asleep.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Too much sun is harmful to your skin.",
+          "spans": [[16, 26]]
+        },
+        {
+          "text": "These chemicals are harmful to fish.",
+          "spans": [[20, 30]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [13, 15],
+      "sentences": [
+        {
+          "text": "This hat will protect you from the sun.",
+          "spans": [
+            [14, 21],
+            [26, 30]
+          ]
+        },
+        {
+          "text": "The wall protects the garden from the wind.",
+          "spans": [
+            [9, 17],
+            [29, 33]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "We occasionally eat out, but we usually cook at home.",
+          "spans": [[3, 15]]
+        },
+        {
+          "text": "He occasionally visits his old school, perhaps once a year.",
+          "spans": [[3, 15]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "Is there a particular colour you would like for the walls?",
+          "spans": [[11, 21]]
+        },
+        {
+          "text": "This particular train does not stop at our station.",
+          "spans": [[5, 15]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [3, 6],
+      "sentences": [
+        {
+          "text": "They had to pump the water out of the cellar.",
+          "spans": [
+            [12, 16],
+            [27, 30]
+          ]
+        },
+        {
+          "text": "The sailors pumped out the water before the boat could sink.",
+          "spans": [[12, 22]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [10, 12],
+      "sentences": [
+        {
+          "text": "The storm did a lot of damage to the roof.",
+          "spans": [
+            [10, 13],
+            [23, 29]
+          ]
+        },
+        {
+          "text": "One small fire can do serious damage to a forest.",
+          "spans": [
+            [19, 21],
+            [30, 36]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [19, 21],
+      "sentences": [
+        {
+          "text": "Your stomach breaks food down into smaller pieces.",
+          "spans": [
+            [13, 19],
+            [25, 29]
+          ]
+        },
+        {
+          "text": "Sunlight slowly breaks down some kinds of plastic.",
+          "spans": [[16, 27]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "A sticky substance was covering the bottom of the box.",
+          "spans": [[9, 18]]
+        },
+        {
+          "text": "The police found a white substance in his bag.",
+          "spans": [[25, 34]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The disease wiped out half of the village.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "One cold winter wiped out all the farmer's olive trees.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "After paying the bills, we were left with ten pounds.",
+          "spans": [[27, 41]]
+        },
+        {
+          "text": "If you sell the car, you will be left with only a bicycle.",
+          "spans": [[30, 42]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [20, 21],
+      "sentences": [
+        {
+          "text": "There was hardly any food left in the fridge.",
+          "spans": [[10, 20]]
+        },
+        {
+          "text": "We had hardly any rain last summer.",
+          "spans": [[7, 17]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Only two passengers survived the plane crash.",
+          "spans": [[20, 28]]
+        },
+        {
+          "text": "Few plants can survive without water for months.",
+          "spans": [[15, 22]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "Small shops face strong competition from supermarkets.",
+          "spans": [[24, 35]]
+        },
+        {
+          "text": "There is a lot of competition for jobs in this city.",
+          "spans": [[18, 29]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "Women make up more than half of our staff.",
+          "spans": [[6, 13]]
+        },
+        {
+          "text": "Eleven players make up a football team.",
+          "spans": [[15, 22]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "Rescue teams pulled two survivors from under the building.",
+          "spans": [[24, 33]]
+        },
+        {
+          "text": "The survivors of the shipwreck lived on fish for weeks.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [2, 5],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "He ate the entire cake and left nothing for us.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "It rained for the entire week of our holiday.",
+          "spans": [[18, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "She passed on her love of music to her children.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "Could you pass this message on to your manager?",
+          "spans": [
+            [10, 14],
+            [28, 30]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "She has her father's genes, so she is very tall.",
+          "spans": [[21, 26]]
+        },
+        {
+          "text": "Eye colour depends on the genes of both parents.",
+          "spans": [[26, 31]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "My grandparents' generation grew up without television.",
+          "spans": [[17, 27]]
+        },
+        {
+          "text": "This recipe has passed from one generation to the next.",
+          "spans": [[32, 42]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [3, 5],
+      "sentences": [
+        {
+          "text": "He handed over the keys and left the flat for good.",
+          "spans": [[3, 14]]
+        },
+        {
+          "text": "The thief had to hand the money over to the police.",
+          "spans": [
+            [17, 21],
+            [32, 36]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "About ten species of bird live on this island.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "The panda is a species that needs our protection.",
+          "spans": [[15, 22]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Don't be afraid; this spider is completely harmless.",
+          "spans": [[43, 51]]
+        },
+        {
+          "text": "It was only a harmless joke, but she got angry.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "I need to transfer these photos to my new phone.",
+          "spans": [[10, 18]]
+        },
+        {
+          "text": "The bank transferred the money to the wrong account.",
+          "spans": [[9, 20]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [9, 11],
+      "sentences": [
+        {
+          "text": "The new machine has speeded up the work.",
+          "spans": [[20, 30]]
+        },
+        {
+          "text": "Adding warm water will speed the process up.",
+          "spans": [
+            [23, 28],
+            [41, 43]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "Prices have risen considerably, so we buy less.",
+          "spans": [[18, 30]]
+        },
+        {
+          "text": "The new road is considerably shorter than the old one.",
+          "spans": [[16, 28]]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [13, 14, 15],
+      "sentences": [
+        {
+          "text": "Tall players have an advantage over short ones in basketball.",
+          "spans": [[18, 35]]
+        },
+        {
+          "text": "Speaking two languages gave her an advantage over the other candidates.",
+          "spans": [[32, 49]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "According to the forecast, it will snow tonight.",
+          "spans": [[0, 12]]
+        },
+        {
+          "text": "According to my sister, the restaurant closes at ten.",
+          "spans": [[0, 12]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "The film is based on a true story.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "Her decision was based on years of experience.",
+          "spans": [[17, 25]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [14, 15, 16],
+      "sentences": [
+        {
+          "text": "As many as five hundred people came to the small concert.",
+          "spans": [[0, 10]]
+        },
+        {
+          "text": "He can drink as many as ten cups of tea a day.",
+          "spans": [[13, 23]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "One in three students at our school walks to class.",
+          "spans": [[0, 12]]
+        },
+        {
+          "text": "One in three flats in this street is empty.",
+          "spans": [[0, 12]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "You cannot buy this medicine without a prescription.",
+          "spans": [[39, 51]]
+        },
+        {
+          "text": "The doctor wrote me a prescription for the pain.",
+          "spans": [[22, 34]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The builder's estimate was far lower than the final cost.",
+          "spans": [[14, 22]]
+        },
+        {
+          "text": "This is only an estimate; nobody knows the exact number.",
+          "spans": [[16, 24]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The latest figures show that fewer tourists came this year.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "She checked the sales figures before the meeting.",
+          "spans": [[22, 29]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "Buses run frequently here, about every five minutes.",
+          "spans": [[10, 20]]
+        },
+        {
+          "text": "He is frequently ill, so he misses many lessons.",
+          "spans": [[6, 16]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The doctor prescribed some tablets for my sore throat.",
+          "spans": [[11, 21]]
+        },
+        {
+          "text": "Only a doctor can prescribe strong painkillers.",
+          "spans": [[18, 27]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The room was cold; moreover, it smelt terrible.",
+          "spans": [[19, 27]]
+        },
+        {
+          "text": "The job is close to home. Moreover, the pay is good.",
+          "spans": [[26, 34]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "People who misuse this tool may hurt themselves.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "He lost his job because he misused the company's money.",
+          "spans": [[27, 34]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "Who is responsible for this mess in the kitchen?",
+          "spans": [[7, 22]]
+        },
+        {
+          "text": "The driver was responsible for the accident.",
+          "spans": [[15, 30]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "Farming is hard work, especially in winter.",
+          "spans": [[0, 7]]
+        },
+        {
+          "text": "Most families in the valley live by farming.",
+          "spans": [[36, 43]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "Everything in the shop is twenty per cent cheaper today.",
+          "spans": [[33, 41]]
+        },
+        {
+          "text": "Only ten per cent of the students failed the exam.",
+          "spans": [[9, 17]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The police estimated that ten thousand people were in the square.",
+          "spans": [[11, 20]]
+        },
+        {
+          "text": "It is hard to estimate how long the repair will take.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "My uncle raises chickens and sells their eggs.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "The sheep are raised for their wool.",
+          "spans": [[14, 20]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "A new bedroom was added to the house last year.",
+          "spans": [[18, 26]]
+        },
+        {
+          "text": "Add some salt to the soup before you serve it.",
+          "spans": [
+            [0, 3],
+            [14, 16]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "She got up early in order to catch the first train.",
+          "spans": [[17, 28]]
+        },
+        {
+          "text": "He sold his car in order to pay his debts.",
+          "spans": [[16, 27]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The farmer carried two bags of feed to the hens.",
+          "spans": [[31, 35]]
+        },
+        {
+          "text": "Animal feed has become very expensive this winter.",
+          "spans": [[7, 11]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "The mine is hot and dark; nobody can work long under such conditions.",
+          "spans": [[47, 68]]
+        },
+        {
+          "text": "The road was covered with ice. Under such conditions, driving is dangerous.",
+          "spans": [[31, 52]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "Tomatoes do well in a sunny garden.",
+          "spans": [[9, 16]]
+        },
+        {
+          "text": "The company did well last year and opened two new shops.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [16, 17, 18],
+      "sentences": [
+        {
+          "text": "Avoid direct contact with the hot surface.",
+          "spans": [[6, 25]]
+        },
+        {
+          "text": "Managers should have direct contact with their customers.",
+          "spans": [[21, 40]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "He lied to his boss and had to face the consequences.",
+          "spans": [[40, 52]]
+        },
+        {
+          "text": "A small mistake can have serious consequences.",
+          "spans": [[33, 45]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "A second test confirmed the doctor's first opinion.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "Please call the hotel to confirm our booking.",
+          "spans": [[25, 32]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "The journey took more than six hours.",
+          "spans": [[17, 26]]
+        },
+        {
+          "text": "She has more than a hundred pairs of shoes.",
+          "spans": [[8, 17]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "Nobody knew the reason for his strange behaviour.",
+          "spans": [[16, 26]]
+        },
+        {
+          "text": "She gave two reasons for leaving her job.",
+          "spans": [[13, 24]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "I made the salad. Meanwhile, Ali set the table.",
+          "spans": [[18, 27]]
+        },
+        {
+          "text": "The bus will be here at six; meanwhile, let's have a coffee.",
+          "spans": [[29, 38]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The hotel was largely empty, because it was winter.",
+          "spans": [[14, 21]]
+        },
+        {
+          "text": "Their success was largely a matter of hard work.",
+          "spans": [[18, 25]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "The small café brings in about five hundred pounds a week.",
+          "spans": [[15, 24]]
+        },
+        {
+          "text": "Renting out the spare room could bring in some extra money.",
+          "spans": [[33, 41]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The shop made a small profit in its first year.",
+          "spans": [[22, 28]]
+        },
+        {
+          "text": "He bought the house cheaply and sold it at a profit.",
+          "spans": [[45, 51]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "She is looking for a long-term job, not summer work.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "The long-term effects of the drug are still unknown.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [6, 5],
+      "words": [4, 8, 9],
+      "sentences": [
+        {
+          "text": "I always keep some money in reserve for bad days.",
+          "spans": [
+            [9, 13],
+            [25, 35]
+          ]
+        },
+        {
+          "text": "The coach kept his best player in reserve for the second half.",
+          "spans": [
+            [10, 14],
+            [31, 41]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 5],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "Speak slowly so that everyone can understand you.",
+          "spans": [[13, 20]]
+        },
+        {
+          "text": "He wrote the number down so that he would not forget it.",
+          "spans": [[25, 32]]
+        }
+      ]
+    },
+    {
+      "at": [6, 5],
+      "words": [21, 22, 23, 24],
+      "sentences": [
+        {
+          "text": "We stayed on the beach for as long as possible.",
+          "spans": [[27, 46]]
+        },
+        {
+          "text": "Keep the door shut for as long as possible.",
+          "spans": [[23, 42]]
+        }
+      ]
+    },
+    {
+      "at": [6, 5],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "Old people tend to wake up early.",
+          "spans": [[11, 15]]
+        },
+        {
+          "text": "Prices tend to rise before the holidays.",
+          "spans": [[7, 11]]
+        }
+      ]
+    },
+    {
+      "at": [6, 5],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "Please remain in your seats until the plane stops.",
+          "spans": [[7, 13]]
+        },
+        {
+          "text": "The shop will remain closed until Monday.",
+          "spans": [[14, 20]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [1, 2, 3],
+      "sentences": [
+        {
+          "text": "We learned a great deal from our old teacher.",
+          "spans": [[11, 23]]
+        },
+        {
+          "text": "The storm caused a great deal of trouble at the airport.",
+          "spans": [[17, 29]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "It was raining hard. Nevertheless, they finished the match.",
+          "spans": [[21, 33]]
+        },
+        {
+          "text": "The car is old; nevertheless, it has never broken down.",
+          "spans": [[16, 28]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The school took measures to stop the bullying.",
+          "spans": [[16, 24]]
+        },
+        {
+          "text": "New safety measures were introduced after the fire.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The task proved harder than we had expected.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "His advice proved very useful in the end.",
+          "spans": [[11, 17]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "Cows and sheep are common farm animals.",
+          "spans": [[26, 38]]
+        },
+        {
+          "text": "The children fed the farm animals before breakfast.",
+          "spans": [[21, 33]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "Smoking is banned in all public buildings.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "The school has banned mobile phones in class.",
+          "spans": [[15, 21]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The company has cut its costs by ten per cent.",
+          "spans": [[16, 19]]
+        },
+        {
+          "text": "We must cut the amount of sugar we eat.",
+          "spans": [[8, 11]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [7, 8, 9],
+      "sentences": [
+        {
+          "text": "The number of visitors has doubled since last year.",
+          "spans": [[0, 13]]
+        },
+        {
+          "text": "The number of cars in the city is growing.",
+          "spans": [[0, 13]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [11, 12],
+      "sentences": [
+        {
+          "text": "Heart disease is often linked to smoking.",
+          "spans": [[23, 32]]
+        },
+        {
+          "text": "The two robberies may be linked to each other.",
+          "spans": [[25, 34]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Turning off the lights will reduce your electricity bill.",
+          "spans": [[28, 34]]
+        },
+        {
+          "text": "Drivers must reduce their speed near schools.",
+          "spans": [[13, 19]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Our picnic will depend on the weather.",
+          "spans": [[16, 25]]
+        },
+        {
+          "text": "The price depends on the size of the room.",
+          "spans": [[10, 20]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [15, 16, 17, 18],
+      "sentences": [
+        {
+          "text": "You should not have lent him money in the first place.",
+          "spans": [[35, 53]]
+        },
+        {
+          "text": "We would not be lost if you had brought the map in the first place.",
+          "spans": [[48, 66]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [30, 31],
+      "sentences": [
+        {
+          "text": "Students from poor families receive financial support from the state.",
+          "spans": [[36, 53]]
+        },
+        {
+          "text": "The theatre cannot stay open without financial support.",
+          "spans": [[37, 54]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "If you keep trying, you will succeed in the end.",
+          "spans": [[29, 36]]
+        },
+        {
+          "text": "Their first attempt failed, but the second one succeeded.",
+          "spans": [[47, 56]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "Good hygiene is essential in a restaurant kitchen.",
+          "spans": [[5, 12]]
+        },
+        {
+          "text": "The dentist gave us a talk about hygiene and clean teeth.",
+          "spans": [[33, 40]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The vaccine protects children against measles.",
+          "spans": [[4, 11]]
+        },
+        {
+          "text": "Doctors gave the flu vaccine to everyone over sixty.",
+          "spans": [[21, 28]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "Making mistakes is part of learning a language.",
+          "spans": [[19, 26]]
+        },
+        {
+          "text": "The garden was once part of a large park.",
+          "spans": [[20, 27]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "The heavy bags slowed us down on the way home.",
+          "spans": [
+            [15, 21],
+            [25, 29]
+          ]
+        },
+        {
+          "text": "Too many open programs slow down a computer.",
+          "spans": [[23, 32]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "He ate less sugar at first and then gave it up altogether.",
+          "spans": [[47, 57]]
+        },
+        {
+          "text": "The old factory was closed altogether in the end.",
+          "spans": [[27, 37]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The museum shows the evolution of life from fish to humans.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "Our teacher explained how evolution made giraffes so tall.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [7, 6],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "I would like to live by the sea one day.",
+          "spans": [[32, 39]]
+        },
+        {
+          "text": "One day you will thank me for this advice.",
+          "spans": [[0, 7]]
+        }
+      ]
+    },
+    {
+      "at": [7, 6],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Please carry these glasses with great care.",
+          "spans": [[38, 42]]
+        },
+        {
+          "text": "The letter was written with care, without a single mistake.",
+          "spans": [[28, 32]]
+        }
+      ]
+    },
+    {
+      "at": [7, 6],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The hospital treated thirty people after the train crash.",
+          "spans": [[13, 20]]
+        },
+        {
+          "text": "Doctors can treat this illness with simple tablets.",
+          "spans": [[12, 17]]
+        }
+      ]
+    }
+  ]
+}
