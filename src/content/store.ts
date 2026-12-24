@@ -95,8 +95,54 @@ export function parseStoreDraft(source: string): { entries: DraftedEntry[]; prob
   return { entries, problems };
 }
 
-/** Checks the stored files against each other. */
-export function validateStore(entries: unknown, meanings: unknown): string[] {
+/** A meaning in another language for an entry that exists: "word | kind | meaning | translation". */
+export interface DraftedMeaning extends StoreMeaning {
+  key: string;
+}
+
+/**
+ * Reads a draft of meanings in one language (prompts/lexicon-translate.md):
+ *
+ *   allocate | verb | asignar, destinar | El ayuntamiento asignó más dinero a las escuelas.
+ *
+ * `known` holds the keys of the entries; a line for another key is a problem.
+ */
+export function parseMeaningDraft(
+  source: string,
+  known: Set<string>,
+): { meanings: DraftedMeaning[]; problems: string[] } {
+  const meanings: DraftedMeaning[] = [];
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  source.split('\n').forEach((raw, index) => {
+    const line = raw.trim();
+    if (!line || line.startsWith('%')) return;
+    const parts = line.split('|').map((part) => part.trim());
+    const at = `line ${index + 1} (${parts[0]})`;
+    if (parts.length !== 4) {
+      problems.push(`${at}: ${parts.length} parts instead of 4`);
+      return;
+    }
+    const [word, kind, meaning, example] = parts;
+    const key = `${word}|${kind}`;
+    if (!known.has(key)) problems.push(`${at}: no entry "${key}"`);
+    else if (seen.has(key)) problems.push(`${at}: twice`);
+    else if (!meaning || !example) problems.push(`${at}: a part is empty`);
+    else if (meaning.toLowerCase() === word && word.length > 3)
+      problems.push(`${at}: the meaning is the English word`);
+    else {
+      seen.add(key);
+      meanings.push({ key, meaning, example });
+    }
+  });
+  return { meanings, problems };
+}
+
+/**
+ * Checks the stored files against each other. A language that is still
+ * being written (`partial`) may lack entries, but holds nothing else.
+ */
+export function validateStore(entries: unknown, meanings: unknown, partial = false): string[] {
   if (!Array.isArray(entries)) return ['the entries are not a list'];
   if (!meanings || typeof meanings !== 'object') return ['the meanings are not an object'];
   const byKey = meanings as Record<string, Partial<StoreMeaning> | undefined>;
@@ -110,6 +156,7 @@ export function validateStore(entries: unknown, meanings: unknown): string[] {
     if (key < last) problems.push(`${key}: out of order`);
     last = key;
     const meaning = byKey[key];
+    if (!meaning && partial) continue;
     const found = problemsOf({
       ...entry,
       meaning: meaning?.meaning ?? '',

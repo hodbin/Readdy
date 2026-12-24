@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+
 import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../../content/lexicon';
 import {
   knownUnits,
@@ -9,7 +12,13 @@ import {
   type Prepared,
 } from '../lexicon';
 import { examplesOf } from '../meaning';
-import { lowestLevels, parseStoreDraft, STORE_LEVELS, validateStore } from '../store';
+import {
+  lowestLevels,
+  parseMeaningDraft,
+  parseStoreDraft,
+  STORE_LEVELS,
+  validateStore,
+} from '../store';
 
 const DRAFT = `% a comment
 allocate | verb | ayırmak, tahsis etmek | The council allocated more money to schools. | Belediye okullara daha çok para ayırdı.
@@ -197,5 +206,44 @@ describe('a saved word without an explanation', () => {
     expect(examples[0].loose).toBe(true);
     expect(examples[0].gloss).toBeNull();
     expect(examples[0].sentence.slice(...examples[0].spans[0])).toMatch(/^alleg/);
+  });
+});
+
+describe('the meanings in other languages', () => {
+  const root = path.join(__dirname, '../../../content/lexicon');
+  const others = fs
+    .readdirSync(root)
+    .filter(
+      (file) => /^[a-z]{2}(-[A-Z]{2})?\.json$/.test(file) && !['en.json', 'tr.json'].includes(file),
+    );
+
+  for (const file of others) {
+    it(`${file} holds meanings of known entries only`, () => {
+      const meanings: unknown = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+      expect(validateStore(LEXICON_ENTRIES, meanings, true)).toEqual([]);
+    });
+  }
+
+  it('reads a draft of meanings and names what is wrong', () => {
+    const known = new Set(['allocate|verb', 'spa|noun']);
+    const draft = parseMeaningDraft(
+      [
+        'allocate | verb | asignar, destinar | El ayuntamiento asignó más dinero.',
+        'allocate | verb | asignar | Otra vez.',
+        'allege | verb | alegar | Alegan que nadie les avisó.',
+        'spa | noun | spa | Fuimos a un spa.',
+        'allocate | verb | asignar',
+      ].join('\n'),
+      known,
+    );
+    expect(draft.meanings).toEqual([
+      {
+        key: 'allocate|verb',
+        meaning: 'asignar, destinar',
+        example: 'El ayuntamiento asignó más dinero.',
+      },
+      { key: 'spa|noun', meaning: 'spa', example: 'Fuimos a un spa.' },
+    ]);
+    expect(draft.problems).toHaveLength(3);
   });
 });
