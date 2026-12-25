@@ -52,6 +52,9 @@ import trTheManWithTheTwistedLip from './tr/the-man-with-the-twisted-lip.json';
 import trTheAdventureOfTheBlueCarbuncle from './tr/the-adventure-of-the-blue-carbuncle.json';
 import trTheAdventureOfTheSpeckledBand from './tr/the-adventure-of-the-speckled-band.json';
 import trTheAdventureOfTheEngineersThumb from './tr/the-adventure-of-the-engineers-thumb.json';
+import trTheAdventureOfTheNobleBachelor from './tr/the-adventure-of-the-noble-bachelor.json';
+import trTheAdventureOfTheBerylCoronet from './tr/the-adventure-of-the-beryl-coronet.json';
+import trTheAdventureOfTheCopperBeeches from './tr/the-adventure-of-the-copper-beeches.json';
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
     trATownOnTheMove,
@@ -104,5 +107,8 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheAdventureOfTheBlueCarbuncle,
     trTheAdventureOfTheSpeckledBand,
     trTheAdventureOfTheEngineersThumb,
+    trTheAdventureOfTheNobleBachelor,
+    trTheAdventureOfTheBerylCoronet,
+    trTheAdventureOfTheCopperBeeches,
   ],
 };

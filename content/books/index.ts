@@ -28,7 +28,6 @@ export const BOOK_FILES = [
     year: 1892,
     level: 'C1',
     cover: theAdventuresOfSherlockHolmes,
-    // Nine of the twelve stories so far.
     chapters: [
       'a-scandal-in-bohemia',
       'the-red-headed-league',
@@ -39,6 +38,9 @@ export const BOOK_FILES = [
       'the-adventure-of-the-blue-carbuncle',
       'the-adventure-of-the-speckled-band',
       'the-adventure-of-the-engineers-thumb',
+      'the-adventure-of-the-noble-bachelor',
+      'the-adventure-of-the-beryl-coronet',
+      'the-adventure-of-the-copper-beeches',
     ],
   },
 ];

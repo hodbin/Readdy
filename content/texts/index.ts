@@ -51,6 +51,9 @@ import theManWithTheTwistedLip from './the-man-with-the-twisted-lip.json';
 import theAdventureOfTheBlueCarbuncle from './the-adventure-of-the-blue-carbuncle.json';
 import theAdventureOfTheSpeckledBand from './the-adventure-of-the-speckled-band.json';
 import theAdventureOfTheEngineersThumb from './the-adventure-of-the-engineers-thumb.json';
+import theAdventureOfTheNobleBachelor from './the-adventure-of-the-noble-bachelor.json';
+import theAdventureOfTheBerylCoronet from './the-adventure-of-the-beryl-coronet.json';
+import theAdventureOfTheCopperBeeches from './the-adventure-of-the-copper-beeches.json';
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
   whyWeForgetNewWords,
@@ -102,4 +105,7 @@ export const TEXT_FILES: unknown[] = [
   theAdventureOfTheBlueCarbuncle,
   theAdventureOfTheSpeckledBand,
   theAdventureOfTheEngineersThumb,
+  theAdventureOfTheNobleBachelor,
+  theAdventureOfTheBerylCoronet,
+  theAdventureOfTheCopperBeeches,
 ];

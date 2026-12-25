@@ -851,8 +851,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   Turkish suffix). The parts still differed on words of one story (pool,
   Lascar, opium den, coat) and were made equal by hand; a wrongly cut
   "26s. 4d." and a wrongly joined "No." were put right, and the emphasis
-  marks of a ship's name taken out. Six stories remain. The books now take
-  about 7.3 MB of the bundle.
+  marks of a ship's name taken out. Fourth batch (2026-12-25): the last
+  six stories (`the-adventure-of-the-blue-carbuncle`, `-speckled-band`,
+  `-engineers-thumb`, `-noble-bachelor`, `-beryl-coronet`,
+  `-copper-beeches`, 53,600 words, 41 agents in two waves of about four
+  minutes), so the book is whole: twelve stories. The brief named the
+  words of each story beforehand, which left only a handful of
+  differences to mend by hand (dressing-gown, lens, cousin, cellar). In
+  The Noble Bachelor one sentence is still cut at "Doran. / Esq." (the
+  explanations follow the cut). The books now take about 13.6 MB
+  of the bundle: watch the start time on the phone.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
