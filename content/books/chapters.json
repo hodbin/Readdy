@@ -1,0 +1,274 @@
+[
+  {
+    "id": "a-case-of-identity",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "A Case of Identity",
+    "level": "C1",
+    "status": "draft",
+    "words": 6975
+  },
+  {
+    "id": "a-scandal-in-bohemia",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "A Scandal in Bohemia",
+    "level": "C1",
+    "status": "draft",
+    "words": 8518
+  },
+  {
+    "id": "the-adventure-of-the-beryl-coronet",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventure of the Beryl Coronet",
+    "level": "C1",
+    "status": "draft",
+    "words": 9679
+  },
+  {
+    "id": "the-adventure-of-the-blue-carbuncle",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventure of the Blue Carbuncle",
+    "level": "C1",
+    "status": "draft",
+    "words": 7808
+  },
+  {
+    "id": "the-adventure-of-the-copper-beeches",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventure of the Copper Beeches",
+    "level": "C1",
+    "status": "draft",
+    "words": 9944
+  },
+  {
+    "id": "the-adventure-of-the-engineers-thumb",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventure of the Engineer’s Thumb",
+    "level": "C1",
+    "status": "draft",
+    "words": 8283
+  },
+  {
+    "id": "the-adventure-of-the-noble-bachelor",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventure of the Noble Bachelor",
+    "level": "C1",
+    "status": "draft",
+    "words": 8102
+  },
+  {
+    "id": "the-adventure-of-the-speckled-band",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventure of the Speckled Band",
+    "level": "C1",
+    "status": "draft",
+    "words": 9805
+  },
+  {
+    "id": "the-boscombe-valley-mystery",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Boscombe Valley Mystery",
+    "level": "C1",
+    "status": "draft",
+    "words": 9615
+  },
+  {
+    "id": "the-devoted-friend",
+    "book": "the-happy-prince-and-other-tales",
+    "title": "The Devoted Friend",
+    "level": "C1",
+    "status": "draft",
+    "words": 4329
+  },
+  {
+    "id": "the-five-orange-pips",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Five Orange Pips",
+    "level": "C1",
+    "status": "draft",
+    "words": 7314
+  },
+  {
+    "id": "the-happy-prince",
+    "book": "the-happy-prince-and-other-tales",
+    "title": "The Happy Prince",
+    "level": "C1",
+    "status": "draft",
+    "words": 3471
+  },
+  {
+    "id": "the-man-with-the-twisted-lip",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Man with the Twisted Lip",
+    "level": "C1",
+    "status": "draft",
+    "words": 9199
+  },
+  {
+    "id": "the-nightingale-and-the-rose",
+    "book": "the-happy-prince-and-other-tales",
+    "title": "The Nightingale and the Rose",
+    "level": "C1",
+    "status": "draft",
+    "words": 2323
+  },
+  {
+    "id": "the-red-headed-league",
+    "book": "the-adventures-of-sherlock-holmes",
+    "title": "The Red-Headed League",
+    "level": "C1",
+    "status": "draft",
+    "words": 9105
+  },
+  {
+    "id": "the-remarkable-rocket",
+    "book": "the-happy-prince-and-other-tales",
+    "title": "The Remarkable Rocket",
+    "level": "C1",
+    "status": "draft",
+    "words": 4370
+  },
+  {
+    "id": "the-selfish-giant",
+    "book": "the-happy-prince-and-other-tales",
+    "title": "The Selfish Giant",
+    "level": "C1",
+    "status": "draft",
+    "words": 1652
+  },
+  {
+    "id": "the-time-machine-01-introduction",
+    "book": "the-time-machine",
+    "title": "Introduction",
+    "level": "C1",
+    "status": "draft",
+    "words": 1680
+  },
+  {
+    "id": "the-time-machine-02-the-machine",
+    "book": "the-time-machine",
+    "title": "The Machine",
+    "level": "C1",
+    "status": "draft",
+    "words": 1335
+  },
+  {
+    "id": "the-time-machine-03-the-time-traveller-returns",
+    "book": "the-time-machine",
+    "title": "The Time Traveller Returns",
+    "level": "C1",
+    "status": "draft",
+    "words": 1983
+  },
+  {
+    "id": "the-time-machine-04-time-travelling",
+    "book": "the-time-machine",
+    "title": "Time Travelling",
+    "level": "C1",
+    "status": "draft",
+    "words": 2086
+  },
+  {
+    "id": "the-time-machine-05-in-the-golden-age",
+    "book": "the-time-machine",
+    "title": "In the Golden Age",
+    "level": "C1",
+    "status": "draft",
+    "words": 1653
+  },
+  {
+    "id": "the-time-machine-06-the-sunset-of-mankind",
+    "book": "the-time-machine",
+    "title": "The Sunset of Mankind",
+    "level": "C1",
+    "status": "draft",
+    "words": 2183
+  },
+  {
+    "id": "the-time-machine-07-a-sudden-shock",
+    "book": "the-time-machine",
+    "title": "A Sudden Shock",
+    "level": "C1",
+    "status": "draft",
+    "words": 2321
+  },
+  {
+    "id": "the-time-machine-08-explanation",
+    "book": "the-time-machine",
+    "title": "Explanation",
+    "level": "C1",
+    "status": "draft",
+    "words": 4181
+  },
+  {
+    "id": "the-time-machine-09-the-morlocks",
+    "book": "the-time-machine",
+    "title": "The Morlocks",
+    "level": "C1",
+    "status": "draft",
+    "words": 2154
+  },
+  {
+    "id": "the-time-machine-10-when-night-came",
+    "book": "the-time-machine",
+    "title": "When Night Came",
+    "level": "C1",
+    "status": "draft",
+    "words": 2519
+  },
+  {
+    "id": "the-time-machine-11-the-palace-of-green-porcelain",
+    "book": "the-time-machine",
+    "title": "The Palace of Green Porcelain",
+    "level": "C1",
+    "status": "draft",
+    "words": 2465
+  },
+  {
+    "id": "the-time-machine-12-in-the-darkness",
+    "book": "the-time-machine",
+    "title": "In the Darkness",
+    "level": "C1",
+    "status": "draft",
+    "words": 2638
+  },
+  {
+    "id": "the-time-machine-13-the-trap-of-the-white-sphinx",
+    "book": "the-time-machine",
+    "title": "The Trap of the White Sphinx",
+    "level": "C1",
+    "status": "draft",
+    "words": 1066
+  },
+  {
+    "id": "the-time-machine-14-the-further-vision",
+    "book": "the-time-machine",
+    "title": "The Further Vision",
+    "level": "C1",
+    "status": "draft",
+    "words": 1900
+  },
+  {
+    "id": "the-time-machine-15-the-time-travellers-return",
+    "book": "the-time-machine",
+    "title": "The Time Traveller’s Return",
+    "level": "C1",
+    "status": "draft",
+    "words": 480
+  },
+  {
+    "id": "the-time-machine-16-after-the-story",
+    "book": "the-time-machine",
+    "title": "After the Story",
+    "level": "C1",
+    "status": "draft",
+    "words": 1389
+  },
+  {
+    "id": "the-time-machine-17-epilogue",
+    "book": "the-time-machine",
+    "title": "Epilogue",
+    "level": "C1",
+    "status": "draft",
+    "words": 277
+  }
+]

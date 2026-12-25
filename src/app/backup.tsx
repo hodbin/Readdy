@@ -10,6 +10,7 @@ import { buildXlsx } from '@/backup/xlsx';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { spacing, useThemed, type Palette, readingFont } from '@/components/theme';
 import { ALL_TEXTS } from '@/content';
+import { titleOfChapter } from '@/content/chapters';
 import { useDb } from '@/db/DbProvider';
 import { listCardsByWord } from '@/db/reviewCards';
 import { importWords, listWords } from '@/db/savedWords';
@@ -18,7 +19,7 @@ import { listReadTextIds, setTextRead } from '@/db/textProgress';
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 function textTitle(textId: string): string | undefined {
-  return ALL_TEXTS.find((text) => text.id === textId)?.title;
+  return ALL_TEXTS.find((text) => text.id === textId)?.title ?? titleOfChapter(textId);
 }
 
 type Message = { kind: 'ok' | 'error'; text: string };

@@ -18,6 +18,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
+import { titleOfChapter } from '@/content/chapters';
 import { parseOwnTextId } from '@/db/ownTexts';
 import {
   examplesOf,
@@ -81,7 +82,7 @@ const HEADER_HEIGHT = 56;
 const KEYBOARD_MS = 300;
 
 function textTitle(textId: string): string | undefined {
-  return ALL_TEXTS.find((text) => text.id === textId)?.title;
+  return ALL_TEXTS.find((text) => text.id === textId)?.title ?? titleOfChapter(textId);
 }
 
 const GRADE_KEYS = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' } as const;
@@ -91,7 +92,13 @@ const timeNow = () => Date.now();
 
 function sourceName(item: ReviewItem): string | null {
   const { sourceTextId, sourceLabel } = item.word;
-  if (sourceTextId) return ALL_TEXTS.find((text) => text.id === sourceTextId)?.title ?? sourceLabel;
+  if (sourceTextId) {
+    return (
+      ALL_TEXTS.find((text) => text.id === sourceTextId)?.title ??
+      titleOfChapter(sourceTextId) ??
+      sourceLabel
+    );
+  }
   return sourceLabel;
 }
 

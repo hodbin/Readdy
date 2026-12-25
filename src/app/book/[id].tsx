@@ -10,10 +10,10 @@ import { readingFont, spacing, useThemed, type Palette } from '@/components/them
 import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, findBook } from '@/content/books';
 import { percentRead, readingMinutes, readStateOf } from '@/content/shelf';
-import { wordCount } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { listReadTextIds } from '@/db/textProgress';
+import { deleteChapters, hasChapter, loadChapter } from '@/device/bookFiles';
 
 /** One book: its cover and its chapters, each opened in the reader. */
 export default function BookScreen() {
@@ -25,6 +25,11 @@ export default function BookScreen() {
   const book = findBook(id);
   const [readIds, setReadIds] = useState<Set<string>>(new Set());
   const [places, setPlaces] = useState<Record<string, ReadingPlace>>({});
+  // While the chapters are being fetched: how many are on the phone.
+  const [progress, setProgress] = useState<{ done: number; all: number } | null>(null);
+  const [failed, setFailed] = useState(0);
+  // Only to draw the list again after the kept chapters were removed.
+  const [, setRemoved] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
@@ -52,7 +57,28 @@ export default function BookScreen() {
     );
   }
   const chapters = chaptersOf(book, SHOW_DRAFTS);
-  const words = chapters.reduce((sum, chapter) => sum + wordCount(chapter), 0);
+  const words = chapters.reduce((sum, chapter) => sum + chapter.words, 0);
+  const kept = chapters.filter((chapter) => hasChapter(chapter.id)).length;
+
+  // One after another: a phone on a slow line should not fetch a whole book at once.
+  const download = async () => {
+    const missing = chapters.filter((chapter) => !hasChapter(chapter.id));
+    let failed = 0;
+    setFailed(0);
+    setProgress({ done: kept, all: chapters.length });
+    for (const chapter of missing) {
+      if (await loadChapter(chapter.id)) {
+        setProgress((now) => now && { ...now, done: now.done + 1 });
+      } else failed += 1;
+    }
+    setProgress(null);
+    setFailed(failed);
+  };
+  const remove = () => {
+    deleteChapters(chapters.map((chapter) => chapter.id));
+    setFailed(0);
+    setRemoved((n) => n + 1);
+  };
 
   return (
     <ScrollView
@@ -78,6 +104,27 @@ export default function BookScreen() {
           <Text style={styles.note}>{t('book.original')}</Text>
         </View>
       </View>
+      <View style={styles.keep}>
+        {progress ? (
+          <Text style={styles.meta}>{t('book.downloading', progress)}</Text>
+        ) : kept === chapters.length ? (
+          <>
+            <Text style={styles.meta}>{t('book.downloaded')}</Text>
+            <Pressable hitSlop={10} onPress={remove}>
+              <Text style={styles.link}>{t('book.remove')}</Text>
+            </Pressable>
+          </>
+        ) : (
+          <>
+            <Text style={[styles.meta, styles.keepNote]}>
+              {failed > 0 ? t('book.downloadFailed', { n: failed }) : t('book.online')}
+            </Text>
+            <Pressable hitSlop={10} onPress={download}>
+              <Text style={styles.link}>{t('book.download')}</Text>
+            </Pressable>
+          </>
+        )}
+      </View>
       <Text style={styles.section}>{t('book.chapters')}</Text>
       {chapters.map((chapter, index) => {
         const state = readStateOf(readIds.has(chapter.id), places[chapter.id]?.fraction);
@@ -94,7 +141,8 @@ export default function BookScreen() {
                   {chapter.title}
                 </Text>
                 <Text style={styles.meta}>
-                  {t('texts.minutes', { n: readingMinutes(wordCount(chapter)) })}
+                  {t('texts.minutes', { n: readingMinutes(chapter.words) })}
+                  {hasChapter(chapter.id) && ` · ${t('book.kept')}`}
                   {state === 'read' && ` · ${t('texts.state.read')}`}
                   {state === 'started' &&
                     ` · ${t('texts.percent', { n: percentRead(places[chapter.id].fraction) })}`}
@@ -118,6 +166,15 @@ const makeStyles = (colors: Palette) =>
     author: { fontSize: 16, color: colors.text },
     meta: { fontSize: 13, color: colors.muted },
     note: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: spacing.sm },
+    keep: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.md,
+      marginTop: spacing.lg,
+    },
+    keepNote: { flex: 1 },
+    link: { fontSize: 14, color: colors.text, textDecorationLine: 'underline' },
     section: {
       fontSize: 12,
       fontWeight: '600',

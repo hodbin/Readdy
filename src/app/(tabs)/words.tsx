@@ -17,6 +17,7 @@ import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
+import { titleOfChapter } from '@/content/chapters';
 import { meaningOf } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { parseOwnTextId } from '@/db/ownTexts';
@@ -27,7 +28,7 @@ import { filterWords, sourceFilters } from '@/words/filters';
 import { searchWords } from '@/words/search';
 
 function textTitle(textId: string): string | undefined {
-  return ALL_TEXTS.find((text) => text.id === textId)?.title;
+  return ALL_TEXTS.find((text) => text.id === textId)?.title ?? titleOfChapter(textId);
 }
 
 /** Filter key for words answered wrong more than once. */
@@ -101,7 +102,9 @@ export default function WordsScreen() {
   // An in-app text that is visible, or one of the user's own.
   const openedTextId =
     opened?.sourceTextId &&
-    (parseOwnTextId(opened.sourceTextId) !== null || findText(opened.sourceTextId, SHOW_DRAFTS))
+    (parseOwnTextId(opened.sourceTextId) !== null ||
+      findText(opened.sourceTextId, SHOW_DRAFTS) ||
+      titleOfChapter(opened.sourceTextId) !== undefined)
       ? opened.sourceTextId
       : null;
 

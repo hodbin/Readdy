@@ -140,6 +140,7 @@ npm run eval         # rerun the evaluation set, write eval/report.md
 npm run review-pages # regenerate docs/review/<id>.md from the texts
 TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text (CHECK=1: check a part, write nothing)
 SOURCE=<txt> ID=<id> TITLE=<title> LEVEL=C1 BOOK=<book id> npm run book-chapter   # a chapter of a book as a text file
+npm run book-index   # rewrite content/books/chapters.json after adding or changing a chapter
 TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can be written for
 TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
 DRAFT=<file> npm run lexicon              # put drafted entries into the word store (OUT lists what it knows)
@@ -872,6 +873,33 @@ docs/checklists/ step-by-step lists for first-time tasks
   books now take about 17.2 MB of the bundle: watch the start time on
   the phone; the next books should wait for the file server or be
   short.
+  **Chapters are fetched, not bundled (2026-12-25, the owner asked for the
+  server):** the app carries only `content/books/chapters.json` (id, book,
+  title, level, status, words per chapter; written by `npm run book-index`,
+  a test fails when it is stale) and the covers. The chapter files stay in
+  `content/texts/` and `content/glossary/<language>/` but are no longer in
+  the two index files. The reader fetches a chapter the first time it is
+  opened (`src/device/bookFiles.ts`): the two files from the public
+  repository through jsDelivr, from raw.githubusercontent.com when that
+  fails (`CONTENT_BASES` in `src/content/chapters.ts`), checked with the
+  same validators (`toChapter`), then kept as one file in the app's folder
+  (`books/<language>/<id>.json`) and read from there without a connection.
+  No server of our own, no account, no key, nothing paid; nothing about the
+  user is sent. The book screen has "Tümünü indir" and "İndirilenleri sil".
+  Words saved from a chapter find their meaning through `registerOwnText`
+  (at start `loadSavedChapters` reads the kept chapters a word was saved
+  from); if such a chapter was removed, the word keeps its sentence and
+  shows no prepared meaning until the chapter is opened again. The books'
+  words are no longer in the word store or among the wrong answers. To add
+  a chapter: write the files, add the id to the book, run
+  `npm run book-index` and `npm run review-pages`, push; jsDelivr serves a
+  branch up to 12 hours late, so a changed chapter may arrive late (new
+  files come at once through the second address). If the branch or the
+  repository is renamed or made private, the addresses must change (Cloudflare
+  was looked at: the account has no workers.dev address and R2 is off; not
+  needed so far). Seen in the browser: a chapter fetched and opened,
+  "Tümünü indir" for five chapters, the screen without a connection. Not
+  seen on the phone: keeping the file and reading it offline.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.

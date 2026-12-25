@@ -443,6 +443,17 @@
   "book": {
     "chapters": "Bölümler",
     "missing": "Bu kitap bulunamadı.",
+    "fetching": "Bölüm indiriliyor…",
+    "fetchFailed": "Bölüm indirilemedi. İnternet bağlantını kontrol et.",
+    "retry": "Yeniden dene",
+    "back": "Geri dön",
+    "download": "Tümünü indir",
+    "downloading": "İndiriliyor: {{done}} / {{all}}",
+    "downloaded": "Tüm bölümler telefonda",
+    "downloadFailed": "{{n}} bölüm indirilemedi. İnternet bağlantını kontrol edip yeniden dene.",
+    "remove": "İndirilenleri sil",
+    "kept": "Telefonda",
+    "online": "İlk açılışta indirilir; sonra internetsiz okunur.",
     "original": "Telif süresi dolmuş bir eser, yazarın kendi metniyle. Açıklamalar Readdy tarafından hazırlandı."
   }
 }

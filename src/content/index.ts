@@ -25,7 +25,7 @@ export const ALL_TEXTS: ReadingText[] = (TEXT_FILES as ReadingText[]).map((text)
 export const SHOW_DRAFTS: boolean = __DEV__ || process.env.EXPO_PUBLIC_SHOW_DRAFTS === '1';
 
 /** Drafts are hidden unless the build shows them; reviewed texts always show. */
-export function isVisible(text: ReadingText, showDrafts: boolean): boolean {
+export function isVisible(text: Pick<ReadingText, 'status'>, showDrafts: boolean): boolean {
   return text.status === 'reviewed' || showDrafts;
 }
 

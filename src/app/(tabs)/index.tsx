@@ -8,7 +8,8 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { BookCover } from '@/components/BookCover';
-import { SHOW_DRAFTS, findText, visibleTextsByLevel } from '@/content';
+import { SHOW_DRAFTS, findText, isVisible, visibleTextsByLevel } from '@/content';
+import { findChapter } from '@/content/chapters';
 import { chaptersOf, findBook, visibleBooks } from '@/content/books';
 import { suggest, type Profile } from '@/content/profile';
 import {
@@ -121,11 +122,15 @@ export default function TextsScreen() {
         const text = ownTexts.find((other) => other.id === own);
         return text ? { title: text.title, note: t('texts.ownText') } : null;
       }
-      const text = findText(id, SHOW_DRAFTS);
       // A chapter is named with its book.
-      return text
-        ? { title: text.title, note: findBook(text.book)?.title ?? text.level ?? '' }
-        : null;
+      const chapter = findChapter(id);
+      if (chapter) {
+        return isVisible(chapter, SHOW_DRAFTS)
+          ? { title: chapter.title, note: findBook(chapter.book)?.title ?? chapter.level }
+          : null;
+      }
+      const text = findText(id, SHOW_DRAFTS);
+      return text ? { title: text.title, note: text.level ?? '' } : null;
     };
     return toContinue(
       places,

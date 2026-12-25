@@ -59,6 +59,7 @@
     "examples": "jest --testMatch \"**/scripts/examples.run.ts\"",
     "own-text": "jest --testMatch \"**/scripts/own-text.run.ts\"",
     "book-chapter": "jest --testMatch \"**/scripts/book-chapter.run.ts\"",
+    "book-index": "jest --testMatch \"**/scripts/book-index.run.ts\"",
     "lexicon": "jest --testMatch \"**/scripts/lexicon.run.ts\"",
     "annotate-examples": "jest --testMatch \"**/scripts/annotate-examples.run.ts\"",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test"

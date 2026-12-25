@@ -21,6 +21,7 @@ import {
   Image,
   Linking,
   PixelRatio,
+  ActivityIndicator,
   Pressable,
   ScrollView,
   StatusBar,
@@ -48,7 +49,8 @@ import {
   radius,
   readingFont,
 } from '@/components/theme';
-import { findText, SHOW_DRAFTS } from '@/content';
+import { findText, isVisible, SHOW_DRAFTS } from '@/content';
+import { findChapter } from '@/content/chapters';
 import { nextChapter } from '@/content/books';
 import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
@@ -58,6 +60,7 @@ import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
 import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
+import { loadChapter } from '@/device/bookFiles';
 import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
 import type { TextFigure } from '@/import/book';
@@ -189,13 +192,35 @@ interface Drag {
   anchor: number;
 }
 
-/** Finds the text: an in-app one at once, one of the user's own from the database. */
+/**
+ * Finds the text: an in-app one at once, one of the user's own from the
+ * database, a chapter of a book from the device or, the first time, fetched.
+ */
 export default function ReaderScreen() {
-  const { styles } = useThemed(makeStyles);
+  const { styles, colors } = useThemed(makeStyles);
+  const { t } = useTranslation();
+  const router = useRouter();
   // `entry` is the id of a saved word to scroll to and select on opening.
   const { id, entry } = useLocalSearchParams<{ id: string; entry?: string }>();
   const db = useDb();
   const ownId = parseOwnTextId(id);
+  const listed = ownId === null ? findChapter(id) : null;
+  const chapter = listed && isVisible(listed, SHOW_DRAFTS) ? listed : null;
+  // A failed fetch is tried again under a new key.
+  const [attempt, setAttempt] = useState(0);
+  const chapterKey = `${id}:${attempt}`;
+  // undefined while the chapter is read from the device or fetched.
+  const [fetched, setFetched] = useState<{ key: string; text: ReadingText | null }>();
+  useEffect(() => {
+    if (!chapter) return;
+    let cancelled = false;
+    loadChapter(chapter.id).then((text) => {
+      if (!cancelled) setFetched({ key: chapterKey, text });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [chapter, chapterKey]);
   // undefined while an own text is still being read from the database.
   const [own, setOwn] = useState<
     | { id: number; text: ReadingText | null; figures: ReaderFigure[]; kinds: string | null }
@@ -231,6 +256,30 @@ export default function ReaderScreen() {
     };
   }, [db, ownId]);
 
+  if (chapter) {
+    if (fetched?.key !== chapterKey) {
+      return (
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.muted} />
+          <Text style={styles.muted}>{t('book.fetching')}</Text>
+        </View>
+      );
+    }
+    if (!fetched.text) {
+      return (
+        <View style={styles.center}>
+          <Text style={styles.muted}>{t('book.fetchFailed')}</Text>
+          <Pressable style={styles.retry} onPress={() => setAttempt((n) => n + 1)}>
+            <Text style={styles.readButtonText}>{t('book.retry')}</Text>
+          </Pressable>
+          <Pressable hitSlop={12} onPress={() => router.back()}>
+            <Text style={styles.muted}>{t('book.back')}</Text>
+          </Pressable>
+        </View>
+      );
+    }
+    return <Reader key={id} text={fetched.text} entryParam={entry} />;
+  }
   if (ownId === null) {
     return <Reader key={id} text={findText(id, SHOW_DRAFTS)} entryParam={entry} />;
   }
@@ -2861,8 +2910,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
-    center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+    center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
     muted: { color: colors.muted },
+    retry: {
+      paddingVertical: spacing.sm,
+      paddingHorizontal: spacing.lg,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 8,
+    },
     scroll: { flexGrow: 1 },
     pageArea: { flex: 1, overflow: 'hidden' },
     pageBar: {

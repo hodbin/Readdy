@@ -2,6 +2,8 @@ import fs from 'fs';
 import path from 'path';
 
 import { GLOSSARY_FILES } from '../../../content/glossary';
+import { readChapters } from '../../../scripts/chapterFiles';
+import { ALL_CHAPTERS } from '../chapters';
 import { validateExampleMeanings } from '../examples';
 import { validateGlossaryFile } from '../glossary';
 import {
@@ -20,7 +22,8 @@ describe('text files', () => {
   const files = fs.readdirSync(TEXT_DIR).filter((name) => name.endsWith('.json'));
 
   it('are all registered in content/texts/index.ts', () => {
-    const ids = ALL_TEXTS.map((text) => text.id).sort();
+    // A chapter of a book is not carried in the app: it is in the list of chapters.
+    const ids = [...ALL_TEXTS, ...ALL_CHAPTERS].map((text) => text.id).sort();
     expect(ids).toEqual(files.map((name) => name.replace(/\.json$/, '')).sort());
   });
 
@@ -31,7 +34,7 @@ describe('text files', () => {
   });
 
   it('have an up-to-date review page (npm run review-pages)', () => {
-    for (const text of ALL_TEXTS) {
+    for (const text of [...ALL_TEXTS, ...readChapters(EXPLANATION_LANGUAGE)]) {
       const page = path.join(__dirname, '../../../docs/review', `${text.id}.md`);
       expect(fs.readFileSync(page, 'utf8')).toBe(buildReviewPage(text, EXPLANATION_LANGUAGE));
     }
@@ -45,7 +48,10 @@ describe('text files', () => {
       const names = fs.readdirSync(path.join(root, language)).sort();
       expect(names).toEqual(files.slice().sort());
       const registered = GLOSSARY_FILES[language] as { id: string; language: string }[];
-      expect(registered.map((file) => `${file.id}.json`).sort()).toEqual(names);
+      const chapters = new Set(ALL_CHAPTERS.map((chapter) => `${chapter.id}.json`));
+      expect(registered.map((file) => `${file.id}.json`).sort()).toEqual(
+        names.filter((name) => !chapters.has(name)),
+      );
       for (const file of registered) {
         const text = ALL_TEXTS.find((candidate) => candidate.id === file.id);
         expect(file.language).toBe(language);

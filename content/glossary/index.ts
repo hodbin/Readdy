@@ -38,40 +38,6 @@ import trWhyWeSleep from './tr/why-we-sleep.json';
 import trTheDanceOfTheBees from './tr/the-dance-of-the-bees.json';
 import trTheLinesOnEveryPacket from './tr/the-lines-on-every-packet.json';
 
-import trTheHappyPrince from './tr/the-happy-prince.json';
-import trTheNightingaleAndTheRose from './tr/the-nightingale-and-the-rose.json';
-import trTheSelfishGiant from './tr/the-selfish-giant.json';
-import trTheDevotedFriend from './tr/the-devoted-friend.json';
-import trTheRemarkableRocket from './tr/the-remarkable-rocket.json';
-import trAScandalInBohemia from './tr/a-scandal-in-bohemia.json';
-import trTheRedHeadedLeague from './tr/the-red-headed-league.json';
-import trACaseOfIdentity from './tr/a-case-of-identity.json';
-import trTheBoscombeValleyMystery from './tr/the-boscombe-valley-mystery.json';
-import trTheFiveOrangePips from './tr/the-five-orange-pips.json';
-import trTheManWithTheTwistedLip from './tr/the-man-with-the-twisted-lip.json';
-import trTheAdventureOfTheBlueCarbuncle from './tr/the-adventure-of-the-blue-carbuncle.json';
-import trTheAdventureOfTheSpeckledBand from './tr/the-adventure-of-the-speckled-band.json';
-import trTheAdventureOfTheEngineersThumb from './tr/the-adventure-of-the-engineers-thumb.json';
-import trTheAdventureOfTheNobleBachelor from './tr/the-adventure-of-the-noble-bachelor.json';
-import trTheAdventureOfTheBerylCoronet from './tr/the-adventure-of-the-beryl-coronet.json';
-import trTheAdventureOfTheCopperBeeches from './tr/the-adventure-of-the-copper-beeches.json';
-import trTheTimeMachine01Introduction from './tr/the-time-machine-01-introduction.json';
-import trTheTimeMachine02TheMachine from './tr/the-time-machine-02-the-machine.json';
-import trTheTimeMachine03TheTimeTravellerReturns from './tr/the-time-machine-03-the-time-traveller-returns.json';
-import trTheTimeMachine04TimeTravelling from './tr/the-time-machine-04-time-travelling.json';
-import trTheTimeMachine05InTheGoldenAge from './tr/the-time-machine-05-in-the-golden-age.json';
-import trTheTimeMachine06TheSunsetOfMankind from './tr/the-time-machine-06-the-sunset-of-mankind.json';
-import trTheTimeMachine07ASuddenShock from './tr/the-time-machine-07-a-sudden-shock.json';
-import trTheTimeMachine08Explanation from './tr/the-time-machine-08-explanation.json';
-import trTheTimeMachine09TheMorlocks from './tr/the-time-machine-09-the-morlocks.json';
-import trTheTimeMachine10WhenNightCame from './tr/the-time-machine-10-when-night-came.json';
-import trTheTimeMachine11ThePalaceOfGreenPorcelain from './tr/the-time-machine-11-the-palace-of-green-porcelain.json';
-import trTheTimeMachine12InTheDarkness from './tr/the-time-machine-12-in-the-darkness.json';
-import trTheTimeMachine13TheTrapOfTheWhiteSphinx from './tr/the-time-machine-13-the-trap-of-the-white-sphinx.json';
-import trTheTimeMachine14TheFurtherVision from './tr/the-time-machine-14-the-further-vision.json';
-import trTheTimeMachine15TheTimeTravellersReturn from './tr/the-time-machine-15-the-time-travellers-return.json';
-import trTheTimeMachine16AfterTheStory from './tr/the-time-machine-16-after-the-story.json';
-import trTheTimeMachine17Epilogue from './tr/the-time-machine-17-epilogue.json';
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
     trATownOnTheMove,
@@ -110,39 +76,5 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trWhyWeSleep,
     trTheDanceOfTheBees,
     trTheLinesOnEveryPacket,
-    trTheHappyPrince,
-    trTheNightingaleAndTheRose,
-    trTheSelfishGiant,
-    trTheDevotedFriend,
-    trTheRemarkableRocket,
-    trAScandalInBohemia,
-    trTheRedHeadedLeague,
-    trACaseOfIdentity,
-    trTheBoscombeValleyMystery,
-    trTheFiveOrangePips,
-    trTheManWithTheTwistedLip,
-    trTheAdventureOfTheBlueCarbuncle,
-    trTheAdventureOfTheSpeckledBand,
-    trTheAdventureOfTheEngineersThumb,
-    trTheAdventureOfTheNobleBachelor,
-    trTheAdventureOfTheBerylCoronet,
-    trTheAdventureOfTheCopperBeeches,
-    trTheTimeMachine01Introduction,
-    trTheTimeMachine02TheMachine,
-    trTheTimeMachine03TheTimeTravellerReturns,
-    trTheTimeMachine04TimeTravelling,
-    trTheTimeMachine05InTheGoldenAge,
-    trTheTimeMachine06TheSunsetOfMankind,
-    trTheTimeMachine07ASuddenShock,
-    trTheTimeMachine08Explanation,
-    trTheTimeMachine09TheMorlocks,
-    trTheTimeMachine10WhenNightCame,
-    trTheTimeMachine11ThePalaceOfGreenPorcelain,
-    trTheTimeMachine12InTheDarkness,
-    trTheTimeMachine13TheTrapOfTheWhiteSphinx,
-    trTheTimeMachine14TheFurtherVision,
-    trTheTimeMachine15TheTimeTravellersReturn,
-    trTheTimeMachine16AfterTheStory,
-    trTheTimeMachine17Epilogue,
   ],
 };
