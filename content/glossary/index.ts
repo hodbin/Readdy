@@ -49,6 +49,9 @@ import trACaseOfIdentity from './tr/a-case-of-identity.json';
 import trTheBoscombeValleyMystery from './tr/the-boscombe-valley-mystery.json';
 import trTheFiveOrangePips from './tr/the-five-orange-pips.json';
 import trTheManWithTheTwistedLip from './tr/the-man-with-the-twisted-lip.json';
+import trTheAdventureOfTheBlueCarbuncle from './tr/the-adventure-of-the-blue-carbuncle.json';
+import trTheAdventureOfTheSpeckledBand from './tr/the-adventure-of-the-speckled-band.json';
+import trTheAdventureOfTheEngineersThumb from './tr/the-adventure-of-the-engineers-thumb.json';
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
     trATownOnTheMove,
@@ -98,5 +101,8 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheBoscombeValleyMystery,
     trTheFiveOrangePips,
     trTheManWithTheTwistedLip,
+    trTheAdventureOfTheBlueCarbuncle,
+    trTheAdventureOfTheSpeckledBand,
+    trTheAdventureOfTheEngineersThumb,
   ],
 };
