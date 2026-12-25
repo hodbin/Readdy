@@ -37,6 +37,11 @@ import whyWeSleep from './why-we-sleep.json';
 import theDanceOfTheBees from './the-dance-of-the-bees.json';
 import theLinesOnEveryPacket from './the-lines-on-every-packet.json';
 
+import theHappyPrince from './the-happy-prince.json';
+import theNightingaleAndTheRose from './the-nightingale-and-the-rose.json';
+import theSelfishGiant from './the-selfish-giant.json';
+import theDevotedFriend from './the-devoted-friend.json';
+import theRemarkableRocket from './the-remarkable-rocket.json';
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
   whyWeForgetNewWords,
@@ -74,4 +79,9 @@ export const TEXT_FILES: unknown[] = [
   whyWeSleep,
   theDanceOfTheBees,
   theLinesOnEveryPacket,
+  theHappyPrince,
+  theNightingaleAndTheRose,
+  theSelfishGiant,
+  theDevotedFriend,
+  theRemarkableRocket,
 ];

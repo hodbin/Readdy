@@ -138,7 +138,8 @@ npm run format:check # Prettier check
 npm run check        # typecheck + lint + format:check + test
 npm run eval         # rerun the evaluation set, write eval/report.md
 npm run review-pages # regenerate docs/review/<id>.md from the texts
-TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text
+TEXT=<id> DRAFT=<file> npm run annotate   # put a drafted explanation file into a text (CHECK=1: check a part, write nothing)
+SOURCE=<txt> ID=<id> TITLE=<title> LEVEL=C1 BOOK=<book id> npm run book-chapter   # a chapter of a book as a text file
 TEXT=<id> OUT=<file> npm run example-targets   # list what example sentences can be written for
 TEXT=<id> DRAFT=<file> npm run examples   # put drafted example sentences into a text
 DRAFT=<file> npm run lexicon              # put drafted entries into the word store (OUT lists what it knows)
@@ -789,6 +790,26 @@ docs/checklists/ step-by-step lists for first-time tasks
   The owner offered a publisher's reading book (METU's "Reader at Work")
   as a source of texts: refused, the copyright rule stands; only its
   kinds of exercise were taken as ideas.
+- **Books** (asked by the owner 2026-12-25; `src/content/books.ts`,
+  `content/books/index.ts`): a book is a title, author, year, level and a
+  list of chapters; a chapter is an ordinary text file with `book` set
+  (genre `story`, no quiz: the owner wants none in books, checked), so
+  reader, saved words and review work unchanged. Chapters are left out of
+  the texts list and of "Sana göre"; the texts tab shows "Kitaplar" as a
+  row of covers, `src/app/book/[id].tsx` lists the chapters with their
+  state, and the reader offers the next chapter after the "read" button.
+  The cover is drawn in type (`src/components/BookCover.tsx`: ink, a
+  hairline frame, title, author), not a picture: old cover pictures would
+  need a licence check each and grow the bundle; the owner has not seen
+  it yet. A chapter is cut with `npm run book-chapter` (SOURCE, ID, TITLE,
+  LEVEL, BOOK) from a file holding the chapter alone, and explained in
+  parts of about 1,100 words, one Opus agent a part writing a draft in
+  the scratchpad and checking it with `CHECK=1 npm run annotate`; the
+  parts are joined and applied once. No example sentences for books.
+  Books come in batches (the owner: one go would exceed the limits). An
+  explained book is about 100 KB for 1,000 words in the bundle, so long
+  novels will need the file server first. First book: Oscar Wilde, "The
+  Happy Prince and Other Tales" (1888, C1, five tales, 16,150 words).
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
@@ -868,7 +889,16 @@ Never add a paid service without asking.
 ## Rules
 
 - **Copyright:** text from publishers' graded readers never enters the app or
-  the repository. In-app texts are original: since 2026-12-18 (the owner's
+  the repository. Books whose copyright has run out are the one exception to
+  "in-app texts are original" (the owner's decision 2026-12-25): the author
+  died more than 70 years ago AND the work was published in the United
+  States' public domain years (before 1931 in 2026), a translation only when
+  its translator meets the same test. They stand in their own section
+  ("Kitaplar"), in the author's words, never among the texts. Nothing of the
+  transcription a book was taken from is kept or named in the app or in the
+  content files (Project Gutenberg's name is a trademark: with it kept, a
+  paid app owes 20% of gross profit; read on its licence page 2026-12-25).
+  In-app texts are original: since 2026-12-18 (the owner's
   decision) a text retells something real from sources that were opened and
   read, in our own words, and names them in `sources`
   (`prompts/write-text.md`; topics to choose from in `docs/content/topics.md`).

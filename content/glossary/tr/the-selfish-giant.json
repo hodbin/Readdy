@@ -1,0 +1,2353 @@
+{
+  "id": "the-selfish-giant",
+  "language": "tr",
+  "title": {
+    "text": "Bencil Dev",
+    "words": [["(belirli tanımlık)"], ["bencil", "bencil"], ["Dev", "dev"]]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Çocuklar her gün öğleden sonra okuldan dönerken Dev’in bahçesine gidip oynarlardı.",
+        "words": [
+          ["her"],
+          ["öğleden sonra", "öğleden sonra"],
+          ["-ken, sırada"],
+          ["onlar"],
+          ["(were coming: geliyorlardı)"],
+          ["geliyor, dönüyor", "gelmek"],
+          ["-den"],
+          ["okul", "okul"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["(used to go: giderlerdi)"],
+          ["(used to go: giderlerdi)"],
+          ["gitmek", "gitmek"],
+          ["ve"],
+          ["oynamak", "oynamak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["Dev’in", "dev"],
+          ["bahçesi", "bahçe"]
+        ],
+        "units": ["geliyorlardı (o sırada süren eylem)", "giderlerdi (geçmişte alışkanlık)"]
+      }
+    ],
+    [
+      {
+        "text": "Yumuşacık yeşil çimenleri olan, büyük ve çok güzel bir bahçeydi burası.",
+        "words": [
+          ["o"],
+          ["idi", "olmak"],
+          ["bir"],
+          ["büyük, geniş", "büyük"],
+          ["çok güzel", "çok güzel, hoş"],
+          ["bahçe", "bahçe"],
+          ["ile, -li"],
+          ["yumuşak", "yumuşak"],
+          ["yeşil", "yeşil"],
+          ["çimen", "çimen"]
+        ]
+      },
+      {
+        "text": "Çimenlerin arasında yer yer yıldızlara benzeyen güzel çiçekler yükselirdi; bahçede ayrıca baharda pembe ve inci renginde narin çiçekler açan, sonbaharda da bol meyve veren on iki şeftali ağacı vardı.",
+        "words": [
+          ["(here and there: yer yer)", "burada"],
+          ["ve"],
+          ["(here and there: yer yer)", "orada"],
+          ["üzerinde, her yanında"],
+          ["(belirli tanımlık)"],
+          ["çimen", "çimen"],
+          ["dururdu, yükselirdi", "ayakta durmak"],
+          ["güzel", "güzel"],
+          ["çiçekler", "çiçek"],
+          ["gibi"],
+          ["yıldızlar", "yıldız"],
+          ["ve"],
+          ["(there were: vardı)"],
+          ["vardı", "var olmak"],
+          ["on iki"],
+          ["şeftali ağacı", "şeftali ağacı"],
+          ["(ilgi zamiri: -en)"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["bahar zamanı", "bahar"],
+          ["(broke out into: birden açardı)", "patlamak"],
+          ["(broke out into: birden açardı)"],
+          ["(broke out into: birden açardı)"],
+          ["narin", "narin, zarif"],
+          ["çiçekler", "ağaç çiçeği"],
+          ["(renk bildirir: -li)"],
+          ["pembe", "pembe"],
+          ["ve"],
+          ["inci rengi", "inci"],
+          ["ve"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["sonbahar", "sonbahar"],
+          ["verirdi (meyve)", "meyve vermek"],
+          ["bol", "bol, zengin"],
+          ["meyve", "meyve"]
+        ],
+        "units": ["yer yer, orada burada", "birden (çiçek) açmak, bürünmek", "meyve vermek"]
+      },
+      {
+        "text": "Kuşlar ağaçlara konar, öyle tatlı öterlerdi ki çocuklar onları dinlemek için oyunlarını bırakırlardı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kuşlar", "kuş"],
+          ["konarlardı", "konmak, oturmak"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"],
+          ["ve"],
+          ["öterlerdi", "ötmek, şarkı söylemek"],
+          ["öyle, o kadar"],
+          ["tatlı tatlı", "tatlı bir şekilde"],
+          ["(so … that: öyle … ki)"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["(used to stop: bırakırlardı)"],
+          ["(used to stop: bırakırlardı)"],
+          ["bırakmak, durdurmak", "durdurmak"],
+          ["onların"],
+          ["oyunlar", "oyun"],
+          ["(in order to: -mek için)"],
+          ["(in order to: -mek için)"],
+          ["(in order to: -mek için)"],
+          ["dinlemek", "dinlemek"],
+          ["(listen to: -i dinlemek)"],
+          ["onları"]
+        ],
+        "units": [
+          "öyle … ki (sonuç bildirir)",
+          "bırakırlardı (geçmişte alışkanlık)",
+          "-mek için, -mek amacıyla",
+          "dinlemek"
+        ]
+      },
+      {
+        "text": "“Burada ne kadar mutluyuz!” diye seslenirlerdi birbirlerine.",
+        "words": [
+          ["ne kadar"],
+          ["mutlu", "mutlu"],
+          ["biz"],
+          ["-yiz", "olmak"],
+          ["burada", "burada"],
+          ["onlar"],
+          ["seslenirlerdi", "seslenmek, bağırmak"],
+          ["-e"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"]
+        ],
+        "units": ["birbiri, birbirleri"]
+      }
+    ],
+    [
+      {
+        "text": "Bir gün Dev geri geldi.",
+        "words": [
+          ["bir"],
+          ["gün", "gün"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["(came back: geri geldi)", "gelmek"],
+          ["geri", "geri"]
+        ],
+        "units": ["bir gün, günün birinde", "geri gelmek, dönmek"]
+      },
+      {
+        "text": "Arkadaşı olan Cornwall’lu insan yiyen devi ziyarete gitmiş, yedi yıl boyunca onun yanında kalmıştı.",
+        "words": [
+          ["o (erkek)"],
+          ["(had been: gitmişti)"],
+          ["gitmiş, bulunmuş", "bulunmak"],
+          ["(mastar eki: -mek için)"],
+          ["ziyaret etmek", "ziyaret etmek"],
+          ["onun (erkek)"],
+          ["arkadaşı", "arkadaş"],
+          ["(belirli tanımlık)"],
+          ["Cornwall’lu", "Cornwall’a özgü"],
+          ["insan yiyen dev", "masallardaki insan yiyen dev"],
+          ["ve"],
+          ["(had stayed: kalmıştı)"],
+          ["kalmış", "kalmak"],
+          ["-in yanında"],
+          ["onun"],
+          ["boyunca"],
+          ["yedi"],
+          ["yıl", "yıl"]
+        ],
+        "units": [
+          "gitmişti (daha önce olmuş bitmiş)",
+          "kalmıştı (daha önce olmuş bitmiş)",
+          "-in evinde kalmak, konuk olmak"
+        ]
+      },
+      {
+        "text": "Yedi yılın sonunda söyleyeceklerinin hepsini söylemişti, çünkü konuşacak pek fazla şeyi yoktu; kendi şatosuna dönmeye karar verdi.",
+        "words": [
+          ["-den sonra"],
+          ["(belirli tanımlık)"],
+          ["yedi"],
+          ["yıl", "yıl"],
+          ["(were over: bitmişti)", "olmak"],
+          ["bitmiş", "bitmiş"],
+          ["o (erkek)"],
+          ["(had said: söylemişti)"],
+          ["söylemiş", "söylemek"],
+          ["hepsi"],
+          ["(ilgi zamiri: -dığı şey)"],
+          ["o (erkek)"],
+          ["(had to say: söyleyeceği vardı)", "sahip olmak"],
+          ["(had to say: söyleyeceği vardı)"],
+          ["söylemek", "söylemek"],
+          ["çünkü (edebî)"],
+          ["onun (erkek)"],
+          ["sohbeti, konuşacak sözü", "sohbet"],
+          ["idi", "olmak"],
+          ["sınırlı", "sınırlı"],
+          ["ve"],
+          ["o (erkek)"],
+          ["karar verdi", "karar vermek"],
+          ["(mastar eki: -mek)"],
+          ["dönmek", "dönmek"],
+          ["-e"],
+          ["onun (erkek)"],
+          ["kendi"],
+          ["şatosu", "şato, kale"]
+        ],
+        "units": ["söylemişti (daha önce olmuş bitmiş)", "-meye karar vermek"]
+      },
+      {
+        "text": "Geldiğinde, bahçede oynayan çocukları gördü.",
+        "words": [
+          ["-diğinde"],
+          ["o (erkek)"],
+          ["vardı, geldi", "varmak"],
+          ["o (erkek)"],
+          ["gördü", "görmek"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["oynarken", "oynamak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"]
+        ],
+        "units": ["oynarken gördü (birini bir şey yaparken görmek)"]
+      }
+    ],
+    [
+      {
+        "text": "“Ne yapıyorsunuz burada?” diye bağırdı çok sert bir sesle; çocuklar da kaçıştılar.",
+        "words": [
+          ["ne"],
+          ["(are doing: yapıyorsunuz)"],
+          ["siz"],
+          ["yapıyor", "yapmak"],
+          ["burada", "burada"],
+          ["o (erkek)"],
+          ["bağırdı", "bağırmak"],
+          ["(in a … voice: … bir sesle)"],
+          ["bir"],
+          ["çok"],
+          ["sert, boğuk", "sert ve boğuk sesli"],
+          ["ses", "ses"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["(ran away: kaçıştılar)", "koşmak"],
+          ["uzağa", "uzağa"]
+        ],
+        "units": ["yapıyorsunuz (şu anda süren eylem)", "kaçmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Benim bahçem, benim bahçemdir,” dedi Dev; “bunu herkes anlayabilir. Kendimden başka kimsenin burada oynamasına da izin vermem.”",
+        "words": [
+          ["benim"],
+          ["kendi"],
+          ["bahçem", "bahçe"],
+          ["-dir", "olmak"],
+          ["benim"],
+          ["kendi"],
+          ["bahçem", "bahçe"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["(any one: herhangi biri, herkes)"],
+          ["(any one: herhangi biri, herkes)"],
+          ["-ebilir"],
+          ["anlamak", "anlamak"],
+          ["bunu"],
+          ["ve"],
+          ["ben"],
+          ["(will allow: izin vereceğim)"],
+          ["izin vermek", "izin vermek"],
+          ["hiç kimse"],
+          ["(mastar eki: -mek)"],
+          ["oynamak", "oynamak"],
+          ["-de, içinde"],
+          ["o"],
+          ["-den başka"],
+          ["kendim"]
+        ],
+        "units": [
+          "herhangi biri, herkes (eski yazım)",
+          "anlayabilir (yapabilme)",
+          "izin vereceğim (kararlılık; olumsuz özneyle: vermem)",
+          "-den başka hiç kimse"
+        ]
+      },
+      {
+        "text": "Böylece bahçenin dört bir yanına yüksek bir duvar ördü ve bir uyarı levhası astı.",
+        "words": [
+          ["böylece, bu yüzden"],
+          ["o (erkek)"],
+          ["ördü, yaptı", "inşa etmek"],
+          ["bir"],
+          ["yüksek", "yüksek"],
+          ["duvar", "duvar"],
+          ["(all round: çepeçevre)", "tamamen"],
+          ["çevresine"],
+          ["onun"],
+          ["ve"],
+          ["(put up: astı)", "koymak"],
+          ["(put up: astı)"],
+          ["bir"],
+          ["uyarı levhası", "ilan tahtası, levha"]
+        ],
+        "units": ["çepeçevre, dört bir yanında", "asmak, dikmek"]
+      }
+    ],
+    [
+      {
+        "text": "İZİNSİZ GİRENLER HAKKINDA YASAL İŞLEM YAPILACAKTIR",
+        "words": [
+          ["izinsiz girenler", "izinsiz giren kişi"],
+          ["(will be prosecuted: haklarında dava açılacak)"],
+          ["(will be prosecuted: haklarında dava açılacak)"],
+          ["dava edilmiş", "dava açmak, kovuşturmak"]
+        ],
+        "units": ["haklarında dava açılacak (gelecek zamanda edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Çok bencil bir devdi o.",
+        "words": [
+          ["o (erkek)"],
+          ["idi", "olmak"],
+          ["bir"],
+          ["çok"],
+          ["bencil", "bencil"],
+          ["Dev", "dev"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Zavallı çocukların artık oynayacak hiçbir yeri kalmamıştı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["zavallı", "zavallı"],
+          ["çocuklar", "çocuk"],
+          ["vardı", "sahip olmak"],
+          ["artık, şimdi", "şimdi"],
+          ["hiçbir yer", "hiçbir yer"],
+          ["(nowhere to play: oynayacak hiçbir yer)"],
+          ["oynamak", "oynamak"]
+        ],
+        "units": ["oynayacak hiçbir yer (-ecek yer yok)"]
+      },
+      {
+        "text": "Yolda oynamayı denediler, ama yol çok tozlu ve sert taşlarla doluydu; hoşlarına gitmedi.",
+        "words": [
+          ["onlar"],
+          ["denediler", "denemek"],
+          ["(mastar eki: -mek)"],
+          ["oynamak", "oynamak"],
+          ["üzerinde, -de"],
+          ["(belirli tanımlık)"],
+          ["yol", "yol"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["yol", "yol"],
+          ["idi", "olmak"],
+          ["çok"],
+          ["tozlu", "tozlu"],
+          ["ve"],
+          ["dolu", "dolu"],
+          ["(full of: ile dolu)"],
+          ["sert", "sert"],
+          ["taşlar", "taş"],
+          ["ve"],
+          ["onlar"],
+          ["(did not like: beğenmediler)"],
+          ["(did not like: beğenmediler)"],
+          ["beğenmek", "beğenmek, hoşlanmak"],
+          ["onu"]
+        ],
+        "units": ["ile dolu"]
+      },
+      {
+        "text": "Dersleri bitince yüksek duvarın çevresinde dolaşır, içerideki güzel bahçeden söz ederlerdi.",
+        "words": [
+          ["onlar"],
+          ["(used to wander: dolaşırlardı)"],
+          ["(used to wander: dolaşırlardı)"],
+          ["dolaşmak", "dolaşmak"],
+          ["çevresinde"],
+          ["(belirli tanımlık)"],
+          ["yüksek", "yüksek"],
+          ["duvar", "duvar"],
+          ["-diğinde"],
+          ["onların"],
+          ["dersleri", "ders"],
+          ["(were over: bitmişti)", "olmak"],
+          ["bitmiş", "bitmiş"],
+          ["ve"],
+          ["konuşmak", "konuşmak"],
+          ["hakkında"],
+          ["(belirli tanımlık)"],
+          ["güzel", "güzel"],
+          ["bahçe", "bahçe"],
+          ["içerideki", "içeride"]
+        ],
+        "units": ["dolaşırlardı (geçmişte alışkanlık)", "-den söz etmek, hakkında konuşmak"]
+      },
+      {
+        "text": "“Orada ne kadar mutluyduk,” derlerdi birbirlerine.",
+        "words": [
+          ["ne kadar"],
+          ["mutlu", "mutlu"],
+          ["biz"],
+          ["idik", "olmak"],
+          ["orada", "orada"],
+          ["onlar"],
+          ["derlerdi", "demek"],
+          ["-e"],
+          ["(each other: birbiri)"],
+          ["(each other: birbiri)"]
+        ],
+        "units": ["birbiri, birbirleri"]
+      }
+    ],
+    [
+      {
+        "text": "Derken Bahar geldi; ülkenin her yanını küçük çiçekler ve küçük kuşlar sardı.",
+        "words": [
+          ["sonra, derken", "sonra"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "bahar"],
+          ["geldi", "gelmek"],
+          ["ve"],
+          ["(all over: her yanında)", "tamamen"],
+          ["(all over: her yanında)"],
+          ["(belirli tanımlık)"],
+          ["ülke", "ülke"],
+          ["(there were: vardı)"],
+          ["vardı", "var olmak"],
+          ["küçük", "küçük"],
+          ["çiçekler", "ağaç çiçeği"],
+          ["ve"],
+          ["küçük", "küçük"],
+          ["kuşlar", "kuş"]
+        ],
+        "units": ["her yanında, dört bir yanında"]
+      },
+      {
+        "text": "Yalnızca Bencil Dev’in bahçesinde hâlâ kıştı.",
+        "words": [
+          ["yalnızca", "yalnızca"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["bahçesi", "bahçe"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["bencil", "bencil"],
+          ["Dev", "dev"],
+          ["(zaman bildiren boş özne)"],
+          ["idi", "olmak"],
+          ["hâlâ", "hâlâ"],
+          ["kış", "kış"]
+        ]
+      },
+      {
+        "text": "Çocuk olmadığı için kuşlar orada ötmek istemiyor, ağaçlar da çiçek açmayı unutuyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kuşlar", "kuş"],
+          ["(did not care to: istemediler)"],
+          ["(did not care to: istemediler)"],
+          ["istemek", "istemek, önem vermek"],
+          ["(mastar eki: -mek)"],
+          ["ötmek", "ötmek, şarkı söylemek"],
+          ["-de, içinde"],
+          ["o"],
+          ["-diği için"],
+          ["(there were: vardı)"],
+          ["vardı", "var olmak"],
+          ["hiç (yok)"],
+          ["çocuklar", "çocuk"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"],
+          ["unuttular", "unutmak"],
+          ["(mastar eki: -mek)"],
+          ["çiçek açmak", "çiçek açmak"]
+        ],
+        "units": ["-mek istemek (çoğunlukla olumsuz)"]
+      },
+      {
+        "text": "Bir keresinde güzel bir çiçek çimenlerin arasından başını uzattı, ama uyarı levhasını görünce çocuklara öyle üzüldü ki yeniden toprağın içine süzülüp uykuya daldı.",
+        "words": [
+          ["bir keresinde", "bir keresinde"],
+          ["bir"],
+          ["güzel", "güzel"],
+          ["çiçek", "çiçek"],
+          ["(put out: dışarı uzattı)", "koymak"],
+          ["onun"],
+          ["başını", "baş"],
+          ["dışarı", "dışarı"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["çimen", "çimen"],
+          ["ama"],
+          ["-diğinde"],
+          ["o"],
+          ["gördü", "görmek"],
+          ["(belirli tanımlık)"],
+          ["uyarı levhası", "ilan tahtası, levha"],
+          ["o"],
+          ["idi", "olmak"],
+          ["öyle, o kadar"],
+          ["üzgün", "üzgün"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["(so … that: öyle … ki)"],
+          ["o"],
+          ["süzüldü, kaydı", "sessizce kaymak"],
+          ["geri", "geri"],
+          ["-in içine"],
+          ["(belirli tanımlık)"],
+          ["toprak", "toprak, yer"],
+          ["yeniden", "yeniden"],
+          ["ve"],
+          ["(went off to sleep: uykuya daldı)", "gitmek"],
+          ["(went off to sleep: uykuya daldı)"],
+          ["(went off to sleep: uykuya daldı)"],
+          ["uyku", "uyku"]
+        ],
+        "units": [
+          "dışarı uzatmak, çıkarmak",
+          "-e üzülmek, -e acımak",
+          "öyle … ki (sonuç bildirir)",
+          "uykuya dalmak"
+        ]
+      },
+      {
+        "text": "Hâlinden memnun olan yalnızca Kar ile Kırağı’ydı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["tek", "tek, yegâne"],
+          ["kişiler", "insanlar"],
+          ["(ilgi zamiri: -en)"],
+          ["idiler", "olmak"],
+          ["memnun", "memnun"],
+          ["idiler", "olmak"],
+          ["(belirli tanımlık)"],
+          ["Kar", "kar"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kırağı", "kırağı, don"]
+        ]
+      },
+      {
+        "text": "“Bahar bu bahçeyi unuttu,” diye bağırdılar, “öyleyse biz de bütün yıl burada yaşarız.”",
+        "words": [
+          ["Bahar", "bahar"],
+          ["(has forgotten: unuttu)"],
+          ["unutmuş", "unutmak"],
+          ["bu"],
+          ["bahçeyi", "bahçe"],
+          ["onlar"],
+          ["bağırdılar", "bağırmak"],
+          ["bu yüzden, öyleyse"],
+          ["biz"],
+          ["(will live: yaşayacağız)"],
+          ["yaşamak", "yaşamak"],
+          ["burada", "burada"],
+          ["bütün"],
+          ["(belirli tanımlık)"],
+          ["yıl", "yıl"],
+          ["(all the year round: bütün yıl boyunca)", "baştan sona"]
+        ],
+        "units": [
+          "unuttu (sonucu şu anda süren eylem)",
+          "yaşayacağız (o anda verilen karar)",
+          "bütün yıl boyunca"
+        ]
+      },
+      {
+        "text": "Kar, kocaman beyaz peleriniyle çimenleri örttü; Kırağı da bütün ağaçları gümüş rengine boyadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Kar", "kar"],
+          ["örttü", "örtmek"],
+          ["(covered up: tamamen örttü)"],
+          ["(belirli tanımlık)"],
+          ["çimen", "çimen"],
+          ["ile"],
+          ["onun (Kar’ın)"],
+          ["kocaman", "büyük"],
+          ["beyaz", "beyaz"],
+          ["pelerin", "pelerin"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kırağı", "kırağı, don"],
+          ["boyadı", "boyamak"],
+          ["bütün"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"],
+          ["gümüş rengi", "gümüş rengi"]
+        ],
+        "units": ["tamamen örtmek"]
+      },
+      {
+        "text": "Sonra Kuzey Rüzgârı’nı yanlarında kalmaya çağırdılar, o da geldi.",
+        "words": [
+          ["sonra, derken", "sonra"],
+          ["onlar"],
+          ["davet ettiler", "davet etmek"],
+          ["(belirli tanımlık)"],
+          ["Kuzey", "kuzey"],
+          ["Rüzgâr", "rüzgâr"],
+          ["(mastar eki: -mek)"],
+          ["kalmak", "kalmak"],
+          ["-in yanında"],
+          ["onların"],
+          ["ve"],
+          ["o (erkek)"],
+          ["geldi", "gelmek"]
+        ],
+        "units": ["-in evinde kalmak, konuk olmak"]
+      },
+      {
+        "text": "Kürklere sarınmıştı; bütün gün bahçede uğuldayıp durdu, bacaların külahlarını da yere devirdi.",
+        "words": [
+          ["o (erkek)"],
+          ["(was wrapped: sarınmıştı)"],
+          ["sarınmış", "sarmak"],
+          ["-e, içinde"],
+          ["kürkler", "kürk"],
+          ["ve"],
+          ["o (erkek)"],
+          ["uğuldadı, kükredi", "kükremek, uğuldamak"],
+          ["bütün"],
+          ["gün", "gün"],
+          ["-in içinde, çevresinde"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["ve"],
+          ["(blew down: üfleyip devirdi)", "üflemek, esmek"],
+          ["(belirli tanımlık)"],
+          ["baca külahları", "baca külahı"],
+          ["(blew down: üfleyip devirdi)"]
+        ],
+        "units": [
+          "sarınmıştı (edilgen; içinde bulunulan durum)",
+          "bütün gün",
+          "(rüzgâr) devirmek, yıkmak"
+        ]
+      },
+      {
+        "text": "“Burası çok hoş bir yer,” dedi, “Dolu’yu da konukluğa çağırmalıyız.”",
+        "words": [
+          ["bu, burası"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["çok hoş", "çok hoş, keyifli"],
+          ["yer", "yer"],
+          ["o (erkek)"],
+          ["dedi", "demek"],
+          ["biz"],
+          ["-meliyiz"],
+          ["davet etmek", "davet etmek"],
+          ["(belirli tanımlık)"],
+          ["Dolu", "dolu"],
+          ["(on a visit: konukluğa)"],
+          ["bir"],
+          ["ziyaret, konukluk", "ziyaret"]
+        ],
+        "units": ["çağırmalıyız (gereklilik)", "konukluğa, ziyarete"]
+      },
+      {
+        "text": "Böylece Dolu da geldi.",
+        "words": [["böylece"], ["(belirli tanımlık)"], ["Dolu", "dolu"], ["geldi", "gelmek"]]
+      },
+      {
+        "text": "Her gün üç saat boyunca şatonun damında takırdadı, sonunda arduvazların çoğunu kırdı; ardından bahçenin çevresinde koşabildiği kadar hızlı dönüp durdu.",
+        "words": [
+          ["her"],
+          ["gün", "gün"],
+          ["boyunca"],
+          ["üç"],
+          ["saat", "saat"],
+          ["o (erkek)"],
+          ["takırdadı", "takırdamak"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["dam, çatı", "çatı"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["şato", "şato, kale"],
+          ["-inceye kadar"],
+          ["o (erkek)"],
+          ["kırdı", "kırmak"],
+          ["çoğu"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["arduvazlar", "arduvaz, çatı taşı"],
+          ["ve"],
+          ["sonra, derken", "sonra"],
+          ["o (erkek)"],
+          ["koştu", "koşmak"],
+          ["çevresinde"],
+          ["ve"],
+          ["(round and round: dönüp dönüp)"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["(as fast as: kadar hızlı)"],
+          ["hızlı", "hızlı"],
+          ["(as fast as: kadar hızlı)"],
+          ["o (erkek)"],
+          ["-ebildiği"],
+          ["gitmek", "gitmek"]
+        ],
+        "units": [
+          "dönüp dönüp, tekrar tekrar çevresinde",
+          "elinden geldiği kadar hızlı (yapabildiği ölçüde)"
+        ]
+      },
+      {
+        "text": "Griler giymişti, soluğu da buz gibiydi.",
+        "words": [
+          ["o (erkek)"],
+          ["(was dressed: giyinmişti)"],
+          ["giyinmiş", "giydirmek"],
+          ["(dressed in: … giymiş)"],
+          ["gri", "gri"],
+          ["ve"],
+          ["onun (erkek)"],
+          ["soluğu", "soluk, nefes"],
+          ["idi", "olmak"],
+          ["gibi"],
+          ["buz", "buz"]
+        ],
+        "units": ["… giymiş olmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Bahar neden bu kadar gecikti, anlayamıyorum,” dedi Bencil Dev, pencerenin önünde oturmuş soğuk, beyaz bahçesine bakarken; “umarım hava değişir.”",
+        "words": [
+          ["ben"],
+          ["-emem"],
+          ["anlamak", "anlamak"],
+          ["neden"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "bahar"],
+          ["-dir", "olmak"],
+          ["bu kadar"],
+          ["geç kalmış", "geç kalmış"],
+          ["-mekte"],
+          ["gelmekte", "gelmek"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["bencil", "bencil"],
+          ["Dev", "dev"],
+          ["-ken"],
+          ["o (erkek)"],
+          ["oturuyordu", "oturmak"],
+          ["-in önünde"],
+          ["(belirli tanımlık)"],
+          ["pencere", "pencere"],
+          ["ve"],
+          ["(looked out at: dışarı, -e baktı)", "bakmak"],
+          ["dışarı", "dışarı"],
+          ["-e"],
+          ["onun (erkek)"],
+          ["soğuk", "soğuk"],
+          ["beyaz", "beyaz"],
+          ["bahçesi", "bahçe"],
+          ["ben"],
+          ["umuyorum", "ummak"],
+          ["(there will be: olacak)"],
+          ["(there will be: olacak)"],
+          ["olmak", "var olmak"],
+          ["bir"],
+          ["değişiklik", "değişiklik"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava durumu"]
+        ],
+        "units": [
+          "anlayamıyorum (yapamama)",
+          "gelmekte gecikmiş (bir şeyi yapmakta gecikmek)",
+          "(içeriden) dışarıdaki bir şeye bakmak",
+          "olacak (gelecekte var olma)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ama ne Bahar geldi ne de Yaz.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "bahar"],
+          ["hiç", "hiç, asla"],
+          ["geldi", "gelmek"],
+          ["ne de"],
+          ["(belirli tanımlık)"],
+          ["Yaz", "yaz"]
+        ]
+      },
+      {
+        "text": "Sonbahar her bahçeye altın renkli meyveler verdi, ama Dev’in bahçesine hiç vermedi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Sonbahar", "sonbahar"],
+          ["verdi", "vermek"],
+          ["altın renkli", "altın renkli"],
+          ["meyve", "meyve"],
+          ["-e"],
+          ["her"],
+          ["bahçe", "bahçe"],
+          ["ama"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Dev’in", "dev"],
+          ["bahçesi", "bahçe"],
+          ["o (Sonbahar)"],
+          ["verdi", "vermek"],
+          ["hiç"]
+        ]
+      },
+      {
+        "text": "“O fazla bencil,” dedi.",
+        "words": [
+          ["o (erkek)"],
+          ["-dir", "olmak"],
+          ["fazla, gereğinden çok"],
+          ["bencil", "bencil"],
+          ["o (Sonbahar)"],
+          ["dedi", "demek"]
+        ]
+      },
+      {
+        "text": "Böylece orada mevsim hep Kış kaldı; Kuzey Rüzgârı, Dolu, Kırağı ve Kar ağaçların arasında dans edip durdu.",
+        "words": [
+          ["böylece"],
+          ["(zaman bildiren boş özne)"],
+          ["idi", "olmak"],
+          ["hep", "her zaman"],
+          ["Kış", "kış"],
+          ["orada", "orada"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kuzey", "kuzey"],
+          ["Rüzgâr", "rüzgâr"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Dolu", "dolu"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kırağı", "kırağı, don"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kar", "kar"],
+          ["dans ettiler", "dans etmek"],
+          ["oraya buraya", "oraya buraya"],
+          ["arasından"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bir sabah Dev yatağında uyanık yatarken çok güzel bir müzik duydu.",
+        "words": [
+          ["bir"],
+          ["sabah", "sabah"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["(was lying: yatıyordu)"],
+          ["yatıyor", "yatmak"],
+          ["uyanık", "uyanık"],
+          ["-de, içinde"],
+          ["yatak", "yatak"],
+          ["o sırada"],
+          ["o (erkek)"],
+          ["duydu", "duymak"],
+          ["bir, biraz"],
+          ["çok güzel", "çok güzel, hoş"],
+          ["müzik", "müzik"]
+        ],
+        "units": ["yatıyordu (o sırada süren eylem)", "uyanık yatmak"]
+      },
+      {
+        "text": "Kulağına öyle tatlı geliyordu ki geçenlerin Kral’ın çalgıcıları olduğunu sandı.",
+        "words": [
+          ["o"],
+          ["(kulağa) geliyordu", "kulağa gelmek"],
+          ["öyle, o kadar"],
+          ["tatlı", "tatlı"],
+          ["-e"],
+          ["onun (erkek)"],
+          ["kulakları", "kulak"],
+          ["(so … that: öyle … ki)"],
+          ["o (erkek)"],
+          ["sandı, düşündü", "sanmak, düşünmek"],
+          ["o"],
+          ["(must be: olmalı)"],
+          ["olmak", "olmak"],
+          ["(belirli tanımlık)"],
+          ["Kral’ın", "kral"],
+          ["çalgıcılar", "müzisyen, çalgıcı"],
+          ["geçen", "geçmek"],
+          ["yanından, önünden", "yanından"]
+        ],
+        "units": ["öyle … ki (sonuç bildirir)", "olmalı (güçlü tahmin)", "yanından geçip gitmek"]
+      },
+      {
+        "text": "Aslında bu, penceresinin dışında öten küçük bir keten kuşuydu yalnızca; ama bahçesinde bir kuşun öttüğünü duymayalı o kadar uzun zaman olmuştu ki bu ses ona dünyanın en güzel müziği gibi geldi.",
+        "words": [
+          ["o"],
+          ["idi", "olmak"],
+          ["aslında", "aslında, gerçekten"],
+          ["yalnızca", "yalnızca"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["keten kuşu", "keten kuşu"],
+          ["öten", "ötmek, şarkı söylemek"],
+          ["dışında"],
+          ["onun (erkek)"],
+          ["pencere", "pencere"],
+          ["ama"],
+          ["(zaman bildiren boş özne)"],
+          ["(was so long since: -eli çok olmuştu)", "olmak"],
+          ["o kadar"],
+          ["uzun zaman", "uzun"],
+          ["-eli, -den beri"],
+          ["o (erkek)"],
+          ["(had heard: duymuştu)"],
+          ["duymuş", "duymak"],
+          ["bir"],
+          ["kuş", "kuş"],
+          ["ötmek", "ötmek, şarkı söylemek"],
+          ["-de, içinde"],
+          ["onun (erkek)"],
+          ["bahçesi", "bahçe"],
+          ["(so … that: öyle … ki)"],
+          ["o"],
+          ["gibi geldi", "gibi görünmek"],
+          ["-e"],
+          ["ona"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["güzel", "güzel"],
+          ["müzik", "müzik"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"]
+        ],
+        "units": [
+          "-eli o kadar uzun zaman olmuştu ki (son olaydan beri geçen süre)",
+          "duymuştu (daha önce olmuş bitmiş)",
+          "öyle … ki (sonuç bildirir)",
+          "öttüğünü duymuş (birinin bir şey yaptığını duymak)",
+          "en güzel (üstünlük derecesi)",
+          "dünyada, dünyanın"
+        ]
+      },
+      {
+        "text": "Derken Dolu başının üstünde dans etmeyi bıraktı, Kuzey Rüzgârı uğuldamayı kesti ve açık pencereden içeri nefis bir koku geldi.",
+        "words": [
+          ["sonra, derken", "sonra"],
+          ["(belirli tanımlık)"],
+          ["Dolu", "dolu"],
+          ["bıraktı, kesti", "durmak, bırakmak"],
+          ["dans etmeyi", "dans etmek"],
+          ["üstünde"],
+          ["onun (erkek)"],
+          ["başının", "baş"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kuzey", "kuzey"],
+          ["Rüzgâr", "rüzgâr"],
+          ["kesti, bıraktı", "kesmek, son vermek"],
+          ["uğuldamayı", "kükremek, uğuldamak"],
+          ["ve"],
+          ["bir"],
+          ["nefis", "nefis"],
+          ["hoş koku", "hoş koku"],
+          ["geldi", "gelmek"],
+          ["-e"],
+          ["ona"],
+          ["-in içinden"],
+          ["(belirli tanımlık)"],
+          ["açık", "açık"],
+          ["kanatlı pencere (edebî)", "kanatlı pencere"]
+        ],
+        "units": [
+          "dans etmeyi bıraktı (süren eylemi kesmek)",
+          "uğuldamayı kesti (süren eylemi kesmek)"
+        ]
+      },
+      {
+        "text": "“Sanırım Bahar sonunda geldi,” dedi Dev; yatağından fırlayıp dışarı baktı.",
+        "words": [
+          ["ben"],
+          ["sanıyorum", "sanmak, inanmak"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "bahar"],
+          ["(has come: geldi)"],
+          ["gelmiş", "gelmek"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["ve"],
+          ["o (erkek)"],
+          ["fırladı", "zıplamak, fırlamak"],
+          ["(out of: -den dışarı)"],
+          ["(out of: -den dışarı)"],
+          ["yatak", "yatak"],
+          ["ve"],
+          ["baktı", "bakmak"],
+          ["dışarı", "dışarı"]
+        ],
+        "units": [
+          "geldi (sonucu şu anda süren eylem)",
+          "sonunda, nihayet",
+          "yataktan fırlamak",
+          "dışarı bakmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ne gördü dersiniz?",
+        "words": [["ne"], ["(did see: gördü)"], ["o (erkek)"], ["görmek", "görmek"]]
+      }
+    ],
+    [
+      {
+        "text": "Son derece harika bir manzara gördü.",
+        "words": [
+          ["o (erkek)"],
+          ["gördü", "görmek"],
+          ["bir"],
+          ["son derece (edebî)"],
+          ["harika", "harika"],
+          ["manzara, görüntü", "görüntü, manzara"]
+        ]
+      },
+      {
+        "text": "Çocuklar duvardaki küçük bir delikten içeri süzülmüş, ağaçların dallarında oturuyorlardı.",
+        "words": [
+          ["-in içinden"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["delik", "delik"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["(had crept: süzülmüştü)"],
+          ["gizlice girmiş", "sessizce ilerlemek, süzülmek"],
+          ["içeri", "içeri"],
+          ["ve"],
+          ["onlar"],
+          ["(were sitting: oturuyorlardı)"],
+          ["oturuyor", "oturmak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["dallar", "dal"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"]
+        ],
+        "units": [
+          "gizlice içeri girmek, süzülmek",
+          "süzülmüşlerdi (daha önce olmuş bitmiş)",
+          "oturuyorlardı (o sırada süren eylem)"
+        ]
+      },
+      {
+        "text": "Görebildiği her ağaçta küçük bir çocuk vardı.",
+        "words": [
+          ["-de, içinde"],
+          ["her"],
+          ["ağaç", "ağaç"],
+          ["(ilgi zamiri: -diği)"],
+          ["o (erkek)"],
+          ["-ebiliyordu"],
+          ["görmek", "görmek"],
+          ["(there was: vardı)"],
+          ["vardı", "var olmak"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["çocuk", "çocuk"]
+        ],
+        "units": ["görebiliyordu (geçmişte yapabilme)"]
+      },
+      {
+        "text": "Ağaçlar da çocuklara yeniden kavuştukları için öyle sevinçliydi ki çiçeklere bürünmüşlerdi, kollarını çocukların başları üzerinde usulca sallıyorlardı.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"],
+          ["idiler", "olmak"],
+          ["öyle, o kadar"],
+          ["sevinçli", "sevinçli, memnun"],
+          ["(mastar eki: -mek)"],
+          ["(have back: yeniden kavuşmak)", "sahip olmak"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["geri", "geri"],
+          ["yeniden", "yeniden"],
+          ["(so … that: öyle … ki)"],
+          ["onlar"],
+          ["(had covered: örtmüşlerdi)"],
+          ["örtmüş", "örtmek"],
+          ["kendilerini"],
+          ["ile"],
+          ["çiçekler", "ağaç çiçeği"],
+          ["ve"],
+          ["(were waving: sallıyorlardı)"],
+          ["sallıyor", "sallamak"],
+          ["onların"],
+          ["kolları", "kol"],
+          ["usulca", "usulca, nazikçe"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["çocukların", "çocuk"],
+          ["başları", "baş"]
+        ],
+        "units": [
+          "öyle … ki (sonuç bildirir)",
+          "yeniden kavuşmak, geri almak",
+          "örtmüşlerdi (daha önce olmuş bitmiş)",
+          "sallıyorlardı (o sırada süren eylem)"
+        ]
+      },
+      {
+        "text": "Kuşlar uçuşuyor, sevinçle cıvıldıyor; çiçekler yeşil çimenlerin arasından yukarı bakıp gülüyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kuşlar", "kuş"],
+          ["(were flying: uçuyorlardı)"],
+          ["uçuyor", "uçmak"],
+          ["oraya buraya", "oraya buraya"],
+          ["ve"],
+          ["cıvıldıyor", "cıvıldamak"],
+          ["ile"],
+          ["sevinç", "büyük sevinç"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["çiçekler", "çiçek"],
+          ["(were looking: bakıyorlardı)"],
+          ["bakıyor", "bakmak"],
+          ["yukarı", "yukarı"],
+          ["arasından"],
+          ["(belirli tanımlık)"],
+          ["yeşil", "yeşil"],
+          ["çimen", "çimen"],
+          ["ve"],
+          ["gülüyor", "gülmek"]
+        ],
+        "units": [
+          "uçuyorlardı (o sırada süren eylem)",
+          "uçuşmak, oraya buraya uçmak",
+          "sevinçle",
+          "bakıyorlardı (o sırada süren eylem)",
+          "yukarı bakmak"
+        ]
+      },
+      {
+        "text": "Çok güzel bir sahneydi bu; ancak bir köşede hâlâ kış sürüyordu.",
+        "words": [
+          ["o"],
+          ["idi", "olmak"],
+          ["bir"],
+          ["çok güzel", "çok güzel, hoş"],
+          ["sahne, manzara", "sahne, manzara"],
+          ["ancak, ne var ki"],
+          ["-de, içinde"],
+          ["bir"],
+          ["köşe", "köşe"],
+          ["(zaman bildiren boş özne)"],
+          ["idi", "olmak"],
+          ["hâlâ", "hâlâ"],
+          ["kış", "kış"]
+        ]
+      },
+      {
+        "text": "Bahçenin en uzak köşesiydi burası ve orada küçük bir oğlan duruyordu.",
+        "words": [
+          ["o"],
+          ["idi", "olmak"],
+          ["(belirli tanımlık)"],
+          ["en uzak", "uzak"],
+          ["köşe", "köşe"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["ve"],
+          ["-de, içinde"],
+          ["o"],
+          ["(was standing: duruyordu)"],
+          ["ayakta duruyor", "ayakta durmak"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["oğlan", "oğlan çocuğu"]
+        ],
+        "units": ["duruyordu (o sırada süren eylem)"]
+      },
+      {
+        "text": "O kadar küçüktü ki ağacın dallarına uzanamıyor, acı acı ağlayarak ağacın çevresinde dolanıp duruyordu.",
+        "words": [
+          ["o (erkek)"],
+          ["idi", "olmak"],
+          ["o kadar"],
+          ["küçük", "küçük"],
+          ["(so … that: öyle … ki)"],
+          ["o (erkek)"],
+          ["(could not reach: uzanamıyordu)"],
+          ["(could not reach: uzanamıyordu)"],
+          ["uzanmak, yetişmek", "uzanmak, yetişmek"],
+          ["yukarı", "yukarı"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["dallar", "dal"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ağaç", "ağaç"],
+          ["ve"],
+          ["o (erkek)"],
+          ["(was wandering: dolanıyordu)"],
+          ["dolanıyor", "dolaşmak"],
+          ["(all round: çepeçevre)", "tamamen"],
+          ["çevresinde"],
+          ["onun"],
+          ["ağlayarak", "ağlamak"],
+          ["acı acı", "acı acı"]
+        ],
+        "units": [
+          "o kadar … ki (sonuç bildirir)",
+          "uzanamıyordu (geçmişte yapamama)",
+          "yukarı uzanmak",
+          "dolanıyordu (o sırada süren eylem)",
+          "çepeçevre, dört bir yanında",
+          "acı acı ağlamak"
+        ]
+      },
+      {
+        "text": "Zavallı ağaç hâlâ kırağı ve karla kaplıydı, üzerinde de Kuzey Rüzgârı uğuldayarak esiyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["zavallı", "zavallı"],
+          ["ağaç", "ağaç"],
+          ["(was covered: kaplıydı)"],
+          ["hâlâ", "hâlâ"],
+          ["tamamen", "tamamen"],
+          ["kaplı", "kaplamak, örtmek"],
+          ["ile"],
+          ["kırağı", "kırağı, don"],
+          ["ve"],
+          ["kar", "kar"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Kuzey", "kuzey"],
+          ["Rüzgâr", "rüzgâr"],
+          ["(was blowing: esiyordu)"],
+          ["esiyor", "esmek"],
+          ["ve"],
+          ["uğulduyor", "kükremek, uğuldamak"],
+          ["üzerinde"],
+          ["onun"]
+        ],
+        "units": ["ile kaplı olmak", "esiyordu (o sırada süren eylem)"]
+      },
+      {
+        "text": "“Tırman, küçük oğlan!” dedi Ağaç ve dallarını eğebildiği kadar aşağı eğdi; ama oğlan ufacıktı.",
+        "words": [
+          ["tırman", "tırmanmak"],
+          ["yukarı", "yukarı"],
+          ["küçük", "küçük"],
+          ["oğlan", "oğlan çocuğu"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["ve"],
+          ["o"],
+          ["eğdi", "eğmek"],
+          ["onun"],
+          ["dallarını", "dal"],
+          ["aşağı", "aşağı"],
+          ["(as low as: kadar alçağa)"],
+          ["alçağa", "alçağa"],
+          ["(as low as: kadar alçağa)"],
+          ["o"],
+          ["-ebildiği"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["oğlan", "oğlan çocuğu"],
+          ["idi", "olmak"],
+          ["fazla, gereğinden çok"],
+          ["ufacık", "ufacık"]
+        ],
+        "units": ["yukarı tırmanmak", "aşağı eğmek", "eğebildiği kadar alçağa (yapabildiği ölçüde)"]
+      }
+    ],
+    [
+      {
+        "text": "Dışarı bakarken Dev'in yüreği yumuşadı.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Dev'in", "dev"],
+          ["yüreği", "yürek, kalp"],
+          ["yumuşadı", "erimek, yumuşamak"],
+          ["-ırken"],
+          ["o (erkek)"],
+          ["(looked out: dışarı baktı)", "bakmak"],
+          ["dışarı"]
+        ],
+        "units": ["yüreği yumuşamak", "dışarı bakmak"]
+      },
+      {
+        "text": "“Ne kadar bencilmişim!” dedi; “Baharın buraya neden gelmek istemediğini şimdi anlıyorum.",
+        "words": [
+          ["ne kadar"],
+          ["bencil", "bencil"],
+          ["ben"],
+          ["(have been: olmuşum)"],
+          ["(have been: olmuşum)", "olmak"],
+          ["o (erkek)"],
+          ["dedi", "demek, söylemek"],
+          ["şimdi", "şimdi"],
+          ["ben"],
+          ["biliyorum", "bilmek"],
+          ["neden"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "ilkbahar"],
+          ["(would not come: gelmek istemedi)"],
+          ["(would not come: gelmek istemedi)"],
+          ["gelmek", "gelmek"],
+          ["buraya", "burada, buraya"]
+        ],
+        "units": [
+          "olmuşum (geçmişten şimdiye kadar süren durum)",
+          "gelmek istemedi, bir türlü gelmedi (geçmişte isteksizlik, direnme)"
+        ]
+      },
+      {
+        "text": "O zavallı küçük çocuğu ağacın tepesine çıkaracağım, sonra da duvarı yıkacağım; bahçem sonsuza dek çocukların oyun yeri olacak.”",
+        "words": [
+          ["ben"],
+          ["(will put: koyacağım)"],
+          ["koymak", "koymak"],
+          ["o"],
+          ["zavallı", "zavallı"],
+          ["küçük", "küçük"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["-e, üstüne"],
+          ["(belirli tanımlık)"],
+          ["tepe", "tepe, üst"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ağaç", "ağaç"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["ben"],
+          ["(will knock down: yıkacağım)"],
+          ["(knock down: yıkmak)", "vurmak"],
+          ["(knock down: yıkmak)"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"],
+          ["ve"],
+          ["benim"],
+          ["bahçe", "bahçe"],
+          ["(shall be: olacak)"],
+          ["olmak", "olmak"],
+          ["(belirli tanımlık)"],
+          ["çocukların", "çocuk"],
+          ["oyun yeri", "oyun alanı"],
+          ["(for ever and ever: sonsuza dek)"],
+          ["(for ever and ever: sonsuza dek)", "her zaman, hep"],
+          ["(for ever and ever: sonsuza dek)"],
+          ["(for ever and ever: sonsuza dek)", "her zaman, hep"]
+        ],
+        "units": [
+          "koyacağım (o anda verilen karar)",
+          "yıkmak, devirmek",
+          "yıkacağım (o anda verilen karar)",
+          "olacak (kesin karar, söz verme; edebî)",
+          "sonsuza dek"
+        ]
+      },
+      {
+        "text": "Yaptıklarına gerçekten çok pişman olmuştu.",
+        "words": [
+          ["o (erkek)"],
+          ["-di", "olmak"],
+          ["gerçekten", "gerçekten"],
+          ["çok", "çok"],
+          ["pişman", "pişman, üzgün"],
+          ["-den dolayı"],
+          ["-diği şey"],
+          ["o (erkek)"],
+          ["(had done: yapmıştı)"],
+          ["yapmış", "yapmak"]
+        ],
+        "units": ["yapmıştı (daha önce olmuş bitmiş)"]
+      }
+    ],
+    [
+      {
+        "text": "Böylece sessizce aşağı indi, ön kapıyı usulca açtı ve bahçeye çıktı.",
+        "words": [
+          ["böylece, bu yüzden"],
+          ["o (erkek)"],
+          ["sessizce indi", "sessizce ilerlemek"],
+          ["aşağıya, alt kata", "alt kata"],
+          ["ve"],
+          ["açtı", "açmak"],
+          ["(belirli tanımlık)"],
+          ["ön", "ön"],
+          ["kapı", "kapı"],
+          ["oldukça, pek", "oldukça"],
+          ["usulca", "usulca, yavaşça"],
+          ["ve"],
+          ["(went out: dışarı çıktı)", "gitmek"],
+          ["dışarı"],
+          ["-in içine"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"]
+        ],
+        "units": ["ön kapı, sokak kapısı", "dışarı çıkmak"]
+      },
+      {
+        "text": "Ama çocuklar onu görünce öyle korktular ki hepsi kaçıştı ve bahçeye yeniden kış geldi.",
+        "words": [
+          ["ama"],
+          ["-ince, -diği zaman"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["gördü", "görmek"],
+          ["onu (erkek)"],
+          ["onlar"],
+          ["-di", "olmak"],
+          ["(so … that: öyle … ki)"],
+          ["korkmuş", "korkmuş"],
+          ["(so … that: öyle … ki)"],
+          ["onlar"],
+          ["hepsi"],
+          ["(ran away: kaçtı)", "koşmak"],
+          ["(ran away: kaçtı)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["oldu, -e döndü", "olmak, dönüşmek"],
+          ["kış", "kış"],
+          ["yeniden", "yeniden, tekrar"]
+        ],
+        "units": ["öyle korkmuş ki (sonuç bildirir)", "kaçmak"]
+      },
+      {
+        "text": "Yalnızca küçük çocuk kaçmadı; çünkü gözleri öyle yaşlıydı ki Dev'in geldiğini görmedi.",
+        "words": [
+          ["yalnızca", "yalnızca, sadece"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["(did not run: kaçmadı)"],
+          ["-me, değil"],
+          ["kaçmak", "koşmak, kaçmak"],
+          ["çünkü (edebî)"],
+          ["onun (erkek)"],
+          ["gözler", "göz"],
+          ["-di", "olmak"],
+          ["(so … that: öyle … ki)"],
+          ["dolu", "dolu"],
+          ["ile"],
+          ["gözyaşları", "gözyaşı"],
+          ["(so … that: öyle … ki)"],
+          ["o (erkek)"],
+          ["(did not see: görmedi)"],
+          ["-me, değil"],
+          ["görmek", "görmek"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["gelirken, geldiğini", "gelmek"]
+        ],
+        "units": [
+          "öyle yaşla dolu ki (sonuç bildirir)",
+          "ile dolu",
+          "geldiğini görmek (o sırada süren eylemi görmek)"
+        ]
+      },
+      {
+        "text": "Dev sessizce arkasından yaklaştı, onu nazikçe avucuna aldı ve ağacın üstüne koydu.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["(stole up: sessizce yaklaştı)", "sessizce süzülmek"],
+          ["(stole up: sessizce yaklaştı)"],
+          ["arkasından, arkasına"],
+          ["onun (erkek)"],
+          ["ve"],
+          ["aldı", "almak"],
+          ["onu (erkek)"],
+          ["nazikçe", "nazikçe, usulca"],
+          ["-in içine"],
+          ["onun (erkek)"],
+          ["el, avuç", "el"],
+          ["ve"],
+          ["koydu", "koymak"],
+          ["onu (erkek)"],
+          ["yukarı"],
+          ["-in içine"],
+          ["(belirli tanımlık)"],
+          ["ağaç", "ağaç"]
+        ],
+        "units": ["sessizce yaklaşmak, sokulmak"]
+      },
+      {
+        "text": "Ağaç o anda çiçeğe durdu, kuşlar gelip dallarında ötmeye başladı; küçük çocuk da iki kolunu uzatıp Dev'in boynuna doladı ve onu öptü.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ağaç", "ağaç"],
+          ["(broke into blossom: çiçek açtı)", "birden başlamak"],
+          ["(at once: hemen)"],
+          ["(at once: hemen)", "bir kez"],
+          ["(broke into blossom: çiçek açtı)"],
+          ["çiçek", "ağaç çiçeği"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["kuşlar", "kuş"],
+          ["geldi", "gelmek"],
+          ["ve"],
+          ["öttü, şakıdı", "ötmek, şarkı söylemek"],
+          ["-in üstünde"],
+          ["onun (ağaç)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["(stretched out: uzattı)", "uzatmak, germek"],
+          ["(stretched out: uzattı)"],
+          ["onun (erkek)"],
+          ["iki"],
+          ["kollar", "kol"],
+          ["ve"],
+          ["doladı, atıverdi", "fırlatmak, atmak"],
+          ["onları"],
+          ["-in çevresine"],
+          ["(belirli tanımlık)"],
+          ["Dev'in", "dev"],
+          ["boyun", "boyun"],
+          ["ve"],
+          ["öptü", "öpmek"],
+          ["onu (erkek)"]
+        ],
+        "units": [
+          "birden çiçek açmak (edebî)",
+          "hemen, o anda",
+          "uzatmak",
+          "kollarını birinin boynuna dolamak"
+        ]
+      },
+      {
+        "text": "Öteki çocuklar da Dev'in artık kötü olmadığını görünce koşarak geri döndüler; onlarla birlikte Bahar da geldi.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["öteki, diğer"],
+          ["çocuklar", "çocuk"],
+          ["-ince, -diği zaman"],
+          ["onlar"],
+          ["gördü", "görmek"],
+          ["-diğini"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["-di", "olmak"],
+          ["değil"],
+          ["kötü yürekli", "kötü, kötü yürekli"],
+          ["(not … any longer: artık … değil)"],
+          ["(not … any longer: artık … değil)", "uzun süre"],
+          ["geldi", "gelmek"],
+          ["koşarak", "koşmak"],
+          ["geri", "geri"],
+          ["ve"],
+          ["ile"],
+          ["onlar"],
+          ["geldi", "gelmek"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "ilkbahar"]
+        ],
+        "units": ["artık … değil", "koşarak geldi (gelişin nasıl olduğunu anlatır)", "geri dönmek"]
+      },
+      {
+        "text": "“Burası artık sizin bahçeniz, küçük çocuklar,” dedi Dev; sonra kocaman bir balta alıp duvarı yıktı.",
+        "words": [
+          ["o, burası"],
+          ["-dir", "olmak"],
+          ["sizin"],
+          ["bahçe", "bahçe"],
+          ["artık, şimdi", "şimdi, artık"],
+          ["küçük", "küçük"],
+          ["çocuklar", "çocuk"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["ve"],
+          ["o (erkek)"],
+          ["aldı", "almak"],
+          ["bir"],
+          ["kocaman", "büyük, kocaman"],
+          ["balta", "balta"],
+          ["ve"],
+          ["(knocked down: yıktı)", "vurmak"],
+          ["(knocked down: yıktı)"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"]
+        ],
+        "units": ["yıkmak, devirmek"]
+      },
+      {
+        "text": "Öğlen saat on ikide pazara giden insanlar, Dev'i o güne dek gördükleri en güzel bahçede çocuklarla oynarken buldular.",
+        "words": [
+          ["ve"],
+          ["-ken, -diği zaman"],
+          ["(belirli tanımlık)"],
+          ["insanlar", "insan, kişi"],
+          ["(were going: gidiyorlardı)"],
+          ["(were going: gidiyorlardı)", "gitmek"],
+          ["-e"],
+          ["pazar", "pazar, çarşı"],
+          ["-de (saat)"],
+          ["on iki"],
+          ["saat", "saat"],
+          ["onlar"],
+          ["buldu", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["oynarken", "oynamak"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["güzel", "güzel"],
+          ["bahçe", "bahçe"],
+          ["onlar"],
+          ["(had seen: görmüşlerdi)"],
+          ["o güne dek, hiç", "hiç, herhangi bir zamanda"],
+          ["görmüş", "görmek"]
+        ],
+        "units": [
+          "gidiyorlardı (geçmişte süren eylem)",
+          "pazara gitmek",
+          "oynarken buldular (o sırada süren eylem)",
+          "en güzel (en üstünlük)",
+          "görmüşlerdi (o ana kadarki deneyim)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bütün gün oynadılar, akşam olunca da vedalaşmak için Dev'in yanına geldiler.",
+        "words": [
+          ["bütün"],
+          ["gün", "gün"],
+          ["boyunca", "boyunca"],
+          ["onlar"],
+          ["oynadı", "oynamak"],
+          ["ve"],
+          ["-leyin, -de"],
+          ["(belirli tanımlık)"],
+          ["akşam", "akşam"],
+          ["onlar"],
+          ["geldi", "gelmek"],
+          ["-e, yanına"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["(mastar eki: -mek için)"],
+          ["söylemek, dilemek (eski)", "söylemek, dilemek"],
+          ["ona (erkek)"],
+          ["hoşça kal", "veda, hoşça kal"]
+        ],
+        "units": ["bütün gün boyunca", "biriyle vedalaşmak (eski)"]
+      }
+    ],
+    [
+      {
+        "text": "“Peki küçük arkadaşınız nerede?” dedi: “Hani ağaca çıkardığım çocuk.”",
+        "words": [
+          ["ama, peki"],
+          ["nerede"],
+          ["-dir", "olmak"],
+          ["sizin"],
+          ["küçük", "küçük"],
+          ["arkadaş", "arkadaş, yoldaş"],
+          ["o (erkek)"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["ben"],
+          ["koydum", "koymak"],
+          ["-in içine"],
+          ["(belirli tanımlık)"],
+          ["ağaç", "ağaç"]
+        ]
+      },
+      {
+        "text": "Dev en çok onu seviyordu, çünkü çocuk onu öpmüştü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["sevdi, seviyordu", "sevmek"],
+          ["onu (erkek)"],
+          ["(the best: en çok)"],
+          ["en çok", "iyi"],
+          ["çünkü"],
+          ["o (erkek)"],
+          ["(had kissed: öpmüştü)"],
+          ["öpmüş", "öpmek"],
+          ["onu (erkek)"]
+        ],
+        "units": ["birini en çok sevmek", "öpmüştü (daha önce olmuş bitmiş)"]
+      }
+    ],
+    [
+      {
+        "text": "“Bilmiyoruz,” diye yanıtladı çocuklar; “çekip gitti.”",
+        "words": [
+          ["biz"],
+          ["(don't know: bilmiyoruz)"],
+          ["bilmek", "bilmek"],
+          ["yanıtladı", "yanıtlamak"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["o (erkek)"],
+          ["(has gone: gitti)"],
+          ["gitmiş", "gitmek"],
+          ["(gone away: çekip gitmiş)"]
+        ],
+        "units": ["çekip gitmek, uzaklaşmak", "gitti (sonucu şimdi süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "“Ona söyleyin, yarın mutlaka buraya gelsin,” dedi Dev.",
+        "words": [
+          ["siz"],
+          ["-meli"],
+          ["söylemek", "söylemek, anlatmak"],
+          ["ona (erkek)"],
+          ["(mastar eki: -mek)"],
+          ["(be sure and come: mutlaka gelmek)", "olmak"],
+          ["(be sure and come: mutlaka gelmek)", "emin"],
+          ["(be sure and come: mutlaka gelmek)"],
+          ["gelmek", "gelmek"],
+          ["buraya", "burada, buraya"],
+          ["yarın (eski yazım)", "yarın"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"]
+        ],
+        "units": ["söylemelisiniz (zorunluluk)", "mutlaka, sakın unutmadan (bir şeyi yapmak)"]
+      },
+      {
+        "text": "Ama çocuklar onun nerede oturduğunu bilmediklerini, onu daha önce hiç görmediklerini söylediler; Dev de çok üzüldü.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["söyledi", "demek, söylemek"],
+          ["-diğini"],
+          ["onlar"],
+          ["(did not know: bilmiyorlardı)"],
+          ["-me, değil"],
+          ["bilmek", "bilmek"],
+          ["nerede"],
+          ["o (erkek)"],
+          ["oturuyordu, yaşıyordu", "yaşamak, oturmak"],
+          ["ve"],
+          ["(had seen: görmüşlerdi)"],
+          ["hiç, asla", "hiçbir zaman, asla"],
+          ["görmüş", "görmek"],
+          ["onu (erkek)"],
+          ["daha önce", "daha önce"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["hissetti", "hissetmek"],
+          ["çok", "çok"],
+          ["üzgün", "üzgün"]
+        ],
+        "units": ["hiç görmemişlerdi (o ana kadarki deneyim)"]
+      }
+    ],
+    [
+      {
+        "text": "Her gün öğleden sonra, okul bitince çocuklar gelip Dev'le oynuyordu.",
+        "words": [
+          ["her"],
+          ["öğleden sonra", "öğleden sonra"],
+          ["-ince, -diği zaman"],
+          ["okul", "okul"],
+          ["(was over: bitmişti)", "olmak"],
+          ["bitmiş", "bitmiş"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["geldi, gelirdi", "gelmek"],
+          ["ve"],
+          ["oynadı, oynardı", "oynamak"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"]
+        ],
+        "units": ["bitmek, sona ermek"]
+      },
+      {
+        "text": "Ama Dev'in sevdiği küçük çocuk bir daha hiç görünmedi.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["ki onu, -diği"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["sevdi, seviyordu", "sevmek"],
+          ["(was seen: görüldü)"],
+          ["hiç, asla", "hiçbir zaman, asla"],
+          ["(was seen: görüldü)", "görmek"],
+          ["bir daha", "tekrar, bir daha"]
+        ],
+        "units": ["görüldü (edilgen)", "bir daha asla"]
+      },
+      {
+        "text": "Dev bütün çocuklara çok iyi davranıyordu; yine de ilk küçük arkadaşını özlüyor, sık sık ondan söz ediyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["-di", "olmak"],
+          ["çok", "çok"],
+          ["iyi, sevecen", "iyi yürekli, nazik"],
+          ["-e karşı"],
+          ["bütün"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["yine de, ama"],
+          ["o (erkek)"],
+          ["(longed for: özledi)", "özlemek, hasret çekmek"],
+          ["(longed for: özledi)"],
+          ["onun (erkek)"],
+          ["ilk", "ilk"],
+          ["küçük", "küçük"],
+          ["arkadaş", "arkadaş"],
+          ["ve"],
+          ["sık sık", "sık sık"],
+          ["(spoke of: söz etti)", "konuşmak"],
+          ["-den, hakkında"],
+          ["o (erkek)"]
+        ],
+        "units": ["özlemek, hasretini çekmek", "-den söz etmek"]
+      },
+      {
+        "text": "“Onu görmeyi ne çok isterdim!” deyip dururdu.",
+        "words": [
+          ["ne kadar, ne çok"],
+          ["ben"],
+          ["(would like: isterdim)"],
+          ["istemek", "istemek, hoşlanmak"],
+          ["(mastar eki: -mek)"],
+          ["görmek", "görmek"],
+          ["onu (erkek)"],
+          ["o (erkek)"],
+          ["(used to say: derdi)"],
+          ["(used to say: derdi)"],
+          ["demek", "demek, söylemek"]
+        ],
+        "units": ["-mek istemek", "derdi (geçmişteki alışkanlık)"]
+      }
+    ],
+    [
+      {
+        "text": "Yıllar geçti, Dev iyice yaşlanıp güçten düştü.",
+        "words": [
+          ["yıllar", "yıl"],
+          ["(went over: geçti)", "gitmek"],
+          ["(went over: geçti)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["oldu, -leşti", "-leşmek, giderek olmak"],
+          ["çok", "çok"],
+          ["yaşlı", "yaşlı"],
+          ["ve"],
+          ["güçsüz, çelimsiz", "güçsüz, zayıf"]
+        ],
+        "units": ["geçip gitmek (zaman için; eski)", "yaşlanmak"]
+      },
+      {
+        "text": "Artık koşup oynayamıyordu; bu yüzden kocaman bir koltukta oturup çocukların oyunlarını seyrediyor, bahçesine hayranlıkla bakıyordu.",
+        "words": [
+          ["o (erkek)"],
+          ["(could not play: oynayamıyordu)"],
+          ["(could not play: oynayamıyordu)"],
+          ["(play about: oynayıp durmak)", "oynamak"],
+          ["(play about: oynayıp durmak)"],
+          ["(not … any more: artık … değil)"],
+          ["(not … any more: artık … değil)", "daha fazla"],
+          ["bu yüzden"],
+          ["o (erkek)"],
+          ["oturdu, otururdu", "oturmak"],
+          ["-de"],
+          ["bir"],
+          ["kocaman", "kocaman, dev gibi"],
+          ["koltuk", "koltuk"],
+          ["ve"],
+          ["seyretti, seyrederdi", "seyretmek, izlemek"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["-de, -in başında"],
+          ["onların"],
+          ["oyunlar", "oyun"],
+          ["ve"],
+          ["hayranlıkla baktı", "hayran olmak, beğenmek"],
+          ["onun (erkek)"],
+          ["bahçe", "bahçe"]
+        ],
+        "units": [
+          "oynayamıyordu (geçmişte yapamama)",
+          "oynayıp durmak, oradan oraya koşup oynamak",
+          "artık … değil"
+        ]
+      },
+      {
+        "text": "“Bir sürü güzel çiçeğim var,” dedi; “ama çiçeklerin en güzeli çocuklar.”",
+        "words": [
+          ["ben"],
+          ["sahibim, var", "sahip olmak"],
+          ["birçok"],
+          ["güzel", "güzel"],
+          ["çiçekler", "çiçek"],
+          ["o (erkek)"],
+          ["dedi", "demek, söylemek"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["-dir", "olmak"],
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["güzel", "güzel"],
+          ["çiçekler", "çiçek"],
+          ["-in arasında"],
+          ["hepsi"]
+        ],
+        "units": ["en güzel (en üstünlük)", "hepsinin içinde"]
+      }
+    ],
+    [
+      {
+        "text": "Bir kış sabahı, giyinirken penceresinden dışarı baktı.",
+        "words": [
+          ["bir"],
+          ["kış", "kış"],
+          ["sabah", "sabah"],
+          ["o (erkek)"],
+          ["baktı", "bakmak"],
+          ["dışarı"],
+          ["-den"],
+          ["onun (erkek)"],
+          ["pencere", "pencere"],
+          ["-ırken"],
+          ["o (erkek)"],
+          ["(was dressing: giyiniyordu)"],
+          ["(was dressing: giyiniyordu)", "giyinmek"]
+        ],
+        "units": ["dışarı bakmak", "-den dışarı", "giyiniyordu (geçmişte süren eylem)"]
+      },
+      {
+        "text": "Artık Kış'tan nefret etmiyordu; çünkü onun yalnızca uyuyan Bahar olduğunu, çiçeklerin de dinlendiğini biliyordu.",
+        "words": [
+          ["o (erkek)"],
+          ["(did not hate: nefret etmiyordu)"],
+          ["-me, değil"],
+          ["nefret etmek", "nefret etmek"],
+          ["(belirli tanımlık)"],
+          ["Kış", "kış"],
+          ["artık, şimdi", "şimdi, artık"],
+          ["çünkü (edebî)"],
+          ["o (erkek)"],
+          ["biliyordu", "bilmek"],
+          ["-diğini"],
+          ["o (kış)"],
+          ["-di", "olmak"],
+          ["yalnızca", "yalnızca, sadece"],
+          ["(belirli tanımlık)"],
+          ["Bahar", "ilkbahar"],
+          ["uyuyan, uykuda", "uykuda"],
+          ["ve"],
+          ["-diğini"],
+          ["(belirli tanımlık)"],
+          ["çiçekler", "çiçek"],
+          ["(were resting: dinleniyorlardı)"],
+          ["(were resting: dinleniyorlardı)", "dinlenmek"]
+        ],
+        "units": ["dinleniyorlardı (geçmişte süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "Birden şaşkınlıkla gözlerini ovuşturdu, baktı, baktı.",
+        "words": [
+          ["birden", "birden, ansızın"],
+          ["o (erkek)"],
+          ["ovuşturdu", "ovmak, ovuşturmak"],
+          ["onun (erkek)"],
+          ["gözler", "göz"],
+          ["ile, içinde"],
+          ["şaşkınlık, hayret", "hayret, şaşkınlık"],
+          ["ve"],
+          ["baktı", "bakmak"],
+          ["ve"],
+          ["baktı", "bakmak"]
+        ],
+        "units": ["gözlerini ovuşturmak", "hayretle, şaşkınlıkla"]
+      },
+      {
+        "text": "Gerçekten de olağanüstü bir manzaraydı.",
+        "words": [
+          ["o, bu"],
+          ["kesinlikle, gerçekten", "kesinlikle"],
+          ["-di", "olmak"],
+          ["bir"],
+          ["olağanüstü", "olağanüstü, harika"],
+          ["manzara", "manzara, görüntü"]
+        ]
+      },
+      {
+        "text": "Bahçenin en uzak köşesinde, baştan aşağı güzelim beyaz çiçeklerle kaplı bir ağaç vardı.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["en uzak", "uzak"],
+          ["köşe", "köşe"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["vardı", "olmak, bulunmak"],
+          ["bir"],
+          ["ağaç", "ağaç"],
+          ["tamamen", "tamamen"],
+          ["kaplı", "kaplı, örtülü"],
+          ["ile"],
+          ["güzelim, çok güzel", "çok güzel, hoş"],
+          ["beyaz", "beyaz"],
+          ["çiçekler", "ağaç çiçeği"]
+        ],
+        "units": ["ile kaplı"]
+      },
+      {
+        "text": "Dalları baştan başa altındı, dallarından gümüş meyveler sarkıyordu; altında da o sevdiği küçük çocuk duruyordu.",
+        "words": [
+          ["onun (ağaç)"],
+          ["dallar", "dal"],
+          ["-di", "olmak"],
+          ["baştan başa", "tamamen, baştan başa"],
+          ["altın, altın renkli", "altın renkli"],
+          ["ve"],
+          ["gümüş", "gümüş"],
+          ["meyve", "meyve"],
+          ["(hung down: sarkıyordu)", "asılı durmak"],
+          ["aşağı"],
+          ["-den"],
+          ["onlar (dallar)"],
+          ["ve"],
+          ["altında"],
+          ["onun (ağaç)"],
+          ["duruyordu", "ayakta durmak"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["erkek çocuk", "erkek çocuk"],
+          ["o (erkek)"],
+          ["(had loved: sevmişti)"],
+          ["sevmiş", "sevmek"]
+        ],
+        "units": ["sarkmak", "sevmişti (daha önceki zaman)"]
+      }
+    ],
+    [
+      {
+        "text": "Dev büyük bir sevinçle merdivenlerden aşağı koştu, bahçeye çıktı.",
+        "words": [
+          ["aşağıya, alt kata", "alt kata"],
+          ["koştu", "koşmak"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["ile, içinde"],
+          ["büyük", "büyük"],
+          ["sevinç", "sevinç"],
+          ["ve"],
+          ["dışarı"],
+          ["-in içine"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"]
+        ]
+      },
+      {
+        "text": "Çimenlerin üzerinden hızla geçip çocuğun yanına geldi.",
+        "words": [
+          ["o (erkek)"],
+          ["hızla gitti (edebî)", "acele etmek, hızla gitmek"],
+          ["bir yanından öbür yanına"],
+          ["(belirli tanımlık)"],
+          ["çimen", "çimen, ot"],
+          ["ve"],
+          ["geldi", "gelmek"],
+          ["yakına", "yakın, yakına"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["çocuk", "çocuk"]
+        ]
+      },
+      {
+        "text": "İyice yaklaşınca yüzü öfkeden kıpkırmızı oldu ve “Kim cesaret etti seni yaralamaya?” dedi.",
+        "words": [
+          ["ve"],
+          ["-ince, -diği zaman"],
+          ["o (erkek)"],
+          ["geldi", "gelmek"],
+          ["iyice", "tamamen, iyice"],
+          ["yakına", "yakın, yakına"],
+          ["onun (erkek)"],
+          ["yüz", "yüz"],
+          ["oldu, -leşti", "-leşmek, giderek olmak"],
+          ["kırmızı", "kırmızı"],
+          ["-den (sebep)"],
+          ["öfke", "öfke"],
+          ["ve"],
+          ["o (erkek)"],
+          ["dedi", "demek, söylemek"],
+          ["kim"],
+          ["(hath dared: cesaret etti; hath: has sözcüğünün eski biçimi)"],
+          ["cesaret etmiş", "cesaret etmek"],
+          ["(mastar eki: -mek)"],
+          ["yaralamak", "yaralamak"],
+          ["seni (eski)"]
+        ],
+        "units": ["kızarmak", "cesaret etti (sonucu şimdi süren eylem; eski)"]
+      },
+      {
+        "text": "Çünkü çocuğun avuçlarında iki çivinin izi vardı; iki çivinin izi de küçücük ayaklarındaydı.",
+        "words": [
+          ["çünkü (edebî)"],
+          ["-in üstünde"],
+          ["(belirli tanımlık)"],
+          ["avuçlar", "avuç içi"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["çocuğun", "çocuk"],
+          ["eller", "el"],
+          ["vardı", "olmak, bulunmak"],
+          ["(belirli tanımlık)"],
+          ["izler", "iz"],
+          ["-in"],
+          ["iki"],
+          ["çiviler", "çivi"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["izler", "iz"],
+          ["-in"],
+          ["iki"],
+          ["çiviler", "çivi"],
+          ["vardı", "olmak, bulunmak"],
+          ["-in üstünde"],
+          ["(belirli tanımlık)"],
+          ["küçücük", "küçük"],
+          ["ayaklar", "ayak"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Kim cesaret etti seni yaralamaya?” diye haykırdı Dev; “söyle bana, koca kılıcımı alıp onu öldüreyim.”",
+        "words": [
+          ["kim"],
+          ["(hath dared: cesaret etti; hath: has sözcüğünün eski biçimi)"],
+          ["cesaret etmiş", "cesaret etmek"],
+          ["(mastar eki: -mek)"],
+          ["yaralamak", "yaralamak"],
+          ["seni (eski)"],
+          ["haykırdı", "haykırmak, bağırmak"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["söyle", "söylemek, anlatmak"],
+          ["bana"],
+          ["-sin diye (edebî)"],
+          ["ben"],
+          ["(that I may take: alayım diye)"],
+          ["almak", "almak"],
+          ["benim"],
+          ["büyük, koca", "büyük"],
+          ["kılıç", "kılıç"],
+          ["ve"],
+          ["öldürmek (edebî)", "öldürmek"],
+          ["onu (erkek)"]
+        ],
+        "units": [
+          "cesaret etti (sonucu şimdi süren eylem; eski)",
+          "alayım diye (amaç bildirir; edebî)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Hayır!” diye yanıtladı çocuk; “bunlar Sevginin yaraları.”",
+        "words": [
+          ["hayır (eski)"],
+          ["yanıtladı", "yanıtlamak"],
+          ["(belirli tanımlık)"],
+          ["çocuk", "çocuk"],
+          ["ama, oysa"],
+          ["bunlar"],
+          ["-dir", "olmak"],
+          ["(belirli tanımlık)"],
+          ["yaralar", "yara"],
+          ["-in"],
+          ["Sevgi", "sevgi"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Sen kimsin?” dedi Dev; içini tuhaf bir huşu kapladı ve küçük çocuğun önünde diz çöktü.",
+        "words": [
+          ["kim"],
+          ["-sin (eski)", "olmak"],
+          ["sen (eski)"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["ve"],
+          ["bir"],
+          ["tuhaf", "tuhaf, garip"],
+          ["huşu", "huşu, korkuyla karışık saygı"],
+          ["(fell on: kapladı)", "düşmek, çökmek"],
+          ["(fell on: kapladı)"],
+          ["onu (erkek)"],
+          ["ve"],
+          ["o (erkek)"],
+          ["diz çöktü", "diz çökmek"],
+          ["-in önünde"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["çocuk", "çocuk"]
+        ],
+        "units": ["üstüne çökmek, kaplamak (duygu, sessizlik; edebî)"]
+      }
+    ],
+    [
+      {
+        "text": "Çocuk Dev'e gülümsedi ve ona şöyle dedi: “Sen bir zamanlar bahçende oynamama izin vermiştin; bugün de sen benimle geleceksin, benim bahçeme, Cennet'e.”",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["çocuk", "çocuk"],
+          ["gülümsedi", "gülümsemek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["ve"],
+          ["dedi", "demek, söylemek"],
+          ["-e"],
+          ["o (erkek)"],
+          ["sen"],
+          ["izin verdin", "izin vermek"],
+          ["bana"],
+          ["oynamak", "oynamak"],
+          ["bir zamanlar, bir kez", "bir zamanlar, bir kez"],
+          ["-de"],
+          ["senin"],
+          ["bahçe", "bahçe"],
+          ["bugün (eski yazım)", "bugün"],
+          ["sen"],
+          ["(shall come: geleceksin)"],
+          ["gelmek", "gelmek"],
+          ["ile"],
+          ["ben"],
+          ["-e"],
+          ["benim"],
+          ["bahçe", "bahçe"],
+          ["ki o"],
+          ["-dir", "olmak"],
+          ["Cennet", "cennet"]
+        ],
+        "units": [
+          "-e gülümsemek (edebî)",
+          "oynamama izin verdin (izin)",
+          "geleceksin (konuşanın verdiği söz; edebî)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "O gün öğleden sonra çocuklar koşarak içeri girdiklerinde Dev'i ağacın altında ölü yatarken buldular; üstü baştan aşağı beyaz çiçeklerle örtülüydü.",
+        "words": [
+          ["ve"],
+          ["-diğinde, -diği zaman"],
+          ["(belirli tanımlık)"],
+          ["çocuklar", "çocuk"],
+          ["koştu", "koşmak"],
+          ["içeri"],
+          ["o"],
+          ["öğleden sonra", "öğleden sonra"],
+          ["onlar"],
+          ["buldu", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["Dev", "dev"],
+          ["yatarken", "yatmak, uzanmak"],
+          ["ölü", "ölü"],
+          ["altında"],
+          ["(belirli tanımlık)"],
+          ["ağaç", "ağaç"],
+          ["baştan aşağı", "tamamen, baştan başa"],
+          ["örtülü", "kaplı, örtülü"],
+          ["ile"],
+          ["beyaz", "beyaz"],
+          ["çiçekler", "ağaç çiçeği"]
+        ],
+        "units": ["koşarak içeri girmek", "yatarken buldular (o sırada süren durum)", "ile kaplı"]
+      }
+    ]
+  ]
+}

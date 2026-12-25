@@ -78,7 +78,8 @@
     "addOwn": "Metin ekle",
     "deleteOwn": "Metni sil",
     "deleteOwnTitle": "Metin silinsin mi?",
-    "deleteOwnMessage": "Metin silinir; bu metinden kaydettiğin kelimeler kalır."
+    "deleteOwnMessage": "Metin silinir; bu metinden kaydettiğin kelimeler kalır.",
+    "books": "Kitaplar"
   },
   "reader": {
     "save": "Kaydet",
@@ -127,7 +128,8 @@
     "automatic": "Otomatik açıklama · kontrol edilmedi",
     "peekRelated": "Bu kelimenin kendisi depoda yok; türediği kelimenin anlamı gösteriliyor.",
     "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin.",
-    "quiz": "Sınav"
+    "quiz": "Sınav",
+    "nextChapter": "Sonraki bölüm: {{title}}"
   },
   "words": {
     "title": "Kelimeler",
@@ -426,5 +428,10 @@
     "none": "Bu metnin sınavı yok.",
     "earlier": "Önceki denemelerin",
     "earlierRun": "{{date}}: {{of}} sorudan {{right}} doğru (%{{percent}})"
+  },
+  "book": {
+    "chapters": "Bölümler",
+    "missing": "Bu kitap bulunamadı.",
+    "original": "Telif süresi dolmuş bir eser, yazarın kendi metniyle. Açıklamalar Readdy tarafından hazırlandı."
   }
 }

@@ -52,6 +52,12 @@ export interface ReadingText {
   genre?: Genre;
   /** Every in-app text that is not a story has one. */
   topic?: Topic;
+  /**
+   * The book this text is a chapter of (`content/books`): a work whose
+   * copyright has run out, in its author's words. Listed with its book, not
+   * among the texts.
+   */
+  book?: string;
   /** Paragraphs, each a list of sentences. */
   paragraphs: string[][];
   /**

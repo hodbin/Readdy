@@ -2,12 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View, ScrollView } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { BookCover } from '@/components/BookCover';
 import { SHOW_DRAFTS, findText, visibleTextsByLevel } from '@/content';
+import { findBook, visibleBooks } from '@/content/books';
 import { suggest, type Profile } from '@/content/profile';
 import {
   NO_FILTER,
@@ -117,7 +119,10 @@ export default function TextsScreen() {
         return text ? { title: text.title, note: t('texts.ownText') } : null;
       }
       const text = findText(id, SHOW_DRAFTS);
-      return text ? { title: text.title, note: text.level ?? '' } : null;
+      // A chapter is named with its book.
+      return text
+        ? { title: text.title, note: findBook(text.book)?.title ?? text.level ?? '' }
+        : null;
     };
     return toContinue(
       places,
@@ -191,6 +196,7 @@ export default function TextsScreen() {
   if (!ready) return <View />;
 
   const filtered = filter.level !== null || filter.state !== null;
+  const books = visibleBooks(SHOW_DRAFTS);
   const shelfHeader = (
     <>
       {tabs}
@@ -239,6 +245,25 @@ export default function TextsScreen() {
               </Pressable>
             </Link>
           ))}
+        </View>
+      )}
+      {books.length > 0 && (
+        <View>
+          <Text style={styles.section}>{t('texts.books')}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bookRow}>
+            {books.map((book) => (
+              <Link
+                key={book.id}
+                href={{ pathname: '/book/[id]', params: { id: book.id } }}
+                asChild
+              >
+                <Pressable style={styles.book}>
+                  <BookCover title={book.title} author={book.author} width={104} />
+                  <Text style={styles.meta}>{book.level}</Text>
+                </Pressable>
+              </Link>
+            ))}
+          </ScrollView>
         </View>
       )}
       <View style={[styles.filters, styles.filtersFirst]}>
@@ -469,6 +494,8 @@ const makeStyles = (colors: Palette) =>
       paddingVertical: 14,
     },
     addLabel: { color: colors.text, fontSize: 16 },
+    bookRow: { marginTop: spacing.md },
+    book: { marginRight: spacing.md, gap: spacing.xs, alignItems: 'center' },
     section: {
       fontSize: 12,
       fontWeight: '600',

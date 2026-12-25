@@ -1,0 +1,3334 @@
+{
+  "id": "the-nightingale-and-the-rose",
+  "language": "tr",
+  "title": {
+    "text": "Bülbül ile Gül",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["Bülbül", "bülbül"],
+      ["ile"],
+      ["(belirli tanımlık)"],
+      ["Gül", "gül"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "“Ona kırmızı güller getirirsem benimle dans edeceğini söyledi,” diye haykırdı genç Öğrenci, “ama bütün bahçemde tek bir kırmızı gül yok.”",
+        "words": [
+          ["o (kadın)"],
+          ["söyledi", "söylemek"],
+          ["(yan cümle bağlacı: -diğini, -eceğini)"],
+          ["o (kadın)"],
+          ["(would dance: dans edecekti)"],
+          ["dans etmek", "dans etmek"],
+          ["ile, -le"],
+          ["ben(imle)"],
+          ["eğer, -se"],
+          ["ben"],
+          ["getirirsem", "getirmek"],
+          ["ona (kadın)"],
+          ["kırmızı", "kırmızı"],
+          ["güller", "gül"],
+          ["diye haykırdı", "haykırmak"],
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["Öğrenci", "öğrenci"],
+          ["ama"],
+          ["-de, -da"],
+          ["bütün"],
+          ["benim"],
+          ["bahçe", "bahçe"],
+          ["(there is no: yok)"],
+          ["(there is no: yok)"],
+          ["(there is no: yok)"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"]
+        ],
+        "units": [
+          "dans edecekti (geçmişte söylenen gelecek)",
+          "getirirse (aktarılan koşul)",
+          "yok (bir şeyin bulunmadığını söyleme)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bülbül, pırnal meşesindeki yuvasından onu duydu; yaprakların arasından dışarı baktı ve merak etti.",
+        "words": [
+          ["-den, -dan"],
+          ["onun (Bülbül’ün)"],
+          ["yuva", "yuva"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["pırnal meşesi", "pırnal meşesi"],
+          ["ağaç", "ağaç"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["duydu", "duymak"],
+          ["onu (erkek)"],
+          ["ve"],
+          ["o (Bülbül)"],
+          ["baktı", "bakmak"],
+          ["dışarı"],
+          ["arasından"],
+          ["(belirli tanımlık)"],
+          ["yapraklar", "yaprak"],
+          ["ve"],
+          ["merak etti", "merak etmek"]
+        ],
+        "units": ["dışarı bakmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Bütün bahçemde tek bir kırmızı gül yok!” diye haykırdı ve güzel gözleri yaşlarla doldu.",
+        "words": [
+          ["hiç (yok)"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["-de, -da"],
+          ["bütün"],
+          ["benim"],
+          ["bahçe", "bahçe"],
+          ["o (erkek)"],
+          ["diye haykırdı", "haykırmak"],
+          ["ve"],
+          ["onun (erkek)"],
+          ["güzel", "güzel"],
+          ["gözler", "göz"],
+          ["doldu", "dolmak"],
+          ["ile, -le"],
+          ["gözyaşları", "gözyaşı"]
+        ],
+        "units": ["gözleri yaşlarla dolmak"]
+      },
+      {
+        "text": "“Ah, mutluluk ne kadar da küçük şeylere bağlı!",
+        "words": [
+          ["ah"],
+          ["(depend on: -e bağlı olmak)"],
+          ["ne kadar da"],
+          ["küçük", "küçük"],
+          ["şeyler", "şey"],
+          ["(does … depend: bağlıdır)"],
+          ["mutluluk", "mutluluk"],
+          ["bağlı olmak", "bağlı olmak"]
+        ],
+        "units": ["mutluluk bağlıdır (öne alınan ögeden sonra devrik düzen, edebî)"]
+      },
+      {
+        "text": "Bilge kişilerin yazdığı her şeyi okudum, felsefenin bütün sırları benim; yine de bir kırmızı gülüm yok diye hayatım zehir oldu.”",
+        "words": [
+          ["ben"],
+          ["(have read: okudum)"],
+          ["okudum", "okumak"],
+          ["her şeyi"],
+          ["(ilgi zamiri: -diği)"],
+          ["(belirli tanımlık)"],
+          ["bilge", "bilge"],
+          ["kişiler, adamlar", "adam"],
+          ["(have written: yazdılar)"],
+          ["yazdılar", "yazmak"],
+          ["ve"],
+          ["bütün"],
+          ["(belirli tanımlık)"],
+          ["sırlar", "sır"],
+          ["-in"],
+          ["felsefe", "felsefe"],
+          ["-dir, -dır"],
+          ["benim, benimki"],
+          ["yine de"],
+          ["(for want of: -in yokluğundan)"],
+          ["yokluk, eksiklik", "yokluk"],
+          ["(for want of: -in yokluğundan)"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["(is made: hâle getiriliyor)"],
+          ["benim"],
+          ["hayat", "hayat"],
+          ["(is made: hâle getiriliyor)", "hâle getirmek"],
+          ["perişan, mutsuz", "perişan"]
+        ],
+        "units": [
+          "okudum (sonucu bugün süren geçmiş)",
+          "yazdılar (sonucu bugün süren geçmiş)",
+          "bilge kişi",
+          "-in yokluğundan, -sizlik yüzünden",
+          "hâle getiriliyor (edilgen)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“İşte sonunda gerçek bir âşık,” dedi Bülbül.",
+        "words": [
+          ["işte", "işte"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)"],
+          ["-dir, -dır"],
+          ["bir"],
+          ["gerçek", "gerçek"],
+          ["âşık", "âşık"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"]
+        ],
+        "units": ["sonunda, nihayet"]
+      },
+      {
+        "text": "“Kendisini tanımadığım hâlde geceler boyu onu şarkılarımda anlattım; geceler boyu öyküsünü yıldızlara söyledim, işte şimdi de onu görüyorum.",
+        "words": [
+          ["gece", "gece"],
+          ["(night after night: geceler boyu)"],
+          ["gece", "gece"],
+          ["(have sung: şarkı söyledim)"],
+          ["ben"],
+          ["şarkı söyledim", "şarkı söylemek"],
+          ["hakkında"],
+          ["onu, onun (erkek)"],
+          ["-diği hâlde"],
+          ["ben"],
+          ["tanıyordum", "tanımak"],
+          ["onu (erkek)"],
+          ["(knew not: tanımıyordum, eski)"],
+          ["gece", "gece"],
+          ["(night after night: geceler boyu)"],
+          ["gece", "gece"],
+          ["(have told: anlattım)"],
+          ["ben"],
+          ["anlattım", "anlatmak"],
+          ["onun (erkek)"],
+          ["öykü", "öykü"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["yıldızlar", "yıldız"],
+          ["ve"],
+          ["şimdi", "şimdi"],
+          ["ben"],
+          ["görüyorum", "görmek"],
+          ["onu (erkek)"]
+        ],
+        "units": [
+          "geceler boyu, her gece",
+          "şarkı söyledim (bugüne kadar süren; devrik düzen, edebî)",
+          "şarkılarında anlatmak (edebî)",
+          "tanımıyordum (“do” olmadan olumsuzluk, eski)",
+          "anlattım (bugüne kadar süren; devrik düzen, edebî)"
+        ]
+      },
+      {
+        "text": "Saçları sümbül çiçeği gibi koyu, dudakları arzuladığı gül gibi kırmızı; ama tutku yüzünü solgun fildişine çevirmiş, keder alnına mührünü vurmuş.”",
+        "words": [
+          ["onun (erkek)"],
+          ["saç", "saç"],
+          ["-dir, -dır"],
+          ["koyu renk", "koyu"],
+          ["gibi, kadar"],
+          ["(belirli tanımlık)"],
+          ["sümbül çiçeği", "sümbül çiçeği"],
+          ["ve"],
+          ["onun (erkek)"],
+          ["dudaklar", "dudak"],
+          ["-dir, -dır"],
+          ["kırmızı", "kırmızı"],
+          ["gibi, kadar"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-in"],
+          ["onun (erkek)"],
+          ["arzu", "arzu"],
+          ["ama"],
+          ["tutku", "tutku"],
+          ["(has made: hâline getirdi)"],
+          ["hâline getirdi", "hâline getirmek"],
+          ["onun (erkek)"],
+          ["yüz", "yüz"],
+          ["gibi"],
+          ["solgun", "solgun"],
+          ["fildişi", "fildişi"],
+          ["ve"],
+          ["keder", "keder"],
+          ["(has set: vurdu)"],
+          ["vurdu, bastı", "koymak, basmak"],
+          ["onun (kederin)"],
+          ["mühür", "mühür"],
+          ["üzerinde, üzerine"],
+          ["onun (erkek)"],
+          ["alın (edebî)", "alın"]
+        ],
+        "units": [
+          "hâline getirdi (sonucu bugün görülen geçmiş)",
+          "vurdu (sonucu bugün görülen geçmiş)",
+          "-e mührünü vurmak, izini bırakmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Prens yarın gece bir balo veriyor,” diye mırıldandı genç Öğrenci, “sevdiğim de davetliler arasında olacak.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Prens", "prens"],
+          ["veriyor", "vermek"],
+          ["bir"],
+          ["balo", "balo"],
+          ["yarın (eski yazım)", "yarın"],
+          ["gece", "gece"],
+          ["diye mırıldandı", "mırıldanmak"],
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["Öğrenci", "öğrenci"],
+          ["ve"],
+          ["benim"],
+          ["sevdiğim, sevgilim", "sevgili"],
+          ["(will be: olacak)"],
+          ["olmak"],
+          ["arasında"],
+          ["(belirli tanımlık)"],
+          ["davetliler, topluluk", "topluluk"]
+        ],
+        "units": [
+          "balo vermek",
+          "yarın gece",
+          "olacak (gelecek)",
+          "davetliler arasında olmak (eski)"
+        ]
+      },
+      {
+        "text": "Ona kırmızı bir gül götürürsem şafağa kadar benimle dans edecek.",
+        "words": [
+          ["eğer, -se"],
+          ["ben"],
+          ["getirirsem", "getirmek"],
+          ["ona (kadın)"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["o (kadın)"],
+          ["(will dance: dans edecek)"],
+          ["dans etmek", "dans etmek"],
+          ["ile, -le"],
+          ["ben(imle)"],
+          ["-e kadar"],
+          ["şafak", "şafak"]
+        ],
+        "units": ["dans edecek (gelecek)"]
+      },
+      {
+        "text": "Ona kırmızı bir gül götürürsem onu kollarıma alacağım; başını omzuma yaslayacak, eli elimin içinde olacak.",
+        "words": [
+          ["eğer, -se"],
+          ["ben"],
+          ["getirirsem", "getirmek"],
+          ["ona (kadın)"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["ben"],
+          ["(shall hold: tutacağım, eski)"],
+          ["tutmak, sarmak", "tutmak"],
+          ["onu (kadın)"],
+          ["-de, -da"],
+          ["benim"],
+          ["kollar", "kol"],
+          ["ve"],
+          ["o (kadın)"],
+          ["(will lean: yaslayacak)"],
+          ["yaslamak", "yaslamak"],
+          ["onun (kadın)"],
+          ["baş", "baş"],
+          ["üzerinde, üzerine"],
+          ["benim"],
+          ["omuz", "omuz"],
+          ["ve"],
+          ["onun (kadın)"],
+          ["el", "el"],
+          ["(will be clasped: tutulmuş olacak)"],
+          ["(will be clasped: tutulmuş olacak)"],
+          ["sımsıkı tutulmuş", "sımsıkı tutmak"],
+          ["-de, -da"],
+          ["benimki (elim)"]
+        ],
+        "units": [
+          "tutacağım (gelecek, eski)",
+          "birini kollarına almak",
+          "yaslayacak (gelecek)",
+          "tutulmuş olacak (gelecek, edilgen)"
+        ]
+      },
+      {
+        "text": "Ama bahçemde kırmızı gül yok; bu yüzden yalnız başıma oturacağım, o da yanımdan geçip gidecek.",
+        "words": [
+          ["ama"],
+          ["(there is no: yok)"],
+          ["(there is no: yok)"],
+          ["(there is no: yok)"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["-de, -da"],
+          ["benim"],
+          ["bahçe", "bahçe"],
+          ["bu yüzden"],
+          ["ben"],
+          ["(shall sit: oturacağım, eski)"],
+          ["oturmak", "oturmak"],
+          ["yalnız", "yalnız"],
+          ["ve"],
+          ["o (kadın)"],
+          ["(will pass: geçecek)"],
+          ["geçmek", "geçmek"],
+          ["benim (yanımdan)"],
+          ["(pass by: yanından geçip gitmek)"]
+        ],
+        "units": [
+          "yok (bir şeyin bulunmadığını söyleme)",
+          "oturacağım (gelecek, eski)",
+          "geçecek (gelecek)",
+          "yanından geçip gitmek"
+        ]
+      },
+      {
+        "text": "Bana hiç aldırmayacak ve kalbim kırılacak.”",
+        "words": [
+          ["o (kadın)"],
+          ["(will have no heed: aldırmayacak)"],
+          ["(have no heed: aldırmamak)", "sahip olmak"],
+          ["hiç"],
+          ["aldırış, dikkat", "aldırış"],
+          ["-e, -a"],
+          ["bana"],
+          ["ve"],
+          ["benim"],
+          ["kalp", "kalp"],
+          ["(will break: kırılacak)"],
+          ["kırılmak", "kırılmak"]
+        ],
+        "units": [
+          "olacak (gelecek)",
+          "-e hiç aldırmamak (eski)",
+          "kırılacak (gelecek)",
+          "kalbi kırılmak, yüreği parçalanmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Gerçek âşık işte bu,” dedi Bülbül.",
+        "words": [
+          ["işte", "işte"],
+          ["gerçekten", "gerçekten"],
+          ["-dir, -dır"],
+          ["(belirli tanımlık)"],
+          ["gerçek", "gerçek"],
+          ["âşık", "âşık"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"]
+        ]
+      },
+      {
+        "text": "“Benim şarkısını söylediğimin acısını o çekiyor; bana sevinç olan ona ıstırap.",
+        "words": [
+          ["şey (ki)"],
+          ["ben"],
+          ["şarkısını söylüyorum", "şarkı söylemek"],
+          ["hakkında"],
+          ["o (erkek)"],
+          ["acısını çekiyor", "acı çekmek"],
+          ["şey (ki)"],
+          ["-dir, -dır"],
+          ["sevinç", "sevinç"],
+          ["-e, -a"],
+          ["bana"],
+          ["-e, -a"],
+          ["ona (erkek)"],
+          ["-dir, -dır"],
+          ["acı", "acı"]
+        ],
+        "units": ["şarkılarında anlatmak (edebî)"]
+      },
+      {
+        "text": "Aşk gerçekten harikulade bir şey.",
+        "words": [
+          ["kuşkusuz, gerçekten", "kuşkusuz"],
+          ["Aşk", "aşk"],
+          ["-dir, -dır"],
+          ["bir"],
+          ["harikulade", "harika"],
+          ["şey", "şey"]
+        ]
+      },
+      {
+        "text": "Zümrütlerden daha kıymetli, en güzel opallerden daha değerli.",
+        "words": [
+          ["o"],
+          ["-dir, -dır"],
+          ["daha"],
+          ["kıymetli", "kıymetli"],
+          ["-den, -dan"],
+          ["zümrütler", "zümrüt"],
+          ["ve"],
+          ["daha değerli", "değerli"],
+          ["-den, -dan"],
+          ["kaliteli, güzel", "kaliteli"],
+          ["opaller", "opal"]
+        ],
+        "units": ["-den daha kıymetli (karşılaştırma)", "-den daha değerli (karşılaştırma)"]
+      },
+      {
+        "text": "İncilerle, narlarla satın alınamaz; pazar yerinde sergilenmez.",
+        "words": [
+          ["inciler", "inci"],
+          ["ve"],
+          ["narlar", "nar"],
+          ["-emez, -amaz"],
+          ["satın almak", "satın almak"],
+          ["onu"],
+          ["ne de"],
+          ["(is set forth: sergilenir)"],
+          ["o"],
+          ["(set forth: sergilenmiş)", "koymak"],
+          ["(set forth: sergilenmiş)"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["pazar yeri", "pazar yeri"]
+        ],
+        "units": [
+          "satın alamaz (olanaksızlık)",
+          "o da … değildir (olumsuzdan sonra devrik düzen)",
+          "sergilemek, ortaya koymak (edebî)",
+          "konur, sergilenir (edilgen)"
+        ]
+      },
+      {
+        "text": "Tüccarlardan alınamaz, terazide altınla tartılamaz.”",
+        "words": [
+          ["o"],
+          ["-ebilir"],
+          ["(olumsuzluk: -me)"],
+          ["(be purchased: satın alınmak)"],
+          ["satın alınmış", "satın almak"],
+          ["-den, -dan (eski)"],
+          ["(belirli tanımlık)"],
+          ["tüccarlar", "tüccar"],
+          ["ne de"],
+          ["-ebilir"],
+          ["o"],
+          ["(be weighed out: tartılmak)"],
+          ["(weighed out: tartılmış)", "tartmak"],
+          ["(weighed out: tartılmış)"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["terazi (eski)", "terazi"],
+          ["karşılığında"],
+          ["altın", "altın"]
+        ],
+        "units": [
+          "satın alınamaz (izin ya da olanak yok, edilgen)",
+          "o da … -emez (olumsuzdan sonra devrik düzen)",
+          "tartılabilir (olanak, edilgen)",
+          "tartıp ayırmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Müzisyenler balkonlarında oturacak,” dedi genç Öğrenci, “telli çalgılarını çalacaklar; sevdiğim de arp ile kemanın sesine uyup dans edecek.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["müzisyenler", "müzisyen"],
+          ["(will sit: oturacaklar)"],
+          ["oturmak", "oturmak"],
+          ["-de, -da"],
+          ["onların"],
+          ["balkon (salonda)", "balkon"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["Öğrenci", "öğrenci"],
+          ["ve"],
+          ["çalmak", "çalmak"],
+          ["(play upon: çalgı çalmak, eski)"],
+          ["onların"],
+          ["telli", "telli"],
+          ["çalgılar", "çalgı"],
+          ["ve"],
+          ["benim"],
+          ["sevdiğim, sevgilim", "sevgili"],
+          ["(will dance: dans edecek)"],
+          ["dans etmek", "dans etmek"],
+          ["(to the sound of: -in sesine uyarak)"],
+          ["(belirli tanımlık)"],
+          ["ses", "ses"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["arp", "arp"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["keman", "keman"]
+        ],
+        "units": [
+          "oturacaklar (gelecek)",
+          "(bir çalgıyı) çalmak (eski)",
+          "telli çalgı",
+          "dans edecek (gelecek)",
+          "-in sesi eşliğinde"
+        ]
+      },
+      {
+        "text": "Öyle hafif dans edecek ki ayakları yere değmeyecek; şen giysileri içindeki saraylılar çevresini saracak.",
+        "words": [
+          ["o (kadın)"],
+          ["(will dance: dans edecek)"],
+          ["dans etmek", "dans etmek"],
+          ["öyle, o kadar"],
+          ["hafifçe", "hafifçe"],
+          ["ki"],
+          ["onun (kadın)"],
+          ["ayaklar", "ayak"],
+          ["(will not touch: değmeyecek)"],
+          ["(will not touch: değmeyecek)"],
+          ["değmek", "değmek"],
+          ["(belirli tanımlık)"],
+          ["yer, zemin", "yer"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["saraylılar", "saraylı"],
+          ["-de, -da"],
+          ["onların"],
+          ["parlak renkli, şen (eski)", "parlak renkli"],
+          ["giysiler", "giysi"],
+          ["(will throng: toplanacaklar)"],
+          ["üşüşmek, toplanmak", "üşüşmek"],
+          ["çevresinde"],
+          ["onun (kadın)"]
+        ],
+        "units": [
+          "dans edecek (gelecek)",
+          "öyle hafif ki (sonuç)",
+          "değmeyecek (gelecek, olumsuz)",
+          "toplanacaklar (gelecek)",
+          "çevresine üşüşmek"
+        ]
+      },
+      {
+        "text": "Ama benimle dans etmeyecek, çünkü ona verecek kırmızı gülüm yok.” Sonra kendini çimenlerin üstüne attı, yüzünü ellerine gömüp ağladı.",
+        "words": [
+          ["ama"],
+          ["ile, -le"],
+          ["ben(imle)"],
+          ["o (kadın)"],
+          ["(will not dance: dans etmeyecek)"],
+          ["(will not dance: dans etmeyecek)"],
+          ["dans etmek", "dans etmek"],
+          ["çünkü (edebî)"],
+          ["ben"],
+          ["var", "sahip olmak"],
+          ["hiç (yok)"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["(sıfat görevli mastar: -ecek)"],
+          ["vermek", "vermek"],
+          ["ona (kadın)"],
+          ["ve"],
+          ["o (erkek)"],
+          ["attı, fırlattı", "fırlatmak"],
+          ["kendini"],
+          ["aşağı, yere"],
+          ["üstüne"],
+          ["(belirli tanımlık)"],
+          ["çimen", "çimen"],
+          ["ve"],
+          ["gömdü", "gömmek"],
+          ["onun (erkek)"],
+          ["yüz", "yüz"],
+          ["içine"],
+          ["onun (erkek)"],
+          ["eller", "el"],
+          ["ve"],
+          ["ağladı", "ağlamak"]
+        ],
+        "units": [
+          "dans etmeyecek (gelecek, olumsuz)",
+          "kendini yere atmak",
+          "yüzünü ellerine gömmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Neden ağlıyor?” diye sordu küçük bir Yeşil Kertenkele, kuyruğu havada onun yanından koşarak geçerken.",
+        "words": [
+          ["neden"],
+          ["(is weeping: ağlıyor)"],
+          ["o (erkek)"],
+          ["ağlıyor", "ağlamak"],
+          ["diye sordu", "sormak"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["Yeşil", "yeşil"],
+          ["Kertenkele", "kertenkele"],
+          ["-irken"],
+          ["o (Kertenkele)"],
+          ["koştu", "koşmak"],
+          ["yanından (geçerek)"],
+          ["onun (Öğrenci’nin)"],
+          ["ile"],
+          ["onun (Kertenkele’nin)"],
+          ["kuyruk", "kuyruk"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["hava", "hava"]
+        ],
+        "units": ["ağlıyor (şu anda süren eylem)", "yanından koşarak geçmek", "havada"]
+      }
+    ],
+    [
+      {
+        "text": "“Sahi, neden?” dedi bir güneş ışınının peşinde kanat çırpan bir Kelebek.",
+        "words": [
+          ["neden"],
+          ["sahi, gerçekten", "gerçekten"],
+          ["dedi", "demek, söylemek"],
+          ["bir"],
+          ["Kelebek", "kelebek"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(was fluttering: kanat çırpıyordu)"],
+          ["kanat çırpıyordu", "kanat çırpmak"],
+          ["oraya buraya"],
+          ["peşinde"],
+          ["bir"],
+          ["güneş ışını", "güneş ışını"]
+        ],
+        "units": ["sahi, neden", "kanat çırpıyordu (geçmişte süren eylem)", "oradan oraya uçuşmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Sahi, neden?” diye fısıldadı bir Papatya komşusuna, yumuşak ve alçak bir sesle.",
+        "words": [
+          ["neden"],
+          ["sahi, gerçekten", "gerçekten"],
+          ["diye fısıldadı", "fısıldamak"],
+          ["bir"],
+          ["Papatya", "papatya"],
+          ["-e, -a"],
+          ["onun (Papatya’nın)"],
+          ["komşu", "komşu"],
+          ["(in a voice: bir sesle)"],
+          ["bir"],
+          ["yumuşak", "yumuşak"],
+          ["alçak", "alçak"],
+          ["ses", "ses"]
+        ],
+        "units": ["sahi, neden", "alçak ses"]
+      }
+    ],
+    [
+      {
+        "text": "“Kırmızı bir gül için ağlıyor,” dedi Bülbül.",
+        "words": [
+          ["o (erkek)"],
+          ["(is weeping: ağlıyor)"],
+          ["ağlıyor", "ağlamak"],
+          ["için"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"]
+        ],
+        "units": ["ağlıyor (şu anda süren eylem)", "için ağlamak"]
+      }
+    ],
+    [
+      {
+        "text": "“Kırmızı bir gül için mi?” diye haykırdılar, “ne kadar da gülünç!” Biraz alaycı biri olan küçük Kertenkele de kahkahayı bastı.",
+        "words": [
+          ["için"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["onlar"],
+          ["diye haykırdı", "haykırmak"],
+          ["ne kadar da"],
+          ["çok"],
+          ["gülünç", "gülünç"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["Kertenkele", "kertenkele"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["-di, idi"],
+          ["(something of a: biraz, bir bakıma)"],
+          ["(something of a: biraz, bir bakıma)"],
+          ["bir"],
+          ["alaycı, insanlara inanmayan", "iyiliğe inanmayan alaycı"],
+          ["güldü", "gülmek"],
+          ["açıkça, çekinmeden", "açıkça"]
+        ],
+        "units": ["biraz, bir bakıma", "açıkça gülmek, kahkahayı basmak"]
+      }
+    ],
+    [
+      {
+        "text": "Ama Bülbül, Öğrenci’nin kederindeki sırrı anlamıştı; meşe ağacında sessizce oturup Aşk’ın gizemini düşündü.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["anladı", "anlamak"],
+          ["(belirli tanımlık)"],
+          ["sır", "sır"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci’nin", "öğrenci"],
+          ["keder", "keder"],
+          ["ve"],
+          ["o (Bülbül)"],
+          ["oturdu", "oturmak"],
+          ["sessiz", "sessiz"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["meşe ağacı", "meşe ağacı"],
+          ["ve"],
+          ["düşündü", "düşünmek"],
+          ["hakkında"],
+          ["(belirli tanımlık)"],
+          ["gizem", "gizem"],
+          ["-in"],
+          ["Aşk", "aşk"]
+        ],
+        "units": ["(bir şeyi) düşünmek"]
+      }
+    ],
+    [
+      {
+        "text": "Birden kahverengi kanatlarını uçmak için açtı ve göğe süzüldü.",
+        "words": [
+          ["birden", "birden"],
+          ["o (Bülbül)"],
+          ["açtı", "açmak, yaymak"],
+          ["onun (Bülbül’ün)"],
+          ["kahverengi", "kahverengi"],
+          ["kanatlar", "kanat"],
+          ["için"],
+          ["uçuş", "uçuş"],
+          ["ve"],
+          ["yükseldi, süzüldü", "yükselmek"],
+          ["-in içine, -e"],
+          ["(belirli tanımlık)"],
+          ["hava, gök", "hava"]
+        ],
+        "units": ["kanatlarını açmak"]
+      },
+      {
+        "text": "Koruluktan bir gölge gibi geçti, bir gölge gibi bahçenin üzerinden süzüldü.",
+        "words": [
+          ["o (Bülbül)"],
+          ["geçti", "geçmek"],
+          ["içinden"],
+          ["(belirli tanımlık)"],
+          ["koruluk", "koruluk"],
+          ["gibi"],
+          ["bir"],
+          ["gölge", "gölge"],
+          ["ve"],
+          ["gibi"],
+          ["bir"],
+          ["gölge", "gölge"],
+          ["o (Bülbül)"],
+          ["süzüldü", "süzülmek"],
+          ["bir ucundan öbürüne"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"]
+        ],
+        "units": ["içinden geçmek"]
+      }
+    ],
+    [
+      {
+        "text": "Çimenliğin ortasında güzel bir Gül ağacı duruyordu; Bülbül onu görünce yanına uçtu ve ince bir dalına kondu.",
+        "words": [
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["orta", "orta"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["çimenlik", "çimenlik"],
+          ["(was standing: duruyordu)"],
+          ["duruyordu", "ayakta durmak"],
+          ["bir"],
+          ["güzel", "güzel"],
+          ["Gül ağacı", "gül ağacı"],
+          ["ve"],
+          ["-ince, -diğinde"],
+          ["o (Bülbül)"],
+          ["gördü", "görmek"],
+          ["onu"],
+          ["o (Bülbül)"],
+          ["uçtu", "uçmak"],
+          ["(o tarafa) doğru"],
+          ["-e, -a"],
+          ["ona"],
+          ["ve"],
+          ["kondu", "konmak"],
+          ["üzerinde, üzerine"],
+          ["bir"],
+          ["çiçekli ince dal", "ince dal"]
+        ],
+        "units": [
+          "-in ortasında",
+          "duruyordu (geçmişte süren eylem)",
+          "-in yanına uçmak",
+          "-e konmak (eski)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bana kırmızı bir gül ver,” diye haykırdı, “ben de sana en tatlı şarkımı söyleyeyim.”",
+        "words": [
+          ["ver", "vermek"],
+          ["bana"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["o (Bülbül)"],
+          ["diye haykırdı", "haykırmak"],
+          ["ve"],
+          ["ben"],
+          ["(will sing: söyleyeceğim)"],
+          ["(şarkı) söylemek", "şarkı söylemek"],
+          ["sana"],
+          ["benim"],
+          ["en tatlı", "tatlı"],
+          ["şarkı", "şarkı"]
+        ],
+        "units": ["söyleyeceğim (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "Ama Ağaç başını iki yana salladı.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["salladı", "sallamak"],
+          ["onun (Ağaç’ın)"],
+          ["baş", "baş"]
+        ],
+        "units": ["başını iki yana sallamak (hayır anlamında)"]
+      }
+    ],
+    [
+      {
+        "text": "“Benim güllerim beyaz,” diye yanıtladı; “denizin köpüğü kadar beyaz, dağın üstündeki kardan daha beyaz.",
+        "words": [
+          ["benim"],
+          ["güller", "gül"],
+          ["-dir, -dır"],
+          ["beyaz", "beyaz"],
+          ["o"],
+          ["diye yanıtladı", "yanıtlamak"],
+          ["kadar"],
+          ["beyaz", "beyaz"],
+          ["(as … as: … kadar)"],
+          ["(belirli tanımlık)"],
+          ["köpük", "köpük"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["deniz", "deniz"],
+          ["ve"],
+          ["daha beyaz", "beyaz"],
+          ["-den, -dan"],
+          ["(belirli tanımlık)"],
+          ["kar", "kar"],
+          ["üzerinde, üzerine"],
+          ["(belirli tanımlık)"],
+          ["dağ", "dağ"]
+        ],
+        "units": ["kadar beyaz (eşitlik karşılaştırması)", "-den daha beyaz (karşılaştırma)"]
+      },
+      {
+        "text": "Ama eski güneş saatinin çevresinde büyüyen kardeşime git, belki o sana istediğini verir.”",
+        "words": [
+          ["ama"],
+          ["git", "gitmek"],
+          ["-e, -a"],
+          ["benim"],
+          ["erkek kardeş", "erkek kardeş"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["büyüyor", "büyümek"],
+          ["çevresinde"],
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["güneş saati", "güneş saati"],
+          ["ve"],
+          ["belki", "belki"],
+          ["o (kardeşim)"],
+          ["(will give: verecek)"],
+          ["vermek", "vermek"],
+          ["sana"],
+          ["-diği şeyi"],
+          ["sen"],
+          ["istiyorsun", "istemek"]
+        ],
+        "units": ["verecek (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "Bunun üzerine Bülbül, eski güneş saatinin çevresinde büyüyen Gül ağacına uçtu.",
+        "words": [
+          ["bunun üzerine, böylece"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["uçtu", "uçmak"],
+          ["(o tarafa) doğru"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["Gül ağacı", "gül ağacı"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(was growing: büyüyordu)"],
+          ["büyüyordu", "büyümek"],
+          ["çevresinde"],
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["güneş saati", "güneş saati"]
+        ],
+        "units": ["-in yanına uçmak", "büyüyordu (geçmişte süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "“Bana kırmızı bir gül ver,” diye haykırdı, “ben de sana en tatlı şarkımı söyleyeyim.”",
+        "words": [
+          ["ver", "vermek"],
+          ["bana"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["o (Bülbül)"],
+          ["diye haykırdı", "haykırmak"],
+          ["ve"],
+          ["ben"],
+          ["(will sing: söyleyeceğim)"],
+          ["(şarkı) söylemek", "şarkı söylemek"],
+          ["sana"],
+          ["benim"],
+          ["en tatlı", "tatlı"],
+          ["şarkı", "şarkı"]
+        ],
+        "units": ["söyleyeceğim (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "Ama Ağaç başını iki yana salladı.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["salladı", "sallamak"],
+          ["onun (Ağaç’ın)"],
+          ["baş", "baş"]
+        ],
+        "units": ["başını iki yana sallamak (hayır anlamında)"]
+      }
+    ],
+    [
+      {
+        "text": "“Benim güllerim sarı,” diye yanıtladı; “kehribar bir tahtta oturan deniz kızının saçları kadar sarı, biçici tırpanıyla gelmeden önce çayırda açan nergisten daha sarı.",
+        "words": [
+          ["benim"],
+          ["güller", "gül"],
+          ["-dir, -dır"],
+          ["sarı", "sarı"],
+          ["o"],
+          ["diye yanıtladı", "yanıtlamak"],
+          ["kadar"],
+          ["sarı", "sarı"],
+          ["(as … as: … kadar)"],
+          ["(belirli tanımlık)"],
+          ["saç", "saç"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["deniz kızı (eski)", "deniz kızı"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["oturur", "oturmak"],
+          ["üzerinde, üzerine"],
+          ["bir"],
+          ["kehribar", "kehribar"],
+          ["taht", "taht"],
+          ["ve"],
+          ["daha sarı", "sarı"],
+          ["-den, -dan"],
+          ["(belirli tanımlık)"],
+          ["nergis", "nergis"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["çiçek açar", "çiçek açmak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["çayır", "çayır"],
+          ["-meden önce"],
+          ["(belirli tanımlık)"],
+          ["ot biçen kişi, biçici", "ot biçen kişi"],
+          ["gelir", "gelmek"],
+          ["ile, -le"],
+          ["onun (erkek)"],
+          ["tırpan", "tırpan"]
+        ],
+        "units": ["kadar sarı (eşitlik karşılaştırması)", "-den daha sarı (karşılaştırma)"]
+      },
+      {
+        "text": "Ama Öğrenci’nin penceresinin altında büyüyen kardeşime git, belki o sana istediğini verir.”",
+        "words": [
+          ["ama"],
+          ["git", "gitmek"],
+          ["-e, -a"],
+          ["benim"],
+          ["erkek kardeş", "erkek kardeş"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["büyüyor", "büyümek"],
+          ["altında"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci’nin", "öğrenci"],
+          ["pencere", "pencere"],
+          ["ve"],
+          ["belki", "belki"],
+          ["o (kardeşim)"],
+          ["(will give: verecek)"],
+          ["vermek", "vermek"],
+          ["sana"],
+          ["-diği şeyi"],
+          ["sen"],
+          ["istiyorsun", "istemek"]
+        ],
+        "units": ["verecek (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "Bunun üzerine Bülbül, Öğrenci’nin penceresinin altında büyüyen Gül ağacına uçtu.",
+        "words": [
+          ["bunun üzerine, böylece"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["uçtu", "uçmak"],
+          ["(o tarafa) doğru"],
+          ["-e, -a"],
+          ["(belirli tanımlık)"],
+          ["Gül ağacı", "gül ağacı"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["(was growing: büyüyordu)"],
+          ["büyüyordu", "büyümek"],
+          ["altında"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci’nin", "öğrenci"],
+          ["pencere", "pencere"]
+        ],
+        "units": ["-in yanına uçmak", "büyüyordu (geçmişte süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "“Bana kırmızı bir gül ver,” diye haykırdı, “ben de sana en tatlı şarkımı söyleyeyim.”",
+        "words": [
+          ["ver", "vermek"],
+          ["bana"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["o (Bülbül)"],
+          ["diye haykırdı", "haykırmak"],
+          ["ve"],
+          ["ben"],
+          ["(will sing: söyleyeceğim)"],
+          ["(şarkı) söylemek", "şarkı söylemek"],
+          ["sana"],
+          ["benim"],
+          ["en tatlı", "tatlı"],
+          ["şarkı", "şarkı"]
+        ],
+        "units": ["söyleyeceğim (gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "Ama Ağaç başını iki yana salladı.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["salladı", "sallamak"],
+          ["onun (Ağaç’ın)"],
+          ["baş", "baş"]
+        ],
+        "units": ["başını iki yana sallamak (hayır anlamında)"]
+      }
+    ],
+    [
+      {
+        "text": "“Benim güllerim kırmızı,” diye yanıtladı, “güvercinin ayakları kadar kırmızı, okyanus mağarasında durmadan dalgalanan koca mercan yelpazelerinden daha kırmızı.",
+        "words": [
+          ["benim"],
+          ["güller", "gül"],
+          ["-dir, -dır"],
+          ["kırmızı", "kırmızı"],
+          ["o"],
+          ["diye yanıtladı", "yanıtlamak"],
+          ["kadar"],
+          ["kırmızı", "kırmızı"],
+          ["(as … as: … kadar)"],
+          ["(belirli tanımlık)"],
+          ["ayaklar", "ayak"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["güvercin, kumru", "güvercin"],
+          ["ve"],
+          ["daha kırmızı", "kırmızı"],
+          ["-den, -dan"],
+          ["(belirli tanımlık)"],
+          ["büyük, koca", "büyük"],
+          ["yelpazeler", "yelpaze"],
+          ["(malzeme: -den yapılmış)"],
+          ["mercan", "mercan"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["dalgalanır", "dalgalanmak"],
+          ["ve"],
+          ["dalgalanır", "dalgalanmak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["okyanus mağarası", "okyanus mağarası"]
+        ],
+        "units": [
+          "kadar kırmızı (eşitlik karşılaştırması)",
+          "-den daha kırmızı (karşılaştırma)",
+          "durmadan dalgalanır (yinelemeyle süreklilik)"
+        ]
+      },
+      {
+        "text": "Ama kış damarlarımı dondurdu, ayaz tomurcuklarımı yaktı, fırtına dallarımı kırdı; bu yıl hiç gülüm olmayacak.”",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["kış", "kış"],
+          ["(has chilled: dondurdu)"],
+          ["dondurdu, üşüttü", "üşütmek"],
+          ["benim"],
+          ["damarlar", "damar"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ayaz, don", "don"],
+          ["(has nipped: yaktı)"],
+          ["(soğuk) yaktı, vurdu", "yakmak, vurmak"],
+          ["benim"],
+          ["tomurcuklar", "tomurcuk"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["fırtına", "fırtına"],
+          ["(has broken: kırdı)"],
+          ["kırdı", "kırmak"],
+          ["benim"],
+          ["dallar", "dal"],
+          ["ve"],
+          ["ben"],
+          ["(shall have: olacak, eski)"],
+          ["sahip olmak", "sahip olmak"],
+          ["hiç (yok)"],
+          ["güller", "gül"],
+          ["(at all: hiç)"],
+          ["(at all: hiç)"],
+          ["bu"],
+          ["yıl", "yıl"]
+        ],
+        "units": [
+          "dondurdu (sonucu bugün süren geçmiş)",
+          "yaktı (sonucu bugün süren geçmiş)",
+          "kırdı (sonucu bugün süren geçmiş)",
+          "olacak (gelecek, eski)",
+          "hiç"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Tek istediğim bir kırmızı gül,” diye haykırdı Bülbül, “yalnızca bir kırmızı gül!",
+        "words": [
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["-dir, -dır"],
+          ["tek (şey)"],
+          ["ben"],
+          ["istiyorum", "istemek"],
+          ["diye haykırdı", "haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["yalnızca", "yalnızca"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"]
+        ],
+        "units": ["tek istediğim (sınırlama)"]
+      },
+      {
+        "text": "Onu elde etmenin hiçbir yolu yok mu?”",
+        "words": [
+          ["(is there no: yok mu)"],
+          ["(is there no: yok mu)"],
+          ["hiçbir"],
+          ["yol, çare", "yol"],
+          ["ile, aracılığıyla"],
+          ["(ilgi zamiri: ki onunla)"],
+          ["ben"],
+          ["-ebilir"],
+          ["elde etmek", "elde etmek"],
+          ["onu"]
+        ],
+        "units": [
+          "yok mu (bir şeyin varlığını sorma)",
+          "elde edebilirim (olanak)",
+          "ki onunla (ilgi cümlesi)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bir yolu var,” diye yanıtladı Ağaç, “ama öyle korkunç ki sana söylemeye cesaret edemiyorum.”",
+        "words": [
+          ["(there is: var)"],
+          ["(there is: var)"],
+          ["bir"],
+          ["yol, çare", "yol"],
+          ["diye yanıtladı", "yanıtlamak"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["ama"],
+          ["o"],
+          ["-dir, -dır"],
+          ["öyle, o kadar"],
+          ["korkunç", "korkunç"],
+          ["ki"],
+          ["ben"],
+          ["cesaret ediyorum", "cesaret etmek"],
+          ["(olumsuzluk: -me)"],
+          ["söylemek", "söylemek"],
+          ["onu"],
+          ["-e, -a"],
+          ["sana"]
+        ],
+        "units": [
+          "var (bir şeyin varlığını söyleme)",
+          "öyle korkunç ki (sonuç)",
+          "söylemeye cesaret edemiyorum (cesaret edememe)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Söyle bana,” dedi Bülbül, “korkmuyorum.”",
+        "words": [
+          ["söyle", "söylemek"],
+          ["onu"],
+          ["-e, -a"],
+          ["bana"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["ben"],
+          ["-im, -ım"],
+          ["değil"],
+          ["korkmuş", "korkmuş"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Kırmızı bir gül istiyorsan,” dedi Ağaç, “onu ay ışığında müzikle örmeli, kendi yüreğinin kanıyla boyamalısın.",
+        "words": [
+          ["eğer, -se"],
+          ["sen"],
+          ["istiyorsan", "istemek"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["dedi", "demek, söylemek"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["sen"],
+          ["-meli, -malı"],
+          ["kurmak, yaratmak", "inşa etmek, kurmak"],
+          ["onu"],
+          ["(out of: -den, kullanarak)"],
+          ["(out of: -den, kullanarak)"],
+          ["müzik", "müzik"],
+          ["(by moonlight: ay ışığında)"],
+          ["ay ışığı", "ay ışığı"],
+          ["ve"],
+          ["boyamak", "boyamak"],
+          ["onu"],
+          ["ile, -le"],
+          ["senin"],
+          ["kendi"],
+          ["yürek kanı (edebî)", "yürek kanı"]
+        ],
+        "units": ["kurmalısın (zorunluluk)", "-den, -i kullanarak", "ay ışığında"]
+      },
+      {
+        "text": "Göğsünü bir dikene dayayıp bana şarkı söylemelisin.",
+        "words": [
+          ["sen"],
+          ["-meli, -malı"],
+          ["şarkı söylemek", "şarkı söylemek"],
+          ["-e, -a"],
+          ["bana"],
+          ["(durum bildirir: göğsün dayalı hâlde)"],
+          ["senin"],
+          ["göğüs", "göğüs"],
+          ["-e dayalı"],
+          ["bir"],
+          ["diken", "diken"]
+        ],
+        "units": ["şarkı söylemelisin (zorunluluk)", "göğsün … dayalı hâlde (eşlik eden durum)"]
+      },
+      {
+        "text": "Bütün gece boyunca bana şarkı söylemelisin; diken yüreğini delmeli, can kanın damarlarıma akıp benim olmalı.”",
+        "words": [
+          ["bütün"],
+          ["gece", "gece"],
+          ["boyunca", "boyunca"],
+          ["sen"],
+          ["-meli, -malı"],
+          ["şarkı söylemek", "şarkı söylemek"],
+          ["-e, -a"],
+          ["bana"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["-meli, -malı"],
+          ["delmek", "delmek"],
+          ["senin"],
+          ["yürek", "kalp"],
+          ["ve"],
+          ["senin"],
+          ["can veren kan (edebî)", "can veren kan"],
+          ["-meli, -malı"],
+          ["akmak", "akmak"],
+          ["-in içine"],
+          ["benim"],
+          ["damarlar", "damar"],
+          ["ve"],
+          ["olmak", "olmak"],
+          ["benim, benimki"]
+        ],
+        "units": [
+          "bütün gece boyunca",
+          "şarkı söylemelisin (zorunluluk)",
+          "delmeli (zorunluluk)",
+          "akmalı (zorunluluk)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bir kırmızı gül için ölüm büyük bir bedel,” diye haykırdı Bülbül, “Hayat da herkes için çok değerli.",
+        "words": [
+          ["ölüm", "ölüm"],
+          ["-dir, -dır"],
+          ["bir"],
+          ["büyük", "büyük"],
+          ["bedel", "bedel"],
+          ["(sıfat görevli mastar: -ecek)"],
+          ["ödemek", "ödemek"],
+          ["için"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["diye haykırdı", "haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["ve"],
+          ["Hayat", "hayat"],
+          ["-dir, -dır"],
+          ["çok"],
+          ["değerli", "değerli"],
+          ["için, -e"],
+          ["herkes"]
+        ],
+        "units": ["ödenecek bedel", "biri için değerli"]
+      },
+      {
+        "text": "Yeşil ormanda oturup altın arabasındaki Güneş’i, inci arabasındaki Ay’ı seyretmek ne hoştur.",
+        "words": [
+          ["(it is … to: -mek …-dir)"],
+          ["-dir, -dır"],
+          ["hoş", "hoş"],
+          ["(mastar eki: -mek)"],
+          ["oturmak", "oturmak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["yeşil", "yeşil"],
+          ["orman, koru", "orman"],
+          ["ve"],
+          ["(mastar eki: -mek)"],
+          ["seyretmek", "seyretmek"],
+          ["(belirli tanımlık)"],
+          ["Güneş", "güneş"],
+          ["-de, -da"],
+          ["onun (Güneş’in)"],
+          ["(atlı) savaş arabası", "iki tekerlekli atlı araba"],
+          ["(malzeme: -den yapılmış)"],
+          ["altın", "altın"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Ay", "ay"],
+          ["-de, -da"],
+          ["onun (Ay’ın)"],
+          ["(atlı) araba", "iki tekerlekli atlı araba"],
+          ["(malzeme: -den yapılmış)"],
+          ["inci", "inci"]
+        ],
+        "units": ["oturmak hoştur (asıl özne sonda)"]
+      },
+      {
+        "text": "Akdikenin kokusu tatlıdır; vadide saklanan çançiçekleri, tepede esintiyle salınan fundalar tatlıdır.",
+        "words": [
+          ["tatlı, hoş", "tatlı"],
+          ["-dir, -dır"],
+          ["(belirli tanımlık)"],
+          ["koku", "koku"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["akdiken, alıç", "akdiken"],
+          ["ve"],
+          ["tatlı, hoş", "tatlı"],
+          ["-dir, -dır"],
+          ["(belirli tanımlık)"],
+          ["çançiçekleri", "çançiçeği"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["saklanır", "saklanmak"],
+          ["-de, -da"],
+          ["(belirli tanımlık)"],
+          ["vadi", "vadi"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["funda, süpürge otu", "funda"],
+          ["(ilgi zamiri: -en, -an)"],
+          ["rüzgârda salınır", "rüzgârda salınmak"],
+          ["üstünde"],
+          ["(belirli tanımlık)"],
+          ["tepe", "tepe"]
+        ],
+        "units": ["koku tatlıdır (vurgu için devrik düzen, edebî)"]
+      },
+      {
+        "text": "Yine de Aşk Hayat’tan üstündür; hem bir kuşun yüreği, bir insanın yüreğinin yanında nedir ki?”",
+        "words": [
+          ["yine de"],
+          ["Aşk", "aşk"],
+          ["-dir, -dır"],
+          ["daha iyi, üstün", "iyi"],
+          ["-den, -dan"],
+          ["Hayat", "hayat"],
+          ["ve"],
+          ["ne"],
+          ["-dir, -dır"],
+          ["(belirli tanımlık)"],
+          ["yürek", "kalp"],
+          ["-in"],
+          ["bir"],
+          ["kuş", "kuş"],
+          ["(compared to: -e kıyasla)", "karşılaştırmak"],
+          ["(compared to: -e kıyasla)"],
+          ["(belirli tanımlık)"],
+          ["yürek", "kalp"],
+          ["-in"],
+          ["bir"],
+          ["insan", "insan"]
+        ],
+        "units": ["-den daha iyi (karşılaştırma)", "-e kıyasla, -in yanında"]
+      }
+    ],
+    [
+      {
+        "text": "Böylece kahverengi kanatlarını uçmak için açtı ve göğe süzüldü.",
+        "words": [
+          ["bunun üzerine, böylece"],
+          ["o (Bülbül)"],
+          ["açtı", "açmak, yaymak"],
+          ["onun (Bülbül’ün)"],
+          ["kahverengi", "kahverengi"],
+          ["kanatlar", "kanat"],
+          ["için"],
+          ["uçuş", "uçuş"],
+          ["ve"],
+          ["yükseldi, süzüldü", "yükselmek"],
+          ["-in içine, -e"],
+          ["(belirli tanımlık)"],
+          ["hava, gök", "hava"]
+        ],
+        "units": ["kanatlarını açmak"]
+      },
+      {
+        "text": "Bahçenin üzerinden bir gölge gibi geçti, bir gölge gibi koruluğun içinden süzüldü.",
+        "words": [
+          ["o (Bülbül)"],
+          ["hızla süzüldü", "hızla süzülmek"],
+          ["üzerinden"],
+          ["(belirli tanımlık)"],
+          ["bahçe", "bahçe"],
+          ["gibi"],
+          ["bir"],
+          ["gölge", "gölge"],
+          ["ve"],
+          ["gibi"],
+          ["bir"],
+          ["gölge", "gölge"],
+          ["o (Bülbül)"],
+          ["süzüldü", "süzülmek"],
+          ["içinden"],
+          ["(belirli tanımlık)"],
+          ["koruluk", "koruluk"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Genç Öğrenci hâlâ Bülbül’ün onu bıraktığı yerde, çimenlerin üstünde yatıyordu; güzel gözlerindeki yaşlar henüz kurumamıştı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["Öğrenci", "öğrenci"],
+          ["(was lying: yatıyordu)"],
+          ["hâlâ", "hâlâ"],
+          ["yatıyordu", "yatmak"],
+          ["üstünde"],
+          ["(belirli tanımlık)"],
+          ["çimen", "çimen"],
+          ["-diği yerde"],
+          ["o (Bülbül)"],
+          ["(had left: bırakmıştı)"],
+          ["bırakmıştı", "bırakmak"],
+          ["onu (erkek)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["gözyaşları", "gözyaşı"],
+          ["-di, idi"],
+          ["değil"],
+          ["henüz"],
+          ["kuru", "kuru"],
+          ["-de, -da"],
+          ["onun (erkek)"],
+          ["güzel", "güzel"],
+          ["gözler", "göz"]
+        ],
+        "units": [
+          "yatıyordu (geçmişte süren eylem)",
+          "bırakmıştı (daha önce olmuş bitmiş)",
+          "henüz değil"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Sevin,” diye haykırdı Bülbül, “sevin; kırmızı gülüne kavuşacaksın.",
+        "words": [
+          ["ol"],
+          ["mutlu", "mutlu"],
+          ["diye haykırdı", "haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["ol"],
+          ["mutlu", "mutlu"],
+          ["sen"],
+          ["(shall have: senin olacak, söz verme)"],
+          ["sahip olmak", "sahip olmak"],
+          ["senin"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"]
+        ],
+        "units": ["senin olacak (söz verme, eski)"]
+      },
+      {
+        "text": "Onu ay ışığında müzikle örecek, kendi yüreğimin kanıyla boyayacağım.",
+        "words": [
+          ["ben"],
+          ["(will build: kuracağım)"],
+          ["kurmak, yaratmak", "inşa etmek, kurmak"],
+          ["onu"],
+          ["(out of: -den, kullanarak)"],
+          ["(out of: -den, kullanarak)"],
+          ["müzik", "müzik"],
+          ["(by moonlight: ay ışığında)"],
+          ["ay ışığı", "ay ışığı"],
+          ["ve"],
+          ["boyamak", "boyamak"],
+          ["onu"],
+          ["ile, -le"],
+          ["benim"],
+          ["kendi"],
+          ["yürek kanı (edebî)", "yürek kanı"]
+        ],
+        "units": ["kuracağım (gelecek)", "-den, -i kullanarak", "ay ışığında"]
+      },
+      {
+        "text": "Karşılığında senden tek istediğim gerçek bir âşık olman; çünkü Felsefe bilge olsa da Aşk ondan daha bilge, Güç kudretli olsa da Aşk ondan daha kudretlidir.",
+        "words": [
+          ["tek (şey)"],
+          ["(ilgi zamiri: -diği)"],
+          ["ben"],
+          ["istiyorum", "istemek"],
+          ["-den, -dan"],
+          ["sen(den)"],
+          ["(in return: karşılığında)"],
+          ["karşılık", "karşılık"],
+          ["-dir, -dır"],
+          ["(yan cümle bağlacı: -mesi)"],
+          ["sen"],
+          ["(will be: olacaksın)"],
+          ["olmak"],
+          ["bir"],
+          ["gerçek", "gerçek"],
+          ["âşık", "âşık"],
+          ["çünkü (edebî)"],
+          ["Aşk", "aşk"],
+          ["-dir, -dır"],
+          ["daha bilge", "bilge"],
+          ["-den, -dan"],
+          ["Felsefe", "felsefe"],
+          ["-diği hâlde, -se de"],
+          ["o (Felsefe)"],
+          ["-dir, -dır"],
+          ["bilge", "bilge"],
+          ["ve"],
+          ["daha kudretli", "kudretli"],
+          ["-den, -dan"],
+          ["Güç", "güç"],
+          ["-diği hâlde, -se de"],
+          ["o (Güç)"],
+          ["-dir, -dır"],
+          ["kudretli (edebî)", "kudretli"]
+        ],
+        "units": [
+          "tek istediğim (sınırlama)",
+          "(birinden bir şey) istemek",
+          "karşılığında",
+          "olacaksın (gelecek)",
+          "-den daha bilge (karşılaştırma)",
+          "-den daha kudretli (karşılaştırma)"
+        ]
+      },
+      {
+        "text": "Kanatları alev rengidir, bedeni alev gibi renklidir.",
+        "words": [
+          ["alev rengi", "alev rengi"],
+          ["-dir, -dır"],
+          ["onun (Aşk’ın)"],
+          ["kanatlar", "kanat"],
+          ["ve"],
+          ["renkli", "renkli"],
+          ["gibi"],
+          ["alev", "alev"],
+          ["-dir, -dır"],
+          ["onun (Aşk’ın)"],
+          ["beden", "beden"]
+        ],
+        "units": ["kanatları alev rengidir (vurgu için devrik düzen, edebî)"]
+      },
+      {
+        "text": "Dudakları bal gibi tatlı, soluğu günlük gibi kokuludur.”",
+        "words": [
+          ["onun (Aşk’ın)"],
+          ["dudaklar", "dudak"],
+          ["-dir, -dır"],
+          ["tatlı", "tatlı"],
+          ["gibi, kadar"],
+          ["bal", "bal"],
+          ["ve"],
+          ["onun (Aşk’ın)"],
+          ["soluk, nefes", "soluk"],
+          ["-dir, -dır"],
+          ["gibi"],
+          ["günlük (tütsü reçinesi)", "günlük, tütsü reçinesi"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Öğrenci başını çimenden kaldırıp dinledi, ama Bülbül'ün kendisine ne dediğini anlayamadı; çünkü o yalnızca kitaplarda yazılı olan şeyleri bilirdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Öğrenci", "öğrenci"],
+          ["(looked up: başını kaldırdı)", "bakmak"],
+          ["(looked up: başını kaldırdı)"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["çimen, çimenlik", "çimen, ot"],
+          ["ve"],
+          ["dinledi", "dinlemek"],
+          ["ama"],
+          ["o (erkek)"],
+          ["(could not understand: anlayamadı)"],
+          ["(could not understand: anlayamadı)"],
+          ["(could not understand: anlayamadı)", "anlamak"],
+          ["ne, -diği şeyi"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["(was saying: söylüyordu)"],
+          ["söylüyor", "söylemek, demek"],
+          ["-e"],
+          ["ona (erkek)"],
+          ["çünkü (edebî)"],
+          ["o (erkek)"],
+          ["yalnızca, sadece", "yalnızca, sadece"],
+          ["biliyordu", "bilmek"],
+          ["(belirli tanımlık)"],
+          ["şeyler", "şey"],
+          ["-en, olan"],
+          ["(are written down: yazılıdır)"],
+          ["(written down: yazılmış)", "yazmak"],
+          ["(written down: yazılmış)"],
+          ["-de, içinde"],
+          ["kitaplar", "kitap"]
+        ],
+        "units": [
+          "başını kaldırıp bakmak",
+          "anlayamadı (yapamama)",
+          "söylüyordu (o sırada süren eylem)",
+          "yazılıdır (edilgen)",
+          "yazmak, yazıya geçirmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Meşe Ağacı ise anladı ve üzüldü, çünkü dallarına yuva kurmuş olan küçük Bülbül'ü çok severdi.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Meşe Ağacı", "meşe ağacı"],
+          ["anladı", "anlamak"],
+          ["ve"],
+          ["hissetti", "hissetmek"],
+          ["üzgün", "üzgün"],
+          ["çünkü (edebî)"],
+          ["o (erkek)"],
+          ["-di (idi)"],
+          ["çok", "çok"],
+          ["(fond of: -i seven)", "düşkün"],
+          ["(fond of: -i seven)"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["Bülbül", "bülbül"],
+          ["-en, -an"],
+          ["(had built: kurmuştu)"],
+          ["kurmuş, yapmış", "kurmak, inşa etmek"],
+          ["onun (Bülbül)"],
+          ["yuva", "yuva"],
+          ["-de, içinde"],
+          ["onun (erkek)"],
+          ["dallar", "dal"]
+        ],
+        "units": [
+          "-i sevmek, -e düşkün olmak",
+          "kurmuştu (daha önce olmuş bitmiş)",
+          "yuva yapmak, yuva kurmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bana son bir şarkı söyle,” diye fısıldadı; “sen gidince kendimi çok yalnız hissedeceğim.”",
+        "words": [
+          ["söyle", "şarkı söylemek"],
+          ["bana"],
+          ["bir"],
+          ["son", "son"],
+          ["şarkı", "şarkı"],
+          ["o (erkek)"],
+          ["fısıldadı", "fısıldamak"],
+          ["ben"],
+          ["(shall feel: hissedeceğim)"],
+          ["hissetmek", "hissetmek"],
+          ["çok", "çok"],
+          ["yalnız, kimsesiz", "yalnız, kimsesiz"],
+          ["-ince, -diği zaman"],
+          ["sen"],
+          ["(are gone: gitmiş olursun)"],
+          ["gitmiş", "gitmiş"]
+        ],
+        "units": ["hissedeceğim (gelecek zaman, eski ya da resmî)"]
+      }
+    ],
+    [
+      {
+        "text": "Bunun üzerine Bülbül, Meşe Ağacı'na şarkı söyledi; sesi gümüş bir testiden çağıldayarak dökülen su gibiydi.",
+        "words": [
+          ["böylece, bunun üzerine"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["şarkı söyledi", "şarkı söylemek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Meşe Ağacı", "meşe ağacı"],
+          ["ve"],
+          ["onun (Bülbül)"],
+          ["ses", "ses"],
+          ["-di (idi)"],
+          ["gibi"],
+          ["su", "su"],
+          ["çağıldayan, fokurdayan", "çağıldamak, fokurdamak"],
+          ["-den"],
+          ["bir"],
+          ["gümüş", "gümüş"],
+          ["testi, küp", "testi, küp"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bülbül şarkısını bitirince Öğrenci ayağa kalktı, cebinden bir not defteriyle bir kurşun kalem çıkardı.",
+        "words": [
+          ["-ince, -diği zaman"],
+          ["o (Bülbül)"],
+          ["(had finished: bitirmişti)"],
+          ["bitirmiş", "bitirmek"],
+          ["onun (Bülbül)"],
+          ["şarkı", "şarkı"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci", "öğrenci"],
+          ["(got up: ayağa kalktı)", "olmak, bir duruma geçmek"],
+          ["(got up: ayağa kalktı)"],
+          ["ve"],
+          ["(pulled out: çıkardı)", "çekmek"],
+          ["bir"],
+          ["not defteri", "not defteri"],
+          ["ve"],
+          ["bir"],
+          ["kurşun kalem", "kurşun kalem"],
+          ["(pulled out of: -den çıkardı)"],
+          ["(pulled out of: -den çıkardı)"],
+          ["onun (erkek)"],
+          ["cep", "cep"]
+        ],
+        "units": ["bitirmişti (daha önce olmuş bitmiş)", "ayağa kalkmak", "-den çekip çıkarmak"]
+      }
+    ],
+    [
+      {
+        "text": "Koruluğun içinden yürüyüp giderken, “Üslubu var,” dedi kendi kendine, “bu inkâr edilemez; peki ya duygusu var mı?",
+        "words": [
+          ["o (Bülbül)"],
+          ["var, sahip", "sahip olmak"],
+          ["biçim, üslup", "biçim"],
+          ["o (erkek)"],
+          ["(said to himself: içinden dedi)", "demek"],
+          ["(said to himself: içinden dedi)"],
+          ["kendisi (erkek)"],
+          ["-ken"],
+          ["o (erkek)"],
+          ["yürüdü", "yürümek"],
+          ["(walked away: yürüyüp gitti)", "uzağa"],
+          ["içinden"],
+          ["(belirli tanımlık)"],
+          ["koru, ağaçlık", "koru, ağaçlık"],
+          ["bu, o"],
+          ["-emez"],
+          ["(cannot be denied: inkâr edilemez)"],
+          ["inkâr edilmiş", "inkâr etmek"],
+          ["-e, -de"],
+          ["ona (Bülbül)"],
+          ["ama"],
+          ["(has got: var mı)"],
+          ["o (Bülbül)"],
+          ["(has got: var mı)", "sahip olmak"],
+          ["duygu", "duygu"]
+        ],
+        "units": [
+          "içinden demek, kendi kendine söylemek",
+          "yürüyüp gitmek, uzaklaşmak",
+          "inkâr edilemez (edilgen, olanaksızlık)",
+          "var mı (sahip olma)"
+        ]
+      },
+      {
+        "text": "Korkarım ki yok.",
+        "words": [
+          ["ben"],
+          ["(I am afraid not: korkarım yok)"],
+          ["(I am afraid not: korkarım yok)", "korkan"],
+          ["hayır, yok"]
+        ],
+        "units": ["korkarım hayır, ne yazık ki öyle değil"]
+      },
+      {
+        "text": "Aslında o da çoğu sanatçı gibi: baştan aşağı üslup, ama içtenlikten eser yok.",
+        "words": [
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["o (Bülbül)"],
+          ["-dir"],
+          ["gibi"],
+          ["çoğu"],
+          ["sanatçılar", "sanatçı"],
+          ["o (Bülbül)"],
+          ["-dir"],
+          ["baştan aşağı, tümüyle"],
+          ["üslup", "üslup, tarz"],
+          ["-siz, olmadan"],
+          ["hiç"],
+          ["içtenlik, samimiyet", "içtenlik, samimiyet"]
+        ],
+        "units": ["aslında, doğrusu"]
+      },
+      {
+        "text": "Başkaları için kendini feda etmez.",
+        "words": [
+          ["o (Bülbül)"],
+          ["(would not sacrifice: feda etmezdi)"],
+          ["-me, değil"],
+          ["feda etmek", "feda etmek"],
+          ["kendisini (dişi)"],
+          ["için"],
+          ["başkaları"]
+        ],
+        "units": ["feda etmez (varsayılan durum)", "kendini feda etmek"]
+      },
+      {
+        "text": "Aklı fikri yalnızca müzikte; sanatların bencil olduğunu da herkes bilir.",
+        "words": [
+          ["o (Bülbül)"],
+          ["düşünür", "düşünmek"],
+          ["yalnızca, sırf", "yalnızca, sırf"],
+          ["(thinks of: -i düşünür)"],
+          ["müzik", "müzik"],
+          ["ve"],
+          ["herkes"],
+          ["bilir", "bilmek"],
+          ["-diğini, ki"],
+          ["(belirli tanımlık)"],
+          ["sanatlar", "sanat"],
+          ["-dir"],
+          ["bencil", "bencil"]
+        ],
+        "units": ["-i düşünmek"]
+      },
+      {
+        "text": "Yine de sesinde bazı güzel tınılar olduğunu kabul etmek gerek.",
+        "words": [
+          ["yine de", "yine de"],
+          ["(it must be admitted: kabul etmek gerek)"],
+          ["-meli, gerek"],
+          ["(must be admitted: kabul edilmeli)"],
+          ["kabul edilmiş", "kabul etmek, itiraf etmek"],
+          ["-diği, ki"],
+          ["o (Bülbül)"],
+          ["var, sahip", "sahip olmak"],
+          ["bazı"],
+          ["güzel", "güzel"],
+          ["notalar, sesler", "nota, ses"],
+          ["-de, içinde"],
+          ["onun (Bülbül)"],
+          ["ses", "ses"]
+        ],
+        "units": ["kabul edilmeli (edilgen, gereklilik)"]
+      },
+      {
+        "text": "Ne yazık ki bunların hiçbir anlamı yok, pratikte de hiçbir işe yaramıyorlar.”",
+        "words": [
+          ["(what a pity: ne yazık)"],
+          ["(what a pity: ne yazık)"],
+          ["yazık", "yazık, acınacak şey"],
+          ["(it is … that: -mesi)"],
+          ["-dir"],
+          ["-mesi, ki"],
+          ["onlar"],
+          ["(do not mean: anlamına gelmiyor)"],
+          ["-me, değil"],
+          ["anlam taşımak", "anlamına gelmek"],
+          ["hiçbir şey"],
+          ["ya da, ne de"],
+          ["(do good: yararı olmak)", "yapmak"],
+          ["hiçbir"],
+          ["pratik, işe yarar", "pratik, işe yarar"],
+          ["yarar, fayda", "yarar, fayda"]
+        ],
+        "units": ["ne yazık ki", "yararı olmak, işe yaramak"]
+      },
+      {
+        "text": "Odasına girdi, küçük ot yatağına uzandı ve sevdiğini düşünmeye başladı; bir süre sonra da uyuyakaldı.",
+        "words": [
+          ["ve"],
+          ["o (erkek)"],
+          ["gitti, geçti", "gitmek"],
+          ["-in içine"],
+          ["onun (erkek)"],
+          ["oda", "oda"],
+          ["ve"],
+          ["(lay down: uzandı)", "uzanmak, yatmak"],
+          ["(lay down: uzandı)"],
+          ["üzerine"],
+          ["onun (erkek)"],
+          ["küçük", "küçük"],
+          ["ot yatak, basit yatak (eski)", "ot yatak, basit yatak"],
+          ["ve"],
+          ["başladı", "başlamak"],
+          ["(mastar eki: -mek)"],
+          ["düşünmek", "düşünmek"],
+          ["(think of: -i düşünmek)"],
+          ["onun (erkek)"],
+          ["sevgili, sevdiği kız", "sevgili"],
+          ["ve"],
+          ["(after a time: bir süre sonra)"],
+          ["(after a time: bir süre sonra)"],
+          ["süre", "süre, zaman"],
+          ["o (erkek)"],
+          ["(fell asleep: uyuyakaldı)", "düşmek, bir duruma geçmek"],
+          ["uykuda", "uykuda"]
+        ],
+        "units": ["uzanmak, yatmak", "-i düşünmek", "bir süre sonra", "uykuya dalmak, uyuyakalmak"]
+      }
+    ],
+    [
+      {
+        "text": "Ay gökyüzünde parlamaya başlayınca Bülbül, Gül Ağacı'na uçtu ve göğsünü dikene dayadı.",
+        "words": [
+          ["ve"],
+          ["-ince, -diği zaman"],
+          ["(belirli tanımlık)"],
+          ["Ay", "ay"],
+          ["parladı", "parlamak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü, gökler (edebî)", "gökyüzü, gökler"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["uçtu", "uçmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Gül Ağacı", "gül ağacı"],
+          ["ve"],
+          ["(set against: -e dayadı)", "koymak, yerleştirmek"],
+          ["onun (Bülbül)"],
+          ["göğüs", "göğüs"],
+          ["-e dayalı, -e karşı"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"]
+        ]
+      },
+      {
+        "text": "Bütün gece, göğsü dikene dayalı, şarkı söyledi; soğuk, billur Ay da eğilip dinledi.",
+        "words": [
+          ["bütün"],
+          ["gece", "gece"],
+          ["(all night long: bütün gece boyunca)", "boyunca"],
+          ["o (Bülbül)"],
+          ["şarkı söyledi", "şarkı söylemek"],
+          ["ile, olduğu hâlde"],
+          ["onun (Bülbül)"],
+          ["göğüs", "göğüs"],
+          ["-e dayalı, -e karşı"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["soğuk", "soğuk"],
+          ["billur, kristal", "billur, kristal"],
+          ["Ay", "ay"],
+          ["(leaned down: aşağı eğildi)", "eğilmek"],
+          ["(leaned down: aşağı eğildi)"],
+          ["ve"],
+          ["dinledi", "dinlemek"]
+        ],
+        "units": ["bütün gece boyunca, sabaha kadar", "aşağı eğilmek"]
+      },
+      {
+        "text": "Bütün gece şarkı söyledi; diken göğsüne gittikçe daha derin battı, can kanı damla damla çekilip gitti.",
+        "words": [
+          ["bütün"],
+          ["gece", "gece"],
+          ["(all night long: bütün gece boyunca)", "boyunca"],
+          ["o (Bülbül)"],
+          ["şarkı söyledi", "şarkı söylemek"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["gitti, geçti", "gitmek"],
+          ["daha derine", "derine"],
+          ["ve"],
+          ["daha derine", "derine"],
+          ["-in içine"],
+          ["onun (Bülbül)"],
+          ["göğüs", "göğüs"],
+          ["ve"],
+          ["onun (Bülbül)"],
+          ["can kanı (edebî)", "can kanı"],
+          ["(ebbed away: çekilip gitti)", "çekilmek, azalmak"],
+          ["(ebbed away: çekilip gitti)"],
+          ["-den"],
+          ["ondan (Bülbül)"]
+        ],
+        "units": [
+          "bütün gece boyunca, sabaha kadar",
+          "gittikçe daha derine (artan derece)",
+          "yavaş yavaş çekilmek, tükenmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Önce bir oğlanla bir kızın yüreğinde aşkın doğuşunu söyledi.",
+        "words": [
+          ["o (Bülbül)"],
+          ["şarkı söyledi", "şarkı söylemek"],
+          ["önce, ilk olarak", "önce, ilk olarak"],
+          ["(sang of: -i anlatan şarkı söyledi)"],
+          ["(belirli tanımlık)"],
+          ["doğuş", "doğum, doğuş"],
+          ["-in"],
+          ["aşk", "aşk, sevgi"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["yürek, kalp", "yürek, kalp"],
+          ["-in"],
+          ["bir"],
+          ["oğlan, delikanlı", "oğlan"],
+          ["ve"],
+          ["bir"],
+          ["kız", "kız"]
+        ],
+        "units": ["-i şarkıyla anlatmak (edebî)"]
+      },
+      {
+        "text": "Ve Gül Ağacı'nın en tepedeki dalında, şarkı şarkıyı izledikçe yaprak yaprak açılan eşsiz bir gül belirdi.",
+        "words": [
+          ["ve"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["en üstteki", "en üstteki"],
+          ["ince çiçekli dal", "ince çiçekli dal"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Gül Ağacı", "gül ağacı"],
+          ["(there blossomed: çiçek açtı)"],
+          ["çiçek açtı", "çiçek açmak"],
+          ["bir"],
+          ["eşsiz, harikulade", "eşsiz, harikulade"],
+          ["gül", "gül"],
+          ["taç yaprağı", "taç yaprağı"],
+          ["izleyerek", "izlemek, ardından gelmek"],
+          ["taç yaprağı", "taç yaprağı"],
+          ["-dikçe, -ken"],
+          ["şarkı", "şarkı"],
+          ["izledi", "izlemek, ardından gelmek"],
+          ["şarkı", "şarkı"]
+        ]
+      },
+      {
+        "text": "Başlangıçta solgundu, ırmağın üzerinde asılı duran sis gibi; sabahın ayakları kadar solgun, şafağın kanatları kadar gümüşi.",
+        "words": [
+          ["solgun", "solgun"],
+          ["-di (idi)"],
+          ["o (gül)"],
+          ["(at first: başlangıçta)"],
+          ["(at first: başlangıçta)"],
+          ["gibi, kadar"],
+          ["(belirli tanımlık)"],
+          ["sis, pus", "sis, pus"],
+          ["-en, -an"],
+          ["asılı duruyor", "asılı durmak"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["ırmak", "ırmak, nehir"],
+          ["solgun", "solgun"],
+          ["kadar"],
+          ["(belirli tanımlık)"],
+          ["ayaklar", "ayak"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sabah", "sabah"],
+          ["ve"],
+          ["gümüşi, gümüş rengi", "gümüşi, gümüş rengi"],
+          ["kadar"],
+          ["(belirli tanımlık)"],
+          ["kanatlar", "kanat"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["şafak", "şafak"]
+        ],
+        "units": ["başlangıçta, önceleri"]
+      },
+      {
+        "text": "Gümüş bir aynadaki gül yansıması, bir su birikintisindeki gül yansıması nasılsa, Ağaç'ın en tepedeki dalında açan gül de öyleydi.",
+        "words": [
+          ["(as … so: nasılsa … öyle)"],
+          ["(belirli tanımlık)"],
+          ["yansı, akis (eski)", "yansı, gölge"],
+          ["-in"],
+          ["bir"],
+          ["gül", "gül"],
+          ["-de, içinde"],
+          ["bir"],
+          ["ayna", "ayna"],
+          ["-in"],
+          ["gümüş", "gümüş"],
+          ["(as … so: nasılsa … öyle)"],
+          ["(belirli tanımlık)"],
+          ["yansı, akis (eski)", "yansı, gölge"],
+          ["-in"],
+          ["bir"],
+          ["gül", "gül"],
+          ["-de, içinde"],
+          ["bir"],
+          ["su birikintisi, gölcük", "su birikintisi, gölcük"],
+          ["(as … so: nasılsa … öyle)"],
+          ["-di (idi)"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-en, -an"],
+          ["çiçek açtı", "çiçek açmak"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["en üstteki", "en üstteki"],
+          ["ince çiçekli dal", "ince çiçekli dal"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"]
+        ],
+        "units": ["nasılsa … öyle (benzetme, edebî)"]
+      }
+    ],
+    [
+      {
+        "text": "Ama Ağaç, dikene daha sıkı yaslanması için Bülbül'e seslendi.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["(mastar eki: -mek)"],
+          ["bastırmak, yaslanmak", "bastırmak, yaslanmak"],
+          ["daha yakın, daha sıkı", "yakın"],
+          ["-e dayalı, -e karşı"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"]
+        ],
+        "units": ["-e yaslanmak, -e bastırmak"]
+      },
+      {
+        "text": "“Daha sıkı yaslan, küçük Bülbül,” diye seslendi Ağaç, “yoksa gül tamamlanmadan Gün doğacak.”",
+        "words": [
+          ["bastır, yaslan", "bastırmak, yaslanmak"],
+          ["daha yakın, daha sıkı", "yakın"],
+          ["küçük", "küçük"],
+          ["Bülbül", "bülbül"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["yoksa"],
+          ["(belirli tanımlık)"],
+          ["Gün, gündüz", "gün, gündüz"],
+          ["(will come: gelecek)"],
+          ["gelmek", "gelmek"],
+          ["-meden önce"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-dir"],
+          ["bitmiş, tamam", "bitmiş, tamam"]
+        ],
+        "units": ["gelecek (gelecek zaman)"]
+      }
+    ],
+    [
+      {
+        "text": "Bülbül de dikene daha sıkı yaslandı ve şarkısı gittikçe yükseldi, çünkü bir erkekle bir genç kızın ruhunda tutkunun doğuşunu söylüyordu.",
+        "words": [
+          ["böylece, bunun üzerine"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["bastırdı, yaslandı", "bastırmak, yaslanmak"],
+          ["daha yakın, daha sıkı", "yakın"],
+          ["-e dayalı, -e karşı"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["ve"],
+          ["daha gür, daha yüksek", "gür, yüksek"],
+          ["ve"],
+          ["daha gür, daha yüksek", "gür, yüksek"],
+          ["oldu, giderek -leşti", "olmak, -leşmek"],
+          ["onun (Bülbül)"],
+          ["şarkı", "şarkı"],
+          ["çünkü (edebî)"],
+          ["o (Bülbül)"],
+          ["şarkı söyledi", "şarkı söylemek"],
+          ["(sang of: -i anlatan şarkı söyledi)"],
+          ["(belirli tanımlık)"],
+          ["doğuş", "doğum, doğuş"],
+          ["-in"],
+          ["tutku", "tutku"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["ruh", "ruh"],
+          ["-in"],
+          ["bir"],
+          ["erkek, adam", "erkek, adam"],
+          ["ve"],
+          ["bir"],
+          ["genç kız (eski)", "genç kız"]
+        ],
+        "units": [
+          "-e yaslanmak, -e bastırmak",
+          "gittikçe daha gür (artan derece)",
+          "-i şarkıyla anlatmak (edebî)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Gülün yapraklarına hafif bir pembelik yayıldı; gelinin dudaklarını öperken damadın yüzüne yayılan kızıllık gibi.",
+        "words": [
+          ["ve"],
+          ["bir"],
+          ["hafif, narin", "hafif, narin"],
+          ["kızarma, hafif renk", "kızarma, hafif renk"],
+          ["-in"],
+          ["pembe, pembelik", "pembe"],
+          ["geldi", "gelmek"],
+          ["-in içine, -e"],
+          ["(belirli tanımlık)"],
+          ["yapraklar", "yaprak"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["gibi"],
+          ["(belirli tanımlık)"],
+          ["kızarma, kızıllık", "kızarma, kızıllık"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["yüz", "yüz"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["damat", "damat"],
+          ["-ince, -diği zaman"],
+          ["o (erkek)"],
+          ["öper", "öpmek"],
+          ["(belirli tanımlık)"],
+          ["dudaklar", "dudak"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["gelin", "gelin"]
+        ]
+      },
+      {
+        "text": "Ama diken henüz yüreğine ulaşmamıştı, bu yüzden gülün yüreği beyaz kalmıştı; çünkü bir gülün yüreğini ancak bir bülbülün yürek kanı kızıla boyayabilir.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["(had not reached: ulaşmamıştı)"],
+          ["-me, değil"],
+          ["henüz", "henüz"],
+          ["ulaşmış", "ulaşmak"],
+          ["onun (Bülbül)"],
+          ["yürek, kalp", "yürek, kalp"],
+          ["bu yüzden"],
+          ["(belirli tanımlık)"],
+          ["gülün", "gül"],
+          ["yürek, kalp", "yürek, kalp"],
+          ["kaldı", "kalmak"],
+          ["beyaz", "beyaz"],
+          ["çünkü (edebî)"],
+          ["yalnızca, ancak", "yalnızca, ancak"],
+          ["bir"],
+          ["bülbülün", "bülbül"],
+          ["yürek kanı, can kanı (edebî)", "yürek kanı, can kanı"],
+          ["-ebilir"],
+          ["kızıla boyamak (edebî)", "kızıla boyamak"],
+          ["(belirli tanımlık)"],
+          ["yürek, kalp", "yürek, kalp"],
+          ["-in"],
+          ["bir"],
+          ["gül", "gül"]
+        ],
+        "units": ["ulaşmamıştı (o ana kadar olmamış)", "kızıla boyayabilir (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Ve Ağaç, dikene daha sıkı yaslanması için Bülbül'e seslendi.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["(mastar eki: -mek)"],
+          ["bastırmak, yaslanmak", "bastırmak, yaslanmak"],
+          ["daha yakın, daha sıkı", "yakın"],
+          ["-e dayalı, -e karşı"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"]
+        ],
+        "units": ["-e yaslanmak, -e bastırmak"]
+      },
+      {
+        "text": "“Daha sıkı yaslan, küçük Bülbül,” diye seslendi Ağaç, “yoksa gül tamamlanmadan Gün doğacak.”",
+        "words": [
+          ["bastır, yaslan", "bastırmak, yaslanmak"],
+          ["daha yakın, daha sıkı", "yakın"],
+          ["küçük", "küçük"],
+          ["Bülbül", "bülbül"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["yoksa"],
+          ["(belirli tanımlık)"],
+          ["Gün, gündüz", "gün, gündüz"],
+          ["(will come: gelecek)"],
+          ["gelmek", "gelmek"],
+          ["-meden önce"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-dir"],
+          ["bitmiş, tamam", "bitmiş, tamam"]
+        ],
+        "units": ["gelecek (gelecek zaman)"]
+      }
+    ],
+    [
+      {
+        "text": "Bülbül de dikene daha sıkı yaslandı; diken yüreğine değdi ve keskin bir acı bütün bedenini delip geçti.",
+        "words": [
+          ["böylece, bunun üzerine"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["bastırdı, yaslandı", "bastırmak, yaslanmak"],
+          ["daha yakın, daha sıkı", "yakın"],
+          ["-e dayalı, -e karşı"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["dokundu, değdi", "dokunmak, değmek"],
+          ["onun (Bülbül)"],
+          ["yürek, kalp", "yürek, kalp"],
+          ["ve"],
+          ["bir"],
+          ["şiddetli", "şiddetli"],
+          ["sancı, ani acı", "sancı, ani acı"],
+          ["-in"],
+          ["acı", "acı, ağrı"],
+          ["(shot through: içinden geçti)", "hızla geçmek, fırlamak"],
+          ["(shot through: içinden geçti)"],
+          ["onu (Bülbül)"]
+        ],
+        "units": [
+          "-e yaslanmak, -e bastırmak",
+          "ani ve keskin acı, sancı",
+          "içinden hızla geçmek, saplanıp geçmek"
+        ]
+      },
+      {
+        "text": "Acıydı, çok acıydı bu sancı; şarkısı da gittikçe daha coşkun oldu, çünkü Ölüm'ün kusursuz kıldığı Aşk'ı, mezarda ölmeyen Aşk'ı söylüyordu.",
+        "words": [
+          ["acı, çok şiddetli", "acı, çok şiddetli"],
+          ["acı, çok şiddetli", "acı, çok şiddetli"],
+          ["-di (idi)"],
+          ["(belirli tanımlık)"],
+          ["acı", "acı, ağrı"],
+          ["ve"],
+          ["daha coşkun", "coşkun, çılgınca"],
+          ["ve"],
+          ["daha coşkun", "coşkun, çılgınca"],
+          ["oldu, giderek -leşti", "olmak, -leşmek"],
+          ["onun (Bülbül)"],
+          ["şarkı", "şarkı"],
+          ["çünkü (edebî)"],
+          ["o (Bülbül)"],
+          ["şarkı söyledi", "şarkı söylemek"],
+          ["(sang of: -i anlatan şarkı söyledi)"],
+          ["(belirli tanımlık)"],
+          ["aşk", "aşk, sevgi"],
+          ["-en, -an"],
+          ["(is perfected: kusursuz kılınır)"],
+          ["kusursuz kılınmış", "kusursuzlaştırmak"],
+          ["tarafından"],
+          ["Ölüm", "ölüm"],
+          ["(sang of: -i anlatan şarkı söyledi)"],
+          ["(belirli tanımlık)"],
+          ["aşk", "aşk, sevgi"],
+          ["-en, -an"],
+          ["(dies not: ölmez)", "ölmek"],
+          ["(dies not: ölmez, eski)"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["mezar", "mezar"]
+        ],
+        "units": [
+          "gittikçe daha coşkun (artan derece)",
+          "-i şarkıyla anlatmak (edebî)",
+          "kusursuz kılınır (edilgen)",
+          "ölmez (eski olumsuz biçim: does not die)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ve o eşsiz gül, doğu göğünün gülü gibi kızıla döndü.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["eşsiz, harikulade", "eşsiz, harikulade"],
+          ["gül", "gül"],
+          ["oldu, döndü", "olmak"],
+          ["kızıl", "kızıl"],
+          ["gibi"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["doğu", "doğudaki, doğu"],
+          ["gökyüzü", "gökyüzü"]
+        ]
+      },
+      {
+        "text": "Taç yapraklarının halkası kızıldı, yüreği de yakut gibi kızıl.",
+        "words": [
+          ["kızıl", "kızıl"],
+          ["-di (idi)"],
+          ["(belirli tanımlık)"],
+          ["kuşak, halka (edebî)", "kuşak"],
+          ["-in"],
+          ["taç yapraklar", "taç yaprağı"],
+          ["ve"],
+          ["kızıl", "kızıl"],
+          ["kadar, gibi"],
+          ["bir"],
+          ["yakut", "yakut"],
+          ["-di (idi)"],
+          ["(belirli tanımlık)"],
+          ["yürek, kalp", "yürek, kalp"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ama Bülbül'ün sesi gitgide zayıfladı, küçük kanatları çırpınmaya başladı, gözlerine bir perde indi.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Bülbül'ün", "bülbül"],
+          ["ses", "ses"],
+          ["oldu, giderek -leşti", "olmak, -leşmek"],
+          ["daha zayıf, daha cılız", "zayıf, cılız"],
+          ["ve"],
+          ["onun (Bülbül)"],
+          ["küçük", "küçük"],
+          ["kanatlar", "kanat"],
+          ["başladı", "başlamak"],
+          ["(mastar eki: -mek)"],
+          ["çırpınmak, kanat çırpmak", "çırpmak, çırpınmak"],
+          ["ve"],
+          ["bir"],
+          ["ince perde, zar", "ince perde, zar"],
+          ["geldi", "gelmek"],
+          ["üzerine"],
+          ["onun (Bülbül)"],
+          ["gözler", "göz"]
+        ]
+      },
+      {
+        "text": "Şarkısı gittikçe daha cılız çıkıyordu; boğazında bir şeyin kendisini boğduğunu hissetti.",
+        "words": [
+          ["daha zayıf, daha cılız", "zayıf, cılız"],
+          ["ve"],
+          ["daha zayıf, daha cılız", "zayıf, cılız"],
+          ["oldu, giderek -leşti", "olmak, -leşmek"],
+          ["onun (Bülbül)"],
+          ["şarkı", "şarkı"],
+          ["ve"],
+          ["o (Bülbül)"],
+          ["hissetti", "hissetmek"],
+          ["bir şey"],
+          ["boğan, boğuyor", "boğmak"],
+          ["onu (Bülbül)"],
+          ["-de, içinde"],
+          ["onun (Bülbül)"],
+          ["boğaz", "boğaz"]
+        ],
+        "units": ["gittikçe daha cılız (artan derece)"]
+      }
+    ],
+    [
+      {
+        "text": "Sonra son bir kez coşup şakıdı.",
+        "words": [
+          ["sonra", "sonra, ardından"],
+          ["o (Bülbül)"],
+          ["(gave a burst: birden coştu)", "vermek"],
+          ["bir"],
+          ["son", "son"],
+          ["patlama, coşma", "patlama, coşma"],
+          ["-in"],
+          ["müzik", "müzik"]
+        ]
+      },
+      {
+        "text": "Beyaz Ay bunu duydu, şafağı unuttu ve gökyüzünde oyalanıp kaldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["beyaz", "beyaz"],
+          ["Ay", "ay"],
+          ["duydu", "duymak"],
+          ["onu, bunu"],
+          ["ve"],
+          ["o (Ay)"],
+          ["unuttu", "unutmak"],
+          ["(belirli tanımlık)"],
+          ["şafak", "şafak"],
+          ["ve"],
+          ["(lingered on: oyalanıp kaldı)", "oyalanmak"],
+          ["(lingered on: oyalanıp kaldı)"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü", "gökyüzü"]
+        ],
+        "units": ["oyalanıp kalmak, gitmemek"]
+      },
+      {
+        "text": "Kırmızı gül bunu duydu, baştan ayağa kendinden geçerek titredi ve taç yapraklarını serin sabah havasına açtı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["duydu", "duymak"],
+          ["onu, bunu"],
+          ["ve"],
+          ["o (gül)"],
+          ["titredi", "titremek"],
+          ["(all over: her yanı)"],
+          ["(all over: her yanı)"],
+          ["-den, ile"],
+          ["kendinden geçme, büyük coşku", "kendinden geçme, büyük coşku"],
+          ["ve"],
+          ["açtı", "açmak"],
+          ["onun (gül)"],
+          ["taç yapraklar", "taç yaprağı"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["soğuk", "soğuk"],
+          ["sabah", "sabah"],
+          ["hava", "hava"]
+        ],
+        "units": ["her yanı, baştan ayağa"]
+      },
+      {
+        "text": "Yankı onu tepelerdeki mor mağarasına taşıdı, uyuyan çobanları düşlerinden uyandırdı.",
+        "words": [
+          ["Yankı (yankının perisi)"],
+          ["taşıdı (edebî)", "taşımak"],
+          ["onu"],
+          ["-e"],
+          ["onun (Yankı)"],
+          ["mor", "mor"],
+          ["büyük mağara", "büyük mağara"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["tepeler", "tepe"],
+          ["ve"],
+          ["uyandırdı", "uyandırmak"],
+          ["(belirli tanımlık)"],
+          ["uyuyan", "uyuyan"],
+          ["çobanlar", "çoban"],
+          ["-den"],
+          ["onların"],
+          ["düşler, rüyalar", "düş, rüya"]
+        ]
+      },
+      {
+        "text": "Şarkı ırmağın sazları arasından süzüldü, sazlar da haberini denize ulaştırdı.",
+        "words": [
+          ["o (şarkı)"],
+          ["süzüldü", "süzülmek"],
+          ["arasından"],
+          ["(belirli tanımlık)"],
+          ["sazlar, kamışlar", "saz, kamış"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ırmak", "ırmak, nehir"],
+          ["ve"],
+          ["onlar (sazlar)"],
+          ["taşıdı", "taşımak"],
+          ["onun (şarkı)"],
+          ["haber, ileti", "haber, ileti"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["deniz", "deniz"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bak, bak!” diye seslendi Ağaç, “gül artık tamam”; ama Bülbül hiç karşılık vermedi, çünkü yüreğinde dikenle uzun otların arasında ölü yatıyordu.",
+        "words": [
+          ["bak", "bakmak"],
+          ["bak", "bakmak"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Ağaç", "ağaç"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-dir"],
+          ["bitmiş, tamam", "bitmiş, tamam"],
+          ["artık, şimdi", "artık, şimdi"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["Bülbül", "bülbül"],
+          ["(made no answer: karşılık vermedi)", "yapmak"],
+          ["hiç, hiçbir"],
+          ["yanıt, karşılık", "yanıt, karşılık"],
+          ["çünkü (edebî)"],
+          ["o (Bülbül)"],
+          ["(was lying: yatıyordu)"],
+          ["yatıyor", "yatmak"],
+          ["ölü", "ölü"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["uzun", "uzun"],
+          ["ot", "ot, çimen"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["diken", "diken"],
+          ["-de, içinde"],
+          ["onun (Bülbül)"],
+          ["yürek, kalp", "yürek, kalp"]
+        ],
+        "units": ["karşılık vermemek", "yatıyordu (o sırada süren durum)"]
+      }
+    ],
+    [
+      {
+        "text": "Öğleyin Öğrenci penceresini açıp dışarı baktı.",
+        "words": [
+          ["ve"],
+          ["(saat bildirir: -de)"],
+          ["öğle", "öğle vakti"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci", "öğrenci"],
+          ["açtı", "açmak"],
+          ["onun (erkek)"],
+          ["pencere", "pencere"],
+          ["ve"],
+          ["(looked out: dışarı baktı)", "bakmak"],
+          ["(looked out: dışarı baktı)"]
+        ],
+        "units": ["öğleyin", "dışarı bakmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Aa, ne büyük şans!” diye haykırdı; “işte bir kırmızı gül!",
+        "words": [
+          ["aa, hayret (şaşkınlık ünlemi, eski)"],
+          ["ne (ünlem)"],
+          ["bir"],
+          ["harika", "harika"],
+          ["(a piece of luck: bir şans)", "parça"],
+          ["(a piece of luck: bir şans)"],
+          ["şans, talih", "şans, talih"],
+          ["o (erkek)"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["işte, burada", "işte, burada"],
+          ["-dir"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"]
+        ],
+        "units": ["bir şans, talih eseri"]
+      },
+      {
+        "text": "Ömrümde bunun gibi bir gül görmedim.",
+        "words": [
+          ["ben"],
+          ["(have never seen: hiç görmedim)"],
+          ["hiç, asla", "hiç, asla"],
+          ["görmüş", "görmek"],
+          ["hiçbir"],
+          ["gül", "gül"],
+          ["gibi"],
+          ["o, bu"],
+          ["-de, içinde"],
+          ["bütün"],
+          ["benim"],
+          ["yaşam, ömür", "yaşam, ömür"]
+        ],
+        "units": ["hiç görmedim (şimdiye kadar)", "bütün ömrümde"]
+      },
+      {
+        "text": "O kadar güzel ki, eminim uzun bir Latince adı vardır”; eğilip gülü kopardı.",
+        "words": [
+          ["o (gül)"],
+          ["-dir"],
+          ["o kadar", "o kadar"],
+          ["güzel", "güzel"],
+          ["(so … that: o kadar … ki)"],
+          ["ben"],
+          ["-im"],
+          ["emin", "emin"],
+          ["o (gül)"],
+          ["var, sahip", "sahip olmak"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["Latince", "Latince"],
+          ["ad, isim", "ad, isim"],
+          ["ve"],
+          ["o (erkek)"],
+          ["(leaned down: eğildi)", "eğilmek"],
+          ["(leaned down: eğildi)"],
+          ["ve"],
+          ["kopardı", "koparmak"],
+          ["onu"]
+        ],
+        "units": ["o kadar … ki (sonuç)", "aşağı eğilmek"]
+      }
+    ],
+    [
+      {
+        "text": "Sonra şapkasını giydi ve elinde gülle Profesör'ün evine koştu.",
+        "words": [
+          ["sonra", "sonra, ardından"],
+          ["o (erkek)"],
+          ["(put on: giydi)", "koymak"],
+          ["(put on: giydi)"],
+          ["onun (erkek)"],
+          ["şapka", "şapka"],
+          ["ve"],
+          ["koştu", "koşmak"],
+          ["(up to: -e kadar)"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Profesör'ün", "profesör"],
+          ["ev", "ev"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-de, içinde"],
+          ["onun (erkek)"],
+          ["el", "el"]
+        ],
+        "units": ["giymek, takmak"]
+      }
+    ],
+    [
+      {
+        "text": "Profesör'ün kızı kapının eşiğinde oturmuş, bir makaraya mavi ipek sarıyordu; küçük köpeği de ayaklarının dibinde yatıyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kız, kız evlat", "kız evlat"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Profesör", "profesör"],
+          ["(was sitting: oturuyordu)"],
+          ["oturuyor", "oturmak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["kapı eşiği, kapı ağzı", "kapı eşiği, kapı ağzı"],
+          ["sararak", "sarmak"],
+          ["mavi", "mavi"],
+          ["ipek, ipek iplik", "ipek"],
+          ["üzerine"],
+          ["bir"],
+          ["makara", "makara"],
+          ["ve"],
+          ["onun (kız)"],
+          ["küçük", "küçük"],
+          ["köpek", "köpek"],
+          ["(was lying: yatıyordu)"],
+          ["yatıyor", "yatmak"],
+          ["(at her feet: ayaklarının dibinde)"],
+          ["onun (kız)"],
+          ["ayaklar", "ayak"]
+        ],
+        "units": [
+          "oturuyordu (o sırada süren durum)",
+          "yatıyordu (o sırada süren durum)",
+          "ayaklarının dibinde"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Sana kırmızı bir gül getirirsem benimle dans edeceğini söylemiştin,” diye haykırdı Öğrenci.",
+        "words": [
+          ["sen"],
+          ["söyledin", "söylemek, demek"],
+          ["-diğini, ki"],
+          ["sen"],
+          ["(would dance: dans edecektin)"],
+          ["dans etmek", "dans etmek"],
+          ["ile"],
+          ["ben, beni"],
+          ["-se, eğer"],
+          ["ben"],
+          ["getirsem", "getirmek"],
+          ["sana"],
+          ["bir"],
+          ["kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["seslendi, haykırdı", "seslenmek, haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci", "öğrenci"]
+        ],
+        "units": ["dans edecektin (geçmişten bakınca gelecek)"]
+      },
+      {
+        "text": "“İşte dünyanın en kırmızı gülü.",
+        "words": [
+          ["işte, burada", "işte, burada"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["en kırmızı", "kırmızı"],
+          ["gül", "gül"],
+          ["-de, içinde"],
+          ["bütün"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"]
+        ],
+        "units": ["bütün dünyada"]
+      },
+      {
+        "text": "Bu gece onu kalbinin üstüne takarsın; birlikte dans ederken seni ne kadar sevdiğimi sana o anlatır.”",
+        "words": [
+          ["sen"],
+          ["(will wear: takacaksın)"],
+          ["takmak", "takmak, giymek"],
+          ["onu"],
+          ["bu gece", "bu gece"],
+          ["yanında, hemen üstünde (eski: next to)"],
+          ["senin"],
+          ["yürek, kalp", "yürek, kalp"],
+          ["ve"],
+          ["-ken"],
+          ["biz"],
+          ["dans ediyoruz", "dans etmek"],
+          ["birlikte", "birlikte"],
+          ["o (gül)"],
+          ["(will tell: anlatacak)"],
+          ["anlatmak", "anlatmak, söylemek"],
+          ["sana"],
+          ["nasıl, ne kadar"],
+          ["ben"],
+          ["seviyorum", "sevmek"],
+          ["seni"]
+        ],
+        "units": ["takacaksın (gelecek zaman)", "anlatacak (gelecek zaman)"]
+      }
+    ],
+    [
+      {
+        "text": "Ama kız kaşlarını çattı.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["kız", "kız"],
+          ["kaşlarını çattı", "kaşlarını çatmak"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Korkarım elbiseme uymaz,” diye yanıtladı; “hem Mabeyinci'nin yeğeni bana gerçek mücevherler gönderdi; mücevherin çiçekten çok daha pahalı olduğunu da herkes bilir.”",
+        "words": [
+          ["ben"],
+          ["(I am afraid: korkarım)"],
+          ["(I am afraid: korkarım)", "korkan"],
+          ["o (gül)"],
+          ["(will not go: uymayacak)"],
+          ["-me, değil"],
+          ["(go with: -e uymak)", "uymak"],
+          ["(go with: -e uymak)"],
+          ["benim"],
+          ["elbise", "elbise"],
+          ["o (kız)"],
+          ["yanıtladı", "yanıtlamak"],
+          ["ve"],
+          ["hem, üstelik", "üstelik, ayrıca"],
+          ["(belirli tanımlık)"],
+          ["Mabeyinci'nin", "mabeyinci"],
+          ["yeğen", "erkek yeğen"],
+          ["(has sent: gönderdi)"],
+          ["göndermiş", "göndermek"],
+          ["bana"],
+          ["birkaç, biraz"],
+          ["gerçek", "gerçek"],
+          ["mücevherler", "mücevher"],
+          ["ve"],
+          ["herkes"],
+          ["bilir", "bilmek"],
+          ["-diğini, ki"],
+          ["mücevherler", "mücevher"],
+          ["(para) tutar", "tutmak, mal olmak"],
+          ["çok, kat kat", "çok, kat kat"],
+          ["daha çok"],
+          ["-den"],
+          ["çiçekler", "çiçek"]
+        ],
+        "units": [
+          "korkarım, ne yazık ki",
+          "uymayacak (gelecek zaman)",
+          "-e uymak, ile yakışmak",
+          "gönderdi (sonucu şimdi geçerli)",
+          "-den çok daha fazla (karşılaştırma)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Doğrusu çok nankörsün,” dedi Öğrenci öfkeyle ve gülü sokağa fırlattı; gül yol kenarındaki oluğa düştü, üzerinden de bir araba tekerleği geçti.",
+        "words": [
+          ["eh, doğrusu (ünlem)"],
+          ["(upon my word: doğrusu)"],
+          ["benim"],
+          ["(upon my word: doğrusu)", "söz"],
+          ["sen"],
+          ["-dir"],
+          ["çok", "çok"],
+          ["nankör", "nankör"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci", "öğrenci"],
+          ["öfkeyle", "öfkeyle"],
+          ["ve"],
+          ["o (erkek)"],
+          ["attı, fırlattı", "atmak, fırlatmak"],
+          ["(belirli tanımlık)"],
+          ["gül", "gül"],
+          ["-in içine, -e"],
+          ["(belirli tanımlık)"],
+          ["sokak", "sokak"],
+          ["orada, -diği yerde"],
+          ["o (gül)"],
+          ["düştü", "düşmek"],
+          ["-in içine, -e"],
+          ["(belirli tanımlık)"],
+          ["yol kenarındaki oluk", "yol kenarındaki oluk"],
+          ["ve"],
+          ["bir"],
+          ["araba tekerleği", "araba tekerleği"],
+          ["gitti, geçti", "gitmek"],
+          ["üzerinden"],
+          ["onun (gül)"]
+        ],
+        "units": ["doğrusu, vallahi (eski)"]
+      }
+    ],
+    [
+      {
+        "text": "“Nankör mü!” dedi kız.",
+        "words": [["nankör", "nankör"], ["dedi", "demek"], ["(belirli tanımlık)"], ["kız", "kız"]]
+      },
+      {
+        "text": "“Bak sana ne diyeyim, çok kabasın; hem sen kim oluyorsun ki?",
+        "words": [
+          ["ben"],
+          ["söylüyorum", "söylemek"],
+          ["sana"],
+          ["(I tell you what: bak ne diyeceğim)"],
+          ["sen"],
+          ["-dir"],
+          ["çok", "çok"],
+          ["kaba, saygısız", "kaba, saygısız"],
+          ["ve"],
+          ["(after all: sonuçta)"],
+          ["(after all: sonuçta)"],
+          ["kim"],
+          ["-dir"],
+          ["sen"]
+        ],
+        "units": ["bak ne diyeceğim, sana bir şey söyleyeyim", "sonuçta, ne de olsa"]
+      },
+      {
+        "text": "Altı üstü bir Öğrenci.",
+        "words": [["yalnızca, altı üstü", "yalnızca, sadece"], ["bir"], ["Öğrenci", "öğrenci"]]
+      },
+      {
+        "text": "Senin ayakkabılarında Mabeyinci'nin yeğenininki gibi gümüş toka bile olduğunu sanmam”; sonra sandalyesinden kalkıp eve girdi.",
+        "words": [
+          ["yahu, hatta (ünlem, eski)"],
+          ["ben"],
+          ["(don't believe: sanmıyorum)"],
+          ["sanmak, inanmak", "sanmak, inanmak"],
+          ["sen"],
+          ["(have got: var)"],
+          ["bile", "bile"],
+          ["(have got: var)", "sahip olmak"],
+          ["gümüş", "gümüş"],
+          ["tokalar", "toka"],
+          ["-de, -e ait"],
+          ["senin"],
+          ["ayakkabılar", "ayakkabı"],
+          ["gibi"],
+          ["(belirli tanımlık)"],
+          ["Mabeyinci'nin", "mabeyinci"],
+          ["yeğen", "erkek yeğen"],
+          ["(has got: var)"],
+          ["ve"],
+          ["o (kız)"],
+          ["(got up: kalktı)", "olmak, bir duruma geçmek"],
+          ["(got up: kalktı)"],
+          ["-den"],
+          ["onun (kız)"],
+          ["sandalye", "sandalye"],
+          ["ve"],
+          ["gitti, geçti", "gitmek"],
+          ["-in içine"],
+          ["(belirli tanımlık)"],
+          ["ev", "ev"]
+        ],
+        "units": ["var (sahip olma)", "ayağa kalkmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Aşk ne aptalca bir şey,” dedi Öğrenci yürüyüp giderken.",
+        "words": [
+          ["ne (ünlem)"],
+          ["bir"],
+          ["aptalca, saçma", "aptalca, saçma"],
+          ["şey", "şey"],
+          ["aşk", "aşk, sevgi"],
+          ["-dir"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Öğrenci", "öğrenci"],
+          ["-ken"],
+          ["o (erkek)"],
+          ["yürüdü", "yürümek"],
+          ["(walked away: yürüyüp gitti)", "uzağa"]
+        ],
+        "units": ["yürüyüp gitmek, uzaklaşmak"]
+      },
+      {
+        "text": "“Mantığın yarısı kadar bile yararlı değil, çünkü hiçbir şeyi kanıtlamaz; insana hep olmayacak şeylerden söz eder, doğru olmayan şeylere inandırır.",
+        "words": [
+          ["o (aşk)"],
+          ["-dir"],
+          ["-me, değil"],
+          ["yarısı kadar", "yarı yarıya"],
+          ["(as … as: kadar)"],
+          ["yararlı", "yararlı"],
+          ["(as … as: kadar)"],
+          ["Mantık", "mantık"],
+          ["çünkü (edebî)"],
+          ["o (aşk)"],
+          ["(does not prove: kanıtlamaz)"],
+          ["-me, değil"],
+          ["kanıtlamak", "kanıtlamak"],
+          ["hiçbir şey"],
+          ["ve"],
+          ["o (aşk)"],
+          ["(is telling: anlatıp durur)"],
+          ["hep, durmadan", "hep, her zaman"],
+          ["anlatıyor", "anlatmak, söylemek"],
+          ["insana (genel olarak kişi)"],
+          ["(telling of: -den söz eden)"],
+          ["şeyler", "şey"],
+          ["-en, -an"],
+          ["(are not going to happen: olmayacak)"],
+          ["-me, değil"],
+          ["(going to: -ecek)"],
+          ["(going to: -ecek)"],
+          ["olmak", "olmak, gerçekleşmek"],
+          ["ve"],
+          ["(making one believe: insanı inandıran)", "-tirmek, yol açmak"],
+          ["insanı (genel olarak kişi)"],
+          ["inanmak", "inanmak"],
+          ["şeyler", "şey"],
+          ["-en, -an"],
+          ["-dir"],
+          ["-me, değil"],
+          ["doğru, gerçek", "doğru, gerçek"]
+        ],
+        "units": [
+          "-in yarısı kadar bile yararlı değil (karşılaştırma)",
+          "durmadan anlatır (yakınma bildiren alışkanlık)",
+          "-den söz etmek (edebî)",
+          "olmayacak (gelecek zaman)",
+          "inandırmak (ettirgen)"
+        ]
+      },
+      {
+        "text": "Aslında hiç mi hiç pratik değil; bu çağda da pratik olmak her şey demek olduğuna göre, ben Felsefe'ye dönüp Metafizik çalışacağım.”",
+        "words": [
+          ["(in fact: aslında)"],
+          ["(in fact: aslında)", "gerçek"],
+          ["o (aşk)"],
+          ["-dir"],
+          ["tamamen, epey", "tamamen, epey"],
+          ["pratik olmayan (eski)", "pratik olmayan"],
+          ["ve"],
+          ["-diği için"],
+          ["-de, içinde"],
+          ["bu"],
+          ["çağ", "çağ"],
+          ["(mastar eki: -mek)"],
+          ["olmak"],
+          ["pratik", "pratik"],
+          ["-dir"],
+          ["her şey"],
+          ["ben"],
+          ["(shall go: gideceğim)"],
+          ["(go back: dönmek)", "gitmek"],
+          ["(go back: dönmek)"],
+          ["-e"],
+          ["Felsefe", "felsefe"],
+          ["ve"],
+          ["incelemek, çalışmak", "incelemek, çalışmak"],
+          ["Metafizik", "metafizik"]
+        ],
+        "units": [
+          "aslında, doğrusu",
+          "gideceğim (gelecek zaman, eski ya da resmî)",
+          "-e geri dönmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Böylece odasına döndü, kocaman, tozlu bir kitap çıkardı ve okumaya başladı.",
+        "words": [
+          ["böylece, bunun üzerine"],
+          ["o (erkek)"],
+          ["döndü", "dönmek"],
+          ["-e"],
+          ["onun (erkek)"],
+          ["oda", "oda"],
+          ["ve"],
+          ["(pulled out: çekip çıkardı)", "çekmek"],
+          ["(pulled out: çekip çıkardı)"],
+          ["bir"],
+          ["kocaman", "kocaman, büyük"],
+          ["tozlu", "tozlu"],
+          ["kitap", "kitap"],
+          ["ve"],
+          ["başladı", "başlamak"],
+          ["(mastar eki: -mek)"],
+          ["okumak", "okumak"]
+        ],
+        "units": ["çekip çıkarmak"]
+      }
+    ]
+  ]
+}

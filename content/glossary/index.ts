@@ -38,6 +38,11 @@ import trWhyWeSleep from './tr/why-we-sleep.json';
 import trTheDanceOfTheBees from './tr/the-dance-of-the-bees.json';
 import trTheLinesOnEveryPacket from './tr/the-lines-on-every-packet.json';
 
+import trTheHappyPrince from './tr/the-happy-prince.json';
+import trTheNightingaleAndTheRose from './tr/the-nightingale-and-the-rose.json';
+import trTheSelfishGiant from './tr/the-selfish-giant.json';
+import trTheDevotedFriend from './tr/the-devoted-friend.json';
+import trTheRemarkableRocket from './tr/the-remarkable-rocket.json';
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
     trATownOnTheMove,
@@ -76,5 +81,10 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trWhyWeSleep,
     trTheDanceOfTheBees,
     trTheLinesOnEveryPacket,
+    trTheHappyPrince,
+    trTheNightingaleAndTheRose,
+    trTheSelfishGiant,
+    trTheDevotedFriend,
+    trTheRemarkableRocket,
   ],
 };

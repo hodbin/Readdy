@@ -41,6 +41,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { ZoomView } from '@/components/ZoomView';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
+import { nextChapter } from '@/content/books';
 import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
 import { knownUnits, storeExamples } from '@/content/lexicon';
@@ -880,6 +881,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** Only the text on the screen: the header, the status bar and the page bar are put away. */
   const [fullScreen, setFullScreen] = useState(false);
   const router = useRouter();
+  // The chapter after this one, for a chapter of a book.
+  const following = useMemo(() => (text ? nextChapter(text, SHOW_DRAFTS) : null), [text]);
 
   // The type of each block: a caption and small print (notes, references) are
   // set smaller and tighter, as in print. Widths scale with the font size, so
@@ -2026,6 +2029,16 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           {t(isRead ? 'reader.read' : 'reader.markRead')}
         </Text>
       </Pressable>
+      {following && (
+        <Pressable
+          style={[styles.readButton, styles.nextButton]}
+          onPress={() => notPulled() && router.replace(`/reader/${following.id}`)}
+        >
+          <Text style={styles.readButtonText} numberOfLines={1}>
+            {t('reader.nextChapter', { title: following.title })}
+          </Text>
+        </Pressable>
+      )}
     </>
   );
   // A page of the pager. Under its page number, so that after a turn the
@@ -2833,6 +2846,7 @@ const makeStyles = (colors: Palette) =>
       borderColor: colors.border,
     },
     quizButton: { marginBottom: spacing.sm },
+    nextButton: { marginTop: spacing.sm },
     readButtonDone: { borderColor: colors.text },
     readButtonText: { fontSize: 15, color: colors.text },
     readButtonTextDone: { color: colors.text, fontWeight: '600' },

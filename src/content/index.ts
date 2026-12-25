@@ -35,7 +35,10 @@ export function visibleTextsByLevel(
 ): { level: Level; texts: ReadingText[] }[] {
   return LEVELS.map((level) => ({
     level,
-    texts: texts.filter((text) => text.level === level && isVisible(text, showDrafts)),
+    // A chapter of a book is listed with its book.
+    texts: texts.filter(
+      (text) => text.level === level && text.book === undefined && isVisible(text, showDrafts),
+    ),
   })).filter((group) => group.texts.length > 0);
 }
 

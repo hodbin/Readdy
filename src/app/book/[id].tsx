@@ -1,0 +1,144 @@
+import { Link, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Stack } from 'expo-router/stack';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { BookCover } from '@/components/BookCover';
+import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { SHOW_DRAFTS } from '@/content';
+import { chaptersOf, findBook } from '@/content/books';
+import { percentRead, readingMinutes, readStateOf } from '@/content/shelf';
+import { wordCount } from '@/content/types';
+import { useDb } from '@/db/DbProvider';
+import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
+import { listReadTextIds } from '@/db/textProgress';
+
+/** One book: its cover and its chapters, each opened in the reader. */
+export default function BookScreen() {
+  const { styles, colors } = useThemed(makeStyles);
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const db = useDb();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const book = findBook(id);
+  const [readIds, setReadIds] = useState<Set<string>>(new Set());
+  const [places, setPlaces] = useState<Record<string, ReadingPlace>>({});
+
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      Promise.all([listReadTextIds(db), listReadingPlaces(db)])
+        .then(([read, kept]) => {
+          if (cancelled) return;
+          setReadIds(read);
+          setPlaces(kept);
+        })
+        .catch(() => {
+          // The chapters are listed without their state.
+        });
+      return () => {
+        cancelled = true;
+      };
+    }, [db]),
+  );
+
+  if (!book) {
+    return (
+      <View style={styles.screen}>
+        <Text style={styles.note}>{t('book.missing')}</Text>
+      </View>
+    );
+  }
+  const chapters = chaptersOf(book, SHOW_DRAFTS);
+  const words = chapters.reduce((sum, chapter) => sum + wordCount(chapter), 0);
+
+  return (
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={[
+        styles.content,
+        {
+          paddingLeft: spacing.lg + insets.left,
+          paddingRight: spacing.lg + insets.right,
+          paddingBottom: spacing.xl + insets.bottom,
+        },
+      ]}
+    >
+      <Stack.Screen options={{ title: '' }} />
+      <View style={styles.head}>
+        <BookCover title={book.title} author={book.author} width={120} />
+        <View style={styles.about}>
+          <Text style={styles.title}>{book.title}</Text>
+          <Text style={styles.author}>{book.author}</Text>
+          <Text style={styles.meta}>
+            {book.year} · {book.level} · {t('texts.minutes', { n: readingMinutes(words) })}
+          </Text>
+          <Text style={styles.note}>{t('book.original')}</Text>
+        </View>
+      </View>
+      <Text style={styles.section}>{t('book.chapters')}</Text>
+      {chapters.map((chapter, index) => {
+        const state = readStateOf(readIds.has(chapter.id), places[chapter.id]?.fraction);
+        return (
+          <Link
+            key={chapter.id}
+            href={{ pathname: '/reader/[id]', params: { id: chapter.id } }}
+            asChild
+          >
+            <Pressable style={styles.row} android_ripple={{ color: colors.border }}>
+              <Text style={styles.number}>{index + 1}</Text>
+              <View style={styles.rowText}>
+                <Text style={[styles.chapter, state === 'read' && styles.done]}>
+                  {chapter.title}
+                </Text>
+                <Text style={styles.meta}>
+                  {t('texts.minutes', { n: readingMinutes(wordCount(chapter)) })}
+                  {state === 'read' && ` · ${t('texts.state.read')}`}
+                  {state === 'started' &&
+                    ` · ${t('texts.percent', { n: percentRead(places[chapter.id].fraction) })}`}
+                </Text>
+              </View>
+            </Pressable>
+          </Link>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { paddingTop: spacing.lg },
+    head: { flexDirection: 'row', gap: spacing.md },
+    about: { flex: 1, gap: spacing.xs },
+    title: { fontFamily: readingFont, fontSize: 22, lineHeight: 28, color: colors.text },
+    author: { fontSize: 16, color: colors.text },
+    meta: { fontSize: 13, color: colors.muted },
+    note: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: spacing.sm },
+    section: {
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 1.2,
+      color: colors.muted,
+      textTransform: 'uppercase',
+      marginTop: spacing.xl,
+      paddingBottom: spacing.sm,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: 14,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    number: { width: 20, fontSize: 15, color: colors.muted, textAlign: 'right' },
+    rowText: { flex: 1, gap: 2 },
+    chapter: { fontFamily: readingFont, fontSize: 18, color: colors.text },
+    done: { color: colors.muted },
+  });

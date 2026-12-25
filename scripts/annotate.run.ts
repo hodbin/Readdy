@@ -6,7 +6,8 @@
  * Keys in the draft are "title" and "<paragraph>.<sentence>" (from 0). The
  * analysis goes into content/texts/<id>.json, the meanings into
  * content/glossary/<LANGUAGE>/<id>.json (LANGUAGE defaults to tr). Nothing is
- * written while there is a problem. Run through Jest only because Jest
+ * written while there is a problem. With CHECK=1 a draft of only some of the
+ * sentences is checked and nothing is written. Run through Jest only because Jest
  * already knows how to load the project's TypeScript.
  */
 import fs from 'fs';
@@ -26,6 +27,7 @@ it('applies the draft', () => {
   const TEXT = process.env.TEXT;
   const DRAFT = process.env.DRAFT;
   const language = process.env.LANGUAGE_CODE ?? 'tr';
+  const CHECK = process.env.CHECK === '1';
   if (!TEXT || !DRAFT) throw new Error('Set TEXT (text id) and DRAFT (path of the draft file).');
   const file = path.join(__dirname, '../content/texts', `${TEXT}.json`);
   const text = JSON.parse(fs.readFileSync(file, 'utf8')) as ReadingText;
@@ -38,7 +40,7 @@ it('applies the draft', () => {
   const take = (key: string, sentence: string) => {
     const drafted = draft.sentences.get(key);
     if (!drafted) {
-      problems.push(`${key}: missing ("${sentence}")`);
+      if (!CHECK) problems.push(`${key}: missing ("${sentence}")`);
       const empty: { analysis: SentenceAnalysis; meanings: SentenceMeanings } = {
         analysis: { words: [] },
         meanings: { text: '', words: [] },
@@ -67,6 +69,11 @@ it('applies the draft', () => {
     title: title.meanings,
     paragraphs: paragraphs.map((paragraph) => paragraph.map((sentence) => sentence.meanings)),
   };
+  if (CHECK) {
+    if (problems.length > 0) throw new Error(`Problems:\n${problems.join('\n')}`);
+    process.stdout.write('The drafted sentences are fine. Nothing written.\n');
+    return;
+  }
   if (problems.length === 0) {
     problems.push(...validateText(result), ...validateGlossaryFile(text.id, analysis, glossary));
   }
