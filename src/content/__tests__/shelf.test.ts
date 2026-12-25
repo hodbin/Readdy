@@ -82,3 +82,11 @@ describe('the list of texts', () => {
     expect(parseShelfFilter(null)).toEqual(NO_FILTER);
   });
 });
+
+describe('suggestedFirst', () => {
+  it('puts the suggestions the filter kept first and leaves the rest in order', () => {
+    const { suggestedFirst } = jest.requireActual<typeof import('../shelf')>('../shelf');
+    expect(suggestedFirst(['a', 'b', 'c', 'd'], ['c', 'x', 'b'])).toEqual(['c', 'b', 'a', 'd']);
+    expect(suggestedFirst(['a', 'b'], [])).toEqual(['a', 'b']);
+  });
+});

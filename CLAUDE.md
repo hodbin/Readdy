@@ -601,29 +601,34 @@ docs/checklists/ step-by-step lists for first-time tasks
   jumps there through `jumpTo` (so "back to where I was" works),
   "Kaldır" removes it. Not in the backup file. Tried in the browser in
   scroll mode; not in page mode and not on the phone.
-- The texts tab (reworked 2026-12-22 at the owner's request; rules in
-  `src/content/shelf.ts`, tested): at the top "Devam et", the three
-  texts opened last and not marked read, the user's own among them (the
+- The texts tab (reworked 2026-12-22 and again 2026-12-25 at the owner's
+  request, who found it cluttered; rules in `src/content/shelf.ts`,
+  tested) has three parts chosen by chips: "Metinler", "Kitaplar" (the
+  covers, with level and number of chapters) and "Benimkiler" (the user's
+  own texts and the scanned pages under two headings, each with its add
+  button). "Metinler" shows one thin "Devam et" strip, the text opened
+  last and not marked read, the user's own or a chapter among them (the
   reader notes every opening in `reading_positions`, `noteTextOpened`),
-  each with a thin line for the share read, the only place with that
-  line; below it a level filter (all, B1 to C2) and a state filter (unread,
-  started, read; a second tap clears it), kept with `expo-sqlite/kv-store`
-  (`src/db/shelfStore.ts`) and read at once. The list is one list
-  without level headings (the owner found them cluttered with the filter
-  there); within a level the read texts come last, in muted type. A row
-  shows level, genre, minutes (130 words a
-  minute), saved words, and the share read once the text is begun. Whether the
-  kept filter survives a restart was not seen in the browser (its store
-  does not persist there): check on the phone. Not built, proposed only:
-  sorting, topic tags, search (too early for 29 texts).
+  with a line for the share read; then one row with the level filter
+  (all, B1 to C2) and a funnel that opens the state filter (unread,
+  started, read; a second tap clears it; the row stays open while a state
+  is chosen), kept with `expo-sqlite/kv-store` (`src/db/shelfStore.ts`)
+  and read at once. The list is one list without level headings; within a
+  level the read texts come last, in muted type. A row shows level,
+  genre, minutes (130 words a minute), saved words, and the share read
+  once the text is begun. Whether the kept filter survives a restart was
+  not seen in the browser (its store does not persist there): check on
+  the phone. Not built, proposed only: sorting, topic tags, search.
 - The first opening asks three questions (asked by the owner 2026-12-22,
   who dropped user accounts for now): level, what the user likes to read
   about (the topics and stories) and why they read (`src/app/welcome.tsx`,
   rules in `src/content/profile.ts`, kept with `expo-sqlite/kv-store` by
   `src/db/profileStore.ts`). Each may be left open; the answers stay on the
   phone and can be changed from the settings. The level becomes the level
-  filter of the texts tab, and "Sana göre" there offers three unread texts
-  of that level, the liked topics first (`suggest`). The goal is only kept.
+  filter of the texts tab, and three unread texts of that level, the liked
+  topics first (`suggest`), stand first in the list there marked "Sana
+  göre" when the filter leaves them in (`suggestedFirst`; not seen in the
+  browser, which has no answers kept). The goal is only kept.
   The tab layout sends a user without answers to `/welcome` from an effect
   (a `Redirect` there did nothing in the browser). Not yet seen on the phone.
 - Every in-app text has a `genre` (`story`, `real`, `article`; checked:

@@ -2,14 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, StyleSheet, Text, View, ScrollView } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { BookCover } from '@/components/BookCover';
 import { SHOW_DRAFTS, findText, visibleTextsByLevel } from '@/content';
-import { findBook, visibleBooks } from '@/content/books';
+import { chaptersOf, findBook, visibleBooks } from '@/content/books';
 import { suggest, type Profile } from '@/content/profile';
 import {
   NO_FILTER,
@@ -18,6 +18,7 @@ import {
   readStateOf,
   readingMinutes,
   shelve,
+  suggestedFirst,
   toContinue,
   type ReadState,
   type ShelfFilter,
@@ -50,7 +51,9 @@ export default function TextsScreen() {
   const db = useDb();
   const [savedCounts, setSavedCounts] = useState<Record<string, number>>({});
   const [readIds, setReadIds] = useState<ReadonlySet<string>>(new Set());
-  const [tab, setTab] = useState<'texts' | 'own' | 'pages'>('texts');
+  const [tab, setTab] = useState<'texts' | 'books' | 'mine'>('texts');
+  /** True while the row of reading states is open under the levels. */
+  const [statesOpen, setStatesOpen] = useState(false);
   const [pages, setPages] = useState<ScannedPage[]>([]);
   const [toDelete, setToDelete] = useState<ScannedPage | null>(null);
   const [ownTexts, setOwnTexts] = useState<OwnTextSummary[]>([]);
@@ -110,7 +113,7 @@ export default function TextsScreen() {
       ),
     [filter, stateOf],
   );
-  // The texts opened last and not marked read, the user's own among them.
+  // The text opened last and not marked read, the user's own among them.
   const goOn = useMemo(() => {
     const titleOf = (id: string): { title: string; note: string } | null => {
       const own = parseOwnTextId(id);
@@ -128,6 +131,7 @@ export default function TextsScreen() {
       places,
       (id) => readIds.has(id),
       (id) => titleOf(id) !== null,
+      1,
     ).map((id) => ({ id, ...titleOf(id)!, percent: percentRead(places[id].fraction) }));
   }, [places, readIds, ownTexts, t]);
 
@@ -143,6 +147,9 @@ export default function TextsScreen() {
         : [],
     [profile, stateOf],
   );
+
+  // The suggestions stand first in the list, marked, not in a block of their own.
+  const listed = useMemo(() => suggestedFirst(shelf, suggested), [shelf, suggested]);
 
   const onConfirmDelete = () => {
     const page = toDelete;
@@ -171,14 +178,14 @@ export default function TextsScreen() {
 
   const tabLabels = {
     texts: t('texts.tabTexts'),
-    own: t('texts.tabOwn'),
-    pages: t('texts.tabPages'),
+    books: t('texts.tabBooks'),
+    mine: t('texts.tabMine'),
   };
-  const tabCounts = { texts: 0, own: ownTexts.length, pages: pages.length };
+  const tabCounts = { texts: 0, books: 0, mine: ownTexts.length + pages.length };
 
   const tabs = (
     <View style={styles.tabs}>
-      {(['texts', 'own', 'pages'] as const).map((key) => (
+      {(['texts', 'books', 'mine'] as const).map((key) => (
         <Pressable
           key={key}
           style={[styles.chip, tab === key && styles.chipActive]}
@@ -196,134 +203,62 @@ export default function TextsScreen() {
   if (!ready) return <View />;
 
   const filtered = filter.level !== null || filter.state !== null;
-  const books = visibleBooks(SHOW_DRAFTS);
-  const shelfHeader = (
+  const dialogs = (
     <>
-      {tabs}
-      {goOn.length > 0 && (
-        <View>
-          <Text style={styles.section}>{t('texts.continue')}</Text>
-          {goOn.map((item) => (
-            <Link
-              key={item.id}
-              href={{ pathname: '/reader/[id]', params: { id: item.id } }}
-              asChild
-            >
-              <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
-                <Text style={styles.title} numberOfLines={1}>
-                  {item.title}
-                </Text>
-                <Text style={styles.meta}>
-                  {item.note} · {t('texts.percent', { n: item.percent })}
-                </Text>
-                <View style={styles.progress}>
-                  <View style={[styles.progressDone, { width: `${item.percent}%` }]} />
-                </View>
-              </Pressable>
-            </Link>
-          ))}
-        </View>
-      )}
-      {suggested.length > 0 && (
-        <View>
-          <Text style={styles.section}>{t('texts.suggested')}</Text>
-          {suggested.map((text) => (
-            <Link
-              key={text.id}
-              href={{ pathname: '/reader/[id]', params: { id: text.id } }}
-              asChild
-            >
-              <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
-                <Text style={styles.title} numberOfLines={1}>
-                  {text.title}
-                </Text>
-                <Text style={styles.meta}>
-                  {text.level} ·{' '}
-                  {text.topic ? t(`texts.topic.${text.topic}`) : t('texts.genre.story')} ·{' '}
-                  {t('texts.minutes', { n: readingMinutes(wordCount(text)) })}
-                </Text>
-              </Pressable>
-            </Link>
-          ))}
-        </View>
-      )}
-      {books.length > 0 && (
-        <View>
-          <Text style={styles.section}>{t('texts.books')}</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bookRow}>
-            {books.map((book) => (
-              <Link
-                key={book.id}
-                href={{ pathname: '/book/[id]', params: { id: book.id } }}
-                asChild
-              >
-                <Pressable style={styles.book}>
-                  <BookCover
-                    title={book.title}
-                    author={book.author}
-                    image={book.cover}
-                    width={104}
-                  />
-                  <Text style={styles.meta}>{book.level}</Text>
-                </Pressable>
-              </Link>
-            ))}
-          </ScrollView>
-        </View>
-      )}
-      <View style={[styles.filters, styles.filtersFirst]}>
-        {([null, ...LEVELS] as const).map((level) => (
-          <Pressable
-            key={level ?? 'all'}
-            hitSlop={6}
-            onPress={() => changeFilter({ ...filter, level })}
-          >
-            <Text style={[styles.filter, filter.level === level && styles.filterOn]}>
-              {level ?? t('texts.allLevels')}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-      <View style={styles.filters}>
-        {READ_STATES.map((state) => (
-          <Pressable
-            key={state}
-            hitSlop={6}
-            // A second tap takes the choice back.
-            onPress={() =>
-              changeFilter({ ...filter, state: filter.state === state ? null : state })
-            }
-          >
-            <Text style={[styles.filter, filter.state === state && styles.filterOn]}>
-              {t(`texts.state.${state}`)}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <ConfirmDialog
+        visible={ownToDelete !== null}
+        title={t('texts.deleteOwnTitle')}
+        message={t('texts.deleteOwnMessage')}
+        confirmLabel={t('texts.delete')}
+        cancelLabel={t('texts.cancel')}
+        destructive
+        onConfirm={onConfirmDeleteOwn}
+        onCancel={() => setOwnToDelete(null)}
+      />
+      <ConfirmDialog
+        visible={toDelete !== null}
+        title={t('texts.deletePageTitle')}
+        message={t('texts.deletePageMessage')}
+        confirmLabel={t('texts.delete')}
+        cancelLabel={t('texts.cancel')}
+        destructive
+        onConfirm={onConfirmDelete}
+        onCancel={() => setToDelete(null)}
+      />
     </>
   );
 
-  if (tab === 'own') {
+  if (tab === 'books') {
     return (
-      <>
-        <FlatList
-          data={ownTexts}
-          keyExtractor={(text) => String(text.id)}
-          extraData={[savedCounts, readIds]}
-          contentContainerStyle={styles.list}
-          ListHeaderComponent={tabs}
-          ListEmptyComponent={<Text style={styles.empty}>{t('texts.ownEmpty')}</Text>}
-          ListFooterComponent={
-            <Link href="/import" asChild>
-              <Pressable style={styles.add}>
-                <Text style={styles.addLabel}>{t('texts.addOwn')}</Text>
+      <ScrollView contentContainerStyle={styles.list}>
+        {tabs}
+        <View style={styles.bookGrid}>
+          {visibleBooks(SHOW_DRAFTS).map((book) => (
+            <Link key={book.id} href={{ pathname: '/book/[id]', params: { id: book.id } }} asChild>
+              <Pressable style={styles.book}>
+                <BookCover title={book.title} author={book.author} image={book.cover} width={132} />
+                <Text style={styles.meta}>
+                  {book.level} · {t('texts.chapters', { n: chaptersOf(book, SHOW_DRAFTS).length })}
+                </Text>
               </Pressable>
             </Link>
-          }
-          renderItem={({ item }) => {
+          ))}
+        </View>
+      </ScrollView>
+    );
+  }
+
+  if (tab === 'mine') {
+    return (
+      <>
+        <ScrollView contentContainerStyle={styles.list}>
+          {tabs}
+          <Text style={styles.section}>{t('texts.ownHeading')}</Text>
+          {ownTexts.length === 0 && <Text style={styles.empty}>{t('texts.ownEmpty')}</Text>}
+          {ownTexts.map((item) => {
             const textId = ownTextId(item.id);
             return (
-              <View style={styles.pageRow}>
+              <View key={item.id} style={styles.pageRow}>
                 <Link href={{ pathname: '/reader/[id]', params: { id: textId } }} asChild>
                   <Pressable style={styles.pageBody} android_ripple={{ color: colors.border }}>
                     <Text style={styles.title} numberOfLines={2}>
@@ -349,40 +284,16 @@ export default function TextsScreen() {
                 </Pressable>
               </View>
             );
-          }}
-        />
-        <ConfirmDialog
-          visible={ownToDelete !== null}
-          title={t('texts.deleteOwnTitle')}
-          message={t('texts.deleteOwnMessage')}
-          confirmLabel={t('texts.delete')}
-          cancelLabel={t('texts.cancel')}
-          destructive
-          onConfirm={onConfirmDeleteOwn}
-          onCancel={() => setOwnToDelete(null)}
-        />
-      </>
-    );
-  }
-
-  if (tab === 'pages') {
-    return (
-      <>
-        <FlatList
-          data={pages}
-          keyExtractor={(page) => String(page.id)}
-          contentContainerStyle={styles.list}
-          ListHeaderComponent={tabs}
-          ListEmptyComponent={<Text style={styles.empty}>{t('texts.pagesEmpty')}</Text>}
-          ListFooterComponent={
-            <Link href="/capture" asChild>
-              <Pressable style={styles.add}>
-                <Text style={styles.addLabel}>{t('texts.addPage')}</Text>
-              </Pressable>
-            </Link>
-          }
-          renderItem={({ item }) => (
-            <View style={styles.pageRow}>
+          })}
+          <Link href="/import" asChild>
+            <Pressable style={styles.add}>
+              <Text style={styles.addLabel}>{t('texts.addOwn')}</Text>
+            </Pressable>
+          </Link>
+          <Text style={[styles.section, styles.sectionNext]}>{t('texts.pagesHeading')}</Text>
+          {pages.length === 0 && <Text style={styles.empty}>{t('texts.pagesEmpty')}</Text>}
+          {pages.map((item) => (
+            <View key={item.id} style={styles.pageRow}>
               <Link href={{ pathname: '/capture', params: { page: String(item.id) } }} asChild>
                 <Pressable style={styles.pageBody} android_ripple={{ color: colors.border }}>
                   <Text style={styles.excerpt} numberOfLines={2}>
@@ -403,28 +314,95 @@ export default function TextsScreen() {
                 <Ionicons name="trash-outline" size={20} color={colors.muted} />
               </Pressable>
             </View>
-          )}
-        />
-        <ConfirmDialog
-          visible={toDelete !== null}
-          title={t('texts.deletePageTitle')}
-          message={t('texts.deletePageMessage')}
-          confirmLabel={t('texts.delete')}
-          cancelLabel={t('texts.cancel')}
-          destructive
-          onConfirm={onConfirmDelete}
-          onCancel={() => setToDelete(null)}
-        />
+          ))}
+          <Link href="/capture" asChild>
+            <Pressable style={styles.add}>
+              <Text style={styles.addLabel}>{t('texts.addPage')}</Text>
+            </Pressable>
+          </Link>
+        </ScrollView>
+        {dialogs}
       </>
     );
   }
 
+  const last = goOn[0];
+  // The reading states stay in sight while one of them is chosen.
+  const showStates = statesOpen || filter.state !== null;
+  const shelfHeader = (
+    <>
+      {tabs}
+      {last && (
+        <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
+          <Pressable style={styles.goOn} android_ripple={{ color: colors.border }}>
+            <View style={styles.goOnLine}>
+              <Text style={styles.goOnLabel}>{t('texts.continue')}</Text>
+              <Text style={styles.goOnTitle} numberOfLines={1}>
+                {last.title}
+              </Text>
+              <Text style={styles.goOnLabel}>{t('texts.percent', { n: last.percent })}</Text>
+            </View>
+            <View style={styles.progress}>
+              <View style={[styles.progressDone, { width: `${last.percent}%` }]} />
+            </View>
+          </Pressable>
+        </Link>
+      )}
+      <View style={styles.filterBar}>
+        <View style={styles.filters}>
+          {([null, ...LEVELS] as const).map((level) => (
+            <Pressable
+              key={level ?? 'all'}
+              hitSlop={6}
+              onPress={() => changeFilter({ ...filter, level })}
+            >
+              <Text style={[styles.filter, filter.level === level && styles.filterOn]}>
+                {level ?? t('texts.allLevels')}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        <Pressable
+          hitSlop={10}
+          onPress={() => setStatesOpen((open) => !open)}
+          accessibilityRole="button"
+          accessibilityLabel={t('texts.moreFilters')}
+          accessibilityState={{ expanded: showStates }}
+        >
+          <Ionicons
+            name={filter.state !== null ? 'funnel' : 'funnel-outline'}
+            size={18}
+            color={showStates ? colors.text : colors.muted}
+          />
+        </Pressable>
+      </View>
+      {showStates && (
+        <View style={[styles.filters, styles.states]}>
+          {READ_STATES.map((state) => (
+            <Pressable
+              key={state}
+              hitSlop={6}
+              // A second tap takes the choice back.
+              onPress={() =>
+                changeFilter({ ...filter, state: filter.state === state ? null : state })
+              }
+            >
+              <Text style={[styles.filter, filter.state === state && styles.filterOn]}>
+                {t(`texts.state.${state}`)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
+    </>
+  );
+
   return (
     <FlatList
       ListHeaderComponent={shelfHeader}
-      data={shelf}
+      data={listed}
       keyExtractor={(text) => text.id}
-      extraData={[savedCounts, readIds, places]}
+      extraData={[savedCounts, readIds, places, suggested]}
       contentContainerStyle={styles.list}
       ListEmptyComponent={
         filtered ? (
@@ -449,6 +427,9 @@ export default function TextsScreen() {
                 </Text>
               </View>
               <Text style={styles.meta}>
+                {suggested.includes(item) && (
+                  <Text style={styles.forYou}>{t('texts.forYou')} · </Text>
+                )}
                 {item.level} ·{' '}
                 {item.topic ? t(`texts.topic.${item.topic}`) : t('texts.genre.story')} ·{' '}
                 {t('texts.minutes', { n: readingMinutes(wordCount(item)) })}
@@ -499,8 +480,33 @@ const makeStyles = (colors: Palette) =>
       paddingVertical: 14,
     },
     addLabel: { color: colors.text, fontSize: 16 },
-    bookRow: { marginTop: spacing.md },
-    book: { marginRight: spacing.md, gap: spacing.xs, alignItems: 'center' },
+    bookGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: spacing.lg,
+      rowGap: spacing.lg,
+      marginTop: spacing.lg,
+    },
+    book: { gap: spacing.xs, alignItems: 'center' },
+    sectionNext: { marginTop: spacing.xl },
+    goOn: {
+      marginTop: spacing.md,
+      paddingTop: spacing.sm,
+    },
+    goOnLine: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
+    goOnLabel: { fontSize: 13, color: colors.muted },
+    goOnTitle: { flex: 1, fontFamily: readingFont, fontSize: 16, color: colors.text },
+    filterBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: spacing.lg,
+      paddingBottom: spacing.sm,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    states: { marginTop: spacing.sm },
+    forYou: { color: colors.text, fontWeight: '600' },
     section: {
       fontSize: 12,
       fontWeight: '600',
@@ -526,9 +532,7 @@ const makeStyles = (colors: Palette) =>
       flexWrap: 'wrap',
       columnGap: spacing.lg,
       rowGap: spacing.sm,
-      marginTop: spacing.md,
     },
-    filtersFirst: { marginTop: spacing.lg },
     filter: { fontSize: 14, color: colors.muted },
     filterOn: { color: colors.text, fontWeight: '700', textDecorationLine: 'underline' },
     progress: {

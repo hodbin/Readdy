@@ -66,6 +66,16 @@ export function toContinue(
     .slice(0, count);
 }
 
+/**
+ * The list with the suggested texts first, in their order: only those the
+ * filter left in the list, so that a suggestion never brings back a text
+ * the user filtered away.
+ */
+export function suggestedFirst<T>(shelf: readonly T[], suggested: readonly T[]): T[] {
+  const first = suggested.filter((text) => shelf.includes(text));
+  return [...first, ...shelf.filter((text) => !first.includes(text))];
+}
+
 export function parseShelfFilter(raw: string | null | undefined): ShelfFilter {
   if (!raw) return NO_FILTER;
   try {
