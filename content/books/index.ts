@@ -2,6 +2,9 @@
 // is a text of content/texts that names the book; the order is the list here.
 // The words come from old printed editions; nothing of the transcription a
 // text was taken from (its name, header or licence) is kept.
+import theAdventuresOfSherlockHolmes from './covers/the-adventures-of-sherlock-holmes.png';
+import theHappyPrinceAndOtherTales from './covers/the-happy-prince-and-other-tales.png';
+
 export const BOOK_FILES = [
   {
     id: 'the-happy-prince-and-other-tales',
@@ -9,6 +12,7 @@ export const BOOK_FILES = [
     author: 'Oscar Wilde',
     year: 1888,
     level: 'C1',
+    cover: theHappyPrinceAndOtherTales,
     chapters: [
       'the-happy-prince',
       'the-nightingale-and-the-rose',
@@ -16,5 +20,15 @@ export const BOOK_FILES = [
       'the-devoted-friend',
       'the-remarkable-rocket',
     ],
+  },
+  {
+    id: 'the-adventures-of-sherlock-holmes',
+    title: 'The Adventures of Sherlock Holmes',
+    author: 'Arthur Conan Doyle',
+    year: 1892,
+    level: 'C1',
+    cover: theAdventuresOfSherlockHolmes,
+    // The first three of twelve stories; the others follow in later batches.
+    chapters: ['a-scandal-in-bohemia', 'the-red-headed-league', 'a-case-of-identity'],
   },
 ];

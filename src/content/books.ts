@@ -13,6 +13,8 @@ export interface Book {
   /** The year it was first published. */
   year: number;
   level: Level;
+  /** The cover's picture, made for the book (`content/books/covers`); a book may lack one. */
+  cover?: number;
   /** Text ids, in reading order. */
   chapters: string[];
 }

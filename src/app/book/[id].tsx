@@ -68,7 +68,7 @@ export default function BookScreen() {
     >
       <Stack.Screen options={{ title: '' }} />
       <View style={styles.head}>
-        <BookCover title={book.title} author={book.author} width={120} />
+        <BookCover title={book.title} author={book.author} image={book.cover} width={120} />
         <View style={styles.about}>
           <Text style={styles.title}>{book.title}</Text>
           <Text style={styles.author}>{book.author}</Text>

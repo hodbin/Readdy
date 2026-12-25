@@ -43,6 +43,9 @@ import trTheNightingaleAndTheRose from './tr/the-nightingale-and-the-rose.json';
 import trTheSelfishGiant from './tr/the-selfish-giant.json';
 import trTheDevotedFriend from './tr/the-devoted-friend.json';
 import trTheRemarkableRocket from './tr/the-remarkable-rocket.json';
+import trAScandalInBohemia from './tr/a-scandal-in-bohemia.json';
+import trTheRedHeadedLeague from './tr/the-red-headed-league.json';
+import trACaseOfIdentity from './tr/a-case-of-identity.json';
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
     trATownOnTheMove,
@@ -86,5 +89,8 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trTheSelfishGiant,
     trTheDevotedFriend,
     trTheRemarkableRocket,
+    trAScandalInBohemia,
+    trTheRedHeadedLeague,
+    trACaseOfIdentity,
   ],
 };

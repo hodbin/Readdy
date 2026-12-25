@@ -798,10 +798,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   the texts list and of "Sana göre"; the texts tab shows "Kitaplar" as a
   row of covers, `src/app/book/[id].tsx` lists the chapters with their
   state, and the reader offers the next chapter after the "read" button.
-  The cover is drawn in type (`src/components/BookCover.tsx`: ink, a
-  hairline frame, title, author), not a picture: old cover pictures would
-  need a licence check each and grow the bundle; the owner has not seen
-  it yet. A chapter is cut with `npm run book-chapter` (SOURCE, ID, TITLE,
+  A book has a cover of its own (asked by the owner 2026-12-25, who
+  doubts that old cover pictures are free of copyright): an original
+  design for the book's content, made by an agent as an SVG of 600 x 870
+  in flat shapes with title and author set in it, rendered to a PNG with
+  Playwright and looked at in several rounds
+  (`content/books/covers/<book id>.svg` and `.png`, about 50 KB; the PNG
+  is imported in `content/books/index.ts` as `cover`). The app shows the
+  PNG (`BookCover`, with a hairline so that a dark cover stands apart in
+  the dark theme); a book without one gets a cover set in type. No SVG
+  package is needed. Never imitate an existing edition's cover. A chapter is cut with `npm run book-chapter` (SOURCE, ID, TITLE,
   LEVEL, BOOK) from a file holding the chapter alone, and explained in
   parts of about 1,100 words, one Opus agent a part writing a draft in
   the scratchpad and checking it with `CHECK=1 npm run annotate`; the
@@ -810,6 +816,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   explained book is about 100 KB for 1,000 words in the bundle, so long
   novels will need the file server first. First book: Oscar Wilde, "The
   Happy Prince and Other Tales" (1888, C1, five tales, 16,150 words).
+  Second batch (2026-12-25): Arthur Conan Doyle, "The Adventures of
+  Sherlock Holmes" (1892, C1), the first three of its twelve stories
+  (`a-scandal-in-bohemia`, `the-red-headed-league`, `a-case-of-identity`,
+  24,600 words, 19 agents of about 3.5 minutes each; the others follow in
+  later batches). After cutting, sentences split at "Mr." and "No." were
+  joined and the section numbers taken out by hand. The parts chose
+  different Turkish for the same thing (client, assistant, hansom, place
+  names translated or not): fix the recurring words in the brief before
+  the next batch, and write "Mr", "Mrs", "Miss" as kind `name`. The books
+  now take about 4.6 MB of the bundle.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.

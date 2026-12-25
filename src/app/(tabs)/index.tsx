@@ -258,7 +258,12 @@ export default function TextsScreen() {
                 asChild
               >
                 <Pressable style={styles.book}>
-                  <BookCover title={book.title} author={book.author} width={104} />
+                  <BookCover
+                    title={book.title}
+                    author={book.author}
+                    image={book.cover}
+                    width={104}
+                  />
                   <Text style={styles.meta}>{book.level}</Text>
                 </Pressable>
               </Link>

@@ -42,6 +42,9 @@ import theNightingaleAndTheRose from './the-nightingale-and-the-rose.json';
 import theSelfishGiant from './the-selfish-giant.json';
 import theDevotedFriend from './the-devoted-friend.json';
 import theRemarkableRocket from './the-remarkable-rocket.json';
+import aScandalInBohemia from './a-scandal-in-bohemia.json';
+import theRedHeadedLeague from './the-red-headed-league.json';
+import aCaseOfIdentity from './a-case-of-identity.json';
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
   whyWeForgetNewWords,
@@ -84,4 +87,7 @@ export const TEXT_FILES: unknown[] = [
   theSelfishGiant,
   theDevotedFriend,
   theRemarkableRocket,
+  aScandalInBohemia,
+  theRedHeadedLeague,
+  aCaseOfIdentity,
 ];

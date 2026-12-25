@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" width="600" height="870">
+  <rect width="600" height="870" fill="#1D2A36"/>
+  <!-- a few brick courses of the house front -->
+  <g fill="#263646">
+    <rect x="0" y="372" width="92" height="10"/><rect x="52" y="444" width="72" height="10"/>
+    <rect x="0" y="516" width="60" height="10"/><rect x="40" y="588" width="84" height="10"/>
+    <rect x="0" y="660" width="76" height="10"/>
+    <rect x="508" y="372" width="92" height="10"/><rect x="476" y="444" width="64" height="10"/>
+  </g>
+  <!-- title -->
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#EFE5CF" text-anchor="middle">
+    <text x="300" y="88" font-size="35" letter-spacing="3">THE ADVENTURES OF</text>
+    <text x="300" y="178" font-size="94" font-weight="bold">Sherlock</text>
+    <text x="300" y="270" font-size="94" font-weight="bold">Holmes</text>
+  </g>
+  <!-- window: lintel, frame, lit blind -->
+  <rect x="140" y="318" width="320" height="18" fill="#34485C"/>
+  <rect x="158" y="336" width="284" height="344" fill="#34485C"/>
+  <rect x="176" y="352" width="248" height="328" fill="#E4B55C"/>
+  <!-- the tall, spare figure passing against the blind -->
+  <path fill="#1D2A36" d="M292 398
+    C312 395 327 407 329 424 L328 431 L340 450 L330 453 L332 459 L329 463 L331 469 L328 476
+    C326 484 318 487 310 486 L309 501
+    C332 506 350 524 353 552 L357 680 L240 680 L244 616 L231 592
+    C231 556 243 522 262 507 L273 495 L274 478
+    C264 467 260 446 263 428 C267 409 279 399 292 398 Z"/>
+  <path fill="#E4B55C" d="M257 548 C251 566 249 584 250 598 L258 603 C257 585 259 566 263 551 Z"/>
+  <!-- sash rail -->
+  <rect x="176" y="508" width="248" height="12" fill="#1D2A36"/>
+  <!-- sill -->
+  <rect x="140" y="680" width="320" height="20" fill="#34485C"/>
+  <!-- gas lamp in the street -->
+  <g fill="#34485C">
+    <rect x="513" y="668" width="12" height="202"/>
+    <rect x="501" y="656" width="36" height="12"/>
+    <path d="M487 656 L495 574 H543 L551 656 Z"/>
+    <path d="M489 574 L505 546 H533 L549 574 Z"/>
+    <rect x="514" y="532" width="10" height="14"/>
+  </g>
+  <path d="M496 648 L503 582 H535 L542 648 Z" fill="#E4B55C"/>
+  <!-- author -->
+  <text x="300" y="806" font-family="Georgia, 'Times New Roman', serif" font-size="36" fill="#E4B55C" text-anchor="middle" letter-spacing="1">Arthur Conan Doyle</text>
+</svg>
