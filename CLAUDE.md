@@ -425,8 +425,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   never hard-code a colour in a screen. Each file declares
   `const makeStyles = (colors: Palette) => StyleSheet.create({...})` and calls
   `useThemed(makeStyles)` in the component.
-- The theme follows the phone by default; the user can force light or dark in
-  settings (stored under the `theme` settings key). A copy in
+- The theme follows the phone by default; the user can force light, dark
+  or "Loş" (`dim`, a second dark look added 2026-12-25 because the owner
+  was not sure of the first: warm charcoal, less contrast; the owner has
+  still to choose between them or keep both) in
+  settings (stored under the `theme` settings key). "Telefonla aynı" takes
+  the first dark look. A copy in
   `expo-sqlite/kv-store` is read synchronously for the first frame, so the
   app never starts in the phone's theme and then switches.
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
@@ -588,8 +592,15 @@ docs/checklists/ step-by-step lists for first-time tasks
 - Where the user stopped is remembered per text (`reading_positions`,
   `src/db/readingPositions.ts`), written a moment after the page comes to
   rest and restored when the text is opened, unless it is opened from a
-  saved word. It stays on the device, not in the backup file. There is no
-  hand-set bookmark.
+  saved word. It stays on the device, not in the backup file.
+- The reader's header has an options button (asked by the owner
+  2026-12-25) that opens a panel under the header: the theme, so that the
+  look can be changed without leaving the text, and the bookmark. A text
+  has one bookmark at most (`bookmarks`, `src/db/bookmarks.ts`, an anchor
+  like the kept place): "Buraya koy" puts or moves it, "Yer imine git"
+  jumps there through `jumpTo` (so "back to where I was" works),
+  "Kaldır" removes it. Not in the backup file. Tried in the browser in
+  scroll mode; not in page mode and not on the phone.
 - The texts tab (reworked 2026-12-22 at the owner's request; rules in
   `src/content/shelf.ts`, tested): at the top "Devam et", the three
   texts opened last and not marked read, the user's own among them (the

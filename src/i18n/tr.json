@@ -82,6 +82,12 @@
     "books": "Kitaplar"
   },
   "reader": {
+    "options": "Görünüm ve yer imi",
+    "bookmark": "Yer imi",
+    "bookmarkSet": "Buraya koy",
+    "bookmarkGo": "Yer imine git",
+    "bookmarkRemove": "Kaldır",
+    "bookmarkPlaced": "Yer imi buraya kondu.",
     "save": "Kaydet",
     "smallerText": "Yazıyı küçült",
     "pageMode": "Sayfa sayfa oku",
@@ -355,7 +361,8 @@
     "themes": {
       "system": "Telefonla aynı",
       "light": "Açık",
-      "dark": "Koyu"
+      "dark": "Koyu",
+      "dim": "Loş"
     },
     "diagnostics": "Tanılama (test sürümü)",
     "settleTitle": "Okuyucuda sayfanın yeniden dizilme süresi",

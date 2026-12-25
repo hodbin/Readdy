@@ -196,6 +196,19 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX quiz_results_text ON quiz_results (text_id, taken_at);
     `,
   },
+  {
+    // A place the user marked by hand in a text: one a text, beside the
+    // place the reader keeps by itself.
+    version: 13,
+    sql: `
+      CREATE TABLE bookmarks (
+        text_id    TEXT PRIMARY KEY,
+        paragraph  INTEGER NOT NULL,
+        chunk      INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

@@ -73,7 +73,36 @@ const dark: Palette = {
   backdrop: 'rgba(0, 0, 0, 0.6)',
 };
 
-export const palettes = { light, dark };
+/**
+ * A second dark look (asked by the owner 2026-12-25, who was not sure of the
+ * first): a warm charcoal page with less contrast, easier on the eyes in a
+ * room that is not wholly dark.
+ */
+const dim: Palette = {
+  background: '#2B2926',
+  surface: '#33312D',
+  inset: '#38352F',
+  text: '#D4CEBF',
+  muted: '#9A9489',
+  border: '#4A463F',
+  primary: '#D4CEBF',
+  onPrimary: '#2B2926',
+  selected: '#5A554B',
+  printed: '#FFFFFF',
+  selectedCard: '#3A3732',
+  saved: '#5E5020',
+  savedText: '#EBD28E',
+  danger: '#E39A8D',
+  dangerTint: '#46302B',
+  success: '#9CCBA9',
+  successTint: '#2E3B31',
+  warning: '#EBD28E',
+  badge: '#3D3A34',
+  badgeText: '#B3AD9F',
+  backdrop: 'rgba(0, 0, 0, 0.55)',
+};
+
+export const palettes = { light, dark, dim };
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
@@ -86,8 +115,8 @@ export const readingFont = Platform.select({
   default: 'Georgia, "Times New Roman", serif',
 });
 
-export type ThemePreference = 'system' | 'light' | 'dark';
-export const THEME_PREFERENCES: ThemePreference[] = ['system', 'light', 'dark'];
+export type ThemePreference = 'system' | 'light' | 'dark' | 'dim';
+export const THEME_PREFERENCES: ThemePreference[] = ['system', 'light', 'dark', 'dim'];
 const THEME_KEY = 'theme';
 
 interface Theme {
@@ -104,8 +133,8 @@ const ThemeContext = createContext<Theme>({
   setPreference: () => {},
 });
 
-const isForced = (value: string | null): value is 'light' | 'dark' =>
-  value === 'light' || value === 'dark';
+const isForced = (value: string | null): value is 'light' | 'dark' | 'dim' =>
+  value === 'light' || value === 'dark' || value === 'dim';
 
 /**
  * The preference, read without waiting. The database answers a moment after
@@ -129,7 +158,7 @@ function writeQuickPreference(preference: ThemePreference) {
   }
 }
 
-/** Chooses light or dark from the saved preference, or from the phone when it says "system". */
+/** Chooses light, dark or dim from the saved preference, or from the phone when it says "system". */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const db = useDb();
   const system = useColorScheme();
@@ -158,8 +187,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   const theme = useMemo(() => {
-    const isDark = preference === 'system' ? system === 'dark' : preference === 'dark';
-    return { colors: isDark ? dark : light, dark: isDark, preference, setPreference };
+    const look = preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
+    return { colors: palettes[look], dark: look !== 'light', preference, setPreference };
   }, [preference, system, setPreference]);
 
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;

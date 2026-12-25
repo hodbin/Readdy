@@ -39,7 +39,15 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { SpeakButton } from '@/components/SpeakButton';
 import { ZoomView } from '@/components/ZoomView';
-import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
+import {
+  spacing,
+  THEME_PREFERENCES,
+  useTheme,
+  useThemed,
+  type Palette,
+  radius,
+  readingFont,
+} from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { nextChapter } from '@/content/books';
 import type { ReadingText } from '@/content/types';
@@ -53,6 +61,7 @@ import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
 import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
 import type { TextFigure } from '@/import/book';
+import { getBookmark, removeBookmark, setBookmark } from '@/db/bookmarks';
 import { getReadingPosition, noteTextOpened, setReadingPosition } from '@/db/readingPositions';
 import { isTextRead, setTextRead } from '@/db/textProgress';
 import {
@@ -842,6 +851,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const [returnPlace, setReturnPlace] = useState<Anchor | null>(null);
   /** True while the row of jump buttons is shown above the page bar. */
   const [jumpOpen, setJumpOpen] = useState(false);
+  /** True while the panel under the header is open: the look and the bookmark. */
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  /** The place the user marked by hand in this text, if any. */
+  const [bookmark, setBookmarkPlace] = useState<Anchor | null>(null);
+  const { preference, setPreference } = useTheme();
   // The handle at the right edge, for getting through a long text quickly.
   const [contentHeight, setContentHeight] = useState(0);
   /** Where what follows the text starts within the scrolled content. */
@@ -1473,6 +1487,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         .catch(() => {});
       // The list of texts offers the ones opened last.
       noteTextOpened(db, textId).catch(() => {});
+      getBookmark(db, textId)
+        .then((place) => {
+          if (!cancelled) setBookmarkPlace(place);
+        })
+        .catch(() => {});
       // Opened from a saved word the text goes to that word instead.
       if (!entryParam) {
         getReadingPosition(db, textId)
@@ -1591,6 +1610,23 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       scrollRef.current?.scrollTo({ y: Math.max(0, anchorTop(anchor)), animated: false });
     }
     notePosition(anchor);
+  };
+  /** Puts the bookmark where the text is being read now; an earlier one moves here. */
+  const placeBookmark = () => {
+    const place = placeNow();
+    setBookmarkPlace(place);
+    setOptionsOpen(false);
+    showNotice(t('reader.bookmarkPlaced'));
+    if (textId) setBookmark(db, textId, place).catch(() => {});
+  };
+  const goToBookmark = () => {
+    if (!bookmark) return;
+    setOptionsOpen(false);
+    jumpTo(bookmark);
+  };
+  const dropBookmark = () => {
+    setBookmarkPlace(null);
+    if (textId) removeBookmark(db, textId).catch(() => {});
   };
   const jumpToPage = (index: number) =>
     jumpTo(anchorOfPage(Math.max(0, Math.min(starts.length - 1, index))));
@@ -2179,6 +2215,67 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               accessibilityLabel={t('reader.largerText')}
             >
               <Text style={styles.headerButtonLarge}>A</Text>
+            </Pressable>
+            <Pressable
+              hitSlop={8}
+              onPress={() => setOptionsOpen((open) => !open)}
+              accessibilityRole="button"
+              accessibilityLabel={t('reader.options')}
+              accessibilityState={{ expanded: optionsOpen }}
+              style={styles.headerIcon}
+            >
+              <Ionicons name="options-outline" size={20} color={colors.text} />
+            </Pressable>
+          </View>
+        </View>
+      )}
+      {optionsOpen && !fullScreen && !zoomed && (
+        <View
+          style={[
+            styles.options,
+            { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
+          ]}
+        >
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
+            {THEME_PREFERENCES.map((value) => (
+              <Pressable
+                key={value}
+                hitSlop={6}
+                onPress={() => setPreference(value)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: value === preference }}
+              >
+                <Text style={[styles.optionsChoice, value === preference && styles.optionsChosen]}>
+                  {t(`settings.themes.${value}`)}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
+            <Pressable hitSlop={6} onPress={placeBookmark} accessibilityRole="button">
+              <Text style={styles.optionsChoice}>{t('reader.bookmarkSet')}</Text>
+            </Pressable>
+            <Pressable
+              hitSlop={6}
+              disabled={!bookmark}
+              onPress={goToBookmark}
+              accessibilityRole="button"
+            >
+              <Text style={[styles.optionsChoice, !bookmark && styles.jumpTextOff]}>
+                {t('reader.bookmarkGo')}
+              </Text>
+            </Pressable>
+            <Pressable
+              hitSlop={6}
+              disabled={!bookmark}
+              onPress={dropBookmark}
+              accessibilityRole="button"
+            >
+              <Text style={[styles.optionsChoice, !bookmark && styles.jumpTextOff]}>
+                {t('reader.bookmarkRemove')}
+              </Text>
             </Pressable>
           </View>
         </View>
@@ -2824,6 +2921,24 @@ const makeStyles = (colors: Palette) =>
       paddingHorizontal: spacing.sm,
     },
     headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
+    headerIcon: { alignSelf: 'center' },
+    options: {
+      backgroundColor: colors.background,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+      paddingBottom: spacing.sm,
+    },
+    optionsRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'baseline',
+      columnGap: spacing.md,
+      rowGap: spacing.xs,
+      paddingVertical: spacing.sm,
+    },
+    optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 56 },
+    optionsChoice: { fontSize: 15, color: colors.text },
+    optionsChosen: { fontWeight: '700', textDecorationLine: 'underline' },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
     sources: {
