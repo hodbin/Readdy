@@ -1,0 +1,517 @@
+{
+  "id": "the-time-machine-17-epilogue",
+  "title": "Epilogue",
+  "level": "C1",
+  "status": "draft",
+  "genre": "story",
+  "book": "the-time-machine",
+  "paragraphs": [
+    [
+      "One cannot choose but wonder.",
+      "Will he ever return?",
+      "It may be that he swept back into the past, and fell among the blood-drinking, hairy savages of the Age of Unpolished Stone; into the abysses of the Cretaceous Sea; or among the grotesque saurians, the huge reptilian brutes of the Jurassic times.",
+      "He may even now—if I may use the phrase—be wandering on some plesiosaurus-haunted Oolitic coral reef, or beside the lonely saline seas of the Triassic Age.",
+      "Or did he go forward, into one of the nearer ages, in which men are still men, but with the riddles of our own time answered and its wearisome problems solved?",
+      "Into the manhood of the race: for I, for my own part, cannot think that these latter days of weak experiment, fragmentary theory, and mutual discord are indeed man’s culminating time!",
+      "I say, for my own part.",
+      "He, I know—for the question had been discussed among us long before the Time Machine was made—thought but cheerlessly of the Advancement of Mankind, and saw in the growing pile of civilisation only a foolish heaping that must inevitably fall back upon and destroy its makers in the end.",
+      "If that is so, it remains for us to live as though it were not so.",
+      "But to me the future is still black and blank—is a vast ignorance, lit at a few casual places by the memory of his story.",
+      "And I have by me, for my comfort, two strange white flowers—shrivelled now, and brown and flat and brittle—to witness that even when mind and strength had gone, gratitude and a mutual tenderness still lived on in the heart of man."
+    ]
+  ],
+  "analysis": {
+    "title": {
+      "words": [["Epilogue", "noun", "epilogue"]]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["One", "function"],
+            ["cannot", "function"],
+            ["choose", "verb", "choose"],
+            ["but", "function"],
+            ["wonder", "verb", "wonder"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "cannot choose but + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Will", "function"],
+            ["he", "function"],
+            ["ever", "adverb", "ever"],
+            ["return", "verb", "return"]
+          ],
+          "units": [
+            {
+              "words": [0, 3],
+              "kind": "grammar",
+              "base": "will + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["may", "function"],
+            ["be", "function"],
+            ["that", "function"],
+            ["he", "function"],
+            ["swept", "verb", "sweep"],
+            ["back", "adverb", "back"],
+            ["into", "function"],
+            ["the", "function"],
+            ["past", "noun", "past"],
+            ["and", "function"],
+            ["fell", "verb", "fall"],
+            ["among", "function"],
+            ["the", "function"],
+            ["blood-drinking", "adjective", "blood-drinking"],
+            ["hairy", "adjective", "hairy"],
+            ["savages", "noun", "savage"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Age", "noun", "age"],
+            ["of", "function"],
+            ["Unpolished", "adjective", "unpolished"],
+            ["Stone", "noun", "stone"],
+            ["into", "function"],
+            ["the", "function"],
+            ["abysses", "noun", "abyss"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Cretaceous", "adjective", "Cretaceous"],
+            ["Sea", "noun", "sea"],
+            ["or", "function"],
+            ["among", "function"],
+            ["the", "function"],
+            ["grotesque", "adjective", "grotesque"],
+            ["saurians", "noun", "saurian"],
+            ["the", "function"],
+            ["huge", "adjective", "huge"],
+            ["reptilian", "adjective", "reptilian"],
+            ["brutes", "noun", "brute"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Jurassic", "adjective", "Jurassic"],
+            ["times", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "it may be that"
+            },
+            {
+              "words": [19, 20, 21, 22],
+              "kind": "fixed-phrase",
+              "base": "the Age of Unpolished Stone"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["may", "function"],
+            ["even", "adverb", "even"],
+            ["now", "adverb", "now"],
+            ["if", "function"],
+            ["I", "function"],
+            ["may", "function"],
+            ["use", "verb", "use"],
+            ["the", "function"],
+            ["phrase", "noun", "phrase"],
+            ["be", "function"],
+            ["wandering", "verb", "wander"],
+            ["on", "function"],
+            ["some", "function"],
+            ["plesiosaurus-haunted", "adjective", "plesiosaurus-haunted"],
+            ["Oolitic", "adjective", "oolitic"],
+            ["coral", "noun", "coral"],
+            ["reef", "noun", "reef"],
+            ["or", "function"],
+            ["beside", "function"],
+            ["the", "function"],
+            ["lonely", "adjective", "lonely"],
+            ["saline", "adjective", "saline"],
+            ["seas", "noun", "sea"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Triassic", "adjective", "Triassic"],
+            ["Age", "noun", "age"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "even now"
+            },
+            {
+              "words": [4, 5, 6, 7, 8, 9],
+              "kind": "fixed-phrase",
+              "base": "if I may use the phrase"
+            },
+            {
+              "words": [1, 10, 11],
+              "kind": "grammar",
+              "base": "may be + -ing"
+            },
+            {
+              "words": [16, 17],
+              "kind": "collocation",
+              "base": "coral reef"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Or", "function"],
+            ["did", "function"],
+            ["he", "function"],
+            ["go", "verb", "go"],
+            ["forward", "adverb", "forward"],
+            ["into", "function"],
+            ["one", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["nearer", "adjective", "near"],
+            ["ages", "noun", "age"],
+            ["in", "function"],
+            ["which", "function"],
+            ["men", "noun", "man"],
+            ["are", "verb", "be"],
+            ["still", "adverb", "still"],
+            ["men", "noun", "man"],
+            ["but", "function"],
+            ["with", "function"],
+            ["the", "function"],
+            ["riddles", "noun", "riddle"],
+            ["of", "function"],
+            ["our", "function"],
+            ["own", "function"],
+            ["time", "noun", "time"],
+            ["answered", "verb", "answer"],
+            ["and", "function"],
+            ["its", "function"],
+            ["wearisome", "adjective", "wearisome"],
+            ["problems", "noun", "problem"],
+            ["solved", "verb", "solve"]
+          ],
+          "units": [
+            {
+              "words": [29, 30],
+              "kind": "collocation",
+              "base": "solve a problem"
+            },
+            {
+              "words": [18, 19, 20, 25],
+              "kind": "grammar",
+              "base": "with + noun + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Into", "function"],
+            ["the", "function"],
+            ["manhood", "noun", "manhood"],
+            ["of", "function"],
+            ["the", "function"],
+            ["race", "noun", "race"],
+            ["for", "function"],
+            ["I", "function"],
+            ["for", "function"],
+            ["my", "function"],
+            ["own", "function"],
+            ["part", "noun", "part"],
+            ["cannot", "function"],
+            ["think", "verb", "think"],
+            ["that", "function"],
+            ["these", "function"],
+            ["latter", "adjective", "latter"],
+            ["days", "noun", "day"],
+            ["of", "function"],
+            ["weak", "adjective", "weak"],
+            ["experiment", "noun", "experiment"],
+            ["fragmentary", "adjective", "fragmentary"],
+            ["theory", "noun", "theory"],
+            ["and", "function"],
+            ["mutual", "adjective", "mutual"],
+            ["discord", "noun", "discord"],
+            ["are", "verb", "be"],
+            ["indeed", "adverb", "indeed"],
+            ["man’s", "noun", "man"],
+            ["culminating", "adjective", "culminating"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10, 11],
+              "kind": "fixed-phrase",
+              "base": "for my own part"
+            },
+            {
+              "words": [16, 17],
+              "kind": "fixed-phrase",
+              "base": "latter days"
+            },
+            {
+              "words": [12, 13],
+              "kind": "grammar",
+              "base": "cannot + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["say", "verb", "say"],
+            ["for", "function"],
+            ["my", "function"],
+            ["own", "function"],
+            ["part", "noun", "part"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "for my own part"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["I", "function"],
+            ["know", "verb", "know"],
+            ["for", "function"],
+            ["the", "function"],
+            ["question", "noun", "question"],
+            ["had", "function"],
+            ["been", "function"],
+            ["discussed", "verb", "discuss"],
+            ["among", "function"],
+            ["us", "function"],
+            ["long", "adverb", "long"],
+            ["before", "function"],
+            ["the", "function"],
+            ["Time", "noun", "time"],
+            ["Machine", "noun", "machine"],
+            ["was", "function"],
+            ["made", "verb", "make"],
+            ["thought", "verb", "think"],
+            ["but", "adverb", "but"],
+            ["cheerlessly", "adverb", "cheerlessly"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Advancement", "noun", "advancement"],
+            ["of", "function"],
+            ["Mankind", "noun", "mankind"],
+            ["and", "function"],
+            ["saw", "verb", "see"],
+            ["in", "function"],
+            ["the", "function"],
+            ["growing", "adjective", "growing"],
+            ["pile", "noun", "pile"],
+            ["of", "function"],
+            ["civilisation", "noun", "civilisation"],
+            ["only", "adverb", "only"],
+            ["a", "function"],
+            ["foolish", "adjective", "foolish"],
+            ["heaping", "noun", "heaping"],
+            ["that", "function"],
+            ["must", "function"],
+            ["inevitably", "adverb", "inevitably"],
+            ["fall", "verb", "fall"],
+            ["back", "adverb", "back"],
+            ["upon", "function"],
+            ["and", "function"],
+            ["destroy", "verb", "destroy"],
+            ["its", "function"],
+            ["makers", "noun", "maker"],
+            ["in", "function"],
+            ["the", "function"],
+            ["end", "noun", "end"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "fixed-phrase",
+              "base": "long before"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "the Time Machine"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [18, 21],
+              "kind": "phrasal-verb",
+              "base": "think of"
+            },
+            {
+              "words": [39, 41],
+              "kind": "grammar",
+              "base": "must + verb"
+            },
+            {
+              "words": [48, 49, 50],
+              "kind": "fixed-phrase",
+              "base": "in the end"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["If", "function"],
+            ["that", "function"],
+            ["is", "verb", "be"],
+            ["so", "adverb", "so"],
+            ["it", "function"],
+            ["remains", "verb", "remain"],
+            ["for", "function"],
+            ["us", "function"],
+            ["to", "function"],
+            ["live", "verb", "live"],
+            ["as", "function"],
+            ["though", "function"],
+            ["it", "function"],
+            ["were", "verb", "be"],
+            ["not", "function"],
+            ["so", "adverb", "so"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6, 7, 8],
+              "kind": "fixed-phrase",
+              "base": "it remains for somebody to + verb"
+            },
+            {
+              "words": [10, 11],
+              "kind": "fixed-phrase",
+              "base": "as though"
+            },
+            {
+              "words": [10, 11, 12, 13],
+              "kind": "grammar",
+              "base": "as though + were"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["But", "function"],
+            ["to", "function"],
+            ["me", "function"],
+            ["the", "function"],
+            ["future", "noun", "future"],
+            ["is", "verb", "be"],
+            ["still", "adverb", "still"],
+            ["black", "adjective", "black"],
+            ["and", "function"],
+            ["blank", "adjective", "blank"],
+            ["is", "verb", "be"],
+            ["a", "function"],
+            ["vast", "adjective", "vast"],
+            ["ignorance", "noun", "ignorance"],
+            ["lit", "verb", "light"],
+            ["at", "function"],
+            ["a", "function"],
+            ["few", "function"],
+            ["casual", "adjective", "casual"],
+            ["places", "noun", "place"],
+            ["by", "function"],
+            ["the", "function"],
+            ["memory", "noun", "memory"],
+            ["of", "function"],
+            ["his", "function"],
+            ["story", "noun", "story"]
+          ],
+          "units": [
+            {
+              "words": [16, 17],
+              "kind": "fixed-phrase",
+              "base": "a few"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["And", "function"],
+            ["I", "function"],
+            ["have", "verb", "have"],
+            ["by", "function"],
+            ["me", "function"],
+            ["for", "function"],
+            ["my", "function"],
+            ["comfort", "noun", "comfort"],
+            ["two", "number"],
+            ["strange", "adjective", "strange"],
+            ["white", "adjective", "white"],
+            ["flowers", "noun", "flower"],
+            ["shrivelled", "adjective", "shrivelled"],
+            ["now", "adverb", "now"],
+            ["and", "function"],
+            ["brown", "adjective", "brown"],
+            ["and", "function"],
+            ["flat", "adjective", "flat"],
+            ["and", "function"],
+            ["brittle", "adjective", "brittle"],
+            ["to", "function"],
+            ["witness", "verb", "witness"],
+            ["that", "function"],
+            ["even", "adverb", "even"],
+            ["when", "function"],
+            ["mind", "noun", "mind"],
+            ["and", "function"],
+            ["strength", "noun", "strength"],
+            ["had", "function"],
+            ["gone", "verb", "go"],
+            ["gratitude", "noun", "gratitude"],
+            ["and", "function"],
+            ["a", "function"],
+            ["mutual", "adjective", "mutual"],
+            ["tenderness", "noun", "tenderness"],
+            ["still", "adverb", "still"],
+            ["lived", "verb", "live"],
+            ["on", "function"],
+            ["in", "function"],
+            ["the", "function"],
+            ["heart", "noun", "heart"],
+            ["of", "function"],
+            ["man", "noun", "man"]
+          ],
+          "units": [
+            {
+              "words": [28, 29],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [36, 37],
+              "kind": "phrasal-verb",
+              "base": "live on"
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}

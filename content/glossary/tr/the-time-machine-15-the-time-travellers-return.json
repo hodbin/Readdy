@@ -1,0 +1,719 @@
+{
+  "id": "the-time-machine-15-the-time-travellers-return",
+  "language": "tr",
+  "title": {
+    "text": "Zaman Yolcusu’nun Dönüşü",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["zaman", "zaman"],
+      ["yolcusunun", "yolcu"],
+      ["dönüşü", "dönüş"]
+    ],
+    "units": ["Zaman Yolcusu"]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "“Böylece geri döndüm.",
+        "words": [["böylece"], ["ben"], ["(came back: geri döndüm)", "gelmek"], ["geri", "geri"]],
+        "units": ["geri dönmek"]
+      },
+      {
+        "text": "Uzun süre makinenin üzerinde baygın kalmış olmalıyım.",
+        "words": [
+          ["boyunca"],
+          ["(belirsiz tanımlık)"],
+          ["uzun", "uzun"],
+          ["süre", "süre, zaman"],
+          ["ben"],
+          ["(must have been: olmuş olmalıyım)"],
+          ["(must have been: olmuş olmalıyım)"],
+          ["(must have been: olmuş olmalıyım)", "olmak"],
+          ["baygın, kendinden geçmiş", "baygın"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["makine", "makine"]
+        ],
+        "units": ["uzun süre", "olmuş olmalıyım (geçmişe dair güçlü tahmin)"]
+      },
+      {
+        "text": "Günlerle gecelerin göz kırpar gibi birbirini izleyişi yeniden başladı; güneş yine altın rengine, gökyüzü maviye döndü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yanıp sönen", "yanıp sönen"],
+          ["art arda geliş", "birbirini izleme"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["günler", "gün, gündüz"],
+          ["ve"],
+          ["geceler", "gece"],
+          ["(was resumed: yeniden başladı)"],
+          ["(was resumed: yeniden başladı)", "yeniden başlatmak"],
+          ["(belirli tanımlık)"],
+          ["güneş", "güneş"],
+          ["oldu, dönüştü", "olmak, hâle gelmek"],
+          ["altın renginde", "altın renkli"],
+          ["yine", "yine, tekrar"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü", "gökyüzü"],
+          ["mavi", "mavi"]
+        ],
+        "units": ["yeniden başladı (edilgen)"]
+      },
+      {
+        "text": "Daha rahat nefes alıyordum.",
+        "words": [
+          ["ben"],
+          ["nefes aldım", "nefes almak"],
+          ["ile"],
+          ["daha büyük", "büyük"],
+          ["rahatlık", "serbestlik, rahatlık"]
+        ]
+      },
+      {
+        "text": "Arazinin dalgalanan hatları bir yükselip bir alçalıyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sürekli değişen, dalgalanan", "dalgalanan"],
+          ["hatlar", "dış hat"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["arazi", "arazi, toprak"],
+          ["çekildi, alçaldı", "çekilmek, alçalmak"],
+          ["ve"],
+          ["kabardı, yükseldi", "kabarmak, akmak"]
+        ],
+        "units": ["bir alçalıp bir yükselmek"]
+      },
+      {
+        "text": "Kadranların üzerinde ibreler geriye doğru dönüyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ibreler", "ibre"],
+          ["hızla döndü", "hızla dönmek"],
+          ["geriye doğru", "geriye doğru"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["kadranlar", "kadran"]
+        ]
+      },
+      {
+        "text": "Sonunda evlerin soluk gölgelerini, çöküş içindeki insanlığın izlerini yeniden gördüm.",
+        "words": [
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)"],
+          ["ben"],
+          ["gördüm", "görmek"],
+          ["yeniden", "yeniden, tekrar"],
+          ["(belirli tanımlık)"],
+          ["soluk, belirsiz", "soluk, loş"],
+          ["gölgeler", "gölge"],
+          ["-in"],
+          ["evler", "ev"],
+          ["(belirli tanımlık)"],
+          ["izler, belirtiler", "iz, belirti"],
+          ["-in"],
+          ["çöküş içindeki", "çökmekte olan"],
+          ["insanlık", "insanlık"]
+        ],
+        "units": ["sonunda"]
+      },
+      {
+        "text": "Bunlar da değişip geçti, yerlerine başkaları geldi.",
+        "words": [
+          ["bunlar"],
+          ["de, da", "de, da"],
+          ["değişti", "değişmek"],
+          ["ve"],
+          ["geçip gitti", "geçip gitmek"],
+          ["ve"],
+          ["başkaları"],
+          ["geldi", "gelmek"]
+        ]
+      },
+      {
+        "text": "Az sonra, milyonları gösteren kadran sıfıra geldiğinde hızımı azalttım.",
+        "words": [
+          ["az sonra", "az sonra"],
+          ["-diğinde"],
+          ["(belirli tanımlık)"],
+          ["milyon"],
+          ["kadran", "kadran"],
+          ["-di, bulunuyordu", "olmak, bulunmak"],
+          ["-de"],
+          ["sıfır"],
+          ["ben"],
+          ["azalttım", "azaltmak, yavaşlatmak"],
+          ["hız", "hız"]
+        ],
+        "units": ["hızını azaltmak, yavaşlamak"]
+      },
+      {
+        "text": "Kendi çağımızın sevimli ve tanıdık mimarisini seçmeye başladım; binleri gösteren ibre başlangıç noktasına döndü, geceyle gündüzün kanat çırpışı gitgide yavaşladı.",
+        "words": [
+          ["ben"],
+          ["başladım", "başlamak"],
+          ["(mastar eki: -mek)"],
+          ["tanımak", "tanımak"],
+          ["bizim"],
+          ["kendi"],
+          ["hoş, sevimli", "hoş, sevimli"],
+          ["ve"],
+          ["tanıdık", "tanıdık"],
+          ["mimari", "mimari"],
+          ["(belirli tanımlık)"],
+          ["binler", "bin"],
+          ["ibre", "ibre"],
+          ["hızla gitti", "hızla gitmek"],
+          ["geri", "geri"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["başlangıç noktası", "başlangıç noktası"],
+          ["(belirli tanımlık)"],
+          ["gece", "gece"],
+          ["ve"],
+          ["gündüz", "gündüz, gün"],
+          ["kanat çırpar gibi geçti", "kanat çırpmak"],
+          ["daha yavaş", "yavaş"],
+          ["(slower and slower: gitgide daha yavaş)"],
+          ["daha yavaş", "yavaş"]
+        ],
+        "units": ["gitgide daha yavaş (giderek artan derece)"]
+      },
+      {
+        "text": "Sonra laboratuvarın eski duvarları çevremde belirdi.",
+        "words": [
+          ["sonra", "sonra"],
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["duvarlar", "duvar"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["laboratuvar", "laboratuvar"],
+          ["geldi, belirdi", "gelmek"],
+          ["çevresinde"],
+          ["beni, benim"]
+        ]
+      },
+      {
+        "text": "Artık çok yumuşak bir şekilde mekanizmayı yavaşlattım.",
+        "words": [
+          ["çok", "çok"],
+          ["yumuşakça, usulca", "yumuşakça, usulca"],
+          ["artık, şimdi", "şimdi, artık"],
+          ["ben"],
+          ["(slowed down: yavaşlattım)", "yavaşlatmak"],
+          ["(belirli tanımlık)"],
+          ["mekanizma", "mekanizma"],
+          ["(slowed down: yavaşlattım)"]
+        ],
+        "units": ["yavaşlatmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Bana tuhaf gelen küçük bir şey gördüm.",
+        "words": [
+          ["ben"],
+          ["gördüm", "görmek"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["şey", "şey"],
+          ["-en (ilgi zamiri)"],
+          ["göründü", "görünmek, gibi gelmek"],
+          ["tuhaf", "tuhaf"],
+          ["-e"],
+          ["bana"]
+        ]
+      },
+      {
+        "text": "Sanırım size anlatmıştım: Yola çıktığımda, hızım henüz çok artmadan önce, Bayan Watchett odayı bir uçtan bir uca geçmişti; bana roket gibi gidiyormuş gibi gelmişti.",
+        "words": [
+          ["ben"],
+          ["sanıyorum", "sanmak, düşünmek"],
+          ["ben"],
+          ["(have told: anlattım)"],
+          ["(have told: anlattım)", "anlatmak"],
+          ["size"],
+          ["-diğini (yan cümle bağlacı)"],
+          ["-diğinde"],
+          ["ben"],
+          ["(set out: yola çıktım)", "koymak"],
+          ["(set out: yola çıktım)"],
+          ["-meden önce"],
+          ["benim"],
+          ["hız", "hız"],
+          ["oldu", "olmak, hâline gelmek"],
+          ["çok", "çok"],
+          ["yüksek", "yüksek"],
+          ["Bayan"],
+          ["Watchett (soyadı)"],
+          ["(had walked: yürümüştü)"],
+          ["(had walked: yürümüştü)", "yürümek"],
+          ["bir yandan öbür yana"],
+          ["(belirli tanımlık)"],
+          ["oda", "oda"],
+          ["giderek, yol alarak", "yol almak, gitmek"],
+          ["gibi"],
+          ["(as it seemed to me: bana öyle geldi ki)"],
+          ["göründü", "görünmek, gibi gelmek"],
+          ["-e"],
+          ["bana"],
+          ["gibi"],
+          ["(belirsiz tanımlık)"],
+          ["roket", "roket"]
+        ],
+        "units": [
+          "anlattım (geçmişte olmuş, şimdiyle bağlantılı)",
+          "yola çıkmak",
+          "yürümüştü (daha önce olmuş bitmiş)"
+        ]
+      },
+      {
+        "text": "Dönerken, onun laboratuvarı boydan boya geçtiği o dakikadan bir kez daha geçtim.",
+        "words": [
+          ["-ken"],
+          ["ben"],
+          ["dönüyordum", "dönmek"],
+          ["ben"],
+          ["geçtim", "geçmek"],
+          ["yeniden", "yeniden, tekrar"],
+          ["üzerinden, içinden"],
+          ["o"],
+          ["dakika", "dakika"],
+          ["-diği (zaman)"],
+          ["o (kadın)"],
+          ["boydan boya geçti", "boydan boya geçmek"],
+          ["(belirli tanımlık)"],
+          ["laboratuvar", "laboratuvar"]
+        ]
+      },
+      {
+        "text": "Ama bu kez her hareketi, öncekilerin tam tersi gibi görünüyordu.",
+        "words": [
+          ["ama"],
+          ["şimdi, bu kez", "şimdi"],
+          ["onun (kadın)"],
+          ["her"],
+          ["hareket", "hareket"],
+          ["göründü", "görünmek, gibi gelmek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["(belirli tanımlık)"],
+          ["tam", "tam"],
+          ["tersi", "ters çevrilmiş hâl"],
+          ["-in"],
+          ["onun (kadın)"],
+          ["önceki", "önceki"],
+          ["olanlar (hareketler)"]
+        ]
+      },
+      {
+        "text": "Alt uçtaki kapı açıldı; kadın sırtı önde, laboratuvarın yukarısına doğru sessizce süzüldü ve daha önce girdiği kapının ardında gözden kayboldu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["alt, aşağıdaki", "alt, aşağıdaki"],
+          ["uç", "uç"],
+          ["açıldı", "açılmak"],
+          ["ve"],
+          ["o (kadın)"],
+          ["süzüldü", "süzülmek"],
+          ["sessizce", "sessizce"],
+          ["yukarısına doğru"],
+          ["(belirli tanımlık)"],
+          ["laboratuvar", "laboratuvar"],
+          ["sırt", "sırt"],
+          ["önde", "en önde"],
+          ["ve"],
+          ["gözden kayboldu", "gözden kaybolmak"],
+          ["arkasında"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["-den, yoluyla"],
+          ["-diği (ilgi zamiri)"],
+          ["o (kadın)"],
+          ["(had entered: girmişti)"],
+          ["daha önce", "daha önce"],
+          ["(had entered: girmişti)", "girmek"]
+        ],
+        "units": ["sırtı önde, geri geri", "girmişti (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Bundan hemen önce bir an Hillyer’ı görür gibi oldum; ama şimşek gibi geçip gitti.",
+        "words": [
+          ["hemen", "hemen, tam"],
+          ["-den önce"],
+          ["bu, o"],
+          ["ben"],
+          ["gibi oldum", "gibi olmak, görünmek"],
+          ["(mastar eki: -mek)"],
+          ["görmek", "görmek"],
+          ["Hillyer (soyadı)"],
+          ["(bir süre) boyunca"],
+          ["bir"],
+          ["an", "an"],
+          ["ama"],
+          ["o (erkek)"],
+          ["geçti", "geçmek"],
+          ["gibi"],
+          ["(belirsiz tanımlık)"],
+          ["şimşek çakması", "parıltı, çakış"]
+        ],
+        "units": ["bir an, bir anlığına", "şimşek gibi, çok hızlı"]
+      }
+    ],
+    [
+      {
+        "text": "“Sonra makineyi durdurdum ve çevremde yine o eski, tanıdık laboratuvarı gördüm; aletlerim, gereçlerim tam bıraktığım gibiydi.",
+        "words": [
+          ["sonra", "sonra"],
+          ["ben"],
+          ["durdurdum", "durdurmak"],
+          ["(belirli tanımlık)"],
+          ["makine", "makine"],
+          ["ve"],
+          ["gördüm", "görmek"],
+          ["çevresinde"],
+          ["benim"],
+          ["yine", "yine, tekrar"],
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["tanıdık", "tanıdık"],
+          ["laboratuvar", "laboratuvar"],
+          ["benim"],
+          ["aletler", "alet"],
+          ["benim"],
+          ["gereçler, aygıtlar", "gereç, aygıt"],
+          ["tam", "tam, tıpkı"],
+          ["gibi"],
+          ["ben"],
+          ["(had left: bırakmıştım)"],
+          ["(had left: bırakmıştım)", "bırakmak"],
+          ["onları"]
+        ],
+        "units": ["tıpkı … gibi", "bırakmıştım (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Titreye titreye makineden indim ve tezgâhımın üzerine oturdum.",
+        "words": [
+          ["ben"],
+          ["(got off: indim)", "gelmek, varmak"],
+          ["(got off: indim)"],
+          ["(belirli tanımlık)"],
+          ["şey (makine)", "şey"],
+          ["çok", "çok"],
+          ["titreyerek", "titreyerek"],
+          ["ve"],
+          ["(sat down: oturdum)", "oturmak"],
+          ["(sat down: oturdum)"],
+          ["üzerine"],
+          ["benim"],
+          ["tezgâh", "tezgâh, çalışma tezgâhı"]
+        ],
+        "units": ["inmek", "oturmak"]
+      },
+      {
+        "text": "Birkaç dakika boyunca şiddetle titredim.",
+        "words": [
+          ["boyunca"],
+          ["birkaç"],
+          ["dakika", "dakika"],
+          ["ben"],
+          ["titredim", "titremek"],
+          ["şiddetle", "şiddetle"]
+        ]
+      },
+      {
+        "text": "Sonra yatıştım.",
+        "words": [
+          ["sonra", "sonra"],
+          ["ben"],
+          ["oldum", "olmak, hâline gelmek"],
+          ["daha sakin", "sakin"]
+        ]
+      },
+      {
+        "text": "Çevremde yine eski atölyem vardı, tıpkı eskiden olduğu gibi.",
+        "words": [
+          ["çevresinde"],
+          ["benim"],
+          ["vardı", "olmak, bulunmak"],
+          ["benim"],
+          ["eski", "eski"],
+          ["atölye", "atölye"],
+          ["yine", "yine, tekrar"],
+          ["tıpkı, tam", "tam olarak"],
+          ["gibi"],
+          ["o"],
+          ["(had been: olmuştu)"],
+          ["(had been: olmuştu)", "olmak"]
+        ],
+        "units": ["olmuştu, öyleydi (daha önceki durum)"]
+      },
+      {
+        "text": "Orada uyuyakalmış, her şeyi rüyamda görmüş olabilirdim.",
+        "words": [
+          ["ben"],
+          ["(might have slept: uyumuş olabilirdim)"],
+          ["(might have slept: uyumuş olabilirdim)"],
+          ["(might have slept: uyumuş olabilirdim)", "uyumak"],
+          ["orada", "orada"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["bütün", "bütün, tüm"],
+          ["olay, şey", "şey, olay"],
+          ["(might have been: olmuş olabilirdi)"],
+          ["(might have been: olmuş olabilirdi)", "olmak"],
+          ["bir"],
+          ["rüya", "rüya"]
+        ],
+        "units": [
+          "uyumuş olabilirdim (geçmişe dair olasılık)",
+          "olmuş olabilirdi (geçmişe dair olasılık)",
+          "olayın tamamı, her şey"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Yine de tam olarak öyle değil!",
+        "words": [
+          ["(and yet: yine de)"],
+          ["(and yet: yine de)"],
+          ["değil"],
+          ["tam olarak", "tam olarak"]
+        ],
+        "units": ["yine de, bununla birlikte", "tam olarak öyle değil"]
+      },
+      {
+        "text": "Makine, laboratuvarın güneydoğu köşesinden yola çıkmıştı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["şey (makine)", "şey"],
+          ["(had started: yola çıkmıştı)"],
+          ["(had started: yola çıkmıştı)", "yola çıkmak, başlamak"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["güneydoğu", "güneydoğu"],
+          ["köşe", "köşe"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["laboratuvar", "laboratuvar"]
+        ],
+        "units": ["yola çıkmıştı (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Döndüğünde ise kuzeybatıda, sizin gördüğünüz duvarın dibinde durmuştu.",
+        "words": [
+          ["o"],
+          ["(had come: gelmişti)"],
+          ["(had come to rest: durmuştu)", "gelmek"],
+          ["(come to rest: durmak)"],
+          ["(come to rest: durmak)", "durma, hareketsizlik"],
+          ["yeniden", "yeniden, tekrar"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["kuzeybatı", "kuzeybatı"],
+          ["-e dayalı, dibinde"],
+          ["(belirli tanımlık)"],
+          ["duvar", "duvar"],
+          ["-diği (yer)"],
+          ["siz"],
+          ["gördünüz", "görmek"],
+          ["onu"]
+        ],
+        "units": ["durmak, hareketsiz kalmak", "gelmişti (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Bu da size, küçük çimenliğimle Morlockların makinemi içine taşıdığı Beyaz Sfenks’in kaidesi arasındaki mesafeyi tamı tamına verir.",
+        "words": [
+          ["bu"],
+          ["verir", "vermek"],
+          ["size"],
+          ["(belirli tanımlık)"],
+          ["tam, kesin", "tam, kesin"],
+          ["mesafe", "mesafe"],
+          ["-den"],
+          ["benim"],
+          ["küçük", "küçük"],
+          ["çimenlik", "çimenlik, çim"],
+          ["-e kadar"],
+          ["(belirli tanımlık)"],
+          ["kaide", "kaide"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Beyaz", "beyaz"],
+          ["Sfenks", "sfenks"],
+          ["içine"],
+          ["-diği (ilgi zamiri)"],
+          ["(belirli tanımlık)"],
+          ["Morlocklar (yeraltında yaşayan ırk)"],
+          ["(had carried: taşımıştı)"],
+          ["(had carried: taşımıştı)", "taşımak"],
+          ["benim"],
+          ["makine", "makine"]
+        ],
+        "units": ["taşımışlardı (daha önce olmuş bitmiş)"]
+      }
+    ],
+    [
+      {
+        "text": "“Bir süre beynim durdu sanki.",
+        "words": [
+          ["boyunca"],
+          ["bir"],
+          ["süre", "süre, zaman"],
+          ["benim"],
+          ["beyin", "beyin"],
+          ["oldu, hâle geldi", "olmak, hâle gelmek"],
+          ["durgun, işlemez", "durgun"]
+        ],
+        "units": ["bir süre"]
+      },
+      {
+        "text": "Az sonra kalktım ve topallayarak buradaki koridordan geçtim; çünkü topuğum hâlâ ağrıyordu, üstelik kendimi feci hâlde kirli hissediyordum.",
+        "words": [
+          ["az sonra", "az sonra"],
+          ["ben"],
+          ["(got up: kalktım)", "gelmek, varmak"],
+          ["(got up: kalktım)"],
+          ["ve"],
+          ["geldim", "gelmek"],
+          ["içinden"],
+          ["(belirli tanımlık)"],
+          ["koridor", "koridor, geçit"],
+          ["buradaki", "burada"],
+          ["topallayarak", "topallamak"],
+          ["çünkü"],
+          ["benim"],
+          ["topuk", "topuk"],
+          ["-di, idi", "olmak"],
+          ["hâlâ", "hâlâ"],
+          ["ağrılı", "ağrılı"],
+          ["ve"],
+          ["hissederek", "hissetmek"],
+          ["fena hâlde", "fena hâlde"],
+          ["kir içinde", "kir içinde kalmış"]
+        ],
+        "units": ["ayağa kalkmak"]
+      },
+      {
+        "text": "Kapının yanındaki masada Pall Mall Gazette’i gördüm.",
+        "words": [
+          ["ben"],
+          ["gördüm", "görmek"],
+          ["(belirli tanımlık)"],
+          ["Pall (Londra’da bir gazetenin adından)"],
+          ["Mall (Londra’da bir gazetenin adından)"],
+          ["Gazette (gazete adı)"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["masa", "masa"],
+          ["yanında"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"]
+        ]
+      },
+      {
+        "text": "Tarihin gerçekten bugün olduğunu gördüm; saate baktığımda da neredeyse sekiz olduğunu fark ettim.",
+        "words": [
+          ["ben"],
+          ["gördüm, anladım", "görmek, anlamak"],
+          ["(belirli tanımlık)"],
+          ["tarih", "tarih"],
+          ["idi", "olmak"],
+          ["gerçekten", "gerçekten"],
+          ["bugün", "bugün"],
+          ["ve"],
+          ["bakarak", "bakmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["saat (alet)", "saat"],
+          ["gördüm", "görmek"],
+          ["(belirli tanımlık)"],
+          ["saat (vakit)", "saat, vakit"],
+          ["idi", "olmak"],
+          ["neredeyse", "neredeyse"],
+          ["sekiz"],
+          ["(eight o’clock: saat sekiz)", "saat"]
+        ],
+        "units": ["bakmak"]
+      },
+      {
+        "text": "Seslerinizi ve tabak şıkırtılarını duydum.",
+        "words": [
+          ["ben"],
+          ["duydum", "duymak"],
+          ["sizin"],
+          ["sesler", "ses"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["şıkırtı, takırtı", "takırtı, şıkırtı"],
+          ["-in"],
+          ["tabaklar", "tabak"]
+        ]
+      },
+      {
+        "text": "Duraksadım; kendimi öyle hasta, öyle güçsüz hissediyordum ki.",
+        "words": [
+          ["ben"],
+          ["duraksadım", "duraksamak, tereddüt etmek"],
+          ["ben"],
+          ["hissettim", "hissetmek"],
+          ["öyle, o kadar", "öyle, o kadar"],
+          ["hasta", "hasta"],
+          ["ve"],
+          ["güçsüz", "güçsüz"]
+        ]
+      },
+      {
+        "text": "Derken güzel, besleyici etin kokusunu aldım ve kapıyı açıp karşınıza çıktım.",
+        "words": [
+          ["sonra, derken", "sonra"],
+          ["ben"],
+          ["kokusunu aldım", "koklamak, kokusunu almak"],
+          ["güzel, iyi", "iyi, güzel"],
+          ["besleyici, sağlıklı", "besleyici, sağlıklı"],
+          ["et", "et"],
+          ["ve"],
+          ["açtım", "açmak"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["üzerine, karşısına"],
+          ["sizin"]
+        ]
+      },
+      {
+        "text": "Gerisini biliyorsunuz.",
+        "words": [
+          ["siz"],
+          ["biliyorsunuz", "bilmek"],
+          ["(belirli tanımlık)"],
+          ["gerisi", "geri kalan"]
+        ],
+        "units": ["gerisini bilmek"]
+      },
+      {
+        "text": "Yıkandım, yemeğimi yedim ve şimdi size hikâyeyi anlatıyorum.",
+        "words": [
+          ["ben"],
+          ["yıkandım", "yıkanmak"],
+          ["ve"],
+          ["akşam yemeği yedim", "akşam yemeği yemek"],
+          ["ve"],
+          ["şimdi", "şimdi"],
+          ["ben"],
+          ["(am telling: anlatıyorum)"],
+          ["(am telling: anlatıyorum)", "anlatmak"],
+          ["size"],
+          ["(belirli tanımlık)"],
+          ["hikâye", "hikâye"]
+        ],
+        "units": ["anlatıyorum (şu anda süren eylem)"]
+      }
+    ]
+  ]
+}

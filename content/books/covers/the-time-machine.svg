@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" width="600" height="870">
+  <rect width="600" height="870" fill="#DDAE82"/>
+  <!-- the dying sun -->
+  <circle cx="300" cy="466" r="188" fill="#B5432E"/>
+  <!-- ground -->
+  <path d="M0 700Q90 684 170 694H430Q520 682 600 698V870H0Z" fill="#16262A"/>
+  <!-- white sphinx -->
+  <path d="M296 452C292 398 330 330 446 292C442 314 436 326 426 338L444 338C436 356 426 366 412 374L428 376C416 392 404 400 390 406L402 410C386 428 366 440 340 452Z" fill="#CFC0A4"/>
+  <g fill="#F3EAD8">
+    <path d="M148 512V496Q149 484 163 484H226C220 462 224 440 238 424L300 418C326 432 352 436 384 434C426 434 450 458 450 492V512Z"/>
+    <!-- face -->
+    <path d="M226 346L262 340V434H236L241 414H234Q224 413 226 403L228 397 223 393 226 388 217 383Q216 380 219 377L226 364Z"/>
+  </g>
+  <!-- headcloth -->
+  <path d="M225 351Q232 326 262 326Q290 328 298 362L310 428Q290 440 268 434L264 392Q252 372 248 352Z" fill="#CFC0A4"/>
+  <!-- foreleg, haunch -->
+  <path d="M226 484H318V490H226Z" fill="#CFC0A4"/>
+  <path d="M350 512C334 474 356 450 394 452C366 460 354 480 366 500H414Q424 500 424 512Z" fill="#CFC0A4"/>
+  <!-- bronze pedestal -->
+  <g fill="#4C7A6E">
+    <rect x="124" y="512" width="352" height="22"/>
+    <rect x="142" y="534" width="316" height="176"/>
+    <rect x="124" y="710" width="352" height="22"/>
+  </g>
+  <rect x="142" y="534" width="316" height="8" fill="#33564F"/>
+  <rect x="178" y="560" width="244" height="150" fill="#16262A"/>
+  <!-- the machine: brass frame, ivory levers, crystal bar -->
+  <g fill="none" stroke="#E2B04C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M222 668Q206 696 232 696H378"/>
+    <path d="M250 696V660H362V696"/>
+    <path d="M250 660L240 618"/>
+    <path d="M318 660V640"/>
+    <path d="M362 660V602"/>
+  </g>
+  <path d="M254 692L358 664" stroke="#F3EAD8" stroke-width="6"/>
+  <circle cx="238" cy="610" r="15" fill="#E2B04C"/>
+  <circle cx="238" cy="610" r="8" fill="#16262A"/>
+  <path d="M268 660L284 614" stroke="#E2B04C" stroke-width="5"/>
+  <circle cx="284" cy="608" r="7" fill="#F3EAD8"/>
+  <path d="M288 630Q310 640 346 622Q352 642 332 646H304Q290 644 288 630Z" fill="#B5432E"/>
+  <path d="M362 574L374 592 362 614 350 592Z" fill="#F3EAD8"/>
+  <!-- eyes in the dark -->
+  <g fill="#F3EAD8">
+    <circle cx="193" cy="590" r="4.5"/><circle cx="208" cy="590" r="4.5"/>
+    <circle cx="308" cy="580" r="4.5"/><circle cx="323" cy="580" r="4.5"/>
+    <circle cx="393" cy="632" r="4.5"/><circle cx="408" cy="632" r="4.5"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="300" y="82" font-size="40" font-style="italic" fill="#16262A">The</text>
+    <text x="300" y="164" font-size="94" font-weight="bold" fill="#16262A">Time</text>
+    <text x="300" y="248" font-size="94" font-weight="bold" fill="#16262A">Machine</text>
+    <text x="300" y="812" font-size="42" letter-spacing="3" fill="#DDAE82">H. G. Wells</text>
+  </g>
+</svg>

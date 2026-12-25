@@ -1,0 +1,938 @@
+{
+  "id": "the-time-machine-15-the-time-travellers-return",
+  "title": "The Time Traveller’s Return",
+  "level": "C1",
+  "status": "draft",
+  "genre": "story",
+  "book": "the-time-machine",
+  "paragraphs": [
+    [
+      "“So I came back.",
+      "For a long time I must have been insensible upon the machine.",
+      "The blinking succession of the days and nights was resumed, the sun got golden again, the sky blue.",
+      "I breathed with greater freedom.",
+      "The fluctuating contours of the land ebbed and flowed.",
+      "The hands spun backward upon the dials.",
+      "At last I saw again the dim shadows of houses, the evidences of decadent humanity.",
+      "These, too, changed and passed, and others came.",
+      "Presently, when the million dial was at zero, I slackened speed.",
+      "I began to recognise our own pretty and familiar architecture, the thousands hand ran back to the starting-point, the night and day flapped slower and slower.",
+      "Then the old walls of the laboratory came round me.",
+      "Very gently, now, I slowed the mechanism down."
+    ],
+    [
+      "“I saw one little thing that seemed odd to me.",
+      "I think I have told you that when I set out, before my velocity became very high, Mrs. Watchett had walked across the room, travelling, as it seemed to me, like a rocket.",
+      "As I returned, I passed again across that minute when she traversed the laboratory.",
+      "But now her every motion appeared to be the exact inversion of her previous ones.",
+      "The door at the lower end opened, and she glided quietly up the laboratory, back foremost, and disappeared behind the door by which she had previously entered.",
+      "Just before that I seemed to see Hillyer for a moment; but he passed like a flash."
+    ],
+    [
+      "“Then I stopped the machine, and saw about me again the old familiar laboratory, my tools, my appliances just as I had left them.",
+      "I got off the thing very shakily, and sat down upon my bench.",
+      "For several minutes I trembled violently.",
+      "Then I became calmer.",
+      "Around me was my old workshop again, exactly as it had been.",
+      "I might have slept there, and the whole thing have been a dream."
+    ],
+    [
+      "“And yet, not exactly!",
+      "The thing had started from the south-east corner of the laboratory.",
+      "It had come to rest again in the north-west, against the wall where you saw it.",
+      "That gives you the exact distance from my little lawn to the pedestal of the White Sphinx, into which the Morlocks had carried my machine."
+    ],
+    [
+      "“For a time my brain went stagnant.",
+      "Presently I got up and came through the passage here, limping, because my heel was still painful, and feeling sorely begrimed.",
+      "I saw the Pall Mall Gazette on the table by the door.",
+      "I found the date was indeed today, and looking at the timepiece, saw the hour was almost eight o’clock.",
+      "I heard your voices and the clatter of plates.",
+      "I hesitated—I felt so sick and weak.",
+      "Then I sniffed good wholesome meat, and opened the door on you.",
+      "You know the rest.",
+      "I washed, and dined, and now I am telling you the story."
+    ]
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Time", "noun", "time"],
+        ["Traveller’s", "noun", "traveller"],
+        ["Return", "noun", "return"]
+      ],
+      "units": [
+        {
+          "words": [1, 2],
+          "kind": "collocation",
+          "base": "time traveller"
+        }
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["So", "function"],
+            ["I", "function"],
+            ["came", "verb", "come"],
+            ["back", "adverb", "back"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "come back"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["a", "function"],
+            ["long", "adjective", "long"],
+            ["time", "noun", "time"],
+            ["I", "function"],
+            ["must", "function"],
+            ["have", "function"],
+            ["been", "verb", "be"],
+            ["insensible", "adjective", "insensible"],
+            ["upon", "function"],
+            ["the", "function"],
+            ["machine", "noun", "machine"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "for a long time"
+            },
+            {
+              "words": [5, 6, 7],
+              "kind": "grammar",
+              "base": "must have + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["blinking", "adjective", "blinking"],
+            ["succession", "noun", "succession"],
+            ["of", "function"],
+            ["the", "function"],
+            ["days", "noun", "day"],
+            ["and", "function"],
+            ["nights", "noun", "night"],
+            ["was", "function"],
+            ["resumed", "verb", "resume"],
+            ["the", "function"],
+            ["sun", "noun", "sun"],
+            ["got", "verb", "get"],
+            ["golden", "adjective", "golden"],
+            ["again", "adverb", "again"],
+            ["the", "function"],
+            ["sky", "noun", "sky"],
+            ["blue", "adjective", "blue"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["breathed", "verb", "breathe"],
+            ["with", "function"],
+            ["greater", "adjective", "great"],
+            ["freedom", "noun", "freedom"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["fluctuating", "adjective", "fluctuating"],
+            ["contours", "noun", "contour"],
+            ["of", "function"],
+            ["the", "function"],
+            ["land", "noun", "land"],
+            ["ebbed", "verb", "ebb"],
+            ["and", "function"],
+            ["flowed", "verb", "flow"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8],
+              "kind": "collocation",
+              "base": "ebb and flow"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["hands", "noun", "hand"],
+            ["spun", "verb", "spin"],
+            ["backward", "adverb", "backward"],
+            ["upon", "function"],
+            ["the", "function"],
+            ["dials", "noun", "dial"]
+          ]
+        },
+        {
+          "words": [
+            ["At", "function"],
+            ["last", "function"],
+            ["I", "function"],
+            ["saw", "verb", "see"],
+            ["again", "adverb", "again"],
+            ["the", "function"],
+            ["dim", "adjective", "dim"],
+            ["shadows", "noun", "shadow"],
+            ["of", "function"],
+            ["houses", "noun", "house"],
+            ["the", "function"],
+            ["evidences", "noun", "evidence"],
+            ["of", "function"],
+            ["decadent", "adjective", "decadent"],
+            ["humanity", "noun", "humanity"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "at last"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["These", "function"],
+            ["too", "adverb", "too"],
+            ["changed", "verb", "change"],
+            ["and", "function"],
+            ["passed", "verb", "pass"],
+            ["and", "function"],
+            ["others", "function"],
+            ["came", "verb", "come"]
+          ]
+        },
+        {
+          "words": [
+            ["Presently", "adverb", "presently"],
+            ["when", "function"],
+            ["the", "function"],
+            ["million", "number"],
+            ["dial", "noun", "dial"],
+            ["was", "verb", "be"],
+            ["at", "function"],
+            ["zero", "number"],
+            ["I", "function"],
+            ["slackened", "verb", "slacken"],
+            ["speed", "noun", "speed"]
+          ],
+          "units": [
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "slacken speed"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["began", "verb", "begin"],
+            ["to", "function"],
+            ["recognise", "verb", "recognise"],
+            ["our", "function"],
+            ["own", "function"],
+            ["pretty", "adjective", "pretty"],
+            ["and", "function"],
+            ["familiar", "adjective", "familiar"],
+            ["architecture", "noun", "architecture"],
+            ["the", "function"],
+            ["thousands", "noun", "thousand"],
+            ["hand", "noun", "hand"],
+            ["ran", "verb", "run"],
+            ["back", "adverb", "back"],
+            ["to", "function"],
+            ["the", "function"],
+            ["starting-point", "noun", "starting-point"],
+            ["the", "function"],
+            ["night", "noun", "night"],
+            ["and", "function"],
+            ["day", "noun", "day"],
+            ["flapped", "verb", "flap"],
+            ["slower", "adverb", "slow"],
+            ["and", "function"],
+            ["slower", "adverb", "slow"]
+          ],
+          "units": [
+            {
+              "words": [23, 24, 25],
+              "kind": "grammar",
+              "base": "comparative + and + comparative"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["the", "function"],
+            ["old", "adjective", "old"],
+            ["walls", "noun", "wall"],
+            ["of", "function"],
+            ["the", "function"],
+            ["laboratory", "noun", "laboratory"],
+            ["came", "verb", "come"],
+            ["round", "function"],
+            ["me", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["Very", "adverb", "very"],
+            ["gently", "adverb", "gently"],
+            ["now", "adverb", "now"],
+            ["I", "function"],
+            ["slowed", "verb", "slow"],
+            ["the", "function"],
+            ["mechanism", "noun", "mechanism"],
+            ["down", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 7],
+              "kind": "phrasal-verb",
+              "base": "slow down"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["I", "function"],
+            ["saw", "verb", "see"],
+            ["one", "function"],
+            ["little", "adjective", "little"],
+            ["thing", "noun", "thing"],
+            ["that", "function"],
+            ["seemed", "verb", "seem"],
+            ["odd", "adjective", "odd"],
+            ["to", "function"],
+            ["me", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["think", "verb", "think"],
+            ["I", "function"],
+            ["have", "function"],
+            ["told", "verb", "tell"],
+            ["you", "function"],
+            ["that", "function"],
+            ["when", "function"],
+            ["I", "function"],
+            ["set", "verb", "set"],
+            ["out", "function"],
+            ["before", "function"],
+            ["my", "function"],
+            ["velocity", "noun", "velocity"],
+            ["became", "verb", "become"],
+            ["very", "adverb", "very"],
+            ["high", "adjective", "high"],
+            ["Mrs", "name"],
+            ["Watchett", "name"],
+            ["had", "function"],
+            ["walked", "verb", "walk"],
+            ["across", "function"],
+            ["the", "function"],
+            ["room", "noun", "room"],
+            ["travelling", "verb", "travel"],
+            ["as", "function"],
+            ["it", "function"],
+            ["seemed", "verb", "seem"],
+            ["to", "function"],
+            ["me", "function"],
+            ["like", "function"],
+            ["a", "function"],
+            ["rocket", "noun", "rocket"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "phrasal-verb",
+              "base": "set out"
+            },
+            {
+              "words": [19, 20],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["As", "function"],
+            ["I", "function"],
+            ["returned", "verb", "return"],
+            ["I", "function"],
+            ["passed", "verb", "pass"],
+            ["again", "adverb", "again"],
+            ["across", "function"],
+            ["that", "function"],
+            ["minute", "noun", "minute"],
+            ["when", "function"],
+            ["she", "function"],
+            ["traversed", "verb", "traverse"],
+            ["the", "function"],
+            ["laboratory", "noun", "laboratory"]
+          ]
+        },
+        {
+          "words": [
+            ["But", "function"],
+            ["now", "adverb", "now"],
+            ["her", "function"],
+            ["every", "function"],
+            ["motion", "noun", "motion"],
+            ["appeared", "verb", "appear"],
+            ["to", "function"],
+            ["be", "verb", "be"],
+            ["the", "function"],
+            ["exact", "adjective", "exact"],
+            ["inversion", "noun", "inversion"],
+            ["of", "function"],
+            ["her", "function"],
+            ["previous", "adjective", "previous"],
+            ["ones", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["door", "noun", "door"],
+            ["at", "function"],
+            ["the", "function"],
+            ["lower", "adjective", "lower"],
+            ["end", "noun", "end"],
+            ["opened", "verb", "open"],
+            ["and", "function"],
+            ["she", "function"],
+            ["glided", "verb", "glide"],
+            ["quietly", "adverb", "quietly"],
+            ["up", "function"],
+            ["the", "function"],
+            ["laboratory", "noun", "laboratory"],
+            ["back", "noun", "back"],
+            ["foremost", "adverb", "foremost"],
+            ["and", "function"],
+            ["disappeared", "verb", "disappear"],
+            ["behind", "function"],
+            ["the", "function"],
+            ["door", "noun", "door"],
+            ["by", "function"],
+            ["which", "function"],
+            ["she", "function"],
+            ["had", "function"],
+            ["previously", "adverb", "previously"],
+            ["entered", "verb", "enter"]
+          ],
+          "units": [
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "back foremost"
+            },
+            {
+              "words": [24, 26],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Just", "adverb", "just"],
+            ["before", "function"],
+            ["that", "function"],
+            ["I", "function"],
+            ["seemed", "verb", "seem"],
+            ["to", "function"],
+            ["see", "verb", "see"],
+            ["Hillyer", "name"],
+            ["for", "function"],
+            ["a", "function"],
+            ["moment", "noun", "moment"],
+            ["but", "function"],
+            ["he", "function"],
+            ["passed", "verb", "pass"],
+            ["like", "function"],
+            ["a", "function"],
+            ["flash", "noun", "flash"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10],
+              "kind": "fixed-phrase",
+              "base": "for a moment"
+            },
+            {
+              "words": [14, 15, 16],
+              "kind": "idiom",
+              "base": "like a flash"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["I", "function"],
+            ["stopped", "verb", "stop"],
+            ["the", "function"],
+            ["machine", "noun", "machine"],
+            ["and", "function"],
+            ["saw", "verb", "see"],
+            ["about", "function"],
+            ["me", "function"],
+            ["again", "adverb", "again"],
+            ["the", "function"],
+            ["old", "adjective", "old"],
+            ["familiar", "adjective", "familiar"],
+            ["laboratory", "noun", "laboratory"],
+            ["my", "function"],
+            ["tools", "noun", "tool"],
+            ["my", "function"],
+            ["appliances", "noun", "appliance"],
+            ["just", "adverb", "just"],
+            ["as", "function"],
+            ["I", "function"],
+            ["had", "function"],
+            ["left", "verb", "leave"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [18, 19],
+              "kind": "fixed-phrase",
+              "base": "just as"
+            },
+            {
+              "words": [21, 22],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["got", "verb", "get"],
+            ["off", "function"],
+            ["the", "function"],
+            ["thing", "noun", "thing"],
+            ["very", "adverb", "very"],
+            ["shakily", "adverb", "shakily"],
+            ["and", "function"],
+            ["sat", "verb", "sit"],
+            ["down", "function"],
+            ["upon", "function"],
+            ["my", "function"],
+            ["bench", "noun", "bench"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "phrasal-verb",
+              "base": "get off"
+            },
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "sit down"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["several", "function"],
+            ["minutes", "noun", "minute"],
+            ["I", "function"],
+            ["trembled", "verb", "tremble"],
+            ["violently", "adverb", "violently"]
+          ]
+        },
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["I", "function"],
+            ["became", "verb", "become"],
+            ["calmer", "adjective", "calm"]
+          ]
+        },
+        {
+          "words": [
+            ["Around", "function"],
+            ["me", "function"],
+            ["was", "verb", "be"],
+            ["my", "function"],
+            ["old", "adjective", "old"],
+            ["workshop", "noun", "workshop"],
+            ["again", "adverb", "again"],
+            ["exactly", "adverb", "exactly"],
+            ["as", "function"],
+            ["it", "function"],
+            ["had", "function"],
+            ["been", "verb", "be"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["might", "function"],
+            ["have", "function"],
+            ["slept", "verb", "sleep"],
+            ["there", "adverb", "there"],
+            ["and", "function"],
+            ["the", "function"],
+            ["whole", "adjective", "whole"],
+            ["thing", "noun", "thing"],
+            ["have", "function"],
+            ["been", "verb", "be"],
+            ["a", "function"],
+            ["dream", "noun", "dream"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "grammar",
+              "base": "might have + past participle"
+            },
+            {
+              "words": [1, 9, 10],
+              "kind": "grammar",
+              "base": "might have + past participle"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "collocation",
+              "base": "the whole thing"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["And", "function"],
+            ["yet", "function"],
+            ["not", "function"],
+            ["exactly", "adverb", "exactly"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "and yet"
+            },
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "not exactly"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["thing", "noun", "thing"],
+            ["had", "function"],
+            ["started", "verb", "start"],
+            ["from", "function"],
+            ["the", "function"],
+            ["south-east", "adjective", "south-east"],
+            ["corner", "noun", "corner"],
+            ["of", "function"],
+            ["the", "function"],
+            ["laboratory", "noun", "laboratory"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["had", "function"],
+            ["come", "verb", "come"],
+            ["to", "function"],
+            ["rest", "noun", "rest"],
+            ["again", "adverb", "again"],
+            ["in", "function"],
+            ["the", "function"],
+            ["north-west", "noun", "north-west"],
+            ["against", "function"],
+            ["the", "function"],
+            ["wall", "noun", "wall"],
+            ["where", "function"],
+            ["you", "function"],
+            ["saw", "verb", "see"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "idiom",
+              "base": "come to rest"
+            },
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["That", "function"],
+            ["gives", "verb", "give"],
+            ["you", "function"],
+            ["the", "function"],
+            ["exact", "adjective", "exact"],
+            ["distance", "noun", "distance"],
+            ["from", "function"],
+            ["my", "function"],
+            ["little", "adjective", "little"],
+            ["lawn", "noun", "lawn"],
+            ["to", "function"],
+            ["the", "function"],
+            ["pedestal", "noun", "pedestal"],
+            ["of", "function"],
+            ["the", "function"],
+            ["White", "adjective", "white"],
+            ["Sphinx", "noun", "sphinx"],
+            ["into", "function"],
+            ["which", "function"],
+            ["the", "function"],
+            ["Morlocks", "name"],
+            ["had", "function"],
+            ["carried", "verb", "carry"],
+            ["my", "function"],
+            ["machine", "noun", "machine"]
+          ],
+          "units": [
+            {
+              "words": [21, 22],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["For", "function"],
+            ["a", "function"],
+            ["time", "noun", "time"],
+            ["my", "function"],
+            ["brain", "noun", "brain"],
+            ["went", "verb", "go"],
+            ["stagnant", "adjective", "stagnant"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "for a time"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Presently", "adverb", "presently"],
+            ["I", "function"],
+            ["got", "verb", "get"],
+            ["up", "function"],
+            ["and", "function"],
+            ["came", "verb", "come"],
+            ["through", "function"],
+            ["the", "function"],
+            ["passage", "noun", "passage"],
+            ["here", "adverb", "here"],
+            ["limping", "verb", "limp"],
+            ["because", "function"],
+            ["my", "function"],
+            ["heel", "noun", "heel"],
+            ["was", "verb", "be"],
+            ["still", "adverb", "still"],
+            ["painful", "adjective", "painful"],
+            ["and", "function"],
+            ["feeling", "verb", "feel"],
+            ["sorely", "adverb", "sorely"],
+            ["begrimed", "adjective", "begrimed"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "phrasal-verb",
+              "base": "get up"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["saw", "verb", "see"],
+            ["the", "function"],
+            ["Pall", "name"],
+            ["Mall", "name"],
+            ["Gazette", "name"],
+            ["on", "function"],
+            ["the", "function"],
+            ["table", "noun", "table"],
+            ["by", "function"],
+            ["the", "function"],
+            ["door", "noun", "door"]
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["found", "verb", "find"],
+            ["the", "function"],
+            ["date", "noun", "date"],
+            ["was", "verb", "be"],
+            ["indeed", "adverb", "indeed"],
+            ["today", "noun", "today"],
+            ["and", "function"],
+            ["looking", "verb", "look"],
+            ["at", "function"],
+            ["the", "function"],
+            ["timepiece", "noun", "timepiece"],
+            ["saw", "verb", "see"],
+            ["the", "function"],
+            ["hour", "noun", "hour"],
+            ["was", "verb", "be"],
+            ["almost", "adverb", "almost"],
+            ["eight", "number"],
+            ["o’clock", "adverb", "o’clock"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "look at"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["heard", "verb", "hear"],
+            ["your", "function"],
+            ["voices", "noun", "voice"],
+            ["and", "function"],
+            ["the", "function"],
+            ["clatter", "noun", "clatter"],
+            ["of", "function"],
+            ["plates", "noun", "plate"]
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["hesitated", "verb", "hesitate"],
+            ["I", "function"],
+            ["felt", "verb", "feel"],
+            ["so", "adverb", "so"],
+            ["sick", "adjective", "sick"],
+            ["and", "function"],
+            ["weak", "adjective", "weak"]
+          ]
+        },
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["I", "function"],
+            ["sniffed", "verb", "sniff"],
+            ["good", "adjective", "good"],
+            ["wholesome", "adjective", "wholesome"],
+            ["meat", "noun", "meat"],
+            ["and", "function"],
+            ["opened", "verb", "open"],
+            ["the", "function"],
+            ["door", "noun", "door"],
+            ["on", "function"],
+            ["you", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["You", "function"],
+            ["know", "verb", "know"],
+            ["the", "function"],
+            ["rest", "noun", "rest"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "collocation",
+              "base": "know the rest"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["I", "function"],
+            ["washed", "verb", "wash"],
+            ["and", "function"],
+            ["dined", "verb", "dine"],
+            ["and", "function"],
+            ["now", "adverb", "now"],
+            ["I", "function"],
+            ["am", "function"],
+            ["telling", "verb", "tell"],
+            ["you", "function"],
+            ["the", "function"],
+            ["story", "noun", "story"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "grammar",
+              "base": "be + -ing"
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}

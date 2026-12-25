@@ -859,8 +859,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   words of each story beforehand, which left only a handful of
   differences to mend by hand (dressing-gown, lens, cousin, cellar). In
   The Noble Bachelor one sentence is still cut at "Doran. / Esq." (the
-  explanations follow the cut). The books now take about 13.6 MB
-  of the bundle: watch the start time on the phone.
+  explanations follow the cut). Third book (2026-12-25): H. G. Wells, "The Time Machine" (1895, C1),
+  whole: sixteen chapters and the epilogue with the chapter titles of the
+  old edition (`the-time-machine-01-introduction` to `-17-epilogue`,
+  32,300 words, 30 agents of about three minutes, brief
+  `pd/brief-wells.md` with the names and the chapter titles fixed
+  beforehand). The emphasis marks were taken out before cutting (the
+  script misses those that run over a line), a one-paragraph chapter has
+  to be joined into one line first, and "I said." cut from its speech
+  was joined by hand. The author's footnote in chapter 11 stands as a
+  sentence. "negro" in chapter 8 is glossed as old and offensive. The
+  books now take about 17.2 MB of the bundle: watch the start time on
+  the phone; the next books should wait for the file server or be
+  short.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
