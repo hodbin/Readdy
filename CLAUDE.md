@@ -824,8 +824,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   joined and the section numbers taken out by hand. The parts chose
   different Turkish for the same thing (client, assistant, hansom, place
   names translated or not): fix the recurring words in the brief before
-  the next batch, and write "Mr", "Mrs", "Miss" as kind `name`. The books
-  now take about 4.6 MB of the bundle.
+  the next batch, and write "Mr", "Mrs", "Miss" as kind `name`. Third
+  batch (2026-12-25): stories four to six (`the-boscombe-valley-mystery`,
+  `the-five-orange-pips`, `the-man-with-the-twisted-lip`, 26,100 words, 20
+  agents) with the recurring words fixed in the brief
+  (`pd/brief-holmes.md` in the scratchpad, gone with the session: its list
+  is client müşteri, case vaka, hansom iki tekerlekli kira arabası, cab
+  kira arabası, brougham kupa arabası, names of streets, houses and ships
+  left in English, "Quite so" Aynen öyle, curly apostrophe before a
+  Turkish suffix). The parts still differed on words of one story (pool,
+  Lascar, opium den, coat) and were made equal by hand; a wrongly cut
+  "26s. 4d." and a wrongly joined "No." were put right, and the emphasis
+  marks of a ship's name taken out. Six stories remain. The books now take
+  about 7.3 MB of the bundle.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.

@@ -46,6 +46,9 @@ import trTheRemarkableRocket from './tr/the-remarkable-rocket.json';
 import trAScandalInBohemia from './tr/a-scandal-in-bohemia.json';
 import trTheRedHeadedLeague from './tr/the-red-headed-league.json';
 import trACaseOfIdentity from './tr/a-case-of-identity.json';
+import trTheBoscombeValleyMystery from './tr/the-boscombe-valley-mystery.json';
+import trTheFiveOrangePips from './tr/the-five-orange-pips.json';
+import trTheManWithTheTwistedLip from './tr/the-man-with-the-twisted-lip.json';
 export const GLOSSARY_FILES: Record<string, unknown[]> = {
   tr: [
     trATownOnTheMove,
@@ -92,5 +95,8 @@ export const GLOSSARY_FILES: Record<string, unknown[]> = {
     trAScandalInBohemia,
     trTheRedHeadedLeague,
     trACaseOfIdentity,
+    trTheBoscombeValleyMystery,
+    trTheFiveOrangePips,
+    trTheManWithTheTwistedLip,
   ],
 };

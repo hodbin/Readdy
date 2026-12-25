@@ -45,6 +45,9 @@ import theRemarkableRocket from './the-remarkable-rocket.json';
 import aScandalInBohemia from './a-scandal-in-bohemia.json';
 import theRedHeadedLeague from './the-red-headed-league.json';
 import aCaseOfIdentity from './a-case-of-identity.json';
+import theBoscombeValleyMystery from './the-boscombe-valley-mystery.json';
+import theFiveOrangePips from './the-five-orange-pips.json';
+import theManWithTheTwistedLip from './the-man-with-the-twisted-lip.json';
 export const TEXT_FILES: unknown[] = [
   theLastBusHome,
   whyWeForgetNewWords,
@@ -90,4 +93,7 @@ export const TEXT_FILES: unknown[] = [
   aScandalInBohemia,
   theRedHeadedLeague,
   aCaseOfIdentity,
+  theBoscombeValleyMystery,
+  theFiveOrangePips,
+  theManWithTheTwistedLip,
 ];

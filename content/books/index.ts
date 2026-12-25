@@ -28,7 +28,14 @@ export const BOOK_FILES = [
     year: 1892,
     level: 'C1',
     cover: theAdventuresOfSherlockHolmes,
-    // The first three of twelve stories; the others follow in later batches.
-    chapters: ['a-scandal-in-bohemia', 'the-red-headed-league', 'a-case-of-identity'],
+    // The first six of twelve stories; the others follow in later batches.
+    chapters: [
+      'a-scandal-in-bohemia',
+      'the-red-headed-league',
+      'a-case-of-identity',
+      'the-boscombe-valley-mystery',
+      'the-five-orange-pips',
+      'the-man-with-the-twisted-lip',
+    ],
   },
 ];
