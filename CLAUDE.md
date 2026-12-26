@@ -879,13 +879,18 @@ docs/checklists/ step-by-step lists for first-time tasks
   a test fails when it is stale) and the covers. The chapter files stay in
   `content/texts/` and `content/glossary/<language>/` but are no longer in
   the two index files. The reader fetches a chapter the first time it is
-  opened (`src/device/bookFiles.ts`): the two files from the public
-  repository through jsDelivr, from raw.githubusercontent.com when that
-  fails (`CONTENT_BASES` in `src/content/chapters.ts`), checked with the
+  opened (`src/device/bookFiles.ts`): the two files from our own address
+  at Cloudflare (2026-12-26, asked by the owner: the Worker
+  `readdy-content` on the owner's account, free plan, at
+  `readdy-content.readdy-app.workers.dev`; source
+  `server/content-worker.js`, put there through the Cloudflare connector;
+  it hands on the repository's files, keeps them five minutes, holds no
+  key; `docs/checklists/content-server.md`), then through jsDelivr, then
+  from raw.githubusercontent.com
+  (`CONTENT_BASES` in `src/content/chapters.ts`), checked with the
   same validators (`toChapter`), then kept as one file in the app's folder
   (`books/<language>/<id>.json`) and read from there without a connection.
-  No server of our own, no account, no key, nothing paid; nothing about the
-  user is sent. The book screen has "Tümünü indir" and "İndirilenleri sil".
+  No key, nothing paid; nothing about the user is sent. The book screen has "Tümünü indir" and "İndirilenleri sil".
   Words saved from a chapter find their meaning through `registerOwnText`
   (at start `loadSavedChapters` reads the kept chapters a word was saved
   from); if such a chapter was removed, the word keeps its sentence and
@@ -900,10 +905,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   a chapter: write the files, add the id to the book, run
   `npm run book-index` and `npm run review-pages`, push; jsDelivr serves a
   branch up to 12 hours late, so a changed chapter may arrive late (new
-  files come at once through the second address). If the branch or the
-  repository is renamed or made private, the addresses must change (Cloudflare
-  was looked at: the account has no workers.dev address and R2 is off; not
-  needed so far). Seen in the browser: a chapter fetched and opened,
+  files come at once through the last address); the Worker serves a
+  change within five minutes. If the branch or the repository is renamed
+  or made private, change `ORIGIN` in the Worker and load it again: the
+  app keeps its address (a private repository would need a token kept as
+  a Worker secret, or the files in R2, which needs billing turned on). Seen in the browser: a chapter fetched and opened,
   "Tümünü indir" for five chapters, the screen without a connection. Not
   seen on the phone: keeping the file and reading it offline.
   Fifth batch (2026-12-26, the first after the chapters left the bundle):

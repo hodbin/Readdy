@@ -33,12 +33,15 @@ export function findChapter(
 }
 
 /**
- * Where the chapters are fetched from: the files of the public repository,
- * through a content network first and from the repository itself when that
- * fails. No server of our own, no key. Moving the files elsewhere later is a
- * change of these lines only.
+ * Where the chapters are fetched from, tried in order: our own address at
+ * Cloudflare (a small Worker on the free plan that hands the repository's
+ * content files on, `server/content-worker.js`), then a content network over
+ * the public repository, then the repository itself. No key, nothing about
+ * the user is sent. If the files move, the Worker's origin changes and the
+ * app keeps its first address.
  */
 export const CONTENT_BASES = [
+  'https://readdy-content.readdy-app.workers.dev/content',
   'https://cdn.jsdelivr.net/gh/hodbin/Readdy@claude/focused-franklin-j7siwu/content',
   'https://raw.githubusercontent.com/hodbin/Readdy/claude/focused-franklin-j7siwu/content',
 ];
