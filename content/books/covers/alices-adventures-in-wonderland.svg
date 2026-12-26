@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" width="600" height="870">
+<rect width="600" height="870" fill="#14292A"/>
+<path fill="#1A3434" d="M-15 292C21 235 87 182 150 154C213 126 296 114 364 125C432 137 505 177 556 224C607 270 656 340 671 406C687 471 669 552 647 616C625 681 588 749 538 794C488 839 413 879 345 887C278 896 197 876 134 845C72 815 5 763 -28 705C-62 646 -68 565 -66 496C-64 427 -51 348 -15 292Z"/>
+<path fill="#21413F" d="M25 573C7 524 1 460 13 409C25 357 58 299 97 264C136 229 195 207 247 198C300 190 361 192 409 211C458 230 506 270 538 313C570 355 599 414 602 467C606 521 587 586 559 631C530 676 479 713 431 738C383 762 321 784 270 779C218 773 161 740 120 706C79 672 43 623 25 573Z"/>
+<path fill="#2B514C" d="M116 339C139 306 173 278 209 260C245 242 292 225 330 230C369 235 412 262 442 289C471 316 496 354 509 392C522 430 529 479 520 518C510 556 481 600 450 625C419 651 373 665 333 672C292 678 243 679 207 663C170 647 136 611 114 577C92 542 75 496 76 457C76 417 94 372 116 339Z"/>
+<path fill="#3A655C" d="M356 595C328 605 292 604 263 598C234 591 201 575 181 554C160 533 142 500 137 471C133 442 140 407 151 380C162 353 182 325 206 308C229 291 262 281 291 280C320 278 353 286 378 300C403 314 426 339 440 364C453 390 461 423 459 452C458 481 446 514 429 538C412 561 383 585 356 595Z"/>
+<circle cx="300" cy="425" r="114" fill="#DDAA4B"/>
+<clipPath id="h"><circle cx="300" cy="425" r="114"/></clipPath>
+<g clip-path="url(#h)"><path fill="#B5443C" d="M214 560C214 506 250 474 300 474C350 474 386 506 386 560Z"/></g>
+<g fill="#F3E9D2"><path d="M292 440C262 424 246 374 250 338C253 318 268 318 276 333C290 360 298 392 302 432Z"/>
+<path d="M300 436C304 394 318 358 338 337C350 327 360 335 356 351C350 386 336 422 312 442Z"/>
+<path d="M301 405C322 405 332 420 338 437C343 449 351 457 351 472C351 495 326 507 301 507C276 507 251 495 251 472C251 457 259 449 264 437C270 420 280 405 301 405Z"/></g>
+<path fill="#CDBB95" d="M284 408C270 392 260 366 261 342C273 362 283 384 288 406ZM314 407C317 388 328 366 344 349C340 374 331 394 319 410Z"/>
+<circle cx="279" cy="451" r="7" fill="#B5443C"/><circle cx="323" cy="451" r="7" fill="#B5443C"/><circle cx="281" cy="454" r="3.500" fill="#14292A"/><circle cx="325" cy="454" r="3.500" fill="#14292A"/>
+<path d="M292 471H310L301 481Z" fill="#14292A"/><path d="M301 480V489M294 490H308" fill="none" stroke="#14292A" stroke-width="3" stroke-linecap="round"/>
+<path d="M358 530L327 606" fill="none" stroke="#DDAA4B" stroke-width="6" stroke-dasharray="11 5"/>
+<g transform="translate(296 696) rotate(20)"><circle cy="-86" r="13" fill="none" stroke="#DDAA4B" stroke-width="6"/><rect x="-9" y="-75" width="18" height="18" fill="#DDAA4B"/>
+<circle r="64" fill="#DDAA4B"/><circle r="51" fill="#F3E9D2"/>
+<g stroke="#14292A" stroke-width="5" stroke-linecap="round"><path d="M0 -42V-35M0 35V42M-42 0H-35M35 0H42"/><path d="M0 0L-19 -17M0 0L14 -31" stroke-width="6"/></g><circle r="6" fill="#B5443C"/></g>
+<ellipse cx="236" cy="519" rx="23" ry="17" fill="#F3E9D2"/><path d="M229 525V533M243 525V533" stroke="#CDBB95" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="360" cy="519" rx="23" ry="17" fill="#F3E9D2"/><path d="M353 525V533M367 525V533" stroke="#CDBB95" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(116 648) rotate(-24)"><path d="M44 -16C78 -24 76 20 36 18" fill="none" stroke="#F3E9D2" stroke-width="9"/><path fill="#F3E9D2" d="M-52 -30H52C52 10 34 36 14 36H-14C-34 36 -52 10 -52 -30Z"/><rect x="-20" y="34" width="40" height="8" fill="#F3E9D2"/><path fill="#B5443C" d="M-51 -16H51L49 -5H-49Z"/></g>
+<g transform="translate(492 578) rotate(20)"><rect x="-40" y="-56" width="80" height="112" rx="8" fill="#F3E9D2"/><path fill="#B5443C" d="M0 28C-10 12 -28 4 -28 -12C-28 -30 -6 -32 0 -16C6 -32 28 -30 28 -12C28 4 10 12 0 28Z"/></g>
+<g transform="translate(470 712) rotate(-38)" fill="none" stroke="#DDAA4B" stroke-width="7"><circle cx="-26" r="13"/><path d="M-13 0H38M24 0V14M35 0V14"/></g>
+<g fill="#F3E9D2" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle"><text x="300" y="124" font-size="100" font-weight="bold">Alice’s</text>
+<text x="300" y="178" font-size="45" font-style="italic">Adventures in</text>
+<text x="300" y="262" font-size="90" font-weight="bold">Wonderland</text>
+<text x="300" y="822" font-size="40" letter-spacing="2" fill="#DDAA4B">Lewis Carroll</text></g></svg>

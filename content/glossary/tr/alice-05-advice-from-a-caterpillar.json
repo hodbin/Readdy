@@ -1,0 +1,3145 @@
+{
+  "id": "alice-05-advice-from-a-caterpillar",
+  "language": "tr",
+  "title": {
+    "text": "Bir Tırtıldan Öğütler",
+    "words": [["öğütler", "öğüt"], ["-den"], ["bir"], ["tırtıl", "tırtıl"]]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Tırtıl ile Alice bir süre sessizce birbirlerine baktılar. Sonunda Tırtıl nargileyi ağzından çıkardı ve ona baygın, uykulu bir sesle seslendi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["ile"],
+          ["Alice (kadın adı)"],
+          ["baktılar", "bakmak"],
+          ["(look at: bakmak)"],
+          ["(each other: birbirine)"],
+          ["(each other: birbirine)"],
+          ["boyunca"],
+          ["bir miktar"],
+          ["süre", "süre"],
+          ["(in silence: sessizce)"],
+          ["sessizlik", "sessizlik"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)", "son"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["(took out: çıkardı)", "almak"],
+          ["(belirli tanımlık)"],
+          ["nargile", "nargile"],
+          ["dışarı"],
+          ["-den"],
+          ["onun"],
+          ["ağız", "ağız"],
+          ["ve"],
+          ["seslendi", "hitap etmek"],
+          ["ona (Alice)"],
+          ["ile"],
+          ["bir"],
+          ["baygın, isteksiz", "baygın"],
+          ["uykulu", "uykulu"],
+          ["ses", "ses"]
+        ],
+        "units": [
+          "bakmak",
+          "birbirine, birbirini",
+          "bir süre",
+          "sessizce, sessizlik içinde",
+          "sonunda",
+          "-den çıkarmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Sen kimsin?” dedi Tırtıl.",
+        "words": [
+          ["kim"],
+          ["-sin"],
+          ["sen"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bu, bir sohbet için pek de cesaret verici bir başlangıç değildi.",
+        "words": [
+          ["bu"],
+          ["idi"],
+          ["değil"],
+          ["bir"],
+          ["cesaret verici", "cesaret verici"],
+          ["başlangıç", "başlangıç"],
+          ["için"],
+          ["bir"],
+          ["sohbet", "sohbet"]
+        ]
+      },
+      {
+        "text": "Alice biraz çekinerek, “Ben... Ben şu anda pek bilmiyorum efendim,” diye yanıtladı. “En azından bu sabah kalktığımda kim olduğumu biliyorum, ama o zamandan beri birkaç kez değişmiş olmalıyım.”",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["yanıtladı", "yanıtlamak"],
+          ["biraz, oldukça", "oldukça"],
+          ["çekinerek", "çekinerek"],
+          ["ben"],
+          ["ben"],
+          ["pek (değil)", "neredeyse hiç"],
+          ["bilmek", "bilmek"],
+          ["efendim", "efendim"],
+          ["tam", "tam"],
+          ["(at present: şu anda)"],
+          ["şimdiki zaman", "şimdiki zaman"],
+          ["(at least: en azından)"],
+          ["(at least: en azından)", "en az"],
+          ["ben"],
+          ["biliyorum", "bilmek"],
+          ["kim"],
+          ["ben"],
+          ["-dim"],
+          ["-diğim zaman"],
+          ["ben"],
+          ["(got up: kalktım)", "olmak, gelmek"],
+          ["(get up: kalkmak)"],
+          ["bu"],
+          ["sabah", "sabah"],
+          ["ama"],
+          ["ben"],
+          ["sanıyorum", "sanmak"],
+          ["ben"],
+          ["-miş olmalı"],
+          ["(must have been: olmuş olmalı)"],
+          ["(been changed: değişmiş)"],
+          ["değiştirilmiş", "değiştirmek"],
+          ["birkaç"],
+          ["kez", "kez"],
+          ["-den beri"],
+          ["o zaman", "o zaman"]
+        ],
+        "units": [
+          "tam şu anda",
+          "en azından",
+          "(yataktan) kalkmak",
+          "değişmiş olmalıyım (geçmişe ilişkin güçlü tahmin, edilgen)",
+          "o zamandan beri"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bununla ne demek istiyorsun?” dedi Tırtıl sertçe.",
+        "words": [
+          ["ne"],
+          ["(soru yardımcısı)"],
+          ["sen"],
+          ["demek istemek", "demek istemek"],
+          ["ile"],
+          ["bu, o"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["sertçe", "sertçe"]
+        ],
+        "units": ["-le ne demek istiyorsun?"]
+      },
+      {
+        "text": "“Açıkla kendini!”",
+        "words": [["açıkla", "açıklamak"], ["kendini"]],
+        "units": ["ne demek istediğini açıklamak"]
+      }
+    ],
+    [
+      {
+        "text": "“Korkarım kendimi açıklayamam efendim,” dedi Alice, “çünkü ben kendim değilim, anlıyorsunuz ya.”",
+        "words": [
+          ["ben"],
+          ["-emem"],
+          ["açıklamak", "açıklamak"],
+          ["kendimi"],
+          ["ben -im"],
+          ["(I’m afraid: korkarım)", "korkmuş"],
+          ["efendim", "efendim"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["çünkü"],
+          ["ben -im"],
+          ["değil"],
+          ["kendim"],
+          ["siz"],
+          ["anlıyorsunuz", "anlamak"]
+        ],
+        "units": ["açıklayamam (yapamama)", "korkarım, ne yazık ki", "anlıyorsunuz ya, yani"]
+      }
+    ],
+    [
+      {
+        "text": "“Anlamıyorum,” dedi Tırtıl.",
+        "words": [
+          ["ben"],
+          ["-mıyorum"],
+          ["anlamak", "anlamak"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Korkarım daha açık anlatamam,” diye yanıtladı Alice büyük bir kibarlıkla, “çünkü her şeyden önce bunu ben kendim de anlayamıyorum. Bir günde bu kadar çok farklı boyda olmak insanın kafasını çok karıştırıyor.”",
+        "words": [
+          ["ben -im"],
+          ["(I’m afraid: korkarım)", "korkmuş"],
+          ["ben"],
+          ["-emem"],
+          ["ifade etmek", "ifade etmek"],
+          ["onu"],
+          ["daha"],
+          ["açıkça", "açıkça"],
+          ["Alice (kadın adı)"],
+          ["yanıtladı", "yanıtlamak"],
+          ["çok", "çok"],
+          ["kibarca", "kibarca"],
+          ["çünkü"],
+          ["ben"],
+          ["-emiyorum"],
+          ["anlamak", "anlamak"],
+          ["onu"],
+          ["kendim"],
+          ["(to begin with: her şeyden önce)"],
+          ["(to begin with: her şeyden önce)", "başlamak"],
+          ["(to begin with: her şeyden önce)"],
+          ["ve"],
+          ["olmak", "olmak"],
+          ["bu kadar", "bu kadar"],
+          ["çok"],
+          ["farklı", "farklı"],
+          ["boylar", "boy"],
+          ["içinde"],
+          ["bir"],
+          ["gün", "gün"],
+          ["-dir"],
+          ["çok", "çok"],
+          ["kafa karıştırıcı", "kafa karıştırıcı"]
+        ],
+        "units": [
+          "korkarım, ne yazık ki",
+          "açıkça ifade etmek",
+          "ifade edemem (yapamama)",
+          "anlayamıyorum (yapamama)",
+          "her şeyden önce, bir kere"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Hiç de karıştırmıyor,” dedi Tırtıl.",
+        "words": [
+          ["o, bu"],
+          ["değil"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Belki siz henüz böyle bulmamışsınızdır,” dedi Alice, “ama bir krizalite dönüşmeniz gerektiğinde, ki bir gün dönüşeceksiniz, sonra da bir kelebeğe, sanırım siz de bunu biraz tuhaf bulacaksınız, değil mi?”",
+        "words": [
+          ["şey, eh"],
+          ["belki", "belki"],
+          ["siz"],
+          ["(haven’t found: bulmadınız)"],
+          ["bulmuş", "bulmak"],
+          ["onu"],
+          ["böyle", "böyle"],
+          ["henüz", "henüz"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["ama"],
+          ["-diğinde"],
+          ["siz"],
+          ["(have to: zorunda olmak)"],
+          ["(have to: zorunda olmak)"],
+          ["dönüşmek", "dönüşmek"],
+          ["-e"],
+          ["bir"],
+          ["krizalit", "krizalit"],
+          ["siz"],
+          ["-ecek"],
+          ["bir"],
+          ["gün", "gün"],
+          ["siz"],
+          ["biliyorsunuz", "bilmek"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["-den sonra"],
+          ["o, bu"],
+          ["-e"],
+          ["bir"],
+          ["kelebek", "kelebek"],
+          ["ben"],
+          ["(I should think: sanırım)"],
+          ["sanmak", "sanmak"],
+          ["siz -eceksiniz"],
+          ["bulmak, hissetmek", "hissetmek"],
+          ["onu"],
+          ["(a little: biraz)"],
+          ["(a little: biraz)", "az"],
+          ["tuhaf", "tuhaf"],
+          ["(değil mi?)"],
+          ["siz"]
+        ],
+        "units": [
+          "bulmadınız (şimdiye kadar olmamış)",
+          "dönüşmek zorundasınız (zorunluluk)",
+          "-e dönüşmek",
+          "bir gün (ileride)",
+          "biliyorsunuz, hani",
+          "sanırım, herhâlde",
+          "hissedeceksiniz (gelecek)",
+          "biraz"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Hiç de değil,” dedi Tırtıl.",
+        "words": [
+          ["değil"],
+          ["(not a bit: hiç)"],
+          ["(not a bit: hiç)", "parça"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ],
+        "units": ["hiç de değil"]
+      }
+    ],
+    [
+      {
+        "text": "“Belki sizin duygularınız farklıdır,” dedi Alice. “Tek bildiğim, bunun bana çok tuhaf geleceği.”",
+        "words": [
+          ["şey, eh"],
+          ["belki", "belki"],
+          ["sizin"],
+          ["duygular", "duygu"],
+          ["olabilir"],
+          ["olmak", "olmak"],
+          ["farklı", "farklı"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["tüm, tek"],
+          ["ben"],
+          ["biliyorum", "bilmek"],
+          ["-dir"],
+          ["o, bu"],
+          ["-erdi, -ecekti"],
+          ["gelmek (his olarak)", "hissettirmek"],
+          ["çok", "çok"],
+          ["tuhaf", "tuhaf"],
+          ["-e"],
+          ["bana"]
+        ],
+        "units": ["olabilir (olasılık)", "tek bildiğim şu ki", "gelirdi (varsayılan durum)"]
+      }
+    ],
+    [
+      {
+        "text": "“Sana mı!” dedi Tırtıl küçümseyerek.",
+        "words": [
+          ["sen"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["küçümseyerek", "küçümseyerek"]
+        ]
+      },
+      {
+        "text": "“Sen kimsin?”",
+        "words": [["kim"], ["-sin"], ["sen"]]
+      }
+    ],
+    [
+      {
+        "text": "Bu da onları yeniden sohbetin başına döndürdü.",
+        "words": [
+          ["bu da"],
+          ["(brought back: geri getirdi)", "getirmek"],
+          ["onları"],
+          ["geri", "geri"],
+          ["yeniden", "yeniden"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["başlangıç", "başlangıç"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sohbet", "sohbet"]
+        ],
+        "units": ["geri getirmek"]
+      },
+      {
+        "text": "Alice, Tırtıl’ın böyle kısacık laflar etmesine biraz sinirlendi. Dikleşti ve büyük bir ciddiyetle, “Bence önce siz bana kim olduğunuzu söylemelisiniz,” dedi.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["hissetti", "hissetmek"],
+          ["(a little: biraz)"],
+          ["(a little: biraz)", "az"],
+          ["sinirlenmiş", "sinirlenmiş"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl’ın", "tırtıl"],
+          ["(making remarks: laf etmesi)", "yapmak"],
+          ["böyle"],
+          ["çok", "çok"],
+          ["kısa", "kısa"],
+          ["sözler", "söz"],
+          ["ve"],
+          ["o (kadın)"],
+          ["(drew herself up: dikleşti)", "çekmek"],
+          ["kendini"],
+          ["yukarı"],
+          ["ve"],
+          ["dedi", "demek"],
+          ["çok", "çok"],
+          ["ciddiyetle", "ciddiyetle"],
+          ["ben"],
+          ["bence, düşünüyorum", "düşünmek"],
+          ["siz"],
+          ["(ought to: -meli)"],
+          ["(ought to: -meli)"],
+          ["söylemek", "söylemek"],
+          ["bana"],
+          ["kim"],
+          ["siz"],
+          ["-siniz"],
+          ["önce", "önce"]
+        ],
+        "units": [
+          "biraz",
+          "söz söylemek, laf etmek",
+          "dikleşmek, dik durmak",
+          "söylemelisiniz (doğru olan, gereken)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Neden?” dedi Tırtıl.",
+        "words": [["neden"], ["dedi", "demek"], ["(belirli tanımlık)"], ["Tırtıl", "tırtıl"]]
+      }
+    ],
+    [
+      {
+        "text": "İşte kafa karıştırıcı bir soru daha. Alice iyi bir neden bulamadığı, Tırtıl da pek keyifsiz göründüğü için dönüp uzaklaştı.",
+        "words": [
+          ["işte burada", "burada"],
+          ["idi"],
+          ["bir … daha"],
+          ["kafa karıştırıcı", "kafa karıştırıcı"],
+          ["soru", "soru"],
+          ["ve"],
+          ["-diği için"],
+          ["Alice (kadın adı)"],
+          ["-ebildi"],
+          ["(olumsuzluk)"],
+          ["(think of: akla getirmek)", "düşünmek"],
+          ["(think of: akla getirmek)"],
+          ["herhangi bir"],
+          ["iyi", "iyi"],
+          ["neden", "neden"],
+          ["ve"],
+          ["-diği için"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["göründü", "görünmek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["içinde"],
+          ["bir"],
+          ["çok", "çok"],
+          ["hoş olmayan", "hoş olmayan"],
+          ["durum", "durum"],
+          ["(state of mind: ruh hâli)"],
+          ["zihin", "zihin"],
+          ["o (kadın)"],
+          ["döndü", "dönmek"],
+          ["öteye", "uzağa"]
+        ],
+        "units": [
+          "bulamadı (yapamama)",
+          "akla getirmek, bulmak",
+          "ruh hâli",
+          "arkasını dönmek, dönüp gitmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Geri gel!” diye seslendi Tırtıl arkasından.",
+        "words": [
+          ["gel", "gelmek"],
+          ["geri", "geri"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["seslendi", "seslenmek"],
+          ["arkasından"],
+          ["onun (Alice)"]
+        ],
+        "units": ["geri gelmek", "arkasından seslenmek"]
+      },
+      {
+        "text": "“Söyleyecek önemli bir şeyim var!”",
+        "words": [
+          ["benim … var"],
+          ["bir şey"],
+          ["önemli", "önemli"],
+          ["-ecek"],
+          ["söylemek", "söylemek"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bu, doğrusu umut verici geliyordu. Alice dönüp geri geldi.",
+        "words": [
+          ["bu"],
+          ["kulağa geldi", "kulağa gelmek"],
+          ["umut verici", "umut verici"],
+          ["doğrusu, kesinlikle", "kesinlikle"],
+          ["Alice (kadın adı)"],
+          ["döndü", "dönmek"],
+          ["ve"],
+          ["geldi", "gelmek"],
+          ["geri", "geri"],
+          ["yeniden", "yeniden"]
+        ],
+        "units": ["geri gelmek"]
+      }
+    ],
+    [
+      {
+        "text": "“Öfkene hâkim ol,” dedi Tırtıl.",
+        "words": [
+          ["(keep your temper: öfkene hâkim ol)", "korumak"],
+          ["senin"],
+          ["soğukkanlılık", "soğukkanlılık"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ],
+        "units": ["öfkesine hâkim olmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Hepsi bu mu?” dedi Alice, öfkesini elinden geldiğince yutarak.",
+        "words": [
+          ["mı?"],
+          ["bu, o"],
+          ["hepsi"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["yutarak", "yutmak"],
+          ["aşağı"],
+          ["kendi (kadın)"],
+          ["öfke", "öfke"],
+          ["kadar"],
+          ["iyi", "iyi"],
+          ["kadar"],
+          ["o (kadın)"],
+          ["-ebildi"]
+        ],
+        "units": ["yutmak, bastırmak", "elinden geldiğince"]
+      }
+    ],
+    [
+      {
+        "text": "“Hayır,” dedi Tırtıl.",
+        "words": [["hayır"], ["dedi", "demek"], ["(belirli tanımlık)"], ["Tırtıl", "tırtıl"]]
+      }
+    ],
+    [
+      {
+        "text": "Alice, yapacak başka bir işi olmadığına göre beklemesinin bir zararı olmayacağını düşündü. Belki de Tırtıl eninde sonunda ona dinlemeye değer bir şey söylerdi.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["düşündü", "düşünmek"],
+          ["o (kadın)"],
+          ["(might as well: -se de olur)"],
+          ["(might as well: -se de olur)"],
+          ["(might as well: -se de olur)", "iyi"],
+          ["beklemek", "beklemek"],
+          ["-diği için"],
+          ["o (kadın)"],
+          ["vardı", "sahip olmak"],
+          ["hiçbir şey"],
+          ["başka", "başka"],
+          ["-ecek"],
+          ["yapmak", "yapmak"],
+          ["ve"],
+          ["belki", "belki"],
+          ["(after all: sonuçta)"],
+          ["(after all: sonuçta)"],
+          ["o (Tırtıl)"],
+          ["-ebilir"],
+          ["söylemek", "söylemek"],
+          ["ona (Alice)"],
+          ["bir şey"],
+          ["-e değer"],
+          ["dinlemek", "duymak, dinlemek"]
+        ],
+        "units": [
+          "-se de olur, -mesinin zararı yok",
+          "sonuçta, yine de",
+          "söyleyebilir (zayıf olasılık)",
+          "dinlemeye değer (-meye değer)"
+        ]
+      },
+      {
+        "text": "Tırtıl birkaç dakika hiç konuşmadan nargilesini tüttürdü, ama sonunda kollarını çözdü, nargileyi yine ağzından çıkardı ve, “Demek değiştiğini sanıyorsun, öyle mi?” dedi.",
+        "words": [
+          ["boyunca"],
+          ["birkaç"],
+          ["dakika", "dakika"],
+          ["o (Tırtıl)"],
+          ["tüttürdü", "tüttürmek"],
+          ["(durmadan)"],
+          ["-meden"],
+          ["konuşmak", "konuşmak"],
+          ["ama"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)", "son"],
+          ["o (Tırtıl)"],
+          ["(kavuşturduğu kolları) çözdü", "açmak"],
+          ["onun"],
+          ["kollar", "kol"],
+          ["(took out: çıkardı)", "almak"],
+          ["(belirli tanımlık)"],
+          ["nargile", "nargile"],
+          ["dışarı"],
+          ["-den"],
+          ["onun"],
+          ["ağız", "ağız"],
+          ["yine", "yine"],
+          ["ve"],
+          ["dedi", "demek"],
+          ["demek"],
+          ["sen"],
+          ["sanıyorsun", "sanmak"],
+          ["sen -sin"],
+          ["değişmiş", "değişmiş"],
+          ["(soru eki: öyle mi?)"],
+          ["sen"]
+        ],
+        "units": ["durmadan tüttürmek", "sonunda", "-den çıkarmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Korkarım değiştim efendim,” dedi Alice. “Hiçbir şeyi eskisi gibi hatırlayamıyorum, üstelik on dakika boyunca bile aynı boyda kalamıyorum!”",
+        "words": [
+          ["ben -im"],
+          ["(I’m afraid: korkarım)", "korkmuş"],
+          ["ben"],
+          ["öyleyim"],
+          ["efendim", "efendim"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["ben"],
+          ["-emiyorum"],
+          ["hatırlamak", "hatırlamak"],
+          ["şeyler", "şey"],
+          ["gibi"],
+          ["ben"],
+          ["(as I used: eskisi gibi)", "alışkın olmak"],
+          ["ve"],
+          ["ben"],
+          ["-mıyorum"],
+          ["korumak", "korumak"],
+          ["(belirli tanımlık)"],
+          ["aynı", "aynı"],
+          ["boy", "boy"],
+          ["boyunca"],
+          ["on"],
+          ["dakika", "dakika"],
+          ["üst üste, aralıksız", "aralıksız"]
+        ],
+        "units": ["korkarım, ne yazık ki", "hatırlayamıyorum (yapamama)"]
+      }
+    ],
+    [
+      {
+        "text": "“Hangi şeyleri hatırlayamıyorsun?” dedi Tırtıl.",
+        "words": [
+          ["-emiyorsun"],
+          ["hatırlamak", "hatırlamak"],
+          ["hangi"],
+          ["şeyler", "şey"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ],
+        "units": ["hatırlayamıyorsun (yapamama)"]
+      }
+    ],
+    [
+      {
+        "text": "“Şey, ‘Küçük çalışkan arı nasıl da…’ şiirini okumaya çalıştım, ama hepsi başka türlü çıktı!”",
+        "words": [
+          ["şey, eh"],
+          ["ben (I’ve tried: denedim)"],
+          ["denedim, çalıştım", "çalışmak"],
+          ["(mastar eki: -mek)"],
+          ["(ezberden) okumak", "söylemek"],
+          ["nasıl da", "nasıl"],
+          ["(eski: does; vurgu için)"],
+          ["(belirli tanımlık)"],
+          ["küçük", "küçük"],
+          ["çalışkan", "çalışkan, meşgul"],
+          ["arı", "arı"],
+          ["ama"],
+          ["o, bu"],
+          ["hepsi"],
+          ["çıktı", "çıkmak, gelmek"],
+          ["farklı, başka türlü", "farklı"]
+        ],
+        "units": ["denedim (şu ana kadar yapılmış)"]
+      },
+      {
+        "text": "Alice çok hüzünlü bir sesle yanıtladı.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["yanıtladı", "yanıtlamak"],
+          ["ile"],
+          ["bir"],
+          ["çok", "çok"],
+          ["hüzünlü", "hüzünlü"],
+          ["ses", "ses"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“‘Yaşlandın, William Baba’ şiirini oku,” dedi Tırtıl.",
+        "words": [
+          ["ezberden oku", "ezberden okumak, tekrarlamak"],
+          ["sen"],
+          ["-sin"],
+          ["yaşlı", "yaşlı"],
+          ["Baba", "baba"],
+          ["William (erkek adı)"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Alice ellerini kavuşturdu ve başladı:",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["kavuşturdu", "kavuşturmak"],
+          ["kendi (kadın)"],
+          ["eller", "el"],
+          ["ve"],
+          ["başladı", "başlamak"]
+        ],
+        "units": ["ellerini kavuşturmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Yaşlandın, William Baba,” dedi genç adam, “saçların da bembeyaz oldu. Yine de durmadan baş aşağı duruyorsun. Sence bu yaşta bu doğru mu?”",
+        "words": [
+          ["sen"],
+          ["-sin"],
+          ["yaşlı", "yaşlı"],
+          ["Baba", "baba"],
+          ["William (erkek adı)"],
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["adam", "adam"],
+          ["dedi", "demek"],
+          ["ve"],
+          ["senin"],
+          ["saç", "saç"],
+          ["(has become: oldu)"],
+          ["olmuş", "olmak"],
+          ["çok", "çok"],
+          ["beyaz", "beyaz"],
+          ["ve"],
+          ["yine de", "yine de"],
+          ["sen"],
+          ["durmadan", "durmadan"],
+          ["duruyorsun", "durmak"],
+          ["üzerinde"],
+          ["senin"],
+          ["baş", "baş"],
+          ["(soru yardımcısı)"],
+          ["sen"],
+          ["düşünmek", "düşünmek"],
+          ["-de"],
+          ["senin"],
+          ["yaş", "yaş"],
+          ["o, bu"],
+          ["-dir"],
+          ["doğru", "doğru"]
+        ],
+        "units": [
+          "oldu (sonucu şimdi görülen değişim)",
+          "yine de, buna rağmen",
+          "baş aşağı durmak, amuda kalkmak",
+          "bu yaşta, onun yaşında"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Gençliğimde,” diye yanıtladı William Baba oğluna, “bunun beyne zarar verebileceğinden korkardım. Ama artık bende beyin olmadığından kesinlikle emin olduğuma göre, eh, tekrar tekrar yapıyorum.”",
+        "words": [
+          ["-de"],
+          ["benim"],
+          ["gençlik", "gençlik"],
+          ["Baba", "baba"],
+          ["William (erkek adı)"],
+          ["yanıtladı", "yanıtlamak"],
+          ["-e"],
+          ["onun (erkek)"],
+          ["oğul", "oğul"],
+          ["ben"],
+          ["korkardım", "korkmak"],
+          ["o, bu"],
+          ["-ebilir"],
+          ["zarar vermek", "zarar vermek"],
+          ["(belirli tanımlık)"],
+          ["beyin", "beyin"],
+          ["ama"],
+          ["artık", "şimdi"],
+          ["(now that: artık -diğine göre)"],
+          ["ben -im"],
+          ["tamamen", "tamamen"],
+          ["emin", "emin"],
+          ["ben"],
+          ["var", "sahip olmak"],
+          ["hiç (beyin)"],
+          ["(ünlem) eh, işte"],
+          ["ben"],
+          ["yapıyorum", "yapmak"],
+          ["onu"],
+          ["tekrar", "tekrar"],
+          ["ve"],
+          ["tekrar", "tekrar"]
+        ],
+        "units": ["zarar verebilir (zayıf olasılık)", "artık -diğine göre", "tekrar tekrar"]
+      }
+    ],
+    [
+      {
+        "text": "“Yaşlandın,” dedi delikanlı, “daha önce de söylediğim gibi, üstelik olağanüstü şişmanladın. Yine de kapıdan içeri geriye takla atarak girdin. Söyler misin, bunun nedeni nedir?”",
+        "words": [
+          ["sen"],
+          ["-sin"],
+          ["yaşlı", "yaşlı"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["delikanlı", "delikanlı"],
+          ["gibi"],
+          ["ben"],
+          ["söyledim", "söz etmek"],
+          ["daha önce", "daha önce"],
+          ["ve"],
+          ["(have grown: oldun)"],
+          ["olmuş", "olmak, hâline gelmek"],
+          ["çok, son derece"],
+          ["olağanüstü", "olağanüstü"],
+          ["şişman", "şişman"],
+          ["yine de"],
+          ["sen"],
+          ["(takla) attın", "dönmek"],
+          ["bir"],
+          ["geriye takla", "geriye takla"],
+          ["içeri"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["lütfen (eski)", "lütfen"],
+          ["ne"],
+          ["-dir"],
+          ["(belirli tanımlık)"],
+          ["neden", "neden"],
+          ["-in"],
+          ["bu, o"]
+        ],
+        "units": ["oldun (sonucu şimdi görülen değişim)", "takla atmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Gençliğimde,” dedi bilge, kır saçlarını sallayarak, “şu merhemi kullanarak bütün eklemlerimi esnek tuttum. Kutusu bir şilin. İzin ver de sana birkaç tane satayım?”",
+        "words": [
+          ["-de"],
+          ["benim"],
+          ["gençlik", "gençlik"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["bilge", "bilge"],
+          ["-ken, -erek"],
+          ["o (erkek)"],
+          ["salladı", "sallamak"],
+          ["onun (erkek)"],
+          ["kır, gri", "gri"],
+          ["saçlar, bukleler", "bukle"],
+          ["ben"],
+          ["tuttum", "tutmak"],
+          ["bütün"],
+          ["benim"],
+          ["kollar ve bacaklar", "kol ya da bacak"],
+          ["çok", "çok"],
+          ["esnek", "esnek"],
+          ["-erek, ile"],
+          ["(belirli tanımlık)"],
+          ["kullanım", "kullanım"],
+          ["-in"],
+          ["bu"],
+          ["merhem", "merhem"],
+          ["bir"],
+          ["şilin", "şilin"],
+          ["(her biri için)"],
+          ["kutu", "kutu"],
+          ["izin ver", "izin vermek"],
+          ["bana"],
+          ["(mastar eki: -mek)"],
+          ["satmak", "satmak"],
+          ["sana"],
+          ["bir"],
+          ["bir iki tane", "çift, birkaç tane"]
+        ],
+        "units": ["izin verin de -eyim", "-i kullanarak"]
+      }
+    ],
+    [
+      {
+        "text": "“Yaşlandın,” dedi delikanlı, “çenen de içyağından daha sert bir şey için fazla zayıf. Yine de kazı kemikleri ve gagasıyla birlikte bitirdin. Söyler misin, bunu nasıl becerdin?”",
+        "words": [
+          ["sen"],
+          ["-sin"],
+          ["yaşlı", "yaşlı"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["delikanlı", "delikanlı"],
+          ["ve"],
+          ["senin"],
+          ["çene", "çene"],
+          ["-dir"],
+          ["fazla", "fazla"],
+          ["zayıf", "zayıf"],
+          ["için"],
+          ["herhangi bir şey"],
+          ["daha sert", "sert"],
+          ["-den"],
+          ["içyağı", "içyağı"],
+          ["yine de"],
+          ["sen"],
+          ["bitirdin", "bitirmek"],
+          ["(belirli tanımlık)"],
+          ["kaz", "kaz"],
+          ["ile birlikte"],
+          ["(belirli tanımlık)"],
+          ["kemikler", "kemik"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["gaga", "gaga"],
+          ["lütfen (eski)", "lütfen"],
+          ["nasıl", "nasıl"],
+          ["(geçmiş zaman soru yardımcısı)"],
+          ["sen"],
+          ["becermek", "becermek"],
+          ["(mastar eki: -mek)"],
+          ["yapmak", "yapmak"],
+          ["onu"]
+        ],
+        "units": [
+          "… için fazla zayıf (gereğinden fazla)",
+          "-den daha sert (karşılaştırma)",
+          "yapmayı becermek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Gençliğimde,” dedi babası, “hukuka merak saldım ve her davayı karımla tartıştım. Bunun çeneme kazandırdığı kas gücü de ömrümün geri kalanına yetti.”",
+        "words": [
+          ["-de"],
+          ["benim"],
+          ["gençlik", "gençlik"],
+          ["dedi", "demek"],
+          ["onun (erkek)"],
+          ["baba", "baba"],
+          ["ben"],
+          ["(took to: merak saldım)", "almak"],
+          ["(take to: merak salmak)"],
+          ["(belirli tanımlık)"],
+          ["hukuk", "hukuk"],
+          ["ve"],
+          ["tartıştım", "tartışmak"],
+          ["her"],
+          ["dava", "dava"],
+          ["ile"],
+          ["benim"],
+          ["karı, eş", "karı, eş"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["kas (gücü)", "kaslara ait"],
+          ["güç", "güç"],
+          ["-diği"],
+          ["o, bu"],
+          ["verdi", "vermek"],
+          ["-e"],
+          ["benim"],
+          ["çene", "çene"],
+          ["(has lasted: yetti)"],
+          ["yetmiş, sürmüş", "sürmek"],
+          ["(belirli tanımlık)"],
+          ["geri kalan", "geri kalan"],
+          ["-in"],
+          ["benim"],
+          ["ömür", "ömür"]
+        ],
+        "units": [
+          "merak salmak, yönelmek",
+          "sürdü, yetti (geçmişten bugüne)",
+          "ömrünün geri kalanı"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Yaşlandın,” dedi delikanlı, “insan gözünün hâlâ eskisi kadar keskin olduğunu pek düşünmez. Yine de burnunun ucunda bir yılan balığını dengede tuttun. Seni bu kadar müthiş becerikli yapan ne?”",
+        "words": [
+          ["sen"],
+          ["-sin"],
+          ["yaşlı", "yaşlı"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["delikanlı", "delikanlı"],
+          ["insan (genel)"],
+          ["-erdi"],
+          ["pek (değil)", "neredeyse hiç"],
+          ["sanmak", "sanmak"],
+          ["-diğini"],
+          ["senin"],
+          ["göz", "göz"],
+          ["-dir (aktarılan söz)"],
+          ["kadar"],
+          ["şaşmaz, sabit", "sabit"],
+          ["kadar"],
+          ["her zamanki", "her zaman"],
+          ["yine de"],
+          ["sen"],
+          ["dengede tuttun", "dengede tutmak"],
+          ["bir"],
+          ["yılan balığı", "yılan balığı"],
+          ["üzerinde"],
+          ["(belirli tanımlık)"],
+          ["uç", "uç"],
+          ["-in"],
+          ["senin"],
+          ["burun", "burun"],
+          ["ne"],
+          ["yaptı, kıldı", "kılmak"],
+          ["seni"],
+          ["bu kadar", "bu kadar"],
+          ["müthiş, son derece", "son derece"],
+          ["becerikli, akıllı", "akıllı"]
+        ],
+        "units": ["pek sanmazdı (varsayılan durum)", "her zamanki kadar …"]
+      }
+    ],
+    [
+      {
+        "text": "“Üç soruya yanıt verdim, bu kadarı yeter,” dedi babası. “Havalara girme!",
+        "words": [
+          ["ben"],
+          ["(have answered: yanıtladım)"],
+          ["yanıtlamış", "yanıtlamak"],
+          ["üç"],
+          ["soru", "soru"],
+          ["ve"],
+          ["bu"],
+          ["-dir"],
+          ["yeterli", "yeterli"],
+          ["dedi", "demek"],
+          ["onun (erkek)"],
+          ["baba", "baba"],
+          ["(olumsuz emir: -me)"],
+          ["(give yourself airs: havalara girmek)", "vermek"],
+          ["kendine"],
+          ["hava, çalım", "hava, tavır"]
+        ],
+        "units": ["yanıtladım (şu ana kadar yapılmış)", "havalara girmek, büyüklük taslamak"]
+      },
+      {
+        "text": "Bütün gün böyle saçmalıkları dinleyebileceğimi mi sanıyorsun?",
+        "words": [
+          ["(soru yardımcısı)"],
+          ["sen"],
+          ["sanmak", "sanmak"],
+          ["ben"],
+          ["-ebilir"],
+          ["dinlemek", "dinlemek"],
+          ["bütün"],
+          ["gün", "gün"],
+          ["(listen to: -i dinlemek)"],
+          ["böyle"],
+          ["saçmalık", "şey, saçmalık"]
+        ],
+        "units": ["dinlemek", "dinleyebilirim (yapabilme)", "bütün gün"]
+      },
+      {
+        "text": "Defol, yoksa seni tekmeyle merdivenden aşağı yuvarlarım!”",
+        "words": [
+          ["(be off: defol)", "olmak"],
+          ["(be off: defol)"],
+          ["yoksa"],
+          ["ben -eceğim"],
+          ["tekmelemek", "tekmelemek"],
+          ["seni"],
+          ["aşağı"],
+          ["merdiven", "basamak"]
+        ],
+        "units": ["defolmak, çekip gitmek", "tekmelerim (tehdit, gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "“Bu doğru söylenmedi,” dedi Tırtıl.",
+        "words": [
+          ["bu, o"],
+          ["(is said: söylendi)"],
+          ["değil"],
+          ["söylenmiş", "söylemek"],
+          ["doğru", "doğru"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ],
+        "units": ["söyleniyor, söylendi (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "“Korkarım tam doğru değil,” dedi Alice çekingen çekingen, “sözcüklerin bazıları değişmiş.”",
+        "words": [
+          ["değil"],
+          ["tam", "tam olarak"],
+          ["doğru", "doğru"],
+          ["ben -im"],
+          ["(I’m afraid: korkarım)", "korkmuş"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["çekingence", "çekingence"],
+          ["bazıları"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sözcükler", "sözcük"],
+          ["(have got altered: değişmiş)"],
+          ["(got altered: değişmiş)"],
+          ["değişmiş", "değiştirmek"]
+        ],
+        "units": [
+          "tam olarak değil",
+          "korkarım, ne yazık ki",
+          "değişmiş (istemeden olmuş değişiklik, edilgen)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Baştan sona yanlış,” dedi Tırtıl kesin bir dille ve birkaç dakika sessizlik oldu.",
+        "words": [
+          ["o, bu"],
+          ["-dir"],
+          ["yanlış", "yanlış"],
+          ["-den"],
+          ["baş", "başlangıç"],
+          ["-e"],
+          ["son", "son"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["kesin bir dille", "kesinlikle"],
+          ["ve"],
+          ["(there was: vardı)"],
+          ["vardı"],
+          ["sessizlik", "sessizlik"],
+          ["boyunca"],
+          ["birkaç"],
+          ["dakika", "dakika"]
+        ],
+        "units": ["baştan sona"]
+      }
+    ],
+    [
+      {
+        "text": "Önce Tırtıl konuştu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["idi"],
+          ["(belirli tanımlık)"],
+          ["ilk", "ilk"],
+          ["-en"],
+          ["konuşmak", "konuşmak"]
+        ],
+        "units": ["ilk konuşan (-en ilk kişi)"]
+      }
+    ],
+    [
+      {
+        "text": "“Ne boyda olmak istiyorsun?” diye sordu.",
+        "words": [
+          ["ne, hangi"],
+          ["boy", "boy"],
+          ["(soru yardımcısı)"],
+          ["sen"],
+          ["istemek", "istemek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["o (Tırtıl)"],
+          ["sordu", "sormak"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Ah, boy konusunda titiz değilim,” diye aceleyle yanıtladı Alice, “yalnız insan bu kadar sık değişmekten hoşlanmıyor, bilirsiniz.”",
+        "words": [
+          ["ah"],
+          ["ben -im"],
+          ["değil"],
+          ["titiz", "titiz, seçici"],
+          ["(as to: konusunda)"],
+          ["(as to: konusunda)"],
+          ["boy", "boy"],
+          ["Alice (kadın adı)"],
+          ["aceleyle", "aceleyle"],
+          ["yanıtladı", "yanıtlamak"],
+          ["yalnız, ama"],
+          ["insan (genel)"],
+          ["-mez"],
+          ["hoşlanmak", "hoşlanmak"],
+          ["değişmek", "değişmek"],
+          ["bu kadar", "bu kadar"],
+          ["sık", "sık sık"],
+          ["siz"],
+          ["bilirsiniz", "bilmek"]
+        ],
+        "units": ["konusunda, -e gelince", "bilirsiniz, hani"]
+      }
+    ],
+    [
+      {
+        "text": "“Bilmem,” dedi Tırtıl.",
+        "words": [
+          ["ben"],
+          ["-mem"],
+          ["bilmek", "bilmek"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Alice hiçbir şey söylemedi. Ömründe hiç bu kadar çok karşı çıkılmamıştı ona ve sabrının taşmaya başladığını hissediyordu.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["söyledi", "söylemek"],
+          ["hiçbir şey"],
+          ["o (kadın)"],
+          ["(had been contradicted: karşı çıkılmıştı)"],
+          ["hiç", "hiçbir zaman"],
+          ["(been contradicted: karşı çıkılmış)"],
+          ["bu kadar", "bu kadar"],
+          ["çok", "çok"],
+          ["karşı çıkılmış", "karşı çıkmak"],
+          ["içinde"],
+          ["kendi (kadın)"],
+          ["ömür", "ömür"],
+          ["daha önce", "daha önce"],
+          ["ve"],
+          ["o (kadın)"],
+          ["hissetti", "hissetmek"],
+          ["-diğini"],
+          ["o (kadın)"],
+          ["(was losing: kaybediyordu)"],
+          ["kaybediyor", "kaybetmek"],
+          ["kendi (kadın)"],
+          ["sabır, soğukkanlılık", "soğukkanlılık"]
+        ],
+        "units": [
+          "hiç karşı çıkılmamıştı (daha önce olmamış, edilgen)",
+          "kaybediyordu (o anda süren eylem)",
+          "öfkelenmek, tepesi atmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Şimdi hâlinden memnun musun?” dedi Tırtıl.",
+        "words": [
+          ["mısın?"],
+          ["sen"],
+          ["memnun", "memnun"],
+          ["şimdi", "şimdi"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Eh, sizin için sakıncası yoksa biraz daha büyük olmak isterdim efendim,” dedi Alice. “Üç inç öyle berbat bir boy ki.”",
+        "words": [
+          ["şey, eh"],
+          ["ben"],
+          ["(I should like: isterdim)"],
+          ["istemek", "istemek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["(a little: biraz)"],
+          ["(a little: biraz)", "az"],
+          ["daha büyük", "büyük"],
+          ["efendim", "efendim"],
+          ["eğer"],
+          ["siz"],
+          ["-mezseniz"],
+          ["sakınca görmek", "sakınca görmek"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["üç"],
+          ["inç", "inç"],
+          ["-dir"],
+          ["öyle"],
+          ["bir"],
+          ["berbat", "berbat"],
+          ["boy", "boy, yükseklik"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"]
+        ],
+        "units": ["-mek isterdim", "biraz", "sakıncası yoksa"]
+      }
+    ],
+    [
+      {
+        "text": "“Gayet güzel bir boydur!” dedi Tırtıl öfkeyle ve konuşurken dimdik doğruldu (boyu tam üç inçti).",
+        "words": [
+          ["o, bu"],
+          ["-dir"],
+          ["bir"],
+          ["çok", "çok"],
+          ["iyi", "iyi"],
+          ["boy", "boy, yükseklik"],
+          ["gerçekten", "gerçekten"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["öfkeyle", "öfkeyle"],
+          ["dikerek", "dikmek, kaldırmak"],
+          ["kendini"],
+          ["dimdik", "dik"],
+          ["-ken"],
+          ["o (Tırtıl)"],
+          ["konuştu", "konuşmak"],
+          ["o (Tırtıl)"],
+          ["idi"],
+          ["tam", "tam olarak"],
+          ["üç"],
+          ["inç", "inç"],
+          ["boyunda, yüksek", "yüksek"]
+        ],
+        "units": ["dimdik doğrulmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Ama ben buna alışkın değilim!” diye yalvardı zavallı Alice acıklı bir sesle.",
+        "words": [
+          ["ama"],
+          ["ben -im"],
+          ["değil"],
+          ["alışkın", "alışkın"],
+          ["-e"],
+          ["ona, buna"],
+          ["yalvardı", "yalvarmak"],
+          ["zavallı", "zavallı"],
+          ["Alice (kadın adı)"],
+          ["ile"],
+          ["bir"],
+          ["acıklı", "acıklı"],
+          ["ses tonu", "ses tonu"]
+        ],
+        "units": ["-e alışkın olmak"]
+      },
+      {
+        "text": "İçinden de, “Keşke bu yaratıklar bu kadar çabuk alınmasa!” diye geçirdi.",
+        "words": [
+          ["ve"],
+          ["o (kadın)"],
+          ["düşündü", "düşünmek"],
+          ["(içinden, kendince)"],
+          ["kendi"],
+          ["ben"],
+          ["keşke, dilerim", "dilemek"],
+          ["(belirli tanımlık)"],
+          ["yaratıklar", "yaratık"],
+          ["-mese"],
+          ["(be offended: alınmak)"],
+          ["bu kadar", "bu kadar"],
+          ["kolayca", "kolayca"],
+          ["alınmış, gücenmiş", "gücendirmek"]
+        ],
+        "units": ["keşke -mese (şikâyet edilen durum için dilek)", "gücenmek, alınmak (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "“Zamanla alışırsın,” dedi Tırtıl. Sonra nargileyi ağzına götürüp yeniden içmeye başladı.",
+        "words": [
+          ["sen -eceksin"],
+          ["(get used to: alışmak)", "olmak"],
+          ["alışkın", "alışkın"],
+          ["-e"],
+          ["ona, buna"],
+          ["(in time: zamanla)"],
+          ["zaman", "zaman"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["ve"],
+          ["o (Tırtıl)"],
+          ["koydu", "koymak"],
+          ["(belirli tanımlık)"],
+          ["nargile", "nargile"],
+          ["içine"],
+          ["onun"],
+          ["ağız", "ağız"],
+          ["ve"],
+          ["başladı", "başlamak"],
+          ["tüttürmek, içmek", "tüttürmek"],
+          ["yeniden", "yeniden"]
+        ],
+        "units": ["olacaksın (gelecek)", "-e alışmak", "zamanla"]
+      }
+    ],
+    [
+      {
+        "text": "Alice bu kez onun yeniden konuşmaya karar vermesini sabırla bekledi.",
+        "words": [
+          ["bu"],
+          ["kez", "kez"],
+          ["Alice (kadın adı)"],
+          ["bekledi", "beklemek"],
+          ["sabırla", "sabırla"],
+          ["-e kadar"],
+          ["o (Tırtıl)"],
+          ["karar verdi, istedi", "seçmek, istemek"],
+          ["(mastar eki: -mek)"],
+          ["konuşmak", "konuşmak"],
+          ["yeniden", "yeniden"]
+        ],
+        "units": ["bu kez"]
+      },
+      {
+        "text": "Bir iki dakika sonra Tırtıl nargileyi ağzından çıkardı, bir iki kez esnedi ve silkindi.",
+        "words": [
+          ["içinde, sonra"],
+          ["bir"],
+          ["dakika", "dakika"],
+          ["veya"],
+          ["iki"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["(took out: çıkardı)", "almak"],
+          ["(belirli tanımlık)"],
+          ["nargile", "nargile"],
+          ["dışarı"],
+          ["-den"],
+          ["onun"],
+          ["ağız", "ağız"],
+          ["ve"],
+          ["esnedi", "esnemek"],
+          ["bir kez", "bir kez"],
+          ["veya"],
+          ["iki kez", "iki kez"],
+          ["ve"],
+          ["silkti", "silkmek"],
+          ["kendini"]
+        ],
+        "units": ["bir iki dakika", "-den çıkarmak", "bir iki kez", "silkinmek"]
+      },
+      {
+        "text": "Sonra mantardan indi ve otların arasında sürünerek uzaklaştı. Giderken yalnızca şunu söyledi: “Bir yanı seni uzatır, öbür yanı kısaltır.”",
+        "words": [
+          ["sonra", "sonra"],
+          ["o (Tırtıl)"],
+          ["(got down: indi)", "gelmek, olmak"],
+          ["aşağı"],
+          ["-den, üstünden"],
+          ["(belirli tanımlık)"],
+          ["mantar", "mantar"],
+          ["ve"],
+          ["süründü", "sürünmek"],
+          ["uzağa", "uzağa"],
+          ["içinde"],
+          ["(belirli tanımlık)"],
+          ["ot, çimen", "ot, çimen"],
+          ["yalnızca", "yalnızca"],
+          ["söyleyerek", "söylemek, belirtmek"],
+          ["-ken"],
+          ["o (Tırtıl)"],
+          ["gitti", "gitmek"],
+          ["bir"],
+          ["yan", "yan"],
+          ["-ecek"],
+          ["-tirmek (yaptırmak)", "yaptırmak"],
+          ["seni"],
+          ["olmak, büyümek", "hâline gelmek, büyümek"],
+          ["daha uzun", "uzun"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["öbür"],
+          ["yan", "yan"],
+          ["-ecek"],
+          ["-tirmek (yaptırmak)", "yaptırmak"],
+          ["seni"],
+          ["olmak", "hâline gelmek"],
+          ["daha kısa", "kısa"]
+        ],
+        "units": [
+          "inmek",
+          "sürünerek uzaklaşmak",
+          "seni büyütecek (birinin bir şey yapmasına yol açma)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Neyin bir yanı?",
+        "words": [["bir"], ["yan", "yan"], ["-in"], ["ne"]]
+      },
+      {
+        "text": "Neyin öbür yanı?” diye düşündü Alice kendi kendine.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["öbür"],
+          ["yan", "yan"],
+          ["-in"],
+          ["ne"],
+          ["düşündü", "düşünmek"],
+          ["Alice (kadın adı)"],
+          ["-e"],
+          ["kendi"]
+        ],
+        "units": ["kendi kendine düşünmek, içinden geçirmek"]
+      }
+    ],
+    [
+      {
+        "text": "“Mantarın,” dedi Tırtıl, sanki Alice bunu yüksek sesle sormuş gibi. Bir an sonra da gözden kayboldu.",
+        "words": [
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["mantar", "mantar"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Tırtıl", "tırtıl"],
+          ["tıpkı", "tam, tıpkı"],
+          ["gibi"],
+          ["(as if: sanki)"],
+          ["o (kadın)"],
+          ["(had asked: sormuştu)"],
+          ["sormuş", "sormak"],
+          ["onu"],
+          ["yüksek sesle", "yüksek sesle"],
+          ["ve"],
+          ["içinde"],
+          ["bir … daha"],
+          ["an", "an"],
+          ["o (Tırtıl)"],
+          ["idi"],
+          ["(out of sight: gözden uzak)"],
+          ["(out of sight: gözden uzak)"],
+          ["görüş", "görüş"]
+        ],
+        "units": [
+          "tıpkı … gibi, sanki",
+          "sormuş (gerçek olmayan durum, sanki ile)",
+          "bir an sonra",
+          "gözden kaybolmuş, görünmez"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Alice bir dakika boyunca mantara düşünceli düşünceli bakakaldı, iki yanının hangileri olduğunu çıkarmaya çalıştı. Mantar tam yuvarlak olduğundan bu ona çok zor bir soru gibi geldi.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["kaldı", "kalmak"],
+          ["bakarak", "bakmak"],
+          ["düşünceli düşünceli", "düşünceli bir şekilde"],
+          ["(look at: bakmak)"],
+          ["(belirli tanımlık)"],
+          ["mantar", "mantar"],
+          ["boyunca"],
+          ["bir"],
+          ["dakika", "dakika"],
+          ["çalışarak", "çalışmak"],
+          ["(mastar eki: -mek)"],
+          ["(make out: çıkarmak)", "yapmak"],
+          ["(make out: çıkarmak)"],
+          ["hangileri"],
+          ["idi"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["yanlar", "yan"],
+          ["-in"],
+          ["onun (mantar)"],
+          ["ve"],
+          ["-diği için"],
+          ["o (mantar)"],
+          ["idi"],
+          ["tam, kusursuzca", "tamamen"],
+          ["yuvarlak", "yuvarlak"],
+          ["o (kadın)"],
+          ["buldu", "bulmak"],
+          ["bunu"],
+          ["bir"],
+          ["çok", "çok"],
+          ["zor", "zor"],
+          ["soru", "soru"]
+        ],
+        "units": ["bakmak", "çıkarmak, anlamak"]
+      },
+      {
+        "text": "Ama sonunda kollarını uzanabildikleri kadar mantarın çevresine doladı ve iki eliyle kenarından birer parça kopardı.",
+        "words": [
+          ["ama, yine de", "ancak"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)", "son"],
+          ["o (kadın)"],
+          ["uzattı", "uzatmak"],
+          ["kendi (kadın)"],
+          ["kollar", "kol"],
+          ["çevresine"],
+          ["onun (mantar)"],
+          ["kadar"],
+          ["uzağa", "uzak"],
+          ["kadar"],
+          ["onlar (kollar)"],
+          ["-ebildi"],
+          ["uzanmak, gitmek", "gitmek"],
+          ["ve"],
+          ["(broke off: kopardı)", "kırmak"],
+          ["(break off: koparmak)"],
+          ["bir"],
+          ["parça", "parça"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["kenar", "kenar"],
+          ["ile"],
+          ["her"],
+          ["el", "el"]
+        ],
+        "units": ["sonunda", "-diği kadar", "koparmak", "uzanabildi (elverdiği ölçü)"]
+      }
+    ],
+    [
+      {
+        "text": "“Peki şimdi hangisi hangisi?” dedi kendi kendine ve etkisini denemek için sağ elindeki parçadan azıcık kemirdi. Hemen ardından çenesinin altında şiddetli bir darbe hissetti: Çenesi ayağına çarpmıştı!",
+        "words": [
+          ["peki"],
+          ["şimdi", "şimdi"],
+          ["hangisi"],
+          ["-dir", "olmak"],
+          ["hangisi"],
+          ["o (kadın)"],
+          ["dedi", "demek"],
+          ["-e"],
+          ["kendisi (kadın)"],
+          ["ve"],
+          ["azıcık kemirdi", "kemirmek"],
+          ["(a little: biraz)"],
+          ["(a little: biraz)"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["sağ eldeki", "sağ taraftaki"],
+          ["parça", "parça"],
+          ["(mastar eki: -mek)"],
+          ["denemek", "denemek"],
+          ["(belirli tanımlık)"],
+          ["etkisini", "etki"],
+          ["(belirli tanımlık)"],
+          ["sonraki", "sonraki"],
+          ["an", "an"],
+          ["o (kadın)"],
+          ["hissetti", "hissetmek"],
+          ["bir"],
+          ["şiddetli", "şiddetli"],
+          ["darbe", "darbe"],
+          ["altında"],
+          ["onun (kadın)"],
+          ["çenesi", "çene"],
+          ["o"],
+          ["(had struck: çarpmıştı)"],
+          ["çarpmış", "çarpmak"],
+          ["onun (kadın)"],
+          ["ayağına", "ayak"]
+        ],
+        "units": [
+          "hangisi hangisi",
+          "kendi kendine söylemek",
+          "-den biraz",
+          "hemen ardından",
+          "çarpmıştı (daha önce olmuş bitmiş)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bu çok ani değişiklik onu epeyce korkuttu, ama kaybedecek vakti olmadığını hissediyordu, çünkü hızla küçülüyordu. Bu yüzden hemen öbür parçadan biraz yemeye koyuldu.",
+        "words": [
+          ["o (kadın)"],
+          ["(was frightened: korktu)"],
+          ["(a good deal: epeyce)"],
+          ["(a good deal: epeyce)", "iyi"],
+          ["(a good deal: epeyce)", "miktar"],
+          ["korkutulmuş", "korkutmak"],
+          ["tarafından"],
+          ["bu"],
+          ["çok", "çok"],
+          ["ani", "ani"],
+          ["değişiklik", "değişiklik"],
+          ["ama"],
+          ["o (kadın)"],
+          ["hissetti", "hissetmek"],
+          ["(yan cümle bağlacı: -diğini)"],
+          ["(there was: vardı)"],
+          ["vardı", "olmak"],
+          ["hiç"],
+          ["vakit", "vakit"],
+          ["(mastar eki: -mek)"],
+          ["(be lost: kaybedilmek)"],
+          ["kaybedilecek", "kaybetmek"],
+          ["çünkü"],
+          ["o (kadın)"],
+          ["(was shrinking: küçülüyordu)"],
+          ["küçülüyor", "küçülmek"],
+          ["hızla", "hızla"],
+          ["bu yüzden"],
+          ["o (kadın)"],
+          ["(set to work: işe koyuldu)", "koymak"],
+          ["(set to work: işe koyuldu)"],
+          ["iş", "iş"],
+          ["(at once: hemen)"],
+          ["(at once: hemen)", "bir kez"],
+          ["(mastar eki: -mek)"],
+          ["yemek", "yemek"],
+          ["biraz"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["öbür"],
+          ["parça", "parça"]
+        ],
+        "units": [
+          "epeyce, bayağı",
+          "tarafından korkutuldu (edilgen)",
+          "kaybedecek vakit yok",
+          "küçülüyordu (o sırada süren eylem)",
+          "işe koyulmak",
+          "hemen, derhal"
+        ]
+      },
+      {
+        "text": "Çenesi ayağına öyle sıkı bastırılmıştı ki ağzını açacak yer neredeyse yoktu; ama sonunda bunu başardı ve sol elindeki parçadan bir lokma yutabildi.",
+        "words": [
+          ["onun (kadın)"],
+          ["çenesi", "çene"],
+          ["(was pressed: bastırılmıştı)"],
+          ["bastırılmış", "bastırmak"],
+          ["öyle"],
+          ["sıkıca", "sıkıca"],
+          ["-e doğru"],
+          ["onun (kadın)"],
+          ["ayağına", "ayak"],
+          ["ki"],
+          ["(there was: vardı)"],
+          ["vardı", "olmak"],
+          ["neredeyse hiç", "neredeyse hiç"],
+          ["yer", "yer"],
+          ["(mastar eki: -mek)"],
+          ["açmak", "açmak"],
+          ["onun (kadın)"],
+          ["ağzını", "ağız"],
+          ["ama"],
+          ["o (kadın)"],
+          ["yaptı", "yapmak"],
+          ["bunu"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)", "son olarak"],
+          ["ve"],
+          ["başardı", "başarmak"],
+          ["(mastar eki: -mek)"],
+          ["yutmak", "yutmak"],
+          ["bir"],
+          ["lokma", "lokma"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["sol eldeki", "sol taraftaki"],
+          ["parça", "parça"]
+        ],
+        "units": [
+          "bastırılmıştı (edilgen)",
+          "öyle sıkı ki (sonuç)",
+          "sonunda, nihayet",
+          "yutmayı başarmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Oh, başım nihayet kurtuldu!” dedi Alice sevinçli bir sesle. Ama bu sevinç bir an sonra telaşa dönüştü, çünkü omuzlarının hiçbir yerde olmadığını fark etti. Aşağı baktığında görebildiği tek şey, çok aşağısında uzanan yeşil bir yaprak denizinden bir sap gibi yükseliyor görünen upuzun bir boyundu.",
+        "words": [
+          ["oh, hadi bakalım"],
+          ["benim"],
+          ["başım", "baş"],
+          ["serbest", "serbest"],
+          ["(at last: nihayet)"],
+          ["(at last: nihayet)", "son olarak"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["(in a tone: bir ses tonuyla)"],
+          ["bir"],
+          ["ses tonu", "ses tonu"],
+          ["(tanımlayıcı bağ)"],
+          ["sevinç", "sevinç"],
+          ["ki bu"],
+          ["dönüştü", "dönüşmek"],
+          ["-e"],
+          ["telaş", "telaş"],
+          ["içinde"],
+          ["bir başka"],
+          ["an", "an"],
+          ["-diğinde"],
+          ["o (kadın)"],
+          ["fark etti", "fark etmek"],
+          ["(yan cümle bağlacı: -diğini)"],
+          ["onun (kadın)"],
+          ["omuzları", "omuz"],
+          ["idi", "olmak"],
+          ["hiçbir yerde", "hiçbir yerde"],
+          ["(mastar eki: -mek)"],
+          ["(be found: bulunmak)"],
+          ["bulunur", "bulmak"],
+          ["tek şey, hepsi"],
+          ["o (kadın)"],
+          ["-ebildi"],
+          ["görmek", "görmek"],
+          ["-diğinde"],
+          ["o (kadın)"],
+          ["baktı", "bakmak"],
+          ["aşağı", "aşağı"],
+          ["idi", "olmak"],
+          ["bir"],
+          ["muazzam", "muazzam"],
+          ["uzunluk", "uzunluk"],
+          ["-in"],
+          ["boyun", "boyun"],
+          ["ki o"],
+          ["görünüyordu", "görünmek"],
+          ["(mastar eki: -mek)"],
+          ["yükselmek", "yükselmek"],
+          ["gibi"],
+          ["bir"],
+          ["sap", "sap"],
+          ["(out of: içinden)"],
+          ["(out of: içinden)"],
+          ["bir"],
+          ["deniz", "deniz"],
+          ["-in"],
+          ["yeşil", "yeşil"],
+          ["yapraklar", "yaprak"],
+          ["ki onlar"],
+          ["uzanıyordu", "uzanmak"],
+          ["çok, uzakta", "uzakta"],
+          ["aşağısında"],
+          ["onun (kadın)"]
+        ],
+        "units": [
+          "sonunda, nihayet",
+          "-e dönüşmek",
+          "bir an sonra",
+          "hiçbir yerde yok, bulunamıyor",
+          "görebildi (geçmişte yapabilme)",
+          "aşağı bakmak",
+          "içinden, -den dışarı"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Bütün o yeşil şeyler de ne olabilir?” dedi Alice.",
+        "words": [
+          ["ne"],
+          ["-ebilir"],
+          ["bütün"],
+          ["o"],
+          ["yeşil", "yeşil"],
+          ["şeyler", "şeyler"],
+          ["olmak", "olmak"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"]
+        ],
+        "units": ["olabilir (olasılık)"]
+      },
+      {
+        "text": "“Omuzlarım nereye gitti peki?",
+        "words": [
+          ["peki"],
+          ["nereye"],
+          ["(have got to: gitti)"],
+          ["benim"],
+          ["omuzlarım", "omuz"],
+          ["gitti, vardı", "varmak"],
+          ["-e"]
+        ],
+        "units": ["gitti (sonucu şimdi süren eylem)", "bir yere gitmek, varmak"]
+      },
+      {
+        "text": "Ah zavallı ellerim, nasıl oluyor da sizi göremiyorum?”",
+        "words": [
+          ["ve"],
+          ["ah"],
+          ["benim"],
+          ["zavallı", "zavallı"],
+          ["ellerim", "el"],
+          ["nasıl"],
+          ["oluyor", "olmak"],
+          ["(how is it: nasıl oluyor)"],
+          ["ben"],
+          ["-emiyorum"],
+          ["görmek", "görmek"],
+          ["sizi"]
+        ],
+        "units": ["nasıl oluyor da", "göremiyorum (yapamama)"]
+      },
+      {
+        "text": "Konuşurken ellerini oynatıyordu, ama uzaktaki yeşil yaprakların arasındaki hafif bir titreşim dışında bunun bir sonucu görünmüyordu.",
+        "words": [
+          ["o (kadın)"],
+          ["(was moving: oynatıyordu)"],
+          ["oynatıyor", "hareket ettirmek"],
+          ["onları"],
+          ["oraya buraya"],
+          ["-ken"],
+          ["o (kadın)"],
+          ["konuştu", "konuşmak"],
+          ["ama"],
+          ["hiçbir"],
+          ["sonuç", "sonuç"],
+          ["göründü", "görünmek"],
+          ["(mastar eki: -mek)"],
+          ["ardından gelmek", "ardından gelmek"],
+          ["dışında"],
+          ["bir"],
+          ["hafif", "küçük"],
+          ["titreşim", "sallanma"],
+          ["arasında"],
+          ["(belirli tanımlık)"],
+          ["uzaktaki", "uzak"],
+          ["yeşil", "yeşil"],
+          ["yapraklar", "yaprak"]
+        ],
+        "units": ["oynatıyordu (o sırada süren eylem)", "oraya buraya oynatmak"]
+      }
+    ],
+    [
+      {
+        "text": "Ellerini başına kadar kaldırma ihtimali yok gibi göründüğünden, başını ellerine indirmeye çalıştı. Boynunun bir yılan gibi her yöne kolayca büküldüğünü görünce de pek sevindi.",
+        "words": [
+          ["-diği için"],
+          ["(there seemed to be: var gibiydi)"],
+          ["görünüyordu", "görünmek"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["hiç"],
+          ["ihtimal", "ihtimal"],
+          ["-in"],
+          ["götürme", "götürmek"],
+          ["onun (kadın)"],
+          ["ellerini", "el"],
+          ["yukarı"],
+          ["-e"],
+          ["onun (kadın)"],
+          ["başına", "baş"],
+          ["o (kadın)"],
+          ["çalıştı", "çalışmak"],
+          ["(mastar eki: -mek)"],
+          ["götürmek", "götürmek"],
+          ["onun (kadın)"],
+          ["başını", "baş"],
+          ["aşağı"],
+          ["-e"],
+          ["onlara"],
+          ["ve"],
+          ["idi", "olmak"],
+          ["çok sevinmiş", "çok sevinmiş"],
+          ["(mastar eki: -mek)"],
+          ["fark etmek", "fark etmek"],
+          ["(yan cümle bağlacı: -diğini)"],
+          ["onun (kadın)"],
+          ["boynu", "boyun"],
+          ["(would bend: bükülüyordu)"],
+          ["bükülmek", "bükülmek"],
+          ["oraya buraya"],
+          ["kolayca", "kolayca"],
+          ["-e"],
+          ["herhangi bir"],
+          ["yön", "yön"],
+          ["gibi"],
+          ["bir"],
+          ["yılan", "yılan"]
+        ],
+        "units": [
+          "var gibi görünüyordu (izlenim)",
+          "bir şeyi yapma ihtimali",
+          "bükülüyordu (geçmişte bir özellik)",
+          "her yöne"
+        ]
+      },
+      {
+        "text": "Boynunu aşağıya doğru zarif bir zikzak çizerek kıvırmayı tam başarmış, yaprakların arasına dalmak üzereydi (bunların, altlarında dolaşıp durduğu ağaçların tepelerinden başka bir şey olmadığını anlamıştı) ki keskin bir tıslama onu telaşla geri çekti. İri bir güvercin yüzüne doğru uçmuş, kanatlarıyla ona şiddetle vuruyordu.",
+        "words": [
+          ["o (kadın)"],
+          ["(had succeeded: başarmıştı)"],
+          ["tam, daha yeni", "daha yeni"],
+          ["başarmış", "başarmak"],
+          ["-de"],
+          ["kıvırma", "kıvırmak"],
+          ["onu"],
+          ["aşağı"],
+          ["-e"],
+          ["bir"],
+          ["zarif", "zarif"],
+          ["zikzak", "zikzak"],
+          ["ve"],
+          ["(was going to: -mek üzereydi)"],
+          ["(was going to: -mek üzereydi)", "gitmek"],
+          ["(was going to: -mek üzereydi)"],
+          ["dalmak", "dalmak"],
+          ["içeri"],
+          ["arasına"],
+          ["(belirli tanımlık)"],
+          ["yapraklar", "yaprak"],
+          ["ki onları"],
+          ["o (kadın)"],
+          ["anladı", "anlamak"],
+          ["(mastar eki: -mek)"],
+          ["olmak", "olmak"],
+          ["hiçbir şey"],
+          ["-den başka"],
+          ["(belirli tanımlık)"],
+          ["tepeleri", "tepe"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"],
+          ["altında"],
+          ["ki onların"],
+          ["o (kadın)"],
+          ["(had been wandering: dolaşıyordu)"],
+          ["(had been wandering: dolaşıyordu)"],
+          ["dolaşıyor", "dolaşmak"],
+          ["ki o sırada"],
+          ["bir"],
+          ["keskin", "keskin"],
+          ["tıslama", "tıslama"],
+          ["-tirdi", "yaptırmak"],
+          ["onu (kadın)"],
+          ["çekilmek", "çekilmek"],
+          ["geri"],
+          ["(in a hurry: telaşla)"],
+          ["(in a hurry: telaşla)"],
+          ["telaş", "acele"],
+          ["bir"],
+          ["iri", "iri"],
+          ["güvercin", "güvercin"],
+          ["(had flown: uçmuştu)"],
+          ["uçmuş", "uçmak"],
+          ["-e doğru"],
+          ["onun (kadın)"],
+          ["yüzüne", "yüz"],
+          ["ve"],
+          ["(was beating: vuruyordu)"],
+          ["vuruyor", "dövmek"],
+          ["ona (kadın)"],
+          ["şiddetle", "şiddetle"],
+          ["ile"],
+          ["onun"],
+          ["kanatları", "kanat"]
+        ],
+        "units": [
+          "başarmıştı (daha önce olmuş bitmiş)",
+          "bir şeyi başarmak",
+          "dalmak üzereydi (geçmişte niyet)",
+          "-den başka bir şey değil",
+          "dolaşıyordu (o ana kadar süren eylem)",
+          "onun çekilmesine yol açtı (ettirme)",
+          "geri çekilmek",
+          "telaşla, aceleyle",
+          "uçmuştu (daha önce olmuş bitmiş)",
+          "vuruyordu (o sırada süren eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Yılan!” diye haykırdı Güvercin.",
+        "words": [
+          ["yılan", "yılan"],
+          ["haykırdı", "haykırmak"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Ben yılan değilim!” dedi Alice öfkeyle.",
+        "words": [
+          ["ben -im"],
+          ["değil"],
+          ["bir"],
+          ["yılan", "yılan"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["öfkeyle", "öfkeyle"]
+        ]
+      },
+      {
+        "text": "“Rahat bırakın beni!”",
+        "words": [
+          ["bırakın", "bırakmak"],
+          ["beni"],
+          ["(let me alone: beni rahat bırakın)", "yalnız"]
+        ],
+        "units": ["birini rahat bırakmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Yılan diyorum sana, yılan!” diye yineledi Güvercin, ama bu kez daha kısık bir sesle; sonra hıçkırır gibi ekledi: “Her yolu denedim, ama hiçbir şey onlara yaramıyor galiba!”",
+        "words": [
+          ["yılan", "yılan"],
+          ["ben"],
+          ["diyorum", "demek"],
+          ["tekrar", "tekrar"],
+          ["yineledi", "yinelemek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["ama"],
+          ["(in a tone: bir ses tonuyla)"],
+          ["bir"],
+          ["daha"],
+          ["kısık, sönük", "kısık"],
+          ["ses tonu", "ses tonu"],
+          ["ve"],
+          ["ekledi", "eklemek"],
+          ["ile"],
+          ["bir"],
+          ["tür", "tür"],
+          ["(a kind of: bir tür)"],
+          ["hıçkırık", "hıçkırık"],
+          ["(I’ve tried: denedim)"],
+          ["denedim", "denemek"],
+          ["her"],
+          ["yol", "yol"],
+          ["ve, ama"],
+          ["hiçbir şey"],
+          ["görünüyor", "görünmek"],
+          ["(mastar eki: -mek)"],
+          ["uymak", "uymak"],
+          ["onlara"]
+        ],
+        "units": ["bir tür, sanki bir", "denedim (sonucu şimdi süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "“Neden söz ettiğiniz hakkında en ufak bir fikrim yok,” dedi Alice.",
+        "words": [
+          ["ben"],
+          ["yok, sahip değilim", "sahip olmak"],
+          ["(belirli tanımlık)"],
+          ["en ufak", "az"],
+          ["fikir", "fikir"],
+          ["ne"],
+          ["(you’re talking: söz ediyorsunuz)"],
+          ["söz ediyor", "konuşmak"],
+          ["hakkında"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"]
+        ],
+        "units": [
+          "en ufak bir fikri olmamak",
+          "söz ediyorsunuz (şu an süren eylem)",
+          "-den söz etmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Ağaç köklerini denedim, dere kıyılarını denedim, çalı çitlerini denedim,” diye sürdürdü Güvercin ona kulak asmadan, “ama şu yılanlar yok mu!",
+        "words": [
+          ["(I’ve tried: denedim)"],
+          ["denedim", "denemek"],
+          ["(belirli tanımlık)"],
+          ["kökleri", "kök"],
+          ["-in"],
+          ["ağaçlar", "ağaç"],
+          ["ve"],
+          ["(I’ve tried: denedim)"],
+          ["denedim", "denemek"],
+          ["kıyılar, yamaçlar", "kıyı"],
+          ["ve"],
+          ["(I’ve tried: denedim)"],
+          ["denedim", "denemek"],
+          ["çalı çitleri", "çalı çit"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["(went on: sürdürdü)", "gitmek"],
+          ["(went on: sürdürdü)"],
+          ["-meden"],
+          ["kulak asma", "dikkat etmek"],
+          ["-e"],
+          ["ona (kadın)"],
+          ["ama"],
+          ["şu"],
+          ["yılanlar", "yılan"]
+        ],
+        "units": [
+          "denedim (sonucu şimdi süren eylem)",
+          "sürdürmek, devam etmek",
+          "kulak vermek, dikkat etmek"
+        ]
+      },
+      {
+        "text": "Onları memnun etmek mümkün değil!”",
+        "words": [["vardır"], ["hiç"], ["memnun etme", "memnun etmek"], ["onları"]],
+        "units": ["memnun etmek mümkün değil (imkânsızlık)"]
+      }
+    ],
+    [
+      {
+        "text": "Alice’in kafası gitgide daha çok karışıyordu, ama Güvercin sözünü bitirene kadar başka bir şey söylemenin yararı olmadığını düşündü.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["idi", "olmak"],
+          ["(more and more: gitgide daha)"],
+          ["(more and more: gitgide daha)"],
+          ["(more and more: gitgide daha)"],
+          ["kafası karışmış", "kafası karışmış"],
+          ["ama"],
+          ["o (kadın)"],
+          ["düşündü", "düşünmek"],
+          ["(there was: vardı)"],
+          ["vardı", "olmak"],
+          ["hiç"],
+          ["yarar", "yarar"],
+          ["-de"],
+          ["söyleme", "söylemek"],
+          ["bir şey"],
+          ["daha"],
+          ["-e kadar"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["(had finished: bitirmişti)"],
+          ["bitirmiş", "bitirmek"]
+        ],
+        "units": [
+          "gitgide daha çok",
+          "bir şey yapmanın yararı yok",
+          "bitirmişti (daha önce olmuş bitmiş)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Yumurtaların üstünde kuluçkaya yatmak yeterince dert değilmiş gibi,” dedi Güvercin, “bir de gece gündüz yılan gözlemek zorundayım!",
+        "words": [
+          ["(as if: sanki)"],
+          ["(as if: sanki)"],
+          ["(cümlenin biçimsel öznesi)"],
+          ["değildi", "olmak"],
+          ["dert", "dert"],
+          ["yeterince"],
+          ["kuluçkadan çıkarma", "kuluçkadan çıkarmak"],
+          ["(belirli tanımlık)"],
+          ["yumurtalar", "yumurta"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["ama"],
+          ["ben"],
+          ["-meli, zorunda"],
+          ["olmak", "olmak"],
+          ["(on the look-out: gözü açık)"],
+          ["(on the look-out: gözü açık)"],
+          ["gözcülük", "gözcülük"],
+          ["için"],
+          ["yılanlar", "yılan"],
+          ["gece", "gece"],
+          ["ve"],
+          ["gündüz", "gündüz"]
+        ],
+        "units": [
+          "sanki, -miş gibi",
+          "olmak zorundayım (zorunluluk)",
+          "gözünü dört açıp bir şeyi kollamak",
+          "gece gündüz"
+        ]
+      },
+      {
+        "text": "Üç haftadır gözüme bir damla uyku girmedi yahu!”",
+        "words": [
+          ["yahu (ünlem)"],
+          ["ben"],
+          ["(haven’t had: olmadı)"],
+          ["(haven’t had: olmadı)", "sahip olmak"],
+          ["bir"],
+          ["(a wink of sleep: bir damla uyku)", "göz kırpma"],
+          ["(a wink of sleep: bir damla uyku)"],
+          ["uyku", "uyku"],
+          ["bu, son"],
+          ["üç"],
+          ["hafta", "hafta"]
+        ],
+        "units": ["olmadı (şimdiye kadar süren durum)", "gözüne uyku girmemek"]
+      }
+    ],
+    [
+      {
+        "text": "“Rahatsız edildiğinize çok üzüldüm,” dedi, onun ne demek istediğini anlamaya başlayan Alice.",
+        "words": [
+          ["ben -im"],
+          ["çok", "çok"],
+          ["üzgün", "üzgün"],
+          ["(you’ve been annoyed: rahatsız edildiniz)"],
+          ["(you’ve been annoyed: rahatsız edildiniz)"],
+          ["rahatsız edilmiş", "rahatsız etmek"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["ki o"],
+          ["(was beginning: başlıyordu)"],
+          ["başlıyor", "başlamak"],
+          ["(mastar eki: -mek)"],
+          ["anlamak", "anlamak"],
+          ["onun"],
+          ["demek istediği", "anlam"]
+        ],
+        "units": [
+          "rahatsız edildiniz (edilgen, etkisi şimdi süren)",
+          "başlıyordu (o sırada süren eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Tam da ormandaki en yüksek ağacı tutmuşken,” diye sürdürdü Güvercin, sesini bir çığlığa dönüştürerek, “tam da sonunda onlardan kurtulacağımı düşünürken, bu sefer de ille gökten kıvrıla kıvrıla inecekler!",
+        "words": [
+          ["ve"],
+          ["tam", "tam"],
+          ["-ken"],
+          ["(I’d taken: tutmuştum)"],
+          ["tutmuş, seçmiş", "almak"],
+          ["(belirli tanımlık)"],
+          ["en yüksek", "yüksek"],
+          ["ağaç", "ağaç"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["orman", "orman"],
+          ["sürdürdü", "sürdürmek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["yükselterek", "yükseltmek"],
+          ["onun"],
+          ["sesini", "ses"],
+          ["-e"],
+          ["bir"],
+          ["çığlık", "çığlık"],
+          ["ve"],
+          ["tam", "tam"],
+          ["-ken"],
+          ["ben"],
+          ["(was thinking: düşünüyordum)"],
+          ["düşünüyor", "düşünmek"],
+          ["ben"],
+          ["(should be: olacaktım)"],
+          ["olmak", "olmak"],
+          ["kurtulmuş", "serbest"],
+          ["-den"],
+          ["onlar"],
+          ["(at last: sonunda)"],
+          ["(at last: sonunda)", "son olarak"],
+          ["onlar"],
+          ["-meli, ille"],
+          ["ille de (eski)", "ille de"],
+          ["gelmek", "gelmek"],
+          ["kıvrılarak", "kıvrılmak"],
+          ["aşağı"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["gök", "gök"]
+        ],
+        "units": [
+          "tam -ken, tam o sırada",
+          "tutmuştum (daha önce olmuş bitmiş)",
+          "sesini yükseltmek",
+          "düşünüyordum (o sırada süren eylem)",
+          "olacaktım (geçmişten bakınca gelecek; eski kullanım)",
+          "-den kurtulmuş olmak",
+          "sonunda, nihayet",
+          "ille de bir şey yapmak (eski)"
+        ]
+      },
+      {
+        "text": "Öf, Yılan!”",
+        "words": [["öf (tiksinme ünlemi)"], ["yılan", "yılan"]]
+      }
+    ],
+    [
+      {
+        "text": "“Ama ben yılan değilim, diyorum size!” dedi Alice.",
+        "words": [
+          ["ama"],
+          ["ben -im"],
+          ["değil"],
+          ["bir"],
+          ["yılan", "yılan"],
+          ["ben"],
+          ["söylüyorum", "söylemek"],
+          ["size"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"]
+        ],
+        "units": ["diyorum size, inanın"]
+      },
+      {
+        "text": "“Ben bir... ben bir...”",
+        "words": [["ben -im"], ["bir"], ["ben -im"], ["bir"]]
+      }
+    ],
+    [
+      {
+        "text": "“Eee!",
+        "words": [["eee, peki"]]
+      },
+      {
+        "text": "Nesin sen?” dedi Güvercin.",
+        "words": [
+          ["ne"],
+          ["-sin", "olmak"],
+          ["sen"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"]
+        ]
+      },
+      {
+        "text": "“Bir şey uydurmaya çalıştığını görebiliyorum!”",
+        "words": [
+          ["ben"],
+          ["-ebiliyorum"],
+          ["görmek", "görmek"],
+          ["(you’re trying: çalışıyorsun)"],
+          ["çalışıyor", "çalışmak"],
+          ["(mastar eki: -mek)"],
+          ["uydurmak", "uydurmak"],
+          ["bir şey"]
+        ],
+        "units": ["görebiliyorum (yapabilme)", "çalışıyorsun (şu an süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "“Ben... ben küçük bir kızım,” dedi Alice biraz kuşkuyla, çünkü o gün geçirdiği değişikliklerin sayısını hatırlamıştı.",
+        "words": [
+          ["ben"],
+          ["ben -im"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["kız", "kız"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["biraz, epey", "epey"],
+          ["kuşkuyla", "kuşkuyla"],
+          ["çünkü"],
+          ["o (kadın)"],
+          ["hatırladı", "hatırlamak"],
+          ["(belirli tanımlık)"],
+          ["sayısını", "sayı"],
+          ["-in"],
+          ["değişiklikler", "değişiklik"],
+          ["o (kadın)"],
+          ["(had gone through: geçirmişti)"],
+          ["(gone through: geçirmiş)", "gitmek"],
+          ["(gone through: geçirmiş)"],
+          ["o"],
+          ["gün", "gün"]
+        ],
+        "units": ["geçirmişti (daha önce olmuş bitmiş)", "yaşamak, başından geçirmek"]
+      }
+    ],
+    [
+      {
+        "text": "“Hadi canım, kim inanır buna!” dedi Güvercin son derece küçümseyen bir sesle.",
+        "words": [
+          ["bir"],
+          ["inanılır", "olası"],
+          ["hikâye", "hikâye"],
+          ["gerçekten", "gerçekten"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["(in a tone: bir ses tonuyla)"],
+          ["bir"],
+          ["ses tonu", "ses tonu"],
+          ["(tanımlayıcı bağ)"],
+          ["(belirli tanımlık)"],
+          ["en derin", "derin"],
+          ["küçümseme", "küçümseme"]
+        ],
+        "units": ["hadi canım, buna kim inanır"]
+      },
+      {
+        "text": "“Ömrümde epeyce küçük kız gördüm, ama hiç böyle boyunlusunu görmedim!",
+        "words": [
+          ["(I’ve seen: gördüm)"],
+          ["gördüm", "görmek"],
+          ["(a good many: epeyce)"],
+          ["(a good many: epeyce)", "iyi"],
+          ["(a good many: epeyce)"],
+          ["küçük", "küçük"],
+          ["kızlar", "kız"],
+          ["-de"],
+          ["benim"],
+          ["ömrüm", "zaman"],
+          ["ama"],
+          ["hiç", "hiçbir zaman"],
+          ["birini"],
+          ["ile"],
+          ["böyle"],
+          ["bir"],
+          ["boyun", "boyun"],
+          ["gibi"],
+          ["şunun"]
+        ],
+        "units": [
+          "gördüm (şimdiye kadarki deneyim)",
+          "epeyce, bir hayli",
+          "ömrümde, bunca yıldır",
+          "gibi böyle bir"
+        ]
+      },
+      {
+        "text": "Hayır, hayır!",
+        "words": [["hayır"], ["hayır"]]
+      },
+      {
+        "text": "Sen bir yılansın, bunu inkâr etmenin de yararı yok.",
+        "words": [
+          ["sen -sin"],
+          ["bir"],
+          ["yılan", "yılan"],
+          ["ve"],
+          ["vardır"],
+          ["hiç"],
+          ["yarar", "yarar"],
+          ["inkâr etme", "inkâr etmek"],
+          ["bunu"]
+        ],
+        "units": ["bir şey yapmanın yararı yok"]
+      },
+      {
+        "text": "Herhalde şimdi de hiç yumurta tatmadığını söyleyeceksin bana!”",
+        "words": [
+          ["ben"],
+          ["sanırım", "sanmak"],
+          ["(you’ll be telling: söyleyeceksin)"],
+          ["(you’ll be telling: söyleyeceksin)"],
+          ["söylüyor", "söylemek"],
+          ["bana"],
+          ["bundan sonra", "bundan sonra"],
+          ["(yan cümle bağlacı: -diğini)"],
+          ["sen"],
+          ["hiç", "hiçbir zaman"],
+          ["tattın", "tatmak"],
+          ["bir"],
+          ["yumurta", "yumurta"]
+        ],
+        "units": ["söyleyeceksin (beklenen gelecek)"]
+      }
+    ],
+    [
+      {
+        "text": "“Yumurta tattım elbette,” dedi, çok doğru sözlü bir çocuk olan Alice, “ama küçük kızlar da en az yılanlar kadar yumurta yer, biliyorsunuz.”",
+        "words": [
+          ["ben"],
+          ["(have tasted: tattım)"],
+          ["tattım", "tatmak"],
+          ["yumurtalar", "yumurta"],
+          ["elbette", "elbette"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["ki o"],
+          ["idi", "olmak"],
+          ["bir"],
+          ["çok", "çok"],
+          ["doğru sözlü", "doğru sözlü"],
+          ["çocuk", "çocuk"],
+          ["ama"],
+          ["küçük", "küçük"],
+          ["kızlar", "kız"],
+          ["yer", "yemek"],
+          ["yumurtalar", "yumurta"],
+          ["tam, en az", "tam olarak"],
+          ["(as much as: kadar)"],
+          ["(as much as: kadar)"],
+          ["(as much as: kadar)"],
+          ["yılanlar", "yılan"],
+          ["(eat yerine: yer)"],
+          ["siz"],
+          ["biliyorsunuz", "bilmek"]
+        ],
+        "units": ["tattım (şimdiye kadarki deneyim)", "kadar", "biliyorsunuz, hani"]
+      }
+    ],
+    [
+      {
+        "text": "“İnanmam buna,” dedi Güvercin, “ama yiyorlarsa, eh, o zaman onlar da bir tür yılan demektir. Başka bir şey diyemem.”",
+        "words": [
+          ["ben"],
+          ["(olumsuzluk: -mem)"],
+          ["inanmak", "inanmak"],
+          ["buna"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["ama"],
+          ["eğer"],
+          ["onlar"],
+          ["(eat yerine: yerlerse)"],
+          ["eh (ünlem)"],
+          ["o zaman", "o zaman"],
+          ["onlar -dir"],
+          ["bir"],
+          ["tür", "tür"],
+          ["(a kind of: bir tür)"],
+          ["yılan", "yılan"],
+          ["bu -dir"],
+          ["hepsi"],
+          ["ben"],
+          ["-ebilirim"],
+          ["söylemek", "söylemek"]
+        ],
+        "units": ["bir tür", "başka bir şey diyemem", "söyleyebilirim (yapabilme)"]
+      }
+    ],
+    [
+      {
+        "text": "Bu, Alice için o kadar yeni bir fikirdi ki bir iki dakika hiç ses çıkarmadı. Bu da Güvercin’e şunu ekleme fırsatı verdi: “Yumurta arıyorsun, orasını gayet iyi biliyorum. Küçük bir kız mısın, yılan mısın, benim için ne fark eder?”",
+        "words": [
+          ["bu"],
+          ["idi", "olmak"],
+          ["öyle"],
+          ["bir"],
+          ["yeni", "yeni"],
+          ["fikir", "fikir"],
+          ["için"],
+          ["Alice (kadın adı)"],
+          ["ki"],
+          ["o (kadın)"],
+          ["idi", "olmak"],
+          ["tamamen", "tamamen"],
+          ["sessiz", "sessiz"],
+          ["boyunca"],
+          ["bir"],
+          ["dakika", "dakika"],
+          ["veya"],
+          ["iki"],
+          ["ki bu"],
+          ["verdi", "vermek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin’e", "güvercin"],
+          ["(belirli tanımlık)"],
+          ["fırsat", "fırsat"],
+          ["-in"],
+          ["ekleme", "eklemek"],
+          ["(you’re looking for: arıyorsun)"],
+          ["(looking for: arıyor)", "bakmak"],
+          ["(looking for: arıyor)"],
+          ["yumurtalar", "yumurta"],
+          ["ben"],
+          ["biliyorum", "bilmek"],
+          ["onu"],
+          ["iyi", "iyi"],
+          ["yeterince", "yeterince"],
+          ["ve"],
+          ["ne"],
+          ["(soru yardımcı fiili)"],
+          ["(cümlenin biçimsel öznesi)"],
+          ["fark etmek", "önemli olmak"],
+          ["için"],
+          ["bana"],
+          ["-ip -mediği"],
+          ["sen -sin"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["kız", "kız"],
+          ["yoksa"],
+          ["bir"],
+          ["yılan", "yılan"]
+        ],
+        "units": [
+          "öyle yeni bir fikir ki (sonuç)",
+          "bir iki dakika",
+          "birine fırsat vermek",
+          "arıyorsun (şu an süren eylem)",
+          "aramak",
+          "gayet iyi",
+          "mi, yoksa mı"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Benim için çok fark eder,” dedi Alice aceleyle, “ama işin doğrusu yumurta aramıyorum. Arasaydım da sizinkileri istemezdim: Çiğ yumurta sevmem.”",
+        "words": [
+          ["o"],
+          ["fark eder", "önemli olmak"],
+          ["(a good deal: epeyce)"],
+          ["(a good deal: epeyce)", "iyi"],
+          ["(a good deal: epeyce)", "miktar"],
+          ["için"],
+          ["bana"],
+          ["dedi", "demek"],
+          ["Alice (kadın adı)"],
+          ["aceleyle", "aceleyle"],
+          ["ama"],
+          ["(I’m not looking for: aramıyorum)"],
+          ["değil"],
+          ["(looking for: arıyor)", "bakmak"],
+          ["(looking for: arıyor)"],
+          ["yumurtalar", "yumurta"],
+          ["(as it happens: işin doğrusu)"],
+          ["(as it happens: işin doğrusu)"],
+          ["(as it happens: işin doğrusu)", "olmak"],
+          ["ve"],
+          ["eğer"],
+          ["ben"],
+          ["(was looking for yerine: arasaydım)"],
+          ["ben"],
+          ["(shouldn’t want: istemezdim)"],
+          ["istemek", "istemek"],
+          ["sizinkileri"],
+          ["ben"],
+          ["(olumsuzluk: -mem)"],
+          ["sevmek", "sevmek"],
+          ["onları"],
+          ["çiğ", "çiğ"]
+        ],
+        "units": [
+          "epeyce, bayağı",
+          "aramıyorum (şu an süren eylemin olumsuzu)",
+          "aramak",
+          "işin doğrusu, aslına bakılırsa",
+          "arasaydım istemezdim (gerçek olmayan koşul)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Eh, çek git o zaman!” dedi Güvercin küskün bir sesle, yeniden yuvasına yerleşirken.",
+        "words": [
+          ["eh"],
+          ["ol", "olmak"],
+          ["(be off: çek git)"],
+          ["o zaman", "o zaman"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["Güvercin", "güvercin"],
+          ["(in a tone: bir ses tonuyla)"],
+          ["bir"],
+          ["küskün", "küskün"],
+          ["ses tonu", "ses tonu"],
+          ["-ken"],
+          ["o"],
+          ["yerleşti", "yerleşmek"],
+          ["(settle down: yerleşmek)"],
+          ["yeniden", "yeniden"],
+          ["içine"],
+          ["onun"],
+          ["yuvasına", "yuva"]
+        ],
+        "units": ["çekip gitmek", "yerleşmek"]
+      },
+      {
+        "text": "Alice ağaçların arasına elinden geldiğince çömeldi, çünkü boynu durmadan dallara dolanıyordu. Arada bir durup onu çözmesi gerekiyordu.",
+        "words": [
+          ["Alice (kadın adı)"],
+          ["çömeldi", "çömelmek"],
+          ["aşağı"],
+          ["arasına"],
+          ["(belirli tanımlık)"],
+          ["ağaçlar", "ağaç"],
+          ["(as well as: kadar iyi)"],
+          ["iyi", "iyi"],
+          ["(as well as: kadar iyi)"],
+          ["o (kadın)"],
+          ["-ebildi"],
+          ["çünkü"],
+          ["onun (kadın)"],
+          ["boynu", "boyun"],
+          ["-ip durdu", "sürdürmek"],
+          ["oluyor", "olmak"],
+          ["dolanmış", "dolanmış"],
+          ["arasında"],
+          ["(belirli tanımlık)"],
+          ["dallar", "dal"],
+          ["ve"],
+          ["(every now and then: arada bir)"],
+          ["(every now and then: arada bir)", "şimdi"],
+          ["(every now and then: arada bir)"],
+          ["(every now and then: arada bir)", "o zaman"],
+          ["o (kadın)"],
+          ["(had to: zorunda kaldı)"],
+          ["(had to: zorunda kaldı)"],
+          ["durmak", "durmak"],
+          ["ve"],
+          ["çözmek", "çözmek"],
+          ["onu"]
+        ],
+        "units": [
+          "çömelmek",
+          "elinden geldiğince",
+          "durmadan oluyordu (yinelenen eylem)",
+          "arada bir",
+          "durmak zorunda kaldı (zorunluluk)"
+        ]
+      },
+      {
+        "text": "Bir süre sonra mantar parçalarının hâlâ ellerinde olduğunu hatırladı. Büyük bir dikkatle işe koyuldu; önce birinden, sonra öbüründen kemirdi, bazen uzadı, bazen kısaldı, sonunda kendini her zamanki boyuna indirmeyi başardı.",
+        "words": [
+          ["sonra"],
+          ["bir"],
+          ["süre", "süre"],
+          ["o (kadın)"],
+          ["hatırladı", "hatırlamak"],
+          ["(yan cümle bağlacı: -diğini)"],
+          ["o (kadın)"],
+          ["hâlâ", "hâlâ"],
+          ["tutuyordu", "tutmak"],
+          ["(belirli tanımlık)"],
+          ["parçaları", "parça"],
+          ["-in"],
+          ["mantar", "mantar"],
+          ["-de"],
+          ["onun (kadın)"],
+          ["elleri", "el"],
+          ["ve"],
+          ["o (kadın)"],
+          ["(set to work: işe koyuldu)", "koymak"],
+          ["(set to work: işe koyuldu)"],
+          ["iş", "iş"],
+          ["çok", "çok"],
+          ["dikkatle", "dikkatle"],
+          ["kemirerek", "kemirmek"],
+          ["önce", "önce"],
+          ["(nibble at: ucundan kemirmek)"],
+          ["birinden"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["(nibble at: ucundan kemirmek)"],
+          ["(belirli tanımlık)"],
+          ["öbüründen"],
+          ["ve"],
+          ["olarak, uzayarak", "büyümek"],
+          ["bazen", "bazen"],
+          ["daha uzun", "uzun"],
+          ["ve"],
+          ["bazen", "bazen"],
+          ["daha kısa", "kısa"],
+          ["-e kadar"],
+          ["o (kadın)"],
+          ["(had succeeded: başarmıştı)"],
+          ["başarmış", "başarmak"],
+          ["-de"],
+          ["getirme", "getirmek"],
+          ["kendini (kadın)"],
+          ["aşağı"],
+          ["-e"],
+          ["onun (kadın)"],
+          ["her zamanki", "her zamanki"],
+          ["boyuna", "boy"]
+        ],
+        "units": [
+          "bir süre sonra",
+          "işe koyulmak",
+          "ucundan kemirmek",
+          "başarmıştı (daha önce olmuş bitmiş)",
+          "bir şeyi başarmak",
+          "indirmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Doğru boya yakın bir halde olmayalı o kadar uzun zaman olmuştu ki başta bu ona epey tuhaf geldi. Ama birkaç dakikada alıştı ve her zamanki gibi kendi kendine konuşmaya başladı.",
+        "words": [
+          ["(cümlenin biçimsel öznesi)"],
+          ["idi", "olmak"],
+          ["o kadar"],
+          ["uzun", "uzun"],
+          ["-den beri"],
+          ["o (kadın)"],
+          ["(had been: olmuştu)"],
+          ["olmuş", "olmak"],
+          ["(anything near: -e yakın)"],
+          ["yakın"],
+          ["(belirli tanımlık)"],
+          ["doğru", "doğru"],
+          ["boy", "boy"],
+          ["ki"],
+          ["o"],
+          ["geldi", "hissettirmek"],
+          ["epey", "epey"],
+          ["tuhaf", "tuhaf"],
+          ["(at first: başta)"],
+          ["(at first: başta)", "önce"],
+          ["ama"],
+          ["o (kadın)"],
+          ["(got used to: alıştı)", "olmak"],
+          ["alışık", "alışık"],
+          ["-e"],
+          ["buna"],
+          ["içinde"],
+          ["(a few: birkaç)"],
+          ["(a few: birkaç)"],
+          ["dakika", "dakika"],
+          ["ve"],
+          ["başladı", "başlamak"],
+          ["konuşma", "konuşmak"],
+          ["ile"],
+          ["kendisi (kadın)"],
+          ["(as usual: her zamanki gibi)"],
+          ["(as usual: her zamanki gibi)", "her zamanki"]
+        ],
+        "units": [
+          "o kadar uzun ki (sonuç)",
+          "olmuştu (daha önceki durum)",
+          "-e az çok yakın",
+          "başta, ilk başta",
+          "-e alışmak",
+          "birkaç",
+          "kendi kendine konuşmak",
+          "her zamanki gibi"
+        ]
+      },
+      {
+        "text": "“Hadi bakalım, planımın yarısı tamam!",
+        "words": [
+          ["hadi bakalım"],
+          ["vardır, işte"],
+          ["yarısı", "yarı"],
+          ["benim"],
+          ["planım", "plan"],
+          ["yapılmış, tamam", "yapmak"],
+          ["şimdi", "şimdi"]
+        ]
+      },
+      {
+        "text": "Bütün bu değişiklikler ne kadar kafa karıştırıcı!",
+        "words": [
+          ["ne kadar"],
+          ["kafa karıştırıcı", "kafa karıştırıcı"],
+          ["bütün"],
+          ["bu"],
+          ["değişiklikler", "değişiklik"],
+          ["-dir", "olmak"]
+        ]
+      },
+      {
+        "text": "Bir dakika sonra ne olacağımdan hiç emin olamıyorum!",
+        "words": [
+          ["ben -im"],
+          ["hiç", "hiçbir zaman"],
+          ["emin", "emin"],
+          ["ne"],
+          ["(I’m going to: -eceğim)"],
+          ["(going to: -ecek)", "gitmek"],
+          ["(going to: -ecek)"],
+          ["olmak", "olmak"],
+          ["-den"],
+          ["bir"],
+          ["dakika", "dakika"],
+          ["-e"],
+          ["bir başkası"]
+        ],
+        "units": ["olacağım (gelecek)", "bir dakikadan öbürüne"]
+      },
+      {
+        "text": "Neyse, doğru boyuma döndüm. Sırada o güzel bahçeye girmek var. Acaba bu nasıl yapılacak?”",
+        "words": [
+          ["neyse, yine de", "yine de"],
+          ["(I’ve got back: döndüm)"],
+          ["(got back: döndüm)", "varmak"],
+          ["geri"],
+          ["-e"],
+          ["benim"],
+          ["doğru", "doğru"],
+          ["boyum", "boy"],
+          ["(belirli tanımlık)"],
+          ["sıradaki", "sonraki"],
+          ["şey, iş", "şey"],
+          ["-dir", "olmak"],
+          ["(mastar eki: -mek)"],
+          ["(get into: girmek)", "varmak"],
+          ["içine"],
+          ["o"],
+          ["güzel", "güzel"],
+          ["bahçe", "bahçe"],
+          ["nasıl"],
+          ["(is to be done: yapılacak)"],
+          ["bu"],
+          ["(is to be done: yapılacak)"],
+          ["(be done: yapılmak)"],
+          ["yapılmış", "yapmak"],
+          ["ben"],
+          ["merak ediyorum", "merak etmek"]
+        ],
+        "units": [
+          "döndüm (sonucu şimdi süren eylem)",
+          "-e geri dönmek",
+          "-e girmek",
+          "yapılacak (yapılması gereken; edilgen)",
+          "acaba"
+        ]
+      },
+      {
+        "text": "Bunu söylerken birdenbire bir açıklığa çıktı; içinde dört fit kadar yüksekliğinde küçük bir ev vardı.",
+        "words": [
+          ["-ken"],
+          ["o (kadın)"],
+          ["söyledi", "söylemek"],
+          ["bunu"],
+          ["o (kadın)"],
+          ["geldi", "gelmek"],
+          ["birdenbire", "birdenbire"],
+          ["(come upon: rastlamak)"],
+          ["bir"],
+          ["açık", "açık"],
+          ["yer", "yer"],
+          ["ile"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["ev", "ev"],
+          ["içinde"],
+          ["onun"],
+          ["yaklaşık", "yaklaşık"],
+          ["dört"],
+          ["fit", "fit"],
+          ["yüksek", "yüksek"]
+        ],
+        "units": ["-e rastlamak, birden karşısına çıkmak"]
+      },
+      {
+        "text": "“Orada kim yaşıyorsa,” diye düşündü Alice, “karşılarına bu boyda çıkmak hiç olmaz. Yahu, ödlerini patlatırım!”",
+        "words": [
+          ["her kim"],
+          ["yaşıyor", "yaşamak"],
+          ["orada", "orada"],
+          ["düşündü", "düşünmek"],
+          ["Alice (kadın adı)"],
+          ["(it’ll never do: hiç olmaz)"],
+          ["hiç", "hiçbir zaman"],
+          ["uygun olmak", "uygun olmak"],
+          ["(mastar eki: -mek)"],
+          ["(come upon: karşısına çıkmak)", "gelmek"],
+          ["(come upon: karşısına çıkmak)"],
+          ["onların"],
+          ["bu"],
+          ["boyda", "boy"],
+          ["yahu (ünlem)"],
+          ["ben"],
+          ["(should frighten: korkuturum)"],
+          ["korkutmak", "korkutmak"],
+          ["onları"],
+          ["(out of: -den dışarı)"],
+          ["(out of: -den dışarı)"],
+          ["onların"],
+          ["akılları", "akıl"]
+        ],
+        "units": [
+          "hiç olmaz, uygun düşmez",
+          "birden karşısına çıkmak",
+          "korkuturum (olası sonuç; eski kullanım)",
+          "birinin ödünü patlatmak"
+        ]
+      },
+      {
+        "text": "Böylece sağ elindeki parçayı yeniden kemirmeye başladı ve boyunu dokuz inçe indirene kadar eve yaklaşmaya cesaret etmedi.",
+        "words": [
+          ["böylece"],
+          ["o (kadın)"],
+          ["başladı", "başlamak"],
+          ["kemirme", "kemirmek"],
+          ["(nibble at: ucundan kemirmek)"],
+          ["(belirli tanımlık)"],
+          ["sağ eldeki", "sağ taraftaki"],
+          ["parça", "parça"],
+          ["yeniden", "yeniden"],
+          ["ve"],
+          ["(did not venture: cesaret etmedi)"],
+          ["(olumsuzluk: -medi)"],
+          ["cesaret etmek", "cesaret etmek"],
+          ["(mastar eki: -mek)"],
+          ["gitmek", "gitmek"],
+          ["yakınına"],
+          ["(belirli tanımlık)"],
+          ["ev", "ev"],
+          ["-e kadar"],
+          ["o (kadın)"],
+          ["(had brought: indirmişti)"],
+          ["getirmiş", "getirmek"],
+          ["kendini (kadın)"],
+          ["aşağı"],
+          ["-e"],
+          ["dokuz"],
+          ["inç", "inç"],
+          ["yüksek", "yüksek"]
+        ],
+        "units": ["ucundan kemirmek", "indirmişti (daha önce olmuş bitmiş)", "indirmek"]
+      }
+    ]
+  ]
+}

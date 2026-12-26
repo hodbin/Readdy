@@ -16,6 +16,110 @@
     "words": 8518
   },
   {
+    "id": "alice-01-down-the-rabbit-hole",
+    "book": "alices-adventures-in-wonderland",
+    "title": "Down the Rabbit-Hole",
+    "level": "B2",
+    "status": "draft",
+    "words": 2141
+  },
+  {
+    "id": "alice-02-the-pool-of-tears",
+    "book": "alices-adventures-in-wonderland",
+    "title": "The Pool of Tears",
+    "level": "B2",
+    "status": "draft",
+    "words": 2093
+  },
+  {
+    "id": "alice-03-a-caucus-race-and-a-long-tale",
+    "book": "alices-adventures-in-wonderland",
+    "title": "A Caucus-Race and a Long Tale",
+    "level": "B2",
+    "status": "draft",
+    "words": 1694
+  },
+  {
+    "id": "alice-04-the-rabbit-sends-in-a-little-bill",
+    "book": "alices-adventures-in-wonderland",
+    "title": "The Rabbit Sends in a Little Bill",
+    "level": "B2",
+    "status": "draft",
+    "words": 2607
+  },
+  {
+    "id": "alice-05-advice-from-a-caterpillar",
+    "book": "alices-adventures-in-wonderland",
+    "title": "Advice from a Caterpillar",
+    "level": "B2",
+    "status": "draft",
+    "words": 2160
+  },
+  {
+    "id": "alice-06-pig-and-pepper",
+    "book": "alices-adventures-in-wonderland",
+    "title": "Pig and Pepper",
+    "level": "B2",
+    "status": "draft",
+    "words": 2588
+  },
+  {
+    "id": "alice-07-a-mad-tea-party",
+    "book": "alices-adventures-in-wonderland",
+    "title": "A Mad Tea-Party",
+    "level": "B2",
+    "status": "draft",
+    "words": 2282
+  },
+  {
+    "id": "alice-08-the-queens-croquet-ground",
+    "book": "alices-adventures-in-wonderland",
+    "title": "The Queen’s Croquet-Ground",
+    "level": "B2",
+    "status": "draft",
+    "words": 2482
+  },
+  {
+    "id": "alice-09-the-mock-turtles-story",
+    "book": "alices-adventures-in-wonderland",
+    "title": "The Mock Turtle’s Story",
+    "level": "B2",
+    "status": "draft",
+    "words": 2266
+  },
+  {
+    "id": "alice-10-the-lobster-quadrille",
+    "book": "alices-adventures-in-wonderland",
+    "title": "The Lobster Quadrille",
+    "level": "B2",
+    "status": "draft",
+    "words": 1925
+  },
+  {
+    "id": "alice-11-who-stole-the-tarts",
+    "book": "alices-adventures-in-wonderland",
+    "title": "Who Stole the Tarts?",
+    "level": "B2",
+    "status": "draft",
+    "words": 1872
+  },
+  {
+    "id": "alice-12-alices-evidence",
+    "book": "alices-adventures-in-wonderland",
+    "title": "Alice’s Evidence",
+    "level": "B2",
+    "status": "draft",
+    "words": 2099
+  },
+  {
+    "id": "an-occurrence-at-owl-creek-bridge",
+    "book": "an-occurrence-at-owl-creek-bridge",
+    "title": "An Occurrence at Owl Creek Bridge",
+    "level": "C1",
+    "status": "draft",
+    "words": 3728
+  },
+  {
     "id": "the-adventure-of-the-beryl-coronet",
     "book": "the-adventures-of-sherlock-holmes",
     "title": "The Adventure of the Beryl Coronet",
@@ -270,5 +374,13 @@
     "level": "C1",
     "status": "draft",
     "words": 277
+  },
+  {
+    "id": "the-yellow-wallpaper",
+    "book": "the-yellow-wallpaper",
+    "title": "The Yellow Wallpaper",
+    "level": "C1",
+    "status": "draft",
+    "words": 6078
   }
 ]

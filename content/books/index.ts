@@ -2,9 +2,12 @@
 // is a text of content/texts that names the book; the order is the list here.
 // The words come from old printed editions; nothing of the transcription a
 // text was taken from (its name, header or licence) is kept.
+import alicesAdventuresInWonderland from './covers/alices-adventures-in-wonderland.png';
+import anOccurrenceAtOwlCreekBridge from './covers/an-occurrence-at-owl-creek-bridge.png';
 import theAdventuresOfSherlockHolmes from './covers/the-adventures-of-sherlock-holmes.png';
 import theHappyPrinceAndOtherTales from './covers/the-happy-prince-and-other-tales.png';
 import theTimeMachine from './covers/the-time-machine.png';
+import theYellowWallpaper from './covers/the-yellow-wallpaper.png';
 
 export const BOOK_FILES = [
   {
@@ -70,5 +73,45 @@ export const BOOK_FILES = [
       'the-time-machine-16-after-the-story',
       'the-time-machine-17-epilogue',
     ],
+  },
+  {
+    id: 'alices-adventures-in-wonderland',
+    title: 'Alice’s Adventures in Wonderland',
+    author: 'Lewis Carroll',
+    year: 1865,
+    level: 'B2',
+    cover: alicesAdventuresInWonderland,
+    chapters: [
+      'alice-01-down-the-rabbit-hole',
+      'alice-02-the-pool-of-tears',
+      'alice-03-a-caucus-race-and-a-long-tale',
+      'alice-04-the-rabbit-sends-in-a-little-bill',
+      'alice-05-advice-from-a-caterpillar',
+      'alice-06-pig-and-pepper',
+      'alice-07-a-mad-tea-party',
+      'alice-08-the-queens-croquet-ground',
+      'alice-09-the-mock-turtles-story',
+      'alice-10-the-lobster-quadrille',
+      'alice-11-who-stole-the-tarts',
+      'alice-12-alices-evidence',
+    ],
+  },
+  {
+    id: 'the-yellow-wallpaper',
+    title: 'The Yellow Wallpaper',
+    author: 'Charlotte Perkins Gilman',
+    year: 1892,
+    level: 'C1',
+    cover: theYellowWallpaper,
+    chapters: ['the-yellow-wallpaper'],
+  },
+  {
+    id: 'an-occurrence-at-owl-creek-bridge',
+    title: 'An Occurrence at Owl Creek Bridge',
+    author: 'Ambrose Bierce',
+    year: 1890,
+    level: 'C1',
+    cover: anOccurrenceAtOwlCreekBridge,
+    chapters: ['an-occurrence-at-owl-creek-bridge'],
   },
 ];

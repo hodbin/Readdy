@@ -900,6 +900,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   needed so far). Seen in the browser: a chapter fetched and opened,
   "Tümünü indir" for five chapters, the screen without a connection. Not
   seen on the phone: keeping the file and reading it offline.
+  Fifth batch (2026-12-26, the first after the chapters left the bundle):
+  Lewis Carroll, "Alice’s Adventures in Wonderland" (1865, B2, twelve
+  chapters `alice-01-down-the-rabbit-hole` to `alice-12-alices-evidence`,
+  26,100 words), Charlotte Perkins Gilman, "The Yellow Wallpaper" (1892,
+  C1, one text, 6,100 words) and Ambrose Bierce, "An Occurrence at Owl
+  Creek Bridge" (1890, C1, one text, 3,700 words; its three section
+  numbers taken out); a one-story book has the same id as its chapter. 33
+  agents of about three minutes and three cover agents, briefs
+  `pd/brief-alice.md`, `-gilman.md`, `-bierce.md` in the scratchpad. In
+  Alice the lines of a verse stand joined as ordinary sentences (the
+  reader has no verse layout); word play is not imitated but named in the
+  meaning of the word ("kelime oyunu: …"); two notes of the transcriber
+  ("[later editions continued as follows …]", with verses of the 1886
+  edition) were taken out of chapter 10; "two p ennyworth" there is the
+  author's own. The verses quoted again in chapter 12 and "You are old,
+  Father William" in chapters 5 and 10 were made to agree by hand; smaller
+  differences between parts (queer and curious as tuhaf or acayip, "Oh
+  dear") were left.
 - After changing a text or its explanations run `npm run review-pages`; a
   test fails when `docs/review/` is stale.
 - Every text starts as `"status": "draft"`. Only the owner sets `"reviewed"`.
