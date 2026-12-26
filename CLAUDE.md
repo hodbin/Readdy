@@ -890,7 +890,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   (at start `loadSavedChapters` reads the kept chapters a word was saved
   from); if such a chapter was removed, the word keeps its sentence and
   shows no prepared meaning until the chapter is opened again. The books'
-  words are no longer in the word store or among the wrong answers. To add
+  words are not among the wrong answers. The word store has a summary of
+  them (2026-12-26, `content/books/words/<language>.json`, `BookWords` and
+  `summariseBooks` in `src/content/lexicon.ts`, written by
+  `npm run book-index` too; a test fails when it is stale): only what no
+  text and no prepared entry knows, shown last: 1,539 meanings, 178
+  written forms that lead to a dictionary form ("strode"), 3,974 units,
+  about 360 KB. To add
   a chapter: write the files, add the id to the book, run
   `npm run book-index` and `npm run review-pages`, push; jsDelivr serves a
   branch up to 12 hours late, so a changed chapter may arrive late (new

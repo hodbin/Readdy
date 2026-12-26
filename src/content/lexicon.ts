@@ -1,3 +1,4 @@
+import { BOOK_WORDS } from '../../content/books/words';
 import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../content/lexicon';
 import { tokenize } from '@/reader/tokenize';
 import type { Span } from '@/reader/selection';
@@ -126,7 +127,24 @@ const APP_PREPARED: Prepared = {
   meanings: (LEXICON_MEANINGS[EXPLANATION_LANGUAGE] ?? {}) as StoreMeanings,
 };
 
-function build(texts: ReadingText[], prepared: Prepared): Lexicon {
+/**
+ * What the books add to the store. Their chapters are fetched, not carried,
+ * so the app has only this summary of them (`npm run book-index` writes it):
+ * the words and units no text and no prepared entry knows, and the written
+ * forms that lead to a dictionary form ("crept" to "creep").
+ */
+export interface BookWords {
+  /** Dictionary form and meaning, the meaning met most often first. */
+  words: [word: string, meaning: string][];
+  /** Written form to dictionary form, where no regular ending tells. */
+  forms: Record<string, string>;
+  /** Kind, dictionary form, its words in dictionary form, meaning. */
+  units: [kind: UnitKind, base: string, words: string, meaning: string][];
+}
+const NO_BOOKS: BookWords = { words: [], forms: {}, units: [] };
+const APP_BOOKS = (BOOK_WORDS[EXPLANATION_LANGUAGE] ?? NO_BOOKS) as BookWords;
+
+function build(texts: ReadingText[], prepared: Prepared, books: BookWords = NO_BOOKS): Lexicon {
   const forms = new Map<string, Sense[]>();
   const lemmas = new Map<string, Sense[]>();
   const seenWith = new Map<string, Map<string, number>>();
@@ -182,6 +200,11 @@ function build(texts: ReadingText[], prepared: Prepared): Lexicon {
   for (const list of lemmas.values()) list.sort(byCount);
   for (const list of units.values()) list.sort(byCount);
 
+  // Forms only the books hold, before any unit is filed by its plain words.
+  for (const [form, lemma] of Object.entries(books.forms)) {
+    if (!lemmaOf.has(form)) lemmaOf.set(form, lemma);
+  }
+
   // The prepared entries come after what the texts say: a meaning that was
   // written for a sentence of the app has been met, these have not.
   for (const entry of prepared.entries) {
@@ -207,7 +230,84 @@ function build(texts: ReadingText[], prepared: Prepared): Lexicon {
       index.set(entry.word, list);
     }
   }
+  // Last what only the books know: written for a sentence of an old book.
+  for (const [word, meaning] of books.words) {
+    const sense = { word, meaning, count: 0 };
+    const key = word.toLowerCase();
+    for (const index of [forms, lemmas]) {
+      const list = index.get(key) ?? [];
+      if (!list.some((other) => other.word === word && other.meaning === meaning)) list.push(sense);
+      index.set(key, list);
+    }
+  }
+  for (const [kind, base, words, meaning] of books.units) {
+    const parts = words.split(' ');
+    const key = parts.map((part) => plain(part, lemmaOf, lemmas)).join(' ');
+    if (units.has(key)) continue;
+    units.set(key, [{ kind, base, meaning, count: 0 }]);
+    longestUnit = Math.max(longestUnit, parts.length);
+  }
   return { forms, lemmas, lemmaOf, units, longestUnit };
+}
+
+const MAX_BOOK_MEANINGS = 2;
+const A_WORD = /^\p{L}{2,}(-\p{L}+)*$/u;
+
+/**
+ * The summary of the books' chapters: what they know and the store built
+ * from `texts` and `prepared` does not. Run by `npm run book-index`.
+ */
+export function summariseBooks(
+  chapters: ReadingText[],
+  texts: ReadingText[] = ALL_TEXTS,
+  prepared: Prepared = APP_PREPARED,
+): BookWords {
+  const store = build(texts, prepared);
+  const read = build(chapters, NOTHING_PREPARED);
+  const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+  const senses = new Map<string, Sense[]>();
+  for (const list of [...read.forms.values(), ...read.lemmas.values()]) {
+    for (const sense of list) {
+      // "26s", "No": a figure or an abbreviation teaches nothing elsewhere.
+      if (!A_WORD.test(sense.word) || sensesOf(store, sense.word.toLowerCase())) continue;
+      const known = senses.get(sense.word) ?? [];
+      const same = known.find((other) => other.meaning === sense.meaning);
+      if (same) same.count = Math.max(same.count, sense.count);
+      else known.push({ ...sense });
+      senses.set(sense.word, known);
+    }
+  }
+  const words: BookWords['words'] = [...senses.keys()].sort(byText).flatMap((word) =>
+    senses
+      .get(word)!
+      .sort((a, b) => b.count - a.count || byText(a.meaning, b.meaning))
+      .slice(0, MAX_BOOK_MEANINGS)
+      .map((sense): [string, string] => [word, sense.meaning]),
+  );
+
+  const known = new Set([...senses.keys()].map((word) => word.toLowerCase()));
+  const forms: Record<string, string> = {};
+  for (const form of [...read.lemmaOf.keys()].sort(byText)) {
+    const lemma = read.lemmaOf.get(form)!;
+    if (form === lemma || store.lemmaOf.has(form) || store.forms.has(form)) continue;
+    // A possessive is tried without its ending anyway; a clipped word is no form.
+    if (!A_WORD.test(form) || !A_WORD.test(lemma) || stemsOf(form).includes(lemma)) continue;
+    if (form[0] !== lemma[0] || form.length < 4) continue;
+    if (store.lemmas.has(lemma) || known.has(lemma)) forms[form] = lemma;
+  }
+
+  const units: BookWords['units'] = [];
+  for (const words of [...read.units.keys()].sort(byText)) {
+    const key = words
+      .split(' ')
+      .map((part) => plain(part, store.lemmaOf, store.lemmas))
+      .join(' ');
+    if (store.units.has(key)) continue;
+    const sense = read.units.get(words)![0];
+    units.push([sense.kind, sense.base, words, sense.meaning]);
+  }
+  return { words, forms, units };
 }
 
 const SHORTEST_STEM = 3;
@@ -337,7 +437,7 @@ let appLexicon: Lexicon | null = null;
 const lexiconOf = (texts?: ReadingText[], prepared?: Prepared) =>
   texts
     ? build(texts, prepared ?? NOTHING_PREPARED)
-    : (appLexicon ??= build(ALL_TEXTS, APP_PREPARED));
+    : (appLexicon ??= build(ALL_TEXTS, APP_PREPARED, APP_BOOKS));
 
 const MAX_FORM_MEANINGS = 3;
 
@@ -386,7 +486,11 @@ const toPeek = ({ word, meaning }: Sense): Peek => {
 
 /** The meanings of a form as written, as a dictionary form, or without a regular ending. */
 function sensesOf(lexicon: Lexicon, form: string): Sense[] | undefined {
-  const known = lexicon.forms.get(form) ?? lexicon.lemmas.get(form);
+  const known =
+    lexicon.forms.get(form) ??
+    lexicon.lemmas.get(form) ??
+    // A form only a book holds ("strode"): what its dictionary form means.
+    lexicon.lemmas.get(lexicon.lemmaOf.get(form) ?? '');
   if (known) return known;
   const stem = stemsOf(form).find((candidate) => lexicon.lemmas.has(candidate));
   return stem ? lexicon.lemmas.get(stem) : undefined;

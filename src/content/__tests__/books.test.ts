@@ -1,4 +1,10 @@
-import { chapterList, readChapterFiles, readChapterGlossary } from '../../../scripts/chapterFiles';
+import { BOOK_WORDS } from '../../../content/books/words';
+import {
+  chapterList,
+  readChapterFiles,
+  readChapterGlossary,
+  readChapters,
+} from '../../../scripts/chapterFiles';
 import {
   ALL_BOOKS,
   chaptersOf,
@@ -9,6 +15,7 @@ import {
 } from '../books';
 import { ALL_CHAPTERS, chapterUrls, findChapter, toChapter, type ChapterInfo } from '../chapters';
 import { ALL_TEXTS, EXPLANATION_LANGUAGE } from '../index';
+import { knownUnits, peekByForm, summariseBooks, type BookWords } from '../lexicon';
 
 const chapter = (id: string, extra: Partial<ChapterInfo> = {}): ChapterInfo => ({
   id,
@@ -35,6 +42,26 @@ describe('books', () => {
 
   it('the list of chapters is up to date (npm run book-index)', () => {
     expect(ALL_CHAPTERS).toEqual(chapterList());
+  });
+
+  it('what the books add to the word store is up to date (npm run book-index)', () => {
+    for (const [language, words] of Object.entries(BOOK_WORDS)) {
+      expect(words).toEqual(summariseBooks(readChapters(language)));
+    }
+  });
+
+  it('a word only a book holds is known to the store, after what the texts say', () => {
+    const { words, forms, units } = BOOK_WORDS.tr as BookWords;
+    expect(words.length).toBeGreaterThan(1000);
+    const [word, meaning] = words[0];
+    expect(peekByForm(word)[0]).toMatchObject({ word, meaning });
+    const [form, lemma] = Object.entries(forms)[0];
+    expect(peekByForm(form)[0].word.toLowerCase()).toBe(lemma);
+    const [kind, base, unitWords, unitMeaning] = units[0];
+    expect(knownUnits(unitWords.split(' '))).toContainEqual(
+      expect.objectContaining({ kind, base, meaning: unitMeaning }),
+    );
+    expect(summariseBooks([])).toEqual({ words: [], forms: {}, units: [] });
   });
 
   it('no chapter is carried in the app itself', () => {
