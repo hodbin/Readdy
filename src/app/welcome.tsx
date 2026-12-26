@@ -10,6 +10,7 @@ import { NO_FILTER } from '@/content/shelf';
 import { LEVELS } from '@/content/types';
 import { getProfile, keepProfile } from '@/db/profileStore';
 import { getShelfFilter, keepShelfFilter } from '@/db/shelfStore';
+import { caps } from '@/i18n/caps';
 
 /**
  * Three questions, asked when the app is first opened and reachable from
@@ -54,7 +55,7 @@ export default function WelcomeScreen() {
     >
       {first && <Text style={styles.intro}>{t('welcome.intro')}</Text>}
 
-      <Text style={styles.heading}>{t('welcome.level')}</Text>
+      <Text style={styles.heading}>{caps(t('welcome.level'))}</Text>
       {LEVELS.map((level) => {
         const on = profile.level === level;
         return (
@@ -74,7 +75,7 @@ export default function WelcomeScreen() {
       })}
       <Text style={styles.help}>{t('welcome.levelHelp')}</Text>
 
-      <Text style={styles.heading}>{t('welcome.interests')}</Text>
+      <Text style={styles.heading}>{caps(t('welcome.interests'))}</Text>
       <View style={styles.options}>
         {INTERESTS.map((interest) => {
           const on = profile.interests.includes(interest);
@@ -94,7 +95,7 @@ export default function WelcomeScreen() {
         })}
       </View>
 
-      <Text style={styles.heading}>{t('welcome.goal')}</Text>
+      <Text style={styles.heading}>{caps(t('welcome.goal'))}</Text>
       <View style={styles.options}>
         {GOALS.map((goal) => {
           const on = profile.goal === goal;
@@ -150,7 +151,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     row: {

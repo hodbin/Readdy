@@ -602,6 +602,25 @@ docs/checklists/ step-by-step lists for first-time tasks
   jumps there through `jumpTo` (so "back to where I was" works),
   "Kaldır" removes it. Not in the backup file. Tried in the browser in
   scroll mode; not in page mode and not on the phone.
+- An agent reviewed the whole interface from screenshots of the browser
+  preview (2026-12-26, asked by the owner; 50 findings, the report stayed
+  in the scratchpad). Done from it, at the owner's word: capitals of a
+  label are written by `caps` (`src/i18n/caps.ts`), never by
+  `textTransform: 'uppercase'`, which follows the phone's language and
+  gave "SEVIYE"; a control is at least 44 high by its own box, not by
+  `hitSlop` (reader header and options panel, jump row, filters of the
+  texts tab, links of the book screen); the sheet of a saved word in the
+  reader has "Tamam" as its main button and "Kayıttan sil" as a quiet
+  one; the words tab has its two add buttons under the search field (no
+  floating buttons), "Sil" in the word's sheet instead of on every row
+  and a bottom bar for deleting a selection; "Zor" and "Kolay" after a
+  right answer are two buttons of half the width (not seen in the
+  browser: no card was due); what follows the text on the last page
+  scrolls when it is taller than the page (landscape). Still open from
+  the report, the owner has not chosen: one shared set of button, field
+  and section label, one "selected" look and one meaning for an
+  underline, saved words marked more quietly, the review card that jumps
+  on answering, the quiz in the review's layout, the books grid.
 - The texts tab (reworked 2026-12-22 and again 2026-12-25 at the owner's
   request, who found it cluttered; rules in `src/content/shelf.ts`,
   tested) has three parts chosen by chips: "Metinler", "Kitaplar" (the

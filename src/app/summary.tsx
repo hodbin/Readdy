@@ -10,6 +10,7 @@ import { useDb } from '@/db/DbProvider';
 import { listQuizResultsBetween, summariseQuizzes, type QuizResult } from '@/db/quizResults';
 import { getActivity } from '@/db/reviewCards';
 import { listWords, type SavedWord } from '@/db/savedWords';
+import { caps } from '@/i18n/caps';
 import {
   endOfStudyWeek,
   startOfStudyWeek,
@@ -126,7 +127,7 @@ export default function SummaryScreen() {
         </View>
       ))}
 
-      <Text style={styles.heading}>{t('summary.hardest')}</Text>
+      <Text style={styles.heading}>{caps(t('summary.hardest'))}</Text>
       {hardest.length === 0 && (
         <Text style={styles.note}>
           {t(week.answers > 0 ? 'summary.noMisses' : 'summary.nothing')}
@@ -203,7 +204,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
       borderBottomWidth: 1,
       borderBottomColor: colors.text,

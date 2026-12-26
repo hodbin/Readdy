@@ -73,6 +73,7 @@ import {
 import { createScheduler } from '@/review/scheduler';
 import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
+import { caps } from '@/i18n/caps';
 
 /** Practice scope for the words answered wrong more than once. */
 const DIFFICULT = 'difficult';
@@ -506,7 +507,7 @@ export default function ReviewScreen() {
         )}
         {missedWords.length > 0 && (
           <View style={styles.missed}>
-            <Text style={styles.prompt}>{t('review.missedToday')}</Text>
+            <Text style={styles.prompt}>{caps(t('review.missedToday'))}</Text>
             {missedWords.map((word) => (
               <Pressable
                 key={word.id}
@@ -663,22 +664,24 @@ export default function ReviewScreen() {
       >
         <View style={styles.card}>
           <Text style={styles.prompt}>
-            {t(
-              part
-                ? 'review.promptPart'
-                : building
-                  ? 'review.promptBuild'
-                  : listen
-                    ? recall
-                      ? 'review.promptListenType'
-                      : 'review.promptListenChoose'
-                    : recall
-                      ? 'review.promptRecall'
-                      : choice?.kind === 'meaning'
-                        ? 'review.promptChoose'
-                        : choice
-                          ? 'review.promptChooseWord'
-                          : 'review.promptRecognize',
+            {caps(
+              t(
+                part
+                  ? 'review.promptPart'
+                  : building
+                    ? 'review.promptBuild'
+                    : listen
+                      ? recall
+                        ? 'review.promptListenType'
+                        : 'review.promptListenChoose'
+                      : recall
+                        ? 'review.promptRecall'
+                        : choice?.kind === 'meaning'
+                          ? 'review.promptChoose'
+                          : choice
+                            ? 'review.promptChooseWord'
+                            : 'review.promptRecognize',
+              ),
             )}
           </Text>
           {building && !result ? (
@@ -832,7 +835,7 @@ export default function ReviewScreen() {
               {context.translation && <Text style={styles.translation}>{context.translation}</Text>}
               {gloss && !context.original && (
                 <>
-                  <Text style={styles.fromText}>{t('review.inText')}</Text>
+                  <Text style={styles.fromText}>{caps(t('review.inText'))}</Text>
                   <GlossedSentence
                     sentence={word.sentence}
                     spans={word.spans}
@@ -846,7 +849,7 @@ export default function ReviewScreen() {
               )}
               {context.loose && (
                 <>
-                  <Text style={styles.fromText}>{t('review.inOwn')}</Text>
+                  <Text style={styles.fromText}>{caps(t('review.inOwn'))}</Text>
                   <Text style={styles.textSentence}>{word.sentence}</Text>
                   <Text style={styles.source}>{t('review.looseExample')}</Text>
                 </>
@@ -939,12 +942,15 @@ export default function ReviewScreen() {
               {others.map((grade) => (
                 <Pressable
                   key={grade}
+                  style={[styles.otherGrade, saving && styles.off]}
                   disabled={saving}
                   onPress={() => void onGrade(grade)}
-                  hitSlop={8}
                 >
-                  <Text style={styles.link}>
-                    {`${t(`review.${GRADE_KEYS[grade]}`)} · ${intervalLabel(result.due[grade] - result.at)}`}
+                  <Text style={styles.otherGradeLabel}>
+                    {t(`review.${GRADE_KEYS[grade]}`)}
+                    <Text style={styles.otherGradeDue}>
+                      {` · ${intervalLabel(result.due[grade] - result.at)}`}
+                    </Text>
                   </Text>
                 </Pressable>
               ))}
@@ -1014,7 +1020,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     sentence: { fontFamily: readingFont, fontSize: 23, lineHeight: 35, color: colors.text },
@@ -1073,7 +1078,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     textSentence: {
@@ -1092,12 +1096,18 @@ const makeStyles = (colors: Palette) =>
       letterSpacing: 2,
       color: colors.text,
     },
-    otherGrades: {
-      flexDirection: 'row',
+    otherGrades: { flexDirection: 'row', gap: spacing.sm, paddingTop: spacing.sm },
+    otherGrade: {
+      flex: 1,
+      minHeight: 44,
+      alignItems: 'center',
       justifyContent: 'center',
-      gap: spacing.xl,
-      paddingTop: spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
     },
+    otherGradeLabel: { fontSize: 15, color: colors.text },
+    otherGradeDue: { color: colors.muted },
     missed: { alignSelf: 'stretch', marginTop: spacing.lg },
     missedRow: {
       flexDirection: 'row',

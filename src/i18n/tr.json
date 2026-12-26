@@ -86,6 +86,8 @@
     "books": "Kitaplar"
   },
   "reader": {
+    "unsave": "Kayıttan sil",
+    "done": "Tamam",
     "options": "Görünüm ve yer imi",
     "bookmark": "Yer imi",
     "bookmarkSet": "Buraya koy",
@@ -237,6 +239,7 @@
     "yourSentence": "Senin sıran: {{sentence}}"
   },
   "wordSheet": {
+    "delete": "Sil",
     "meaning": "Bu cümledeki anlamı",
     "note": "Kendi notun",
     "notePlaceholder": "Kendi notunu yaz",

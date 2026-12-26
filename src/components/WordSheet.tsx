@@ -16,6 +16,7 @@ import type { SavedWord } from '@/db/savedWords';
 import { HighlightedSentence } from './HighlightedSentence';
 import { SpeakButton } from './SpeakButton';
 import { spacing, useThemed, type Palette, radius, readingFont } from './theme';
+import { caps } from '@/i18n/caps';
 
 interface Props {
   /** The entry to show; the sheet must be remounted (keyed) per entry. */
@@ -28,6 +29,8 @@ interface Props {
   suspended?: boolean;
   onToggleSuspended?: () => void;
   onReset?: () => void;
+  /** Shown as a quiet link when given; the caller asks before deleting. */
+  onDelete?: () => void;
 }
 
 /** Bottom sheet for one saved word: its sentence, an editable note, a link to the text. */
@@ -39,6 +42,7 @@ export function WordSheet({
   suspended,
   onToggleSuspended,
   onReset,
+  onDelete,
 }: Props) {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
@@ -63,11 +67,11 @@ export function WordSheet({
 
           {prepared && (
             <>
-              <Text style={styles.label}>{t('wordSheet.meaning')}</Text>
+              <Text style={styles.label}>{caps(t('wordSheet.meaning'))}</Text>
               <Text style={styles.prepared}>{prepared}</Text>
             </>
           )}
-          <Text style={styles.label}>{t('wordSheet.note')}</Text>
+          <Text style={styles.label}>{caps(t('wordSheet.note'))}</Text>
           <TextInput
             style={styles.input}
             value={note}
@@ -77,7 +81,7 @@ export function WordSheet({
             multiline
           />
 
-          {(onToggleSuspended || onReset) && (
+          {(onToggleSuspended || onReset || onDelete) && (
             <View style={styles.links}>
               {onToggleSuspended && (
                 <Pressable onPress={onToggleSuspended} hitSlop={8}>
@@ -89,6 +93,11 @@ export function WordSheet({
               {onReset && (
                 <Pressable onPress={onReset} hitSlop={8}>
                   <Text style={styles.link}>{t('wordSheet.reset')}</Text>
+                </Pressable>
+              )}
+              {onDelete && (
+                <Pressable onPress={onDelete} hitSlop={8}>
+                  <Text style={[styles.link, styles.danger]}>{t('wordSheet.delete')}</Text>
                 </Pressable>
               )}
             </View>
@@ -137,7 +146,8 @@ const makeStyles = (colors: Palette) =>
     },
     wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1 },
-    links: { flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md },
+    links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg, marginTop: spacing.md },
+    danger: { color: colors.danger },
     link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
     word: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },
     sentence: {
@@ -153,7 +163,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     input: {

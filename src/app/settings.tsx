@@ -33,6 +33,7 @@ import {
   type ReviewSettings,
 } from '@/db/reviewSettings';
 import { requestReminderPermission, syncReminders } from '@/device/reminders';
+import { caps } from '@/i18n/caps';
 
 const REMINDER_STEP_MINUTES = 30;
 
@@ -119,7 +120,7 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>{t('settings.reading')}</Text>
+      <Text style={styles.heading}>{caps(t('settings.reading'))}</Text>
       <Pressable
         style={styles.card}
         accessibilityRole="button"
@@ -140,7 +141,7 @@ export default function SettingsScreen() {
         <Text style={styles.help}>{t('settings.profileHelp')}</Text>
       </Pressable>
 
-      <Text style={styles.heading}>{t('settings.review')}</Text>
+      <Text style={styles.heading}>{caps(t('settings.review'))}</Text>
       <View style={styles.card}>
         <Text style={styles.label}>{t('settings.newPerDay')}</Text>
         <Text style={styles.help}>{t('settings.newPerDayHelp')}</Text>
@@ -173,7 +174,7 @@ export default function SettingsScreen() {
         />
       </View>
 
-      <Text style={styles.heading}>{t('settings.appearance')}</Text>
+      <Text style={styles.heading}>{caps(t('settings.appearance'))}</Text>
       <View style={styles.card}>
         <Text style={styles.label}>{t('settings.theme')}</Text>
         <View style={styles.options}>
@@ -191,7 +192,7 @@ export default function SettingsScreen() {
         </View>
       </View>
 
-      <Text style={styles.heading}>{t('settings.reminder')}</Text>
+      <Text style={styles.heading}>{caps(t('settings.reminder'))}</Text>
       <View style={styles.card}>
         <View style={styles.row}>
           <Text style={[styles.label, styles.flex]}>{t('settings.reminderOn')}</Text>
@@ -227,7 +228,7 @@ export default function SettingsScreen() {
         )}
       </View>
 
-      <Text style={styles.heading}>{t('settings.sources')}</Text>
+      <Text style={styles.heading}>{caps(t('settings.sources'))}</Text>
       <View style={styles.card}>
         <Text style={styles.help} selectable>
           {t('settings.sourcesLevels')}
@@ -237,7 +238,7 @@ export default function SettingsScreen() {
       {settleTimes && (
         // Test builds only: what the reader measured on this phone.
         <>
-          <Text style={styles.heading}>{t('settings.diagnostics')}</Text>
+          <Text style={styles.heading}>{caps(t('settings.diagnostics'))}</Text>
           <Pressable style={styles.card} onPress={resetSettleTimes}>
             <Text style={styles.label}>{t('settings.settleTitle')}</Text>
             <Text style={styles.help}>
@@ -285,7 +286,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     card: {

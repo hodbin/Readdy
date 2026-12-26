@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -219,6 +220,22 @@ export default function WordsScreen() {
           clearButtonMode="while-editing"
         />
       )}
+      {!selecting && (
+        <View style={styles.addRow}>
+          <Link href="/capture" asChild>
+            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+              <Ionicons name="camera-outline" size={18} color={colors.text} />
+              <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
+            </Pressable>
+          </Link>
+          <Link href="/add-word" asChild>
+            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+              <Ionicons name="add" size={18} color={colors.text} />
+              <Text style={styles.addButtonText}>{t('words.add')}</Text>
+            </Pressable>
+          </Link>
+        </View>
+      )}
       {(filters.length > 1 || difficult.length > 0) && (
         <ScrollView
           horizontal
@@ -294,11 +311,6 @@ export default function WordsScreen() {
             >
               <View style={styles.cardHeader}>
                 <Text style={styles.word}>{item.surface}</Text>
-                {!selecting && (
-                  <Pressable onPress={() => setToDelete(item)} hitSlop={12}>
-                    <Text style={styles.delete}>{t('words.delete')}</Text>
-                  </Pressable>
-                )}
               </View>
               <HighlightedSentence
                 sentence={item.sentence}
@@ -336,6 +348,10 @@ export default function WordsScreen() {
           }
           onSaveNote={onSaveNote}
           onClose={() => setOpened(null)}
+          onDelete={() => {
+            setToDelete(opened);
+            setOpened(null);
+          }}
           suspended={progress.get(opened.id)?.status === 'suspended'}
           onToggleSuspended={() => void onToggleSuspended()}
           onReset={
@@ -377,28 +393,17 @@ export default function WordsScreen() {
         onConfirm={onConfirmDeleteMany}
         onCancel={() => setConfirmMany(false)}
       />
-      {selecting ? (
-        <Pressable
-          style={[styles.addButton, styles.deleteButton, selectedShown.length === 0 && styles.off]}
-          disabled={selectedShown.length === 0}
-          onPress={() => setConfirmMany(true)}
-        >
-          <Text style={styles.addButtonText}>
-            {t('words.deleteSelected', { n: selectedShown.length })}
-          </Text>
-        </Pressable>
-      ) : (
-        <View style={styles.addRow}>
-          <Link href="/capture" asChild>
-            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
-              <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
-            </Pressable>
-          </Link>
-          <Link href="/add-word" asChild>
-            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
-              <Text style={styles.addButtonText}>+ {t('words.add')}</Text>
-            </Pressable>
-          </Link>
+      {selecting && (
+        <View style={styles.bottomBar}>
+          <Pressable
+            style={[styles.bottomDelete, selectedShown.length === 0 && styles.off]}
+            disabled={selectedShown.length === 0}
+            onPress={() => setConfirmMany(true)}
+          >
+            <Text style={styles.bottomDeleteText}>
+              {t('words.deleteSelected', { n: selectedShown.length })}
+            </Text>
+          </Pressable>
         </View>
       )}
     </View>
@@ -439,7 +444,7 @@ const makeStyles = (colors: Palette) =>
     chipText: { fontSize: 13, color: colors.text },
     chipTextActive: { color: colors.background, fontWeight: '600' },
     listView: { flex: 1 },
-    list: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: 96 },
+    list: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
     total: { fontSize: 12, color: colors.muted, marginTop: spacing.xs },
     card: {
       paddingVertical: spacing.md,
@@ -464,11 +469,9 @@ const makeStyles = (colors: Palette) =>
     },
     selectionCount: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
     selectionAction: { fontSize: 14, color: colors.text, textDecorationLine: 'underline' },
-    deleteButton: { backgroundColor: colors.danger },
     off: { opacity: 0.5 },
     cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
     word: { flex: 1, fontFamily: readingFont, fontSize: 19, fontWeight: '700', color: colors.text },
-    delete: { fontSize: 13, color: colors.muted, textDecorationLine: 'underline' },
     sentence: {
       marginTop: spacing.xs,
       fontFamily: readingFont,
@@ -485,30 +488,35 @@ const makeStyles = (colors: Palette) =>
       lineHeight: 22,
       paddingHorizontal: spacing.md,
     },
-    addButton: {
-      position: 'absolute',
-      right: spacing.lg,
-      bottom: spacing.md,
-      backgroundColor: colors.primary,
-      borderRadius: radius.pill,
-      paddingHorizontal: spacing.md,
-      paddingVertical: 9,
-      elevation: 2,
-    },
     addRow: {
-      position: 'absolute',
-      right: spacing.lg,
-      bottom: spacing.md,
+      flexShrink: 0,
       flexDirection: 'row',
       gap: spacing.sm,
+      marginHorizontal: spacing.lg,
+      marginTop: spacing.sm,
     },
-    // A link's child takes one style, not a list; the row places these buttons.
     addInRow: {
-      backgroundColor: colors.primary,
-      borderRadius: radius.pill,
-      paddingHorizontal: spacing.md,
-      paddingVertical: 9,
-      elevation: 2,
+      flex: 1,
+      minHeight: 44,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.xs,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
     },
-    addButtonText: { color: colors.onPrimary, fontSize: 14, fontWeight: '600' },
+    addButtonText: { color: colors.text, fontSize: 14, fontWeight: '600' },
+    bottomBar: {
+      flexShrink: 0,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      paddingHorizontal: spacing.lg,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+    bottomDelete: { minHeight: 48, justifyContent: 'center', paddingHorizontal: spacing.sm },
+    bottomDeleteText: { color: colors.danger, fontSize: 15, fontWeight: '600' },
   });

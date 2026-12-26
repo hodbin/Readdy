@@ -112,6 +112,7 @@ import { addFrame, noSmoothness, SMOOTH_SETTING } from '@/reader/smooth';
 import { tokenize } from '@/reader/tokenize';
 import { noteWidth as learnWidth, widthKey } from '@/reader/widthCache';
 import { getWidthCache, keepWidthCache } from '@/db/widthStore';
+import { caps } from '@/i18n/caps';
 
 /** Words picked so far; they always belong to a single sentence. */
 interface Picked {
@@ -582,6 +583,8 @@ const PageCopy = memo(function PageCopy(props: {
   pageWidth: number;
   left: number;
   tailTop: number;
+  /** The height of a page: what follows the text scrolls when it is taller than its room. */
+  viewport: number;
   background: string;
   styles: ReaderStyles;
   /** The selection, when it is in this text's page. */
@@ -658,12 +661,18 @@ const PageCopy = memo(function PageCopy(props: {
       {rows}
       {props.tail && props.tailTop < limit && (
         // A touch on the sources or the button is not a tap on the paper.
-        <View
-          style={[styles.copyTail, { top: props.tailTop - top }]}
+        <ScrollView
+          style={[
+            styles.copyTail,
+            {
+              top: props.tailTop - top,
+              maxHeight: Math.max(0, props.viewport - (props.tailTop - top)),
+            },
+          ]}
           onTouchStart={props.onFigureTouch}
         >
           {props.tail}
-        </View>
+        </ScrollView>
       )}
     </>
   );
@@ -2152,6 +2161,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           pageWidth={pageWidth}
           left={paddingLeft}
           tailTop={tailTop}
+          viewport={viewport}
           background={colors.printed}
           picked={pickedHere}
           onLineLayout={onLineLayout}
@@ -2163,9 +2173,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             index === 0 ? (
               <View style={[styles.copyHead, { paddingLeft, paddingRight }]}>
                 {text.level && (
-                  <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+                  <Text style={styles.level}>{caps(t('texts.level', { level: text.level }))}</Text>
                 )}
-                {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
+                {own && text.glossary && (
+                  <Text style={styles.level}>{caps(t('reader.automatic'))}</Text>
+                )}
                 <View style={styles.titleBlock}>
                   <LooseWords
                     learnt={0}
@@ -2241,7 +2253,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           </Pressable>
           <View style={styles.headerButtons}>
             <Pressable
-              hitSlop={8}
+              style={styles.headerButton}
               onPress={toggleMode}
               accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
             >
@@ -2252,26 +2264,25 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               />
             </Pressable>
             <Pressable
-              hitSlop={8}
+              style={styles.headerButton}
               onPress={() => changeFontSize(-1)}
               accessibilityLabel={t('reader.smallerText')}
             >
               <Text style={styles.headerButtonSmall}>A</Text>
             </Pressable>
             <Pressable
-              hitSlop={8}
+              style={styles.headerButton}
               onPress={() => changeFontSize(1)}
               accessibilityLabel={t('reader.largerText')}
             >
               <Text style={styles.headerButtonLarge}>A</Text>
             </Pressable>
             <Pressable
-              hitSlop={8}
+              style={styles.headerButton}
               onPress={() => setOptionsOpen((open) => !open)}
               accessibilityRole="button"
               accessibilityLabel={t('reader.options')}
               accessibilityState={{ expanded: optionsOpen }}
-              style={styles.headerIcon}
             >
               <Ionicons name="options-outline" size={20} color={colors.text} />
             </Pressable>
@@ -2290,7 +2301,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             {THEME_PREFERENCES.map((value) => (
               <Pressable
                 key={value}
-                hitSlop={6}
+                style={styles.optionsCell}
                 onPress={() => setPreference(value)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: value === preference }}
@@ -2303,11 +2314,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           </View>
           <View style={styles.optionsRow}>
             <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
-            <Pressable hitSlop={6} onPress={placeBookmark} accessibilityRole="button">
+            <Pressable
+              style={styles.optionsCell}
+              onPress={placeBookmark}
+              accessibilityRole="button"
+            >
               <Text style={styles.optionsChoice}>{t('reader.bookmarkSet')}</Text>
             </Pressable>
             <Pressable
-              hitSlop={6}
+              style={styles.optionsCell}
               disabled={!bookmark}
               onPress={goToBookmark}
               accessibilityRole="button"
@@ -2317,7 +2332,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               </Text>
             </Pressable>
             <Pressable
-              hitSlop={6}
+              style={styles.optionsCell}
               disabled={!bookmark}
               onPress={dropBookmark}
               accessibilityRole="button"
@@ -2410,9 +2425,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 onTouchCancel={onTouchCancel}
               >
                 {text.level && (
-                  <Text style={styles.level}>{t('texts.level', { level: text.level })}</Text>
+                  <Text style={styles.level}>{caps(t('texts.level', { level: text.level }))}</Text>
                 )}
-                {own && text.glossary && <Text style={styles.level}>{t('reader.automatic')}</Text>}
+                {own && text.glossary && (
+                  <Text style={styles.level}>{caps(t('reader.automatic'))}</Text>
+                )}
                 {paragraphChunks.map((chunks, p) => {
                   const range = drawn?.[p] ?? DRAW_ALL;
                   const words: BlockWords = {
@@ -2651,7 +2668,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           ).map(([label, target, enabled]) => (
             <Pressable
               key={label}
-              hitSlop={8}
+              style={styles.jumpCell}
               disabled={!enabled}
               onPress={() => jumpToPage(target)}
             >
@@ -2661,7 +2678,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             </Pressable>
           ))}
           <Pressable
-            hitSlop={8}
+            style={styles.jumpCell}
             disabled={!returnPlace}
             onPress={() => returnPlace && jumpTo(returnPlace, false)}
           >
@@ -2880,23 +2897,31 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 </Text>
               )}
               {savedEntry && <Text style={styles.barHint}>{t('reader.savedHint')}</Text>}
-              <View style={styles.barButtons}>
-                <Pressable
-                  style={[styles.button, styles.buttonSecondary]}
-                  onPress={() => setPicked(null)}
-                >
-                  <Text style={styles.buttonSecondaryText}>{t('reader.cancel')}</Text>
-                </Pressable>
-                {savedEntry ? (
-                  <Pressable style={[styles.button, styles.buttonDanger]} onPress={onDelete}>
-                    <Text style={styles.buttonPrimaryText}>{t('reader.delete')}</Text>
+              {savedEntry ? (
+                <View style={styles.barButtons}>
+                  <Pressable style={[styles.button, styles.buttonSecondary]} onPress={onDelete}>
+                    <Text style={styles.buttonDangerText}>{t('reader.unsave')}</Text>
                   </Pressable>
-                ) : (
+                  <Pressable
+                    style={[styles.button, styles.buttonPrimary]}
+                    onPress={() => setPicked(null)}
+                  >
+                    <Text style={styles.buttonPrimaryText}>{t('reader.done')}</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <View style={styles.barButtons}>
+                  <Pressable
+                    style={[styles.button, styles.buttonSecondary]}
+                    onPress={() => setPicked(null)}
+                  >
+                    <Text style={styles.buttonSecondaryText}>{t('reader.cancel')}</Text>
+                  </Pressable>
                   <Pressable style={[styles.button, styles.buttonPrimary]} onPress={onSave}>
                     <Text style={styles.buttonPrimaryText}>{t('reader.save')}</Text>
                   </Pressable>
-                )}
-              </View>
+                </View>
+              )}
             </>
           ) : (
             <Text style={styles.notice}>{notice}</Text>
@@ -2947,10 +2972,10 @@ const makeStyles = (colors: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      paddingVertical: spacing.sm,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
     },
+    jumpCell: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
     jumpText: { fontSize: 14, color: colors.text },
     jumpTextOff: { color: colors.border },
     barOver: { position: 'absolute', left: 0, right: 0, bottom: 0 },
@@ -2970,29 +2995,18 @@ const makeStyles = (colors: Palette) =>
     },
     headerBack: { height: 56, width: 40, alignItems: 'center', justifyContent: 'center' },
     headerTitleArea: { flex: 1, height: 56, justifyContent: 'center', paddingLeft: spacing.sm },
-    headerButtons: {
-      flexDirection: 'row',
-      alignItems: 'baseline',
-      gap: spacing.md,
-      paddingHorizontal: spacing.sm,
-    },
+    headerButtons: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.xs },
+    headerButton: { height: 56, width: 42, alignItems: 'center', justifyContent: 'center' },
     headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
-    headerIcon: { alignSelf: 'center' },
     options: {
       backgroundColor: colors.background,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
-      paddingBottom: spacing.sm,
+      paddingVertical: spacing.xs,
     },
-    optionsRow: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'baseline',
-      columnGap: spacing.md,
-      rowGap: spacing.xs,
-      paddingVertical: spacing.sm,
-    },
+    optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
     optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 56 },
+    optionsCell: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.sm },
     optionsChoice: { fontSize: 15, color: colors.text },
     optionsChosen: { fontWeight: '700', textDecorationLine: 'underline' },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
@@ -3031,7 +3045,6 @@ const makeStyles = (colors: Palette) =>
       fontWeight: '600',
       letterSpacing: 1.2,
       color: colors.muted,
-      textTransform: 'uppercase',
     },
     titleBlock: {
       flexDirection: 'row',
@@ -3140,7 +3153,7 @@ const makeStyles = (colors: Palette) =>
     barButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
     button: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: radius.md },
     buttonPrimary: { backgroundColor: colors.primary },
-    buttonDanger: { backgroundColor: colors.danger },
+    buttonDangerText: { color: colors.danger, fontSize: 15 },
     buttonPrimaryText: { color: colors.onPrimary, fontSize: 15, fontWeight: '600' },
     buttonSecondary: { borderWidth: 1, borderColor: colors.border },
     buttonSecondaryText: { color: colors.text, fontSize: 15 },

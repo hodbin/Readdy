@@ -15,6 +15,7 @@ import { useDb } from '@/db/DbProvider';
 import { listCardsByWord } from '@/db/reviewCards';
 import { importWords, listWords } from '@/db/savedWords';
 import { listReadTextIds, setTextRead } from '@/db/textProgress';
+import { caps } from '@/i18n/caps';
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
@@ -149,11 +150,11 @@ export default function BackupScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>{t('backup.exportHeading')}</Text>
+      <Text style={styles.heading}>{caps(t('backup.exportHeading'))}</Text>
       {option(t('backup.excel'), t('backup.excelText'), () => void onExcel())}
       {option(t('backup.pdf'), t('backup.pdfText'), () => void onPdf())}
 
-      <Text style={styles.heading}>{t('backup.backupHeading')}</Text>
+      <Text style={styles.heading}>{caps(t('backup.backupHeading'))}</Text>
       {option(t('backup.backup'), t('backup.backupText'), () => void onBackup())}
       {option(t('backup.restore'), t('backup.restoreText'), () => void onPick())}
 
@@ -195,7 +196,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     option: {

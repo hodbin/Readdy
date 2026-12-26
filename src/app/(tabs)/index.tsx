@@ -45,6 +45,7 @@ import {
 } from '@/db/scannedPages';
 import { countWordsByText } from '@/db/savedWords';
 import { listReadTextIds } from '@/db/textProgress';
+import { caps } from '@/i18n/caps';
 
 export default function TextsScreen() {
   const { colors, styles } = useThemed(makeStyles);
@@ -258,7 +259,7 @@ export default function TextsScreen() {
       <>
         <ScrollView contentContainerStyle={styles.list}>
           {tabs}
-          <Text style={styles.section}>{t('texts.ownHeading')}</Text>
+          <Text style={styles.section}>{caps(t('texts.ownHeading'))}</Text>
           {ownTexts.length === 0 && <Text style={styles.empty}>{t('texts.ownEmpty')}</Text>}
           {ownTexts.map((item) => {
             const textId = ownTextId(item.id);
@@ -295,7 +296,7 @@ export default function TextsScreen() {
               <Text style={styles.addLabel}>{t('texts.addOwn')}</Text>
             </Pressable>
           </Link>
-          <Text style={[styles.section, styles.sectionNext]}>{t('texts.pagesHeading')}</Text>
+          <Text style={[styles.section, styles.sectionNext]}>{caps(t('texts.pagesHeading'))}</Text>
           {pages.length === 0 && <Text style={styles.empty}>{t('texts.pagesEmpty')}</Text>}
           {pages.map((item) => (
             <View key={item.id} style={styles.pageRow}>
@@ -358,7 +359,7 @@ export default function TextsScreen() {
           {([null, ...LEVELS] as const).map((level) => (
             <Pressable
               key={level ?? 'all'}
-              hitSlop={6}
+              style={styles.filterCell}
               onPress={() => changeFilter({ ...filter, level })}
             >
               <Text style={[styles.filter, filter.level === level && styles.filterOn]}>
@@ -368,7 +369,7 @@ export default function TextsScreen() {
           ))}
         </View>
         <Pressable
-          hitSlop={10}
+          style={styles.filterCell}
           onPress={() => setStatesOpen((open) => !open)}
           accessibilityRole="button"
           accessibilityLabel={t('texts.moreFilters')}
@@ -386,7 +387,7 @@ export default function TextsScreen() {
           {READ_STATES.map((state) => (
             <Pressable
               key={state}
-              hitSlop={6}
+              style={styles.filterCell}
               // A second tap takes the choice back.
               onPress={() =>
                 changeFilter({ ...filter, state: filter.state === state ? null : state })
@@ -505,19 +506,20 @@ const makeStyles = (colors: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      marginTop: spacing.lg,
-      paddingBottom: spacing.sm,
+      marginTop: spacing.sm,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    states: { marginTop: spacing.sm },
+    states: {
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
     forYou: { color: colors.text, fontWeight: '600' },
     section: {
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
       color: colors.muted,
-      textTransform: 'uppercase',
       marginTop: spacing.lg,
       paddingBottom: spacing.sm,
       borderBottomWidth: 1,
@@ -535,8 +537,13 @@ const makeStyles = (colors: Palette) =>
     filters: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      columnGap: spacing.lg,
-      rowGap: spacing.sm,
+    },
+    filterCell: {
+      minHeight: 44,
+      minWidth: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: spacing.xs,
     },
     filter: { fontSize: 14, color: colors.muted },
     filterOn: { color: colors.text, fontWeight: '700', textDecorationLine: 'underline' },

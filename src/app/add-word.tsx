@@ -17,6 +17,7 @@ import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
 import { findPhrase } from '@/reader/selection';
 import { suggestSources } from '@/words/suggest';
+import { caps } from '@/i18n/caps';
 
 const TEXT_TITLES = ALL_TEXTS.filter((text) => isVisible(text, SHOW_DRAFTS)).map(
   (text) => text.title,
@@ -97,7 +98,7 @@ export default function AddWordScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior="padding" keyboardVerticalOffset={80}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Text style={styles.label}>{t('addWord.source')}</Text>
+        <Text style={styles.label}>{caps(t('addWord.source'))}</Text>
         <TextInput
           style={styles.input}
           value={source}
@@ -126,7 +127,7 @@ export default function AddWordScreen() {
           </View>
         )}
 
-        <Text style={styles.label}>{t('addWord.word')}</Text>
+        <Text style={styles.label}>{caps(t('addWord.word'))}</Text>
         <TextInput
           style={styles.input}
           value={word}
@@ -140,7 +141,7 @@ export default function AddWordScreen() {
           autoCorrect={false}
         />
 
-        <Text style={styles.label}>{t('addWord.sentence')}</Text>
+        <Text style={styles.label}>{caps(t('addWord.sentence'))}</Text>
         <TextInput
           style={[styles.input, styles.multiline]}
           value={sentence}
@@ -153,7 +154,7 @@ export default function AddWordScreen() {
           multiline
         />
 
-        <Text style={styles.label}>{t('addWord.note')}</Text>
+        <Text style={styles.label}>{caps(t('addWord.note'))}</Text>
         <TextInput style={styles.input} value={note} onChangeText={setNote} />
 
         {error && <Text style={styles.error}>{error}</Text>}
@@ -179,7 +180,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     input: {

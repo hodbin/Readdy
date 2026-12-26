@@ -24,6 +24,7 @@ import { readEpub } from '@/import/epub';
 import { estimateAnalysis } from '@/import/estimate';
 import { readPdf } from '@/import/pdf';
 import { countWords, MAX_IMPORT_WORDS, suggestTitle, toParagraphs } from '@/import/plainText';
+import { caps } from '@/i18n/caps';
 
 const withoutExtension = (name: string) => name.replace(/\.\w+$/, '');
 
@@ -223,7 +224,7 @@ export default function ImportScreen() {
 
         {book && !single && (
           <>
-            <Text style={styles.label}>{t('import.chapters')}</Text>
+            <Text style={styles.label}>{caps(t('import.chapters'))}</Text>
             {book.epub.chapters.map((one, index) => (
               <Pressable
                 key={index}
@@ -250,7 +251,7 @@ export default function ImportScreen() {
 
         {!file && !book && !annotated && (
           <>
-            <Text style={styles.label}>{t('import.paste')}</Text>
+            <Text style={styles.label}>{caps(t('import.paste'))}</Text>
             <TextInput
               style={[styles.input, styles.multiline]}
               value={pasted}
@@ -267,7 +268,7 @@ export default function ImportScreen() {
           </>
         )}
 
-        <Text style={styles.label}>{t('import.name')}</Text>
+        <Text style={styles.label}>{caps(t('import.name'))}</Text>
         {annotated ? (
           <Text style={styles.fixedTitle}>{annotated.text.title}</Text>
         ) : (
@@ -330,7 +331,6 @@ const makeStyles = (colors: Palette) =>
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
-      textTransform: 'uppercase',
       color: colors.muted,
     },
     input: {
