@@ -1,5 +1,5 @@
 import type { SentenceAnalysis, SentenceMeanings } from '../glossary';
-import { knownUnits, lexiconSize, peekByForm, stemsOf } from '../lexicon';
+import { knownUnits, lexiconSize, peekByForm, respell, stemsOf } from '../lexicon';
 import { withExplanations, type ReadingText } from '../types';
 
 type Line = [text: string, pos: SentenceAnalysis['words'][number][1], here: string, base?: string];
@@ -107,6 +107,33 @@ describe('the word store', () => {
     expect(stemsOf('stopped')).toEqual(['stopp', 'stoppe', 'stop']);
     expect(stemsOf('studies')).toContain('study');
     expect(stemsOf('is')).toEqual([]);
+  });
+
+  it('knows the plurals science keeps from Latin and Greek', () => {
+    expect(stemsOf('spectra')).toContain('spectrum');
+    expect(stemsOf('criteria')).toContain('criterion');
+    expect(stemsOf('nuclei')).toContain('nucleus');
+    expect(stemsOf('larvae')).toContain('larva');
+    expect(stemsOf('matrices')).toContain('matrix');
+    expect(stemsOf('indices')).toContain('index');
+    expect(stemsOf('hypotheses')).toContain('hypothesis');
+    expect(stemsOf('genera')).toContain('genus');
+    expect(stemsOf('corpora')).toContain('corpus');
+  });
+
+  it('tries the other spelling of medical and chemical words', () => {
+    expect(respell('ischemic')).toContain('ischaemic');
+    expect(respell('anesthesia')).toContain('anaesthesia');
+    expect(respell('hemoglobin')).toContain('haemoglobin');
+    expect(respell('pediatric')).toContain('paediatric');
+    expect(respell('edema')).toContain('oedema');
+    expect(respell('diarrhea')).toContain('diarrhoea');
+    expect(respell('sulfate')).toContain('sulphate');
+    expect(respell('sulphide')).toContain('sulfide');
+    expect(respell('aluminum')).toContain('aluminium');
+    expect(respell('favorable')).toContain('favourable');
+    expect(respell('decolorization')).toContain('decolourisation');
+    expect(respell('table')).toEqual([]);
   });
 
   it('finds a unit in another sentence, inflected too', () => {

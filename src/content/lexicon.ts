@@ -311,6 +311,15 @@ export function summariseBooks(
 }
 
 const SHORTEST_STEM = 3;
+const CLASSICAL_PLURALS: [string, string[]][] = [
+  ['ices', ['ex', 'ix']],
+  ['era', ['us']],
+  ['ora', ['us']],
+  ['ae', ['a']],
+  ['es', ['is']],
+  ['a', ['um', 'on']],
+  ['i', ['us']],
+];
 
 /**
  * Dictionary forms a regular ending may hide: "allocates", "allocated",
@@ -330,6 +339,12 @@ export function stemsOf(form: string): string[] {
   if (form.endsWith('es')) add(cut('es'));
   if (form.endsWith('s') && !form.endsWith('ss')) add(cut('s'));
   if (form.endsWith('ied')) add(`${cut('ied')}y`);
+  // The plurals science keeps from Latin and Greek: "spectra", "criteria",
+  // "nuclei", "larvae", "matrices", "hypotheses", "genera", "corpora".
+  for (const [ending, singulars] of CLASSICAL_PLURALS) {
+    if (form.length < ending.length + 3 || !form.endsWith(ending)) continue;
+    for (const singular of singulars) add(`${cut(ending)}${singular}`);
+  }
   for (const ending of ['ed', 'ing']) {
     if (!form.endsWith(ending)) continue;
     const stem = cut(ending);
@@ -342,21 +357,52 @@ export function stemsOf(form: string): string[] {
 
 /** Spellings the store may keep the other way: it is written in British English. */
 const SPELLINGS: [RegExp, string][] = [
-  [/iz(e|es|ed|ing|ation|ations|er|ers)$/, 'is$1'],
+  [/iz(e|es|ed|ing|ation|ations|er|ers|able)$/, 'is$1'],
   [/yz(e|es|ed|ing)$/, 'ys$1'],
   [/or(s|ed|ing|ful|less)?$/, 'our$1'],
+  // "favorable", "behavioral", "neighboring", "peritumoral".
+  [/(behavi|col|fav|flav|harb|hon|hum|lab|neighb|od|rum|tum|vap)or(?=[a-z])/, '$1our'],
   [/er(s)?$/, 're$1'],
   [/og(s)?$/, 'ogue$1'],
   [/ense$/, 'ence'],
   [/l(ed|ing|er|ers)$/, 'll$1'],
+  // Medicine and chemistry: "anemia", "ischemic", "pediatric", "edema", "sulfate".
+  [/emi(a|as|c)$/, 'aemi$1'],
+  [/^(an|hyper|hypo)?esthe/, '$1aesthe'],
+  [/^(an|pro)?hem(?=[aeo])/, '$1haem'],
+  [/^(ortho)?ped(?=i[ac]|o)/, '$1paed'],
+  [/^etiolog/, 'aetiolog'],
+  [/^edema/, 'oedema'],
+  [/^esophag/, 'oesophag'],
+  [/^estr(ogen|ous)/, 'oestr$1'],
+  [/^gynec/, 'gynaec'],
+  [/^(c)esarean/, '$1aesarean'],
+  [/^fec(es|al)/, 'faec$1'],
+  [/^leuk(a?)emi/, 'leukaemi'],
+  [/(rrh|pn)ea(s|l|ic)?$/, '$1oea$2'],
+  [/sulf/, 'sulph'],
+  [/sulph/, 'sulf'],
+  [/^aluminum/, 'aluminium'],
+  [/^(a)ging$/, '$1geing'],
+  [/^gray/, 'grey'],
+  [/^artifact/, 'artefact'],
+  [/^artefact/, 'artifact'],
 ];
 
-/** The same word in the other spelling: "standardized" gives "standardised", "color" "colour". */
+/**
+ * The same word in the other spelling: "standardized" gives "standardised",
+ * "color" "colour"; with every rule that fits at once too
+ * ("decolorization" gives "decolourisation").
+ */
 export function respell(form: string): string[] {
   const found: string[] = [];
-  for (const [ending, other] of SPELLINGS) {
-    if (ending.test(form)) found.push(form.replace(ending, other));
+  let all = form;
+  for (const [pattern, other] of SPELLINGS) {
+    if (!pattern.test(form)) continue;
+    found.push(form.replace(pattern, other));
+    all = all.replace(pattern, other);
   }
+  if (all !== form && !found.includes(all)) found.push(all);
   return found;
 }
 

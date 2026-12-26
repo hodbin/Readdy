@@ -748,6 +748,28 @@ docs/checklists/ step-by-step lists for first-time tasks
   288 ms under Node (not measured on the phone: watch the start time). On
   the owner's article 326 units are found (244 before); known running
   words stay at 90%, the rest is names and narrow terms.
+  Fourth round 2026-12-26 (the owner asked for scientific words from
+  articles in several fields): about 34,000 abstracts (7 million words) in
+  13 fields were fetched (arXiv; open-access abstracts of Europe PMC) and
+  only counted: which words and word groups the store does not know and
+  in how many articles; no sentence of them is kept and the corpus stays
+  out of the repository. 16 Opus writers, one per field or half field,
+  chose from those lists and their own knowledge (19,145 lines, 14,482
+  after what two fields both wrote was dropped), and 16 second readers
+  read every line (about 900 meanings corrected, about 510 entries taken
+  out: hyphenated words plain from their parts, chance pairs, plurals,
+  terms of one subfield). 13,951 entries were added: 42,615 prepared
+  entries. The share of running words the store does not know fell in
+  every field (chemistry 11.5% to 5.0%, biology 9.8% to 4.6%, medicine
+  8.6% to 3.5%, society 4.4% to 2.4%); the rest is names, abbreviations
+  and species. Terms with a person's name are entered in lower case
+  ("kalman filter"), generic drug names were kept, and the reports name
+  many terms without a settled Turkish form: no specialist has read
+  them. The new entries have no Spanish or Portuguese meanings yet.
+  `stemsOf` now knows the plurals from Latin and Greek ("spectra",
+  "nuclei", "matrices", "hypotheses") and `respell` the American
+  spellings of medicine and chemistry ("anemia", "pediatric", "edema",
+  "sulfate", "aluminum", "tumor" inside a word).
   **Other languages** (`prompts/lexicon-translate.md`,
   `LANGUAGE_CODE=<code> npm run lexicon`): `content/lexicon/es.json`
   (neutral international Spanish) and `pt-BR.json` hold the meanings and
