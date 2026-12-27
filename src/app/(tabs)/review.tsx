@@ -662,6 +662,7 @@ export default function ReviewScreen() {
         contentContainerStyle={styles.cardArea}
         keyboardShouldPersistTaps="handled"
       >
+        <View style={styles.above} />
         <View style={styles.card}>
           <Text style={styles.prompt}>
             {caps(
@@ -867,6 +868,7 @@ export default function ReviewScreen() {
             </View>
           )}
         </View>
+        <View style={styles.below} />
       </ScrollView>
 
       {!result && listen && (
@@ -1013,7 +1015,11 @@ const makeStyles = (colors: Palette) =>
     top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
     remaining: { color: colors.muted, fontSize: 12, letterSpacing: 0.5 },
     link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
-    cardArea: { flexGrow: 1, justifyContent: 'center' },
+    // A little above the middle: the question does not jump far when answered,
+    // and the options stay within reach of a thumb.
+    cardArea: { flexGrow: 1 },
+    above: { flex: 2 },
+    below: { flex: 3 },
     card: { paddingVertical: spacing.lg },
     prompt: {
       marginBottom: spacing.md,

@@ -2,11 +2,13 @@ import type { DbDriver } from '../driver';
 import { migrate } from '../migrations';
 import { addOwnText, deleteOwnText, ownTextId } from '../ownTexts';
 import {
+  clearReadingHistory,
   getReadingPosition,
   listReadingPlaces,
   noteTextOpened,
   setReadingPosition,
 } from '../readingPositions';
+import { listReadTextIds, setTextRead } from '../textProgress';
 import { createMemoryDriver } from '../testing/memoryDriver';
 
 let db: DbDriver;
@@ -51,5 +53,13 @@ describe('reading positions', () => {
     await setReadingPosition(db, ownTextId(id), { paragraph: 1, chunk: 0, fraction: 0.5 });
     await deleteOwnText(db, id);
     expect(await getReadingPosition(db, ownTextId(id))).toBeNull();
+  });
+
+  it('forgets the places and the read marks together', async () => {
+    await setReadingPosition(db, 'a', { paragraph: 3, chunk: 1, fraction: 0.4 });
+    await setTextRead(db, 'b', true);
+    await clearReadingHistory(db);
+    expect(await listReadingPlaces(db)).toEqual({});
+    expect((await listReadTextIds(db)).size).toBe(0);
   });
 });

@@ -224,13 +224,13 @@ export default function WordsScreen() {
         <View style={styles.addRow}>
           <Link href="/capture" asChild>
             <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
-              <Ionicons name="camera-outline" size={18} color={colors.text} />
+              <Ionicons name="camera-outline" size={16} color={colors.text} />
               <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
             </Pressable>
           </Link>
           <Link href="/add-word" asChild>
             <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
-              <Ionicons name="add" size={18} color={colors.text} />
+              <Ionicons name="add" size={16} color={colors.text} />
               <Text style={styles.addButtonText}>{t('words.add')}</Text>
             </Pressable>
           </Link>
@@ -416,7 +416,6 @@ const makeStyles = (colors: Palette) =>
     search: {
       flexShrink: 0,
       marginHorizontal: spacing.lg,
-      marginTop: spacing.sm,
       marginBottom: spacing.xs,
       backgroundColor: colors.inset,
       borderRadius: radius.md,
@@ -491,22 +490,16 @@ const makeStyles = (colors: Palette) =>
     addRow: {
       flexShrink: 0,
       flexDirection: 'row',
-      gap: spacing.sm,
+      gap: spacing.lg,
       marginHorizontal: spacing.lg,
-      marginTop: spacing.sm,
     },
     addInRow: {
-      flex: 1,
       minHeight: 44,
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center',
       gap: spacing.xs,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.md,
     },
-    addButtonText: { color: colors.text, fontSize: 14, fontWeight: '600' },
+    addButtonText: { color: colors.text, fontSize: 13 },
     bottomBar: {
       flexShrink: 0,
       flexDirection: 'row',

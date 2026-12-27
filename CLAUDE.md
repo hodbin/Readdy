@@ -621,6 +621,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   and section label, one "selected" look and one meaning for an
   underline, saved words marked more quietly, the review card that jumps
   on answering, the quiz in the review's layout, the books grid.
+  The owner's word 2026-12-27: saved words stay marked as they are; a
+  review card stands a little above the middle (two parts of the free
+  room above it, three below: not at the top, the options must stay
+  within reach of a thumb; not seen with a card due); the add buttons
+  of the words tab are two quiet text buttons.
+- The settings have "Okuma geçmişini sıfırla" (asked by the owner
+  2026-12-27; `clearReadingHistory` in `src/db/readingPositions.ts`):
+  after a confirmation it forgets the kept places and the "read" marks
+  of every text; saved words, bookmarks and quiz results stay.
 - The texts tab (reworked 2026-12-22 and again 2026-12-25 at the owner's
   request, who found it cluttered; rules in `src/content/shelf.ts`,
   tested) has three parts chosen by chips: "Metinler", "Kitaplar" (the

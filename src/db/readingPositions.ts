@@ -67,3 +67,14 @@ export async function listReadingPlaces(db: DbDriver): Promise<Record<string, Re
     rows.map((row) => [row.text_id, { fraction: row.fraction, updatedAt: row.updated_at }]),
   );
 }
+
+/**
+ * Forgets what was read: the place kept in every text and the "read" marks.
+ * Saved words, bookmarks and quiz results stay.
+ */
+export async function clearReadingHistory(db: DbDriver): Promise<void> {
+  await db.transaction(async () => {
+    await db.run('DELETE FROM reading_positions');
+    await db.run('DELETE FROM text_progress');
+  });
+}

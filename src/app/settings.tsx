@@ -12,10 +12,12 @@ import {
   radius,
   readingFont,
 } from '@/components/theme';
+import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { SHOW_DRAFTS } from '@/content';
 import type { Profile } from '@/content/profile';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
+import { clearReadingHistory } from '@/db/readingPositions';
 import { getSetting, setSetting } from '@/db/settings';
 import {
   maxSettleWait,
@@ -42,6 +44,8 @@ export default function SettingsScreen() {
   const { preference, setPreference } = useTheme();
   const { t } = useTranslation();
   const db = useDb();
+  const [askClear, setAskClear] = useState(false);
+  const [historyCleared, setHistoryCleared] = useState(false);
   const [settings, setSettings] = useState<ReviewSettings | null>(null);
   const [denied, setDenied] = useState(false);
   const router = useRouter();
@@ -140,6 +144,32 @@ export default function SettingsScreen() {
         </Text>
         <Text style={styles.help}>{t('settings.profileHelp')}</Text>
       </Pressable>
+      <Pressable
+        style={styles.card}
+        accessibilityRole="button"
+        onPress={() => {
+          setHistoryCleared(false);
+          setAskClear(true);
+        }}
+      >
+        <Text style={styles.label}>{t('settings.clearHistory')}</Text>
+        <Text style={styles.help}>
+          {t(historyCleared ? 'settings.clearHistoryDone' : 'settings.clearHistoryHelp')}
+        </Text>
+      </Pressable>
+      <ConfirmDialog
+        visible={askClear}
+        title={t('settings.clearHistoryTitle')}
+        message={t('settings.clearHistoryMessage')}
+        confirmLabel={t('settings.clearHistoryConfirm')}
+        cancelLabel={t('words.cancel')}
+        destructive
+        onConfirm={() => {
+          setAskClear(false);
+          void clearReadingHistory(db).then(() => setHistoryCleared(true));
+        }}
+        onCancel={() => setAskClear(false)}
+      />
 
       <Text style={styles.heading}>{caps(t('settings.review'))}</Text>
       <View style={styles.card}>
