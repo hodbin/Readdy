@@ -1,76 +1,44 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Animated,
-  type LayoutChangeEvent,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-} from 'react-native';
-
-/** How far the list must move one way before the bar follows. */
-export const HIDING_BAR_SLACK = 24;
-
-export interface BarState {
-  hidden: boolean;
-  /** Where the list last turned round. */
-  turn: number;
-  last: number;
-}
-
-export const BAR_SHOWN: BarState = { hidden: false, turn: 0, last: 0 };
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Animated, type LayoutChangeEvent } from 'react-native';
 
 /**
- * A bar above a list that goes away while the user reads on and comes back
- * as soon as they scroll a little up again. At the top of the list it is
- * always there.
+ * A bar above a list that moves with the finger: it leaves by as much as the
+ * list is scrolled down and returns by as much as it is scrolled up again,
+ * wherever in the list that happens. The list's movement drives it without
+ * passing through JavaScript, so it cannot lag behind. `pinned` keeps it
+ * shown. Hand `onScroll` to an `Animated.FlatList` or `Animated.ScrollView`.
  */
-export function barAfterScroll(state: BarState, y: number, height: number): BarState {
-  if (y <= height) return { hidden: false, turn: y, last: y };
-  const down = y > state.last;
-  const wasDown = state.last > state.turn;
-  const turn = y === state.last || down === wasDown ? state.turn : state.last;
-  let hidden = state.hidden;
-  if (y - turn > HIDING_BAR_SLACK) hidden = true;
-  else if (turn - y > HIDING_BAR_SLACK) hidden = false;
-  return { hidden, turn, last: y };
-}
-
-/** The bar's height, its place and the list's scroll handler. `pinned` keeps it shown. */
 export function useHidingBar(pinned: boolean) {
   const [height, setHeight] = useState(0);
-  const state = useRef(BAR_SHOWN);
-  const [shift] = useState(() => new Animated.Value(0));
-  const shown = useRef(true);
-
-  const show = useCallback(
-    (visible: boolean) => {
-      if (shown.current === visible) return;
-      shown.current = visible;
-      Animated.timing(shift, {
-        toValue: visible ? 0 : 1,
-        duration: 160,
-        useNativeDriver: true,
-      }).start();
-    },
-    [shift],
-  );
+  const [scrollY] = useState(() => new Animated.Value(0));
+  const [free] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
-    if (pinned) show(true);
-    else show(!state.current.hidden);
-  }, [pinned, show]);
+    free.setValue(pinned ? 0 : 1);
+  }, [free, pinned]);
 
-  const onScroll = useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      state.current = barAfterScroll(state.current, event.nativeEvent.contentOffset.y, height);
-      if (!pinned) show(!state.current.hidden);
-    },
-    [height, pinned, show],
+  const onScroll = useMemo(
+    () =>
+      Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+        useNativeDriver: true,
+      }),
+    [scrollY],
   );
+
+  const translateY = useMemo(() => {
+    // Below zero the list only bounces (iOS): that must not count as a way up.
+    const down = scrollY.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolateLeft: 'clamp',
+    });
+    const gone = Animated.diffClamp(down, 0, Math.max(1, height));
+    return Animated.multiply(Animated.multiply(gone, -1), free);
+  }, [scrollY, free, height]);
 
   const onLayout = useCallback((event: LayoutChangeEvent) => {
     setHeight(Math.ceil(event.nativeEvent.layout.height));
   }, []);
 
-  const translateY = shift.interpolate({ inputRange: [0, 1], outputRange: [0, -height] });
   return { height, onLayout, onScroll, translateY };
 }
