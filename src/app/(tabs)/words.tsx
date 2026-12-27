@@ -2,20 +2,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  BackHandler,
-  FlatList,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { BackHandler, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
-import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
+import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
+import { Field } from '@/components/Field';
+import { TextLink } from '@/components/TextLink';
+import { spacing, useThemed, type Palette, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
 import { titleOfChapter } from '@/content/chapters';
@@ -209,12 +204,11 @@ export default function WordsScreen() {
   return (
     <View style={styles.screen}>
       {words.length > 0 && (
-        <TextInput
+        <Field
           style={styles.search}
           value={query}
           onChangeText={setQuery}
           placeholder={t('words.search')}
-          placeholderTextColor={colors.muted}
           autoCapitalize="none"
           autoCorrect={false}
           clearButtonMode="while-editing"
@@ -245,17 +239,13 @@ export default function WordsScreen() {
         >
           {[{ key: null, label: t('words.filterAll'), count: words.length }, ...filters].map(
             (filter) => {
-              const active = filter.key === activeKey;
               return (
-                <Pressable
+                <Chip
                   key={filter.key ?? 'all'}
-                  style={[styles.chip, active && styles.chipActive]}
+                  label={`${filter.label ?? t('words.filterNoSource')} · ${filter.count}`}
+                  selected={filter.key === activeKey}
                   onPress={() => setFilterKey(filter.key)}
-                >
-                  <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                    {filter.label ?? t('words.filterNoSource')} · {filter.count}
-                  </Text>
-                </Pressable>
+                />
               );
             },
           )}
@@ -266,19 +256,13 @@ export default function WordsScreen() {
           <Text style={styles.selectionCount}>
             {t('words.selected', { n: selectedShown.length })}
           </Text>
-          <Pressable
-            hitSlop={8}
+          <TextLink
+            label={t(allSelected ? 'words.selectNone' : 'words.selectAll')}
             onPress={() =>
               setSelectedIds(allSelected ? new Set() : new Set(shown.map((word) => word.id)))
             }
-          >
-            <Text style={styles.selectionAction}>
-              {t(allSelected ? 'words.selectNone' : 'words.selectAll')}
-            </Text>
-          </Pressable>
-          <Pressable hitSlop={8} onPress={() => setSelectedIds(null)}>
-            <Text style={styles.selectionAction}>{t('words.cancel')}</Text>
-          </Pressable>
+          />
+          <TextLink label={t('words.cancel')} onPress={() => setSelectedIds(null)} />
         </View>
       )}
       <FlatList
@@ -395,15 +379,12 @@ export default function WordsScreen() {
       />
       {selecting && (
         <View style={styles.bottomBar}>
-          <Pressable
-            style={[styles.bottomDelete, selectedShown.length === 0 && styles.off]}
+          <Button
+            kind="dangerQuiet"
+            label={t('words.deleteSelected', { n: selectedShown.length })}
             disabled={selectedShown.length === 0}
             onPress={() => setConfirmMany(true)}
-          >
-            <Text style={styles.bottomDeleteText}>
-              {t('words.deleteSelected', { n: selectedShown.length })}
-            </Text>
-          </Pressable>
+          />
         </View>
       )}
     </View>
@@ -413,17 +394,6 @@ export default function WordsScreen() {
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1 },
-    search: {
-      flexShrink: 0,
-      marginHorizontal: spacing.lg,
-      marginBottom: spacing.xs,
-      backgroundColor: colors.inset,
-      borderRadius: radius.md,
-      paddingHorizontal: 12,
-      paddingVertical: 9,
-      fontSize: 15,
-      color: colors.text,
-    },
     // flexShrink 0: otherwise the row is squeezed when the selection bar appears.
     filters: {
       flexGrow: 0,
@@ -431,17 +401,8 @@ const makeStyles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    filtersContent: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: spacing.sm },
-    chip: {
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.pill,
-      paddingHorizontal: 12,
-      paddingVertical: 5,
-    },
-    chipActive: { backgroundColor: colors.text, borderColor: colors.text },
-    chipText: { fontSize: 13, color: colors.text },
-    chipTextActive: { color: colors.background, fontWeight: '600' },
+    search: { flexShrink: 0, marginHorizontal: spacing.lg, marginBottom: spacing.xs },
+    filtersContent: { paddingHorizontal: spacing.lg, gap: spacing.sm },
     listView: { flex: 1 },
     list: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
     total: { fontSize: 12, color: colors.muted, marginTop: spacing.xs },
@@ -467,7 +428,6 @@ const makeStyles = (colors: Palette) =>
       backgroundColor: colors.selectedCard,
     },
     selectionCount: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
-    selectionAction: { fontSize: 14, color: colors.text, textDecorationLine: 'underline' },
     off: { opacity: 0.5 },
     cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
     word: { flex: 1, fontFamily: readingFont, fontSize: 19, fontWeight: '700', color: colors.text },
@@ -510,6 +470,4 @@ const makeStyles = (colors: Palette) =>
       borderTopColor: colors.border,
       backgroundColor: colors.surface,
     },
-    bottomDelete: { minHeight: 48, justifyContent: 'center', paddingHorizontal: spacing.sm },
-    bottomDeleteText: { color: colors.danger, fontSize: 15, fontWeight: '600' },
   });

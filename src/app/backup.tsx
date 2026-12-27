@@ -8,6 +8,7 @@ import { wordsHtml } from '@/backup/html';
 import { fileDate, formatDate, wordRows } from '@/backup/table';
 import { buildXlsx } from '@/backup/xlsx';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { SectionLabel } from '@/components/SectionLabel';
 import { spacing, useThemed, type Palette, readingFont } from '@/components/theme';
 import { ALL_TEXTS } from '@/content';
 import { titleOfChapter } from '@/content/chapters';
@@ -15,7 +16,6 @@ import { useDb } from '@/db/DbProvider';
 import { listCardsByWord } from '@/db/reviewCards';
 import { importWords, listWords } from '@/db/savedWords';
 import { listReadTextIds, setTextRead } from '@/db/textProgress';
-import { caps } from '@/i18n/caps';
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
@@ -150,11 +150,11 @@ export default function BackupScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>{caps(t('backup.exportHeading'))}</Text>
+      <SectionLabel rule>{t('backup.exportHeading')}</SectionLabel>
       {option(t('backup.excel'), t('backup.excelText'), () => void onExcel())}
       {option(t('backup.pdf'), t('backup.pdfText'), () => void onPdf())}
 
-      <Text style={styles.heading}>{caps(t('backup.backupHeading'))}</Text>
+      <SectionLabel rule>{t('backup.backupHeading')}</SectionLabel>
       {option(t('backup.backup'), t('backup.backupText'), () => void onBackup())}
       {option(t('backup.restore'), t('backup.restoreText'), () => void onPick())}
 
@@ -188,16 +188,6 @@ export default function BackupScreen() {
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
-    heading: {
-      marginTop: spacing.lg,
-      paddingBottom: spacing.sm,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.text,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-    },
     option: {
       paddingVertical: spacing.md,
       borderBottomWidth: StyleSheet.hairlineWidth,

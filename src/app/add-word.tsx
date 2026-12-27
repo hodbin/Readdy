@@ -1,23 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { SectionLabel } from '@/components/SectionLabel';
+import { Button } from '@/components/Button';
+import { Field } from '@/components/Field';
 import { spacing, useThemed, type Palette, radius } from '@/components/theme';
 import { ALL_TEXTS, isVisible, SHOW_DRAFTS } from '@/content';
 import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
 import { findPhrase } from '@/reader/selection';
 import { suggestSources } from '@/words/suggest';
-import { caps } from '@/i18n/caps';
 
 const TEXT_TITLES = ALL_TEXTS.filter((text) => isVisible(text, SHOW_DRAFTS)).map(
   (text) => text.title,
@@ -98,16 +92,15 @@ export default function AddWordScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior="padding" keyboardVerticalOffset={80}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Text style={styles.label}>{caps(t('addWord.source'))}</Text>
-        <TextInput
-          style={styles.input}
+        <SectionLabel>{t('addWord.source')}</SectionLabel>
+        <Field
+          style={styles.field}
           value={source}
           onChangeText={setSource}
           onFocus={() => setSourceFocused(true)}
           // Hide a moment later, so a tap on a suggestion still lands on it.
           onBlur={() => setTimeout(() => setSourceFocused(false), 150)}
           placeholder={t('addWord.sourcePlaceholder')}
-          placeholderTextColor={colors.muted}
         />
         {suggestions.length > 0 && (
           <View style={styles.suggestions}>
@@ -127,45 +120,42 @@ export default function AddWordScreen() {
           </View>
         )}
 
-        <Text style={styles.label}>{caps(t('addWord.word'))}</Text>
-        <TextInput
-          style={styles.input}
+        <SectionLabel>{t('addWord.word')}</SectionLabel>
+        <Field
+          style={styles.field}
           value={word}
           onChangeText={(value) => {
             setWord(value);
             setError(null);
           }}
           placeholder={t('addWord.wordPlaceholder')}
-          placeholderTextColor={colors.muted}
           autoCapitalize="none"
           autoCorrect={false}
         />
 
-        <Text style={styles.label}>{caps(t('addWord.sentence'))}</Text>
-        <TextInput
-          style={[styles.input, styles.multiline]}
+        <SectionLabel>{t('addWord.sentence')}</SectionLabel>
+        <Field
+          style={styles.field}
           value={sentence}
           onChangeText={(value) => {
             setSentence(value);
             setError(null);
           }}
           placeholder={t('addWord.sentencePlaceholder')}
-          placeholderTextColor={colors.muted}
           multiline
         />
 
-        <Text style={styles.label}>{caps(t('addWord.note'))}</Text>
-        <TextInput style={styles.input} value={note} onChangeText={setNote} />
+        <SectionLabel>{t('addWord.note')}</SectionLabel>
+        <Field style={styles.field} value={note} onChangeText={setNote} />
 
         {error && <Text style={styles.error}>{error}</Text>}
 
-        <Pressable
-          style={[styles.button, saving && styles.buttonDisabled]}
-          onPress={onSave}
+        <Button
+          label={t('addWord.save')}
+          style={styles.button}
           disabled={saving}
-        >
-          <Text style={styles.buttonText}>{t('addWord.save')}</Text>
-        </Pressable>
+          onPress={onSave}
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -175,22 +165,6 @@ const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     content: { padding: spacing.lg },
-    label: {
-      marginTop: spacing.lg,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-    },
-    input: {
-      marginTop: spacing.sm,
-      backgroundColor: colors.inset,
-      borderRadius: radius.md,
-      paddingHorizontal: 12,
-      paddingVertical: 11,
-      fontSize: 16,
-      color: colors.text,
-    },
     suggestions: {
       marginTop: spacing.xs,
       borderWidth: StyleSheet.hairlineWidth,
@@ -200,15 +174,7 @@ const makeStyles = (colors: Palette) =>
     },
     suggestion: { paddingHorizontal: 12, paddingVertical: 10 },
     suggestionText: { fontSize: 15, color: colors.text },
-    multiline: { minHeight: 96, textAlignVertical: 'top' },
+    button: { marginTop: spacing.xl },
+    field: { marginTop: spacing.sm },
     error: { marginTop: spacing.md, color: colors.danger, fontSize: 14, lineHeight: 20 },
-    button: {
-      marginTop: spacing.xl,
-      backgroundColor: colors.primary,
-      borderRadius: radius.md,
-      alignItems: 'center',
-      paddingVertical: 14,
-    },
-    buttonDisabled: { opacity: 0.6 },
-    buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
   });

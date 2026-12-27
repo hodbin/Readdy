@@ -40,6 +40,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { SpeakButton } from '@/components/SpeakButton';
 import { ZoomView } from '@/components/ZoomView';
+import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
+import { TextLink } from '@/components/TextLink';
 import {
   spacing,
   THEME_PREFERENCES,
@@ -270,12 +273,13 @@ export default function ReaderScreen() {
       return (
         <View style={styles.center}>
           <Text style={styles.muted}>{t('book.fetchFailed')}</Text>
-          <Pressable style={styles.retry} onPress={() => setAttempt((n) => n + 1)}>
-            <Text style={styles.readButtonText}>{t('book.retry')}</Text>
-          </Pressable>
-          <Pressable hitSlop={12} onPress={() => router.back()}>
-            <Text style={styles.muted}>{t('book.back')}</Text>
-          </Pressable>
+          <Button
+            kind="secondary"
+            label={t('book.retry')}
+            style={styles.retry}
+            onPress={() => setAttempt((n) => n + 1)}
+          />
+          <TextLink label={t('book.back')} tone="muted" onPress={() => router.back()} />
         </View>
       );
     }
@@ -2108,30 +2112,26 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         </View>
       )}
       {text.quiz && (
-        <Pressable
+        <Button
+          kind="secondary"
+          label={t('reader.quiz')}
           style={[styles.readButton, styles.quizButton]}
           onPress={() => notPulled() && router.push(`/quiz/${text.id}`)}
-        >
-          <Text style={styles.readButtonText}>{t('reader.quiz')}</Text>
-        </Pressable>
+        />
       )}
-      <Pressable
-        style={[styles.readButton, isRead && styles.readButtonDone]}
+      <Button
+        kind="secondary"
+        icon={isRead ? 'checkmark' : undefined}
+        label={t(isRead ? 'reader.read' : 'reader.markRead')}
+        style={styles.readButton}
         onPress={() => notPulled() && toggleRead()}
-      >
-        <Text style={[styles.readButtonText, isRead && styles.readButtonTextDone]}>
-          {t(isRead ? 'reader.read' : 'reader.markRead')}
-        </Text>
-      </Pressable>
+      />
       {following && (
-        <Pressable
+        <Button
+          label={t('reader.nextChapter', { title: following.title })}
           style={[styles.readButton, styles.nextButton]}
           onPress={() => notPulled() && router.replace(`/reader/${following.id}`)}
-        >
-          <Text style={styles.readButtonText} numberOfLines={1}>
-            {t('reader.nextChapter', { title: following.title })}
-          </Text>
-        </Pressable>
+        />
       )}
     </>
   );
@@ -2299,48 +2299,34 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           <View style={styles.optionsRow}>
             <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
             {THEME_PREFERENCES.map((value) => (
-              <Pressable
+              <Chip
                 key={value}
-                style={styles.optionsCell}
+                plain
+                label={t(`settings.themes.${value}`)}
+                selected={value === preference}
                 onPress={() => setPreference(value)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: value === preference }}
-              >
-                <Text style={[styles.optionsChoice, value === preference && styles.optionsChosen]}>
-                  {t(`settings.themes.${value}`)}
-                </Text>
-              </Pressable>
+              />
             ))}
           </View>
           <View style={styles.optionsRow}>
             <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
-            <Pressable
+            <TextLink
+              label={t('reader.bookmarkSet')}
               style={styles.optionsCell}
               onPress={placeBookmark}
-              accessibilityRole="button"
-            >
-              <Text style={styles.optionsChoice}>{t('reader.bookmarkSet')}</Text>
-            </Pressable>
-            <Pressable
+            />
+            <TextLink
+              label={t('reader.bookmarkGo')}
               style={styles.optionsCell}
               disabled={!bookmark}
               onPress={goToBookmark}
-              accessibilityRole="button"
-            >
-              <Text style={[styles.optionsChoice, !bookmark && styles.jumpTextOff]}>
-                {t('reader.bookmarkGo')}
-              </Text>
-            </Pressable>
-            <Pressable
+            />
+            <TextLink
+              label={t('reader.bookmarkRemove')}
               style={styles.optionsCell}
               disabled={!bookmark}
               onPress={dropBookmark}
-              accessibilityRole="button"
-            >
-              <Text style={[styles.optionsChoice, !bookmark && styles.jumpTextOff]}>
-                {t('reader.bookmarkRemove')}
-              </Text>
-            </Pressable>
+            />
           </View>
         </View>
       )}
@@ -2666,26 +2652,20 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               ['reader.jumpLast', starts.length - 1, page + 1 < starts.length],
             ] as const
           ).map(([label, target, enabled]) => (
-            <Pressable
+            <TextLink
               key={label}
+              label={t(label, { pages: JUMP_PAGES })}
               style={styles.jumpCell}
               disabled={!enabled}
               onPress={() => jumpToPage(target)}
-            >
-              <Text style={[styles.jumpText, !enabled && styles.jumpTextOff]}>
-                {t(label, { pages: JUMP_PAGES })}
-              </Text>
-            </Pressable>
+            />
           ))}
-          <Pressable
+          <TextLink
+            label={t('reader.jumpReturn')}
             style={styles.jumpCell}
             disabled={!returnPlace}
             onPress={() => returnPlace && jumpTo(returnPlace, false)}
-          >
-            <Text style={[styles.jumpText, !returnPlace && styles.jumpTextOff]}>
-              {t('reader.jumpReturn')}
-            </Text>
-          </Pressable>
+          />
         </View>
       )}
       {mode === 'page' && !fullScreen && (
@@ -2854,28 +2834,31 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                     <Text style={styles.pieceWord}>{widerUnit.text}</Text>
                     {`  ${widerUnit.meaning}`}
                   </Text>
-                  <Pressable onPress={() => onSaveUnit(widerUnit)} hitSlop={6}>
-                    <Text style={styles.unitLink}>{t('reader.saveUnit')}</Text>
-                  </Pressable>
+                  <TextLink
+                    label={t('reader.saveUnit')}
+                    style={styles.unitLink}
+                    onPress={() => onSaveUnit(widerUnit)}
+                  />
                 </View>
               )}
               {pickedGloss?.translation &&
                 (translated ? (
                   <Text style={styles.translation}>{pickedGloss.translation}</Text>
                 ) : (
-                  <Pressable onPress={() => setTranslatedFor(pickedKey)} hitSlop={6}>
-                    <Text style={styles.unitLink}>{t('reader.showTranslation')}</Text>
-                  </Pressable>
+                  <TextLink
+                    label={t('reader.showTranslation')}
+                    style={styles.unitLink}
+                    onPress={() => setTranslatedFor(pickedKey)}
+                  />
                 ))}
               {pickedGloss && !pickedGloss.translation && pickedKey !== null && pickedSentence && (
                 <>
                   {!translated && (
-                    <Pressable
+                    <TextLink
+                      label={t('capture.translate')}
+                      style={styles.unitLink}
                       onPress={() => onAutoTranslate(pickedKey, pickedSentence)}
-                      hitSlop={6}
-                    >
-                      <Text style={styles.unitLink}>{t('capture.translate')}</Text>
-                    </Pressable>
+                    />
                   )}
                   {translated && autoTranslations[pickedKey] === undefined && (
                     <Text style={styles.barHint}>{t('capture.translating')}</Text>
@@ -2899,27 +2882,30 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               {savedEntry && <Text style={styles.barHint}>{t('reader.savedHint')}</Text>}
               {savedEntry ? (
                 <View style={styles.barButtons}>
-                  <Pressable style={[styles.button, styles.buttonSecondary]} onPress={onDelete}>
-                    <Text style={styles.buttonDangerText}>{t('reader.unsave')}</Text>
-                  </Pressable>
-                  <Pressable
-                    style={[styles.button, styles.buttonPrimary]}
+                  <Button
+                    compact
+                    kind="dangerQuiet"
+                    label={t('reader.unsave')}
+                    style={styles.button}
+                    onPress={onDelete}
+                  />
+                  <Button
+                    compact
+                    label={t('reader.done')}
+                    style={styles.button}
                     onPress={() => setPicked(null)}
-                  >
-                    <Text style={styles.buttonPrimaryText}>{t('reader.done')}</Text>
-                  </Pressable>
+                  />
                 </View>
               ) : (
                 <View style={styles.barButtons}>
-                  <Pressable
-                    style={[styles.button, styles.buttonSecondary]}
+                  <Button
+                    compact
+                    kind="secondary"
+                    label={t('reader.cancel')}
+                    style={styles.button}
                     onPress={() => setPicked(null)}
-                  >
-                    <Text style={styles.buttonSecondaryText}>{t('reader.cancel')}</Text>
-                  </Pressable>
-                  <Pressable style={[styles.button, styles.buttonPrimary]} onPress={onSave}>
-                    <Text style={styles.buttonPrimaryText}>{t('reader.save')}</Text>
-                  </Pressable>
+                  />
+                  <Button compact label={t('reader.save')} style={styles.button} onPress={onSave} />
                 </View>
               )}
             </>
@@ -2937,13 +2923,6 @@ const makeStyles = (colors: Palette) =>
     screen: { flex: 1, backgroundColor: colors.background },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
     muted: { color: colors.muted },
-    retry: {
-      paddingVertical: spacing.sm,
-      paddingHorizontal: spacing.lg,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: 8,
-    },
     scroll: { flexGrow: 1 },
     pageArea: { flex: 1, overflow: 'hidden' },
     pageBar: {
@@ -2976,8 +2955,6 @@ const makeStyles = (colors: Palette) =>
       borderTopColor: colors.border,
     },
     jumpCell: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
-    jumpText: { fontSize: 14, color: colors.text },
-    jumpTextOff: { color: colors.border },
     barOver: { position: 'absolute', left: 0, right: 0, bottom: 0 },
     barOverTop: {
       position: 'absolute',
@@ -3006,9 +2983,6 @@ const makeStyles = (colors: Palette) =>
     },
     optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
     optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 56 },
-    optionsCell: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.sm },
-    optionsChoice: { fontSize: 15, color: colors.text },
-    optionsChosen: { fontWeight: '700', textDecorationLine: 'underline' },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
     sources: {
@@ -3021,20 +2995,8 @@ const makeStyles = (colors: Palette) =>
     sourcesNote: { fontSize: 13, lineHeight: 19, color: colors.muted },
     source: { fontSize: 14, lineHeight: 20, color: colors.text, textDecorationLine: 'underline' },
     sourcePublisher: { color: colors.muted },
-    readButton: {
-      marginHorizontal: spacing.md,
-      marginBottom: spacing.lg,
-      alignItems: 'center',
-      paddingVertical: 13,
-      borderRadius: radius.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
     quizButton: { marginBottom: spacing.sm },
     nextButton: { marginTop: spacing.sm },
-    readButtonDone: { borderColor: colors.text },
-    readButtonText: { fontSize: 15, color: colors.text },
-    readButtonTextDone: { color: colors.text, fontWeight: '600' },
     content: {
       flexGrow: 1,
       paddingTop: spacing.md,
@@ -3142,19 +3104,11 @@ const makeStyles = (colors: Palette) =>
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
     },
-    unitLink: {
-      fontSize: 15,
-      fontWeight: '600',
-      color: colors.text,
-      textDecorationLine: 'underline',
-      marginTop: spacing.xs,
-    },
     notice: { fontSize: 15, fontWeight: '600', color: colors.text, marginTop: 2 },
+    retry: { marginTop: spacing.md },
+    readButton: { marginHorizontal: spacing.md, marginBottom: spacing.lg },
+    optionsCell: { paddingHorizontal: spacing.sm },
+    unitLink: { alignSelf: 'flex-start' },
+    button: { flex: 1 },
     barButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
-    button: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: radius.md },
-    buttonPrimary: { backgroundColor: colors.primary },
-    buttonDangerText: { color: colors.danger, fontSize: 15 },
-    buttonPrimaryText: { color: colors.onPrimary, fontSize: 15, fontWeight: '600' },
-    buttonSecondary: { borderWidth: 1, borderColor: colors.border },
-    buttonSecondaryText: { color: colors.text, fontSize: 15 },
   });

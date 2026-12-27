@@ -4,13 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SectionLabel } from '@/components/SectionLabel';
+import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
+import { TextLink } from '@/components/TextLink';
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { GOALS, INTERESTS, NO_PROFILE, type Profile } from '@/content/profile';
 import { NO_FILTER } from '@/content/shelf';
 import { LEVELS } from '@/content/types';
 import { getProfile, keepProfile } from '@/db/profileStore';
 import { getShelfFilter, keepShelfFilter } from '@/db/shelfStore';
-import { caps } from '@/i18n/caps';
 
 /**
  * Three questions, asked when the app is first opened and reachable from
@@ -55,7 +58,7 @@ export default function WelcomeScreen() {
     >
       {first && <Text style={styles.intro}>{t('welcome.intro')}</Text>}
 
-      <Text style={styles.heading}>{caps(t('welcome.level'))}</Text>
+      <SectionLabel rule>{t('welcome.level')}</SectionLabel>
       {LEVELS.map((level) => {
         const on = profile.level === level;
         return (
@@ -66,7 +69,9 @@ export default function WelcomeScreen() {
             accessibilityState={{ selected: on }}
             onPress={() => setProfile((now) => ({ ...now, level: on ? null : level }))}
           >
-            <Text style={[styles.mark, on && styles.markOn]}>{level}</Text>
+            <View style={[styles.mark, on && styles.markOn]}>
+              <Text style={[styles.markText, on && styles.markTextOn]}>{level}</Text>
+            </View>
             <Text style={[styles.rowText, on && styles.rowTextOn]}>
               {t(`welcome.levels.${level}`)}
             </Text>
@@ -75,58 +80,48 @@ export default function WelcomeScreen() {
       })}
       <Text style={styles.help}>{t('welcome.levelHelp')}</Text>
 
-      <Text style={styles.heading}>{caps(t('welcome.interests'))}</Text>
+      <SectionLabel rule>{t('welcome.interests')}</SectionLabel>
       <View style={styles.options}>
         {INTERESTS.map((interest) => {
           const on = profile.interests.includes(interest);
           return (
-            <Pressable
+            <Chip
               key={interest}
-              style={[styles.option, on && styles.optionOn]}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: on }}
+              label={interest === 'story' ? t('texts.genre.story') : t(`texts.topic.${interest}`)}
+              selected={on}
               onPress={() => toggleInterest(interest)}
-            >
-              <Text style={[styles.optionText, on && styles.optionTextOn]}>
-                {interest === 'story' ? t('texts.genre.story') : t(`texts.topic.${interest}`)}
-              </Text>
-            </Pressable>
+            />
           );
         })}
       </View>
 
-      <Text style={styles.heading}>{caps(t('welcome.goal'))}</Text>
+      <SectionLabel rule>{t('welcome.goal')}</SectionLabel>
       <View style={styles.options}>
         {GOALS.map((goal) => {
           const on = profile.goal === goal;
           return (
-            <Pressable
+            <Chip
               key={goal}
-              style={[styles.option, on && styles.optionOn]}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: on }}
+              label={t(`welcome.goals.${goal}`)}
+              selected={on}
               onPress={() => setProfile((now) => ({ ...now, goal: on ? null : goal }))}
-            >
-              <Text style={[styles.optionText, on && styles.optionTextOn]}>
-                {t(`welcome.goals.${goal}`)}
-              </Text>
-            </Pressable>
+            />
           );
         })}
       </View>
 
-      <Pressable style={styles.done} accessibilityRole="button" onPress={() => finish(profile)}>
-        <Text style={styles.doneText}>{t(first ? 'welcome.start' : 'welcome.save')}</Text>
-      </Pressable>
+      <Button
+        label={t(first ? 'welcome.start' : 'welcome.save')}
+        style={styles.done}
+        onPress={() => finish(profile)}
+      />
       {first && (
-        <Pressable
+        <TextLink
+          label={t('welcome.skip')}
+          tone="muted"
           style={styles.skip}
-          hitSlop={8}
-          accessibilityRole="button"
           onPress={() => finish(NO_PROFILE)}
-        >
-          <Text style={styles.skipText}>{t('welcome.skip')}</Text>
-        </Pressable>
+        />
       )}
       <Text style={styles.note}>{t('welcome.private')}</Text>
     </ScrollView>
@@ -143,54 +138,37 @@ const makeStyles = (colors: Palette) =>
       color: colors.text,
       marginBottom: spacing.sm,
     },
-    heading: {
-      marginTop: spacing.lg,
-      paddingBottom: spacing.sm,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.text,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-    },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      paddingVertical: 12,
+      gap: spacing.md,
+      minHeight: 48,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
+    // The chosen level is filled with ink, like any chosen chip.
     mark: {
       width: 44,
-      fontFamily: readingFont,
-      fontSize: 17,
-      color: colors.muted,
-    },
-    markOn: { color: colors.text, fontWeight: '700' },
-    rowText: { flex: 1, fontSize: 15, lineHeight: 21, color: colors.muted },
-    rowTextOn: { color: colors.text, fontWeight: '600' },
-    help: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.muted },
-    options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
-    option: {
-      paddingVertical: 8,
-      paddingHorizontal: spacing.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.pill,
-    },
-    optionOn: { backgroundColor: colors.text, borderColor: colors.text },
-    optionText: { fontSize: 15, color: colors.text },
-    optionTextOn: { color: colors.background, fontWeight: '600' },
-    done: {
-      marginTop: spacing.xl,
       alignItems: 'center',
-      paddingVertical: 12,
-      borderRadius: radius.md,
-      backgroundColor: colors.text,
+      paddingVertical: 4,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: 'transparent',
     },
-    doneText: { fontSize: 16, fontWeight: '600', color: colors.background },
-    skip: { marginTop: spacing.md, alignItems: 'center' },
-    skipText: { fontSize: 15, color: colors.muted, textDecorationLine: 'underline' },
+    markOn: { backgroundColor: colors.text, borderColor: colors.text },
+    markText: { fontFamily: readingFont, fontSize: 16, color: colors.muted },
+    markTextOn: { color: colors.background, fontWeight: '700' },
+    rowTextOn: { color: colors.text },
+    options: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: spacing.sm,
+      marginTop: spacing.sm,
+    },
+    done: { marginTop: spacing.xl },
+    skip: { alignItems: 'center', marginTop: spacing.xs },
+    rowText: { flex: 1, fontSize: 15, lineHeight: 21, color: colors.muted },
+    help: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.muted },
     note: {
       marginTop: spacing.lg,
       fontSize: 13,

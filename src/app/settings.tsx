@@ -3,13 +3,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
+import { SectionLabel } from '@/components/SectionLabel';
+import { Chip } from '@/components/Chip';
 import {
   THEME_PREFERENCES,
   useTheme,
   spacing,
   useThemed,
   type Palette,
-  radius,
   readingFont,
 } from '@/components/theme';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -35,7 +36,6 @@ import {
   type ReviewSettings,
 } from '@/db/reviewSettings';
 import { requestReminderPermission, syncReminders } from '@/device/reminders';
-import { caps } from '@/i18n/caps';
 
 const REMINDER_STEP_MINUTES = 30;
 
@@ -107,15 +107,12 @@ export default function SettingsScreen() {
   const options = (values: number[], current: number, onPick: (value: number) => void) => (
     <View style={styles.options}>
       {values.map((value) => (
-        <Pressable
+        <Chip
           key={value}
-          style={[styles.option, value === current && styles.optionActive]}
+          label={String(value)}
+          selected={value === current}
           onPress={() => onPick(value)}
-        >
-          <Text style={[styles.optionText, value === current && styles.optionTextActive]}>
-            {value}
-          </Text>
-        </Pressable>
+        />
       ))}
     </View>
   );
@@ -124,7 +121,7 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>{caps(t('settings.reading'))}</Text>
+      <SectionLabel rule>{t('settings.reading')}</SectionLabel>
       <Pressable
         style={styles.card}
         accessibilityRole="button"
@@ -171,7 +168,7 @@ export default function SettingsScreen() {
         onCancel={() => setAskClear(false)}
       />
 
-      <Text style={styles.heading}>{caps(t('settings.review'))}</Text>
+      <SectionLabel rule>{t('settings.review')}</SectionLabel>
       <View style={styles.card}>
         <Text style={styles.label}>{t('settings.newPerDay')}</Text>
         <Text style={styles.help}>{t('settings.newPerDayHelp')}</Text>
@@ -204,25 +201,22 @@ export default function SettingsScreen() {
         />
       </View>
 
-      <Text style={styles.heading}>{caps(t('settings.appearance'))}</Text>
+      <SectionLabel rule>{t('settings.appearance')}</SectionLabel>
       <View style={styles.card}>
         <Text style={styles.label}>{t('settings.theme')}</Text>
         <View style={styles.options}>
           {THEME_PREFERENCES.map((value) => (
-            <Pressable
+            <Chip
               key={value}
-              style={[styles.option, value === preference && styles.optionActive]}
+              label={t(`settings.themes.${value}`)}
+              selected={value === preference}
               onPress={() => setPreference(value)}
-            >
-              <Text style={[styles.optionText, value === preference && styles.optionTextActive]}>
-                {t(`settings.themes.${value}`)}
-              </Text>
-            </Pressable>
+            />
           ))}
         </View>
       </View>
 
-      <Text style={styles.heading}>{caps(t('settings.reminder'))}</Text>
+      <SectionLabel rule>{t('settings.reminder')}</SectionLabel>
       <View style={styles.card}>
         <View style={styles.row}>
           <Text style={[styles.label, styles.flex]}>{t('settings.reminderOn')}</Text>
@@ -258,7 +252,7 @@ export default function SettingsScreen() {
         )}
       </View>
 
-      <Text style={styles.heading}>{caps(t('settings.sources'))}</Text>
+      <SectionLabel rule>{t('settings.sources')}</SectionLabel>
       <View style={styles.card}>
         <Text style={styles.help} selectable>
           {t('settings.sourcesLevels')}
@@ -268,7 +262,7 @@ export default function SettingsScreen() {
       {settleTimes && (
         // Test builds only: what the reader measured on this phone.
         <>
-          <Text style={styles.heading}>{caps(t('settings.diagnostics'))}</Text>
+          <SectionLabel rule>{t('settings.diagnostics')}</SectionLabel>
           <Pressable style={styles.card} onPress={resetSettleTimes}>
             <Text style={styles.label}>{t('settings.settleTitle')}</Text>
             <Text style={styles.help}>
@@ -308,16 +302,6 @@ export default function SettingsScreen() {
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
-    heading: {
-      marginTop: spacing.lg,
-      paddingBottom: spacing.sm,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.text,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-    },
     card: {
       paddingVertical: spacing.md,
       borderBottomWidth: StyleSheet.hairlineWidth,
@@ -328,19 +312,12 @@ const makeStyles = (colors: Palette) =>
     label: { fontSize: 16, color: colors.text },
     help: { marginTop: spacing.xs, fontSize: 13, lineHeight: 19, color: colors.muted },
     error: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.danger },
-    options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
-    option: {
-      minWidth: 52,
-      alignItems: 'center',
-      paddingVertical: 7,
-      paddingHorizontal: spacing.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.pill,
+    options: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: spacing.sm,
+      marginTop: spacing.xs,
     },
-    optionActive: { backgroundColor: colors.text, borderColor: colors.text },
-    optionText: { fontSize: 15, color: colors.text },
-    optionTextActive: { color: colors.background, fontWeight: '600' },
     time: {
       flexDirection: 'row',
       alignItems: 'center',

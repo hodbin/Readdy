@@ -6,6 +6,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BookCover } from '@/components/BookCover';
+import { SectionLabel } from '@/components/SectionLabel';
+import { TextLink } from '@/components/TextLink';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, findBook } from '@/content/books';
@@ -14,7 +16,6 @@ import { useDb } from '@/db/DbProvider';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { listReadTextIds } from '@/db/textProgress';
 import { deleteChapters, hasChapter, loadChapter } from '@/device/bookFiles';
-import { caps } from '@/i18n/caps';
 
 /** One book: its cover and its chapters, each opened in the reader. */
 export default function BookScreen() {
@@ -111,22 +112,20 @@ export default function BookScreen() {
         ) : kept === chapters.length ? (
           <>
             <Text style={styles.meta}>{t('book.downloaded')}</Text>
-            <Pressable style={styles.linkCell} onPress={remove}>
-              <Text style={styles.link}>{t('book.remove')}</Text>
-            </Pressable>
+            <TextLink label={t('book.remove')} onPress={remove} />
           </>
         ) : (
           <>
             <Text style={[styles.meta, styles.keepNote]}>
               {failed > 0 ? t('book.downloadFailed', { n: failed }) : t('book.online')}
             </Text>
-            <Pressable style={styles.linkCell} onPress={download}>
-              <Text style={styles.link}>{t('book.download')}</Text>
-            </Pressable>
+            <TextLink label={t('book.download')} onPress={download} />
           </>
         )}
       </View>
-      <Text style={styles.section}>{caps(t('book.chapters'))}</Text>
+      <SectionLabel rule style={styles.section}>
+        {t('book.chapters')}
+      </SectionLabel>
       {chapters.map((chapter, index) => {
         const state = readStateOf(readIds.has(chapter.id), places[chapter.id]?.fraction);
         return (
@@ -175,18 +174,7 @@ const makeStyles = (colors: Palette) =>
       marginTop: spacing.lg,
     },
     keepNote: { flex: 1 },
-    linkCell: { minHeight: 44, justifyContent: 'center' },
-    link: { fontSize: 14, color: colors.text, textDecorationLine: 'underline' },
-    section: {
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-      marginTop: spacing.xl,
-      paddingBottom: spacing.sm,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.border,
-    },
+    section: { marginTop: spacing.xl },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

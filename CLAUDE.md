@@ -617,15 +617,36 @@ docs/checklists/ step-by-step lists for first-time tasks
   right answer are two buttons of half the width (not seen in the
   browser: no card was due); what follows the text on the last page
   scrolls when it is taller than the page (landscape). Still open from
-  the report, the owner has not chosen: one shared set of button, field
-  and section label, one "selected" look and one meaning for an
-  underline, saved words marked more quietly, the review card that jumps
-  on answering, the quiz in the review's layout, the books grid.
+  the report: the books grid and the smaller findings.
   The owner's word 2026-12-27: saved words stay marked as they are; a
   review card stands a little above the middle (two parts of the free
   room above it, three below: not at the top, the options must stay
   within reach of a thumb; not seen with a card due); the add buttons
   of the words tab are two quiet text buttons.
+- **Shared controls** (2026-12-27, the owner's word on the review's
+  points 9 and 10): a screen takes its controls from `src/components/`
+  and never builds its own: `Button` (primary, secondary, danger,
+  dangerQuiet; 48 high, `compact` 44 for the reader's sheet; a button
+  that cannot be pressed is muted words on the border colour, never an
+  opacity), `TextLink` (a quiet action as underlined words, 44 high),
+  `Chip` (one choice of a few; `plain` without an outline for a row under
+  another row of chips), `SectionLabel` (the small label in capitals,
+  `rule` with a line under it), `Field` (the sunken text field; the typed
+  answer of a review card stays a line), `AnswerOption` and
+  `ProgressLine` (review and quiz). "Selected" is one look, filled with
+  ink: chips, the level filter, the theme in the reader's panel, the
+  level mark of the first questions, the chosen part of an imported book;
+  a row marked in the words tab's multi-selection keeps its tint. An
+  underline means a link or quiet action, and a saved word in a text,
+  nothing else: a looked-up word of a review sentence and the asked word
+  of a quiz sentence have the `selected` tint. The quiz is laid out like
+  a review card (how far, the question a little above the middle with its
+  kind as the label, the button that goes on at the bottom, off until
+  answered). Seen in the browser on every screen; not on the phone.
+- `createScheduler` takes an answer given before the card's last answer
+  (the phone's clock was set back) as given at that last answer: the
+  engine throws otherwise and the review stood still (found 2026-12-27
+  in the browser preview, whose kept data was ahead of the clock).
 - The settings have "Okuma geçmişini sıfırla" (asked by the owner
   2026-12-27; `clearReadingHistory` in `src/db/readingPositions.ts`):
   after a confirmation it forgets the kept places and the "read" marks

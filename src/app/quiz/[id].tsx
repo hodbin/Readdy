@@ -1,10 +1,14 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { AnswerOption } from '@/components/AnswerOption';
+import { Button } from '@/components/Button';
+import { ProgressLine } from '@/components/ProgressLine';
+import { SectionLabel } from '@/components/SectionLabel';
+import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { findText, SHOW_DRAFTS } from '@/content';
 import { placeOf, scoreOf, type QuizItem } from '@/content/quiz';
 import { useDb } from '@/db/DbProvider';
@@ -12,6 +16,7 @@ import { addQuizResult, listQuizResults, type QuizResult } from '@/db/quizResult
 
 /** One question as the screen shows it, whatever its kind: a prompt and options. */
 interface Shown {
+  kind: QuizItem['kind'];
   prompt: string;
   options: string[];
   answer: number;
@@ -34,15 +39,22 @@ export default function QuizScreen() {
       (quiz ?? []).map((item: QuizItem) => {
         if (item.kind === 'true-false') {
           return {
+            kind: item.kind,
             prompt: item.statement,
             options: [t('quiz.true'), t('quiz.false')],
             answer: item.answer ? 0 : 1,
           };
         }
         if (item.kind === 'choice') {
-          return { prompt: item.question, options: item.options, answer: item.answer };
+          return {
+            kind: item.kind,
+            prompt: item.question,
+            options: item.options,
+            answer: item.answer,
+          };
         }
         return {
+          kind: item.kind,
           prompt: t('quiz.reference', { word: item.word }),
           options: item.options,
           answer: item.answer,
@@ -93,10 +105,10 @@ export default function QuizScreen() {
     const right = shown.length - missed.length;
     return (
       <ScrollView
-        contentContainerStyle={[styles.page, side, { paddingBottom: insets.bottom + spacing.lg }]}
+        contentContainerStyle={[styles.result, side, { paddingBottom: insets.bottom + spacing.lg }]}
       >
         <Text style={styles.title}>{text.title}</Text>
-        <Text style={styles.result}>{t('quiz.result', { right, of: shown.length })}</Text>
+        <Text style={styles.score}>{t('quiz.result', { right, of: shown.length })}</Text>
         <Text style={styles.percent}>
           {t('quiz.percent', { percent: scoreOf(right, shown.length) })}
         </Text>
@@ -104,7 +116,7 @@ export default function QuizScreen() {
           <Text style={styles.note}>{t('quiz.allRight')}</Text>
         ) : (
           <>
-            <Text style={styles.heading}>{t('quiz.missed')}</Text>
+            <SectionLabel rule>{t('quiz.missed')}</SectionLabel>
             {missed.map(({ item, index }) => (
               <View key={index} style={styles.missed}>
                 <Text style={styles.missedPrompt}>{item.sentence?.text ?? item.prompt}</Text>
@@ -117,9 +129,9 @@ export default function QuizScreen() {
         )}
         {earlier.length > 0 && (
           <>
-            <Text style={styles.heading}>{t('quiz.earlier')}</Text>
+            <SectionLabel rule>{t('quiz.earlier')}</SectionLabel>
             {earlier.slice(0, 5).map((result) => (
-              <Text key={result.takenAt} style={styles.note}>
+              <Text key={result.takenAt} style={styles.earlier}>
                 {t('quiz.earlierRun', {
                   date: new Date(result.takenAt).toLocaleDateString('tr-TR', {
                     day: 'numeric',
@@ -133,18 +145,18 @@ export default function QuizScreen() {
             ))}
           </>
         )}
-        <Pressable style={styles.primary} onPress={() => router.back()}>
-          <Text style={styles.primaryText}>{t('quiz.back')}</Text>
-        </Pressable>
-        <Pressable
-          style={styles.secondary}
-          onPress={() => {
-            setPicked([]);
-            setAt(0);
-          }}
-        >
-          <Text style={styles.secondaryText}>{t('quiz.again')}</Text>
-        </Pressable>
+        <View style={styles.row}>
+          <Button
+            kind="secondary"
+            label={t('quiz.again')}
+            style={styles.flex}
+            onPress={() => {
+              setPicked([]);
+              setAt(0);
+            }}
+          />
+          <Button label={t('quiz.back')} style={styles.flex} onPress={() => router.back()} />
+        </View>
       </ScrollView>
     );
   }
@@ -153,108 +165,94 @@ export default function QuizScreen() {
   const choice = picked[at];
   const answered = choice !== undefined;
   const place = item.sentence?.place;
+  // Laid out like a review card: how far, the question a little above the
+  // middle, the button that goes on at the bottom.
   return (
-    <ScrollView
-      contentContainerStyle={[styles.page, side, { paddingBottom: insets.bottom + spacing.lg }]}
-    >
-      <Text style={styles.progress}>{t('quiz.progress', { at: at + 1, of: shown.length })}</Text>
-      {item.sentence && (
-        <Text style={styles.sentence}>
-          {place ? (
+    <View style={[styles.screen, side, { paddingBottom: insets.bottom + spacing.md }]}>
+      <Text style={styles.remaining}>{t('quiz.progress', { at: at + 1, of: shown.length })}</Text>
+      <ProgressLine fraction={(at + (answered ? 1 : 0)) / shown.length} />
+      <ScrollView contentContainerStyle={styles.cardArea}>
+        <View style={styles.above} />
+        <View style={styles.card}>
+          <SectionLabel style={styles.kind}>{t(`quiz.kinds.${item.kind}`)}</SectionLabel>
+          {item.sentence ? (
             <>
-              {item.sentence.text.slice(0, place[0])}
-              <Text style={styles.asked}>{item.sentence.text.slice(place[0], place[1])}</Text>
-              {item.sentence.text.slice(place[1])}
+              <Text style={styles.sentence}>
+                {place ? (
+                  <>
+                    {item.sentence.text.slice(0, place[0])}
+                    <Text style={styles.asked}>{item.sentence.text.slice(place[0], place[1])}</Text>
+                    {item.sentence.text.slice(place[1])}
+                  </>
+                ) : (
+                  item.sentence.text
+                )}
+              </Text>
+              <Text style={styles.asks}>{item.prompt}</Text>
             </>
           ) : (
-            item.sentence.text
+            <Text style={styles.sentence}>{item.prompt}</Text>
           )}
-        </Text>
-      )}
-      {item.options.length === 2 && <Text style={styles.kind}>{t('quiz.trueFalse')}</Text>}
-      <Text style={item.sentence ? styles.kind : styles.prompt}>{item.prompt}</Text>
-      {item.options.map((option, index) => {
-        const isAnswer = answered && index === item.answer;
-        const isWrong = answered && index === choice && index !== item.answer;
-        return (
-          <Pressable
-            key={option}
-            disabled={answered}
-            style={[styles.option, isAnswer && styles.optionRight, isWrong && styles.optionWrong]}
-            onPress={() => setPicked((before) => [...before.slice(0, at), index])}
-          >
-            <Text
-              style={[
-                styles.optionText,
-                isAnswer && styles.optionTextRight,
-                isWrong && styles.optionTextWrong,
-              ]}
-            >
-              {option}
-            </Text>
-          </Pressable>
-        );
-      })}
-      {answered && (
-        <Pressable style={styles.primary} onPress={() => setAt(at + 1)}>
-          <Text style={styles.primaryText}>
-            {t(at + 1 === shown.length ? 'quiz.finish' : 'quiz.next')}
-          </Text>
-        </Pressable>
-      )}
-    </ScrollView>
+          <View style={styles.choices}>
+            {item.options.map((option, index) => (
+              <AnswerOption
+                key={option}
+                label={option}
+                reading={item.kind !== 'true-false'}
+                state={
+                  !answered
+                    ? null
+                    : index === item.answer
+                      ? 'right'
+                      : index === choice
+                        ? 'wrong'
+                        : null
+                }
+                disabled={answered}
+                onPress={() => setPicked((before) => [...before.slice(0, at), index])}
+              />
+            ))}
+          </View>
+        </View>
+        <View style={styles.below} />
+      </ScrollView>
+      <Button
+        label={t(at + 1 === shown.length ? 'quiz.finish' : 'quiz.next')}
+        disabled={!answered}
+        onPress={() => setAt(at + 1)}
+      />
+    </View>
   );
 }
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-    page: { paddingTop: spacing.lg, gap: spacing.sm },
+    screen: { flex: 1, paddingTop: spacing.sm },
+    remaining: { color: colors.muted, fontSize: 12, letterSpacing: 0.5 },
+    cardArea: { flexGrow: 1 },
+    above: { flex: 2 },
+    below: { flex: 3 },
+    card: { paddingVertical: spacing.lg },
+    kind: { marginTop: 0, marginBottom: spacing.md },
+    sentence: { fontFamily: readingFont, fontSize: 21, lineHeight: 32, color: colors.text },
+    asked: { fontWeight: '700', backgroundColor: colors.selected },
+    asks: { marginTop: spacing.md, fontSize: 15, lineHeight: 21, color: colors.muted },
+    choices: { marginTop: spacing.lg, gap: spacing.sm },
+    result: { paddingTop: spacing.lg },
     title: { fontFamily: readingFont, fontSize: 20, color: colors.text },
-    progress: { fontSize: 13, color: colors.muted },
-    kind: { fontSize: 14, color: colors.muted, marginTop: spacing.xs },
-    prompt: {
-      fontFamily: readingFont,
-      fontSize: 19,
-      lineHeight: 28,
-      color: colors.text,
-      marginBottom: spacing.sm,
-    },
-    sentence: { fontFamily: readingFont, fontSize: 19, lineHeight: 28, color: colors.text },
-    asked: { fontWeight: '700', textDecorationLine: 'underline' },
-    option: {
-      paddingVertical: 13,
-      paddingHorizontal: spacing.md,
-      borderRadius: radius.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.inset,
-    },
-    optionRight: { borderColor: colors.success, backgroundColor: colors.successTint },
-    optionWrong: { borderColor: colors.danger, backgroundColor: colors.dangerTint },
-    optionText: { fontFamily: readingFont, fontSize: 16, lineHeight: 23, color: colors.text },
-    optionTextRight: { color: colors.success },
-    optionTextWrong: { color: colors.danger },
-    primary: {
-      marginTop: spacing.md,
-      alignItems: 'center',
-      paddingVertical: 13,
-      borderRadius: radius.md,
-      backgroundColor: colors.primary,
-    },
-    primaryText: { fontSize: 15, fontWeight: '600', color: colors.onPrimary },
-    secondary: { alignItems: 'center', paddingVertical: 13 },
-    secondaryText: { fontSize: 15, color: colors.text, textDecorationLine: 'underline' },
-    result: { fontSize: 17, color: colors.text, marginTop: spacing.sm },
+    score: { fontSize: 17, color: colors.text, marginTop: spacing.md },
     percent: { fontFamily: readingFont, fontSize: 34, color: colors.text },
-    note: { fontSize: 15, color: colors.muted },
-    heading: { fontSize: 13, color: colors.muted, marginTop: spacing.md },
+    note: { fontSize: 15, color: colors.muted, marginTop: spacing.sm },
+    earlier: { fontSize: 15, color: colors.muted, marginTop: spacing.sm },
     missed: {
       paddingVertical: spacing.sm,
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: colors.border,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
       gap: 4,
     },
     missedPrompt: { fontFamily: readingFont, fontSize: 16, lineHeight: 23, color: colors.text },
     missedAnswer: { fontSize: 14, color: colors.success },
+    row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xl },
+    flex: { flex: 1 },
   });

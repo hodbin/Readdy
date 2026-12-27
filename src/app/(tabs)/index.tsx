@@ -6,7 +6,11 @@ import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
-import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
+import { SectionLabel } from '@/components/SectionLabel';
+import { TextLink } from '@/components/TextLink';
+import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { BookCover } from '@/components/BookCover';
 import { SHOW_DRAFTS, findText, isVisible, visibleTextsByLevel } from '@/content';
 import { findChapter } from '@/content/chapters';
@@ -45,7 +49,6 @@ import {
 } from '@/db/scannedPages';
 import { countWordsByText } from '@/db/savedWords';
 import { listReadTextIds } from '@/db/textProgress';
-import { caps } from '@/i18n/caps';
 
 export default function TextsScreen() {
   const { colors, styles } = useThemed(makeStyles);
@@ -192,16 +195,12 @@ export default function TextsScreen() {
   const tabs = (
     <View style={styles.tabs}>
       {(['texts', 'books', 'mine'] as const).map((key) => (
-        <Pressable
+        <Chip
           key={key}
-          style={[styles.chip, tab === key && styles.chipActive]}
+          label={`${tabLabels[key]}${tabCounts[key] > 0 ? ` · ${tabCounts[key]}` : ''}`}
+          selected={tab === key}
           onPress={() => setTab(key)}
-        >
-          <Text style={[styles.chipText, tab === key && styles.chipTextActive]}>
-            {tabLabels[key]}
-            {tabCounts[key] > 0 ? ` · ${tabCounts[key]}` : ''}
-          </Text>
-        </Pressable>
+        />
       ))}
     </View>
   );
@@ -259,7 +258,7 @@ export default function TextsScreen() {
       <>
         <ScrollView contentContainerStyle={styles.list}>
           {tabs}
-          <Text style={styles.section}>{caps(t('texts.ownHeading'))}</Text>
+          <SectionLabel rule>{t('texts.ownHeading')}</SectionLabel>
           {ownTexts.length === 0 && <Text style={styles.empty}>{t('texts.ownEmpty')}</Text>}
           {ownTexts.map((item) => {
             const textId = ownTextId(item.id);
@@ -292,11 +291,11 @@ export default function TextsScreen() {
             );
           })}
           <Link href="/import" asChild>
-            <Pressable style={styles.add}>
-              <Text style={styles.addLabel}>{t('texts.addOwn')}</Text>
-            </Pressable>
+            <Button kind="secondary" label={t('texts.addOwn')} style={styles.add} />
           </Link>
-          <Text style={[styles.section, styles.sectionNext]}>{caps(t('texts.pagesHeading'))}</Text>
+          <SectionLabel rule style={styles.sectionNext}>
+            {t('texts.pagesHeading')}
+          </SectionLabel>
           {pages.length === 0 && <Text style={styles.empty}>{t('texts.pagesEmpty')}</Text>}
           {pages.map((item) => (
             <View key={item.id} style={styles.pageRow}>
@@ -322,9 +321,7 @@ export default function TextsScreen() {
             </View>
           ))}
           <Link href="/capture" asChild>
-            <Pressable style={styles.add}>
-              <Text style={styles.addLabel}>{t('texts.addPage')}</Text>
-            </Pressable>
+            <Button kind="secondary" label={t('texts.addPage')} style={styles.add} />
           </Link>
         </ScrollView>
         {dialogs}
@@ -357,15 +354,13 @@ export default function TextsScreen() {
       <View style={styles.filterBar}>
         <View style={styles.filters}>
           {([null, ...LEVELS] as const).map((level) => (
-            <Pressable
+            <Chip
               key={level ?? 'all'}
-              style={styles.filterCell}
+              plain
+              label={level ?? t('texts.allLevels')}
+              selected={filter.level === level}
               onPress={() => changeFilter({ ...filter, level })}
-            >
-              <Text style={[styles.filter, filter.level === level && styles.filterOn]}>
-                {level ?? t('texts.allLevels')}
-              </Text>
-            </Pressable>
+            />
           ))}
         </View>
         <Pressable
@@ -385,18 +380,16 @@ export default function TextsScreen() {
       {showStates && (
         <View style={[styles.filters, styles.states]}>
           {READ_STATES.map((state) => (
-            <Pressable
+            <Chip
               key={state}
-              style={styles.filterCell}
+              plain
+              label={t(`texts.state.${state}`)}
+              selected={filter.state === state}
               // A second tap takes the choice back.
               onPress={() =>
                 changeFilter({ ...filter, state: filter.state === state ? null : state })
               }
-            >
-              <Text style={[styles.filter, filter.state === state && styles.filterOn]}>
-                {t(`texts.state.${state}`)}
-              </Text>
-            </Pressable>
+            />
           ))}
         </View>
       )}
@@ -414,9 +407,11 @@ export default function TextsScreen() {
         filtered ? (
           <View>
             <Text style={styles.empty}>{t('texts.noneInFilter')}</Text>
-            <Pressable hitSlop={8} onPress={() => changeFilter(NO_FILTER)}>
-              <Text style={styles.clear}>{t('texts.clearFilter')}</Text>
-            </Pressable>
+            <TextLink
+              label={t('texts.clearFilter')}
+              style={styles.clear}
+              onPress={() => changeFilter(NO_FILTER)}
+            />
           </View>
         ) : (
           <Text style={styles.empty}>{t('texts.empty')}</Text>
@@ -457,17 +452,6 @@ export default function TextsScreen() {
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
-    tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingTop: spacing.md },
-    chip: {
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.pill,
-      paddingHorizontal: 12,
-      paddingVertical: 5,
-    },
-    chipActive: { backgroundColor: colors.text, borderColor: colors.text },
-    chipText: { fontSize: 13, color: colors.text },
-    chipTextActive: { color: colors.background, fontWeight: '600' },
     pageRow: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -477,15 +461,6 @@ const makeStyles = (colors: Palette) =>
     pageBody: { flex: 1, paddingVertical: spacing.md },
     excerpt: { fontFamily: readingFont, fontSize: 17, lineHeight: 24, color: colors.text },
     trash: { padding: spacing.sm },
-    add: {
-      marginTop: spacing.lg,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      alignItems: 'center',
-      paddingVertical: 14,
-    },
-    addLabel: { color: colors.text, fontSize: 16 },
     bookGrid: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -494,6 +469,9 @@ const makeStyles = (colors: Palette) =>
       marginTop: spacing.lg,
     },
     book: { gap: spacing.xs, alignItems: 'center' },
+    tabs: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.sm, paddingTop: spacing.sm },
+    add: { marginTop: spacing.lg },
+    clear: { alignItems: 'center' },
     sectionNext: { marginTop: spacing.xl },
     goOn: {
       marginTop: spacing.md,
@@ -515,16 +493,6 @@ const makeStyles = (colors: Palette) =>
       borderBottomColor: colors.border,
     },
     forYou: { color: colors.text, fontWeight: '600' },
-    section: {
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-      marginTop: spacing.lg,
-      paddingBottom: spacing.sm,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.text,
-    },
     card: {
       paddingVertical: spacing.md,
       borderBottomWidth: StyleSheet.hairlineWidth,
@@ -545,20 +513,12 @@ const makeStyles = (colors: Palette) =>
       justifyContent: 'center',
       paddingHorizontal: spacing.xs,
     },
-    filter: { fontSize: 14, color: colors.muted },
-    filterOn: { color: colors.text, fontWeight: '700', textDecorationLine: 'underline' },
     progress: {
       height: 2,
       marginTop: spacing.sm,
       backgroundColor: colors.border,
     },
     progressDone: { height: 2, backgroundColor: colors.text },
-    clear: {
-      textAlign: 'center',
-      color: colors.text,
-      textDecorationLine: 'underline',
-      marginTop: spacing.md,
-    },
     meta: { marginTop: 2, fontSize: 13, color: colors.muted },
     empty: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
   });

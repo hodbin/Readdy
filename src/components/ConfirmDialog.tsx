@@ -1,5 +1,6 @@
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from './Button';
 import { radius, readingFont, spacing, useThemed, type Palette } from './theme';
 
 interface Props {
@@ -40,15 +41,13 @@ export function ConfirmDialog({
           <Text style={styles.title}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
           <View style={styles.buttons}>
-            <Pressable style={[styles.button, styles.cancel]} onPress={onCancel}>
-              <Text style={styles.cancelText}>{cancelLabel}</Text>
-            </Pressable>
-            <Pressable
-              style={[styles.button, destructive ? styles.destructive : styles.confirm]}
+            <Button kind="secondary" label={cancelLabel} style={styles.button} onPress={onCancel} />
+            <Button
+              kind={destructive ? 'danger' : 'primary'}
+              label={confirmLabel}
+              style={styles.button}
               onPress={onConfirm}
-            >
-              <Text style={styles.confirmText}>{confirmLabel}</Text>
-            </Pressable>
+            />
           </View>
         </Pressable>
       </Pressable>
@@ -76,11 +75,6 @@ const makeStyles = (colors: Palette) =>
     },
     title: { fontFamily: readingFont, fontSize: 20, color: colors.text },
     message: { marginTop: spacing.sm, fontSize: 15, lineHeight: 22, color: colors.muted },
+    button: { flex: 1 },
     buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg },
-    button: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: radius.md },
-    cancel: { borderWidth: 1, borderColor: colors.border },
-    cancelText: { fontSize: 16, color: colors.text },
-    confirm: { backgroundColor: colors.primary },
-    destructive: { backgroundColor: colors.danger },
-    confirmText: { fontSize: 16, fontWeight: '600', color: colors.onPrimary },
   });

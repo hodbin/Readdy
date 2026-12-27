@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { SectionLabel } from '@/components/SectionLabel';
+import { Chip } from '@/components/Chip';
+import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { meaningOf } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { listQuizResultsBetween, summariseQuizzes, type QuizResult } from '@/db/quizResults';
 import { getActivity } from '@/db/reviewCards';
 import { listWords, type SavedWord } from '@/db/savedWords';
-import { caps } from '@/i18n/caps';
 import {
   endOfStudyWeek,
   startOfStudyWeek,
@@ -95,15 +96,12 @@ export default function SummaryScreen() {
     >
       <View style={styles.tabs}>
         {[0, 1].map((key) => (
-          <Pressable
+          <Chip
             key={key}
-            style={[styles.chip, back === key && styles.chipActive]}
+            label={t(key === 0 ? 'summary.thisWeek' : 'summary.lastWeek')}
+            selected={back === key}
             onPress={() => setBack(key)}
-          >
-            <Text style={[styles.chipText, back === key && styles.chipTextActive]}>
-              {t(key === 0 ? 'summary.thisWeek' : 'summary.lastWeek')}
-            </Text>
-          </Pressable>
+          />
         ))}
       </View>
       <Text style={styles.range}>
@@ -127,7 +125,9 @@ export default function SummaryScreen() {
         </View>
       ))}
 
-      <Text style={styles.heading}>{caps(t('summary.hardest'))}</Text>
+      <SectionLabel rule style={styles.heading}>
+        {t('summary.hardest')}
+      </SectionLabel>
       {hardest.length === 0 && (
         <Text style={styles.note}>
           {t(week.answers > 0 ? 'summary.noMisses' : 'summary.nothing')}
@@ -161,16 +161,6 @@ const makeStyles = (colors: Palette) =>
     screen: { flex: 1, backgroundColor: colors.background },
     content: { paddingVertical: spacing.lg },
     tabs: { flexDirection: 'row', gap: spacing.sm },
-    chip: {
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.pill,
-      paddingHorizontal: 12,
-      paddingVertical: 5,
-    },
-    chipActive: { backgroundColor: colors.text, borderColor: colors.text },
-    chipText: { fontSize: 13, color: colors.text },
-    chipTextActive: { color: colors.background, fontWeight: '600' },
     range: {
       marginTop: spacing.lg,
       fontFamily: readingFont,
@@ -198,16 +188,7 @@ const makeStyles = (colors: Palette) =>
     },
     label: { flex: 1, fontSize: 16, color: colors.text },
     value: { fontFamily: readingFont, fontSize: 20, fontWeight: '700', color: colors.text },
-    heading: {
-      marginTop: spacing.xl,
-      paddingBottom: spacing.sm,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.text,
-    },
+    heading: { marginTop: spacing.xl },
     wordRow: {
       flexDirection: 'row',
       alignItems: 'baseline',

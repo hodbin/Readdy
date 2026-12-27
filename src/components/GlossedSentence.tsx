@@ -88,7 +88,8 @@ export function GlossedSentence({ sentence, spans, blanks = [], lookup, elsewher
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     highlight: { backgroundColor: colors.saved, fontWeight: '600' },
-    peeked: { textDecorationLine: 'underline' },
+    // A looked-up word is marked like a chosen one in the reader, not like a link.
+    peeked: { backgroundColor: colors.selected },
     meaning: { marginTop: spacing.sm, fontSize: 15, color: colors.text },
     word: { fontFamily: readingFont, fontWeight: '700' },
     note: { marginTop: spacing.xs, fontSize: 13, color: colors.muted },

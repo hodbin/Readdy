@@ -432,7 +432,11 @@
   "quiz": {
     "title": "Sınav",
     "progress": "{{at}} / {{of}}",
-    "trueFalse": "Metne göre doğru mu, yanlış mı?",
+    "kinds": {
+      "true-false": "Metne göre doğru mu, yanlış mı?",
+      "choice": "Metne göre",
+      "reference": "Neyi kastediyor?"
+    },
     "true": "Doğru",
     "false": "Yanlış",
     "reference": "Bu cümlede “{{word}}” neyi kastediyor?",

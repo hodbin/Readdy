@@ -1,16 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { SectionLabel } from '@/components/SectionLabel';
+import { Button } from '@/components/Button';
+import { Field } from '@/components/Field';
+import { TextLink } from '@/components/TextLink';
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { EXPLANATION_LANGUAGE } from '@/content';
 import { readAnnotatedText, type AnnotatedText } from '@/content/annotated';
@@ -24,7 +20,6 @@ import { readEpub } from '@/import/epub';
 import { estimateAnalysis } from '@/import/estimate';
 import { readPdf } from '@/import/pdf';
 import { countWords, MAX_IMPORT_WORDS, suggestTitle, toParagraphs } from '@/import/plainText';
-import { caps } from '@/i18n/caps';
 
 const withoutExtension = (name: string) => name.replace(/\.\w+$/, '');
 
@@ -198,17 +193,21 @@ export default function ImportScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text style={styles.intro}>{t('import.intro')}</Text>
 
-        <Pressable style={styles.secondary} onPress={onPick} disabled={busy}>
-          <Text style={styles.secondaryText}>{t(busy ? 'import.reading' : 'import.pickFile')}</Text>
-        </Pressable>
+        <Button
+          kind="secondary"
+          label={t(busy ? 'import.reading' : 'import.pickFile')}
+          style={styles.pick}
+          disabled={busy}
+          onPress={onPick}
+        />
 
         {(file || book || annotated) && (
           <View style={styles.fileRow}>
             <Text style={styles.fileName} numberOfLines={1}>
               {t('import.file', { name: (file ?? book ?? annotated)?.name })}
             </Text>
-            <Pressable
-              hitSlop={8}
+            <TextLink
+              label={t('import.removeFile')}
               onPress={() => {
                 setFile(null);
                 setBook(null);
@@ -216,15 +215,13 @@ export default function ImportScreen() {
                 setError(null);
                 dropPdfCopy();
               }}
-            >
-              <Text style={styles.link}>{t('import.removeFile')}</Text>
-            </Pressable>
+            />
           </View>
         )}
 
         {book && !single && (
           <>
-            <Text style={styles.label}>{caps(t('import.chapters'))}</Text>
+            <SectionLabel>{t('import.chapters')}</SectionLabel>
             {book.epub.chapters.map((one, index) => (
               <Pressable
                 key={index}
@@ -235,7 +232,7 @@ export default function ImportScreen() {
                   setError(null);
                 }}
               >
-                <Text style={[styles.chapterMark, index !== chapter && styles.hidden]}>✓</Text>
+                <View style={[styles.chapterMark, index === chapter && styles.chapterMarkOn]} />
                 <Text style={styles.chapterTitle} numberOfLines={1}>
                   {chapterTitle(index)}
                 </Text>
@@ -251,16 +248,15 @@ export default function ImportScreen() {
 
         {!file && !book && !annotated && (
           <>
-            <Text style={styles.label}>{caps(t('import.paste'))}</Text>
-            <TextInput
-              style={[styles.input, styles.multiline]}
+            <SectionLabel>{t('import.paste')}</SectionLabel>
+            <Field
+              style={styles.paste}
               value={pasted}
               onChangeText={(value) => {
                 setPasted(value);
                 setError(null);
               }}
               placeholder={t('import.pastePlaceholder')}
-              placeholderTextColor={colors.muted}
               autoCapitalize="none"
               autoCorrect={false}
               multiline
@@ -268,16 +264,15 @@ export default function ImportScreen() {
           </>
         )}
 
-        <Text style={styles.label}>{caps(t('import.name'))}</Text>
+        <SectionLabel>{t('import.name')}</SectionLabel>
         {annotated ? (
           <Text style={styles.fixedTitle}>{annotated.text.title}</Text>
         ) : (
-          <TextInput
-            style={styles.input}
+          <Field
+            style={styles.field}
             value={title}
             onChangeText={setTitle}
             placeholder={suggested}
-            placeholderTextColor={colors.muted}
           />
         )}
 
@@ -309,13 +304,12 @@ export default function ImportScreen() {
 
         {error && <Text style={styles.error}>{error}</Text>}
 
-        <Pressable
-          style={[styles.button, (busy || tooLong) && styles.buttonDisabled]}
-          onPress={onSave}
+        <Button
+          label={t('import.save')}
+          style={styles.button}
           disabled={busy || tooLong}
-        >
-          <Text style={styles.buttonText}>{t('import.save')}</Text>
-        </Pressable>
+          onPress={onSave}
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -326,38 +320,12 @@ const makeStyles = (colors: Palette) =>
     screen: { flex: 1, backgroundColor: colors.background },
     content: { padding: spacing.lg },
     intro: { fontSize: 15, lineHeight: 22, color: colors.text },
-    label: {
-      marginTop: spacing.lg,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-    },
-    input: {
-      marginTop: spacing.sm,
-      backgroundColor: colors.inset,
-      borderRadius: radius.md,
-      paddingHorizontal: 12,
-      paddingVertical: 11,
-      fontSize: 16,
-      color: colors.text,
-    },
     fixedTitle: {
       marginTop: spacing.sm,
       fontFamily: readingFont,
       fontSize: 18,
       color: colors.text,
     },
-    multiline: { minHeight: 140, maxHeight: 280, textAlignVertical: 'top' },
-    secondary: {
-      marginTop: spacing.lg,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      alignItems: 'center',
-      paddingVertical: 14,
-    },
-    secondaryText: { color: colors.text, fontSize: 16 },
     fileRow: {
       marginTop: spacing.md,
       flexDirection: 'row',
@@ -365,7 +333,6 @@ const makeStyles = (colors: Palette) =>
       gap: spacing.md,
     },
     fileName: { flex: 1, fontSize: 14, color: colors.text },
-    link: { fontSize: 14, color: colors.text, textDecorationLine: 'underline' },
     chapter: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -374,10 +341,21 @@ const makeStyles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    chapterMark: { width: 16, fontSize: 15, color: colors.text },
-    hidden: { opacity: 0 },
     chapterTitle: { flex: 1, fontFamily: readingFont, fontSize: 16, color: colors.text },
     chapterWords: { fontSize: 13, color: colors.muted },
+    pick: { marginTop: spacing.md },
+    field: { marginTop: spacing.sm },
+    paste: { marginTop: spacing.sm, minHeight: 140, maxHeight: 280 },
+    button: { marginTop: spacing.xl },
+    // The chosen part is filled with ink, like any chosen chip.
+    chapterMark: {
+      width: 14,
+      height: 14,
+      borderRadius: 7,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    chapterMarkOn: { backgroundColor: colors.text, borderColor: colors.text },
     summary: { marginTop: spacing.lg, fontSize: 14, color: colors.text },
     box: {
       marginTop: spacing.md,
@@ -389,13 +367,4 @@ const makeStyles = (colors: Palette) =>
     boxTitle: { fontSize: 13, fontWeight: '600', color: colors.text },
     boxText: { marginTop: spacing.xs, fontSize: 13, lineHeight: 19, color: colors.muted },
     error: { marginTop: spacing.md, color: colors.danger, fontSize: 14, lineHeight: 20 },
-    button: {
-      marginTop: spacing.xl,
-      backgroundColor: colors.primary,
-      borderRadius: radius.md,
-      alignItems: 'center',
-      paddingVertical: 14,
-    },
-    buttonDisabled: { opacity: 0.6 },
-    buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
   });

@@ -8,12 +8,15 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { toPageText, type PageText } from '@/capture/pageText';
+import { Button } from '@/components/Button';
+import { Field } from '@/components/Field';
+import { SectionLabel } from '@/components/SectionLabel';
+import { TextLink } from '@/components/TextLink';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
@@ -211,12 +214,17 @@ export default function CaptureScreen() {
           </View>
         ) : (
           <>
-            <Pressable style={styles.primary} onPress={() => void scan('camera')}>
-              <Text style={styles.primaryLabel}>{t('capture.takePhoto')}</Text>
-            </Pressable>
-            <Pressable style={styles.secondary} onPress={() => void scan('library')}>
-              <Text style={styles.secondaryLabel}>{t('capture.choosePhoto')}</Text>
-            </Pressable>
+            <Button
+              label={t('capture.takePhoto')}
+              style={styles.spaced}
+              onPress={() => void scan('camera')}
+            />
+            <Button
+              kind="secondary"
+              label={t('capture.choosePhoto')}
+              style={styles.next}
+              onPress={() => void scan('library')}
+            />
           </>
         )}
       </View>
@@ -232,9 +240,8 @@ export default function CaptureScreen() {
         ]}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.label}>{t('capture.source')}</Text>
-        <TextInput
-          style={styles.input}
+        <SectionLabel style={styles.label}>{t('capture.source')}</SectionLabel>
+        <Field
           value={source}
           onChangeText={setSource}
           onFocus={() => setSourceFocused(true)}
@@ -243,7 +250,6 @@ export default function CaptureScreen() {
             setTimeout(() => setSourceFocused(false), 150);
             renamePage(source);
           }}
-          placeholderTextColor={colors.muted}
         />
         {suggestions.length > 0 && (
           <View style={styles.suggestions}>
@@ -299,9 +305,12 @@ export default function CaptureScreen() {
         {savedCount > 0 && (
           <Text style={styles.help}>{t('capture.savedCount', { n: savedCount })}</Text>
         )}
-        <Pressable style={styles.secondary} onPress={() => void scan('camera')}>
-          <Text style={styles.secondaryLabel}>{t('capture.another')}</Text>
-        </Pressable>
+        <Button
+          kind="secondary"
+          label={t('capture.another')}
+          style={styles.spaced}
+          onPress={() => void scan('camera')}
+        />
       </ScrollView>
 
       {lastSaved && !selection && (
@@ -312,9 +321,9 @@ export default function CaptureScreen() {
       {selection && (
         <View style={[styles.bar, { paddingBottom: spacing.md + insets.bottom }]}>
           <Text style={styles.word}>{selection.surface}</Text>
-          <Text style={styles.label}>{t('capture.sentence')}</Text>
-          <TextInput
-            style={[styles.input, styles.multiline]}
+          <SectionLabel style={styles.label}>{t('capture.sentence')}</SectionLabel>
+          <Field
+            style={styles.multiline}
             value={sentence}
             onChangeText={(value) => {
               setSentence(value);
@@ -322,12 +331,14 @@ export default function CaptureScreen() {
             }}
             multiline
           />
-          <Text style={styles.label}>{t('capture.note')}</Text>
-          <TextInput style={styles.input} value={note} onChangeText={setNote} />
+          <SectionLabel style={styles.label}>{t('capture.note')}</SectionLabel>
+          <Field value={note} onChangeText={setNote} />
           {(auto === null || auto === 'failed') && (
-            <Pressable hitSlop={8} onPress={() => void onTranslate()}>
-              <Text style={styles.link}>{t('capture.translate')}</Text>
-            </Pressable>
+            <TextLink
+              label={t('capture.translate')}
+              style={styles.link}
+              onPress={() => void onTranslate()}
+            />
           )}
           {auto === 'working' && <Text style={styles.help}>{t('capture.translating')}</Text>}
           {auto === 'failed' && <Text style={styles.error}>{t('capture.translateFailed')}</Text>}
@@ -337,30 +348,31 @@ export default function CaptureScreen() {
               {auto.word && <Text style={styles.autoWord}>{auto.word}</Text>}
               {auto.sentence && <Text style={styles.autoSentence}>{auto.sentence}</Text>}
               {auto.word && note.trim() !== auto.word && (
-                <Pressable hitSlop={8} onPress={() => setNote(auto.word ?? '')}>
-                  <Text style={styles.link}>{t('capture.useAsNote')}</Text>
-                </Pressable>
+                <TextLink
+                  label={t('capture.useAsNote')}
+                  style={styles.link}
+                  onPress={() => setNote(auto.word ?? '')}
+                />
               )}
             </View>
           )}
           {error && <Text style={styles.error}>{error}</Text>}
           <View style={styles.row}>
-            <Pressable
-              style={[styles.secondary, styles.flex]}
+            <Button
+              kind="secondary"
+              label={t('capture.cancel')}
+              style={styles.flex}
               onPress={() => {
                 setPicked(null);
                 setAuto(null);
               }}
-            >
-              <Text style={styles.secondaryLabel}>{t('capture.cancel')}</Text>
-            </Pressable>
-            <Pressable
-              style={[styles.primary, styles.flex, saving && styles.off]}
+            />
+            <Button
+              label={t('capture.save')}
+              style={styles.flex}
               disabled={saving}
               onPress={() => void onSave()}
-            >
-              <Text style={styles.primaryLabel}>{t('capture.save')}</Text>
-            </Pressable>
+            />
           </View>
         </View>
       )}
@@ -383,19 +395,7 @@ const makeStyles = (colors: Palette) =>
       color: colors.text,
     },
     picked: { backgroundColor: colors.saved, fontWeight: '600' },
-    label: { marginTop: spacing.md, marginBottom: spacing.xs, fontSize: 13, color: colors.muted },
     help: { marginTop: spacing.md, fontSize: 14, lineHeight: 20, color: colors.muted },
-    input: {
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      paddingHorizontal: 12,
-      paddingVertical: 10,
-      fontSize: 16,
-      color: colors.text,
-      backgroundColor: colors.surface,
-    },
-    multiline: { minHeight: 72, maxHeight: 120, textAlignVertical: 'top' },
     suggestions: {
       marginTop: spacing.xs,
       borderWidth: StyleSheet.hairlineWidth,
@@ -413,12 +413,6 @@ const makeStyles = (colors: Palette) =>
       borderTopColor: colors.border,
       backgroundColor: colors.background,
     },
-    link: {
-      marginTop: spacing.sm,
-      fontSize: 14,
-      color: colors.text,
-      textDecorationLine: 'underline',
-    },
     auto: {
       marginTop: spacing.sm,
       paddingTop: spacing.sm,
@@ -430,24 +424,11 @@ const makeStyles = (colors: Palette) =>
     autoSentence: { marginTop: 2, fontSize: 14, lineHeight: 20, color: colors.text },
     word: { fontFamily: readingFont, fontSize: 20, fontWeight: '700', color: colors.text },
     savedLine: { fontSize: 15, color: colors.text },
-    row: { flexDirection: 'row', gap: spacing.sm },
+    row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
     flex: { flex: 1 },
-    off: { opacity: 0.6 },
-    primary: {
-      marginTop: spacing.lg,
-      backgroundColor: colors.primary,
-      borderRadius: radius.md,
-      alignItems: 'center',
-      paddingVertical: 14,
-    },
-    primaryLabel: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-    secondary: {
-      marginTop: spacing.lg,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      alignItems: 'center',
-      paddingVertical: 14,
-    },
-    secondaryLabel: { color: colors.text, fontSize: 16 },
+    label: { marginTop: spacing.md, marginBottom: spacing.xs },
+    multiline: { maxHeight: 120 },
+    link: { alignSelf: 'flex-start' },
+    spaced: { marginTop: spacing.lg },
+    next: { marginTop: spacing.sm },
   });

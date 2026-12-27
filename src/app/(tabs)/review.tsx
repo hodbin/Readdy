@@ -13,8 +13,14 @@ import {
   View,
 } from 'react-native';
 
+import { AnswerOption } from '@/components/AnswerOption';
+import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
 import { GlossedSentence } from '@/components/GlossedSentence';
+import { ProgressLine } from '@/components/ProgressLine';
+import { SectionLabel } from '@/components/SectionLabel';
 import { SpeakButton } from '@/components/SpeakButton';
+import { TextLink } from '@/components/TextLink';
 import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
@@ -507,7 +513,7 @@ export default function ReviewScreen() {
         )}
         {missedWords.length > 0 && (
           <View style={styles.missed}>
-            <Text style={styles.prompt}>{caps(t('review.missedToday'))}</Text>
+            <SectionLabel style={styles.missedHead}>{t('review.missedToday')}</SectionLabel>
             {missedWords.map((word) => (
               <Pressable
                 key={word.id}
@@ -529,31 +535,25 @@ export default function ReviewScreen() {
           </View>
         )}
         {last && mode === 'due' && (
-          <Pressable style={styles.override} onPress={() => void onUndo()} hitSlop={8}>
-            <Text style={styles.link}>{t('review.undo')}</Text>
-          </Pressable>
+          <TextLink label={t('review.undo')} onPress={() => void onUndo()} />
         )}
         {words.length > 0 && (
           <>
-            <Pressable style={styles.primary} onPress={() => void load('practice', activeScope)}>
-              <Text style={styles.primaryLabel}>{t('review.practice')}</Text>
-            </Pressable>
+            <Button
+              label={t('review.practice')}
+              style={styles.wide}
+              onPress={() => void load('practice', activeScope)}
+            />
             {scopes.length > 1 && (
               <View style={styles.scopes}>
-                {scopes.map((option) => {
-                  const active = option.key === activeScope;
-                  return (
-                    <Pressable
-                      key={option.key ?? 'all'}
-                      style={[styles.scope, active && styles.scopeActive]}
-                      onPress={() => setScope(option.key)}
-                    >
-                      <Text style={[styles.scopeText, active && styles.scopeTextActive]}>
-                        {option.label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+                {scopes.map((option) => (
+                  <Chip
+                    key={option.key ?? 'all'}
+                    label={option.label}
+                    selected={option.key === activeScope}
+                    onPress={() => setScope(option.key)}
+                  />
+                ))}
               </View>
             )}
             <Text style={styles.practiceNote}>{t('review.practiceNote')}</Text>
@@ -635,27 +635,16 @@ export default function ReviewScreen() {
           {t(practice ? 'review.practiceRemaining' : 'review.remaining', { n: queue.length })}
         </Text>
         {practice ? (
-          <Pressable onPress={() => void load('due')} hitSlop={12}>
-            <Text style={styles.link}>{t('review.finish')}</Text>
-          </Pressable>
+          <TextLink label={t('review.finish')} onPress={() => void load('due')} />
         ) : (
           last &&
           !result && (
-            <Pressable onPress={() => void onUndo()} hitSlop={12} disabled={saving}>
-              <Text style={styles.link}>{t('review.undo')}</Text>
-            </Pressable>
+            <TextLink label={t('review.undo')} disabled={saving} onPress={() => void onUndo()} />
           )
         )}
       </View>
 
-      <View style={styles.track}>
-        <View
-          style={[
-            styles.fill,
-            { width: `${Math.round((answered / (answered + queue.length)) * 100)}%` },
-          ]}
-        />
-      </View>
+      <ProgressLine fraction={answered / (answered + queue.length)} />
 
       <ScrollView
         ref={cardScroll}
@@ -768,21 +757,16 @@ export default function ReviewScreen() {
                 // to leave room for the explanation.
                 if (result && !right && !wrong) return null;
                 return (
-                  <Pressable
+                  <AnswerOption
                     key={option}
-                    style={[
-                      styles.choice,
-                      right && styles.choiceRight,
-                      wrong && styles.choiceWrong,
-                    ]}
+                    label={option}
+                    state={right ? 'right' : wrong ? 'wrong' : null}
                     disabled={result !== null}
                     onPress={() => {
                       setPicked(option);
                       open(option === asking?.answer);
                     }}
-                  >
-                    <Text style={styles.choiceLabel}>{option}</Text>
-                  </Pressable>
+                  />
                 );
               })}
             </View>
@@ -859,11 +843,11 @@ export default function ReviewScreen() {
                 <Text style={styles.translation}>{gloss.translation}</Text>
               )}
               <Text style={styles.source}>{t('review.tapWords')}</Text>
-              <Pressable style={styles.noteLink} onPress={() => setEditing(true)} hitSlop={8}>
-                <Text style={styles.link}>
-                  {t(word.note ? 'review.editNote' : 'review.addNote')}
-                </Text>
-              </Pressable>
+              <TextLink
+                label={t(word.note ? 'review.editNote' : 'review.addNote')}
+                style={styles.noteLink}
+                onPress={() => setEditing(true)}
+              />
               {source && <Text style={styles.source}>{source}</Text>}
             </View>
           )}
@@ -872,100 +856,96 @@ export default function ReviewScreen() {
       </ScrollView>
 
       {!result && listen && (
-        <Pressable style={styles.override} onPress={() => setPlain(true)} hitSlop={8}>
-          <Text style={styles.link}>{t('review.cannotListen')}</Text>
-        </Pressable>
+        <TextLink
+          label={t('review.cannotListen')}
+          style={styles.override}
+          onPress={() => setPlain(true)}
+        />
       )}
       {!result && typing && !listen && !hinted && (
-        <Pressable style={styles.override} onPress={() => setHinted(true)} hitSlop={8}>
-          <Text style={styles.link}>{t('review.showLetters')}</Text>
-        </Pressable>
+        <TextLink
+          label={t('review.showLetters')}
+          style={styles.override}
+          onPress={() => setHinted(true)}
+        />
       )}
       {!result && building && (
         <View style={styles.row}>
-          <Pressable style={[styles.secondary, styles.flex]} onPress={() => open(false)}>
-            <Text style={styles.secondaryLabel}>{t('review.dontKnow')}</Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.primary,
-              styles.flex2,
-              built.length < building.tiles.length && styles.off,
-            ]}
+          <Button
+            kind="secondary"
+            label={t('review.dontKnow')}
+            style={styles.flex}
+            onPress={() => open(false)}
+          />
+          <Button
+            label={t('review.check')}
+            style={styles.flex2}
             disabled={built.length < building.tiles.length}
             onPress={checkBuilt}
-          >
-            <Text style={styles.primaryLabel}>{t('review.check')}</Text>
-          </Pressable>
+          />
         </View>
       )}
       {!result && typing && (
         <View style={styles.row}>
-          <Pressable style={[styles.secondary, styles.flex]} onPress={() => open(false)}>
-            <Text style={styles.secondaryLabel}>{t('review.dontKnow')}</Text>
-          </Pressable>
-          <Pressable
-            style={[styles.primary, styles.flex2, !typed.trim() && styles.off]}
+          <Button
+            kind="secondary"
+            label={t('review.dontKnow')}
+            style={styles.flex}
+            onPress={() => open(false)}
+          />
+          <Button
+            label={t('review.check')}
+            style={styles.flex2}
             disabled={!typed.trim()}
             onPress={checkTyped}
-          >
-            <Text style={styles.primaryLabel}>{t('review.check')}</Text>
-          </Pressable>
+          />
         </View>
       )}
       {!result && !typing && !building && (
-        <Pressable
-          style={choices ? styles.secondary : styles.primary}
+        <Button
+          kind={choices ? 'secondary' : 'primary'}
+          label={t(choices ? 'review.dontKnow' : 'review.show')}
+          style={styles.below12}
           onPress={() => open(choices ? false : null)}
-        >
-          <Text style={choices ? styles.secondaryLabel : styles.primaryLabel}>
-            {t(choices ? 'review.dontKnow' : 'review.show')}
-          </Text>
-        </Pressable>
+        />
       )}
 
       {result && !rated && (
         <>
-          <Pressable
-            style={[styles.primary, saving && styles.off]}
+          <Button
+            label={t('review.continue')}
+            detail={
+              practice
+                ? undefined
+                : result.correct === false
+                  ? intervalLabel(result.due[1] - result.at)
+                  : `${t(`review.${GRADE_KEYS[usual]}`)} ${intervalLabel(result.due[usual] - result.at)}`
+            }
+            style={styles.below12}
             disabled={saving}
             onPress={() => void onGrade(result.correct === false ? 1 : usual)}
-          >
-            <Text style={styles.primaryLabel}>
-              {t('review.continue')}
-              {!practice &&
-                (result.correct === false
-                  ? ` · ${intervalLabel(result.due[1] - result.at)}`
-                  : ` · ${t(`review.${GRADE_KEYS[usual]}`)} ${intervalLabel(result.due[usual] - result.at)}`)}
-            </Text>
-          </Pressable>
+          />
           {others.length > 0 && (
             <View style={styles.otherGrades}>
               {others.map((grade) => (
-                <Pressable
+                <Button
                   key={grade}
-                  style={[styles.otherGrade, saving && styles.off]}
+                  kind="secondary"
+                  label={t(`review.${GRADE_KEYS[grade]}`)}
+                  detail={intervalLabel(result.due[grade] - result.at)}
+                  style={styles.flex}
                   disabled={saving}
                   onPress={() => void onGrade(grade)}
-                >
-                  <Text style={styles.otherGradeLabel}>
-                    {t(`review.${GRADE_KEYS[grade]}`)}
-                    <Text style={styles.otherGradeDue}>
-                      {` · ${intervalLabel(result.due[grade] - result.at)}`}
-                    </Text>
-                  </Text>
-                </Pressable>
+                />
               ))}
             </View>
           )}
           {!practice && result.correct === false && (
-            <Pressable
+            <TextLink
+              label={t('review.iKnewIt')}
               style={styles.override}
               onPress={() => setResult({ ...result, correct: true })}
-              hitSlop={8}
-            >
-              <Text style={styles.link}>{t('review.iKnewIt')}</Text>
-            </Pressable>
+            />
           )}
         </>
       )}
@@ -1014,7 +994,6 @@ const makeStyles = (colors: Palette) =>
     },
     top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
     remaining: { color: colors.muted, fontSize: 12, letterSpacing: 0.5 },
-    link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
     // A little above the middle: the question does not jump far when answered,
     // and the options stay within reach of a thumb.
     cardArea: { flexGrow: 1 },
@@ -1041,16 +1020,6 @@ const makeStyles = (colors: Palette) =>
       color: colors.text,
     },
     choices: { marginTop: spacing.lg, gap: spacing.sm },
-    choice: {
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      paddingHorizontal: spacing.md,
-      paddingVertical: 13,
-    },
-    choiceRight: { borderColor: colors.success, backgroundColor: colors.successTint },
-    choiceWrong: { borderColor: colors.danger, backgroundColor: colors.dangerTint },
-    choiceLabel: { fontSize: 16, color: colors.text },
     answer: {
       marginTop: spacing.lg,
       paddingTop: spacing.md,
@@ -1103,17 +1072,6 @@ const makeStyles = (colors: Palette) =>
       color: colors.text,
     },
     otherGrades: { flexDirection: 'row', gap: spacing.sm, paddingTop: spacing.sm },
-    otherGrade: {
-      flex: 1,
-      minHeight: 44,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-    },
-    otherGradeLabel: { fontSize: 15, color: colors.text },
-    otherGradeDue: { color: colors.muted },
     missed: { alignSelf: 'stretch', marginTop: spacing.lg },
     missedRow: {
       flexDirection: 'row',
@@ -1163,30 +1121,15 @@ const makeStyles = (colors: Palette) =>
     },
     playLabel: { fontSize: 16, color: colors.text },
     wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    noteLink: { marginTop: spacing.md, alignSelf: 'flex-start' },
+    noteLink: { marginTop: spacing.xs, alignSelf: 'flex-start' },
     source: { marginTop: spacing.md, fontSize: 12, color: colors.muted },
     row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
     flex: { flex: 1 },
     flex2: { flex: 2 },
-    primary: {
-      backgroundColor: colors.primary,
-      borderRadius: radius.md,
-      paddingVertical: 15,
-      paddingHorizontal: spacing.lg,
-      alignItems: 'center',
-      marginTop: spacing.md,
-    },
-    primaryLabel: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-    secondary: {
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: radius.md,
-      paddingVertical: 15,
-      alignItems: 'center',
-      marginTop: spacing.md,
-    },
-    secondaryLabel: { color: colors.text, fontSize: 16 },
-    override: { alignItems: 'center', paddingTop: spacing.md },
+    override: { alignItems: 'center', marginTop: spacing.xs },
+    below12: { marginTop: spacing.md },
+    wide: { alignSelf: 'stretch', marginTop: spacing.md },
+    missedHead: { marginTop: 0, marginBottom: spacing.sm },
     gradeHelp: {
       marginTop: spacing.md,
       color: colors.muted,
@@ -1216,16 +1159,6 @@ const makeStyles = (colors: Palette) =>
       gap: spacing.sm,
       marginTop: spacing.md,
     },
-    scope: {
-      paddingVertical: 5,
-      paddingHorizontal: 12,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.pill,
-    },
-    scopeActive: { backgroundColor: colors.text, borderColor: colors.text },
-    scopeText: { fontSize: 13, color: colors.text },
-    scopeTextActive: { color: colors.background, fontWeight: '600' },
     doneTitle: { fontFamily: readingFont, fontSize: 26, color: colors.text, textAlign: 'center' },
     doneText: {
       marginTop: spacing.sm,
@@ -1242,6 +1175,4 @@ const makeStyles = (colors: Palette) =>
       textAlign: 'center',
     },
     centerText: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
-    track: { height: 2, backgroundColor: colors.border, marginTop: spacing.sm },
-    fill: { height: 2, backgroundColor: colors.text },
   });

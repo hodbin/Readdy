@@ -1,22 +1,17 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { preparedMeaning } from '@/content/meaning';
 import type { SavedWord } from '@/db/savedWords';
 
+import { Button } from './Button';
+import { Field } from './Field';
 import { HighlightedSentence } from './HighlightedSentence';
+import { SectionLabel } from './SectionLabel';
 import { SpeakButton } from './SpeakButton';
+import { TextLink } from './TextLink';
 import { spacing, useThemed, type Palette, radius, readingFont } from './theme';
-import { caps } from '@/i18n/caps';
 
 interface Props {
   /** The entry to show; the sheet must be remounted (keyed) per entry. */
@@ -44,7 +39,7 @@ export function WordSheet({
   onReset,
   onDelete,
 }: Props) {
-  const { colors, styles } = useThemed(makeStyles);
+  const { styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const [note, setNote] = useState(word.note ?? '');
   const changed = note.trim() !== (word.note ?? '');
@@ -67,56 +62,48 @@ export function WordSheet({
 
           {prepared && (
             <>
-              <Text style={styles.label}>{caps(t('wordSheet.meaning'))}</Text>
+              <SectionLabel>{t('wordSheet.meaning')}</SectionLabel>
               <Text style={styles.prepared}>{prepared}</Text>
             </>
           )}
-          <Text style={styles.label}>{caps(t('wordSheet.note'))}</Text>
-          <TextInput
+          <SectionLabel>{t('wordSheet.note')}</SectionLabel>
+          <Field
             style={styles.input}
             value={note}
             onChangeText={setNote}
             placeholder={t('wordSheet.notePlaceholder')}
-            placeholderTextColor={colors.muted}
             multiline
           />
 
           {(onToggleSuspended || onReset || onDelete) && (
             <View style={styles.links}>
               {onToggleSuspended && (
-                <Pressable onPress={onToggleSuspended} hitSlop={8}>
-                  <Text style={styles.link}>
-                    {t(suspended ? 'wordSheet.resume' : 'wordSheet.suspend')}
-                  </Text>
-                </Pressable>
+                <TextLink
+                  label={t(suspended ? 'wordSheet.resume' : 'wordSheet.suspend')}
+                  onPress={onToggleSuspended}
+                />
               )}
-              {onReset && (
-                <Pressable onPress={onReset} hitSlop={8}>
-                  <Text style={styles.link}>{t('wordSheet.reset')}</Text>
-                </Pressable>
-              )}
+              {onReset && <TextLink label={t('wordSheet.reset')} onPress={onReset} />}
               {onDelete && (
-                <Pressable onPress={onDelete} hitSlop={8}>
-                  <Text style={[styles.link, styles.danger]}>{t('wordSheet.delete')}</Text>
-                </Pressable>
+                <TextLink label={t('wordSheet.delete')} tone="danger" onPress={onDelete} />
               )}
             </View>
           )}
 
           <View style={styles.buttons}>
             {onOpenText && (
-              <Pressable style={[styles.button, styles.secondary]} onPress={onOpenText}>
-                <Text style={styles.secondaryText}>{t('wordSheet.openText')}</Text>
-              </Pressable>
+              <Button
+                kind="secondary"
+                label={t('wordSheet.openText')}
+                style={styles.flex}
+                onPress={onOpenText}
+              />
             )}
-            <Pressable
-              style={[styles.button, styles.primary]}
+            <Button
+              label={t(changed ? 'wordSheet.save' : 'wordSheet.close')}
+              style={styles.flex}
               onPress={() => (changed ? onSaveNote(note) : onClose())}
-            >
-              <Text style={styles.primaryText}>
-                {t(changed ? 'wordSheet.save' : 'wordSheet.close')}
-              </Text>
-            </Pressable>
+            />
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -146,9 +133,8 @@ const makeStyles = (colors: Palette) =>
     },
     wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1 },
-    links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg, marginTop: spacing.md },
-    danger: { color: colors.danger },
-    link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
+    links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg, marginTop: spacing.xs },
+    input: { marginTop: spacing.sm },
     word: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },
     sentence: {
       marginTop: spacing.sm,
@@ -158,28 +144,5 @@ const makeStyles = (colors: Palette) =>
       color: colors.text,
     },
     prepared: { fontSize: 16, color: colors.text, marginTop: spacing.xs },
-    label: {
-      marginTop: spacing.lg,
-      fontSize: 12,
-      fontWeight: '600',
-      letterSpacing: 1.2,
-      color: colors.muted,
-    },
-    input: {
-      marginTop: spacing.sm,
-      minHeight: 64,
-      textAlignVertical: 'top',
-      backgroundColor: colors.inset,
-      borderRadius: radius.md,
-      paddingHorizontal: 12,
-      paddingVertical: 10,
-      fontSize: 16,
-      color: colors.text,
-    },
     buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
-    button: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.md },
-    primary: { backgroundColor: colors.primary },
-    primaryText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
-    secondary: { borderWidth: 1, borderColor: colors.border },
-    secondaryText: { color: colors.text, fontSize: 16 },
   });
