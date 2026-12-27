@@ -643,6 +643,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   a review card (how far, the question a little above the middle with its
   kind as the label, the button that goes on at the bottom, off until
   answered). Seen in the browser on every screen; not on the phone.
+- The top part of the words tab (search, add buttons, filters) lies over
+  the list and slides away once the list has gone 24 px down, and back
+  after 24 px up (asked by the owner 2026-12-27; `useHidingBar` and the
+  tested rule `barAfterScroll` in `src/components/hidingBar.ts`). It
+  stays while words are being picked or a search is typed, and at the top
+  of the list. Seen in the browser, not on the phone. The texts tab's top
+  part still scrolls away with its list and returns only at the top.
 - `createScheduler` takes an answer given before the card's last answer
   (the phone's clock was set back) as given at that last answer: the
   engine throws otherwise and the review stood still (found 2026-12-27

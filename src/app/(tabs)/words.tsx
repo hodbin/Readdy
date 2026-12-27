@@ -2,13 +2,23 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Animated,
+  BackHandler,
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { Field } from '@/components/Field';
+import { useHidingBar } from '@/components/hidingBar';
 import { TextLink } from '@/components/TextLink';
 import { spacing, useThemed, type Palette, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
@@ -201,76 +211,86 @@ export default function WordsScreen() {
     }
   };
 
+  // The top part stays while something is being picked or searched for.
+  const bar = useHidingBar(selecting || query !== '');
+
   return (
     <View style={styles.screen}>
-      {words.length > 0 && (
-        <Field
-          style={styles.search}
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t('words.search')}
-          autoCapitalize="none"
-          autoCorrect={false}
-          clearButtonMode="while-editing"
-        />
-      )}
-      {!selecting && (
-        <View style={styles.addRow}>
-          <Link href="/capture" asChild>
-            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
-              <Ionicons name="camera-outline" size={16} color={colors.text} />
-              <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
-            </Pressable>
-          </Link>
-          <Link href="/add-word" asChild>
-            <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
-              <Ionicons name="add" size={16} color={colors.text} />
-              <Text style={styles.addButtonText}>{t('words.add')}</Text>
-            </Pressable>
-          </Link>
-        </View>
-      )}
-      {(filters.length > 1 || difficult.length > 0) && (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.filters}
-          contentContainerStyle={styles.filtersContent}
-        >
-          {[{ key: null, label: t('words.filterAll'), count: words.length }, ...filters].map(
-            (filter) => {
-              return (
-                <Chip
-                  key={filter.key ?? 'all'}
-                  label={`${filter.label ?? t('words.filterNoSource')} · ${filter.count}`}
-                  selected={filter.key === activeKey}
-                  onPress={() => setFilterKey(filter.key)}
-                />
-              );
-            },
-          )}
-        </ScrollView>
-      )}
-      {selecting && (
-        <View style={styles.selectionBar}>
-          <Text style={styles.selectionCount}>
-            {t('words.selected', { n: selectedShown.length })}
-          </Text>
-          <TextLink
-            label={t(allSelected ? 'words.selectNone' : 'words.selectAll')}
-            onPress={() =>
-              setSelectedIds(allSelected ? new Set() : new Set(shown.map((word) => word.id)))
-            }
+      <Animated.View
+        style={[styles.bar, { transform: [{ translateY: bar.translateY }] }]}
+        onLayout={bar.onLayout}
+      >
+        {words.length > 0 && (
+          <Field
+            style={styles.search}
+            value={query}
+            onChangeText={setQuery}
+            placeholder={t('words.search')}
+            autoCapitalize="none"
+            autoCorrect={false}
+            clearButtonMode="while-editing"
           />
-          <TextLink label={t('words.cancel')} onPress={() => setSelectedIds(null)} />
-        </View>
-      )}
+        )}
+        {!selecting && (
+          <View style={styles.addRow}>
+            <Link href="/capture" asChild>
+              <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+                <Ionicons name="camera-outline" size={16} color={colors.text} />
+                <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
+              </Pressable>
+            </Link>
+            <Link href="/add-word" asChild>
+              <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+                <Ionicons name="add" size={16} color={colors.text} />
+                <Text style={styles.addButtonText}>{t('words.add')}</Text>
+              </Pressable>
+            </Link>
+          </View>
+        )}
+        {(filters.length > 1 || difficult.length > 0) && (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.filters}
+            contentContainerStyle={styles.filtersContent}
+          >
+            {[{ key: null, label: t('words.filterAll'), count: words.length }, ...filters].map(
+              (filter) => {
+                return (
+                  <Chip
+                    key={filter.key ?? 'all'}
+                    label={`${filter.label ?? t('words.filterNoSource')} · ${filter.count}`}
+                    selected={filter.key === activeKey}
+                    onPress={() => setFilterKey(filter.key)}
+                  />
+                );
+              },
+            )}
+          </ScrollView>
+        )}
+        {selecting && (
+          <View style={styles.selectionBar}>
+            <Text style={styles.selectionCount}>
+              {t('words.selected', { n: selectedShown.length })}
+            </Text>
+            <TextLink
+              label={t(allSelected ? 'words.selectNone' : 'words.selectAll')}
+              onPress={() =>
+                setSelectedIds(allSelected ? new Set() : new Set(shown.map((word) => word.id)))
+              }
+            />
+            <TextLink label={t('words.cancel')} onPress={() => setSelectedIds(null)} />
+          </View>
+        )}
+      </Animated.View>
       <FlatList
         data={shown}
         extraData={selectedIds}
         style={styles.listView}
         keyExtractor={(word) => String(word.id)}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, { paddingTop: bar.height + spacing.sm }]}
+        onScroll={bar.onScroll}
+        scrollEventThrottle={16}
         ListHeaderComponent={
           words.length > 0 ? (
             <Text style={styles.total}>{t('words.total', { n: shown.length })}</Text>
@@ -393,7 +413,16 @@ export default function WordsScreen() {
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-    screen: { flex: 1 },
+    screen: { flex: 1, overflow: 'hidden' },
+    // Lies over the list and slides away while the user reads on.
+    bar: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 1,
+      backgroundColor: colors.background,
+    },
     // flexShrink 0: otherwise the row is squeezed when the selection bar appears.
     filters: {
       flexGrow: 0,
