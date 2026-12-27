@@ -673,6 +673,27 @@ docs/checklists/ step-by-step lists for first-time tasks
   the words of a page come and go after switching from scrolling to
   pages (2026-12-27, before these changes): not reproduced in the
   browser, cause not found.
+- Later the same day (the owner, 2026-12-27): a text may have several
+  bookmarks (`bookmark_list`, migration 14; `listBookmarks`,
+  `addBookmark`, `renameBookmark`, `removeBookmark`): each has a number
+  within its text and shows as "Yer imi 3" until the user names it; the
+  options panel lists them (tap: go there; pencil: name; cross: remove)
+  and every one has its sign in the margin. The page bar is one row of
+  44 (arrow, bar, page number, arrow) and a page starts 8 px under the
+  header (`PAGE_TOP_PAD`), which gives a line more. A page is turned as
+  a leaf (`src/components/PageLeaf.tsx`): each page of the pager stays on
+  the screen while the pager moves and turns about its left edge over
+  the next page, driven by the pager's offset on the native side
+  (`stripAt`, set by hand too wherever the reader places the pager);
+  "Sayfa geçişi" in the options panel switches between "Yaprak" and
+  "Kaydırma" (`reader.turn`, leaf by default). It is not a page curl
+  (that still needs a graphics library). In the browser the pager wraps
+  every page, so the leaves only stack right with the order set by
+  hand; on Android they are direct children. The picked words can be
+  handed to the phone's share sheet ("Kopyala / paylaş", React Native's
+  own `Share`); a copy button of our own would need `expo-clipboard` (a
+  native package: asked, not added). None of this was seen on the
+  phone.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

@@ -24,6 +24,7 @@ import {
   ActivityIndicator,
   Pressable,
   ScrollView,
+  Share,
   StatusBar,
   StyleSheet,
   Text,
@@ -68,7 +69,15 @@ import { loadChapter } from '@/device/bookFiles';
 import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
 import type { TextFigure } from '@/import/book';
-import { getBookmark, removeBookmark, setBookmark } from '@/db/bookmarks';
+import {
+  addBookmark,
+  listBookmarks,
+  removeBookmark,
+  renameBookmark,
+  type Bookmark,
+} from '@/db/bookmarks';
+import { Field } from '@/components/Field';
+import { PageLeaf } from '@/components/PageLeaf';
 import { getReadingPosition, noteTextOpened, setReadingPosition } from '@/db/readingPositions';
 import { isTextRead, setTextRead } from '@/db/textProgress';
 import {
@@ -157,8 +166,11 @@ const NOTHING_PICKED: ReadonlySet<number> = new Set();
 /** How the text is moved through: by scrolling, or page by page like a book. */
 type ReaderMode = 'scroll' | 'page';
 const READER_MODE_SETTING = 'reader.mode';
+/** How a page is turned: as a leaf of a book, or slid aside. */
+const READER_TURN_SETTING = 'reader.turn';
+type Turn = 'leaf' | 'slide';
 /** Room above the first line of a page. */
-const PAGE_TOP_PAD = spacing.md;
+const PAGE_TOP_PAD = spacing.sm;
 /** The handle for scrolling fast: its height, and how wide the strip is that takes the finger. */
 const THUMB_HEIGHT = 44;
 /** How long the handle stays large after the finger has left it. */
@@ -179,7 +191,10 @@ const FIGURE_TAP_MS = 700;
 /** How many pages on either side of the one being read are kept drawn. */
 const PAGES_BESIDE = 2;
 /** The bar for going through the pages: its height for the finger, and its knob's width. */
-const TRACK_HEIGHT = 28;
+const TRACK_HEIGHT = 44;
+/** The arrows and the page number that share the row with the bar. */
+const PAGE_ARROW = 44;
+const PAGE_NUMBER = 68;
 const TRACK_KNOB = 28;
 /** The pager is taken to rest when it has reported nothing for this long. */
 const STRIP_REST_MS = 120;
@@ -579,8 +594,8 @@ const NO_REPORT = () => {};
  * stands above the first line of the text, `tail` what follows the last.
  */
 const PageCopy = memo(function PageCopy(props: {
-  /** The line the bookmark stands at, or -1. */
-  mark: number;
+  /** The lines that hold a bookmark, joined by commas (a plain value: the page is memoised). */
+  marks: string;
   markColor: string;
   page: number;
   starts: number[];
@@ -609,6 +624,7 @@ const PageCopy = memo(function PageCopy(props: {
   tail: ReactNode;
 }) {
   const { page, starts, map, styles } = props;
+  const marks = props.marks === '' ? [] : props.marks.split(',').map(Number);
   const top = starts[page];
   const next = starts[page + 1];
   // What the masks leave of the page in the reader itself.
@@ -648,10 +664,10 @@ const PageCopy = memo(function PageCopy(props: {
     }
     const line = props.lines[p]?.[l];
     if (!line) continue;
-    if (i === props.mark) {
+    if (marks.includes(i)) {
       rows.push(
         <Ionicons
-          key="mark"
+          key={`mark${i}`}
           name="bookmark"
           size={MARK_SIZE}
           color={props.markColor}
@@ -941,7 +957,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** True while the panel under the header is open: the look and the bookmark. */
   const [optionsOpen, setOptionsOpen] = useState(false);
   /** The place the user marked by hand in this text, if any. */
-  const [bookmark, setBookmarkPlace] = useState<Anchor | null>(null);
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+  /** The bookmark being named, with what has been typed. */
+  const [naming, setNaming] = useState<{ id: number; value: string } | null>(null);
   const { preference, setPreference } = useTheme();
   // The handle at the right edge, for getting through a long text quickly.
   const [contentHeight, setContentHeight] = useState(0);
@@ -999,6 +1017,21 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** What a scroll report does; written further down, where its parts are known. */
   /** True when the reader itself moved the text: the header does not leave for that. */
   const jumped = useRef(false);
+  const [turn, setTurn] = useState<Turn>('leaf');
+  // The pager's offset, for the leaves; the reader hears every report too.
+  const [stripAt] = useState(() => new Animated.Value(0));
+  const stripHeard = useRef<((event: ScrollEvent) => void) | null>(null);
+  const hearStrip = useCallback((event: ScrollEvent) => stripHeard.current?.(event), []);
+  const onStripScrolled = useMemo(
+    () =>
+      // The handler is read when the pager reports, never while rendering.
+      // eslint-disable-next-line react-hooks/refs
+      Animated.event([{ nativeEvent: { contentOffset: { x: stripAt } } }], {
+        useNativeDriver: true,
+        listener: hearStrip,
+      }),
+    [stripAt, hearStrip],
+  );
   const scrolledRef = useRef<((event: ScrollEvent) => void) | null>(null);
   const hearScroll = useCallback((event: ScrollEvent) => scrolledRef.current?.(event), []);
   const bar = useHidingBar(!overHeader || optionsOpen, { keep: insets.top, listener: hearScroll });
@@ -1488,8 +1521,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const x = page * windowWidth;
     if (!turned && Math.abs(stripX.current - x) < 0.5) return;
     stripX.current = x;
+    stripAt.setValue(x);
     stripRef.current?.scrollTo({ x, animated: false });
-  }, [mode, pageSet, page, windowWidth, starts.length]);
+  }, [mode, pageSet, page, windowWidth, starts.length, stripAt]);
   const spreadKey = `${layoutKey}:${mode}:${jumps}`;
   const beside = spread.key === spreadKey ? spread.beside : 0;
   useEffect(() => {
@@ -1583,6 +1617,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         setFontSize(wantedFontSize.current);
       })
       .catch(() => {});
+    getSetting(db, READER_TURN_SETTING)
+      .then((stored) => {
+        if (!cancelled && stored === 'slide') setTurn('slide');
+      })
+      .catch(() => {});
     getSetting(db, READER_MODE_SETTING)
       .then((stored) => {
         if (cancelled || stored !== 'page') return;
@@ -1598,9 +1637,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         .catch(() => {});
       // The list of texts offers the ones opened last.
       noteTextOpened(db, textId).catch(() => {});
-      getBookmark(db, textId)
-        .then((place) => {
-          if (!cancelled) setBookmarkPlace(place);
+      listBookmarks(db, textId)
+        .then((list) => {
+          if (!cancelled) setBookmarks(list);
         })
         .catch(() => {});
       // Opened from a saved word the text goes to that word instead.
@@ -1723,35 +1762,56 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     }
     notePosition(anchor);
   };
-  /** Puts the bookmark where the text is being read now; an earlier one moves here. */
-  const placeBookmark = () => {
-    const place = placeNow();
-    setBookmarkPlace(place);
-    setOptionsOpen(false);
-    showNotice(t('reader.bookmarkPlaced'));
-    if (textId) setBookmark(db, textId, place).catch(() => {});
+  const bookmarkName = (one: Bookmark) =>
+    one.name ?? t('reader.bookmarkName', { number: one.number });
+  /** Puts a new bookmark at a place; the others stay. */
+  const putBookmark = (place: Anchor) => {
+    if (!textId) return;
+    addBookmark(db, textId, place)
+      .then((one) => {
+        setBookmarks((list) =>
+          [...list, one].sort((x, y) => x.paragraph - y.paragraph || x.chunk - y.chunk),
+        );
+        showNotice(t('reader.bookmarkPlaced', { name: bookmarkName(one) }));
+      })
+      .catch(() => {});
   };
-  /** Puts the bookmark at the line of the picked word. */
+  /** A bookmark where the text is being read now. */
+  const placeBookmark = () => {
+    setOptionsOpen(false);
+    putBookmark(placeNow());
+  };
+  /** A bookmark at the line of the picked word. */
   const placeBookmarkAtPicked = () => {
     if (!picked) return;
     const first = Math.min(...picked.wordIndexes);
     const chunk = paragraphChunks[picked.paragraph].findIndex(
       (one) => one.sentence === picked.sentence && first >= one.firstWord && first <= one.lastWord,
     );
-    const place = { paragraph: picked.paragraph, chunk: Math.max(0, chunk) };
-    setBookmarkPlace(place);
     setPicked(null);
-    showNotice(t('reader.bookmarkPlaced'));
-    if (textId) setBookmark(db, textId, place).catch(() => {});
+    putBookmark({ paragraph: picked.paragraph, chunk: Math.max(0, chunk) });
   };
-  const goToBookmark = () => {
-    if (!bookmark) return;
+  const goToBookmark = (one: Bookmark) => {
     setOptionsOpen(false);
-    jumpTo(bookmark);
+    setNaming(null);
+    jumpTo({ paragraph: one.paragraph, chunk: one.chunk });
   };
-  const dropBookmark = () => {
-    setBookmarkPlace(null);
-    if (textId) removeBookmark(db, textId).catch(() => {});
+  const dropBookmark = (one: Bookmark) => {
+    setBookmarks((list) => list.filter((other) => other.id !== one.id));
+    removeBookmark(db, one.id).catch(() => {});
+  };
+  const nameBookmark = () => {
+    if (!naming) return;
+    const name = naming.value.trim();
+    setBookmarks((list) =>
+      list.map((one) => (one.id === naming.id ? { ...one, name: name === '' ? null : name } : one)),
+    );
+    renameBookmark(db, naming.id, name).catch(() => {});
+    setNaming(null);
+  };
+  /** Hands the picked words to the phone's share sheet (it has "copy" too). */
+  const sharePicked = (words: string) => {
+    Share.share({ message: words }).catch(() => {});
   };
   const jumpToPage = (index: number) =>
     jumpTo(anchorOfPage(Math.max(0, Math.min(starts.length - 1, index))));
@@ -1796,8 +1856,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     stripRef.current?.scrollTo({ x: next * windowWidth, animated: true });
   };
   /** The bar under the page: the finger's place along it is a page. */
-  const trackLeft = spacing.md + insets.left;
-  const trackWidth = Math.max(1, windowWidth - 2 * spacing.md - insets.left - insets.right);
+  const trackLeft = spacing.xs + insets.left + PAGE_ARROW;
+  const trackWidth = Math.max(
+    1,
+    windowWidth - 2 * spacing.xs - insets.left - insets.right - 2 * PAGE_ARROW - PAGE_NUMBER,
+  );
   const scrubTo = (pageX: number) => {
     const share = Math.max(
       0,
@@ -1822,6 +1885,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       const want = shownPage.current * windowWidth;
       if (Math.abs(x - want) > 0.5) stripRef.current?.scrollTo({ x: want, animated: false });
       stripX.current = want;
+      stripAt.setValue(want);
       return;
     }
     if (Math.abs(x - stripX.current) > 0.5) {
@@ -2201,9 +2265,16 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // A page of the pager. Under its page number, so that after a turn the
   // pages still needed are kept.
   const pageLeaf = (index: number) => (
-    <View
+    <PageLeaf
       key={`page${index}`}
-      style={[styles.pageLeaf, { width: windowWidth }]}
+      index={index}
+      count={starts.length}
+      width={windowWidth}
+      offset={stripAt}
+      leaf={turn === 'leaf'}
+      background={colors.background}
+      edge={colors.border}
+      style={styles.pageLeaf}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -2211,7 +2282,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     >
       {
         <PageCopy
-          mark={markLine}
+          marks={markLines.join()}
           markColor={colors.text}
           page={index}
           starts={starts}
@@ -2265,7 +2336,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           tail={index === starts.length - 1 ? tailBody : null}
         />
       }
-    </View>
+    </PageLeaf>
   );
   // While a changed page is still hidden only the page itself is drawn.
   const firstLeaf = Math.max(0, page - beside);
@@ -2303,12 +2374,16 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     };
     notePosition(anchor);
   };
-  // Nothing marks the very top: there the bookmark is the start of the text.
-  const markLine = bookmark && pageSet && bookmark.paragraph > 0 ? anchorLine(bookmark) : -1;
+  // Nothing marks the very top: there a bookmark is the start of the text.
+  const markLines = pageSet
+    ? bookmarks.filter((one) => one.paragraph > 0).map((one) => anchorLine(one))
+    : [];
   // Not a hook's place (the text may still be missing above): the latest
   // handler is simply kept for the next report.
   // eslint-disable-next-line react-hooks/refs
   scrolledRef.current = onScrolled;
+  // eslint-disable-next-line react-hooks/refs
+  stripHeard.current = onStripScroll;
 
   return (
     <View style={styles.screen}>
@@ -2426,25 +2501,75 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               ))}
             </View>
             <View style={styles.optionsRow}>
+              <Text style={styles.optionsLabel}>{t('reader.turn')}</Text>
+              {(['leaf', 'slide'] as const).map((one) => (
+                <Chip
+                  key={one}
+                  plain
+                  label={t(one === 'leaf' ? 'reader.turnLeaf' : 'reader.turnSlide')}
+                  selected={turn === one}
+                  onPress={() => {
+                    setTurn(one);
+                    setSetting(db, READER_TURN_SETTING, one).catch(() => {});
+                  }}
+                />
+              ))}
+            </View>
+            <View style={styles.optionsRow}>
               <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
               <TextLink
                 label={t('reader.bookmarkSet')}
                 style={styles.optionsCell}
                 onPress={placeBookmark}
               />
-              <TextLink
-                label={t('reader.bookmarkGo')}
-                style={styles.optionsCell}
-                disabled={!bookmark}
-                onPress={goToBookmark}
-              />
-              <TextLink
-                label={t('reader.bookmarkRemove')}
-                style={styles.optionsCell}
-                disabled={!bookmark}
-                onPress={dropBookmark}
-              />
             </View>
+            <ScrollView style={styles.bookmarkList} keyboardShouldPersistTaps="handled">
+              {bookmarks.map((one) =>
+                naming?.id === one.id ? (
+                  <View key={one.id} style={styles.bookmarkRow}>
+                    <Field
+                      autoFocus
+                      value={naming.value}
+                      placeholder={t('reader.bookmarkName', { number: one.number })}
+                      onChangeText={(value) => setNaming({ id: one.id, value })}
+                      onSubmitEditing={nameBookmark}
+                      returnKeyType="done"
+                      maxLength={40}
+                      style={styles.bookmarkField}
+                    />
+                    <TextLink label={t('reader.done')} onPress={nameBookmark} />
+                  </View>
+                ) : (
+                  <View key={one.id} style={styles.bookmarkRow}>
+                    <Pressable
+                      style={styles.bookmarkGo}
+                      onPress={() => goToBookmark(one)}
+                      accessibilityRole="button"
+                      accessibilityHint={t('reader.bookmarkGo')}
+                    >
+                      <Ionicons name="bookmark" size={14} color={colors.text} />
+                      <Text numberOfLines={1} style={styles.bookmarkText}>
+                        {bookmarkName(one)}
+                      </Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.bookmarkIcon}
+                      onPress={() => setNaming({ id: one.id, value: one.name ?? '' })}
+                      accessibilityLabel={t('reader.bookmarkRename')}
+                    >
+                      <Ionicons name="create-outline" size={18} color={colors.muted} />
+                    </Pressable>
+                    <Pressable
+                      style={styles.bookmarkIcon}
+                      onPress={() => dropBookmark(one)}
+                      accessibilityLabel={t('reader.bookmarkRemove')}
+                    >
+                      <Ionicons name="close" size={18} color={colors.muted} />
+                    </Pressable>
+                  </View>
+                ),
+              )}
+            </ScrollView>
           </View>
         )}
       </Animated.View>
@@ -2506,20 +2631,22 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 {own && text.glossary && (
                   <Text style={styles.level}>{caps(t('reader.automatic'))}</Text>
                 )}
-                {markLine >= 0 && mode === 'scroll' && (
-                  <Ionicons
-                    name="bookmark"
-                    size={MARK_SIZE}
-                    color={colors.text}
-                    style={[
-                      styles.mark,
-                      {
-                        top: lineMap.tops[markLine] + (lineMap.heights[markLine] - MARK_SIZE) / 2,
-                        left: paddingLeft - MARK_SIZE - 1,
-                      },
-                    ]}
-                  />
-                )}
+                {mode === 'scroll' &&
+                  markLines.map((line) => (
+                    <Ionicons
+                      key={`mark${line}`}
+                      name="bookmark"
+                      size={MARK_SIZE}
+                      color={colors.text}
+                      style={[
+                        styles.mark,
+                        {
+                          top: lineMap.tops[line] + (lineMap.heights[line] - MARK_SIZE) / 2,
+                          left: paddingLeft - MARK_SIZE - 1,
+                        },
+                      ]}
+                    />
+                  ))}
                 {paragraphChunks.map((chunks, p) => {
                   const range = drawn?.[p] ?? DRAW_ALL;
                   const words: BlockWords = {
@@ -2627,7 +2754,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               collapsable={false}
               style={[styles.pager, { opacity: pageSet ? pageOpacity : 0 }]}
             >
-              <ScrollView
+              <Animated.ScrollView
                 ref={stripRef}
                 horizontal
                 pagingEnabled
@@ -2652,13 +2779,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                   stripHeld.current = false;
                   onStripScroll(event);
                 }}
-                onScroll={onStripScroll}
+                onScroll={onStripScrolled}
                 onMomentumScrollEnd={onStripScroll}
                 onContentSizeChange={() => {
                   // The pages were cut anew: the pager may have been moved.
                   if (stripHeld.current || aimRef.current !== null) return;
                   if (fromPager.current !== null) return;
                   stripX.current = shownPage.current * windowWidth;
+                  stripAt.setValue(stripX.current);
                   stripRef.current?.scrollTo({ x: stripX.current, animated: false });
                 }}
                 style={styles.strip}
@@ -2671,7 +2799,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                     style={{ width: (starts.length - 1 - lastLeaf) * windowWidth }}
                   />
                 )}
-              </ScrollView>
+              </Animated.ScrollView>
             </Animated.View>
           )}
         </View>
@@ -2784,38 +2912,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           style={[
             styles.pageBar,
             {
-              paddingBottom: Math.max(insets.bottom, spacing.sm),
-              paddingLeft: spacing.md + insets.left,
-              paddingRight: spacing.md + insets.right,
+              paddingBottom: insets.bottom,
+              paddingLeft: spacing.xs + insets.left,
+              paddingRight: spacing.xs + insets.right,
             },
           ]}
         >
-          {starts.length > 1 && (
-            // Along this bar the finger goes through the whole text; the
-            // page is opened when it is lifted.
-            <View
-              style={styles.pageTrack}
-              onStartShouldSetResponder={() => true}
-              onResponderTerminationRequest={() => false}
-              onResponderGrant={(event) => scrubTo(event.nativeEvent.pageX)}
-              onResponderMove={(event) => scrubTo(event.nativeEvent.pageX)}
-              onResponderRelease={endScrub}
-              onResponderTerminate={endScrub}
-              accessibilityLabel={t('reader.pageTrack')}
-            >
-              <View style={styles.pageTrackLine} />
-              <View
-                style={[
-                  styles.pageTrackKnob,
-                  aim !== null && styles.pageTrackKnobHeld,
-                  { left: (labelPage / (starts.length - 1)) * (trackWidth - TRACK_KNOB) },
-                ]}
-              />
-            </View>
-          )}
           <View style={styles.pageBarRow}>
             <Pressable
-              hitSlop={12}
+              style={styles.pageArrow}
               disabled={labelPage === 0}
               onPress={() => turnPage(-1)}
               onLongPress={() => jumpToPage(0)}
@@ -2827,8 +2932,33 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 color={labelPage === 0 ? colors.border : colors.text}
               />
             </Pressable>
+            {starts.length > 1 ? (
+              // Along this bar the finger goes through the whole text; the
+              // page is opened when it is lifted.
+              <View
+                style={styles.pageTrack}
+                onStartShouldSetResponder={() => true}
+                onResponderTerminationRequest={() => false}
+                onResponderGrant={(event) => scrubTo(event.nativeEvent.pageX)}
+                onResponderMove={(event) => scrubTo(event.nativeEvent.pageX)}
+                onResponderRelease={endScrub}
+                onResponderTerminate={endScrub}
+                accessibilityLabel={t('reader.pageTrack')}
+              >
+                <View style={styles.pageTrackLine} />
+                <View
+                  style={[
+                    styles.pageTrackKnob,
+                    aim !== null && styles.pageTrackKnobHeld,
+                    { left: (labelPage / (starts.length - 1)) * (trackWidth - TRACK_KNOB) },
+                  ]}
+                />
+              </View>
+            ) : (
+              <View style={styles.pageTrack} />
+            )}
             <Pressable
-              hitSlop={12}
+              style={styles.pageNumberCell}
               onPress={() => setJumpOpen((open) => !open)}
               accessibilityLabel={t('reader.jump')}
             >
@@ -2837,7 +2967,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               </Text>
             </Pressable>
             <Pressable
-              hitSlop={12}
+              style={styles.pageArrow}
               disabled={labelPage + 1 >= starts.length}
               onPress={() => turnPage(1)}
               onLongPress={() => jumpToPage(starts.length - 1)}
@@ -2957,6 +3087,13 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 style={styles.unitLink}
                 onPress={placeBookmarkAtPicked}
               />
+              {selection && (
+                <TextLink
+                  label={t('reader.share')}
+                  style={styles.unitLink}
+                  onPress={() => sharePicked(selection.surface)}
+                />
+              )}
               {pickedGloss?.translation &&
                 (translated ? (
                   <Text style={styles.translation}>{pickedGloss.translation}</Text>
@@ -3045,13 +3182,20 @@ const makeStyles = (colors: Palette) =>
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
     },
-    pageBarRow: {
-      flexDirection: 'row',
+    pageBarRow: { flexDirection: 'row', alignItems: 'center' },
+    pageArrow: {
+      width: PAGE_ARROW,
+      height: 44,
       alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingTop: spacing.xs,
+      justifyContent: 'center',
     },
-    pageTrack: { height: TRACK_HEIGHT, justifyContent: 'center' },
+    pageNumberCell: {
+      width: PAGE_NUMBER,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    pageTrack: { flex: 1, height: TRACK_HEIGHT, justifyContent: 'center' },
     pageTrackLine: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
     pageTrackKnob: {
       position: 'absolute',
@@ -3087,6 +3231,18 @@ const makeStyles = (colors: Palette) =>
       borderBottomColor: colors.border,
     },
     mark: { position: 'absolute' },
+    bookmarkList: { maxHeight: 190 },
+    bookmarkRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: spacing.xs },
+    bookmarkGo: {
+      flex: 1,
+      minHeight: 44,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+    },
+    bookmarkText: { flex: 1, fontSize: 15, color: colors.text },
+    bookmarkIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+    bookmarkField: { flex: 1 },
     headerLayer: { zIndex: 2 },
     overHeader: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2 },
     statusCover: {
@@ -3117,7 +3273,7 @@ const makeStyles = (colors: Palette) =>
       paddingVertical: spacing.xs,
     },
     optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-    optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 56 },
+    optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 88 },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
     sources: {

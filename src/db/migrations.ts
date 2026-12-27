@@ -209,6 +209,26 @@ export const MIGRATIONS: Migration[] = [
       );
     `,
   },
+  {
+    // A text may have several bookmarks, each with a number of its own and,
+    // if the user gave one, a name. The one a text had becomes its first.
+    version: 14,
+    sql: `
+      CREATE TABLE bookmark_list (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        text_id    TEXT NOT NULL,
+        number     INTEGER NOT NULL,
+        name       TEXT,
+        paragraph  INTEGER NOT NULL,
+        chunk      INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+      INSERT INTO bookmark_list (text_id, number, paragraph, chunk, created_at)
+        SELECT text_id, 1, paragraph, chunk, created_at FROM bookmarks;
+      DROP TABLE bookmarks;
+      CREATE INDEX bookmark_list_text ON bookmark_list (text_id);
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

@@ -94,7 +94,7 @@
     "bookmarkSet": "Sayfanın başına koy",
     "bookmarkGo": "Yer imine git",
     "bookmarkRemove": "Kaldır",
-    "bookmarkPlaced": "Yer imi buraya kondu.",
+    "bookmarkPlaced": "{{name}} kondu.",
     "bookmarkHere": "Bu satıra yer imi koy",
     "save": "Kaydet",
     "smallerText": "Yazıyı küçült",
@@ -143,7 +143,13 @@
     "peekRelated": "Bu kelimenin kendisi depoda yok; türediği kelimenin anlamı gösteriliyor.",
     "ownHint": "Bu metin için hazır açıklama yok. Kelimeyi kaydedip kelime listesinde kendi notunu yazabilirsin.",
     "quiz": "Sınav",
-    "nextChapter": "Sonraki bölüm: {{title}}"
+    "nextChapter": "Sonraki bölüm: {{title}}",
+    "bookmarkName": "Yer imi {{number}}",
+    "bookmarkRename": "Adını değiştir",
+    "share": "Kopyala / paylaş",
+    "turn": "Sayfa geçişi",
+    "turnLeaf": "Yaprak",
+    "turnSlide": "Kaydırma"
   },
   "words": {
     "title": "Kelimeler",
