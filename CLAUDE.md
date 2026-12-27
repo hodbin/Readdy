@@ -643,17 +643,37 @@ docs/checklists/ step-by-step lists for first-time tasks
   a review card (how far, the question a little above the middle with its
   kind as the label, the button that goes on at the bottom, off until
   answered). Seen in the browser on every screen; not on the phone.
-- The top part of the words tab (search, add buttons, filters) lies over
-  the list and moves with the finger (asked by the owner 2026-12-27, who
-  found a first version that slid away by itself after 24 px choppy): it
-  leaves by as much as the list goes down and returns by as much as it
-  comes up, anywhere in the list (`useHidingBar` in
-  `src/components/hidingBar.ts`: `Animated.diffClamp` on the list's
-  offset with the native driver, no JavaScript per frame; the list must
-  be an `Animated.FlatList`). It stays while words are being picked or a
-  search is typed. Seen in the browser, not on the phone. The texts
-  tab's top part still scrolls away with its list and returns only at
-  the top: move it over once the owner is content with this one.
+- The top part of the words tab (search, add buttons, filters) and of
+  the texts tab (the two chips, the filter rows) lies over the list and
+  moves with the finger (asked by the owner 2026-12-27, who found a first
+  version that slid away by itself after 24 px choppy): it leaves by as
+  much as the list goes down and returns by as much as it comes up,
+  anywhere in the list (`useHidingBar` in `src/components/hidingBar.ts`:
+  `Animated.diffClamp` on the list's offset with the native driver, no
+  JavaScript per frame; the list must be an `Animated.FlatList` or
+  `Animated.ScrollView`; `reset` when another list takes its place). In
+  the words tab it stays while words are being picked or a search is
+  typed. Seen in the browser, not on the phone.
+- **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
+  "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
+  (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with
+  (the "Devam et" strip left the texts tab), today's cards with a button
+  to the review, three texts to read next (by the first questions'
+  answers, else the first unread ones), one book (`pickBook` in
+  `src/content/home.ts`, tested: the unfinished book opened last, else
+  the first of the user's level, never a finished one) and this week in
+  four numbers with a link to the weekly summary. Every part leads to its
+  tab; nothing new is stored. The books are a tab of their own
+  (`books.tsx`): a list with cover, author, year, level and how many
+  chapters are read, in place of the grid of covers. The texts tab
+  (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the
+  browser (where the kept answers do not persist, so the suggestions by
+  level were not seen); not on the phone.
+- Before an answer the review card's buttons ("Bilmiyorum", "Kontrol
+  et", "Cevabı göster") stand right under the card, 44 high, with the
+  quiet link (first letters, cannot listen) under them, not at the
+  bottom of the screen (the owner, 2026-12-27: too low and too big).
+  "Devam" after the answer stays at the bottom.
 - `createScheduler` takes an answer given before the card's last answer
   (the phone's clock was set back) as given at that last answer: the
   engine throws otherwise and the review stood still (found 2026-12-27
@@ -664,7 +684,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   of every text; saved words, bookmarks and quiz results stay.
 - The texts tab (reworked 2026-12-22 and again 2026-12-25 at the owner's
   request, who found it cluttered; rules in `src/content/shelf.ts`,
-  tested) has three parts chosen by chips: "Metinler", "Kitaplar" (the
+  tested; since 2026-12-27 the books and the "Devam et" strip are in
+  tabs of their own, see "Five tabs") had three parts chosen by chips:
+  "Metinler", "Kitaplar" (the
   covers, with level and number of chapters) and "Benimkiler" (the user's
   own texts and the scanned pages under two headings, each with its add
   button). "Metinler" shows one thin "Devam et" strip, the text opened

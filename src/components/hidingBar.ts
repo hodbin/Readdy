@@ -40,5 +40,8 @@ export function useHidingBar(pinned: boolean) {
     setHeight(Math.ceil(event.nativeEvent.layout.height));
   }, []);
 
-  return { height, onLayout, onScroll, translateY };
+  /** For a list that starts again at its top (another list took its place). */
+  const reset = useCallback(() => scrollY.setValue(0), [scrollY]);
+
+  return { height, onLayout, onScroll, translateY, reset };
 }

@@ -1,8 +1,10 @@
 {
   "tabs": {
+    "home": "Ana sayfa",
     "texts": "Metinler",
-    "words": "Kelimeler",
-    "review": "Tekrar"
+    "books": "Kitaplar",
+    "review": "Tekrar",
+    "words": "Kelimeler"
   },
   "welcome": {
     "title": "Sana göre ayarlayalım",
@@ -62,7 +64,6 @@
     "empty": "Henüz okunacak metin yok.",
     "notFound": "Metin bulunamadı.",
     "tabTexts": "Metinler",
-    "tabBooks": "Kitaplar",
     "tabMine": "Benimkiler",
     "forYou": "Sana göre",
     "moreFilters": "Okuma durumuna göre süz",
@@ -468,5 +469,30 @@
     "kept": "Telefonda",
     "online": "İlk açılışta indirilir; sonra internetsiz okunur.",
     "original": "Telif süresi dolmuş bir eser, yazarın kendi metniyle. Açıklamalar Readdy tarafından hazırlandı."
+  },
+  "home": {
+    "continue": "Devam et",
+    "today": "Bugün",
+    "due": "{{n}} kart tekrar bekliyor",
+    "startReview": "Tekrara başla",
+    "nothingDue": "Bugünlük tekrar tamam.",
+    "noWords": "Okurken kaydettiğin kelimeler burada tekrar için sıraya girer.",
+    "forYou": "Sana göre",
+    "allTexts": "Tüm metinler",
+    "book": "Kitap",
+    "bookGoOn": "Kaldığın kitap",
+    "bookProgress": "{{read}} / {{all}} bölüm okundu",
+    "nextChapter": "Sıradaki: {{title}}",
+    "allBooks": "Tüm kitaplar",
+    "week": "Bu hafta",
+    "answers": "cevap",
+    "correct": "doğru",
+    "days": "gün",
+    "wordsAdded": "yeni kelime",
+    "summary": "Haftalık özet"
+  },
+  "books": {
+    "empty": "Henüz kitap yok.",
+    "finished": "Bitti"
   }
 }

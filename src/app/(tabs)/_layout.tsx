@@ -78,7 +78,7 @@ export default function TabsLayout() {
     <Tabs
       screenListeners={{ focus: refreshDue }}
       screenOptions={{
-        // All three tabs are built at the start: built on the first visit, a
+        // All the tabs are built at the start: built on the first visit, a
         // tab was seen being laid out (the owner, 2026-12-22).
         lazy: false,
         headerStyle: { backgroundColor: colors.background },
@@ -94,12 +94,25 @@ export default function TabsLayout() {
         },
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.muted,
+        tabBarLabelStyle: { fontSize: 10 },
         tabBarBadgeStyle: { backgroundColor: colors.text, color: colors.background, fontSize: 11 },
       }}
     >
       <Tabs.Screen
         name="index"
+        options={{
+          title: t('tabs.home'),
+          headerTitle: 'Readdy',
+          tabBarIcon: tabIcon('home-outline'),
+        }}
+      />
+      <Tabs.Screen
+        name="texts"
         options={{ title: t('tabs.texts'), tabBarIcon: tabIcon('book-outline') }}
+      />
+      <Tabs.Screen
+        name="books"
+        options={{ title: t('tabs.books'), tabBarIcon: tabIcon('library-outline') }}
       />
       <Tabs.Screen
         name="review"
