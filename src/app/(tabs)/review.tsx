@@ -852,63 +852,68 @@ export default function ReviewScreen() {
             </View>
           )}
         </View>
+        {!result && building && (
+          <View style={styles.row}>
+            <Button
+              compact
+              kind="secondary"
+              label={t('review.dontKnow')}
+              style={styles.flex}
+              onPress={() => open(false)}
+            />
+            <Button
+              compact
+              label={t('review.check')}
+              style={styles.flex2}
+              disabled={built.length < building.tiles.length}
+              onPress={checkBuilt}
+            />
+          </View>
+        )}
+        {!result && typing && (
+          <View style={styles.row}>
+            <Button
+              compact
+              kind="secondary"
+              label={t('review.dontKnow')}
+              style={styles.flex}
+              onPress={() => open(false)}
+            />
+            <Button
+              compact
+              label={t('review.check')}
+              style={styles.flex2}
+              disabled={!typed.trim()}
+              onPress={checkTyped}
+            />
+          </View>
+        )}
+        {!result && !typing && !building && (
+          <Button
+            compact
+            kind={choices ? 'secondary' : 'primary'}
+            label={t(choices ? 'review.dontKnow' : 'review.show')}
+            style={styles.below12}
+            onPress={() => open(choices ? false : null)}
+          />
+        )}
+
+        {!result && listen && (
+          <TextLink
+            label={t('review.cannotListen')}
+            style={styles.override}
+            onPress={() => setPlain(true)}
+          />
+        )}
+        {!result && typing && !listen && !hinted && (
+          <TextLink
+            label={t('review.showLetters')}
+            style={styles.override}
+            onPress={() => setHinted(true)}
+          />
+        )}
         <View style={styles.below} />
       </ScrollView>
-
-      {!result && listen && (
-        <TextLink
-          label={t('review.cannotListen')}
-          style={styles.override}
-          onPress={() => setPlain(true)}
-        />
-      )}
-      {!result && typing && !listen && !hinted && (
-        <TextLink
-          label={t('review.showLetters')}
-          style={styles.override}
-          onPress={() => setHinted(true)}
-        />
-      )}
-      {!result && building && (
-        <View style={styles.row}>
-          <Button
-            kind="secondary"
-            label={t('review.dontKnow')}
-            style={styles.flex}
-            onPress={() => open(false)}
-          />
-          <Button
-            label={t('review.check')}
-            style={styles.flex2}
-            disabled={built.length < building.tiles.length}
-            onPress={checkBuilt}
-          />
-        </View>
-      )}
-      {!result && typing && (
-        <View style={styles.row}>
-          <Button
-            kind="secondary"
-            label={t('review.dontKnow')}
-            style={styles.flex}
-            onPress={() => open(false)}
-          />
-          <Button
-            label={t('review.check')}
-            style={styles.flex2}
-            disabled={!typed.trim()}
-            onPress={checkTyped}
-          />
-        </View>
-      )}
-      {!result && !typing && !building && (
-        <Button
-          kind={choices ? 'secondary' : 'primary'}
-          label={t(choices ? 'review.dontKnow' : 'review.show')}
-          style={styles.below12}
-          onPress={() => open(choices ? false : null)}
-        />
-      )}
 
       {result && !rated && (
         <>
