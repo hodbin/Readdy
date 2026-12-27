@@ -82,4 +82,11 @@ describe('scheduler', () => {
       Math.max(2, exact.scheduledDays * 0.25),
     );
   });
+
+  it('still answers a card when the clock was set back after the last answer', () => {
+    const state = answerWhenDue([3, 3, 3]);
+    const earlier = (state.lastReview ?? start) - 2 * DAY;
+    expect(() => scheduler.preview(state, earlier)).not.toThrow();
+    expect(scheduler.rate(state, 3, earlier).due).toBeGreaterThan(state.lastReview ?? 0);
+  });
 });

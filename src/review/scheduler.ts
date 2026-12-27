@@ -50,14 +50,18 @@ function fromFsrs(card: Card): CardState {
  */
 export function createScheduler({ fuzz = true }: { fuzz?: boolean } = {}): Scheduler {
   const engine = fsrs(generatorParameters({ enable_fuzz: fuzz }));
+  // A phone's clock may be set back after an answer; the engine refuses a
+  // time before the last answer, so such an answer counts as given then.
+  const when = (state: CardState, now: number) => new Date(Math.max(now, state.lastReview ?? now));
   return {
     rate: (state, grade, now) =>
-      fromFsrs(engine.next(toFsrs(state), new Date(now), grade as FsrsGrade).card),
+      fromFsrs(engine.next(toFsrs(state), when(state, now), grade as FsrsGrade).card),
     preview: (state, now) => {
       const card = toFsrs(state);
+      const at = when(state, now);
       const due = {} as Record<Grade, number>;
       for (const grade of GRADES) {
-        due[grade] = engine.next(card, new Date(now), grade as FsrsGrade).card.due.getTime();
+        due[grade] = engine.next(card, at, grade as FsrsGrade).card.due.getTime();
       }
       return due;
     },
