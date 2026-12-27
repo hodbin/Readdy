@@ -654,6 +654,25 @@ docs/checklists/ step-by-step lists for first-time tasks
   `Animated.ScrollView`; `reset` when another list takes its place). In
   the words tab it stays while words are being picked or a search is
   typed. Seen in the browser, not on the phone.
+- The reader's header follows the scroll too (asked by the owner
+  2026-12-27): in scroll mode it lies over the text (`overHeader`), the
+  text starts under a spacer of its height, and it leaves and returns
+  with the finger (`useHidingBar` with `keep`, the status bar's room,
+  which stays covered, and `listener`, the reader's own scroll handler);
+  it stays while the options panel is open. After a move the reader made
+  itself (the kept place, a jump, the mode) it is shown again (`jumped`,
+  `bar.show(y)`). In page mode the header keeps its room, and so does the
+  page bar, also while a tap has put them away (empty views of their
+  heights, `barRoom`): the pages are not cut anew and the text does not
+  move. The options panel and the jump row lie over the text. The
+  bookmark can also be put at the line of a picked word ("Bu satıra yer
+  imi koy" in the word's sheet); a small bookmark sign in the left margin
+  marks its line in both modes (`markLine`). The fast-scroll handle grows
+  and darkens when touched and stays so for 1.5 s. Seen in the browser
+  (not the full screen in page mode); not on the phone. The owner saw
+  the words of a page come and go after switching from scrolling to
+  pages (2026-12-27, before these changes): not reproduced in the
+  browser, cause not found.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

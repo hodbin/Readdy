@@ -42,6 +42,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { ZoomView } from '@/components/ZoomView';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { useHidingBar, type ScrollEvent } from '@/components/hidingBar';
 import { TextLink } from '@/components/TextLink';
 import {
   spacing,
@@ -125,6 +126,8 @@ interface Picked {
 }
 
 const NOTICE_MS = 2500;
+/** The sign in the margin beside the line that holds the bookmark. */
+const MARK_SIZE = 11;
 /** How long a finger must rest on a word before sliding selects. */
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
@@ -158,6 +161,8 @@ const READER_MODE_SETTING = 'reader.mode';
 const PAGE_TOP_PAD = spacing.md;
 /** The handle for scrolling fast: its height, and how wide the strip is that takes the finger. */
 const THUMB_HEIGHT = 44;
+/** How long the handle stays large after the finger has left it. */
+const THUMB_LARGE_MS = 1500;
 const THUMB_STRIP = 40;
 /** How far the handle stands in from the edge: a thumb reaches it without the edge of the phone. */
 const THUMB_INSET = 10;
@@ -574,6 +579,9 @@ const NO_REPORT = () => {};
  * stands above the first line of the text, `tail` what follows the last.
  */
 const PageCopy = memo(function PageCopy(props: {
+  /** The line the bookmark stands at, or -1. */
+  mark: number;
+  markColor: string;
   page: number;
   starts: number[];
   map: LineMap;
@@ -640,6 +648,23 @@ const PageCopy = memo(function PageCopy(props: {
     }
     const line = props.lines[p]?.[l];
     if (!line) continue;
+    if (i === props.mark) {
+      rows.push(
+        <Ionicons
+          key="mark"
+          name="bookmark"
+          size={MARK_SIZE}
+          color={props.markColor}
+          style={[
+            styles.mark,
+            {
+              top: map.tops[i] - top + (map.heights[i] - MARK_SIZE) / 2,
+              left: props.left - MARK_SIZE - 1,
+            },
+          ]}
+        />,
+      );
+    }
     rows.push(
       <View key={i} style={place}>
         <TextLine
@@ -931,10 +956,19 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     thumb.current.scrollRange = scrollRange;
     thumb.current.thumbRange = thumbRange;
   }, [scrollRange, thumbRange]);
+  // The handle stays large for a moment after the finger: easier to take again.
+  const thumbTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const releaseThumb = () => {
     thumb.current.held = false;
-    setThumbHeld(false);
+    if (thumbTimer.current) clearTimeout(thumbTimer.current);
+    thumbTimer.current = setTimeout(() => setThumbHeld(false), THUMB_LARGE_MS);
   };
+  useEffect(
+    () => () => {
+      if (thumbTimer.current) clearTimeout(thumbTimer.current);
+    },
+    [],
+  );
   /** The figure shown large; null when none is. */
   const [zoomed, setZoomed] = useState<ReaderFigure | null>(null);
   /** Height of the screen an opened figure is shown on; the window's until it is laid out. */
@@ -956,6 +990,18 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   }, [zoomed]);
   /** Only the text on the screen: the header, the status bar and the page bar are put away. */
   const [fullScreen, setFullScreen] = useState(false);
+  /** The height of the page bar, kept as empty room while the bars are put away. */
+  const [barRoom, setBarRoom] = useState(0);
+  // While scrolling the header lies over the text and leaves with it; the
+  // text starts below it (a spacer of its height), so every place in the
+  // text is the line right under the header's room, as before.
+  const overHeader = mode === 'scroll' && !fullScreen;
+  /** What a scroll report does; written further down, where its parts are known. */
+  /** True when the reader itself moved the text: the header does not leave for that. */
+  const jumped = useRef(false);
+  const scrolledRef = useRef<((event: ScrollEvent) => void) | null>(null);
+  const hearScroll = useCallback((event: ScrollEvent) => scrolledRef.current?.(event), []);
+  const bar = useHidingBar(!overHeader || optionsOpen, { keep: insets.top, listener: hearScroll });
   const router = useRouter();
   // The chapter after this one, for a chapter of a book.
   const following = useMemo(() => (text ? nextChapter(text, SHOW_DRAFTS) : null), [text]);
@@ -1141,8 +1187,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     [mode, lineMap, lineHeight, viewport, tailHeight, headingBlocks],
   );
   /** Top of the line an anchor names; the title's block is the top of the text. */
-  const anchorTop = (anchor: Anchor): number => {
-    if (anchor.paragraph === 0) return 0;
+  const anchorTop = (anchor: Anchor): number =>
+    anchor.paragraph === 0 ? 0 : topOf(lineMap, anchorLine(anchor));
+  /** The line of the map an anchor names. */
+  const anchorLine = (anchor: Anchor): number => {
     // Below zero: one of the figures above the block's text.
     const line =
       anchor.chunk < 0
@@ -1153,7 +1201,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               (one) => anchor.chunk >= one.start && anchor.chunk < one.end,
             ) ?? 0,
           );
-    return topOf(lineMap, lineIndex(lineMap, anchor.paragraph, line));
+    return lineIndex(lineMap, anchor.paragraph, line);
   };
   /** The place a line of the map stands for. */
   const anchorOfLine = (index: number): Anchor => {
@@ -1171,6 +1219,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const target = Math.max(0, anchorTop(anchorRef.current) + anchorRef.current.dy);
     if (Math.abs(target - scrollY.current) < 1) return;
     scrollY.current = target;
+    jumped.current = true;
     scrollRef.current?.scrollTo({ y: target, animated: false });
     // anchorTop depends only on what is listed here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1669,6 +1718,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       setPageAnchor(anchor);
     } else {
       anchorRef.current = { ...anchor, dy: 0 };
+      jumped.current = true;
       scrollRef.current?.scrollTo({ y: Math.max(0, anchorTop(anchor)), animated: false });
     }
     notePosition(anchor);
@@ -1678,6 +1728,19 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const place = placeNow();
     setBookmarkPlace(place);
     setOptionsOpen(false);
+    showNotice(t('reader.bookmarkPlaced'));
+    if (textId) setBookmark(db, textId, place).catch(() => {});
+  };
+  /** Puts the bookmark at the line of the picked word. */
+  const placeBookmarkAtPicked = () => {
+    if (!picked) return;
+    const first = Math.min(...picked.wordIndexes);
+    const chunk = paragraphChunks[picked.paragraph].findIndex(
+      (one) => one.sentence === picked.sentence && first >= one.firstWord && first <= one.lastWord,
+    );
+    const place = { paragraph: picked.paragraph, chunk: Math.max(0, chunk) };
+    setBookmarkPlace(place);
+    setPicked(null);
     showNotice(t('reader.bookmarkPlaced'));
     if (textId) setBookmark(db, textId, place).catch(() => {});
   };
@@ -2148,6 +2211,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     >
       {
         <PageCopy
+          mark={markLine}
+          markColor={colors.text}
           page={index}
           starts={starts}
           map={lineMap}
@@ -2210,6 +2275,41 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const leaves: number[] = [];
   for (let index = firstLeaf; index <= lastLeaf; index++) leaves.push(index);
 
+  const onScrolled = (event: ScrollEvent) => {
+    const y = event.nativeEvent.contentOffset.y;
+    if (jumped.current) {
+      jumped.current = false;
+      bar.show(y);
+    }
+    const band = Math.floor(y / SCROLL_BAND_PX);
+    if (band !== latestBand.current) {
+      bandAsked.current = timeNow();
+      setScrollBand(band);
+    }
+    if (mode === 'scroll') watchFrames('scroll', 150);
+    scrollY.current = y;
+    if (!thumb.current.held && thumb.current.scrollRange > 0) {
+      const share = Math.max(0, Math.min(1, y / thumb.current.scrollRange));
+      thumb.current.at = share * thumb.current.thumbRange;
+      thumbY.setValue(thumb.current.at);
+    }
+    if (mode !== 'scroll' || !pageSet) return;
+    // Above the first line the title is still on the screen: the top of the text.
+    const index = lineAt(lineMap, y);
+    const anchor = index === 0 ? TEXT_START : anchorOfLine(index);
+    anchorRef.current = {
+      ...anchor,
+      dy: y - (index === 0 ? 0 : topOf(lineMap, index)),
+    };
+    notePosition(anchor);
+  };
+  // Nothing marks the very top: there the bookmark is the start of the text.
+  const markLine = bookmark && pageSet && bookmark.paragraph > 0 ? anchorLine(bookmark) : -1;
+  // Not a hook's place (the text may still be missing above): the latest
+  // handler is simply kept for the next report.
+  // eslint-disable-next-line react-hooks/refs
+  scrolledRef.current = onScrolled;
+
   return (
     <View style={styles.screen}>
       <Stack.Screen
@@ -2221,124 +2321,136 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           headerShown: false,
         }}
       />
-      {!fullScreen && !zoomed && (
-        <View
-          style={[
-            styles.header,
-            {
-              paddingTop: insets.top,
-              paddingLeft: insets.left + spacing.sm,
-              paddingRight: insets.right + spacing.sm,
-            },
-          ]}
-        >
-          <Pressable
-            hitSlop={8}
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel={t('reader.back')}
-            style={styles.headerBack}
+      {overHeader && !zoomed && (
+        // The room of the status bar stays covered when the header has gone.
+        <View style={[styles.statusCover, { height: insets.top }]} />
+      )}
+      <Animated.View
+        style={[
+          styles.headerLayer,
+          overHeader && [styles.overHeader, { transform: [{ translateY: bar.translateY }] }],
+        ]}
+      >
+        {!fullScreen && !zoomed && (
+          <View
+            onLayout={bar.onLayout}
+            style={[
+              styles.header,
+              {
+                paddingTop: insets.top,
+                paddingLeft: insets.left + spacing.sm,
+                paddingRight: insets.right + spacing.sm,
+              },
+            ]}
           >
-            <Ionicons name="arrow-back" size={24} color={colors.text} />
-          </Pressable>
-          <Pressable
-            hitSlop={8}
-            onPress={onTitlePress}
-            accessibilityLabel={t('reader.toStart')}
-            style={styles.headerTitleArea}
-          >
-            <Text numberOfLines={1} style={styles.headerTitle}>
-              {text.title}
-            </Text>
-          </Pressable>
-          <View style={styles.headerButtons}>
             <Pressable
-              style={styles.headerButton}
-              onPress={toggleMode}
-              accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
-            >
-              <Ionicons
-                name={mode === 'page' ? 'reorder-four-outline' : 'book-outline'}
-                size={20}
-                color={colors.text}
-              />
-            </Pressable>
-            <Pressable
-              style={styles.headerButton}
-              onPress={() => changeFontSize(-1)}
-              accessibilityLabel={t('reader.smallerText')}
-            >
-              <Text style={styles.headerButtonSmall}>A</Text>
-            </Pressable>
-            <Pressable
-              style={styles.headerButton}
-              onPress={() => changeFontSize(1)}
-              accessibilityLabel={t('reader.largerText')}
-            >
-              <Text style={styles.headerButtonLarge}>A</Text>
-            </Pressable>
-            <Pressable
-              style={styles.headerButton}
-              onPress={() => setOptionsOpen((open) => !open)}
+              hitSlop={8}
+              onPress={() => router.back()}
               accessibilityRole="button"
-              accessibilityLabel={t('reader.options')}
-              accessibilityState={{ expanded: optionsOpen }}
+              accessibilityLabel={t('reader.back')}
+              style={styles.headerBack}
             >
-              <Ionicons name="options-outline" size={20} color={colors.text} />
+              <Ionicons name="arrow-back" size={24} color={colors.text} />
             </Pressable>
+            <Pressable
+              hitSlop={8}
+              onPress={onTitlePress}
+              accessibilityLabel={t('reader.toStart')}
+              style={styles.headerTitleArea}
+            >
+              <Text numberOfLines={1} style={styles.headerTitle}>
+                {text.title}
+              </Text>
+            </Pressable>
+            <View style={styles.headerButtons}>
+              <Pressable
+                style={styles.headerButton}
+                onPress={toggleMode}
+                accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
+              >
+                <Ionicons
+                  name={mode === 'page' ? 'reorder-four-outline' : 'book-outline'}
+                  size={20}
+                  color={colors.text}
+                />
+              </Pressable>
+              <Pressable
+                style={styles.headerButton}
+                onPress={() => changeFontSize(-1)}
+                accessibilityLabel={t('reader.smallerText')}
+              >
+                <Text style={styles.headerButtonSmall}>A</Text>
+              </Pressable>
+              <Pressable
+                style={styles.headerButton}
+                onPress={() => changeFontSize(1)}
+                accessibilityLabel={t('reader.largerText')}
+              >
+                <Text style={styles.headerButtonLarge}>A</Text>
+              </Pressable>
+              <Pressable
+                style={styles.headerButton}
+                onPress={() => setOptionsOpen((open) => !open)}
+                accessibilityRole="button"
+                accessibilityLabel={t('reader.options')}
+                accessibilityState={{ expanded: optionsOpen }}
+              >
+                <Ionicons name="options-outline" size={20} color={colors.text} />
+              </Pressable>
+            </View>
           </View>
-        </View>
-      )}
-      {optionsOpen && !fullScreen && !zoomed && (
-        <View
-          style={[
-            styles.options,
-            { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
-          ]}
-        >
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
-            {THEME_PREFERENCES.map((value) => (
-              <Chip
-                key={value}
-                plain
-                label={t(`settings.themes.${value}`)}
-                selected={value === preference}
-                onPress={() => setPreference(value)}
+        )}
+        {mode === 'page' && (fullScreen || zoomed) && (
+          // The header's room is kept: the pages must not be cut anew.
+          <View style={{ height: bar.height }} />
+        )}
+        {optionsOpen && !fullScreen && !zoomed && (
+          // Over the text: opening it changes nothing of the page.
+          <View
+            style={[
+              styles.options,
+              { top: bar.height },
+              { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
+            ]}
+          >
+            <View style={styles.optionsRow}>
+              <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
+              {THEME_PREFERENCES.map((value) => (
+                <Chip
+                  key={value}
+                  plain
+                  label={t(`settings.themes.${value}`)}
+                  selected={value === preference}
+                  onPress={() => setPreference(value)}
+                />
+              ))}
+            </View>
+            <View style={styles.optionsRow}>
+              <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
+              <TextLink
+                label={t('reader.bookmarkSet')}
+                style={styles.optionsCell}
+                onPress={placeBookmark}
               />
-            ))}
+              <TextLink
+                label={t('reader.bookmarkGo')}
+                style={styles.optionsCell}
+                disabled={!bookmark}
+                onPress={goToBookmark}
+              />
+              <TextLink
+                label={t('reader.bookmarkRemove')}
+                style={styles.optionsCell}
+                disabled={!bookmark}
+                onPress={dropBookmark}
+              />
+            </View>
           </View>
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
-            <TextLink
-              label={t('reader.bookmarkSet')}
-              style={styles.optionsCell}
-              onPress={placeBookmark}
-            />
-            <TextLink
-              label={t('reader.bookmarkGo')}
-              style={styles.optionsCell}
-              disabled={!bookmark}
-              onPress={goToBookmark}
-            />
-            <TextLink
-              label={t('reader.bookmarkRemove')}
-              style={styles.optionsCell}
-              disabled={!bookmark}
-              onPress={dropBookmark}
-            />
-          </View>
-        </View>
-      )}
+        )}
+      </Animated.View>
       <StatusBar hidden={fullScreen || zoomed !== null} />
       <View
-        style={[
-          styles.pageArea,
-          fullScreen && {
-            paddingTop: insets.top,
-            paddingBottom: mode === 'page' ? insets.bottom : 0,
-          },
-        ]}
+        style={[styles.pageArea, fullScreen && mode === 'scroll' && { paddingTop: insets.top }]}
       >
         <View
           style={styles.strip}
@@ -2353,7 +2465,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             pointerEvents={mode === 'page' ? 'none' : 'auto'}
             style={[styles.strip, mode === 'page' && styles.unseen]}
           >
-            <ScrollView
+            <Animated.ScrollView
               ref={scrollRef}
               onContentSizeChange={(_width, height) => setContentHeight(height)}
               contentContainerStyle={[
@@ -2363,32 +2475,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               ]}
               scrollEnabled={!dragging && mode === 'scroll'}
               showsVerticalScrollIndicator={mode === 'scroll' && !showThumb}
-              scrollEventThrottle={32}
-              onScroll={(event) => {
-                const y = event.nativeEvent.contentOffset.y;
-                const band = Math.floor(y / SCROLL_BAND_PX);
-                if (band !== latestBand.current) {
-                  bandAsked.current = timeNow();
-                  setScrollBand(band);
-                }
-                if (mode === 'scroll') watchFrames('scroll', 150);
-                scrollY.current = y;
-                if (!thumb.current.held && thumb.current.scrollRange > 0) {
-                  const share = Math.max(0, Math.min(1, y / thumb.current.scrollRange));
-                  thumb.current.at = share * thumb.current.thumbRange;
-                  thumbY.setValue(thumb.current.at);
-                }
-                if (mode !== 'scroll' || !pageSet) return;
-                // Above the first line the title is still on the screen: the top of the text.
-                const index = lineAt(lineMap, y);
-                const anchor = index === 0 ? TEXT_START : anchorOfLine(index);
-                anchorRef.current = {
-                  ...anchor,
-                  dy: y - (index === 0 ? 0 : topOf(lineMap, index)),
-                };
-                notePosition(anchor);
-              }}
+              scrollEventThrottle={16}
+              onScroll={bar.onScroll}
             >
+              {overHeader && <View style={{ height: bar.height }} />}
               <Animated.View
                 ref={contentRef}
                 collapsable={false}
@@ -2415,6 +2505,20 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 )}
                 {own && text.glossary && (
                   <Text style={styles.level}>{caps(t('reader.automatic'))}</Text>
+                )}
+                {markLine >= 0 && mode === 'scroll' && (
+                  <Ionicons
+                    name="bookmark"
+                    size={MARK_SIZE}
+                    color={colors.text}
+                    style={[
+                      styles.mark,
+                      {
+                        top: lineMap.tops[markLine] + (lineMap.heights[markLine] - MARK_SIZE) / 2,
+                        left: paddingLeft - MARK_SIZE - 1,
+                      },
+                    ]}
+                  />
                 )}
                 {paragraphChunks.map((chunks, p) => {
                   const range = drawn?.[p] ?? DRAW_ALL;
@@ -2515,7 +2619,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               >
                 {tailBody}
               </View>
-            </ScrollView>
+            </Animated.ScrollView>
           </View>
           {mode === 'page' && (
             <Animated.View
@@ -2579,6 +2683,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               thumb.current.held = true;
               thumb.current.from = thumb.current.at;
               thumb.current.startY = event.nativeEvent.pageY;
+              if (thumbTimer.current) clearTimeout(thumbTimer.current);
               setThumbHeld(true);
             }}
             onResponderMove={(event) => {
@@ -2641,6 +2746,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         <View
           style={[
             styles.jumpRow,
+            { bottom: barRoom },
             { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
           ]}
         >
@@ -2668,8 +2774,13 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           />
         </View>
       )}
+      {mode === 'page' && fullScreen && <View style={{ height: barRoom }} />}
       {mode === 'page' && !fullScreen && (
         <View
+          onLayout={(event) => {
+            const { height } = event.nativeEvent.layout;
+            setBarRoom((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
+          }}
           style={[
             styles.pageBar,
             {
@@ -2841,6 +2952,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                   />
                 </View>
               )}
+              <TextLink
+                label={t('reader.bookmarkHere')}
+                style={styles.unitLink}
+                onPress={placeBookmarkAtPicked}
+              />
               {pickedGloss?.translation &&
                 (translated ? (
                   <Text style={styles.translation}>{pickedGloss.translation}</Text>
@@ -2948,6 +3064,11 @@ const makeStyles = (colors: Palette) =>
     pageTrackKnobHeld: { backgroundColor: colors.text },
     pageNumber: { fontSize: 13, color: colors.muted },
     jumpRow: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      zIndex: 2,
+      backgroundColor: colors.background,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -2965,6 +3086,17 @@ const makeStyles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
+    mark: { position: 'absolute' },
+    headerLayer: { zIndex: 2 },
+    overHeader: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2 },
+    statusCover: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 3,
+      backgroundColor: colors.background,
+    },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -2976,6 +3108,9 @@ const makeStyles = (colors: Palette) =>
     headerButton: { height: 56, width: 42, alignItems: 'center', justifyContent: 'center' },
     headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
     options: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
       backgroundColor: colors.background,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
@@ -3045,7 +3180,7 @@ const makeStyles = (colors: Palette) =>
       paddingRight: THUMB_INSET,
     },
     thumb: { width: 6, height: THUMB_HEIGHT, borderRadius: 3, backgroundColor: colors.border },
-    thumbHeld: { width: 8, backgroundColor: colors.muted },
+    thumbHeld: { width: 14, borderRadius: 7, backgroundColor: colors.text },
     zoom: {
       ...StyleSheet.absoluteFill,
       zIndex: 5,
