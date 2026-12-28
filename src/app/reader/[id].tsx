@@ -78,6 +78,8 @@ import {
 } from '@/db/bookmarks';
 import { Field } from '@/components/Field';
 import { copyText } from '@/device/clipboard';
+import { CURL_AVAILABLE, PageCurl, type CurlHost } from '@/components/PageCurl';
+import { PageSheet } from '@/components/PageSheet';
 import { getReadingPosition, noteTextOpened, setReadingPosition } from '@/db/readingPositions';
 import { isTextRead, setTextRead } from '@/db/textProgress';
 import {
@@ -189,6 +191,13 @@ const PULL_PRESS_MS = 400;
 const FIGURE_TAP_MS = 700;
 /** How many pages on either side of the one being read are kept drawn. */
 const PAGES_BESIDE = 2;
+/**
+ * How a page is turned: beside the next one, away over the next one, which
+ * lies still, or curled like paper under the finger.
+ */
+const READER_TURN_SETTING = 'reader.turn';
+const TURNS = ['slide', 'over', 'curl'] as const;
+type Turn = (typeof TURNS)[number];
 /** The bar for going through the pages: its height for the finger, and its knob's width. */
 const TRACK_HEIGHT = 44;
 /** The arrows and the page number that share the row with the bar. */
@@ -1020,6 +1029,35 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** What a scroll report does; written further down, where its parts are known. */
   /** True when the reader itself moved the text: the header does not leave for that. */
   const jumped = useRef(false);
+  const [turn, setTurn] = useState<Turn>('slide');
+  // The pager's offset, for pages that wait under each other; the reader
+  // hears every report too.
+  const [stripAt] = useState(() => new Animated.Value(0));
+  const stripHeard = useRef<((event: ScrollEvent) => void) | null>(null);
+  const hearStrip = useCallback((event: ScrollEvent) => stripHeard.current?.(event), []);
+  const onStripScrolled = useMemo(
+    () =>
+      // The handler is read when the pager reports, never while rendering.
+      // eslint-disable-next-line react-hooks/refs
+      Animated.event([{ nativeEvent: { contentOffset: { x: stripAt } } }], {
+        useNativeDriver: true,
+        listener: hearStrip,
+      }),
+    [stripAt, hearStrip],
+  );
+  /** The views of the pages in the pager, by page number: the curl takes a picture of one. */
+  const pageViews = useRef(new Map<number, ComponentRef<typeof View>>());
+  /** What the curl may ask of the pager; written further down. */
+  const curlDoes = useRef<CurlHost | null>(null);
+  const curlHost = useMemo<CurlHost>(
+    () => ({
+      view: () => curlDoes.current?.view() ?? null,
+      has: (by) => curlDoes.current?.has(by) ?? false,
+      step: (by) => curlDoes.current?.step(by) ?? false,
+      taken: () => curlDoes.current?.taken(),
+    }),
+    [],
+  );
   const scrolledRef = useRef<((event: ScrollEvent) => void) | null>(null);
   const hearScroll = useCallback((event: ScrollEvent) => scrolledRef.current?.(event), []);
   const bar = useHidingBar(!overHeader || optionsOpen, { keep: insets.top, listener: hearScroll });
@@ -1517,8 +1555,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const x = page * windowWidth;
     if (!turned && Math.abs(stripX.current - x) < 0.5) return;
     stripX.current = x;
+    stripAt.setValue(x);
     stripRef.current?.scrollTo({ x, animated: false });
-  }, [mode, pageSet, page, windowWidth, starts.length]);
+  }, [mode, pageSet, page, windowWidth, starts.length, stripAt]);
   const spreadKey = `${layoutKey}:${mode}:${jumps}`;
   const beside = spread.key === spreadKey ? spread.beside : 0;
   useEffect(() => {
@@ -1610,6 +1649,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         if (cancelled) return;
         wantedFontSize.current = parseFontSize(stored);
         setFontSize(wantedFontSize.current);
+      })
+      .catch(() => {});
+    getSetting(db, READER_TURN_SETTING)
+      .then((stored) => {
+        const kept = TURNS.find((one) => one === stored);
+        if (!cancelled && kept) setTurn(kept);
       })
       .catch(() => {});
     getSetting(db, READER_MODE_SETTING)
@@ -1881,6 +1926,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       const want = shownPage.current * windowWidth;
       if (Math.abs(x - want) > 0.5) stripRef.current?.scrollTo({ x: want, animated: false });
       stripX.current = want;
+      stripAt.setValue(want);
       return;
     }
     if (Math.abs(x - stripX.current) > 0.5) {
@@ -1910,6 +1956,31 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       const now = pageAt(stripX.current);
       if (!stripHeld.current && now !== shownPage.current) showPage(now);
     }, STRIP_REST_MS);
+  };
+
+  /** A page on or back at once, for the curl: the pager is put there under its picture. */
+  const stepPage = (by: 1 | -1) => {
+    const next = shownPage.current + by;
+    if (next < 0 || next >= starts.length || windowWidth <= 0) return false;
+    if (restTimer.current) clearTimeout(restTimer.current);
+    restTimer.current = null;
+    stripX.current = next * windowWidth;
+    stripAt.setValue(stripX.current);
+    stripRef.current?.scrollTo({ x: stripX.current, animated: false });
+    showPage(next);
+    return true;
+  };
+  const curlNow: CurlHost = {
+    view: () => pageViews.current.get(shownPage.current) ?? null,
+    has: (by) => shownPage.current + by >= 0 && shownPage.current + by < starts.length,
+    step: stepPage,
+    taken: () => {
+      pulledAt.current = timeNow();
+      touchIsTap.current = false;
+      clearHold();
+      aimRef.current = null;
+      setAim(null);
+    },
   };
 
   const toggleMode = () => {
@@ -2260,9 +2331,20 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // A page of the pager. Under its page number, so that after a turn the
   // pages still needed are kept.
   const pageLeaf = (index: number) => (
-    <View
+    <PageSheet
       key={`page${index}`}
-      style={[styles.pageLeaf, { width: windowWidth }]}
+      index={index}
+      count={starts.length}
+      width={windowWidth}
+      offset={stripAt}
+      over={turn === 'over'}
+      background={colors.background}
+      shade={colors.backdrop}
+      style={styles.pageLeaf}
+      onView={(view) => {
+        if (view) pageViews.current.set(index, view);
+        else pageViews.current.delete(index);
+      }}
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -2324,9 +2406,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
           tail={index === starts.length - 1 ? tailBody : null}
         />
       }
-    </View>
+    </PageSheet>
   );
   // While a changed page is still hidden only the page itself is drawn.
+  /** Pages are curled: the pager is not pulled by the finger then. */
+  const curls = CURL_AVAILABLE && turn === 'curl';
   const firstLeaf = Math.max(0, page - beside);
   const lastLeaf = Math.min(starts.length - 1, page + beside);
   /** The page the bar shows: where an arrow or the bar is heading, else the page itself. */
@@ -2370,6 +2454,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // handler is simply kept for the next report.
   // eslint-disable-next-line react-hooks/refs
   scrolledRef.current = onScrolled;
+  // eslint-disable-next-line react-hooks/refs
+  stripHeard.current = onStripScroll;
+  // eslint-disable-next-line react-hooks/refs
+  curlDoes.current = curlNow;
 
   return (
     <View style={styles.screen}>
@@ -2483,6 +2571,21 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                   label={t(`settings.themes.${value}`)}
                   selected={value === preference}
                   onPress={() => setPreference(value)}
+                />
+              ))}
+            </View>
+            <View style={styles.optionsRow}>
+              <Text style={styles.optionsLabel}>{t('reader.turn')}</Text>
+              {TURNS.filter((one) => one !== 'curl' || CURL_AVAILABLE).map((one) => (
+                <Chip
+                  key={one}
+                  plain
+                  label={t(`reader.turns.${one}`)}
+                  selected={turn === one}
+                  onPress={() => {
+                    setTurn(one);
+                    setSetting(db, READER_TURN_SETTING, one).catch(() => {});
+                  }}
                 />
               ))}
             </View>
@@ -2734,51 +2837,60 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               collapsable={false}
               style={[styles.pager, { opacity: pageSet ? pageOpacity : 0 }]}
             >
-              <ScrollView
-                ref={stripRef}
-                horizontal
-                pagingEnabled
-                bounces={false}
-                overScrollMode="never"
-                showsHorizontalScrollIndicator={false}
-                scrollEnabled={pageSet && !dragging}
-                contentOffset={{ x: page * windowWidth, y: 0 }}
-                scrollEventThrottle={16}
-                onScrollBeginDrag={() => {
-                  // The finger has taken the page: this touch is no tap and no hold.
-                  pulledAt.current = timeNow();
-                  touchIsTap.current = false;
-                  clearHold();
-                  stripHeld.current = true;
-                  aimRef.current = null;
-                  setAim(null);
-                  stripQuiet.current = 0;
-                  watchFrames('turn', 2000);
-                }}
-                onScrollEndDrag={(event) => {
-                  stripHeld.current = false;
-                  onStripScroll(event);
-                }}
-                onScroll={onStripScroll}
-                onMomentumScrollEnd={onStripScroll}
-                onContentSizeChange={() => {
-                  // The pages were cut anew: the pager may have been moved.
-                  if (stripHeld.current || aimRef.current !== null) return;
-                  if (fromPager.current !== null) return;
-                  stripX.current = shownPage.current * windowWidth;
-                  stripRef.current?.scrollTo({ x: stripX.current, animated: false });
-                }}
-                style={styles.strip}
+              <PageCurl
+                enabled={curls && pageSet && !dragging}
+                paper={colors.background}
+                host={curlHost}
               >
-                {firstLeaf > 0 && <View key="before" style={{ width: firstLeaf * windowWidth }} />}
-                {leaves.map(pageLeaf)}
-                {lastLeaf < starts.length - 1 && (
-                  <View
-                    key="after"
-                    style={{ width: (starts.length - 1 - lastLeaf) * windowWidth }}
-                  />
-                )}
-              </ScrollView>
+                <Animated.ScrollView
+                  ref={stripRef}
+                  horizontal
+                  pagingEnabled
+                  bounces={false}
+                  overScrollMode="never"
+                  showsHorizontalScrollIndicator={false}
+                  scrollEnabled={pageSet && !dragging && !curls}
+                  contentOffset={{ x: page * windowWidth, y: 0 }}
+                  scrollEventThrottle={16}
+                  onScrollBeginDrag={() => {
+                    // The finger has taken the page: this touch is no tap and no hold.
+                    pulledAt.current = timeNow();
+                    touchIsTap.current = false;
+                    clearHold();
+                    stripHeld.current = true;
+                    aimRef.current = null;
+                    setAim(null);
+                    stripQuiet.current = 0;
+                    watchFrames('turn', 2000);
+                  }}
+                  onScrollEndDrag={(event) => {
+                    stripHeld.current = false;
+                    onStripScroll(event);
+                  }}
+                  onScroll={onStripScrolled}
+                  onMomentumScrollEnd={onStripScroll}
+                  onContentSizeChange={() => {
+                    // The pages were cut anew: the pager may have been moved.
+                    if (stripHeld.current || aimRef.current !== null) return;
+                    if (fromPager.current !== null) return;
+                    stripX.current = shownPage.current * windowWidth;
+                    stripAt.setValue(stripX.current);
+                    stripRef.current?.scrollTo({ x: stripX.current, animated: false });
+                  }}
+                  style={styles.strip}
+                >
+                  {firstLeaf > 0 && (
+                    <View key="before" style={{ width: firstLeaf * windowWidth }} />
+                  )}
+                  {leaves.map(pageLeaf)}
+                  {lastLeaf < starts.length - 1 && (
+                    <View
+                      key="after"
+                      style={{ width: (starts.length - 1 - lastLeaf) * windowWidth }}
+                    />
+                  )}
+                </Animated.ScrollView>
+              </PageCurl>
             </Animated.View>
           )}
         </View>

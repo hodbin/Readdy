@@ -704,8 +704,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   gesture-handler: three native packages, about 4 MB a device in a store
   bundle but about 41 MB on the universal test APK; a Kotlin view of our
   own would add nothing to the size but cannot be compiled in a session;
-  `react-native-page-flipper` is a fold, unmaintained. Shown to the
-  owner, no choice made yet. To fit a line more in page mode the header
+  `react-native-page-flipper` is a fold, unmaintained. The owner chose
+  Skia (see "Page turns"). To fit a line more in page mode the header
   is 48 high, a page starts 4 px under it and its last line may reach
   0.2 of the font size under the foot (`PAGE_OVERHANG`, the empty part
   of a line's height; `overhang` in `pageStarts`). The bookmark list
@@ -716,6 +716,32 @@ docs/checklists/ step-by-step lists for first-time tasks
   handle is a thin line (3 px, muted) that turns to ink when touched and
   shows how far through the text it is ("%42") in a small label beside
   it.
+- **Page turns** (the owner said yes to the packages 2026-12-28):
+  "Sayfa geçişi" in the reader's options panel (`reader.turn`, default
+  `slide`) chooses between pages side by side ("Kaydırma"), a page that
+  slides away over the next one, which lies still ("Üstten", like the
+  slide of Apple Books: `src/components/PageSheet.tsx`, driven by the
+  pager's offset `stripAt` on the native side, a thin shadow at the edge
+  only while the page moves; seen in the browser with the order of the
+  pages set by hand), and a real curl ("Kıvrılma",
+  `src/components/PageCurl.tsx`). The curl: `@shopify/react-native-skia`,
+  `react-native-reanimated` with `react-native-worklets`, and
+  `react-native-gesture-handler` (all MIT, used only there; **needs APK
+  1.10.0**). The pager is not pulled then: a sideways pull takes a
+  picture of the page (`makeImageFromView` of the page's own view,
+  `pageViews`), a shader curls it on a canvas over the pager
+  (`src/reader/curlShader.ts`: the paper wound once round a cylinder,
+  its back, its shadow) and the pager is put on the other page at once
+  under the picture (`stepPage`); for a turn back the page before is the
+  picture and a picture of this page lies under it. The finger is
+  followed on the interface thread (`src/reader/curl.ts`, tested: where
+  the edge is, how the fold leans, when a let-go page turns). Without a
+  picture the page simply changes. The browser has no curl
+  (`PageCurl.web.tsx`, the choice is not offered there). The shader was
+  drawn in Node with CanvasKit and looked at, and the Android bundle was
+  exported; **the curl itself was never run**: the first try is the
+  owner's phone. If it misbehaves, the other two turns do not touch it.
+  The arrows of the page bar still slide the pager.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

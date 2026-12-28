@@ -150,7 +150,13 @@
     "copy": "Kopyala",
     "copied": "Kopyalandı.",
     "copyFailed": "Kopyalanamadı.",
-    "bookmarkList": "Yer imleri ({{count}})"
+    "bookmarkList": "Yer imleri ({{count}})",
+    "turn": "Sayfa geçişi",
+    "turns": {
+      "slide": "Kaydırma",
+      "over": "Üstten",
+      "curl": "Kıvrılma"
+    }
   },
   "words": {
     "title": "Kelimeler",
