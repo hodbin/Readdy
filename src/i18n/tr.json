@@ -146,10 +146,11 @@
     "nextChapter": "Sonraki bölüm: {{title}}",
     "bookmarkName": "Yer imi {{number}}",
     "bookmarkRename": "Adını değiştir",
-    "share": "Kopyala / paylaş",
-    "turn": "Sayfa geçişi",
-    "turnLeaf": "Yaprak",
-    "turnSlide": "Kaydırma"
+    "share": "Paylaş",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı.",
+    "copyFailed": "Kopyalanamadı.",
+    "bookmarkList": "Yer imleri ({{count}})"
   },
   "words": {
     "title": "Kelimeler",

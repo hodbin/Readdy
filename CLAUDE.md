@@ -694,6 +694,28 @@ docs/checklists/ step-by-step lists for first-time tasks
   own `Share`); a copy button of our own would need `expo-clipboard` (a
   native package: asked, not added). None of this was seen on the
   phone.
+- 2026-12-28, the owner's word after seeing these on the phone: the leaf
+  turn was "very bad" and is gone (`PageLeaf` deleted, pages slide as
+  before; do not bring a hinged leaf back). The owner wants a real curl
+  from the edge that follows the finger, like Google Play Books. Looked
+  into by an agent: the only path with public working code is
+  `@shopify/react-native-skia` (MIT) with a curl shader on a picture of
+  the page (`makeImageFromView`), driven by reanimated and
+  gesture-handler: three native packages, about 4 MB a device in a store
+  bundle but about 41 MB on the universal test APK; a Kotlin view of our
+  own would add nothing to the size but cannot be compiled in a session;
+  `react-native-page-flipper` is a fold, unmaintained. Shown to the
+  owner, no choice made yet. To fit a line more in page mode the header
+  is 48 high, a page starts 4 px under it and its last line may reach
+  0.2 of the font size under the foot (`PAGE_OVERHANG`, the empty part
+  of a line's height; `overhang` in `pageStarts`). The bookmark list
+  opens from "Yer imleri (n)" in the options panel. "Kopyala" and
+  "Paylaş" are two links in the word's sheet; copying uses
+  `expo-clipboard` (approved by the owner, only in
+  `src/device/clipboard.ts`): **needs APK 1.9.0**. The fast-scroll
+  handle is a thin line (3 px, muted) that turns to ink when touched and
+  shows how far through the text it is ("%42") in a small label beside
+  it.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

@@ -48,6 +48,8 @@ describe('pageStarts', () => {
     // 150 high: the first page ends before the line at 140 (it would end at 160).
     expect(pageStarts(map, 20, 150)).toEqual([0, 140, 280]);
     expect(pageStarts(map, 20, 150, 0, 5)).toEqual([0, 135, 275]);
+    // The line at 140 may reach 10 under the foot: it stays on the first page.
+    expect(pageStarts(map, 20, 150, 0, 0, new Set(), 10)[1]).toBe(170);
     expect(pageStarts(map, 20, 1000)).toEqual([0]);
     expect(pageStarts(map, 20, 0)).toEqual([0]);
   });

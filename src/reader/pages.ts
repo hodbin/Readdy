@@ -108,13 +108,17 @@ export function pageStarts(
   tail = 0,
   pad = 0,
   headings: ReadonlySet<number> = new Set(),
+  overhang = 0,
 ): number[] {
   const starts = [0];
   if (viewport <= 0) return starts;
   let start = 0;
   map.tops.forEach((top, index) => {
     // A line taller than the screen still gets its page.
-    if (top + (map.heights[index] ?? lineHeight) > start + viewport && top - pad > start) {
+    // The last line may reach `overhang` under the foot: that much of a
+    // line's height is empty.
+    const reach = map.lines[index] < 0 ? 0 : overhang;
+    if (top + (map.heights[index] ?? lineHeight) - reach > start + viewport && top - pad > start) {
       // A heading is not left alone at the foot of a page: it goes over with
       // the block it stands above.
       let first = index;
