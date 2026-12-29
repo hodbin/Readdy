@@ -781,10 +781,14 @@ docs/checklists/ step-by-step lists for first-time tasks
   bookmark list says where it is (page or share, and the words there);
   a notice in page mode stands above the page bar; the jump row has no
   ten-page steps under 20 pages; the bookmark sign is 10 px at 3 px
-  from the edge; the panel says "Buraya koy" in scroll mode. Left as
-  they are: the fast-scroll handle's place (the owner set it for one
-  hand), the header's letters, the line length in landscape, a label
-  for the scrub bar, the sheet's edge in the dark theme.
+  from the edge; the panel says "Buraya koy" in scroll mode. Then, at
+  the owner's word: the header's five controls are 44 wide and the
+  large "A" is a weight lighter, so the two letters have strokes alike;
+  the word's sheet has a 1 px edge in `sheetEdge`, a palette colour
+  plainer to see than `border` in the two dark looks. Left as they are:
+  the fast-scroll handle's place (the owner set it for one hand), a
+  label for the scrub bar, and the line length in landscape (the owner
+  said no to a narrower column, 2026-12-29).
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

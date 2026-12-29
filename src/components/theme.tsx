@@ -27,6 +27,8 @@ const light = {
   text: '#1F1E1C',
   muted: '#777168',
   border: '#DDD6C7',
+  /** The edge of a sheet that lies over a page of text: plainer to see than a border in the dark looks. */
+  sheetEdge: '#DDD6C7',
   primary: '#1F1E1C',
   onPrimary: '#F8F4EA',
   /** The word being selected in the reader; pressed states. */
@@ -56,6 +58,7 @@ const dark: Palette = {
   text: '#D9D5CB',
   muted: '#8E897F',
   border: '#33312C',
+  sheetEdge: '#6B665D',
   primary: '#D9D5CB',
   onPrimary: '#131312',
   selected: '#45423A',
@@ -85,6 +88,7 @@ const dim: Palette = {
   text: '#D4CEBF',
   muted: '#9A9489',
   border: '#4A463F',
+  sheetEdge: '#7A7469',
   primary: '#D4CEBF',
   onPrimary: '#2B2926',
   selected: '#5A554B',
