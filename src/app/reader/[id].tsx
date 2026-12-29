@@ -139,7 +139,7 @@ interface Picked {
 
 const NOTICE_MS = 2500;
 /** The sign in the margin beside the line that holds the bookmark. */
-const MARK_SIZE = 11;
+const MARK_SIZE = 10;
 /** How long a finger must rest on a word before sliding selects. */
 const HOLD_MS = 350;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
@@ -684,7 +684,7 @@ const PageCopy = memo(function PageCopy(props: {
             styles.mark,
             {
               top: map.tops[i] - top + (map.heights[i] - MARK_SIZE) / 2,
-              left: props.left - MARK_SIZE - 1,
+              left: props.left - spacing.md + 3,
             },
           ]}
         />,
@@ -976,6 +976,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** The bookmark being named, with what has been typed. */
   /** True while the list of bookmarks is shown in the panel. */
   const [listOpen, setListOpen] = useState(false);
+  /** The sources under the text are a list behind a link until asked for. */
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [naming, setNaming] = useState<{ id: number; value: string } | null>(null);
   const { preference, setPreference } = useTheme();
   // The handle at the right edge, for getting through a long text quickly.
@@ -1809,6 +1811,19 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
   const bookmarkName = (one: Bookmark) =>
     one.name ?? t('reader.bookmarkName', { number: one.number });
+  /** Where a bookmark is, for its row in the list: the page or the share, and the words there. */
+  const bookmarkWhere = (one: Bookmark) => {
+    const top = pageSet ? anchorTop(one) : 0;
+    const place =
+      mode === 'page'
+        ? t('reader.pageShort', { page: pageOf(starts, top) + 1 })
+        : `%${Math.round((100 * top) / Math.max(1, lineMap.end))}`;
+    const words = (paragraphChunks[one.paragraph] ?? [])
+      .slice(Math.max(0, one.chunk), Math.max(0, one.chunk) + 8)
+      .map((chunk) => chunk.pieces.map((piece) => piece.text).join(''))
+      .join(' ');
+    return words ? `${place} · ${words}` : place;
+  };
   /** Puts a new bookmark at a place; the others stay. */
   const putBookmark = (place: Anchor) => {
     if (!textId) return;
@@ -2334,11 +2349,16 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             { marginLeft: paddingLeft, marginRight: spacing.md + insets.right },
           ]}
         >
-          <Text style={styles.sourcesNote}>{t('reader.sources')}</Text>
-          {text.sources.map((source) => (
+          <TextLink
+            label={t('reader.sourcesCount', { count: text.sources.length })}
+            style={styles.unitLink}
+            onPress={() => notPulled() && setSourcesOpen((open) => !open)}
+          />
+          {sourcesOpen && <Text style={styles.sourcesNote}>{t('reader.sources')}</Text>}
+          {(sourcesOpen ? text.sources : []).map((source) => (
             <Pressable
               key={source.url}
-              hitSlop={4}
+              style={styles.sourceRow}
               accessibilityRole="link"
               onPress={() => {
                 if (notPulled()) void Linking.openURL(source.url).catch(() => undefined);
@@ -2361,7 +2381,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
         />
       )}
       <Button
-        kind="secondary"
+        kind={isRead ? 'secondary' : 'primary'}
         icon={isRead ? 'checkmark' : undefined}
         label={t(isRead ? 'reader.read' : 'reader.markRead')}
         style={styles.readButton}
@@ -2652,7 +2672,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             <View style={styles.optionsRow}>
               <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
               <TextLink
-                label={t('reader.bookmarkSet')}
+                label={t(mode === 'page' ? 'reader.bookmarkSet' : 'reader.bookmarkSetHere')}
                 style={styles.optionsCell}
                 onPress={placeBookmark}
               />
@@ -2690,9 +2710,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                         accessibilityHint={t('reader.bookmarkGo')}
                       >
                         <Ionicons name="bookmark" size={14} color={colors.text} />
-                        <Text numberOfLines={1} style={styles.bookmarkText}>
-                          {bookmarkName(one)}
-                        </Text>
+                        <View style={styles.bookmarkWords}>
+                          <Text numberOfLines={1} style={styles.bookmarkText}>
+                            {bookmarkName(one)}
+                          </Text>
+                          <Text numberOfLines={1} style={styles.bookmarkWhere}>
+                            {bookmarkWhere(one)}
+                          </Text>
+                        </View>
                       </Pressable>
                       <Pressable
                         style={styles.bookmarkIcon}
@@ -2785,7 +2810,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                         styles.mark,
                         {
                           top: lineMap.tops[line] + (lineMap.heights[line] - MARK_SIZE) / 2,
-                          left: paddingLeft - MARK_SIZE - 1,
+                          left: paddingLeft - spacing.md + 3,
                         },
                       ]}
                     />
@@ -3045,15 +3070,22 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               ['reader.jumpForward', page + JUMP_PAGES, page + 1 < starts.length],
               ['reader.jumpLast', starts.length - 1, page + 1 < starts.length],
             ] as const
-          ).map(([label, target, enabled]) => (
-            <TextLink
-              key={label}
-              label={t(label, { pages: JUMP_PAGES })}
-              style={styles.jumpCell}
-              disabled={!enabled}
-              onPress={() => jumpToPage(target)}
-            />
-          ))}
+          )
+            // Ten pages at a time is of no use in a short text.
+            .filter(
+              ([label]) =>
+                starts.length >= 2 * JUMP_PAGES ||
+                (label !== 'reader.jumpBack' && label !== 'reader.jumpForward'),
+            )
+            .map(([label, target, enabled]) => (
+              <TextLink
+                key={label}
+                label={t(label, { pages: JUMP_PAGES })}
+                style={styles.jumpCell}
+                disabled={!enabled}
+                onPress={() => jumpToPage(target)}
+              />
+            ))}
           <TextLink
             label={t('reader.jumpReturn')}
             style={styles.jumpCell}
@@ -3153,7 +3185,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             mode === 'page' &&
               (pickedLow
                 ? [styles.barOverTop, { top: fullScreen ? insets.top : bar.height }]
-                : styles.barOver),
+                : // A short word of the reader's leaves the page bar free.
+                  [styles.barOver, !selection && { bottom: barRoom }]),
             {
               paddingBottom: Math.max(insets.bottom, spacing.md),
               paddingLeft: spacing.md + insets.left,
@@ -3167,6 +3200,30 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 <Text style={[styles.barWord, styles.barWordText]} numberOfLines={2}>
                   {selection.surface}
                 </Text>
+                <Pressable
+                  style={styles.barIcon}
+                  onPress={placeBookmarkAtPicked}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('reader.bookmarkHere')}
+                >
+                  <Ionicons name="bookmark-outline" size={20} color={colors.muted} />
+                </Pressable>
+                <Pressable
+                  style={styles.barIcon}
+                  onPress={() => copyPicked(selection.surface)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('reader.copy')}
+                >
+                  <Ionicons name="copy-outline" size={20} color={colors.muted} />
+                </Pressable>
+                <Pressable
+                  style={styles.barIcon}
+                  onPress={() => sharePicked(selection.surface)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('reader.share')}
+                >
+                  <Ionicons name="share-social-outline" size={20} color={colors.muted} />
+                </Pressable>
                 <SpeakButton text={selection.surface} />
               </View>
               {ownPeeks.map((peek, index) => (
@@ -3243,23 +3300,6 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                     label={t('reader.saveUnit')}
                     style={styles.unitLink}
                     onPress={() => onSaveUnit(widerUnit)}
-                  />
-                </View>
-              )}
-              <TextLink
-                label={t('reader.bookmarkHere')}
-                style={styles.unitLink}
-                onPress={placeBookmarkAtPicked}
-              />
-              {selection && (
-                <View style={styles.shareRow}>
-                  <TextLink
-                    label={t('reader.copy')}
-                    onPress={() => copyPicked(selection.surface)}
-                  />
-                  <TextLink
-                    label={t('reader.share')}
-                    onPress={() => sharePicked(selection.surface)}
                   />
                 </View>
               )}
@@ -3401,7 +3441,7 @@ const makeStyles = (colors: Palette) =>
     },
     mark: { position: 'absolute' },
     bookmarkList: { maxHeight: 190 },
-    shareRow: { flexDirection: 'row', gap: spacing.lg },
+    barIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     bookmarkRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: spacing.xs },
     bookmarkGo: {
       flex: 1,
@@ -3410,7 +3450,9 @@ const makeStyles = (colors: Palette) =>
       alignItems: 'center',
       gap: spacing.sm,
     },
-    bookmarkText: { flex: 1, fontSize: 15, color: colors.text },
+    bookmarkWords: { flex: 1, paddingVertical: spacing.xs },
+    bookmarkText: { fontSize: 15, color: colors.text },
+    bookmarkWhere: { fontSize: 12, color: colors.muted, marginTop: 1 },
     bookmarkIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     bookmarkField: { flex: 1 },
     headerLayer: { zIndex: 2 },
@@ -3449,11 +3491,11 @@ const makeStyles = (colors: Palette) =>
     headerButtonLarge: { fontSize: 22, fontWeight: '700', color: colors.text },
     sources: {
       marginBottom: spacing.lg,
-      paddingTop: spacing.md,
+      paddingTop: spacing.xs,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
-      gap: spacing.sm,
     },
+    sourceRow: { minHeight: 44, justifyContent: 'center', paddingVertical: spacing.xs },
     sourcesNote: { fontSize: 13, lineHeight: 19, color: colors.muted },
     source: { fontSize: 14, lineHeight: 20, color: colors.text, textDecorationLine: 'underline' },
     sourcePublisher: { color: colors.muted },
@@ -3556,8 +3598,8 @@ const makeStyles = (colors: Palette) =>
       backgroundColor: colors.background,
       paddingTop: spacing.md,
     },
-    barWordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    barWordText: { flex: 1 },
+    barWordRow: { flexDirection: 'row', alignItems: 'center' },
+    barWordText: { flex: 1, marginRight: spacing.sm },
     barWord: { fontFamily: readingFont, fontSize: 21, fontWeight: '700', color: colors.text },
     barHint: { fontSize: 13, color: colors.muted, marginTop: 2 },
     barExample: {

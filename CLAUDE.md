@@ -770,8 +770,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   the header stayed away); the read button says "Okundu · geri al" with
   one check mark; a `Chip` is one line cut with an ellipsis and never
   wider than its row (the chips after a review). The owner's word the
-  same day: a saved word is marked wherever it occurs in a text, as it
-  is now. Seen in the browser, not on the phone.
+  same day: a saved word is marked wherever it occurs in a text, and a
+  saved phrase too, where its words stand together in the saved form
+  (`savedWordIndexes`). Seen in the browser, not on the phone.
+  Second group, the reader (the owner, 2026-12-29): bookmark, copy and
+  share are three icons in the head row of the word's sheet beside the
+  speaker, so the translation link follows the meaning; the sources
+  under a text are folded behind "Kaynaklar (n)" and "Okudum olarak
+  işaretle" is the primary button until the text is read; a row of the
+  bookmark list says where it is (page or share, and the words there);
+  a notice in page mode stands above the page bar; the jump row has no
+  ten-page steps under 20 pages; the bookmark sign is 10 px at 3 px
+  from the edge; the panel says "Buraya koy" in scroll mode. Left as
+  they are: the fast-scroll handle's place (the owner set it for one
+  hand), the header's letters, the line length in landscape, a label
+  for the scrub bar, the sheet's edge in the dark theme.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

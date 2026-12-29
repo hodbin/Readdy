@@ -1,6 +1,6 @@
 import type { SavedWord } from '@/db/savedWords';
 
-import { normalize, type Token } from './tokenize';
+import { normalize, tokenize, type Token } from './tokenize';
 
 function covers(entry: SavedWord, token: Token): boolean {
   return entry.spans.some(([start, end]) => token.start >= start && token.end <= end);
@@ -8,7 +8,8 @@ function covers(entry: SavedWord, token: Token): boolean {
 
 /**
  * Word positions to mark as saved in one sentence: the exact places that were
- * saved, plus any other occurrence of a saved single word.
+ * saved, plus every other occurrence of a saved word, and of a saved phrase
+ * where its words stand together in the saved form (the owner, 2026-12-29).
  */
 export function savedWordIndexes(
   saved: SavedWord[],
@@ -18,12 +19,31 @@ export function savedWordIndexes(
   const singleWords = new Set(
     saved.filter((entry) => !entry.normalized.includes(' ')).map((entry) => entry.normalized),
   );
+  const phrases = new Set(
+    saved.filter((entry) => entry.normalized.includes(' ')).map((entry) => entry.normalized),
+  );
   const here = saved.filter((entry) => entry.sentence === sentence);
   const result = new Set<number>();
-  for (const token of tokens) {
-    if (!token.isWord) continue;
+  const words = tokens.filter((token) => token.isWord);
+  for (const token of words) {
     const savedHere = here.some((entry) => covers(entry, token));
     if (savedHere || singleWords.has(normalize(token.text))) result.add(token.wordIndex);
+  }
+  if (phrases.size > 0) {
+    const forms = words.map((token) => normalize(token.text));
+    for (const phrase of phrases) {
+      // The words alone: a phrase saved with a gap ("gave … up") is also
+      // marked where its words stand side by side.
+      const parts = tokenize(phrase)
+        .filter((token) => token.isWord)
+        .map((token) => normalize(token.text));
+      if (parts.length < 2) continue;
+      for (let at = 0; at + parts.length <= forms.length; at++) {
+        if (parts.every((part, i) => forms[at + i] === part)) {
+          for (let i = 0; i < parts.length; i++) result.add(words[at + i].wordIndex);
+        }
+      }
+    }
   }
   return result;
 }

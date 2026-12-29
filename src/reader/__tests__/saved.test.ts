@@ -29,8 +29,13 @@ describe('savedWordIndexes', () => {
     expect([...savedWordIndexes([phrase, week], SENTENCE, tokens)]).toEqual([1, 3, 6]);
   });
 
-  it('does not mark the words of a phrase saved in another sentence', () => {
-    const other = 'He gave up.';
+  it('marks a phrase saved in another sentence where its words stand together', () => {
+    const other = 'He gave up, and she gave it all up.';
+    expect([...savedWordIndexes([phrase], other, tokenize(other))]).toEqual([1, 2]);
+  });
+
+  it('does not mark one word of a saved phrase alone', () => {
+    const other = 'He gave me a week.';
     expect([...savedWordIndexes([phrase], other, tokenize(other))]).toEqual([]);
   });
 });
