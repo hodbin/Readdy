@@ -107,6 +107,8 @@ export function PageCurl(props: {
   const armed = useSharedValue(false);
   /** Where the finger was when the pictures came up. */
   const from = useSharedValue<{ x: number; y: number } | null>(null);
+  /** Where the finger came down: which way it went is told from there. */
+  const downX = useSharedValue(0);
   /** The finger left before the pictures came up: 1 to turn, -1 to stay. */
   const letGo = useSharedValue(0);
 
@@ -207,10 +209,17 @@ export function PageCurl(props: {
     maxPointers: 1,
     activeOffsetX: [-12, 12],
     failOffsetY: [-22, 22],
+    onBegin: (event) => {
+      'worklet';
+      downX.set(event.x);
+    },
     onActivate: (event) => {
       'worklet';
       if (by.get() !== 0) return;
-      const direction = event.translationX < 0 ? 1 : -1;
+      // The distance gone starts at nothing when the pull is recognised, so
+      // the way is read from where the finger came down, or from its speed.
+      const gone = event.x - downX.get() || event.velocityX || event.translationX;
+      const direction = gone < 0 ? 1 : -1;
       by.set(direction);
       held.set(true);
       armed.set(false);
@@ -235,7 +244,7 @@ export function PageCurl(props: {
       if (!held.get()) return;
       held.set(false);
       const turned =
-        !event.canceled && turnsOver(by.get(), width.get(), event.translationX, event.velocityX);
+        !event.canceled && turnsOver(by.get(), width.get(), event.x - downX.get(), event.velocityX);
       if (armed.get()) settle(turned);
       else letGo.set(turned ? 1 : -1);
     },
