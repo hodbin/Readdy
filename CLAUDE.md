@@ -821,6 +821,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   the sentence shuts the looked-up word (`closeSignal` of
   `GlossedSentence`, counted by a `Pressable` around the card area).
   Seen in the browser, not on the phone.
+  Fifth group, the quiz and the forms (the owner, 2026-12-29): the
+  quiz's result says "5 / 10" as the large figure with "%50 doğru"
+  muted under it, a missed question also shows the user's own answer,
+  the inset is that of a review card, and a question about a sentence
+  is labelled "Soru n" (its line under the sentence already asks). In
+  the add-word form and the camera add the optional book name is the
+  last field, and a complaint stands under the field it is about
+  (`errorAt`); in the import screen a complaint about the file or the
+  text stands with them, one about saving at the button. A pick on a
+  scanned page has the `selected` tint, not the tint of a saved word.
+  The opening lines of the camera add and the import are two lines.
+  The camera add's panel stays in the flow (laid over the page it might
+  go under the keyboard). Seen in the browser: the add-word form and a
+  quiz question; not the quiz result, not on the phone. The home
+  screen's findings (21 to 24) are still open.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

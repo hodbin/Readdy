@@ -89,7 +89,8 @@ export default function QuizScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
 
-  const side = { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right };
+  // The same inset as a review card.
+  const side = { paddingLeft: spacing.lg + insets.left, paddingRight: spacing.lg + insets.right };
   if (!text || shown.length === 0) {
     return (
       <View style={[styles.center, side]}>
@@ -108,9 +109,9 @@ export default function QuizScreen() {
         contentContainerStyle={[styles.result, side, { paddingBottom: insets.bottom + spacing.lg }]}
       >
         <Text style={styles.title}>{text.title}</Text>
-        <Text style={styles.score}>{t('quiz.result', { right, of: shown.length })}</Text>
-        <Text style={styles.percent}>
-          {t('quiz.percent', { percent: scoreOf(right, shown.length) })}
+        <Text style={styles.percent}>{t('quiz.score', { right, of: shown.length })}</Text>
+        <Text style={styles.score}>
+          {t('quiz.rightShare', { percent: scoreOf(right, shown.length) })}
         </Text>
         {missed.length === 0 ? (
           <Text style={styles.note}>{t('quiz.allRight')}</Text>
@@ -120,6 +121,11 @@ export default function QuizScreen() {
             {missed.map(({ item, index }) => (
               <View key={index} style={styles.missed}>
                 <Text style={styles.missedPrompt}>{item.sentence?.text ?? item.prompt}</Text>
+                {picked[index] !== undefined && (
+                  <Text style={styles.missedYours}>
+                    {t('quiz.yourAnswer', { answer: item.options[picked[index]] })}
+                  </Text>
+                )}
                 <Text style={styles.missedAnswer}>
                   {t('quiz.rightAnswer', { answer: item.options[item.answer] })}
                 </Text>
@@ -174,7 +180,12 @@ export default function QuizScreen() {
       <ScrollView contentContainerStyle={styles.cardArea}>
         <View style={styles.above} />
         <View style={styles.card}>
-          <SectionLabel style={styles.kind}>{t(`quiz.kinds.${item.kind}`)}</SectionLabel>
+          <SectionLabel style={styles.kind}>
+            {
+              // The question under the sentence already asks what the word refers to.
+              item.sentence ? t('quiz.question', { n: at + 1 }) : t(`quiz.kinds.${item.kind}`)
+            }
+          </SectionLabel>
           {item.sentence ? (
             <>
               <Text style={styles.sentence}>
@@ -241,8 +252,8 @@ const makeStyles = (colors: Palette) =>
     choices: { marginTop: spacing.lg, gap: spacing.sm },
     result: { paddingTop: spacing.lg },
     title: { fontFamily: readingFont, fontSize: 20, color: colors.text },
-    score: { fontSize: 17, color: colors.text, marginTop: spacing.md },
-    percent: { fontFamily: readingFont, fontSize: 34, color: colors.text },
+    percent: { fontFamily: readingFont, fontSize: 34, color: colors.text, marginTop: spacing.md },
+    score: { fontSize: 15, color: colors.muted },
     note: { fontSize: 15, color: colors.muted, marginTop: spacing.sm },
     earlier: { fontSize: 15, color: colors.muted, marginTop: spacing.sm },
     missed: {
@@ -252,6 +263,7 @@ const makeStyles = (colors: Palette) =>
       gap: 4,
     },
     missedPrompt: { fontFamily: readingFont, fontSize: 16, lineHeight: 23, color: colors.text },
+    missedYours: { fontSize: 14, color: colors.muted },
     missedAnswer: { fontSize: 14, color: colors.success },
     row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xl },
     flex: { flex: 1 },

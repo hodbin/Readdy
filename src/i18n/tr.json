@@ -296,7 +296,7 @@
   },
   "capture": {
     "title": "Kamerayla ekle",
-    "intro": "Kitabındaki sayfanın fotoğrafını çek ve ilgili paragrafı kırp. Metin telefonda okunur; fotoğraf hiçbir yere gönderilmez ve hemen silinir. Okunan metin yalnızca bu telefonda, Metinler sekmesindeki \"Sayfalarım\" bölümünde saklanır.",
+    "intro": "Sayfanın fotoğrafını çek ve paragrafı kırp. Metin telefonda okunur; fotoğraf hiçbir yere gönderilmez ve hemen silinir.",
     "takePhoto": "Fotoğraf çek",
     "choosePhoto": "Galeriden seç",
     "another": "Başka fotoğraf",
@@ -421,7 +421,7 @@
   },
   "import": {
     "title": "Metin ekle",
-    "intro": "Kendi metnini ekle: aşağıya yapıştır ya da bir dosya seç (.txt, .epub, .docx, .pdf). Metin yalnızca bu telefonda saklanır.",
+    "intro": "Bir dosya seç (.txt, .epub, .docx, .pdf) ya da metni yapıştır. Yalnızca bu telefonda saklanır.",
     "pickFile": "Dosya seç",
     "paste": "Metin",
     "pastePlaceholder": "İngilizce metni buraya yapıştır",
@@ -470,6 +470,10 @@
     "percent": "%{{percent}}",
     "missed": "Yanlış cevapladıkların",
     "rightAnswer": "Doğrusu: {{answer}}",
+    "yourAnswer": "Senin cevabın: {{answer}}",
+    "score": "{{right}} / {{of}}",
+    "rightShare": "%{{percent}} doğru",
+    "question": "Soru {{n}}",
     "allRight": "Hepsi doğru.",
     "again": "Baştan çöz",
     "back": "Metne dön",

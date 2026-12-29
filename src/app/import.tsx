@@ -188,6 +188,9 @@ export default function ImportScreen() {
     }
   };
 
+  // What could not be saved is said at the button; anything else is about the file or the text.
+  const atSave = error === t('import.errorSave');
+
   return (
     <KeyboardAvoidingView style={styles.screen} behavior="padding" keyboardVerticalOffset={80}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -264,6 +267,8 @@ export default function ImportScreen() {
           </>
         )}
 
+        {error && !atSave && <Text style={styles.error}>{error}</Text>}
+
         <SectionLabel>{t('import.name')}</SectionLabel>
         {annotated ? (
           <Text style={styles.fixedTitle}>{annotated.text.title}</Text>
@@ -302,7 +307,7 @@ export default function ImportScreen() {
           </>
         )}
 
-        {error && <Text style={styles.error}>{error}</Text>}
+        {error && atSave && <Text style={styles.error}>{error}</Text>}
 
         <Button
           label={t('import.save')}

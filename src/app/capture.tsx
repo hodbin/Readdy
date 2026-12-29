@@ -63,7 +63,13 @@ export default function CaptureScreen() {
   const [source, setSource] = useState('');
   const [sourceFocused, setSourceFocused] = useState(false);
   const [usedLabels, setUsedLabels] = useState<string[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setErrorText] = useState<string | null>(null);
+  /** The field a complaint is about: it is shown right under that field. */
+  const [errorAt, setErrorAt] = useState<'sentence' | 'form'>('form');
+  const setError = (text: string | null, at: 'sentence' | 'form' = 'form') => {
+    setErrorText(text);
+    setErrorAt(at);
+  };
   const [saving, setSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [savedCount, setSavedCount] = useState(0);
@@ -179,7 +185,7 @@ export default function CaptureScreen() {
     // Untouched, the sentence keeps the exact places tapped; corrected, the
     // word is looked for again in what the user wrote.
     const found = clean === original ? selection : findPhrase(clean, selection.surface);
-    if (!found) return setError(t('capture.notInSentence'));
+    if (!found) return setError(t('capture.notInSentence'), 'sentence');
     setSaving(true);
     try {
       const result = await saveWord(db, {
@@ -240,34 +246,6 @@ export default function CaptureScreen() {
         ]}
         keyboardShouldPersistTaps="handled"
       >
-        <SectionLabel style={styles.label}>{t('capture.source')}</SectionLabel>
-        <Field
-          value={source}
-          onChangeText={setSource}
-          onFocus={() => setSourceFocused(true)}
-          // Hide a moment later, so a tap on a suggestion still lands on it.
-          onBlur={() => {
-            setTimeout(() => setSourceFocused(false), 150);
-            renamePage(source);
-          }}
-        />
-        {suggestions.length > 0 && (
-          <View style={styles.suggestions}>
-            {suggestions.map((name) => (
-              <Pressable
-                key={name}
-                style={styles.suggestion}
-                onPress={() => {
-                  setSource(name);
-                  setSourceFocused(false);
-                  renamePage(name);
-                }}
-              >
-                <Text style={styles.suggestionText}>{name}</Text>
-              </Pressable>
-            ))}
-          </View>
-        )}
         <Text style={styles.help}>
           {t('capture.tapHint')}
           {pageId !== null && ` ${t('capture.kept')}`}
@@ -305,6 +283,34 @@ export default function CaptureScreen() {
         {savedCount > 0 && (
           <Text style={styles.help}>{t('capture.savedCount', { n: savedCount })}</Text>
         )}
+        <SectionLabel style={styles.label}>{t('capture.source')}</SectionLabel>
+        <Field
+          value={source}
+          onChangeText={setSource}
+          onFocus={() => setSourceFocused(true)}
+          // Hide a moment later, so a tap on a suggestion still lands on it.
+          onBlur={() => {
+            setTimeout(() => setSourceFocused(false), 150);
+            renamePage(source);
+          }}
+        />
+        {suggestions.length > 0 && (
+          <View style={styles.suggestions}>
+            {suggestions.map((name) => (
+              <Pressable
+                key={name}
+                style={styles.suggestion}
+                onPress={() => {
+                  setSource(name);
+                  setSourceFocused(false);
+                  renamePage(name);
+                }}
+              >
+                <Text style={styles.suggestionText}>{name}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
         <Button
           kind="secondary"
           label={t('capture.another')}
@@ -331,6 +337,7 @@ export default function CaptureScreen() {
             }}
             multiline
           />
+          {error && errorAt === 'sentence' && <Text style={styles.fieldError}>{error}</Text>}
           <SectionLabel style={styles.label}>{t('capture.note')}</SectionLabel>
           <Field value={note} onChangeText={setNote} />
           {(auto === null || auto === 'failed') && (
@@ -356,7 +363,7 @@ export default function CaptureScreen() {
               )}
             </View>
           )}
-          {error && <Text style={styles.error}>{error}</Text>}
+          {error && errorAt === 'form' && <Text style={styles.error}>{error}</Text>}
           <View style={styles.row}>
             <Button
               kind="secondary"
@@ -394,7 +401,8 @@ const makeStyles = (colors: Palette) =>
       lineHeight: 32,
       color: colors.text,
     },
-    picked: { backgroundColor: colors.saved, fontWeight: '600' },
+    // A pick, not a saved word: the same tint as a picked word in the reader.
+    picked: { backgroundColor: colors.selected, fontWeight: '600' },
     help: { marginTop: spacing.md, fontSize: 14, lineHeight: 20, color: colors.muted },
     suggestions: {
       marginTop: spacing.xs,
@@ -405,6 +413,7 @@ const makeStyles = (colors: Palette) =>
     },
     suggestion: { paddingHorizontal: 12, paddingVertical: 10 },
     suggestionText: { fontSize: 15, color: colors.text },
+    fieldError: { marginTop: spacing.xs, color: colors.danger, fontSize: 14, lineHeight: 20 },
     error: { marginTop: spacing.md, color: colors.danger, fontSize: 14, lineHeight: 20 },
     bar: {
       paddingHorizontal: spacing.lg,
