@@ -1,3 +1,4 @@
+import { pinchStep } from '../fontSize';
 import { edgeFor, settleMs, tiltFor, turnsOver } from '../curl';
 
 describe('page curl arithmetic', () => {
@@ -32,7 +33,15 @@ describe('page curl arithmetic', () => {
   });
 
   it('settles faster from nearby', () => {
-    expect(settleMs(400, 400, 400)).toBe(160);
-    expect(settleMs(400, 400, -400)).toBe(520);
+    expect(settleMs(400, 400, 400)).toBe(140);
+    expect(settleMs(400, 400, -400)).toBe(440);
+  });
+
+  it('steps the type size with two fingers', () => {
+    expect(pinchStep(1)).toBe(0);
+    expect(pinchStep(1.1)).toBe(0);
+    expect(pinchStep(1.2)).toBe(1);
+    expect(pinchStep(0.8)).toBe(-1);
+    expect(pinchStep(0)).toBe(0);
   });
 });

@@ -16,6 +16,19 @@ export function stepFontSize(current: number, direction: 1 | -1): number {
   return FONT_SIZES[Math.min(Math.max(index + direction, 0), FONT_SIZES.length - 1)];
 }
 
+/**
+ * What two fingers that came apart or together ask for: `ratio` is their
+ * distance now over their distance when the last step was taken. A step
+ * larger (+1) once they are a sixth further apart, a step smaller (-1)
+ * once they are a seventh closer, otherwise nothing yet (0).
+ */
+export function pinchStep(ratio: number): 1 | -1 | 0 {
+  if (!Number.isFinite(ratio) || ratio <= 0) return 0;
+  if (ratio >= 1.17) return 1;
+  if (ratio <= 0.86) return -1;
+  return 0;
+}
+
 export function lineHeightFor(fontSize: number): number {
   return Math.round(fontSize * 1.7);
 }

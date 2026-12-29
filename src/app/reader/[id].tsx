@@ -98,6 +98,7 @@ import {
   FONT_SIZE_SETTING,
   lineHeightFor,
   parseFontSize,
+  pinchStep,
   stepFontSize,
 } from '@/reader/fontSize';
 import {
@@ -782,6 +783,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const pagerRef = useRef<ComponentRef<typeof View>>(null);
   /** When the page was last pulled: a link or a button under the finger is not meant then. */
   const pulledAt = useRef(0);
+  /** While two fingers are on the page: their distance at the last step of the type size. */
+  const pinch = useRef<number | null>(null);
   /** When a figure was last touched. */
   const figureTouchedAt = useRef(0);
   const notPulled = () => timeNow() - pulledAt.current > PULL_PRESS_MS;
@@ -2059,8 +2062,24 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   // All touches on the page are handled here rather than with Text.onPress, so
   // that one finger can tap, hold, and then slide. Holding a word selects it;
   // sliding on from there extends the selection within the sentence.
+  /** The distance between two fingers on the page, or null with fewer. */
+  const fingerGap = (event: GestureResponderEvent) => {
+    const [a, b] = event.nativeEvent.touches ?? [];
+    return a && b ? Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY) : null;
+  };
   const onTouchStart = (event: GestureResponderEvent) => {
     clearHold();
+    const gap = fingerGap(event);
+    if (gap !== null) {
+      // Two fingers set the size of the type: no tap, no hold, and the page
+      // does not scroll or turn under them.
+      touchIsTap.current = false;
+      drag.current = null;
+      pulledAt.current = timeNow();
+      pinch.current = Math.max(gap, 1);
+      setDragging(true);
+      return;
+    }
     const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
     const start = { x: touch.pageX, y: touch.pageY };
     holdStart.current = start;
@@ -2083,6 +2102,16 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   };
 
   const onTouchMove = (event: GestureResponderEvent) => {
+    if (pinch.current !== null) {
+      const gap = fingerGap(event);
+      const step = gap === null ? 0 : pinchStep(gap / pinch.current);
+      if (gap !== null && step !== 0) {
+        // The next step is counted from here.
+        pinch.current = Math.max(gap, 1);
+        changeFontSize(step);
+      }
+      return;
+    }
     const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
     const current = drag.current;
     if (!current) {
@@ -2123,6 +2152,12 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
 
   const onTouchEnd = () => {
     clearHold();
+    if (pinch.current !== null) {
+      pinch.current = null;
+      touchIsTap.current = false;
+      setDragging(false);
+      return;
+    }
     if (drag.current) {
       // The selection stays; lifting the finger only ends the slide.
       drag.current = null;
@@ -2138,6 +2173,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const onTouchCancel = () => {
     clearHold();
     touchIsTap.current = false;
+    if (pinch.current !== null) {
+      pinch.current = null;
+      setDragging(false);
+      return;
+    }
     if (!drag.current) return;
     drag.current = null;
     setDragging(false);

@@ -192,12 +192,12 @@ export function PageCurl(props: {
         setSheet({ top: first, under: null });
         await frames(2);
         host.step(1);
-        await frames(2);
+        await frames(1);
       } else {
         setSheet({ top: null, under: first });
         await frames(2);
         host.step(-1);
-        await frames(2);
+        await frames(1);
         const second = await shoot(host.view());
         if (run.current !== mine) return;
         if (!second) {
@@ -206,7 +206,7 @@ export function PageCurl(props: {
         }
         shots.current.push(second);
         setSheet({ top: second, under: first });
-        await frames(2);
+        await frames(1);
       }
       if (run.current !== mine) return;
       scheduleOnUI(() => {
@@ -228,7 +228,7 @@ export function PageCurl(props: {
       if (!turned && ended.current !== id) host.step(before > 0 ? -1 : 1);
       ended.current = id;
       setSheet(null);
-      await frames(2);
+      await frames(1);
       await begin(direction);
     },
     [host, begin],
@@ -237,7 +237,7 @@ export function PageCurl(props: {
   const pan = usePanGesture({
     enabled: enabled && effect !== null && box.width > 0,
     maxPointers: 1,
-    activeOffsetX: [-12, 12],
+    activeOffsetX: [-8, 8],
     failOffsetY: [-22, 22],
     onBegin: (event) => {
       'worklet';

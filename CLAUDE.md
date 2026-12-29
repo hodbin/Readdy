@@ -748,6 +748,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`downX`); and a second pull while the page before was still coming to
   rest was lost, so such a pull now ends that turn at once and begins
   the next (`restart`, `turnId`, `goal`; not yet confirmed on the phone).
+  The waits at the start of a pull were cut to one or two frames and a
+  pull is recognised after 8 px (the owner asked for less delay).
+- Two fingers on the page set the type size (asked by the owner
+  2026-12-29): the reader's own touch handlers see the second finger,
+  stop the page from scrolling or turning (`dragging`) and step the size
+  each time the fingers are a sixth further apart or a seventh closer
+  (`pinchStep` in `src/reader/fontSize.ts`, through `changeFontSize`, so
+  the page fades as for the buttons). Not seen in the browser or on the
+  phone.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

@@ -48,5 +48,5 @@ export function turnsOver(by: number, width: number, movedX: number, speedX: num
 /** How long the page takes from where it was let go to its rest. */
 export function settleMs(width: number, from: number, to: number): number {
   'worklet';
-  return Math.round(160 + 360 * Math.min(1, Math.abs(to - from) / (2 * width)));
+  return Math.round(140 + 300 * Math.min(1, Math.abs(to - from) / (2 * width)));
 }
