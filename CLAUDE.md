@@ -742,6 +742,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   exported; **the curl itself was never run**: the first try is the
   owner's phone. If it misbehaves, the other two turns do not touch it.
   The arrows of the page bar still slide the pager.
+  On the phone (the owner, 2026-12-29) the curl works and is smooth.
+  Two things found there: the distance gone is zero when gesture-handler
+  recognises a pull, so the way is read from where the finger came down
+  (`downX`); and a second pull while the page before was still coming to
+  rest was lost, so such a pull now ends that turn at once and begins
+  the next (`restart`, `turnId`, `goal`; not yet confirmed on the phone).
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

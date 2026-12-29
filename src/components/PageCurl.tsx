@@ -107,16 +107,23 @@ export function PageCurl(props: {
   const armed = useSharedValue(false);
   /** Where the finger was when the pictures came up. */
   const from = useSharedValue<{ x: number; y: number } | null>(null);
+  /** Counts the turns: what a turn left behind is not done once the next has begun. */
+  const turnId = useSharedValue(0);
+  /** Where a page that was let go is on its way to: 1 turned, -1 back; 0 while held. */
+  const goal = useSharedValue(0);
+  /** The last turn whose end was seen to here. */
+  const ended = useRef(-1);
   /** Where the finger came down: which way it went is told from there. */
   const downX = useSharedValue(0);
   /** The finger left before the pictures came up: 1 to turn, -1 to stay. */
   const letGo = useSharedValue(0);
 
   const finish = useCallback(
-    (turned: boolean, direction: number) => {
-      const mine = run.current;
+    (turned: boolean, direction: number, id: number) => {
+      if (turnId.get() !== id) return;
+      ended.current = id;
       const close = () => {
-        if (run.current !== mine) return;
+        if (turnId.get() !== id) return;
         setSheet(null);
         by.set(0);
         armed.set(false);
@@ -133,29 +140,36 @@ export function PageCurl(props: {
       host.step(direction > 0 ? -1 : 1);
       frames(3).then(close, close);
     },
-    [host, by, armed],
+    [host, by, armed, turnId],
   );
 
   const settle = useCallback(
     (turned: boolean) => {
       'worklet';
       const direction = by.get();
+      const id = turnId.get();
       const target = direction > 0 === turned ? -width.get() : width.get();
       const duration = settleMs(width.get(), edge.get(), target);
+      goal.set(turned ? 1 : -1);
       tilt.set(withTiming(0, { duration }));
       edge.set(
-        withTiming(target, { duration, easing: Easing.out(Easing.cubic) }, () => {
+        withTiming(target, { duration, easing: Easing.out(Easing.cubic) }, (finished) => {
           'worklet';
-          scheduleOnRN(finish, turned, direction);
+          // A new pull may have taken over: it sees to this turn's end itself.
+          if (finished && turnId.get() === id) scheduleOnRN(finish, turned, direction, id);
         }),
       );
     },
-    [by, width, edge, tilt, finish],
+    [by, width, edge, tilt, goal, turnId, finish],
   );
 
   const begin = useCallback(
     async (direction: 1 | -1) => {
       const mine = ++run.current;
+      const old = shots.current;
+      shots.current = [];
+      if (old.length > 0) setTimeout(() => old.forEach((image) => image.dispose()), 500);
+      edge.set(direction > 0 ? width.get() : -width.get());
       const drop = () => {
         setSheet(null);
         by.set(0);
@@ -176,14 +190,14 @@ export function PageCurl(props: {
       shots.current.push(first);
       if (direction > 0) {
         setSheet({ top: first, under: null });
-        await frames(3);
+        await frames(2);
         host.step(1);
-        await frames(3);
+        await frames(2);
       } else {
         setSheet({ top: null, under: first });
-        await frames(3);
+        await frames(2);
         host.step(-1);
-        await frames(3);
+        await frames(2);
         const second = await shoot(host.view());
         if (run.current !== mine) return;
         if (!second) {
@@ -201,7 +215,23 @@ export function PageCurl(props: {
         if (letGo.get() !== 0) settle(letGo.get() > 0);
       });
     },
-    [host, by, armed, letGo, settle],
+    [host, by, armed, letGo, settle, edge, width],
+  );
+
+  /**
+   * A new pull while the page before was still coming to rest: that turn is
+   * ended at once (its picture goes, the pager is put right) and the next
+   * begins.
+   */
+  const restart = useCallback(
+    async (turned: boolean, before: number, id: number, direction: 1 | -1) => {
+      if (!turned && ended.current !== id) host.step(before > 0 ? -1 : 1);
+      ended.current = id;
+      setSheet(null);
+      await frames(2);
+      await begin(direction);
+    },
+    [host, begin],
   );
 
   const pan = usePanGesture({
@@ -215,18 +245,31 @@ export function PageCurl(props: {
     },
     onActivate: (event) => {
       'worklet';
-      if (by.get() !== 0) return;
+      // A page still held, or still waiting for its picture, is not interrupted;
+      // one that was let go and is coming to rest is.
+      const before = by.get();
+      if (before !== 0 && (held.get() || !armed.get() || goal.get() === 0)) return;
       // The distance gone starts at nothing when the pull is recognised, so
       // the way is read from where the finger came down, or from its speed.
       const gone = event.x - downX.get() || event.velocityX || event.translationX;
       const direction = gone < 0 ? 1 : -1;
+      const id = turnId.get();
+      const turned = goal.get() > 0;
+      turnId.set(id + 1);
       by.set(direction);
       held.set(true);
       armed.set(false);
       from.set(null);
       letGo.set(0);
+      goal.set(0);
       tilt.set(0);
       fingerY.set(event.y);
+      if (before !== 0) {
+        // The page that was on its way is put where it was going.
+        edge.set(before > 0 === turned ? -width.get() : width.get());
+        scheduleOnRN(restart, turned, before, id, direction);
+        return;
+      }
       edge.set(direction > 0 ? width.get() : -width.get());
       scheduleOnRN(begin, direction);
     },
