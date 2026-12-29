@@ -757,6 +757,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`pinchStep` in `src/reader/fontSize.ts`, through `changeFontSize`, so
   the page fades as for the buttons). Not seen in the browser or on the
   phone.
+- A second review of the whole interface by an agent (2026-12-29, asked
+  by the owner; 337 screenshots of the browser preview in three themes
+  and landscape, 62 findings, the report stayed in the scratchpad). The
+  owner has the five gravest put right first and goes through the others
+  group by group: do none of them unasked. Done: the sheet of a word
+  picked low on a page stands under the header, not behind it; a touch
+  beside the open options panel closes it and does nothing else, and so
+  do a change of mode and a turn of the phone; `show` of `useHidingBar`
+  takes no place and only ever raises its base (setting it back counted
+  as a way down, so after pages, then scrolling, then a tap on the title
+  the header stayed away); the read button says "Okundu · geri al" with
+  one check mark; a `Chip` is one line cut with an ellipsis and never
+  wider than its row (the chips after a review). The owner's word the
+  same day: a saved word is marked wherever it occurs in a text, as it
+  is now. Seen in the browser, not on the phone.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

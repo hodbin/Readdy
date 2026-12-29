@@ -966,7 +966,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   /** True while the row of jump buttons is shown above the page bar. */
   const [jumpOpen, setJumpOpen] = useState(false);
   /** True while the panel under the header is open: the look and the bookmark. */
-  const [optionsOpen, setOptionsOpen] = useState(false);
+  // The panel belongs to the screen as it was when opened: a turn of the
+  // phone closes it.
+  const [optionsFor, setOptionsFor] = useState<number | null>(null);
+  const optionsOpen = optionsFor === windowWidth;
+  const setOptionsOpen = (open: boolean) => setOptionsFor(open ? windowWidth : null);
   /** The place the user marked by hand in this text, if any. */
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   /** The bookmark being named, with what has been typed. */
@@ -1795,8 +1799,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       setPageAnchor(anchor);
     } else {
       anchorRef.current = { ...anchor, dy: 0 };
-      jumped.current = true;
-      scrollRef.current?.scrollTo({ y: Math.max(0, anchorTop(anchor)), animated: false });
+      const y = Math.max(0, anchorTop(anchor));
+      // Already there: no report follows that would bring the header back.
+      if (Math.abs(y - scrollY.current) < 1) bar.show();
+      else jumped.current = true;
+      scrollRef.current?.scrollTo({ y, animated: false });
     }
     notePosition(anchor);
   };
@@ -1997,6 +2004,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       anchorRef.current = { ...pageAnchor, dy: pageAnchor.paragraph === 0 ? 0 : -PAGE_TOP_PAD };
     }
     setPicked(null);
+    setOptionsOpen(false);
     modeRef.current = next;
     setMode(next);
     setSetting(db, READER_MODE_SETTING, next).catch(() => {});
@@ -2462,7 +2470,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const y = event.nativeEvent.contentOffset.y;
     if (jumped.current) {
       jumped.current = false;
-      bar.show(y);
+      bar.show();
     }
     const band = Math.floor(y / SCROLL_BAND_PX);
     if (band !== latestBand.current) {
@@ -2513,6 +2521,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       {overHeader && !zoomed && (
         // The room of the status bar stays covered when the header has gone.
         <View style={[styles.statusCover, { height: insets.top }]} />
+      )}
+      {optionsOpen && !fullScreen && !zoomed && (
+        // A touch beside the open panel closes it and does nothing else.
+        <Pressable
+          style={styles.optionsShield}
+          onPress={() => setOptionsOpen(false)}
+          accessibilityRole="button"
+          accessibilityLabel={t('reader.closeOptions')}
+        />
       )}
       <Animated.View
         style={[
@@ -2579,7 +2596,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               </Pressable>
               <Pressable
                 style={styles.headerButton}
-                onPress={() => setOptionsOpen((open) => !open)}
+                onPress={() => {
+                  setPicked(null);
+                  setOptionsOpen(!optionsOpen);
+                }}
                 accessibilityRole="button"
                 accessibilityLabel={t('reader.options')}
                 accessibilityState={{ expanded: optionsOpen }}
@@ -3129,7 +3149,11 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
             styles.bar,
             // Over the page of a book, so that the page keeps its size: at
             // the top when the picked words are in the lower half.
-            mode === 'page' && (pickedLow ? styles.barOverTop : styles.barOver),
+            // Under the header, never behind it.
+            mode === 'page' &&
+              (pickedLow
+                ? [styles.barOverTop, { top: fullScreen ? insets.top : bar.height }]
+                : styles.barOver),
             {
               paddingBottom: Math.max(insets.bottom, spacing.md),
               paddingLeft: spacing.md + insets.left,
@@ -3390,6 +3414,7 @@ const makeStyles = (colors: Palette) =>
     bookmarkIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     bookmarkField: { flex: 1 },
     headerLayer: { zIndex: 2 },
+    optionsShield: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 },
     overHeader: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2 },
     statusCover: {
       position: 'absolute',

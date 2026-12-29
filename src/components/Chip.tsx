@@ -37,7 +37,11 @@ export function Chip({
       accessibilityState={{ selected, disabled: !!disabled }}
     >
       <View style={[styles.pill, plain && styles.plain, selected && styles.on]}>
-        <Text style={[styles.label, disabled && styles.off, selected && styles.labelOn]}>
+        <Text
+          style={[styles.label, disabled && styles.off, selected && styles.labelOn]}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+        >
           {label}
         </Text>
       </View>
@@ -48,7 +52,8 @@ export function Chip({
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     // The finger gets 44; the pill inside stays small.
-    touch: { minHeight: 44, justifyContent: 'center' },
+    // A long label (a text's title) is cut, never wider than its row.
+    touch: { minHeight: 44, justifyContent: 'center', maxWidth: '100%', flexShrink: 1 },
     pill: {
       paddingVertical: 6,
       paddingHorizontal: 13,

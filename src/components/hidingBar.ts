@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   type LayoutChangeEvent,
@@ -59,7 +59,17 @@ export function useHidingBar(
   /** For a list that starts again at its top (another list took its place). */
   const reset = useCallback(() => scrollY.setValue(0), [scrollY]);
 
-  /** Brings the bar back with the list at `y` (after a jump the user did not scroll). */
-  const show = useCallback((y: number) => base.setValue(Math.max(0, y)), [base]);
+  /**
+   * Brings the bar back after a move the user did not make. The bar only
+   * knows by how much the list moved since the last report, so it is told of
+   * a way up as long as the bar is high; `base` therefore only ever grows
+   * (setting it back to a smaller value would count as a way down and hide
+   * the bar again).
+   */
+  const shift = useRef(0);
+  const show = useCallback(() => {
+    shift.current += Math.max(1, height) + 1;
+    base.setValue(shift.current);
+  }, [base, height]);
   return { height, onLayout, onScroll, translateY, reset, show };
 }

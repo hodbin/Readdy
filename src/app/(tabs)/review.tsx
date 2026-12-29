@@ -1158,6 +1158,8 @@ const makeStyles = (colors: Palette) =>
     done: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
     stats: { marginTop: spacing.md, fontSize: 14, color: colors.text },
     scopes: {
+      // As wide as the screen allows and no wider: a long title is cut in its chip.
+      alignSelf: 'stretch',
       flexDirection: 'row',
       flexWrap: 'wrap',
       justifyContent: 'center',
