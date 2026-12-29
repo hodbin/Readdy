@@ -7,6 +7,7 @@ import { Animated, BackHandler, Pressable, ScrollView, StyleSheet, Text, View } 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { HighlightedSentence } from '@/components/HighlightedSentence';
 import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
 import { Chip } from '@/components/Chip';
 import { Field } from '@/components/Field';
 import { useHidingBar } from '@/components/hidingBar';
@@ -131,12 +132,12 @@ export default function WordsScreen() {
     const state = progress.get(word.id);
     if (!state) return '';
     const label = t(`words.status.${state.status}`);
-    if (state.nextDue === null) return ` · ${label}`;
+    if (state.nextDue === null || state.status === 'suspended') return ` · ${label}`;
     const date = new Date(state.nextDue).toLocaleDateString(i18n.language, {
       day: 'numeric',
       month: 'short',
     });
-    return ` · ${label}, ${t('words.nextDue', { date })}`;
+    return ` · ${t('words.nextDue', { date })}`;
   };
 
   const onSaveNote = async (note: string) => {
@@ -222,7 +223,7 @@ export default function WordsScreen() {
             clearButtonMode="while-editing"
           />
         )}
-        {!selecting && (
+        {
           <View style={styles.addRow}>
             <Link href="/capture" asChild>
               <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
@@ -237,7 +238,7 @@ export default function WordsScreen() {
               </Pressable>
             </Link>
           </View>
-        )}
+        }
         {(filters.length > 1 || difficult.length > 0) && (
           <ScrollView
             horizontal
@@ -259,20 +260,6 @@ export default function WordsScreen() {
             )}
           </ScrollView>
         )}
-        {selecting && (
-          <View style={styles.selectionBar}>
-            <Text style={styles.selectionCount}>
-              {t('words.selected', { n: selectedShown.length })}
-            </Text>
-            <TextLink
-              label={t(allSelected ? 'words.selectNone' : 'words.selectAll')}
-              onPress={() =>
-                setSelectedIds(allSelected ? new Set() : new Set(shown.map((word) => word.id)))
-              }
-            />
-            <TextLink label={t('words.cancel')} onPress={() => setSelectedIds(null)} />
-          </View>
-        )}
       </Animated.View>
       <Animated.FlatList
         data={shown}
@@ -288,13 +275,17 @@ export default function WordsScreen() {
           ) : undefined
         }
         ListEmptyComponent={
-          <Text style={styles.empty}>
-            {failed
-              ? t('words.loadFailed')
-              : words.length > 0
-                ? t('words.noMatch')
-                : t('words.empty')}
-          </Text>
+          failed ? (
+            <EmptyState title={t('words.loadFailed')} />
+          ) : words.length > 0 ? (
+            <EmptyState title={t('words.noMatch')}>
+              {query !== '' && (
+                <TextLink label={t('words.clearSearch')} onPress={() => setQuery('')} />
+              )}
+            </EmptyState>
+          ) : (
+            <EmptyState title={t('words.emptyTitle')} text={t('words.empty')} />
+          )
         }
         renderItem={({ item }) => {
           const isSelected = selectedIds?.has(item.id) ?? false;
@@ -311,14 +302,20 @@ export default function WordsScreen() {
                 sentence={item.sentence}
                 spans={item.spans}
                 style={styles.sentence}
+                numberOfLines={2}
               />
-              {meaningOf(item) && <Text style={styles.note}>{meaningOf(item)}</Text>}
-              <Text style={styles.meta}>
-                {sourceName(
-                  item,
-                  t(item.sourceType === 'camera' ? 'words.sourceCamera' : 'words.sourceManual'),
-                )}{' '}
-                · {new Date(item.createdAt).toLocaleDateString(i18n.language)}
+              {meaningOf(item) && (
+                <Text style={styles.note} numberOfLines={2}>
+                  {meaningOf(item)}
+                </Text>
+              )}
+              <Text style={styles.meta} numberOfLines={1}>
+                {shortTitle(
+                  sourceName(
+                    item,
+                    t(item.sourceType === 'camera' ? 'words.sourceCamera' : 'words.sourceManual'),
+                  ),
+                )}
                 {statusLine(item)}
               </Text>
             </Pressable>
@@ -390,7 +387,18 @@ export default function WordsScreen() {
       />
       {selecting && (
         <View style={styles.bottomBar}>
+          <Text style={styles.selectionCount}>
+            {t('words.selected', { n: selectedShown.length })}
+          </Text>
+          <TextLink
+            label={t(allSelected ? 'words.selectNone' : 'words.selectAll')}
+            onPress={() =>
+              setSelectedIds(allSelected ? new Set() : new Set(shown.map((word) => word.id)))
+            }
+          />
+          <TextLink label={t('words.cancel')} onPress={() => setSelectedIds(null)} />
           <Button
+            compact
             kind="dangerQuiet"
             label={t('words.deleteSelected', { n: selectedShown.length })}
             disabled={selectedShown.length === 0}
@@ -401,6 +409,10 @@ export default function WordsScreen() {
     </View>
   );
 }
+
+/** A long title of the user's own text, cut so that the row's status still fits. */
+const shortTitle = (title: string) =>
+  title.length > 30 ? `${title.slice(0, 28).trimEnd()}…` : title;
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
@@ -427,7 +439,7 @@ const makeStyles = (colors: Palette) =>
     list: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
     total: { fontSize: 12, color: colors.muted, marginTop: spacing.xs },
     card: {
-      paddingVertical: spacing.md,
+      paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
@@ -436,21 +448,10 @@ const makeStyles = (colors: Palette) =>
       marginHorizontal: -spacing.lg,
       paddingHorizontal: spacing.lg,
     },
-    selectionBar: {
-      flexShrink: 0,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.md,
-      paddingHorizontal: spacing.lg,
-      paddingVertical: 10,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
-      backgroundColor: colors.selectedCard,
-    },
     selectionCount: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
     off: { opacity: 0.5 },
     cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-    word: { flex: 1, fontFamily: readingFont, fontSize: 19, fontWeight: '700', color: colors.text },
+    word: { flex: 1, fontFamily: readingFont, fontSize: 18, fontWeight: '700', color: colors.text },
     sentence: {
       marginTop: spacing.xs,
       fontFamily: readingFont,
@@ -458,15 +459,8 @@ const makeStyles = (colors: Palette) =>
       lineHeight: 24,
       color: colors.text,
     },
-    note: { marginTop: spacing.xs, fontSize: 15, fontStyle: 'italic', color: colors.text },
-    meta: { marginTop: spacing.sm, fontSize: 12, color: colors.muted },
-    empty: {
-      textAlign: 'center',
-      color: colors.muted,
-      marginTop: spacing.lg,
-      lineHeight: 22,
-      paddingHorizontal: spacing.md,
-    },
+    note: { marginTop: 2, fontSize: 15, lineHeight: 21, color: colors.muted },
+    meta: { marginTop: spacing.xs, fontSize: 12, color: colors.muted },
     addRow: {
       flexShrink: 0,
       flexDirection: 'row',
@@ -484,7 +478,8 @@ const makeStyles = (colors: Palette) =>
       flexShrink: 0,
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'flex-end',
+      gap: spacing.md,
+      minHeight: 56,
       paddingHorizontal: spacing.lg,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,

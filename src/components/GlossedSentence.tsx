@@ -23,6 +23,8 @@ interface Props {
   /** The meanings come from other sentences; say so under them. */
   elsewhere?: boolean;
   style?: StyleProp<TextStyle>;
+  /** Changes when the user touches beside the sentence: the looked-up word is shut. */
+  closeSignal?: number;
 }
 
 const within = (start: number, end: number, spans: Span[]) =>
@@ -32,10 +34,23 @@ const within = (start: number, end: number, spans: Span[]) =>
  * A sentence with the saved word marked, in which the other words can be
  * tapped for their meaning: one of them may be the word in the way.
  */
-export function GlossedSentence({ sentence, spans, blanks = [], lookup, elsewhere, style }: Props) {
+export function GlossedSentence({
+  sentence,
+  spans,
+  blanks = [],
+  lookup,
+  elsewhere,
+  style,
+  closeSignal,
+}: Props) {
   const { styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const [peek, setPeek] = useState<{ at: number; lines: Peek[] } | null>(null);
+  const [seenSignal, setSeenSignal] = useState(closeSignal);
+  if (seenSignal !== closeSignal) {
+    setSeenSignal(closeSignal);
+    setPeek(null);
+  }
   const drawn = new Set<Span>();
   return (
     <>

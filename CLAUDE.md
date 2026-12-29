@@ -807,6 +807,20 @@ docs/checklists/ step-by-step lists for first-time tasks
   on the bar of the page mode (`scrubTo` jumps as the page under the
   finger changes; the place before is kept once for "back to where I
   was"); seen in the browser, the speed on the phone is not known.
+  Fourth group, the words tab (the owner, 2026-12-29): a row shows at
+  most two lines of the sentence and two of the meaning (upright,
+  muted) and one line of source and next review ("The Piano Upstairs ·
+  tekrar 13 Oca"; the date added is no longer in the row, a long title
+  is cut at 28 characters), about five entries a screen; in selection
+  mode the top part stays as it is and the count, "Tümünü seç",
+  "Vazgeç" and a compact "Sil (n)" stand in one bar at the bottom; in
+  the word's sheet "Sil" stands at the right end of its row and the
+  button says "Tamam"; an empty list is an `EmptyState`
+  (`src/components/EmptyState.tsx`: title, one sentence, one action),
+  used in the words tab only so far. On a review card a touch beside
+  the sentence shuts the looked-up word (`closeSignal` of
+  `GlossedSentence`, counted by a `Pressable` around the card area).
+  Seen in the browser, not on the phone.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

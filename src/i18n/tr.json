@@ -165,7 +165,7 @@
   "words": {
     "title": "Kelimeler",
     "total": "{{n}} kayıt",
-    "empty": "Henüz kelime kaydetmedin. Bir metin aç ve bilmediğin kelimeye dokun, ya da kendi kitabından elle ekle.",
+    "empty": "Bir metin aç ve bilmediğin kelimeye dokun, ya da kendi kitabından ekle.",
     "add": "Elle ekle",
     "addByCamera": "Kamerayla ekle",
     "delete": "Sil",
@@ -194,7 +194,9 @@
       "known": "Biliniyor",
       "suspended": "Sorulmuyor"
     },
-    "nextDue": "sıradaki tekrar {{date}}"
+    "nextDue": "tekrar {{date}}",
+    "emptyTitle": "Henüz kelime yok",
+    "clearSearch": "Aramayı temizle"
   },
   "review": {
     "remaining": "Kalan: {{n}} kart",
@@ -266,7 +268,7 @@
     "note": "Kendi notun",
     "notePlaceholder": "Kendi notunu yaz",
     "save": "Kaydet",
-    "close": "Kapat",
+    "close": "Tamam",
     "openText": "Metinde göster",
     "suspend": "Bunu artık sorma",
     "resume": "Yeniden sor",

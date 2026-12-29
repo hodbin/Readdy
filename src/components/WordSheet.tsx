@@ -85,7 +85,12 @@ export function WordSheet({
               )}
               {onReset && <TextLink label={t('wordSheet.reset')} onPress={onReset} />}
               {onDelete && (
-                <TextLink label={t('wordSheet.delete')} tone="danger" onPress={onDelete} />
+                <TextLink
+                  label={t('wordSheet.delete')}
+                  tone="danger"
+                  style={styles.last}
+                  onPress={onDelete}
+                />
               )}
             </View>
           )}
@@ -133,6 +138,8 @@ const makeStyles = (colors: Palette) =>
     },
     wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1 },
+    // The one that deletes stands apart from the others, at the end of the row.
+    last: { marginLeft: 'auto' },
     links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg, marginTop: spacing.xs },
     input: { marginTop: spacing.sm },
     word: { fontFamily: readingFont, fontSize: 24, fontWeight: '700', color: colors.text },

@@ -236,6 +236,8 @@ export default function ReviewScreen() {
   const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<string | null>(null);
   const [nextDue, setNextDue] = useState<number | null>(null);
+  /** Counts the touches beside a sentence: a looked-up word is shut by one. */
+  const [beside, setBeside] = useState(0);
   /** When the next due time was read: "today" and "tomorrow" are counted from then. */
   const [dueSeen, setDueSeen] = useState(0);
   /** How far down the card of this question began: it stays there when answered. */
@@ -668,283 +670,297 @@ export default function ReviewScreen() {
         contentContainerStyle={styles.cardArea}
         keyboardShouldPersistTaps="handled"
       >
-        <View
-          style={result && aboveAt?.id === card.id ? { height: aboveAt.height } : styles.above}
-          onLayout={(event) => {
-            if (result) return;
-            const { height } = event.nativeEvent.layout;
-            if (aboveAt?.id !== card.id || Math.abs(aboveAt.height - height) > 0.5) {
-              setAboveAt({ id: card.id, height });
-            }
-          }}
-        />
-        <View style={styles.card}>
-          <View style={styles.promptRow}>
-            <Text style={styles.prompt}>
-              {caps(
-                t(
-                  part
-                    ? 'review.promptPart'
-                    : building
-                      ? 'review.promptBuild'
-                      : listen
-                        ? recall
-                          ? 'review.promptListenType'
-                          : 'review.promptListenChoose'
-                        : recall
-                          ? 'review.promptRecall'
-                          : choice?.kind === 'meaning'
-                            ? 'review.promptChoose'
-                            : choice
-                              ? 'review.promptChooseWord'
-                              : 'review.promptRecognize',
-                ),
-              )}
-            </Text>
-            {!(building && !result) &&
-              !(listen && !recall && !result) &&
-              (result || blanks.length === 0 || listen) && <SpeakButton text={context.sentence} />}
-          </View>
-          {building && !result ? (
-            <>
-              <Text style={styles.buildPrompt}>{translation}</Text>
-              <View style={styles.builtLine}>
-                {built.length === 0 && (
-                  <Text style={styles.buildHelp}>{t('review.buildHere')}</Text>
+        <Pressable
+          style={styles.cardTouch}
+          accessible={false}
+          onPress={() => setBeside((n) => n + 1)}
+        >
+          <View
+            style={result && aboveAt?.id === card.id ? { height: aboveAt.height } : styles.above}
+            onLayout={(event) => {
+              if (result) return;
+              const { height } = event.nativeEvent.layout;
+              if (aboveAt?.id !== card.id || Math.abs(aboveAt.height - height) > 0.5) {
+                setAboveAt({ id: card.id, height });
+              }
+            }}
+          />
+          <View style={styles.card}>
+            <View style={styles.promptRow}>
+              <Text style={styles.prompt}>
+                {caps(
+                  t(
+                    part
+                      ? 'review.promptPart'
+                      : building
+                        ? 'review.promptBuild'
+                        : listen
+                          ? recall
+                            ? 'review.promptListenType'
+                            : 'review.promptListenChoose'
+                          : recall
+                            ? 'review.promptRecall'
+                            : choice?.kind === 'meaning'
+                              ? 'review.promptChoose'
+                              : choice
+                                ? 'review.promptChooseWord'
+                                : 'review.promptRecognize',
+                  ),
                 )}
-                {built.map((at) => (
-                  <Pressable
-                    key={at}
-                    style={styles.tile}
-                    onPress={() => setBuilt(built.filter((other) => other !== at))}
-                  >
-                    <Text style={styles.tileLabel}>{building.tiles[at]}</Text>
-                  </Pressable>
-                ))}
-              </View>
-              <View style={styles.tiles}>
-                {building.tiles.map((tile, at) => (
-                  <Pressable
-                    key={at}
-                    style={[styles.tile, built.includes(at) && styles.tileUsed]}
-                    disabled={built.includes(at)}
-                    onPress={() => setBuilt([...built, at])}
-                  >
-                    <Text style={[styles.tileLabel, built.includes(at) && styles.tileGone]}>
-                      {tile}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </>
-          ) : listen && !recall && !result ? (
-            // Never read aloud unasked: the user may be among other people.
-            <Pressable style={styles.play} onPress={() => speakEnglish(spokenFor(current))}>
-              <Ionicons name="volume-high-outline" size={28} color={colors.text} />
-              <Text style={styles.playLabel}>{t('review.play')}</Text>
-            </Pressable>
-          ) : (
-            <View style={styles.sentenceRow}>
-              <View style={styles.flex}>
-                <GlossedSentence
-                  key={`${card.id}-${result ? 'answer' : 'question'}`}
-                  sentence={context.sentence}
-                  spans={context.spans}
-                  blanks={result ? [] : blanks}
-                  lookup={lookup}
-                  elsewhere={!contextGloss}
-                  style={styles.sentence}
-                />
-              </View>
+              </Text>
+              {!(building && !result) &&
+                !(listen && !recall && !result) &&
+                (result || blanks.length === 0 || listen) && (
+                  <SpeakButton text={context.sentence} />
+                )}
             </View>
-          )}
-          {recall && !building && hint && !result && <Text style={styles.hint}>{hint}</Text>}
-          {typing && !result && hinted && (
-            <Text style={styles.letters}>{letterHint(context.surface)}</Text>
-          )}
-
-          {typing && !result && (
-            <TextInput
-              style={styles.input}
-              value={typed}
-              onChangeText={setTyped}
-              placeholder={t('review.typeHere')}
-              placeholderTextColor={colors.muted}
-              autoCapitalize="none"
-              autoCorrect={false}
-              spellCheck={false}
-              returnKeyType="done"
-              onSubmitEditing={checkTyped}
-              // The field is the last thing on the card: bring it above the keyboard.
-              onFocus={() => setTimeout(() => cardScroll.current?.scrollToEnd(), KEYBOARD_MS)}
-            />
-          )}
-
-          {choices && (
-            <View style={styles.choices}>
-              {choices.map((option) => {
-                const right = result !== null && option === asking?.answer;
-                const wrong = result !== null && option === picked && !right;
-                // Once answered, only the right option and the one picked stay,
-                // to leave room for the explanation.
-                if (result && !right && !wrong) return null;
-                return (
-                  <AnswerOption
-                    key={option}
-                    label={option}
-                    state={right ? 'right' : wrong ? 'wrong' : null}
-                    disabled={result !== null}
-                    onPress={() => {
-                      setPicked(option);
-                      open(option === asking?.answer);
-                    }}
-                  />
-                );
-              })}
-            </View>
-          )}
-
-          {result && (
-            <View style={styles.answer}>
-              {result.correct !== null && (
-                <Text
-                  style={result.close ? styles.close : result.correct ? styles.right : styles.wrong}
-                >
-                  {t(
-                    result.close
-                      ? 'review.almost'
-                      : result.correct
-                        ? 'review.correct'
-                        : 'review.incorrect',
+            {building && !result ? (
+              <>
+                <Text style={styles.buildPrompt}>{translation}</Text>
+                <View style={styles.builtLine}>
+                  {built.length === 0 && (
+                    <Text style={styles.buildHelp}>{t('review.buildHere')}</Text>
                   )}
-                  {recall && (result.close || !result.correct) && typed.trim()
-                    ? `  “${typed.trim()}”`
-                    : ''}
-                </Text>
-              )}
-              {building && result.correct === false && built.length > 0 && (
-                <Text style={styles.answerDetail}>
-                  {t('review.yourSentence', {
-                    sentence: built.map((at) => building.tiles[at]).join(' '),
-                  })}
-                </Text>
-              )}
-              <View style={styles.wordRow}>
-                <Text style={[styles.answerWord, styles.flex]}>
-                  {explained?.headword ?? word.surface}
-                </Text>
-                <SpeakButton text={explained?.headword ?? word.surface} />
-              </View>
-              {explained && <Text style={styles.answerNote}>{explained.meaning}</Text>}
-              {explained && parseOwnTextId(word.sourceTextId ?? undefined) !== null && (
-                <Text style={styles.answerDetail}>{t('reader.automatic')}</Text>
-              )}
-              {explained?.here && (
-                <Text style={styles.answerDetail}>
-                  {t('review.hereMeans', { word: word.surface, meaning: explained.here })}
-                </Text>
-              )}
-              {word.note && (
-                <Text style={explained ? styles.answerDetail : styles.answerNote}>
-                  {explained ? t('reader.yourNote', { note: word.note }) : word.note}
-                </Text>
-              )}
-              {context.translation && <Text style={styles.translation}>{context.translation}</Text>}
-              {gloss && !context.original && (
-                <>
-                  <Text style={styles.fromText}>{caps(t('review.inText'))}</Text>
+                  {built.map((at) => (
+                    <Pressable
+                      key={at}
+                      style={styles.tile}
+                      onPress={() => setBuilt(built.filter((other) => other !== at))}
+                    >
+                      <Text style={styles.tileLabel}>{building.tiles[at]}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <View style={styles.tiles}>
+                  {building.tiles.map((tile, at) => (
+                    <Pressable
+                      key={at}
+                      style={[styles.tile, built.includes(at) && styles.tileUsed]}
+                      disabled={built.includes(at)}
+                      onPress={() => setBuilt([...built, at])}
+                    >
+                      <Text style={[styles.tileLabel, built.includes(at) && styles.tileGone]}>
+                        {tile}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </>
+            ) : listen && !recall && !result ? (
+              // Never read aloud unasked: the user may be among other people.
+              <Pressable style={styles.play} onPress={() => speakEnglish(spokenFor(current))}>
+                <Ionicons name="volume-high-outline" size={28} color={colors.text} />
+                <Text style={styles.playLabel}>{t('review.play')}</Text>
+              </Pressable>
+            ) : (
+              <View style={styles.sentenceRow}>
+                <View style={styles.flex}>
                   <GlossedSentence
-                    sentence={word.sentence}
-                    spans={word.spans}
-                    lookup={(at) => {
-                      const peek = peekInGloss(gloss, at, null);
-                      return peek ? [peek] : [];
-                    }}
-                    style={styles.textSentence}
+                    key={`${card.id}-${result ? 'answer' : 'question'}`}
+                    sentence={context.sentence}
+                    spans={context.spans}
+                    blanks={result ? [] : blanks}
+                    lookup={lookup}
+                    elsewhere={!contextGloss}
+                    closeSignal={beside}
+                    style={styles.sentence}
                   />
-                </>
-              )}
-              {context.loose && (
-                <>
-                  <Text style={styles.fromText}>{caps(t('review.inOwn'))}</Text>
-                  <Text style={styles.textSentence}>{word.sentence}</Text>
-                  <Text style={styles.source}>{t('review.looseExample')}</Text>
-                </>
-              )}
-              {context.original && gloss && (
-                <Text style={styles.translation}>{gloss.translation}</Text>
-              )}
-              <Text style={styles.source}>{t('review.tapWords')}</Text>
-              <TextLink
-                label={t(word.note ? 'review.editNote' : 'review.addNote')}
-                style={styles.noteLink}
-                onPress={() => setEditing(true)}
+                </View>
+              </View>
+            )}
+            {recall && !building && hint && !result && <Text style={styles.hint}>{hint}</Text>}
+            {typing && !result && hinted && (
+              <Text style={styles.letters}>{letterHint(context.surface)}</Text>
+            )}
+
+            {typing && !result && (
+              <TextInput
+                style={styles.input}
+                value={typed}
+                onChangeText={setTyped}
+                placeholder={t('review.typeHere')}
+                placeholderTextColor={colors.muted}
+                autoCapitalize="none"
+                autoCorrect={false}
+                spellCheck={false}
+                returnKeyType="done"
+                onSubmitEditing={checkTyped}
+                // The field is the last thing on the card: bring it above the keyboard.
+                onFocus={() => setTimeout(() => cardScroll.current?.scrollToEnd(), KEYBOARD_MS)}
               />
-              {source && <Text style={styles.source}>{source}</Text>}
+            )}
+
+            {choices && (
+              <View style={styles.choices}>
+                {choices.map((option) => {
+                  const right = result !== null && option === asking?.answer;
+                  const wrong = result !== null && option === picked && !right;
+                  // Once answered, only the right option and the one picked stay,
+                  // to leave room for the explanation.
+                  if (result && !right && !wrong) return null;
+                  return (
+                    <AnswerOption
+                      key={option}
+                      label={option}
+                      state={right ? 'right' : wrong ? 'wrong' : null}
+                      disabled={result !== null}
+                      onPress={() => {
+                        setPicked(option);
+                        open(option === asking?.answer);
+                      }}
+                    />
+                  );
+                })}
+              </View>
+            )}
+
+            {result && (
+              <View style={styles.answer}>
+                {result.correct !== null && (
+                  <Text
+                    style={
+                      result.close ? styles.close : result.correct ? styles.right : styles.wrong
+                    }
+                  >
+                    {t(
+                      result.close
+                        ? 'review.almost'
+                        : result.correct
+                          ? 'review.correct'
+                          : 'review.incorrect',
+                    )}
+                    {recall && (result.close || !result.correct) && typed.trim()
+                      ? `  “${typed.trim()}”`
+                      : ''}
+                  </Text>
+                )}
+                {building && result.correct === false && built.length > 0 && (
+                  <Text style={styles.answerDetail}>
+                    {t('review.yourSentence', {
+                      sentence: built.map((at) => building.tiles[at]).join(' '),
+                    })}
+                  </Text>
+                )}
+                <View style={styles.wordRow}>
+                  <Text style={[styles.answerWord, styles.flex]}>
+                    {explained?.headword ?? word.surface}
+                  </Text>
+                  <SpeakButton text={explained?.headword ?? word.surface} />
+                </View>
+                {explained && <Text style={styles.answerNote}>{explained.meaning}</Text>}
+                {explained && parseOwnTextId(word.sourceTextId ?? undefined) !== null && (
+                  <Text style={styles.answerDetail}>{t('reader.automatic')}</Text>
+                )}
+                {explained?.here && (
+                  <Text style={styles.answerDetail}>
+                    {t('review.hereMeans', { word: word.surface, meaning: explained.here })}
+                  </Text>
+                )}
+                {word.note && (
+                  <Text style={explained ? styles.answerDetail : styles.answerNote}>
+                    {explained ? t('reader.yourNote', { note: word.note }) : word.note}
+                  </Text>
+                )}
+                {context.translation && (
+                  <Text style={styles.translation}>{context.translation}</Text>
+                )}
+                {gloss && !context.original && (
+                  <>
+                    <Text style={styles.fromText}>{caps(t('review.inText'))}</Text>
+                    <GlossedSentence
+                      sentence={word.sentence}
+                      spans={word.spans}
+                      lookup={(at) => {
+                        const peek = peekInGloss(gloss, at, null);
+                        return peek ? [peek] : [];
+                      }}
+                      style={styles.textSentence}
+                      closeSignal={beside}
+                    />
+                  </>
+                )}
+                {context.loose && (
+                  <>
+                    <Text style={styles.fromText}>{caps(t('review.inOwn'))}</Text>
+                    <Text style={styles.textSentence}>{word.sentence}</Text>
+                    <Text style={styles.source}>{t('review.looseExample')}</Text>
+                  </>
+                )}
+                {context.original && gloss && (
+                  <Text style={styles.translation}>{gloss.translation}</Text>
+                )}
+                <Text style={styles.source}>{t('review.tapWords')}</Text>
+                <TextLink
+                  label={t(word.note ? 'review.editNote' : 'review.addNote')}
+                  style={styles.noteLink}
+                  onPress={() => setEditing(true)}
+                />
+                {source && <Text style={styles.source}>{source}</Text>}
+              </View>
+            )}
+          </View>
+          {!result && building && (
+            <View style={styles.row}>
+              <Button
+                compact
+                kind="secondary"
+                label={t('review.dontKnow')}
+                style={styles.flex}
+                onPress={() => open(false)}
+              />
+              <Button
+                compact
+                label={t('review.check')}
+                style={styles.flex2}
+                disabled={built.length < building.tiles.length}
+                onPress={checkBuilt}
+              />
             </View>
           )}
-        </View>
-        {!result && building && (
-          <View style={styles.row}>
+          {!result && typing && (
+            <View style={styles.row}>
+              <Button
+                compact
+                kind="secondary"
+                label={t('review.dontKnow')}
+                style={styles.flex}
+                onPress={() => open(false)}
+              />
+              <Button
+                compact
+                label={t('review.check')}
+                style={styles.flex2}
+                disabled={!typed.trim()}
+                onPress={checkTyped}
+              />
+            </View>
+          )}
+          {!result && !typing && !building && (
             <Button
               compact
-              kind="secondary"
-              label={t('review.dontKnow')}
-              style={styles.flex}
-              onPress={() => open(false)}
+              kind={choices ? 'secondary' : 'primary'}
+              label={t(choices ? 'review.dontKnow' : 'review.show')}
+              style={styles.below12}
+              onPress={() => open(choices ? false : null)}
             />
-            <Button
-              compact
-              label={t('review.check')}
-              style={styles.flex2}
-              disabled={built.length < building.tiles.length}
-              onPress={checkBuilt}
-            />
-          </View>
-        )}
-        {!result && typing && (
-          <View style={styles.row}>
-            <Button
-              compact
-              kind="secondary"
-              label={t('review.dontKnow')}
-              style={styles.flex}
-              onPress={() => open(false)}
-            />
-            <Button
-              compact
-              label={t('review.check')}
-              style={styles.flex2}
-              disabled={!typed.trim()}
-              onPress={checkTyped}
-            />
-          </View>
-        )}
-        {!result && !typing && !building && (
-          <Button
-            compact
-            kind={choices ? 'secondary' : 'primary'}
-            label={t(choices ? 'review.dontKnow' : 'review.show')}
-            style={styles.below12}
-            onPress={() => open(choices ? false : null)}
-          />
-        )}
+          )}
 
-        {!result && listen && (
-          <TextLink
-            label={t('review.cannotListen')}
-            style={styles.override}
-            onPress={() => setPlain(true)}
-          />
-        )}
-        {!result && typing && !listen && !hinted && (
-          <TextLink
-            label={t('review.showLetters')}
-            style={styles.override}
-            onPress={() => setHinted(true)}
-          />
-        )}
-        <View style={styles.below} />
+          {!result && listen && (
+            <TextLink
+              label={t('review.cannotListen')}
+              style={styles.override}
+              onPress={() => setPlain(true)}
+            />
+          )}
+          {!result && typing && !listen && !hinted && (
+            <TextLink
+              label={t('review.showLetters')}
+              style={styles.override}
+              onPress={() => setHinted(true)}
+            />
+          )}
+          <View style={styles.below} />
+        </Pressable>
       </ScrollView>
 
       {result && !rated && (
@@ -1041,6 +1057,7 @@ const makeStyles = (colors: Palette) =>
     // and the options stay within reach of a thumb.
     // Room at both ends: scrolled lines are not cut right at the line above or the button below.
     cardArea: { flexGrow: 1, paddingTop: spacing.sm, paddingBottom: spacing.md },
+    cardTouch: { flexGrow: 1 },
     above: { flex: 2 },
     below: { flex: 3 },
     card: { paddingVertical: spacing.lg },

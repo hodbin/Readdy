@@ -8,13 +8,15 @@ interface Props {
   sentence: string;
   spans: Span[];
   style?: StyleProp<TextStyle>;
+  /** Cut after so many lines (a list row); the whole sentence otherwise. */
+  numberOfLines?: number;
 }
 
 /** A sentence with the saved word or phrase marked. */
-export function HighlightedSentence({ sentence, spans, style }: Props) {
+export function HighlightedSentence({ sentence, spans, style, numberOfLines }: Props) {
   const { styles } = useThemed(makeStyles);
   return (
-    <Text style={style}>
+    <Text style={style} numberOfLines={numberOfLines}>
       {splitBySpans(sentence, spans).map((piece, index) =>
         piece.highlighted ? (
           <Text key={index} style={styles.highlight}>
