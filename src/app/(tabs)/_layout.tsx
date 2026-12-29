@@ -95,7 +95,14 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontSize: 10 },
-        tabBarBadgeStyle: { backgroundColor: colors.text, color: colors.background, fontSize: 11 },
+        // Beside the icon, not on it.
+        tabBarBadgeStyle: {
+          backgroundColor: colors.text,
+          color: colors.background,
+          fontSize: 11,
+          marginLeft: 8,
+          marginTop: -2,
+        },
       }}
     >
       <Tabs.Screen

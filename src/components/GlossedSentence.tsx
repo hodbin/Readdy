@@ -52,7 +52,16 @@ export function GlossedSentence({ sentence, spans, blanks = [], lookup, elsewher
               </Text>
             );
           }
-          if (!token.isWord) return token.text;
+          if (!token.isWord) {
+            // The space inside a marked phrase is marked too: one piece, not word by word.
+            return within(token.start, token.end, spans) ? (
+              <Text key={index} style={styles.highlight}>
+                {token.text}
+              </Text>
+            ) : (
+              token.text
+            );
+          }
           const marked = within(token.start, token.end, spans) !== undefined;
           return (
             <Text

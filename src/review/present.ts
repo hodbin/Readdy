@@ -20,6 +20,14 @@ export function clozeSentence(
   return { sentence: text, spans: blanks };
 }
 
+/** Whether a time falls on the day of `now`, on the day after, or later. */
+export function dueDay(now: number, due: number): 'today' | 'tomorrow' | 'later' {
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  const days = Math.floor((due - start.getTime()) / 86_400_000);
+  return days <= 0 ? 'today' : days === 1 ? 'tomorrow' : 'later';
+}
+
 export type IntervalUnit = 'minute' | 'hour' | 'day' | 'month' | 'year';
 
 /** A waiting time in the largest unit that reads naturally, e.g. 10 minutes, 3 days. */

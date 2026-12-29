@@ -789,6 +789,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   the fast-scroll handle's place (the owner set it for one hand), a
   label for the scrub bar, and the line length in landscape (the owner
   said no to a narrower column, 2026-12-29).
+  Third group, the review screen (the owner, 2026-12-29): the row
+  above the progress line is always 44 high and a card keeps the place it
+  had when it is answered (`aboveAt`: the room above it is fixed, the
+  answer grows downwards and scrolls); the speaker stands in the label
+  row, so the sentence has the whole width; a phrase is marked as one
+  piece, spaces included (`GlossedSentence`); "Devam" says only that, the
+  grade and the wait are a muted line under it; the build card has an
+  answer area in `inset` of two lines, tiles 44 high, a used tile leaves
+  an empty box; the end screen says "yarın" or "bugün 18:40" (`dueDay`),
+  its missed rows are 44 high with two lines of meaning, and free
+  practice is a labelled part of its own: the sentence, the chips, then
+  the button as a secondary one; the tab's badge stands beside the icon.
+  Seen in the browser in free practice (not the build card, not the
+  badge). The same day: the two "A" of the reader's header lean towards
+  each other inside their boxes of 44, and the pages follow the finger
+  on the bar of the page mode (`scrubTo` jumps as the page under the
+  finger changes; the place before is kept once for "back to where I
+  was"); seen in the browser, the speed on the phone is not known.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

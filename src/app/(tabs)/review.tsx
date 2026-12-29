@@ -64,7 +64,7 @@ import { tokenize } from '@/reader/tokenize';
 import { buildChoices, buildMeaningChoices, judgeTyped, letterHint } from '@/review/answer';
 import type { Grade } from '@/review/cards';
 import { setDueCount } from '@/review/dueStore';
-import { describeInterval } from '@/review/present';
+import { describeInterval, dueDay } from '@/review/present';
 import { LEARN_AHEAD_MS } from '@/review/queue';
 import { pickContext, type CardContext } from '@/review/context';
 import {
@@ -236,6 +236,10 @@ export default function ReviewScreen() {
   const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<string | null>(null);
   const [nextDue, setNextDue] = useState<number | null>(null);
+  /** When the next due time was read: "today" and "tomorrow" are counted from then. */
+  const [dueSeen, setDueSeen] = useState(0);
+  /** How far down the card of this question began: it stays there when answered. */
+  const [aboveAt, setAboveAt] = useState<{ id: number; height: number } | null>(null);
   const [answered, setAnswered] = useState(0);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -327,6 +331,7 @@ export default function ReviewScreen() {
         setProgress(allProgress);
         setStats(today);
         setNextDue(dueNext);
+        setDueSeen(timeNow());
         setFailed(false);
         if (same) return;
         setLast(null);
@@ -414,6 +419,7 @@ export default function ReviewScreen() {
       setDueCount(rest.length);
       if (rest.length === 0) {
         setNextDue(await nextDueTime(db));
+        setDueSeen(timeNow());
         setStats(await getTodayStats(db));
         setProgress(await listWordProgress(db));
         setMissed(await listMissedToday(db));
@@ -498,12 +504,21 @@ export default function ReviewScreen() {
         <Text style={styles.doneText}>
           {nextDue === null
             ? t('review.nothingText')
-            : t('review.nextDue', {
-                date: new Date(nextDue).toLocaleDateString('tr-TR', {
-                  day: 'numeric',
-                  month: 'long',
-                }),
-              })}
+            : dueDay(dueSeen, nextDue) === 'today'
+              ? t('review.nextDueToday', {
+                  time: new Date(nextDue).toLocaleTimeString('tr-TR', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  }),
+                })
+              : dueDay(dueSeen, nextDue) === 'tomorrow'
+                ? t('review.nextDueTomorrow')
+                : t('review.nextDue', {
+                    date: new Date(nextDue).toLocaleDateString('tr-TR', {
+                      day: 'numeric',
+                      month: 'long',
+                    }),
+                  })}
         </Text>
         {stats && stats.answered > 0 && (
           <Text style={styles.stats}>
@@ -527,7 +542,7 @@ export default function ReviewScreen() {
                 }
               >
                 <Text style={styles.missedWord}>{word.surface}</Text>
-                <Text style={styles.missedMeaning} numberOfLines={1}>
+                <Text style={styles.missedMeaning} numberOfLines={2}>
                   {meaningOf(word) ?? ''}
                 </Text>
               </Pressable>
@@ -539,11 +554,8 @@ export default function ReviewScreen() {
         )}
         {words.length > 0 && (
           <>
-            <Button
-              label={t('review.practice')}
-              style={styles.wide}
-              onPress={() => void load('practice', activeScope)}
-            />
+            <SectionLabel style={styles.practiceHead}>{t('review.practiceTitle')}</SectionLabel>
+            <Text style={styles.practiceNote}>{t('review.practiceNote')}</Text>
             {scopes.length > 1 && (
               <View style={styles.scopes}>
                 {scopes.map((option) => (
@@ -556,7 +568,12 @@ export default function ReviewScreen() {
                 ))}
               </View>
             )}
-            <Text style={styles.practiceNote}>{t('review.practiceNote')}</Text>
+            <Button
+              kind="secondary"
+              label={t('review.practice')}
+              style={styles.wide}
+              onPress={() => void load('practice', activeScope)}
+            />
           </>
         )}
       </ScrollView>
@@ -651,29 +668,43 @@ export default function ReviewScreen() {
         contentContainerStyle={styles.cardArea}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.above} />
+        <View
+          style={result && aboveAt?.id === card.id ? { height: aboveAt.height } : styles.above}
+          onLayout={(event) => {
+            if (result) return;
+            const { height } = event.nativeEvent.layout;
+            if (aboveAt?.id !== card.id || Math.abs(aboveAt.height - height) > 0.5) {
+              setAboveAt({ id: card.id, height });
+            }
+          }}
+        />
         <View style={styles.card}>
-          <Text style={styles.prompt}>
-            {caps(
-              t(
-                part
-                  ? 'review.promptPart'
-                  : building
-                    ? 'review.promptBuild'
-                    : listen
-                      ? recall
-                        ? 'review.promptListenType'
-                        : 'review.promptListenChoose'
-                      : recall
-                        ? 'review.promptRecall'
-                        : choice?.kind === 'meaning'
-                          ? 'review.promptChoose'
-                          : choice
-                            ? 'review.promptChooseWord'
-                            : 'review.promptRecognize',
-              ),
-            )}
-          </Text>
+          <View style={styles.promptRow}>
+            <Text style={styles.prompt}>
+              {caps(
+                t(
+                  part
+                    ? 'review.promptPart'
+                    : building
+                      ? 'review.promptBuild'
+                      : listen
+                        ? recall
+                          ? 'review.promptListenType'
+                          : 'review.promptListenChoose'
+                        : recall
+                          ? 'review.promptRecall'
+                          : choice?.kind === 'meaning'
+                            ? 'review.promptChoose'
+                            : choice
+                              ? 'review.promptChooseWord'
+                              : 'review.promptRecognize',
+                ),
+              )}
+            </Text>
+            {!(building && !result) &&
+              !(listen && !recall && !result) &&
+              (result || blanks.length === 0 || listen) && <SpeakButton text={context.sentence} />}
+          </View>
           {building && !result ? (
             <>
               <Text style={styles.buildPrompt}>{translation}</Text>
@@ -699,7 +730,9 @@ export default function ReviewScreen() {
                     disabled={built.includes(at)}
                     onPress={() => setBuilt([...built, at])}
                   >
-                    <Text style={styles.tileLabel}>{tile}</Text>
+                    <Text style={[styles.tileLabel, built.includes(at) && styles.tileGone]}>
+                      {tile}
+                    </Text>
                   </Pressable>
                 ))}
               </View>
@@ -723,7 +756,6 @@ export default function ReviewScreen() {
                   style={styles.sentence}
                 />
               </View>
-              {(result || blanks.length === 0 || listen) && <SpeakButton text={context.sentence} />}
             </View>
           )}
           {recall && !building && hint && !result && <Text style={styles.hint}>{hint}</Text>}
@@ -919,17 +951,17 @@ export default function ReviewScreen() {
         <>
           <Button
             label={t('review.continue')}
-            detail={
-              practice
-                ? undefined
-                : result.correct === false
-                  ? intervalLabel(result.due[1] - result.at)
-                  : `${t(`review.${GRADE_KEYS[usual]}`)} ${intervalLabel(result.due[usual] - result.at)}`
-            }
             style={styles.below12}
             disabled={saving}
             onPress={() => void onGrade(result.correct === false ? 1 : usual)}
           />
+          {!practice && (
+            <Text style={styles.continueDetail}>
+              {result.correct === false
+                ? `${t(`review.${GRADE_KEYS[1]}`)} ${intervalLabel(result.due[1] - result.at)}`
+                : `${t(`review.${GRADE_KEYS[usual]}`)} ${intervalLabel(result.due[usual] - result.at)}`}
+            </Text>
+          )}
           {others.length > 0 && (
             <View style={styles.otherGrades}>
               {others.map((grade) => (
@@ -997,16 +1029,31 @@ const makeStyles = (colors: Palette) =>
       paddingTop: spacing.sm,
       paddingBottom: spacing.md,
     },
-    top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+    // As high as its link, also without one: the card under it never moves for it.
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      minHeight: 44,
+    },
     remaining: { color: colors.muted, fontSize: 12, letterSpacing: 0.5 },
     // A little above the middle: the question does not jump far when answered,
     // and the options stay within reach of a thumb.
-    cardArea: { flexGrow: 1 },
+    // Room at both ends: scrolled lines are not cut right at the line above or the button below.
+    cardArea: { flexGrow: 1, paddingTop: spacing.sm, paddingBottom: spacing.md },
     above: { flex: 2 },
     below: { flex: 3 },
     card: { paddingVertical: spacing.lg },
+    // The label and, when the sentence may be heard, the speaker: the
+    // sentence under them has the whole width.
+    promptRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      minHeight: 36,
+      marginBottom: spacing.sm,
+    },
     prompt: {
-      marginBottom: spacing.md,
+      flex: 1,
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 1.2,
@@ -1083,6 +1130,7 @@ const makeStyles = (colors: Palette) =>
       alignItems: 'baseline',
       gap: spacing.md,
       paddingVertical: spacing.sm,
+      minHeight: 44,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: colors.border,
     },
@@ -1097,22 +1145,26 @@ const makeStyles = (colors: Palette) =>
       flexWrap: 'wrap',
       alignItems: 'center',
       gap: spacing.sm,
-      minHeight: 96,
+      // Room for two lines of words from the start: the words below do not move.
+      minHeight: 112,
       marginTop: spacing.md,
-      paddingVertical: spacing.sm,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
+      padding: spacing.sm,
+      borderRadius: radius.md,
+      backgroundColor: colors.inset,
     },
     tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.lg },
     tile: {
-      paddingVertical: spacing.sm,
+      minHeight: 44,
+      justifyContent: 'center',
       paddingHorizontal: spacing.md,
       borderRadius: radius.md,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
       backgroundColor: colors.surface,
     },
-    tileUsed: { opacity: 0.25 },
+    // A word that is used leaves its box behind, empty.
+    tileUsed: { backgroundColor: 'transparent' },
+    tileGone: { color: 'transparent' },
     tileLabel: { fontFamily: readingFont, fontSize: 18, color: colors.text },
     play: {
       flexDirection: 'row',
@@ -1174,12 +1226,20 @@ const makeStyles = (colors: Palette) =>
       color: colors.muted,
       textAlign: 'center',
     },
+    continueDetail: {
+      marginTop: spacing.xs,
+      fontSize: 12,
+      color: colors.muted,
+      textAlign: 'center',
+    },
+    practiceHead: { alignSelf: 'stretch', marginTop: spacing.xl, marginBottom: 0 },
     practiceNote: {
+      alignSelf: 'stretch',
       marginTop: spacing.sm,
       fontSize: 13,
       lineHeight: 19,
       color: colors.muted,
-      textAlign: 'center',
+      textAlign: 'left',
     },
     centerText: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
   });

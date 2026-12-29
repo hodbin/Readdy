@@ -963,6 +963,9 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const [spread, setSpread] = useState({ key: '', beside: 0 });
   /** Where the user was before jumping somewhere; null when there is nowhere to go back to. */
   const [returnPlace, setReturnPlace] = useState<Anchor | null>(null);
+  /** The bar of the pages while a finger is on it: where it began and the page it is at. */
+  const scrub = useRef<{ from: Anchor | null; at: number | null }>({ from: null, at: null });
+  const [scrubbing, setScrubbing] = useState(false);
   /** True while the row of jump buttons is shown above the page bar. */
   const [jumpOpen, setJumpOpen] = useState(false);
   /** True while the panel under the header is open: the look and the bookmark. */
@@ -1933,15 +1936,21 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       Math.min(1, (pageX - trackLeft - TRACK_KNOB / 2) / (trackWidth - TRACK_KNOB)),
     );
     const target = Math.round(share * (starts.length - 1));
-    if (target === aimRef.current) return;
-    aimRef.current = target;
-    setAim(target);
+    // The pages follow the finger (the owner, 2026-12-29); where the user
+    // was is kept once, for "back to where I was".
+    if (scrub.current.from === null) {
+      scrub.current.from = placeNow();
+      setScrubbing(true);
+    }
+    if (target === scrub.current.at) return;
+    scrub.current.at = target;
+    jumpTo(anchorOfPage(target), false);
   };
   const endScrub = () => {
-    const target = aimRef.current;
-    aimRef.current = null;
-    setAim(null);
-    if (target !== null && target !== page) jumpToPage(target);
+    const { from, at } = scrub.current;
+    scrub.current = { from: null, at: null };
+    setScrubbing(false);
+    if (from && at !== null) setReturnPlace(from);
   };
   const onStripScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (mode !== 'page' || windowWidth <= 0) return;
@@ -2605,14 +2614,14 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 onPress={() => changeFontSize(-1)}
                 accessibilityLabel={t('reader.smallerText')}
               >
-                <Text style={styles.headerButtonSmall}>A</Text>
+                <Text style={[styles.headerButtonSmall, styles.headerLetterLeft]}>A</Text>
               </Pressable>
               <Pressable
                 style={styles.headerButton}
                 onPress={() => changeFontSize(1)}
                 accessibilityLabel={t('reader.largerText')}
               >
-                <Text style={styles.headerButtonLarge}>A</Text>
+                <Text style={[styles.headerButtonLarge, styles.headerLetterRight]}>A</Text>
               </Pressable>
               <Pressable
                 style={styles.headerButton}
@@ -3125,8 +3134,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
               />
             </Pressable>
             {starts.length > 1 ? (
-              // Along this bar the finger goes through the whole text; the
-              // page is opened when it is lifted.
+              // Along this bar the finger goes through the whole text, and
+              // the pages are shown as it goes.
               <View
                 style={styles.pageTrack}
                 onStartShouldSetResponder={() => true}
@@ -3141,7 +3150,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
                 <View
                   style={[
                     styles.pageTrackKnob,
-                    aim !== null && styles.pageTrackKnobHeld,
+                    (aim !== null || scrubbing) && styles.pageTrackKnobHeld,
                     { left: (labelPage / (starts.length - 1)) * (trackWidth - TRACK_KNOB) },
                   ]}
                 />
@@ -3488,6 +3497,10 @@ const makeStyles = (colors: Palette) =>
     optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
     optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 88 },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
+    // The two letters are one control for the eye: each leans towards the
+    // other inside its own box of 44.
+    headerLetterLeft: { marginLeft: 12 },
+    headerLetterRight: { marginRight: 12 },
     // A lighter weight at the larger size: the two letters then have strokes alike.
     headerButtonLarge: { fontSize: 22, fontWeight: '600', color: colors.text },
     sources: {
