@@ -86,6 +86,9 @@ export default function TabsLayout() {
         headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },
         headerShadowVisible: false,
         headerRight: settingsLink,
+        // The title and the last icon stand on the lines of the content under them.
+        headerTitleContainerStyle: { marginLeft: spacing.lg },
+        headerRightContainerStyle: { paddingRight: spacing.sm },
         sceneStyle: { backgroundColor: colors.background },
         tabBarStyle: {
           backgroundColor: colors.background,

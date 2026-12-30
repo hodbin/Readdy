@@ -499,6 +499,9 @@
   },
   "home": {
     "continue": "Devam et",
+    "lastText": "Kaldığın metin",
+    "read": "%{{n}} okundu",
+    "practice": "Serbest çalış",
     "today": "Bugün",
     "due": "{{n}} kart tekrar bekliyor",
     "startReview": "Tekrara başla",

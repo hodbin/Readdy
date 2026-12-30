@@ -834,8 +834,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   The opening lines of the camera add and the import are two lines.
   The camera add's panel stays in the flow (laid over the page it might
   go under the keyboard). Seen in the browser: the add-word form and a
-  quiz question; not the quiz result, not on the phone. The home
-  screen's findings (21 to 24) are still open.
+  quiz question; not the quiz result, not on the phone.
+  Sixth group, the home tab (the owner, 2026-12-30): every section
+  label has the rule; the text to go on with is a row ("Kaldığın
+  metin": title, "%88 okundu" as words and not at 0, a compact "Devam
+  et" button at the right) without the progress line; "Bugünlük tekrar
+  tamam." has the link "Serbest çalış" under it; the tab headers' title
+  stands at 24 like the content under it
+  (`headerTitleContainerStyle`), the last icon likewise. Seen in the
+  browser, not on the phone.
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

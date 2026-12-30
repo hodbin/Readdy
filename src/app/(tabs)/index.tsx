@@ -5,7 +5,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BookCover } from '@/components/BookCover';
 import { Button } from '@/components/Button';
-import { ProgressLine } from '@/components/ProgressLine';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
@@ -148,23 +147,37 @@ export default function HomeScreen() {
     <ScrollView contentContainerStyle={styles.screen}>
       {last && (
         <>
-          <SectionLabel style={styles.first}>{t('home.continue')}</SectionLabel>
+          <SectionLabel rule style={styles.first}>
+            {t('home.lastText')}
+          </SectionLabel>
           <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
             <Pressable style={styles.block} android_ripple={{ color: colors.border }}>
-              <Text style={styles.title} numberOfLines={2}>
-                {last.title}
-              </Text>
-              <Text style={styles.meta}>
-                {last.note ? `${last.note} · ` : ''}
-                {t('texts.percent', { n: last.percent })}
-              </Text>
-              <ProgressLine fraction={last.percent / 100} />
+              <View style={styles.blockBody}>
+                <Text style={styles.title} numberOfLines={2}>
+                  {last.title}
+                </Text>
+                {(last.note || last.percent > 0) && (
+                  <Text style={styles.meta}>
+                    {[last.note, last.percent > 0 ? t('home.read', { n: last.percent }) : null]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+                )}
+              </View>
+              <Button
+                compact
+                kind="secondary"
+                label={t('home.continue')}
+                onPress={() => router.push({ pathname: '/reader/[id]', params: { id: last.id } })}
+              />
             </Pressable>
           </Link>
         </>
       )}
 
-      <SectionLabel style={last ? undefined : styles.first}>{t('home.today')}</SectionLabel>
+      <SectionLabel rule style={last ? undefined : styles.first}>
+        {t('home.today')}
+      </SectionLabel>
       {due > 0 ? (
         <>
           <Text style={styles.line}>{t('home.due', { n: due })}</Text>
@@ -175,7 +188,12 @@ export default function HomeScreen() {
           />
         </>
       ) : (
-        <Text style={styles.quiet}>{t(data.words > 0 ? 'home.nothingDue' : 'home.noWords')}</Text>
+        <>
+          <Text style={styles.quiet}>{t(data.words > 0 ? 'home.nothingDue' : 'home.noWords')}</Text>
+          {data.words > 0 && (
+            <TextLink label={t('home.practice')} onPress={() => router.navigate('/review')} />
+          )}
+        </>
       )}
 
       {suggested.length > 0 && (
@@ -253,7 +271,13 @@ const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     screen: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
     first: { marginTop: spacing.md },
-    block: { paddingTop: spacing.sm, paddingBottom: spacing.xs },
+    block: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: spacing.md,
+    },
+    blockBody: { flex: 1 },
     row: {
       paddingVertical: spacing.md,
       borderBottomWidth: StyleSheet.hairlineWidth,
