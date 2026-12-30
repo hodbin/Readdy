@@ -1,0 +1,19 @@
+# Publishes the JavaScript bundle to the preview channel from Expo's own
+# servers. Started by hand only: the usual way is .github/workflows/
+# eas-update.yml, and this one is for when GitHub Actions does not run.
+# Expo's free plan has 60 minutes of such jobs.
+name: Publish update
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  update:
+    name: Publish to the preview channel
+    type: update
+    environment: preview
+    env:
+      EXPO_PUBLIC_SHOW_DRAFTS: '1'
+    params:
+      branch: preview
+      platform: android
