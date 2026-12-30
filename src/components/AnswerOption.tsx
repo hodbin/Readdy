@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { radius, readingFont, spacing, useThemed, type Palette } from './theme';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 interface Props {
   label: string;
@@ -21,6 +22,7 @@ export function AnswerOption({ label, state, reading, disabled, onPress }: Props
       disabled={disabled}
       onPress={onPress}
       accessibilityRole="button"
+      unstable_pressDelay={PRESS_DELAY}
       android_ripple={{ color: colors.selected }}
     >
       <Text style={[styles.label, reading && styles.reading]}>{label}</Text>

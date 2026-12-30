@@ -10,6 +10,7 @@ import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, visibleBooks } from '@/content/books';
 import { useDb } from '@/db/DbProvider';
 import { listReadTextIds } from '@/db/textProgress';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** The books, each with how far the user has read it. */
 export default function BooksScreen() {
@@ -48,7 +49,11 @@ export default function BooksScreen() {
         const read = chapters.filter((chapter) => readIds.has(chapter.id)).length;
         return (
           <Link href={{ pathname: '/book/[id]', params: { id: item.id } }} asChild>
-            <Pressable style={styles.row} android_ripple={{ color: colors.border }}>
+            <Pressable
+              style={styles.row}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
               <BookCover title={item.title} author={item.author} image={item.cover} width={76} />
               <View style={styles.body}>
                 <Text style={styles.title}>{item.title}</Text>

@@ -80,6 +80,7 @@ import { createScheduler } from '@/review/scheduler';
 import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
 import { caps } from '@/i18n/caps';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** Practice scope for the words answered wrong more than once. */
 const DIFFICULT = 'difficult';
@@ -1012,6 +1013,7 @@ export default function ReviewScreen() {
                 style={[styles.grade, grade === 1 && styles.gradeAgain, saving && styles.off]}
                 disabled={saving}
                 onPress={() => void onGrade(grade)}
+                unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.selected }}
               >
                 <Text style={[styles.gradeLabel, grade === 1 && styles.gradeAgainLabel]}>

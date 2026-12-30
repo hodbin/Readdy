@@ -40,6 +40,7 @@ import {
 } from '@/db/scannedPages';
 import { countWordsByText } from '@/db/savedWords';
 import { listReadTextIds } from '@/db/textProgress';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 export default function TextsScreen() {
   const { colors, styles } = useThemed(makeStyles);
@@ -279,7 +280,11 @@ export default function TextsScreen() {
             return (
               <View key={item.id} style={styles.pageRow}>
                 <Link href={{ pathname: '/reader/[id]', params: { id: textId } }} asChild>
-                  <Pressable style={styles.pageBody} android_ripple={{ color: colors.border }}>
+                  <Pressable
+                    style={styles.pageBody}
+                    unstable_pressDelay={PRESS_DELAY}
+                    android_ripple={{ color: colors.border }}
+                  >
                     <Text style={styles.title} numberOfLines={2}>
                       {item.title}
                     </Text>
@@ -314,7 +319,11 @@ export default function TextsScreen() {
           {pages.map((item) => (
             <View key={item.id} style={styles.pageRow}>
               <Link href={{ pathname: '/capture', params: { page: String(item.id) } }} asChild>
-                <Pressable style={styles.pageBody} android_ripple={{ color: colors.border }}>
+                <Pressable
+                  style={styles.pageBody}
+                  unstable_pressDelay={PRESS_DELAY}
+                  android_ripple={{ color: colors.border }}
+                >
                   <Text style={styles.excerpt} numberOfLines={2}>
                     {pageExcerpt(item.page)}
                   </Text>
@@ -371,7 +380,11 @@ export default function TextsScreen() {
           const state = stateOf(item);
           return (
             <Link href={{ pathname: '/reader/[id]', params: { id: item.id } }} asChild>
-              <Pressable style={styles.card} android_ripple={{ color: colors.border }}>
+              <Pressable
+                style={styles.card}
+                unstable_pressDelay={PRESS_DELAY}
+                android_ripple={{ color: colors.border }}
+              >
                 <View style={styles.cardHeader}>
                   <Text style={[styles.title, state === 'read' && styles.titleRead]}>
                     {item.title}

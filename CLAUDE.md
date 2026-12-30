@@ -843,6 +843,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   stands at 24 like the content under it
   (`headerTitleContainerStyle`), the last icon likewise. Seen in the
   browser, not on the phone.
+- A row or button looks pressed only after the finger has rested on it
+  for 130 ms (`PRESS_DELAY` in `src/components/pressDelay.ts`, as
+  `unstable_pressDelay` on every `Pressable` with a ripple; the owner,
+  2026-12-30: a row flashed under a finger that began to scroll). Give
+  it to any new pressable with a ripple. Not seen on the phone (the
+  browser has no ripple).
 - **Five tabs** (asked by the owner 2026-12-27): "Ana sayfa", "Metinler",
   "Kitaplar", "Tekrar", "Kelimeler". The app opens on the home tab
   (`src/app/(tabs)/index.tsx`, header "Readdy"): the text to go on with

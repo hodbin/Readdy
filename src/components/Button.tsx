@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { radius, spacing, useThemed, type Palette } from './theme';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 /**
  * `primary`: the one main action of a screen. `secondary`: any other action.
@@ -68,6 +69,7 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: !!disabled }}
+      unstable_pressDelay={PRESS_DELAY}
       android_ripple={filled ? undefined : { color: colors.selected }}
     >
       {icon && <Ionicons name={icon} size={18} color={ink} />}

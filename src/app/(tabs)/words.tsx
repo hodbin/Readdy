@@ -24,6 +24,7 @@ import { deleteWord, deleteWords, listWords, updateNote, type SavedWord } from '
 import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
 import { searchWords } from '@/words/search';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 function textTitle(textId: string): string | undefined {
   return ALL_TEXTS.find((text) => text.id === textId)?.title ?? titleOfChapter(textId);
@@ -226,13 +227,21 @@ export default function WordsScreen() {
         {
           <View style={styles.addRow}>
             <Link href="/capture" asChild>
-              <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+              <Pressable
+                style={styles.addInRow}
+                unstable_pressDelay={PRESS_DELAY}
+                android_ripple={{ color: colors.selected }}
+              >
                 <Ionicons name="camera-outline" size={16} color={colors.text} />
                 <Text style={styles.addButtonText}>{t('words.addByCamera')}</Text>
               </Pressable>
             </Link>
             <Link href="/add-word" asChild>
-              <Pressable style={styles.addInRow} android_ripple={{ color: colors.selected }}>
+              <Pressable
+                style={styles.addInRow}
+                unstable_pressDelay={PRESS_DELAY}
+                android_ripple={{ color: colors.selected }}
+              >
                 <Ionicons name="add" size={16} color={colors.text} />
                 <Text style={styles.addButtonText}>{t('words.add')}</Text>
               </Pressable>

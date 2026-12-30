@@ -20,6 +20,7 @@ import { readEpub } from '@/import/epub';
 import { estimateAnalysis } from '@/import/estimate';
 import { readPdf } from '@/import/pdf';
 import { countWords, MAX_IMPORT_WORDS, suggestTitle, toParagraphs } from '@/import/plainText';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 const withoutExtension = (name: string) => name.replace(/\.\w+$/, '');
 
@@ -229,6 +230,7 @@ export default function ImportScreen() {
               <Pressable
                 key={index}
                 style={styles.chapter}
+                unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.border }}
                 onPress={() => {
                   setChapter(index);

@@ -12,6 +12,7 @@ import { useDb } from '@/db/DbProvider';
 import { listSourceLabels, saveWord } from '@/db/savedWords';
 import { findPhrase } from '@/reader/selection';
 import { suggestSources } from '@/words/suggest';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 const TEXT_TITLES = ALL_TEXTS.filter((text) => isVisible(text, SHOW_DRAFTS)).map(
   (text) => text.title,
@@ -144,6 +145,7 @@ export default function AddWordScreen() {
               <Pressable
                 key={name}
                 style={styles.suggestion}
+                unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.border }}
                 onPress={() => {
                   setSource(name);

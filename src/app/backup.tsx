@@ -16,6 +16,7 @@ import { useDb } from '@/db/DbProvider';
 import { listCardsByWord } from '@/db/reviewCards';
 import { importWords, listWords } from '@/db/savedWords';
 import { listReadTextIds, setTextRead } from '@/db/textProgress';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
@@ -141,6 +142,7 @@ export default function BackupScreen() {
       style={[styles.option, busy && styles.off]}
       disabled={busy}
       onPress={onPress}
+      unstable_pressDelay={PRESS_DELAY}
       android_ripple={{ color: colors.selected }}
     >
       <Text style={styles.optionTitle}>{title}</Text>

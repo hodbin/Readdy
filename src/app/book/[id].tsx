@@ -16,6 +16,7 @@ import { useDb } from '@/db/DbProvider';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { listReadTextIds } from '@/db/textProgress';
 import { deleteChapters, hasChapter, loadChapter } from '@/device/bookFiles';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** One book: its cover and its chapters, each opened in the reader. */
 export default function BookScreen() {
@@ -134,7 +135,11 @@ export default function BookScreen() {
             href={{ pathname: '/reader/[id]', params: { id: chapter.id } }}
             asChild
           >
-            <Pressable style={styles.row} android_ripple={{ color: colors.border }}>
+            <Pressable
+              style={styles.row}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
               <Text style={styles.number}>{index + 1}</Text>
               <View style={styles.rowText}>
                 <Text style={[styles.chapter, state === 'read' && styles.done]}>

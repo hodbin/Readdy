@@ -29,6 +29,7 @@ import {
   summariseWeek,
   type WeekSummary,
 } from '@/review/summary';
+import { PRESS_DELAY } from '@/components/pressDelay';
 
 interface Loaded {
   places: Record<string, ReadingPlace>;
@@ -151,7 +152,11 @@ export default function HomeScreen() {
             {t('home.lastText')}
           </SectionLabel>
           <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
-            <Pressable style={styles.block} android_ripple={{ color: colors.border }}>
+            <Pressable
+              style={styles.block}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
               <View style={styles.blockBody}>
                 <Text style={styles.title} numberOfLines={2}>
                   {last.title}
@@ -205,7 +210,11 @@ export default function HomeScreen() {
               href={{ pathname: '/reader/[id]', params: { id: text.id } }}
               asChild
             >
-              <Pressable style={styles.row} android_ripple={{ color: colors.border }}>
+              <Pressable
+                style={styles.row}
+                unstable_pressDelay={PRESS_DELAY}
+                android_ripple={{ color: colors.border }}
+              >
                 <Text style={styles.title}>{text.title}</Text>
                 <Text style={styles.meta}>
                   {text.level} ·{' '}
@@ -225,7 +234,11 @@ export default function HomeScreen() {
             {t(book.read > 0 || book.openedAt !== null ? 'home.bookGoOn' : 'home.book')}
           </SectionLabel>
           <Link href={{ pathname: '/book/[id]', params: { id: book.book.id } }} asChild>
-            <Pressable style={styles.book} android_ripple={{ color: colors.border }}>
+            <Pressable
+              style={styles.book}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
               <BookCover
                 title={book.book.title}
                 author={book.book.author}
