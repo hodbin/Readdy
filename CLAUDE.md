@@ -852,6 +852,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   page (an entry does not point to its page), and the chip "Yarım" is
   unchanged. Seen in the browser (not the long press), not on the
   phone.
+  Eighth group, the books (the owner, 2026-12-30): a row of the books
+  tab has a cover 64 wide and three lines, the third with the chapters
+  read ("C1 · 3 / 12 bölüm", "Bitti") and no progress line, about six
+  books a screen; the book screen tells a whole book in hours ("13 sa
+  23 dk") and has "Tümünü indir" as a compact secondary button under
+  its sentence. Seen in the browser (no book begun there), not on the
+  phone.
 - A row or button looks pressed only after the finger has rested on it
   for 130 ms (`PRESS_DELAY` in `src/components/pressDelay.ts`, as
   `unstable_pressDelay` on every `Pressable` with a ripple; the owner,

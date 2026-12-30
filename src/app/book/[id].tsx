@@ -6,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BookCover } from '@/components/BookCover';
+import { Button } from '@/components/Button';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
@@ -60,6 +61,13 @@ export default function BookScreen() {
     );
   }
   const chapters = chaptersOf(book, SHOW_DRAFTS);
+  // A whole book is told in hours: "4 sa 9 dk".
+  const duration = (minutes: number) =>
+    minutes < 60
+      ? t('texts.minutes', { n: minutes })
+      : minutes % 60 === 0
+        ? t('book.hours', { h: minutes / 60 })
+        : t('book.hoursMinutes', { h: Math.floor(minutes / 60), m: minutes % 60 });
   const words = chapters.reduce((sum, chapter) => sum + chapter.words, 0);
   const kept = chapters.filter((chapter) => hasChapter(chapter.id)).length;
 
@@ -102,7 +110,7 @@ export default function BookScreen() {
           <Text style={styles.title}>{book.title}</Text>
           <Text style={styles.author}>{book.author}</Text>
           <Text style={styles.meta}>
-            {book.year} · {book.level} · {t('texts.minutes', { n: readingMinutes(words) })}
+            {book.year} · {book.level} · {duration(readingMinutes(words))}
           </Text>
           <Text style={styles.note}>{t('book.original')}</Text>
         </View>
@@ -120,7 +128,7 @@ export default function BookScreen() {
             <Text style={[styles.meta, styles.keepNote]}>
               {failed > 0 ? t('book.downloadFailed', { n: failed }) : t('book.online')}
             </Text>
-            <TextLink label={t('book.download')} onPress={download} />
+            <Button compact kind="secondary" label={t('book.download')} onPress={download} />
           </>
         )}
       </View>
@@ -171,14 +179,8 @@ const makeStyles = (colors: Palette) =>
     author: { fontSize: 16, color: colors.text },
     meta: { fontSize: 13, color: colors.muted },
     note: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: spacing.sm },
-    keep: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: spacing.md,
-      marginTop: spacing.lg,
-    },
-    keepNote: { flex: 1 },
+    keep: { alignItems: 'flex-start', gap: spacing.sm, marginTop: spacing.lg },
+    keepNote: { lineHeight: 19 },
     section: { marginTop: spacing.xl },
     row: {
       flexDirection: 'row',

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BookCover } from '@/components/BookCover';
-import { ProgressLine } from '@/components/ProgressLine';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, visibleBooks } from '@/content/books';
@@ -54,25 +53,20 @@ export default function BooksScreen() {
               unstable_pressDelay={PRESS_DELAY}
               android_ripple={{ color: colors.border }}
             >
-              <BookCover title={item.title} author={item.author} image={item.cover} width={76} />
+              <BookCover title={item.title} author={item.author} image={item.cover} width={64} />
               <View style={styles.body}>
                 <Text style={styles.title}>{item.title}</Text>
                 <Text style={styles.author}>
                   {item.author} · {item.year}
                 </Text>
                 <Text style={styles.meta}>
-                  {item.level} · {t('texts.chapters', { n: chapters.length })}
+                  {item.level} ·{' '}
+                  {read === 0
+                    ? t('texts.chapters', { n: chapters.length })
+                    : read === chapters.length
+                      ? t('books.finished')
+                      : t('books.chaptersRead', { read, all: chapters.length })}
                 </Text>
-                {read > 0 && (
-                  <View style={styles.progress}>
-                    <ProgressLine fraction={read / chapters.length} />
-                    <Text style={styles.meta}>
-                      {read === chapters.length
-                        ? t('books.finished')
-                        : t('home.bookProgress', { read, all: chapters.length })}
-                    </Text>
-                  </View>
-                )}
               </View>
             </Pressable>
           </Link>
@@ -87,8 +81,8 @@ const makeStyles = (colors: Palette) =>
     list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
     row: {
       flexDirection: 'row',
-      gap: spacing.lg,
-      paddingVertical: spacing.md,
+      gap: spacing.md,
+      paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
@@ -96,6 +90,5 @@ const makeStyles = (colors: Palette) =>
     title: { fontFamily: readingFont, fontSize: 19, lineHeight: 25, color: colors.text },
     author: { marginTop: 2, fontSize: 14, color: colors.text },
     meta: { marginTop: spacing.xs, fontSize: 13, color: colors.muted },
-    progress: { marginTop: spacing.sm },
     empty: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
   });

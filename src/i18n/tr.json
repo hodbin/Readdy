@@ -496,6 +496,8 @@
     "downloadFailed": "{{n}} bölüm indirilemedi. İnternet bağlantını kontrol edip yeniden dene.",
     "remove": "İndirilenleri sil",
     "kept": "Telefonda",
+    "hours": "{{h}} sa",
+    "hoursMinutes": "{{h}} sa {{m}} dk",
     "online": "İlk açılışta indirilir; sonra internetsiz okunur.",
     "original": "Telif süresi dolmuş bir eser, yazarın kendi metniyle. Açıklamalar Readdy tarafından hazırlandı."
   },
@@ -525,6 +527,7 @@
   },
   "books": {
     "empty": "Henüz kitap yok.",
+    "chaptersRead": "{{read}} / {{all}} bölüm",
     "finished": "Bitti"
   }
 }
