@@ -1,9 +1,12 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { SectionLabel } from '@/components/SectionLabel';
+import { TextLink } from '@/components/TextLink';
 import { Chip } from '@/components/Chip';
 import {
   THEME_PREFERENCES,
@@ -127,7 +130,10 @@ export default function SettingsScreen() {
         accessibilityRole="button"
         onPress={() => router.push('/welcome')}
       >
-        <Text style={styles.label}>{t('settings.profile')}</Text>
+        <View style={styles.row}>
+          <Text style={[styles.label, styles.flex]}>{t('settings.profile')}</Text>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </View>
         <Text style={styles.help}>
           {[
             profile?.level,
@@ -141,19 +147,22 @@ export default function SettingsScreen() {
         </Text>
         <Text style={styles.help}>{t('settings.profileHelp')}</Text>
       </Pressable>
-      <Pressable
-        style={styles.card}
-        accessibilityRole="button"
-        onPress={() => {
-          setHistoryCleared(false);
-          setAskClear(true);
-        }}
-      >
-        <Text style={styles.label}>{t('settings.clearHistory')}</Text>
+      <View style={styles.card}>
+        <Text style={styles.label}>{t('settings.readingHistory')}</Text>
         <Text style={styles.help}>
           {t(historyCleared ? 'settings.clearHistoryDone' : 'settings.clearHistoryHelp')}
         </Text>
-      </Pressable>
+        <Button
+          compact
+          kind="dangerQuiet"
+          label={t('settings.clearHistory')}
+          style={styles.inCard}
+          onPress={() => {
+            setHistoryCleared(false);
+            setAskClear(true);
+          }}
+        />
+      </View>
       <ConfirmDialog
         visible={askClear}
         title={t('settings.clearHistoryTitle')}
@@ -182,7 +191,12 @@ export default function SettingsScreen() {
           (v) => void change({ practiceSize: v }),
         )}
       </View>
-      <View style={[styles.card, styles.row]}>
+      <Pressable
+        style={[styles.card, styles.row]}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: settings.haptics }}
+        onPress={() => void change({ haptics: !settings.haptics })}
+      >
         <Text style={[styles.label, styles.flex]}>{t('settings.haptics')}</Text>
         <Switch
           trackColor={{ false: colors.border, true: colors.text }}
@@ -190,8 +204,13 @@ export default function SettingsScreen() {
           value={settings.haptics}
           onValueChange={(v) => void change({ haptics: v })}
         />
-      </View>
-      <View style={[styles.card, styles.row]}>
+      </Pressable>
+      <Pressable
+        style={[styles.card, styles.row]}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: settings.listening }}
+        onPress={() => void change({ listening: !settings.listening })}
+      >
         <Text style={[styles.label, styles.flex]}>{t('settings.listening')}</Text>
         <Switch
           trackColor={{ false: colors.border, true: colors.text }}
@@ -199,7 +218,7 @@ export default function SettingsScreen() {
           value={settings.listening}
           onValueChange={(v) => void change({ listening: v })}
         />
-      </View>
+      </Pressable>
 
       <SectionLabel rule>{t('settings.appearance')}</SectionLabel>
       <View style={styles.card}>
@@ -218,7 +237,12 @@ export default function SettingsScreen() {
 
       <SectionLabel rule>{t('settings.reminder')}</SectionLabel>
       <View style={styles.card}>
-        <View style={styles.row}>
+        <Pressable
+          style={styles.row}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: settings.reminderOn }}
+          onPress={() => void onToggleReminder(!settings.reminderOn)}
+        >
           <Text style={[styles.label, styles.flex]}>{t('settings.reminderOn')}</Text>
           <Switch
             trackColor={{ false: colors.border, true: colors.text }}
@@ -226,9 +250,17 @@ export default function SettingsScreen() {
             value={settings.reminderOn}
             onValueChange={(v) => void onToggleReminder(v)}
           />
-        </View>
+        </Pressable>
         <Text style={styles.help}>{t('settings.reminderHelp')}</Text>
-        {denied && <Text style={styles.error}>{t('settings.reminderDenied')}</Text>}
+        {denied && (
+          <>
+            <Text style={styles.error}>{t('settings.reminderDenied')}</Text>
+            <TextLink
+              label={t('settings.openNotificationSettings')}
+              onPress={() => void Linking.openSettings().catch(() => {})}
+            />
+          </>
+        )}
         {settings.reminderOn && (
           <View style={styles.time}>
             <Pressable
@@ -309,6 +341,7 @@ const makeStyles = (colors: Palette) =>
     },
     row: { flexDirection: 'row', alignItems: 'center' },
     flex: { flex: 1 },
+    inCard: { alignSelf: 'flex-start', marginTop: spacing.sm },
     label: { fontSize: 16, color: colors.text },
     help: { marginTop: spacing.xs, fontSize: 13, lineHeight: 19, color: colors.muted },
     error: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.danger },

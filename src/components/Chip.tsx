@@ -55,6 +55,7 @@ const makeStyles = (colors: Palette) =>
     // A long label (a text's title) is cut, never wider than its row.
     touch: { minHeight: 44, justifyContent: 'center', maxWidth: '100%', flexShrink: 1 },
     pill: {
+      minWidth: 44,
       paddingVertical: 6,
       paddingHorizontal: 13,
       borderWidth: 1,
@@ -63,7 +64,7 @@ const makeStyles = (colors: Palette) =>
     },
     plain: { borderColor: 'transparent', paddingHorizontal: 11 },
     on: { backgroundColor: colors.text, borderColor: colors.text },
-    label: { fontSize: 14, color: colors.text },
+    label: { fontSize: 14, color: colors.text, textAlign: 'center' },
     labelOn: { color: colors.background, fontWeight: '600' },
     off: { color: colors.muted },
   });

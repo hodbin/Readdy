@@ -859,6 +859,17 @@ docs/checklists/ step-by-step lists for first-time tasks
   23 dk") and has "Tümünü indir" as a compact secondary button under
   its sentence. Seen in the browser (no book begun there), not on the
   phone.
+  Ninth group, settings, backup and the first questions (the owner,
+  2026-12-30): a settings row that leads somewhere has a chevron; the
+  reading history is a row with its sentence and a compact
+  `dangerQuiet` button; a row with a switch is pressable as a whole; a
+  refused notification permission has the link "Bildirim ayarlarını
+  aç" (`Linking.openSettings`). The backup rows look like settings rows
+  (title 16, chevron), and the wheel and the message of an action
+  stand in its own row. In the first questions an unchosen level is
+  ink with an outlined mark; a `Chip` is at least 44 wide. Seen in the
+  browser: settings and backup; not the first questions, the
+  permission link or the phone. The summary was left as it is.
 - A row or button looks pressed only after the finger has rested on it
   for 130 ms (`PRESS_DELAY` in `src/components/pressDelay.ts`, as
   `unstable_pressDelay` on every `Pressable` with a ripple; the owner,

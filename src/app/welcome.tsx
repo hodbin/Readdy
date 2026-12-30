@@ -153,10 +153,10 @@ const makeStyles = (colors: Palette) =>
       paddingVertical: 4,
       borderRadius: radius.pill,
       borderWidth: 1,
-      borderColor: 'transparent',
+      borderColor: colors.border,
     },
     markOn: { backgroundColor: colors.text, borderColor: colors.text },
-    markText: { fontFamily: readingFont, fontSize: 16, color: colors.muted },
+    markText: { fontFamily: readingFont, fontSize: 16, color: colors.text },
     markTextOn: { color: colors.background, fontWeight: '700' },
     rowTextOn: { color: colors.text },
     options: {
@@ -167,7 +167,7 @@ const makeStyles = (colors: Palette) =>
     },
     done: { marginTop: spacing.xl },
     skip: { alignItems: 'center', marginTop: spacing.xs },
-    rowText: { flex: 1, fontSize: 15, lineHeight: 21, color: colors.muted },
+    rowText: { flex: 1, fontSize: 15, lineHeight: 21, color: colors.text },
     help: { marginTop: spacing.sm, fontSize: 13, lineHeight: 19, color: colors.muted },
     note: {
       marginTop: spacing.lg,
