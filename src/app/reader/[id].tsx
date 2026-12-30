@@ -1942,6 +1942,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
       scrub.current.from = placeNow();
       setScrubbing(true);
     }
+    // The pager reports each place it was put a moment late. Taken for a
+    // pull, a late report of the page before sent the reader back there,
+    // and it went to and fro between two pages (the owner, 2026-12-30).
+    stripQuiet.current = timeNow() + STRIP_QUIET_MS;
     if (target === scrub.current.at) return;
     scrub.current.at = target;
     jumpTo(anchorOfPage(target), false);
@@ -1950,6 +1954,7 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
     const { from, at } = scrub.current;
     scrub.current = { from: null, at: null };
     setScrubbing(false);
+    stripQuiet.current = timeNow() + STRIP_QUIET_MS;
     if (from && at !== null) setReturnPlace(from);
   };
   const onStripScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {

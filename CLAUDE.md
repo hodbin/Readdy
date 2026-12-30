@@ -807,6 +807,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   on the bar of the page mode (`scrubTo` jumps as the page under the
   finger changes; the place before is kept once for "back to where I
   was"); seen in the browser, the speed on the phone is not known.
+  On the phone the reader then went to and fro between two pages (the
+  owner, 2026-12-30): the pager reports each place it was put a moment
+  late, and a late report was taken for a pull. While the bar is used
+  the pager's reports are quiet (`stripQuiet`, as after a rotation).
+  The fault was not reproduced in the browser; not confirmed on the
+  phone.
   Fourth group, the words tab (the owner, 2026-12-29): a row shows at
   most two lines of the sentence and two of the meaning (upright,
   muted) and one line of source and next review ("The Piano Upstairs ·
