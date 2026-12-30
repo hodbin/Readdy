@@ -1275,6 +1275,15 @@ docs/checklists/ step-by-step lists for first-time tasks
 - `.github/workflows/eas-update.yml` publishes the JavaScript bundle to the EAS
   Update `preview` channel on every push; the test APK fetches it at launch
   (`src/updates/useAutoUpdate.ts`). It needs the `EXPO_TOKEN` repository secret.
+- When GitHub Actions does not start its runs (2026-12-30: every run stayed
+  queued, the owner's billing page said "usage blocked" although the usage
+  was far under the free amounts; cause not found), the update is published
+  from Expo's servers instead: `.eas/workflows/publish-update.yml`, started
+  by hand through the Expo connector (`workflow_run` with the branch), about
+  two minutes of the free plan's 60 workflow minutes a run. It runs no
+  checks: run `npm run check` first. Whether `EXPO_PUBLIC_SHOW_DRAFTS`
+  reaches the bundle that way is not confirmed. The APK workflow keeps its
+  artifact one day only (the copies of 90 days were deleted).
 - The update runtime version is the app `version` in `app.json`. **Bump
   `version` whenever a native dependency or native config changes**, so an old
   APK never loads JavaScript that needs native code it does not have; then tell
