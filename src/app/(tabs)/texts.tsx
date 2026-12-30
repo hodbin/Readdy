@@ -155,7 +155,6 @@ export default function TextsScreen() {
     texts: t('texts.tabTexts'),
     mine: t('texts.tabMine'),
   };
-  const tabCounts = { texts: 0, mine: ownTexts.length + pages.length };
   const bar = useHidingBar(false);
 
   const tabs = (
@@ -163,7 +162,7 @@ export default function TextsScreen() {
       {(['texts', 'mine'] as const).map((key) => (
         <Chip
           key={key}
-          label={`${tabLabels[key]}${tabCounts[key] > 0 ? ` · ${tabCounts[key]}` : ''}`}
+          label={tabLabels[key]}
           selected={tab === key}
           onPress={() => {
             // The other list starts at its top, with the bar in sight.
@@ -282,6 +281,8 @@ export default function TextsScreen() {
                 <Link href={{ pathname: '/reader/[id]', params: { id: textId } }} asChild>
                   <Pressable
                     style={styles.pageBody}
+                    onLongPress={() => setOwnToDelete(item)}
+                    accessibilityHint={t('texts.holdToDelete')}
                     unstable_pressDelay={PRESS_DELAY}
                     android_ripple={{ color: colors.border }}
                   >
@@ -298,14 +299,6 @@ export default function TextsScreen() {
                     </Text>
                   </Pressable>
                 </Link>
-                <Pressable
-                  style={styles.trash}
-                  hitSlop={8}
-                  accessibilityLabel={t('texts.deleteOwn')}
-                  onPress={() => setOwnToDelete(item)}
-                >
-                  <Ionicons name="trash-outline" size={20} color={colors.muted} />
-                </Pressable>
               </View>
             );
           })}
@@ -321,6 +314,8 @@ export default function TextsScreen() {
               <Link href={{ pathname: '/capture', params: { page: String(item.id) } }} asChild>
                 <Pressable
                   style={styles.pageBody}
+                  onLongPress={() => setToDelete(item)}
+                  accessibilityHint={t('texts.holdToDelete')}
                   unstable_pressDelay={PRESS_DELAY}
                   android_ripple={{ color: colors.border }}
                 >
@@ -329,23 +324,23 @@ export default function TextsScreen() {
                   </Text>
                   <Text style={styles.meta}>
                     {item.label || t('texts.pageNoLabel')} ·{' '}
-                    {new Date(item.createdAt).toLocaleDateString('tr-TR')}
+                    {new Date(item.createdAt).toLocaleDateString('tr-TR')}{' '}
+                    {new Date(item.createdAt).toLocaleTimeString('tr-TR', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
                   </Text>
                 </Pressable>
               </Link>
-              <Pressable
-                style={styles.trash}
-                hitSlop={8}
-                accessibilityLabel={t('texts.deletePage')}
-                onPress={() => setToDelete(item)}
-              >
-                <Ionicons name="trash-outline" size={20} color={colors.muted} />
-              </Pressable>
             </View>
           ))}
           <Link href="/capture" asChild>
             <Button kind="secondary" label={t('texts.addPage')} style={styles.add} />
           </Link>
+          <Text style={styles.note}>
+            {ownTexts.length + pages.length > 0 ? `${t('texts.holdToDelete')} ` : ''}
+            {t('texts.onPhoneOnly')}
+          </Text>
         </Animated.ScrollView>
         {dialogs}
       </View>
@@ -434,7 +429,7 @@ const makeStyles = (colors: Palette) =>
     },
     pageBody: { flex: 1, paddingVertical: spacing.md },
     excerpt: { fontFamily: readingFont, fontSize: 17, lineHeight: 24, color: colors.text },
-    trash: { padding: spacing.sm },
+    note: { marginTop: spacing.xl, fontSize: 13, lineHeight: 19, color: colors.muted },
     tabs: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.sm, paddingTop: spacing.sm },
     add: { marginTop: spacing.lg },
     clear: { alignItems: 'center' },
@@ -451,7 +446,7 @@ const makeStyles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    forYou: { color: colors.text, fontWeight: '600' },
+    forYou: { color: colors.text },
     card: {
       paddingVertical: spacing.md,
       borderBottomWidth: StyleSheet.hairlineWidth,

@@ -843,6 +843,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   stands at 24 like the content under it
   (`headerTitleContainerStyle`), the last icon likewise. Seen in the
   browser, not on the phone.
+  Seventh group, the texts tab (the owner, 2026-12-30): under
+  "Benimkiler" a text or a scanned page is deleted by a long press on
+  its row (the trash icons are gone; one muted line at the end says so
+  and says once that these stay on the phone), a scanned page shows its
+  time beside the date, the chip has no count, and "Sana göre" in a
+  row is regular weight. Not done: the number of words saved from a
+  page (an entry does not point to its page), and the chip "Yarım" is
+  unchanged. Seen in the browser (not the long press), not on the
+  phone.
 - A row or button looks pressed only after the finger has rested on it
   for 130 ms (`PRESS_DELAY` in `src/components/pressDelay.ts`, as
   `unstable_pressDelay` on every `Pressable` with a ripple; the owner,
