@@ -63,6 +63,10 @@ jobs:
         with:
           name: readdy-test-apk
           path: readdy-test.apk
+          # The APK is handed out as the apk-latest pre-release below; this
+          # copy only shows that the build made one. Kept a day, so that the
+          # copies do not fill the account's storage.
+          retention-days: 1
 
       - name: Publish as the apk-latest pre-release
         env:
