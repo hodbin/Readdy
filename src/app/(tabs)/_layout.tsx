@@ -13,6 +13,9 @@ import { loadReviewSettings } from '@/db/reviewSettings';
 import { syncReminders } from '@/device/reminders';
 import { setDueCount, useDueCount } from '@/review/dueStore';
 
+/** How long one tab takes to fade into another. */
+const TAB_FADE_MS = 180;
+
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 /** An icon in the header that opens another screen. */
@@ -81,6 +84,9 @@ export default function TabsLayout() {
         // All the tabs are built at the start: built on the first visit, a
         // tab was seen being laid out (the owner, 2026-12-22).
         lazy: false,
+        // A tab fades into the next one (a trial, the owner 2026-12-31).
+        animation: 'fade',
+        transitionSpec: { animation: 'timing', config: { duration: TAB_FADE_MS } },
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
         headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },

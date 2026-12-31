@@ -14,7 +14,7 @@ export default function BooksLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: 'none',
+        animation: 'fade',
         contentStyle: { backgroundColor: colors.background },
       }}
     />

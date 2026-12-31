@@ -23,8 +23,9 @@ function Screens() {
           headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
-          // Screens change at once, like a page turn on an e-reader: no slide, no fade.
-          animation: 'none',
+          // Every screen changes with a short fade (a trial, the owner
+          // 2026-12-31); never a slide, which would read like a page turn.
+          animation: 'fade',
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -32,13 +33,7 @@ function Screens() {
         {/* The reader draws its own header. Switched off here, not by the screen:
             the phone's header stood for a frame while a text was being found,
             and taking it away resized the screen (a black band at the bottom). */}
-        <Stack.Screen
-          name="reader/[id]"
-          // A text opens and closes with a short fade (a trial, the owner
-          // 2026-12-31): its first frame is the finished page now, so the
-          // fade no longer runs over a page being laid out.
-          options={{ title: '', headerShown: false, animation: 'fade' }}
-        />
+        <Stack.Screen name="reader/[id]" options={{ title: '', headerShown: false }} />
         <Stack.Screen name="quiz/[id]" options={{ title: t('quiz.title') }} />
         <Stack.Screen name="add-word" options={{ title: t('addWord.title') }} />
         <Stack.Screen name="import" options={{ title: t('import.title') }} />
