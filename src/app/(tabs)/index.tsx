@@ -233,7 +233,7 @@ export default function HomeScreen() {
           <SectionLabel rule>
             {t(book.read > 0 || book.openedAt !== null ? 'home.bookGoOn' : 'home.book')}
           </SectionLabel>
-          <Link href={{ pathname: '/book/[id]', params: { id: book.book.id } }} asChild>
+          <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
             <Pressable
               style={styles.book}
               unstable_pressDelay={PRESS_DELAY}

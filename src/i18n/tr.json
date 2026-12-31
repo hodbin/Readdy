@@ -535,6 +535,7 @@
   },
   "books": {
     "empty": "Henüz kitap yok",
+    "back": "Kitaplara dön",
     "chaptersRead": "{{read}} / {{all}} bölüm",
     "finished": "Bitti"
   }

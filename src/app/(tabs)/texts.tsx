@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { Link, useFocusEffect, useNavigation } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View, type FlatList } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
@@ -157,6 +157,19 @@ export default function TextsScreen() {
     mine: t('texts.tabMine'),
   };
   const bar = useHidingBar(false);
+  const list = useRef<FlatList<ReadingText>>(null);
+  const navigation = useNavigation();
+  const resetBar = bar.reset;
+  // A press on the tab leads to its first screen: the texts, from the start.
+  useEffect(
+    () =>
+      navigation.addListener('tabPress' as never, () => {
+        setTab('texts');
+        resetBar();
+        list.current?.scrollToOffset({ offset: 0, animated: false });
+      }),
+    [navigation, resetBar],
+  );
 
   const tabs = (
     <View style={styles.tabs}>
@@ -352,6 +365,7 @@ export default function TextsScreen() {
     <View style={styles.screen}>
       {top}
       <Animated.FlatList
+        ref={list}
         onScroll={bar.onScroll}
         scrollEventThrottle={16}
         data={listed}

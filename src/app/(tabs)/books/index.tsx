@@ -1,5 +1,5 @@
-import { Link, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { Link, useFocusEffect, useNavigation } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -18,6 +18,16 @@ export default function BooksScreen() {
   const { t } = useTranslation();
   const db = useDb();
   const [readIds, setReadIds] = useState<ReadonlySet<string> | null>(null);
+
+  const list = useRef<FlatList>(null);
+  const navigation = useNavigation();
+  // A press on the tab shows the list from its start.
+  useEffect(() => {
+    const tabs = navigation.getParent();
+    return tabs?.addListener('tabPress' as never, () => {
+      list.current?.scrollToOffset({ offset: 0, animated: false });
+    });
+  }, [navigation]);
 
   useFocusEffect(
     useCallback(() => {
@@ -39,6 +49,7 @@ export default function BooksScreen() {
 
   return (
     <FlatList
+      ref={list}
       data={visibleBooks(SHOW_DRAFTS)}
       keyExtractor={(book) => book.id}
       extraData={readIds}
@@ -48,7 +59,7 @@ export default function BooksScreen() {
         const chapters = chaptersOf(item, SHOW_DRAFTS);
         const read = chapters.filter((chapter) => readIds.has(chapter.id)).length;
         return (
-          <Link href={{ pathname: '/book/[id]', params: { id: item.id } }} asChild>
+          <Link href={{ pathname: '/books/[id]', params: { id: item.id } }} asChild>
             <Pressable
               style={styles.row}
               unstable_pressDelay={PRESS_DELAY}

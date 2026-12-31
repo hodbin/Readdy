@@ -918,6 +918,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the
   browser (where the kept answers do not persist, so the suggestions by
   level were not seen); not on the phone.
+- A book opens inside the books tab, with the tab bar (asked by the owner
+  2026-12-31): the tab is a stack of its own (`(tabs)/books/_layout.tsx`,
+  `index.tsx`, `[id].tsx`, route `/books/<id>`) without a header; the
+  header stays the tab's, and the book screen gives it a back arrow while
+  it is open (`setOptions` on the parent). A press on a tab leads to its
+  first screen: the books tab to the list from its start, the texts tab
+  to "Metinler" from its start (`tabPress` listeners in the screens). A
+  book opened from the home tab goes back to the list of books. Seen in
+  the browser, not on the phone.
 - Before an answer the review card's buttons ("Bilmiyorum", "Kontrol
   et", "Cevabı göster") stand right under the card, 44 high, with the
   quiet link (first letters, cannot listen) under them, not at the
