@@ -811,8 +811,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   owner, 2026-12-30): the pager reports each place it was put a moment
   late, and a late report was taken for a pull. While the bar is used
   the pager's reports are quiet (`stripQuiet`, as after a rotation).
-  The fault was not reproduced in the browser; not confirmed on the
-  phone.
+  The fault was not reproduced in the browser; the owner confirmed on
+  the phone that it is gone (2026-12-31).
   Fourth group, the words tab (the owner, 2026-12-29): a row shows at
   most two lines of the sentence and two of the meaning (upright,
   muted) and one line of source and next review ("The Piano Upstairs ·
@@ -1281,8 +1281,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   from Expo's servers instead: `.eas/workflows/publish-update.yml`, started
   by hand through the Expo connector (`workflow_run` with the branch), about
   two minutes of the free plan's 60 workflow minutes a run. It runs no
-  checks: run `npm run check` first. Whether `EXPO_PUBLIC_SHOW_DRAFTS`
-  reaches the bundle that way is not confirmed. The APK workflow keeps its
+  checks: run `npm run check` first. The drafts are shown in an update
+  published that way (the owner, 2026-12-31). The APK workflow keeps its
   artifact one day only (the copies of 90 days were deleted).
 - The update runtime version is the app `version` in `app.json`. **Bump
   `version` whenever a native dependency or native config changes**, so an old
