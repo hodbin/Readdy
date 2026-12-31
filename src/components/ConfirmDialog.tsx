@@ -13,6 +13,12 @@ interface Props {
   destructive?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  /**
+   * A second, destructive way to go on. With it the three buttons stand one
+   * under another: two labels beside "cancel" do not fit in a row.
+   */
+  secondLabel?: string;
+  onSecond?: () => void;
 }
 
 /** A confirmation dialog in the app's own style, instead of the system alert. */
@@ -25,6 +31,8 @@ export function ConfirmDialog({
   destructive = false,
   onConfirm,
   onCancel,
+  secondLabel,
+  onSecond,
 }: Props) {
   const { styles } = useThemed(makeStyles);
   return (
@@ -40,15 +48,32 @@ export function ConfirmDialog({
         <Pressable style={styles.card} onPress={() => {}}>
           <Text style={styles.title}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
-          <View style={styles.buttons}>
-            <Button kind="secondary" label={cancelLabel} style={styles.button} onPress={onCancel} />
-            <Button
-              kind={destructive ? 'danger' : 'primary'}
-              label={confirmLabel}
-              style={styles.button}
-              onPress={onConfirm}
-            />
-          </View>
+          {secondLabel && onSecond ? (
+            <View style={styles.stack}>
+              <Button
+                kind={destructive ? 'danger' : 'primary'}
+                label={confirmLabel}
+                onPress={onConfirm}
+              />
+              <Button kind="dangerQuiet" label={secondLabel} onPress={onSecond} />
+              <Button kind="secondary" label={cancelLabel} onPress={onCancel} />
+            </View>
+          ) : (
+            <View style={styles.buttons}>
+              <Button
+                kind="secondary"
+                label={cancelLabel}
+                style={styles.button}
+                onPress={onCancel}
+              />
+              <Button
+                kind={destructive ? 'danger' : 'primary'}
+                label={confirmLabel}
+                style={styles.button}
+                onPress={onConfirm}
+              />
+            </View>
+          )}
         </Pressable>
       </Pressable>
     </Modal>
@@ -77,4 +102,5 @@ const makeStyles = (colors: Palette) =>
     message: { marginTop: spacing.sm, fontSize: 15, lineHeight: 22, color: colors.muted },
     button: { flex: 1 },
     buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg },
+    stack: { gap: spacing.sm, marginTop: spacing.lg },
   });

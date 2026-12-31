@@ -16,6 +16,7 @@ import {
 import { AnswerOption } from '@/components/AnswerOption';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { GlossedSentence } from '@/components/GlossedSentence';
 import { ProgressLine } from '@/components/ProgressLine';
 import { SectionLabel } from '@/components/SectionLabel';
@@ -46,6 +47,7 @@ import {
   listWordProgress,
   nextDueTime,
   recordReview,
+  setWordSuspended,
   undoReview,
   type ReviewItem,
   type TodayStats,
@@ -55,7 +57,7 @@ import {
   loadReviewSettings,
   type ReviewSettings,
 } from '@/db/reviewSettings';
-import { listWords, updateNote, type SavedWord } from '@/db/savedWords';
+import { deleteWord, listWords, updateNote, type SavedWord } from '@/db/savedWords';
 import { answerFeedback } from '@/device/haptics';
 import { syncReminders } from '@/device/reminders';
 import { speakEnglish, stopSpeaking } from '@/device/speech';
@@ -255,6 +257,8 @@ export default function ReviewScreen() {
   /** The last answer, kept so it can be taken back. */
   const [last, setLast] = useState<{ before: Item; logId: number } | null>(null);
   const [editing, setEditing] = useState(false);
+  /** The question "never ask this again?" is open. */
+  const [dropping, setDropping] = useState(false);
   const [hinted, setHinted] = useState(false);
   /** Positions of the tiles put down so far in a sentence being built. */
   const [built, setBuilt] = useState<number[]>([]);
@@ -447,6 +451,36 @@ export default function ReviewScreen() {
       setDueCount(rest.length);
       setAnswered((n) => Math.max(0, n - 1));
       setLast(null);
+      resetCard();
+    } catch {
+      await load('due');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  /**
+   * The user knows this word for good: it leaves the review (its schedule is
+   * kept, the words tab can bring it back) or the saved words altogether.
+   * Not an answer: nothing is logged and the count of answers stays.
+   */
+  const onDrop = async (remove: boolean) => {
+    setDropping(false);
+    if (!current || !queue || saving) return;
+    const wordId = current.word.id;
+    setSaving(true);
+    try {
+      if (remove) await deleteWord(db, wordId);
+      else await setWordSuspended(db, wordId, true);
+      const rest = queue.filter((item) => item.word.id !== wordId);
+      if (rest.length === 0) {
+        await load('due');
+        return;
+      }
+      if (remove) setWords(words.filter((word) => word.id !== wordId));
+      if (last?.before.word.id === wordId) setLast(null);
+      setQueue(rest);
+      if (mode === 'due') setDueCount(rest.length);
       resetCard();
     } catch {
       await load('due');
@@ -654,14 +688,13 @@ export default function ReviewScreen() {
         <Text style={styles.remaining}>
           {t(practice ? 'review.practiceRemaining' : 'review.remaining', { n: queue.length })}
         </Text>
-        {practice ? (
-          <TextLink label={t('review.finish')} onPress={() => void load('due')} />
-        ) : (
-          last &&
-          !result && (
+        <View style={styles.topLinks}>
+          {!practice && last && !result && (
             <TextLink label={t('review.undo')} disabled={saving} onPress={() => void onUndo()} />
-          )
-        )}
+          )}
+          <TextLink label={t('review.drop')} disabled={saving} onPress={() => setDropping(true)} />
+          {practice && <TextLink label={t('review.finish')} onPress={() => void load('due')} />}
+        </View>
       </View>
 
       <ProgressLine fraction={answered / (answered + queue.length)} />
@@ -1035,6 +1068,17 @@ export default function ReviewScreen() {
           onClose={() => setEditing(false)}
         />
       )}
+      <ConfirmDialog
+        visible={dropping}
+        title={t('review.dropTitle', { word: current.word.surface })}
+        message={t('review.dropMessage')}
+        confirmLabel={t('review.dropSuspend')}
+        secondLabel={t('review.dropDelete')}
+        cancelLabel={t('words.cancel')}
+        onConfirm={() => void onDrop(false)}
+        onSecond={() => void onDrop(true)}
+        onCancel={() => setDropping(false)}
+      />
     </KeyboardAvoidingView>
   );
 }
@@ -1054,6 +1098,7 @@ const makeStyles = (colors: Palette) =>
       alignItems: 'center',
       minHeight: 44,
     },
+    topLinks: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     remaining: { color: colors.muted, fontSize: 12, letterSpacing: 0.5 },
     // A little above the middle: the question does not jump far when answered,
     // and the options stay within reach of a thumb.

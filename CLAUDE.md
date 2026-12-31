@@ -114,6 +114,10 @@ the owner to start the next.
   parts they used, and several figures rest on Wikipedia alone (their
   reports name them): check facts when the owner asks. Britannica, the CDC,
   Ethnologue, UNESCO and GS1 also refuse automated reading.
+- **Every text and book chapter is `reviewed` (the owner, 2026-12-31:**
+  nearly all read, all to be marked; 44 texts and 40 chapters). The notes
+  above that say "awaiting the owner's read-through" are history. A new
+  text still starts as `draft`.
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
@@ -279,6 +283,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   header) shows this week and the one before: answers, share right, days
   studied, words added, texts read and the words missed most. A week starts
   on Monday at the hour the study day starts.
+- A card has the link "Artık sorma" above it (asked by the owner
+  2026-12-31, for a word known for good): a dialog with three buttons
+  (`ConfirmDialog` with `secondLabel`) takes the word out of the review
+  (suspended, as "Bunu artık sorma" in the words tab; it can be brought
+  back there) or deletes it from the saved words. It is not an answer:
+  nothing is logged. Seen in the browser in free practice, not on the
+  phone.
 - When nothing is due the user can start free practice (`getPracticeItems`),
   which never changes a schedule or writes to the log.
 - Every answer is logged in `review_log` (kept for the weekly summary and for
