@@ -1,4 +1,5 @@
 import { estimateAnalysis } from '../estimate';
+import { splitLong } from '../book';
 import { countWords, suggestTitle, toBlocks, toParagraphs } from '../plainText';
 
 describe('toParagraphs', () => {
@@ -59,5 +60,51 @@ describe('estimateAnalysis', () => {
     expect(estimateAnalysis(400, rates)).toEqual({ minutes: 3, usd: 0.2 });
     expect(estimateAnalysis(1001, rates)).toEqual({ minutes: 5, usd: 0.51 });
     expect(estimateAnalysis(0, rates)).toEqual({ minutes: 0, usd: 0 });
+  });
+});
+
+describe('splitLong', () => {
+  const sentence = (n: number) => Array.from({ length: n }, () => 'word').join(' ') + '.';
+  it('leaves a chapter within the limit as it is', () => {
+    const book = { title: 'B', chapters: [{ title: 'One', paragraphs: [[sentence(50)]] }] };
+    expect(splitLong(book, 100)).toBe(book);
+  });
+
+  it('cuts a longer chapter into parts of whole paragraphs, none over the limit', () => {
+    const paragraphs = Array.from({ length: 25 }, () => [sentence(10)]);
+    const { chapters } = splitLong(
+      { title: 'B', chapters: [{ title: 'One', paragraphs, kinds: 'h' + 'p'.repeat(24) }] },
+      100,
+    );
+    expect(chapters.map((one) => one.part)).toEqual([
+      [1, 3],
+      [2, 3],
+      [3, 3],
+    ]);
+    expect(chapters.flatMap((one) => one.paragraphs)).toEqual(paragraphs);
+    for (const one of chapters) expect(countWords(one.paragraphs)).toBeLessThanOrEqual(100);
+    expect(chapters[0].kinds?.[0]).toBe('h');
+    expect(chapters[1].kinds).toBeUndefined();
+  });
+
+  it('cuts a single paragraph over the limit at its sentences and moves the figures along', () => {
+    const figure = { page: 0, box: [0, 0, 1, 1] as [number, number, number, number], aspect: 1 };
+    const { chapters } = splitLong(
+      {
+        title: '',
+        chapters: [
+          {
+            title: '',
+            paragraphs: [Array.from({ length: 30 }, () => sentence(10)), [sentence(10)]],
+            figures: [{ ...figure, paragraph: 1 }],
+          },
+        ],
+      },
+      100,
+    );
+    expect(chapters.length).toBeGreaterThan(2);
+    for (const one of chapters) expect(countWords(one.paragraphs)).toBeLessThanOrEqual(100);
+    const last = chapters[chapters.length - 1];
+    expect(last.figures).toEqual([{ ...figure, paragraph: last.paragraphs.length - 1 }]);
   });
 });

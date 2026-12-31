@@ -336,12 +336,14 @@ describe('pagesToBook', () => {
   it('keeps a short file whole and cuts a long one into parts of whole pages', () => {
     const sentence = `${'word '.repeat(999)}end.`;
     expect(pagesToBook([[sentence], [], [sentence]]).chapters).toMatchObject([{ pages: [1, 3] }]);
-    const long = pagesToBook(Array.from({ length: 30 }, () => [sentence]));
+    const long = pagesToBook(Array.from({ length: 46 }, () => [sentence]));
     expect(long.chapters.map((chapter) => chapter.pages)).toEqual([
       [1, 8],
       [9, 16],
       [17, 24],
-      [25, 30],
+      [25, 32],
+      [33, 40],
+      [41, 46],
     ]);
   });
 });

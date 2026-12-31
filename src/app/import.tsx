@@ -22,7 +22,7 @@ import {
 import { discardImportCopy, pickImportFile } from '@/device/importFile';
 import { deleteOwnCover, saveOwnCover } from '@/device/ownCovers';
 import { deletePageImages, drawFigures } from '@/device/pageImages';
-import { pagesToBook, type Book } from '@/import/book';
+import { pagesToBook, splitLong, type Book } from '@/import/book';
 import { readDocx } from '@/import/docx';
 import { readEpub } from '@/import/epub';
 import { estimateAnalysis } from '@/import/estimate';
@@ -33,6 +33,7 @@ import { PRESS_DELAY } from '@/components/pressDelay';
 const withoutExtension = (name: string) => name.replace(/\.\w+$/, '');
 
 type BookKind = 'epub' | 'docx' | 'pdf';
+type Picked = { name: string; kind: BookKind | 'txt' | 'paste'; epub: Book };
 
 /** Reads a picked book or document; the error is an i18n key. */
 function readBook(kind: BookKind, bytes: Uint8Array): { book: Book } | { error: string } {
@@ -70,7 +71,20 @@ export default function ImportScreen() {
   const [file, setFile] = useState<{ name: string; text: string } | null>(null);
   /** A text that came with its explanations; shown and saved as it is. */
   const [annotated, setAnnotated] = useState<{ name: string; text: AnnotatedText } | null>(null);
-  const [book, setBook] = useState<{ name: string; kind: BookKind; epub: Book } | null>(null);
+  const [picked, setBook] = useState<Picked | null>(null);
+  // A pasted text or a .txt over the limit is brought in as a book of parts.
+  const plain = file?.text ?? pasted;
+  const long = useMemo<Picked | null>(() => {
+    if (picked || annotated) return null;
+    const all = toParagraphs(plain);
+    if (countWords(all) <= MAX_IMPORT_WORDS) return null;
+    return {
+      name: file?.name ?? '',
+      kind: file ? 'txt' : 'paste',
+      epub: splitLong({ title: '', chapters: [{ title: '', paragraphs: all }] }),
+    };
+  }, [picked, annotated, plain, file]);
+  const book = picked ?? long;
   /** The copy of the picked PDF, kept until its pages have been drawn for the figures. */
   const pdfCopy = useRef<string | null>(null);
   const dropPdfCopy = () => {
@@ -96,14 +110,15 @@ export default function ImportScreen() {
         ? annotated.text.paragraphs
         : book
           ? (book.epub.chapters[chapter]?.paragraphs ?? [])
-          : toParagraphs(file?.text ?? pasted),
-    [annotated, book, chapter, file, pasted],
+          : toParagraphs(plain),
+    [annotated, book, chapter, plain],
   );
   const single = book?.epub.chapters.length === 1;
-  const asBook = book !== null && !single && whole;
+  const asBook = book !== null && !single && (whole || long !== null);
   const taken = useMemo(
-    () => chapterWords.map((_, index) => index).filter((index) => !left.has(index)),
-    [chapterWords, left],
+    () =>
+      chapterWords.map((_, index) => index).filter((index) => long !== null || !left.has(index)),
+    [chapterWords, left, long],
   );
   const words = useMemo(
     () =>
@@ -115,15 +130,21 @@ export default function ImportScreen() {
 
   const chapterTitle = (index: number) => {
     const one = book?.epub.chapters[index];
-    if (one?.title) return one.title;
-    if (one?.pages) return t('import.pages', { from: one.pages[0], to: one.pages[1] });
-    return t('import.chapterNoTitle', { n: index + 1 });
+    const [part, parts] = one?.part ?? [0, 0];
+    // A text cut only because of its length: its parts are all there is to name.
+    if (long) return t('import.partOnly', { n: part, all: parts });
+    const name = one?.title
+      ? one.title
+      : one?.pages
+        ? t('import.pages', { from: one.pages[0], to: one.pages[1] })
+        : t('import.chapterNoTitle', { n: index + 1 });
+    return part > 0 ? t('import.partOf', { name, n: part, all: parts }) : name;
   };
   const suggested = annotated
     ? annotated.text.title
     : book
       ? [
-          book.epub.title || withoutExtension(book.name),
+          book.epub.title || withoutExtension(book.name) || suggestTitle(paragraphs),
           ...(single || asBook ? [] : [chapterTitle(chapter)]),
         ].join(' · ')
       : file
@@ -134,13 +155,13 @@ export default function ImportScreen() {
     setError(null);
     setBusy(true);
     try {
-      const picked = await pickImportFile();
-      if (!picked) return;
+      const chosen = await pickImportFile();
+      if (!chosen) return;
       dropPdfCopy();
-      if (picked.kind === 'pdf') pdfCopy.current = picked.uri;
-      if (picked.kind === 'unsupported') return setError(t('import.errorUnsupported'));
-      if (picked.kind === 'annotated') {
-        const result = readAnnotatedText(picked.text, EXPLANATION_LANGUAGE);
+      if (chosen.kind === 'pdf') pdfCopy.current = chosen.uri;
+      if (chosen.kind === 'unsupported') return setError(t('import.errorUnsupported'));
+      if (chosen.kind === 'annotated') {
+        const result = readAnnotatedText(chosen.text, EXPLANATION_LANGUAGE);
         if (!result.ok) {
           return setError(
             t(
@@ -152,36 +173,32 @@ export default function ImportScreen() {
         }
         setBook(null);
         setFile(null);
-        setAnnotated({ name: picked.name, text: result.text });
+        setAnnotated({ name: chosen.name, text: result.text });
         return;
       }
       setAnnotated(null);
-      if (picked.kind === 'txt') {
+      if (chosen.kind === 'txt') {
         setBook(null);
-        setFile({ name: picked.name, text: picked.text });
+        setFile({ name: chosen.name, text: chosen.text });
         return;
       }
       // Let the "busy" state reach the screen before a long file is read.
       await new Promise((resolve) => setTimeout(resolve, 30));
-      const result = readBook(picked.kind, picked.bytes);
+      const result = readBook(chosen.kind, chosen.bytes);
       if ('error' in result) {
         dropPdfCopy();
         return setError(t(result.error));
       }
       setFile(null);
       setChapter(0);
-      // A book is taken whole; its very short parts (cover, contents) and the
-      // ones over the limit are left out until the user says otherwise.
-      const sizes = result.book.chapters.map((one) => countWords(one.paragraphs));
-      setWhole(picked.kind === 'epub');
-      setLeft(
-        new Set(
-          sizes.flatMap((size, index) =>
-            size < SHORT_PART_WORDS || size > MAX_IMPORT_WORDS ? [index] : [],
-          ),
-        ),
-      );
-      setBook({ name: picked.name, kind: picked.kind, epub: result.book });
+      // A book is taken whole; its very short parts (cover, contents) are
+      // left out until the user says otherwise. A chapter over the limit
+      // stands in parts.
+      const read = splitLong(result.book);
+      const sizes = read.chapters.map((one) => countWords(one.paragraphs));
+      setWhole(chosen.kind === 'epub');
+      setLeft(new Set(sizes.flatMap((size, index) => (size < SHORT_PART_WORDS ? [index] : []))));
+      setBook({ name: chosen.name, kind: chosen.kind, epub: read });
     } catch {
       setError(t('import.errorFile'));
     } finally {
@@ -298,10 +315,10 @@ export default function ImportScreen() {
           onPress={onPick}
         />
 
-        {(file || book || annotated) && (
+        {(file || picked || annotated) && (
           <View style={styles.fileRow}>
             <Text style={styles.fileName} numberOfLines={1}>
-              {t('import.file', { name: (file ?? book ?? annotated)?.name })}
+              {t('import.file', { name: (file ?? picked ?? annotated)?.name })}
             </Text>
             <TextLink
               label={t('import.removeFile')}
@@ -316,14 +333,14 @@ export default function ImportScreen() {
           </View>
         )}
 
-        {book && !single && (
+        {picked && !single && (
           <>
             <View style={styles.how}>
               <Chip label={t('import.wholeBook')} selected={whole} onPress={() => setWhole(true)} />
               <Chip label={t('import.onePart')} selected={!whole} onPress={() => setWhole(false)} />
             </View>
             <SectionLabel>{t(whole ? 'import.chaptersOfBook' : 'import.chapters')}</SectionLabel>
-            {book.epub.chapters.map((one, index) => (
+            {picked.epub.chapters.map((one, index) => (
               <Pressable
                 key={index}
                 style={styles.chapter}
@@ -332,7 +349,6 @@ export default function ImportScreen() {
                 onPress={() => {
                   setError(null);
                   if (!whole) return setChapter(index);
-                  if (chapterWords[index] > MAX_IMPORT_WORDS) return;
                   const next = new Set(left);
                   if (!next.delete(index)) next.add(index);
                   setLeft(next);
@@ -349,16 +365,14 @@ export default function ImportScreen() {
                   {chapterTitle(index)}
                 </Text>
                 <Text style={styles.chapterWords}>
-                  {chapterWords[index] > MAX_IMPORT_WORDS
-                    ? t('import.chapterTooLong')
-                    : t('texts.wordCount', { n: chapterWords[index] })}
+                  {t('texts.wordCount', { n: chapterWords[index] })}
                 </Text>
               </Pressable>
             ))}
           </>
         )}
 
-        {!file && !book && !annotated && (
+        {!file && !picked && !annotated && (
           <>
             <SectionLabel>{t('import.paste')}</SectionLabel>
             <Field
@@ -394,7 +408,10 @@ export default function ImportScreen() {
           <>
             <Text style={styles.summary}>
               {asBook
-                ? t('import.bookSummary', { chapters: taken.length, words })
+                ? t(long ? 'import.longSummary' : 'import.bookSummary', {
+                    chapters: taken.length,
+                    words,
+                  })
                 : t('import.summary', { words, paragraphs: paragraphs.length })}
             </Text>
             {tooLong ? (

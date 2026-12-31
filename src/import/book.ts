@@ -32,6 +32,8 @@ export interface Chapter {
    * c the caption of a figure or a table, s small print (the references).
    */
   kinds?: string;
+  /** Which part it is of a chapter too long for one text, and of how many. */
+  part?: [number, number];
 }
 
 export interface Book {
@@ -42,6 +44,88 @@ export interface Book {
   author?: string;
   /** Its cover picture as the file holds it. */
   cover?: { bytes: Uint8Array; type: 'jpg' | 'png' };
+}
+
+const wordsOf = (sentences: string[]) => countWords([sentences]);
+
+/** A paragraph longer than `limit` as several of whole sentences. */
+function cutParagraph(sentences: string[], limit: number): string[][] {
+  const pieces: string[][] = [];
+  let words = 0;
+  for (const sentence of sentences) {
+    const size = wordsOf([sentence]);
+    if (pieces.length === 0 || words + size > limit) {
+      pieces.push([]);
+      words = 0;
+    }
+    pieces[pieces.length - 1].push(sentence);
+    words += size;
+  }
+  return pieces;
+}
+
+/**
+ * One chapter as it is when it fits `limit` words, otherwise as parts of
+ * whole paragraphs, about equally long, each marked with `part`. Figures
+ * and kinds go with their paragraphs.
+ */
+function splitChapter(chapter: Chapter, limit: number): Chapter[] {
+  if (countWords(chapter.paragraphs) <= limit) return [chapter];
+  // A single paragraph over the limit is cut at its sentences first.
+  const paragraphs: string[][] = [];
+  let kinds = '';
+  /** Where each paragraph of the chapter starts among the cut ones. */
+  const moved: number[] = [];
+  chapter.paragraphs.forEach((paragraph, index) => {
+    moved.push(paragraphs.length);
+    const pieces = wordsOf(paragraph) > limit ? cutParagraph(paragraph, limit) : [paragraph];
+    paragraphs.push(...pieces);
+    kinds += (chapter.kinds?.[index] ?? 'p').repeat(pieces.length);
+  });
+  moved.push(paragraphs.length);
+  const sizes = paragraphs.map(wordsOf);
+  const total = sizes.reduce((sum, size) => sum + size, 0);
+  const count = Math.ceil(total / limit);
+  const aim = total / count;
+  // The paragraph each part starts with.
+  const starts = [0];
+  let words = 0;
+  let done = 0;
+  sizes.forEach((size, index) => {
+    const full = words > 0 && (words + size > limit || done + words >= aim * starts.length);
+    if (full) {
+      starts.push(index);
+      done += words;
+      words = 0;
+    }
+    words += size;
+  });
+  return starts.map((from, part) => {
+    const to = starts[part + 1] ?? paragraphs.length;
+    const figures = (chapter.figures ?? [])
+      .map((figure) => ({ ...figure, paragraph: moved[figure.paragraph] }))
+      .filter(
+        (figure) =>
+          figure.paragraph >= from &&
+          (figure.paragraph < to || (to === paragraphs.length && figure.paragraph === to)),
+      )
+      .map((figure) => ({ ...figure, paragraph: figure.paragraph - from }));
+    const own = kinds.slice(from, to);
+    return {
+      title: chapter.title,
+      paragraphs: paragraphs.slice(from, to),
+      ...(chapter.pages ? { pages: chapter.pages } : {}),
+      ...(figures.length > 0 ? { figures } : {}),
+      ...(/[^p]/.test(own) ? { kinds: own } : {}),
+      part: [part + 1, starts.length] as [number, number],
+    };
+  });
+}
+
+/** A book in which no chapter is longer than `limit` words: a longer one stands in parts. */
+export function splitLong(book: Book, limit: number = MAX_IMPORT_WORDS): Book {
+  const chapters = book.chapters.flatMap((chapter) => splitChapter(chapter, limit));
+  return chapters.length === book.chapters.length ? book : { ...book, chapters };
 }
 
 // A long PDF is offered in parts of about this many words.

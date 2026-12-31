@@ -5,7 +5,7 @@
 import { toPageText, type PageText } from '@/capture/pageText';
 
 /** The most words one imported text may have; a book comes in chapter by chapter. */
-export const MAX_IMPORT_WORDS = 20000;
+export const MAX_IMPORT_WORDS = 40000;
 
 // A line longer than this was not wrapped by hand: it is a whole paragraph.
 const WRAPPED_LINE_MAX = 100;

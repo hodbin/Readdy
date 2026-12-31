@@ -48,7 +48,8 @@ the owner to start the next.
 - **M6 (current, started 2026-12-18):** the user's own texts. Done so far,
   all on the device: import by paste, .txt, or a part of an EPUB without DRM,
   a Word .docx or a PDF with text in it (added at the owner's request
-  2026-12-19; `src/app/import.tsx`, `src/import/`), at most 20,000 words,
+  2026-12-19; `src/app/import.tsx`, `src/import/`), at most 40,000 words a
+  text (20,000 until 2026-12-31),
   kept in
   SQLite (`own_texts`, `src/db/ownTexts.ts`), listed under "Kendi
   metinlerim" in the texts tab and opened in the same reader without
@@ -360,7 +361,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   screen; an EPUB starts as the whole book. Every part taken becomes an
   own text that points to a row of `own_books` (`book_id`, `book_order`,
   migration 15; `addOwnBook`, `listOwnBooks`, `getOwnBook`,
-  `nextOwnChapter`, `deleteOwnBook`). The limit of 20,000 words holds for
+  `nextOwnChapter`, `deleteOwnBook`). The word limit holds for
   a chapter, not for the book; parts under 150 words (cover, contents)
   and over the limit start left out, and the user ticks which go in. A
   chapter's opening paragraph is dropped when it only repeats its title.
@@ -371,7 +372,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   also returns the chapters (`bookId`): the home tab needs their titles,
   the texts tab leaves them out. Seen in the browser with a small EPUB
   made for the test (not the next-chapter button, not a real book, not
-  the phone). A chapter over the limit is not split yet.
+  the phone).
   Later the same day (the owner): an own book also stands in the books
   tab, first, under "Benim kitaplarım" (the app's own under "Readdy
   kitapları"), and its screen is in that tab's stack
@@ -387,6 +388,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`inBook`). `useTabBack` (`src/components/tabBack.tsx`) gives a screen
   inside a tab's stack the back arrow in the tab's header. Seen in the
   browser (the cover through a stand-in for the file), not on the phone.
+  The limit is 40,000 words a text since 2026-12-31 (the owner's word;
+  `MAX_IMPORT_WORDS`; not measured on the phone how the reader does with
+  such a text), and nothing is refused for its length: `splitLong`
+  (`src/import/book.ts`, tested) puts a chapter over the limit into parts
+  of whole paragraphs, about equally long ("Chapter 7 (1/2)",
+  `Chapter.part`), and a pasted text or a .txt over the limit is saved as
+  a book of parts ("Kısım 1 / 3"). Only an annotated text over the limit
+  is still refused. Seen in the browser with a pasted text of about
+  100,000 words.
 - The reader's screen component only finds the text (in-app: at once; own:
   from the database) and hands it to `Reader`. An own text has no level;
   without explanations a tapped word shows what that form means in the app's texts
