@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { EmptyState } from '@/components/EmptyState';
 import { useHidingBar } from '@/components/hidingBar';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
@@ -359,16 +360,11 @@ export default function TextsScreen() {
         contentContainerStyle={listPadding}
         ListEmptyComponent={
           filtered ? (
-            <View>
-              <Text style={styles.empty}>{t('texts.noneInFilter')}</Text>
-              <TextLink
-                label={t('texts.clearFilter')}
-                style={styles.clear}
-                onPress={() => changeFilter(NO_FILTER)}
-              />
-            </View>
+            <EmptyState title={t('texts.noneInFilter')} text={t('texts.noneInFilterText')}>
+              <TextLink label={t('texts.clearFilter')} onPress={() => changeFilter(NO_FILTER)} />
+            </EmptyState>
           ) : (
-            <Text style={styles.empty}>{t('texts.empty')}</Text>
+            <EmptyState title={t('texts.empty')} />
           )
         }
         renderItem={({ item }) => {
@@ -432,7 +428,6 @@ const makeStyles = (colors: Palette) =>
     note: { marginTop: spacing.xl, fontSize: 13, lineHeight: 19, color: colors.muted },
     tabs: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.sm, paddingTop: spacing.sm },
     add: { marginTop: spacing.lg },
-    clear: { alignItems: 'center' },
     sectionNext: { marginTop: spacing.xl },
     filterBar: {
       flexDirection: 'row',

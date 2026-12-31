@@ -24,7 +24,7 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
         hitSlop={8}
         accessibilityRole="button"
         accessibilityLabel={label}
-        style={{ paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
+        style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md }}
       >
         <Ionicons name={icon} size={22} color={colors.text} />
       </Pressable>
@@ -97,12 +97,12 @@ export default function TabsLayout() {
         },
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 10 },
+        tabBarLabelStyle: { fontSize: 12 },
         // Beside the icon, not on it.
         tabBarBadgeStyle: {
           backgroundColor: colors.text,
           color: colors.background,
-          fontSize: 11,
+          fontSize: 12,
           marginLeft: 8,
           marginTop: -2,
         },

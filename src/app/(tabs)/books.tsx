@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BookCover } from '@/components/BookCover';
+import { EmptyState } from '@/components/EmptyState';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, visibleBooks } from '@/content/books';
@@ -42,7 +43,7 @@ export default function BooksScreen() {
       keyExtractor={(book) => book.id}
       extraData={readIds}
       contentContainerStyle={styles.list}
-      ListEmptyComponent={<Text style={styles.empty}>{t('books.empty')}</Text>}
+      ListEmptyComponent={<EmptyState title={t('books.empty')} />}
       renderItem={({ item }) => {
         const chapters = chaptersOf(item, SHOW_DRAFTS);
         const read = chapters.filter((chapter) => readIds.has(chapter.id)).length;
@@ -90,5 +91,4 @@ const makeStyles = (colors: Palette) =>
     title: { fontFamily: readingFont, fontSize: 19, lineHeight: 25, color: colors.text },
     author: { marginTop: 2, fontSize: 14, color: colors.text },
     meta: { marginTop: spacing.xs, fontSize: 13, color: colors.muted },
-    empty: { textAlign: 'center', color: colors.muted, marginTop: spacing.lg },
   });

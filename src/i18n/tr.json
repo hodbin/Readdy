@@ -59,9 +59,10 @@
       "started": "Yarım",
       "read": "Okundu"
     },
-    "noneInFilter": "Bu seçimde metin yok.",
+    "noneInFilter": "Bu seçimde metin yok",
+    "noneInFilterText": "Seviyeyi ya da durumu değiştir, ya da süzgeci kaldır.",
     "clearFilter": "Süzgeci kaldır",
-    "empty": "Henüz okunacak metin yok.",
+    "empty": "Henüz okunacak metin yok",
     "notFound": "Metin bulunamadı.",
     "tabTexts": "Metinler",
     "tabMine": "Benimkiler",
@@ -172,7 +173,7 @@
     "addByCamera": "Kamerayla ekle",
     "delete": "Sil",
     "deleteTitle": "Kayıt silinsin mi?",
-    "deleteMessage": "\"{{word}}\" listeden kaldırılacak.",
+    "deleteMessage": "\"{{word}}\" listeden kaldırılacak; tekrar ilerlemesi de silinir.",
     "cancel": "Vazgeç",
     "sourceManual": "Elle eklendi",
     "sourceCamera": "Kamerayla eklendi",
@@ -181,7 +182,7 @@
     "selectNone": "Seçimi kaldır",
     "deleteSelected": "Sil ({{n}})",
     "deleteManyTitle": "{{n}} kayıt silinsin mi?",
-    "deleteManyMessage": "Seçtiğin kayıtlar listeden kaldırılacak.",
+    "deleteManyMessage": "Seçtiğin kayıtlar listeden kaldırılacak; tekrar ilerlemeleri de silinir.",
     "search": "Kelime, cümle ya da notta ara",
     "noMatch": "Aramana uyan kayıt yok.",
     "filterAll": "Tümü",
@@ -528,7 +529,7 @@
     "summary": "Haftalık özet"
   },
   "books": {
-    "empty": "Henüz kitap yok.",
+    "empty": "Henüz kitap yok",
     "chaptersRead": "{{read}} / {{all}} bölüm",
     "finished": "Bitti"
   }

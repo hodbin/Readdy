@@ -876,6 +876,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   ink with an outlined mark; a `Chip` is at least 44 wide. Seen in the
   browser: settings and backup; not the first questions, the
   permission link or the phone. The summary was left as it is.
+  Last group, across the screens (the owner, 2026-12-31): the tab labels
+  and the badge are 12 px; a header icon of the tabs is 44 high; `muted`
+  is darker in the light look and lighter in "Loş", so that small muted
+  type has a contrast of at least 4.5 on the page, on `inset` and on
+  `selectedCard` (keep that when a palette changes); the two delete
+  dialogs of the words tab say that the review progress goes too; the
+  empty lists of the texts tab and the books tab are an `EmptyState`.
+  Seen in the browser (the light look), not on the phone. The owner
+  looked at everything of the earlier groups on the phone the same day:
+  all fine. The review's groups are done.
 - A row or button looks pressed only after the finger has rested on it
   for 130 ms (`PRESS_DELAY` in `src/components/pressDelay.ts`, as
   `unstable_pressDelay` on every `Pressable` with a ripple; the owner,
@@ -953,7 +963,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   session and await the owner's word; new texts get one when written. The
   "Taslak" badge is no longer shown in the list (the owner, 2026-12-22);
   the draft status and its rules are unchanged.
-- All three tabs are built when the app starts (`lazy: false`) and load
+- All the tabs are built when the app starts (`lazy: false`) and load
   their data then, not on the first visit: the owner saw a tab being laid
   out (2026-12-22). A tab reads everything before it shows anything. The
   review tab keeps an unanswered card as it is when the tab comes back.

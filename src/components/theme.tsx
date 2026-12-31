@@ -25,7 +25,8 @@ const light = {
   /** Slightly sunk areas inside a surface: inputs, answer options. */
   inset: '#F2EDE1',
   text: '#1F1E1C',
-  muted: '#777168',
+  // Small muted type keeps a contrast of 4.5 on the page, on `inset` and on `selectedCard`.
+  muted: '#6E685F',
   border: '#DDD6C7',
   /** The edge of a sheet that lies over a page of text: plainer to see than a border in the dark looks. */
   sheetEdge: '#DDD6C7',
@@ -86,7 +87,7 @@ const dim: Palette = {
   surface: '#33312D',
   inset: '#38352F',
   text: '#D4CEBF',
-  muted: '#9A9489',
+  muted: '#A8A297',
   border: '#4A463F',
   sheetEdge: '#7A7469',
   primary: '#D4CEBF',
