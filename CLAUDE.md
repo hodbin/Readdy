@@ -844,6 +844,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   first fix did that). The opening fade is 200 ms. In the browser, page
   mode at a kept place: about 70 ms from the mounted reader to the first
   words, about 230 ms to full. Not confirmed on the phone.
+  The same day the owner found a text left on its last page opening
+  empty in page mode until a page was turned. Not reproduced in the
+  browser. Likely cause: what follows the text gets a page of its own
+  only once its height is measured, the pager is sent to that new page
+  in the same moment and Android keeps it within what it held, a page
+  short, where nothing is drawn. Whenever the reader places the pager
+  its reports are now quiet for a moment (`stripQuiet`; an arrow ends
+  the quiet) and it is put in place again after 50, 200 and 500 ms. Not
+  confirmed on the phone.
   The options panel has
   "Tam ekran" (finding 8 of the second review: a full page has no empty
   paper to tap); in page mode a tap where the header or the page bar was

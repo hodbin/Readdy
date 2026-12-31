@@ -1667,10 +1667,25 @@ function Reader({
     }
     shownPage.current = page;
     const x = page * windowWidth;
-    if (!turned && Math.abs(stripX.current - x) < 0.5) return;
-    stripX.current = x;
-    stripAt.setValue(x);
-    stripRef.current?.scrollTo({ x, animated: false });
+    if (turned || Math.abs(stripX.current - x) >= 0.5) {
+      stripX.current = x;
+      stripAt.setValue(x);
+      stripRef.current?.scrollTo({ x, animated: false });
+    }
+    // Android does not take a place beyond what the pager holds at that
+    // moment: when the pages have just become more (what follows the text got
+    // a page of its own once its height was known), the pager stayed a page
+    // short, on a page that is not drawn (the owner saw an empty last page,
+    // 2026-12-31). What it reports meanwhile is no pull, and it is put in
+    // place again once the new pages are laid out.
+    stripQuiet.current = timeNow() + STRIP_QUIET_MS;
+    const again = () => {
+      if (stripHeld.current || fromPager.current !== null || aimRef.current !== null) return;
+      if (shownPage.current !== page) return;
+      stripRef.current?.scrollTo({ x, animated: false });
+    };
+    const timers = [50, 200, 500].map((ms) => setTimeout(again, ms));
+    return () => timers.forEach(clearTimeout);
   }, [mode, pageSet, page, windowWidth, starts.length, stripAt]);
   const spreadKey = `${layoutKey}:${mode}:${jumps}`;
   const beside = spread.key === spreadKey ? spread.beside : 0;
@@ -1970,6 +1985,8 @@ function Reader({
     setAim(next);
     setPicked(null);
     setNotice(null);
+    // What the pager reports from here on is the turn asked for.
+    stripQuiet.current = 0;
     stripRef.current?.scrollTo({ x: next * windowWidth, animated: true });
   };
   /** The bar under the page: the finger's place along it is a page. */
