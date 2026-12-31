@@ -38,6 +38,10 @@ export interface Book {
   /** Empty when the file gives none. */
   title: string;
   chapters: Chapter[];
+  /** Its author, when the file names one. */
+  author?: string;
+  /** Its cover picture as the file holds it. */
+  cover?: { bytes: Uint8Array; type: 'jpg' | 'png' };
 }
 
 // A long PDF is offered in parts of about this many words.

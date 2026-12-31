@@ -10,6 +10,7 @@ import {
   listOwnBooks,
   listOwnTexts,
   nextOwnChapter,
+  ownBookOf,
   ownTextId,
   parseOwnTextId,
   loadOwnExplanations,
@@ -215,13 +216,25 @@ describe('own books', () => {
     addOwnText(db, { title, origin: 'epub', paragraphs: PARAGRAPHS, book: { id: book, order } });
 
   it('keeps the chapters of a book in their order', async () => {
-    const book = await addOwnBook(db, ' A  Book ', 500);
+    const book = await addOwnBook(
+      db,
+      { title: ' A  Book ', author: 'A. Writer', cover: 'c.jpg' },
+      500,
+    );
     const second = await chapter(book, 1, 'Two');
     const first = await chapter(book, 0, 'One');
     const alone = await addOwnText(db, { title: 'Alone', origin: 'paste', paragraphs: PARAGRAPHS });
 
     expect(await listOwnBooks(db)).toEqual([
-      { id: book, title: 'A Book', createdAt: 500, chapters: 2, wordCount: 22 },
+      {
+        id: book,
+        title: 'A Book',
+        createdAt: 500,
+        chapters: 2,
+        wordCount: 22,
+        author: 'A. Writer',
+        cover: 'c.jpg',
+      },
     ]);
     const found = await getOwnBook(db, book);
     expect(found?.title).toBe('A Book');
@@ -232,11 +245,13 @@ describe('own books', () => {
     expect(await nextOwnChapter(db, first)).toEqual({ id: second, title: 'Two' });
     expect(await nextOwnChapter(db, second)).toBeNull();
     expect(await nextOwnChapter(db, alone)).toBeNull();
+    expect(await ownBookOf(db, first)).toEqual({ id: book, title: 'A Book' });
+    expect(await ownBookOf(db, alone)).toBeNull();
     expect(await getOwnBook(db, book + 1)).toBeNull();
   });
 
   it('deletes a book with its chapters and their marks, not the words', async () => {
-    const book = await addOwnBook(db, 'A Book');
+    const book = await addOwnBook(db, { title: 'A Book' });
     const first = await chapter(book, 0, 'One');
     await chapter(book, 1, 'Two');
     const alone = await addOwnText(db, { title: 'Alone', origin: 'paste', paragraphs: PARAGRAPHS });
@@ -250,7 +265,7 @@ describe('own books', () => {
       sourceTextId: ownTextId(first),
     });
 
-    expect(await deleteOwnBook(db, book)).toEqual([]);
+    expect(await deleteOwnBook(db, book)).toEqual({ folders: [], cover: null });
     expect(await listOwnBooks(db)).toEqual([]);
     expect((await listOwnTexts(db)).map((one) => one.id)).toEqual([alone]);
     expect(await isTextRead(db, ownTextId(first))).toBe(false);

@@ -5,11 +5,14 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BookCover } from '@/components/BookCover';
 import { EmptyState } from '@/components/EmptyState';
+import { SectionLabel } from '@/components/SectionLabel';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, visibleBooks } from '@/content/books';
 import { useDb } from '@/db/DbProvider';
+import { listOwnBooks, listOwnTexts, ownTextId, type OwnBookSummary } from '@/db/ownTexts';
 import { listReadTextIds } from '@/db/textProgress';
+import { ownCoverUri } from '@/device/ownCovers';
 import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** The books, each with how far the user has read it. */
@@ -29,12 +32,23 @@ export default function BooksScreen() {
     });
   }, [navigation]);
 
+  /** The user's own books, each with how many of its chapters are read. */
+  const [own, setOwn] = useState<(OwnBookSummary & { read: number })[]>([]);
+
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      listReadTextIds(db)
-        .then((read) => {
-          if (!cancelled) setReadIds(read);
+      Promise.all([listReadTextIds(db), listOwnBooks(db), listOwnTexts(db)])
+        .then(([read, books, texts]) => {
+          if (cancelled) return;
+          const done: Record<number, number> = {};
+          for (const one of texts) {
+            if (one.bookId !== null && read.has(ownTextId(one.id))) {
+              done[one.bookId] = (done[one.bookId] ?? 0) + 1;
+            }
+          }
+          setOwn(books.map((book) => ({ ...book, read: done[book.id] ?? 0 })));
+          setReadIds(read);
         })
         .catch(() => {
           if (!cancelled) setReadIds(new Set());
@@ -47,12 +61,59 @@ export default function BooksScreen() {
 
   if (!readIds) return <View />;
 
+  // The user's own books come first, under a label of their own.
+  const ownRows =
+    own.length === 0 ? undefined : (
+      <>
+        <SectionLabel rule style={styles.label}>
+          {t('books.mine')}
+        </SectionLabel>
+        {own.map((book) => (
+          <Link
+            key={book.id}
+            href={{ pathname: '/books/own/[id]', params: { id: String(book.id) } }}
+            asChild
+          >
+            <Pressable
+              style={styles.row}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
+              <BookCover
+                title={book.title}
+                author={book.author ?? ''}
+                image={book.cover ? { uri: ownCoverUri(book.cover) } : undefined}
+                width={64}
+              />
+              <View style={styles.body}>
+                <Text style={styles.title} numberOfLines={2}>
+                  {book.title}
+                </Text>
+                {book.author && <Text style={styles.author}>{book.author}</Text>}
+                <Text style={styles.meta}>
+                  {book.read === 0
+                    ? t('texts.chapters', { n: book.chapters })
+                    : book.read === book.chapters
+                      ? t('books.finished')
+                      : t('books.chaptersRead', { read: book.read, all: book.chapters })}
+                </Text>
+              </View>
+            </Pressable>
+          </Link>
+        ))}
+        <SectionLabel rule style={styles.label}>
+          {t('books.app')}
+        </SectionLabel>
+      </>
+    );
+
   return (
     <FlatList
       ref={list}
       data={visibleBooks(SHOW_DRAFTS)}
       keyExtractor={(book) => book.id}
       extraData={readIds}
+      ListHeaderComponent={ownRows}
       contentContainerStyle={styles.list}
       ListEmptyComponent={<EmptyState title={t('books.empty')} />}
       renderItem={({ item }) => {
@@ -91,6 +152,7 @@ export default function BooksScreen() {
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
+    label: { marginTop: spacing.md },
     row: {
       flexDirection: 'row',
       gap: spacing.md,

@@ -20,6 +20,7 @@ import {
   type OwnTextOrigin,
 } from '@/db/ownTexts';
 import { discardImportCopy, pickImportFile } from '@/device/importFile';
+import { deleteOwnCover, saveOwnCover } from '@/device/ownCovers';
 import { deletePageImages, drawFigures } from '@/device/pageImages';
 import { pagesToBook, type Book } from '@/import/book';
 import { readDocx } from '@/import/docx';
@@ -193,8 +194,16 @@ export default function ImportScreen() {
     if (!book) return;
     setBusy(true);
     let bookId: number | null = null;
+    let cover: string | null = null;
     try {
-      bookId = await addOwnBook(db, title.trim() || suggested);
+      cover = book.epub.cover
+        ? await saveOwnCover(book.epub.cover.bytes, book.epub.cover.type)
+        : null;
+      bookId = await addOwnBook(db, {
+        title: title.trim() || suggested,
+        author: book.epub.author,
+        cover,
+      });
       let order = 0;
       for (const index of taken) {
         const one = book.epub.chapters[index];
@@ -220,14 +229,15 @@ export default function ImportScreen() {
         });
         order += 1;
       }
-      router.replace({ pathname: '/own-book/[id]', params: { id: String(bookId) } });
+      router.replace({ pathname: '/books/own/[id]', params: { id: String(bookId) } });
     } catch {
       // Half a book is no book.
       if (bookId !== null) {
         await deleteOwnBook(db, bookId)
-          .then((folders) => folders.forEach(deletePageImages))
+          .then(({ folders }) => folders.forEach(deletePageImages))
           .catch(() => {});
       }
+      deleteOwnCover(cover);
       setError(t('import.errorSave'));
       setBusy(false);
     }

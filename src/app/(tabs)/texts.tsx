@@ -40,6 +40,7 @@ import {
 import { getProfile } from '@/db/profileStore';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { getShelfFilter, keepShelfFilter } from '@/db/shelfStore';
+import { deleteOwnCover } from '@/device/ownCovers';
 import { deletePageImages } from '@/device/pageImages';
 import {
   deleteScannedPage,
@@ -169,8 +170,9 @@ export default function TextsScreen() {
     setBookToDelete(null);
     if (!book) return;
     deleteOwnBook(db, book.id)
-      .then((folders) => {
+      .then(({ folders, cover }) => {
         folders.forEach(deletePageImages);
+        deleteOwnCover(cover);
         setOwnBooks((all) => all.filter((other) => other.id !== book.id));
         setOwnTexts((all) => all.filter((other) => other.bookId !== book.id));
       })
@@ -331,7 +333,7 @@ export default function TextsScreen() {
           )}
           {ownBooks.map((book) => (
             <View key={`book-${book.id}`} style={styles.pageRow}>
-              <Link href={{ pathname: '/own-book/[id]', params: { id: String(book.id) } }} asChild>
+              <Link href={{ pathname: '/books/own/[id]', params: { id: String(book.id) } }} asChild>
                 <Pressable
                   style={styles.pageBody}
                   onLongPress={() => setBookToDelete(book)}

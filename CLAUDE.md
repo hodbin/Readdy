@@ -372,6 +372,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   the texts tab leaves them out. Seen in the browser with a small EPUB
   made for the test (not the next-chapter button, not a real book, not
   the phone). A chapter over the limit is not split yet.
+  Later the same day (the owner): an own book also stands in the books
+  tab, first, under "Benim kitaplarım" (the app's own under "Readdy
+  kitapları"), and its screen is in that tab's stack
+  (`(tabs)/books/own/[id].tsx`, route `/books/own/<id>`; "Benimkiler"
+  leads there too). The EPUB's author (`dc:creator`) and cover picture
+  (the item marked `cover-image`, the old `cover` note, else a picture
+  named cover; JPEG or PNG) are kept: `own_books.author` and `.cover`
+  (migration 16), the picture as a file in the app's folder
+  (`src/device/ownCovers.ts`), removed with the book; a book without one
+  has the cover set in type. A book brought in before this has no cover
+  until it is brought in again. The reader's header shows the book's
+  name small above the chapter's title, for the app's books too
+  (`inBook`). `useTabBack` (`src/components/tabBack.tsx`) gives a screen
+  inside a tab's stack the back arrow in the tab's header. Seen in the
+  browser (the cover through a stand-in for the file), not on the phone.
 - The reader's screen component only finds the text (in-app: at once; own:
   from the database) and hands it to `Reader`. An own text has no level;
   without explanations a tapped word shows what that form means in the app's texts

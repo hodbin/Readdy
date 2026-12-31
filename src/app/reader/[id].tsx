@@ -56,7 +56,7 @@ import {
 } from '@/components/theme';
 import { findText, isVisible, SHOW_DRAFTS } from '@/content';
 import { findChapter } from '@/content/chapters';
-import { nextChapter } from '@/content/books';
+import { findBook, nextChapter } from '@/content/books';
 import type { ReadingText } from '@/content/types';
 import { lookupSelection, type UnitInfo } from '@/content/glossary';
 import { knownUnits, storeExamples } from '@/content/lexicon';
@@ -67,6 +67,7 @@ import { getSetting, setSetting } from '@/db/settings';
 import {
   getOwnText,
   nextOwnChapter,
+  ownBookOf,
   ownTextId,
   parseOwnTextId,
   toReadingText,
@@ -268,6 +269,7 @@ export default function ReaderScreen() {
         figures: ReaderFigure[];
         kinds: string | null;
         next: NextText | null;
+        book: string | null;
       }
     | undefined
   >();
@@ -275,8 +277,8 @@ export default function ReaderScreen() {
   useEffect(() => {
     if (ownId === null) return;
     let cancelled = false;
-    Promise.all([getOwnText(db, ownId), nextOwnChapter(db, ownId)])
-      .then(([found, after]) => {
+    Promise.all([getOwnText(db, ownId), nextOwnChapter(db, ownId), ownBookOf(db, ownId)])
+      .then(([found, after, book]) => {
         if (cancelled) return;
         const folder = found?.figures?.folder;
         setOwn({
@@ -284,6 +286,7 @@ export default function ReaderScreen() {
           text: found ? toReadingText(found) : null,
           kinds: found?.kinds ?? null,
           next: after ? { id: ownTextId(after.id), title: after.title } : null,
+          book: book?.title ?? null,
           figures: folder
             ? (found.figures?.figures ?? []).map((figure, index) =>
                 found.figures?.cut
@@ -295,7 +298,8 @@ export default function ReaderScreen() {
         });
       })
       .catch(() => {
-        if (!cancelled) setOwn({ id: ownId, text: null, figures: [], kinds: null, next: null });
+        if (!cancelled)
+          setOwn({ id: ownId, text: null, figures: [], kinds: null, next: null, book: null });
       });
     return () => {
       cancelled = true;
@@ -340,6 +344,7 @@ export default function ReaderScreen() {
       figures={own.figures}
       kinds={own.kinds}
       next={own.next}
+      bookTitle={own.book}
     />
   );
 }
@@ -763,9 +768,19 @@ interface ReaderProps {
   kinds?: string | null;
   /** The chapter after this one, for a chapter of a book of the user's own. */
   next?: NextText | null;
+  /** The book it is a chapter of, for a book of the user's own. */
+  bookTitle?: string | null;
 }
 
-function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds, next }: ReaderProps) {
+function Reader({
+  text,
+  entryParam,
+  own = false,
+  figures = NO_FIGURES,
+  kinds,
+  next,
+  bookTitle,
+}: ReaderProps) {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
@@ -1096,6 +1111,8 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds, ne
   const hearScroll = useCallback((event: ScrollEvent) => scrolledRef.current?.(event), []);
   const bar = useHidingBar(!overHeader || optionsOpen, { keep: insets.top, listener: hearScroll });
   const router = useRouter();
+  // The book a chapter belongs to, shown above its title in the header.
+  const inBook = bookTitle ?? (text?.book ? (findBook(text.book)?.title ?? null) : null);
   // The chapter after this one, for a chapter of a book.
   const following = useMemo(
     () => next ?? (text ? nextChapter(text, SHOW_DRAFTS) : null),
@@ -2623,7 +2640,15 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds, ne
               accessibilityLabel={t('reader.toStart')}
               style={styles.headerTitleArea}
             >
-              <Text numberOfLines={1} style={styles.headerTitle}>
+              {inBook !== null && (
+                <Text numberOfLines={1} style={styles.headerBook}>
+                  {inBook}
+                </Text>
+              )}
+              <Text
+                numberOfLines={1}
+                style={[styles.headerTitle, inBook !== null && styles.headerChapter]}
+              >
                 {text.title}
               </Text>
             </Pressable>
@@ -3515,6 +3540,9 @@ const makeStyles = (colors: Palette) =>
     headerButtons: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.xs },
     headerButton: { height: 48, width: 44, alignItems: 'center', justifyContent: 'center' },
     headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
+    // A chapter: the book's name stands small above its title.
+    headerBook: { fontSize: 12, lineHeight: 15, color: colors.muted },
+    headerChapter: { fontSize: 16, lineHeight: 21 },
     options: {
       position: 'absolute',
       left: 0,

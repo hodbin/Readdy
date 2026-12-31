@@ -4,17 +4,22 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BookCover } from '@/components/BookCover';
 import { PRESS_DELAY } from '@/components/pressDelay';
 import { SectionLabel } from '@/components/SectionLabel';
+import { useTabBack } from '@/components/tabBack';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { percentRead, readingMinutes, readStateOf } from '@/content/shelf';
 import { useDb } from '@/db/DbProvider';
 import { getOwnBook, ownTextId, type OwnTextSummary } from '@/db/ownTexts';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { listReadTextIds } from '@/db/textProgress';
+import { ownCoverUri } from '@/device/ownCovers';
 
 interface Shown {
   title: string;
+  author: string | null;
+  cover: string | null;
   chapters: OwnTextSummary[];
   readIds: ReadonlySet<string>;
   places: Record<string, ReadingPlace>;
@@ -29,6 +34,7 @@ export default function OwnBookScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   // undefined while it is read, null when there is no such book.
   const [shown, setShown] = useState<Shown | null | undefined>();
+  useTabBack(t('books.back'));
 
   useFocusEffect(
     useCallback(() => {
@@ -73,15 +79,25 @@ export default function OwnBookScreen() {
         {
           paddingLeft: spacing.lg + insets.left,
           paddingRight: spacing.lg + insets.right,
-          paddingBottom: spacing.xl + insets.bottom,
         },
       ]}
     >
-      <Text style={styles.title}>{shown.title}</Text>
-      <Text style={styles.meta}>
-        {t('books.chaptersRead', { read, all: shown.chapters.length })} · {duration}
-      </Text>
-      <Text style={styles.note}>{t('ownBook.note')}</Text>
+      <View style={styles.head}>
+        <BookCover
+          title={shown.title}
+          author={shown.author ?? ''}
+          image={shown.cover ? { uri: ownCoverUri(shown.cover) } : undefined}
+          width={120}
+        />
+        <View style={styles.about}>
+          <Text style={styles.title}>{shown.title}</Text>
+          {shown.author && <Text style={styles.author}>{shown.author}</Text>}
+          <Text style={styles.meta}>
+            {t('books.chaptersRead', { read, all: shown.chapters.length })} · {duration}
+          </Text>
+          <Text style={styles.note}>{t('ownBook.note')}</Text>
+        </View>
+      </View>
       <SectionLabel rule style={styles.section}>
         {t('book.chapters')}
       </SectionLabel>
@@ -123,14 +139,11 @@ const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     missing: { padding: spacing.lg },
-    content: { paddingTop: spacing.md },
-    title: {
-      fontFamily: readingFont,
-      fontSize: 22,
-      lineHeight: 28,
-      color: colors.text,
-      marginBottom: spacing.xs,
-    },
+    content: { paddingTop: spacing.lg, paddingBottom: spacing.xl },
+    head: { flexDirection: 'row', gap: spacing.md },
+    about: { flex: 1, gap: spacing.xs },
+    title: { fontFamily: readingFont, fontSize: 22, lineHeight: 28, color: colors.text },
+    author: { fontSize: 16, color: colors.text },
     meta: { fontSize: 13, color: colors.muted },
     note: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: spacing.sm },
     section: { marginTop: spacing.xl },

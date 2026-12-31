@@ -30,6 +30,9 @@ export interface OwnBookSummary {
   createdAt: number;
   chapters: number;
   wordCount: number;
+  author: string | null;
+  /** The name of the file its cover picture is kept in, if the book had one. */
+  cover: string | null;
 }
 
 /** The figures and tables of an own text and the folder its page pictures are in. */
@@ -179,16 +182,28 @@ export async function getOwnText(db: DbDriver, id: number): Promise<OwnText | nu
 /** An empty book; its chapters follow with `addOwnText` and `book`. */
 export async function addOwnBook(
   db: DbDriver,
-  title: string,
+  input: { title: string; author?: string; cover?: string | null },
   now: number = Date.now(),
 ): Promise<number> {
-  const name = clean(title);
+  const name = clean(input.title);
   if (!name) throw new Error('An own book needs a title');
-  const result = await db.run('INSERT INTO own_books (title, created_at) VALUES (?, ?)', [
-    name,
-    now,
-  ]);
+  const result = await db.run(
+    'INSERT INTO own_books (title, created_at, author, cover) VALUES (?, ?, ?, ?)',
+    [name, now, clean(input.author ?? '') || null, input.cover ?? null],
+  );
   return result.lastInsertRowId;
+}
+
+/** The book an own text is a chapter of, if it is one. */
+export async function ownBookOf(
+  db: DbDriver,
+  textRowId: number,
+): Promise<{ id: number; title: string } | null> {
+  const row = await db.getFirst<{ id: number; title: string }>(
+    `SELECT b.id, b.title FROM own_texts t JOIN own_books b ON b.id = t.book_id WHERE t.id = ?`,
+    [textRowId],
+  );
+  return row ?? null;
 }
 
 /** Newest first; a book without a chapter is not listed. */
@@ -199,8 +214,11 @@ export async function listOwnBooks(db: DbDriver): Promise<OwnBookSummary[]> {
     created_at: number;
     chapters: number;
     words: number;
+    author: string | null;
+    cover: string | null;
   }>(
-    `SELECT b.id, b.title, b.created_at, COUNT(t.id) AS chapters, SUM(t.word_count) AS words
+    `SELECT b.id, b.title, b.created_at, b.author, b.cover,
+            COUNT(t.id) AS chapters, SUM(t.word_count) AS words
      FROM own_books b JOIN own_texts t ON t.book_id = b.id
      GROUP BY b.id ORDER BY b.created_at DESC, b.id DESC`,
   );
@@ -210,6 +228,8 @@ export async function listOwnBooks(db: DbDriver): Promise<OwnBookSummary[]> {
     createdAt: row.created_at,
     chapters: row.chapters,
     wordCount: row.words,
+    author: row.author,
+    cover: row.cover,
   }));
 }
 
@@ -217,16 +237,22 @@ export async function listOwnBooks(db: DbDriver): Promise<OwnBookSummary[]> {
 export async function getOwnBook(
   db: DbDriver,
   id: number,
-): Promise<{ title: string; chapters: OwnTextSummary[] } | null> {
-  const book = await db.getFirst<{ title: string }>('SELECT title FROM own_books WHERE id = ?', [
-    id,
-  ]);
+): Promise<{
+  title: string;
+  author: string | null;
+  cover: string | null;
+  chapters: OwnTextSummary[];
+} | null> {
+  const book = await db.getFirst<{ title: string; author: string | null; cover: string | null }>(
+    'SELECT title, author, cover FROM own_books WHERE id = ?',
+    [id],
+  );
   if (!book) return null;
   const rows = await db.getAll<Row>(
     `SELECT ${SUMMARY} FROM own_texts WHERE book_id = ? ORDER BY book_order, id`,
     [id],
   );
-  return { title: book.title, chapters: rows.map(fromRow) };
+  return { ...book, chapters: rows.map(fromRow) };
 }
 
 /** The chapter after this own text in its book, if it is a chapter and not the last. */
@@ -245,9 +271,17 @@ export async function nextOwnChapter(
 
 /**
  * Deletes a book with its chapters, their "read" marks and kept places; the
- * words saved from it stay. Returns the folders of the chapters' pictures.
+ * words saved from it stay. Returns the folders of the chapters' pictures
+ * and the cover's file, for the caller to remove.
  */
-export async function deleteOwnBook(db: DbDriver, id: number): Promise<string[]> {
+export async function deleteOwnBook(
+  db: DbDriver,
+  id: number,
+): Promise<{ folders: string[]; cover: string | null }> {
+  const book = await db.getFirst<{ cover: string | null }>(
+    'SELECT cover FROM own_books WHERE id = ?',
+    [id],
+  );
   const rows = await db.getAll<{ id: number; figures: string | null }>(
     'SELECT id, figures FROM own_texts WHERE book_id = ?',
     [id],
@@ -261,9 +295,12 @@ export async function deleteOwnBook(db: DbDriver, id: number): Promise<string[]>
     await db.run('DELETE FROM own_books WHERE id = ?', [id]);
   });
   for (const row of rows) forgetOwnText(ownTextId(row.id));
-  return rows.flatMap((row) =>
-    row.figures ? [(JSON.parse(row.figures) as OwnFigures).folder] : [],
-  );
+  return {
+    folders: rows.flatMap((row) =>
+      row.figures ? [(JSON.parse(row.figures) as OwnFigures).folder] : [],
+    ),
+    cover: book?.cover ?? null,
+  };
 }
 
 /**

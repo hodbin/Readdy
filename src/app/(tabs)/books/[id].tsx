@@ -1,6 +1,5 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link, useFocusEffect, useLocalSearchParams, useNavigation } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { Link, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BookCover } from '@/components/BookCover';
 import { Button } from '@/components/Button';
 import { SectionLabel } from '@/components/SectionLabel';
+import { useTabBack } from '@/components/tabBack';
 import { TextLink } from '@/components/TextLink';
 import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
@@ -35,38 +35,7 @@ export default function BookScreen() {
   // Only to draw the list again after the kept chapters were removed.
   const [, setRemoved] = useState(0);
 
-  const navigation = useNavigation();
-  // The header is the tab's: while a book is open it has the way back.
-  useFocusEffect(
-    useCallback(() => {
-      const tabs = navigation.getParent();
-      tabs?.setOptions({
-        headerLeft: () => (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('books.back')}
-            style={styles.back}
-            onPress={() => navigation.goBack()}
-          >
-            <Ionicons name="arrow-back" size={24} color={colors.text} />
-          </Pressable>
-        ),
-        headerTitleContainerStyle: { marginLeft: 0 },
-      });
-      return () =>
-        tabs?.setOptions({
-          headerLeft: undefined,
-          headerTitleContainerStyle: { marginLeft: spacing.lg },
-        });
-    }, [navigation, t, styles, colors]),
-  );
-  // A press on the tab leads to the list of books, from wherever it comes.
-  useEffect(() => {
-    const tabs = navigation.getParent();
-    return tabs?.addListener('tabPress' as never, () => {
-      (navigation as unknown as { popToTop: () => void }).popToTop();
-    });
-  }, [navigation]);
+  useTabBack(t('books.back'));
 
   useFocusEffect(
     useCallback(() => {
@@ -202,13 +171,6 @@ export default function BookScreen() {
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-    back: {
-      width: 44,
-      height: 44,
-      marginLeft: spacing.sm,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
     screen: { flex: 1, backgroundColor: colors.background },
     content: { paddingTop: spacing.lg },
     head: { flexDirection: 'row', gap: spacing.md },

@@ -116,6 +116,37 @@ function isLocked(files: Record<string, Uint8Array>): boolean {
   return methods.some((tag) => !FONT_SCRAMBLING.includes(attributes(tag[0]).algorithm ?? ''));
 }
 
+/**
+ * The cover picture a book names: the item marked as cover (EPUB 3), the
+ * one the old "cover" note points to (EPUB 2), else a picture called cover.
+ * Only a JPEG or a PNG; nothing when the book names none.
+ */
+function readCover(
+  bytes: Uint8Array,
+  opf: string,
+  opfPath: string,
+): { bytes: Uint8Array; type: 'jpg' | 'png' } | null {
+  const items = [...opf.matchAll(/<(?:\w+:)?item\b[^>]*>/g)]
+    .map((tag) => attributes(tag[0]))
+    .filter((item) => /^image\/(jpeg|jpg|png)$/i.test(item['media-type'] ?? '') && item.href);
+  const noted = [...opf.matchAll(/<(?:\w+:)?meta\b[^>]*>/g)]
+    .map((tag) => attributes(tag[0]))
+    .find((meta) => meta.name === 'cover')?.content;
+  const item =
+    items.find((one) => /\bcover-image\b/.test(one.properties ?? '')) ??
+    items.find((one) => noted !== undefined && one.id === noted) ??
+    items.find((one) => /cover/i.test(one.id ?? '') || /cover/i.test(one.href));
+  if (!item) return null;
+  const path = resolve(opfPath, decodePath(item.href));
+  try {
+    const picture = unzipSync(bytes, { filter: (file) => file.name === path })[path];
+    if (!picture || picture.length === 0) return null;
+    return { bytes: picture, type: /png$/i.test(item['media-type']) ? 'png' : 'jpg' };
+  } catch {
+    return null;
+  }
+}
+
 export function readEpub(bytes: Uint8Array): EpubResult {
   const invalid: EpubResult = { ok: false, problem: 'invalid' };
   let files: Record<string, Uint8Array>;
@@ -152,5 +183,16 @@ export function readEpub(bytes: Uint8Array): EpubResult {
   if (chapters.length === 0) return invalid;
 
   const titleTag = opf.match(/<dc:title\b[^>]*>([\s\S]*?)<\/dc:title\s*>/i);
-  return { ok: true, book: { title: stripTags(titleTag?.[1] ?? ''), chapters } };
+  const authorTag = opf.match(/<dc:creator\b[^>]*>([\s\S]*?)<\/dc:creator\s*>/i);
+  const author = stripTags(authorTag?.[1] ?? '');
+  const cover = readCover(bytes, opf, opfPath);
+  return {
+    ok: true,
+    book: {
+      title: stripTags(titleTag?.[1] ?? ''),
+      chapters,
+      ...(author ? { author } : {}),
+      ...(cover ? { cover } : {}),
+    },
+  };
 }

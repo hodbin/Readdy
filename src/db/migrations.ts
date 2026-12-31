@@ -244,6 +244,15 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX own_texts_book ON own_texts (book_id, book_order);
     `,
   },
+  {
+    // What the file says of a book of the user's own: its author and the
+    // name of the file its cover picture was kept in.
+    version: 16,
+    sql: `
+      ALTER TABLE own_books ADD COLUMN author TEXT;
+      ALTER TABLE own_books ADD COLUMN cover TEXT;
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

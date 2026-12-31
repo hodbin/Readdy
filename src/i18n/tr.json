@@ -548,6 +548,8 @@
   "books": {
     "empty": "Henüz kitap yok",
     "back": "Kitaplara dön",
+    "mine": "Benim kitaplarım",
+    "app": "Readdy kitapları",
     "chaptersRead": "{{read}} / {{all}} bölüm",
     "finished": "Bitti"
   }
