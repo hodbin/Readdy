@@ -198,6 +198,10 @@ const PULL_PRESS_MS = 400;
 const FIGURE_TAP_MS = 700;
 /** How many pages on either side of the one being read are kept drawn. */
 const PAGES_BESIDE = 2;
+/** The bar of the page mode follows a finger that has gone this far sideways. */
+const SCRUB_START_PX = 6;
+/** A finger that has gone this far up or down, and less sideways, is not using the bar. */
+const SCRUB_AWAY_PX = 10;
 /**
  * How a page is turned: beside the next one, away over the next one, which
  * lies still, or curled like paper under the finger.
@@ -1063,6 +1067,14 @@ function Reader({
   /** The bar of the pages while a finger is on it: where it began and the page it is at. */
   const scrub = useRef<{ from: Anchor | null; at: number | null }>({ from: null, at: null });
   const [scrubbing, setScrubbing] = useState(false);
+  // A touch on the bar is no page yet: the phone's own swipe up from the
+  // bottom edge passes over it (the owner, 2026-12-31). The pages follow once
+  // the finger has gone sideways; a finger that goes up or down is ignored.
+  const scrubTouch = useRef<{ x: number; y: number; state: 'wait' | 'follow' | 'dead' }>({
+    x: 0,
+    y: 0,
+    state: 'dead',
+  });
   /** True while the row of jump buttons is shown above the page bar. */
   const [jumpOpen, setJumpOpen] = useState(false);
   /** True while the panel under the header is open: the look and the bookmark. */
@@ -3235,10 +3247,33 @@ function Reader({
                 style={styles.pageTrack}
                 onStartShouldSetResponder={() => true}
                 onResponderTerminationRequest={() => false}
-                onResponderGrant={(event) => scrubTo(event.nativeEvent.pageX)}
-                onResponderMove={(event) => scrubTo(event.nativeEvent.pageX)}
-                onResponderRelease={endScrub}
-                onResponderTerminate={endScrub}
+                onResponderGrant={(event) => {
+                  const { pageX, pageY } = event.nativeEvent;
+                  scrubTouch.current = { x: pageX, y: pageY, state: 'wait' };
+                }}
+                onResponderMove={(event) => {
+                  const touch = scrubTouch.current;
+                  const { pageX, pageY } = event.nativeEvent;
+                  if (touch.state === 'wait') {
+                    const dx = Math.abs(pageX - touch.x);
+                    const dy = Math.abs(pageY - touch.y);
+                    if (dy > SCRUB_AWAY_PX && dy > dx) touch.state = 'dead';
+                    else if (dx > SCRUB_START_PX) touch.state = 'follow';
+                  }
+                  if (touch.state === 'follow') scrubTo(pageX);
+                }}
+                onResponderRelease={() => {
+                  // A finger put down and lifted in place: the page there.
+                  if (scrubTouch.current.state === 'wait') scrubTo(scrubTouch.current.x);
+                  endScrub();
+                }}
+                onResponderTerminate={() => {
+                  // The phone took the touch for itself: nothing was asked for.
+                  const { from } = scrub.current;
+                  scrub.current = { from: null, at: null };
+                  setScrubbing(false);
+                  if (from) jumpTo(from, false);
+                }}
                 accessibilityLabel={t('reader.pageTrack')}
               >
                 <View style={styles.pageTrackLine} />

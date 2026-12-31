@@ -851,8 +851,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   in the same moment and Android keeps it within what it held, a page
   short, where nothing is drawn. Whenever the reader places the pager
   its reports are now quiet for a moment (`stripQuiet`; an arrow ends
-  the quiet) and it is put in place again after 50, 200 and 500 ms. Not
-  confirmed on the phone.
+  the quiet) and it is put in place again after 50, 200 and 500 ms. The
+  owner confirmed on the phone that it is gone (2026-12-31).
+  The bar of the page mode took the phone's swipe up from the bottom
+  edge for a touch and opened the page under the finger (the owner,
+  2026-12-31). A touch on the bar is no page yet (`scrubTouch`): the
+  pages follow once the finger has gone 6 px sideways, a finger lifted
+  in place opens the page there, a finger that goes 10 px up or down
+  first is ignored, and a touch the phone takes away puts the reader
+  back where it was. Not seen on the phone.
   The options panel has
   "Tam ekran" (finding 8 of the second review: a full page has no empty
   paper to tap); in page mode a tap where the header or the page bar was
