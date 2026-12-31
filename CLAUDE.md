@@ -880,9 +880,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   the text is found the screen shows the header on paper
   (`ReaderShell`), and the text fades in under it. Slowed six times the
   page now begins to show after about 0.65 s, of which 0.3 s is the
-  database in the browser. Not seen on the phone: ask the owner for the
-  numbers in the settings before doing more (if "metin bulundu" is the
-  large part there, keep the settings and places in memory).
+  database in the browser. On the phone (the owner, 2026-12-31, a text
+  of 800 words opened before): screen 35 ms after the touch, text found
+  64, reader mounted 120, page beginning to show 158; the owner is
+  content. The database takes about 30 ms there: a cache of the settings
+  and places in memory is not worth building.
   The options panel has
   "Tam ekran" (finding 8 of the second review: a full page has no empty
   paper to tap); in page mode a tap where the header or the page bar was
