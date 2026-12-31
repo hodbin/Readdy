@@ -1117,7 +1117,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   out (2026-12-22). A tab reads everything before it shows anything. The
   review tab keeps an unanswered card as it is when the tab comes back.
 - Screens change at once (`animation: 'none'`): slides and fades both looked
-  rough on the test phone.
+  rough on the test phone. The reader is the one exception, as a trial
+  (the owner said yes 2026-12-31): its screen opens and closes with the
+  stack's `fade` (the length is the phone's on Android, it cannot be set),
+  and the text's own fade at the opening is 120 ms. Not seen on the phone;
+  if the owner finds it rough, take `animation: 'fade'` out of
+  `src/app/_layout.tsx`.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
   screen edge add the safe-area insets to their side padding.
 
