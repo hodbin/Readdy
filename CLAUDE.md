@@ -860,6 +860,29 @@ docs/checklists/ step-by-step lists for first-time tasks
   in place opens the page there, a finger that goes 10 px up or down
   first is ignored, and a touch the phone takes away puts the reader
   back where it was. Not seen on the phone.
+  The owner still saw a bare screen before a text (2026-12-31, later).
+  The opening is now timed on the phone (`src/reader/openTimes.ts`, from
+  the touch that asked for it, noted in the root layout, to the page
+  beginning to show; kept as `reader_open`, shown at the end of the
+  settings in test builds). In the browser on a processor slowed six
+  times the page began to show after 1.7 to 2.0 s, and the reader was
+  drawn three times first. Done: the saved words are read with the rest
+  before the mount (`start.saved`; they came after it and drew every
+  marked line again); what the reader measures of a page (height of the
+  reading area and of the header, page width, top of the first paragraph,
+  height of what follows the text) is kept on the phone for the 60 texts
+  opened last (`src/reader/frameCache.ts`, tested;
+  `src/db/frameStore.ts`, kv-store, read at once) and the reader starts
+  with it, so the first frame is the page as it stays (a number that no
+  longer fits is put right by the measurement; in scroll mode the kept
+  place is asked for again while the text gets its height,
+  `placeAgain`); `Reader` is memoised and sets no screen options; while
+  the text is found the screen shows the header on paper
+  (`ReaderShell`), and the text fades in under it. Slowed six times the
+  page now begins to show after about 0.65 s, of which 0.3 s is the
+  database in the browser. Not seen on the phone: ask the owner for the
+  numbers in the settings before doing more (if "metin bulundu" is the
+  large part there, keep the settings and places in memory).
   The options panel has
   "Tam ekran" (finding 8 of the second review: a full page has no empty
   paper to tap); in page mode a tap where the header or the page bar was

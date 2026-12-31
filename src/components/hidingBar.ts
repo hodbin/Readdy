@@ -15,13 +15,18 @@ export type ScrollEvent = NativeSyntheticEvent<NativeScrollEvent>;
  * passing through JavaScript, so it cannot lag behind. `pinned` keeps it
  * shown. Hand `onScroll` to an `Animated.FlatList` or `Animated.ScrollView`.
  * `keep` is how much of its height never leaves (the room of the status
- * bar); `listener` is what the screen itself does with a scroll report.
+ * bar); `listener` is what the screen itself does with a scroll report;
+ * `startHeight` is the bar's height when it is known before it is laid out.
  */
 export function useHidingBar(
   pinned: boolean,
-  { keep = 0, listener }: { keep?: number; listener?: (event: ScrollEvent) => void } = {},
+  {
+    keep = 0,
+    listener,
+    startHeight = 0,
+  }: { keep?: number; listener?: (event: ScrollEvent) => void; startHeight?: number } = {},
 ) {
-  const [height, setHeight] = useState(0);
+  const [height, setHeight] = useState(startHeight);
   const [scrollY] = useState(() => new Animated.Value(0));
   const [free] = useState(() => new Animated.Value(1));
 

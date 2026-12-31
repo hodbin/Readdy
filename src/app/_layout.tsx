@@ -3,9 +3,11 @@ import '@/i18n';
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
 import { readingFont, ThemeProvider, useTheme } from '@/components/theme';
 import { DbProvider } from '@/db/DbProvider';
+import { noteTouch } from '@/reader/openTimes';
 import { useAutoUpdate } from '@/updates/useAutoUpdate';
 
 function Screens() {
@@ -48,8 +50,13 @@ export default function RootLayout() {
   return (
     <DbProvider>
       <ThemeProvider>
-        <Screens />
+        {/* When a touch ended: the reader measures from it how long a text takes to open. */}
+        <View style={styles.app} onTouchEnd={() => noteTouch(Date.now())}>
+          <Screens />
+        </View>
       </ThemeProvider>
     </DbProvider>
   );
 }
+
+const styles = StyleSheet.create({ app: { flex: 1 } });

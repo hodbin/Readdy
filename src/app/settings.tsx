@@ -30,6 +30,7 @@ import {
   SETTLE_SETTING,
   type SettleTimes,
 } from '@/reader/settle';
+import { OPEN_SETTING, parseOpenTimes, type OpenTimes } from '@/reader/openTimes';
 import { parseSmoothness, slowShare, SMOOTH_SETTING, type Smoothness } from '@/reader/smooth';
 import {
   loadReviewSettings,
@@ -58,6 +59,7 @@ export default function SettingsScreen() {
 
   const [settleTimes, setSettleTimes] = useState<SettleTimes | null>(null);
   const [smoothness, setSmoothness] = useState<Smoothness | null>(null);
+  const [openTimes, setOpenTimes] = useState<OpenTimes | null>(null);
 
   useEffect(() => {
     loadReviewSettings(db)
@@ -69,6 +71,9 @@ export default function SettingsScreen() {
         .catch(() => {});
       getSetting(db, SMOOTH_SETTING)
         .then((stored) => setSmoothness(parseSmoothness(stored)))
+        .catch(() => {});
+      getSetting(db, OPEN_SETTING)
+        .then((stored) => setOpenTimes(parseOpenTimes(stored)))
         .catch(() => {});
     }
   }, [db]);
@@ -323,6 +328,12 @@ export default function SettingsScreen() {
                     turnWorst: smoothness.turnWorst,
                   })
                 : t('settings.smoothNone')}
+            </Text>
+          </View>
+          <View style={styles.card}>
+            <Text style={styles.label}>{t('settings.openTitle')}</Text>
+            <Text style={styles.help} selectable>
+              {openTimes ? t('settings.openValues', { ...openTimes }) : t('settings.openNone')}
             </Text>
           </View>
         </>

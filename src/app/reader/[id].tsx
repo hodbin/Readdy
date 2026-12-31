@@ -1,5 +1,4 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Stack } from 'expo-router/stack';
 import {
   Fragment,
   memo,
@@ -73,6 +72,7 @@ import {
   parseOwnTextId,
   toReadingText,
 } from '@/db/ownTexts';
+import { getFrameCache, keepFrameCache } from '@/db/frameStore';
 import { loadChapter } from '@/device/bookFiles';
 import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
@@ -130,6 +130,8 @@ import {
   withMeasurement,
   type SettleTimes,
 } from '@/reader/settle';
+import { frameOf, noteFrame } from '@/reader/frameCache';
+import { OPEN_SETTING, openingBegan, type OpenTimes } from '@/reader/openTimes';
 import { addFrame, noSmoothness, SMOOTH_SETTING } from '@/reader/smooth';
 import { tokenize } from '@/reader/tokenize';
 import { noteWidth as learnWidth, widthKey } from '@/reader/widthCache';
@@ -198,6 +200,12 @@ const PULL_PRESS_MS = 400;
 const FIGURE_TAP_MS = 700;
 /** How many pages on either side of the one being read are kept drawn. */
 const PAGES_BESIDE = 2;
+/** Height of the header's row. */
+const HEADER_ROW = 48;
+/** How long a place the reader scrolled to is asked for again while the text is laid out. */
+const PLACE_AGAIN_MS = 1000;
+/** The measured numbers of a page are kept once they have stood this long. */
+const FRAME_KEEP_MS = 600;
 /** The bar of the page mode follows a finger that has gone this far sideways. */
 const SCRUB_START_PX = 6;
 /** A finger that has gone this far up or down, and less sideways, is not using the bar. */
@@ -245,12 +253,21 @@ interface ReaderStart {
   place: Anchor | null;
   read: boolean;
   bookmarks: Bookmark[];
+  /** The saved words: those of this text are marked in it. */
+  saved: SavedWord[];
+  /** When the opening began and how far it had come when the reader was mounted. */
+  began: number;
+  screenAt: number;
 }
 
 /** Reads it all at once; what cannot be read keeps its default. */
-async function readStart(db: DbDriver, textId: string, atEntry: boolean): Promise<ReaderStart> {
+async function readStart(
+  db: DbDriver,
+  textId: string,
+  atEntry: boolean,
+): Promise<Omit<ReaderStart, 'began' | 'screenAt'>> {
   const safe = <T,>(asked: Promise<T>, otherwise: T) => asked.catch(() => otherwise);
-  const [size, mode, turn, settle, position, read, bookmarks] = await Promise.all([
+  const [size, mode, turn, settle, position, read, bookmarks, saved] = await Promise.all([
     safe(getSetting(db, FONT_SIZE_SETTING), null),
     safe(getSetting(db, READER_MODE_SETTING), null),
     safe(getSetting(db, READER_TURN_SETTING), null),
@@ -258,6 +275,7 @@ async function readStart(db: DbDriver, textId: string, atEntry: boolean): Promis
     atEntry ? null : safe(getReadingPosition(db, textId), null),
     safe(isTextRead(db, textId), false),
     safe(listBookmarks(db, textId), []),
+    safe(listWords(db), []),
   ]);
   return {
     fontSize: parseFontSize(size),
@@ -270,7 +288,62 @@ async function readStart(db: DbDriver, textId: string, atEntry: boolean): Promis
         : null,
     read,
     bookmarks,
+    saved,
   };
+}
+
+/**
+ * What stands on the screen while a text is being found and the reader is
+ * built: the paper and the reader's header in its place, so that the text
+ * fades in under a header that is already there and the screen is never
+ * bare. The four controls come with the reader; their room is kept, so the
+ * title is cut where it will be.
+ */
+function ReaderShell({ title, book }: { title: string; book: string | null }) {
+  const { styles, colors } = useThemed(makeStyles);
+  const { t } = useTranslation();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={styles.screen}>
+      <View
+        style={[
+          styles.header,
+          {
+            paddingTop: insets.top,
+            paddingLeft: insets.left + spacing.sm,
+            paddingRight: insets.right + spacing.sm,
+          },
+        ]}
+      >
+        <Pressable
+          hitSlop={8}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel={t('reader.back')}
+          style={styles.headerBack}
+        >
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
+        </Pressable>
+        <View style={styles.headerTitleArea}>
+          {book !== null && (
+            <Text numberOfLines={1} style={styles.headerBook}>
+              {book}
+            </Text>
+          )}
+          <Text
+            numberOfLines={1}
+            style={[styles.headerTitle, book !== null && styles.headerChapter]}
+          >
+            {title}
+          </Text>
+        </View>
+        <View style={styles.headerButtons}>
+          <View style={styles.shellButtons} />
+        </View>
+      </View>
+    </View>
+  );
 }
 
 /**
@@ -351,15 +424,22 @@ export default function ReaderScreen() {
   // reader's first frame is then already the page as it will stay.
   const startKey = `${id}:${entry ?? ''}`;
   const [start, setStart] = useState<{ key: string; value: ReaderStart }>();
+  // The opening is timed from the touch that asked for it (src/reader/openTimes.ts).
+  const [opening] = useState(() => {
+    const now = timeNow();
+    return { began: openingBegan(now), screenAt: now };
+  });
+  // Asked for during the first render, not after it: the answer is there sooner.
+  const asked = useMemo(() => readStart(db, id, Boolean(entry)), [db, id, entry]);
   useEffect(() => {
     let cancelled = false;
-    readStart(db, id, Boolean(entry)).then((value) => {
-      if (!cancelled) setStart({ key: startKey, value });
+    asked.then((value) => {
+      if (!cancelled) setStart({ key: startKey, value: { ...value, ...opening } });
     });
     return () => {
       cancelled = true;
     };
-  }, [db, id, entry, startKey]);
+  }, [asked, startKey, opening]);
   const ready = start?.key === startKey ? start.value : null;
 
   if (chapter) {
@@ -385,14 +465,20 @@ export default function ReaderScreen() {
         </View>
       );
     }
-    if (!ready) return <View style={styles.screen} />;
+    if (!ready) {
+      return <ReaderShell title={chapter.title} book={findBook(chapter.book)?.title ?? null} />;
+    }
     return <Reader key={id} text={fetched.text} entryParam={entry} start={ready} />;
   }
   if (ownId === null) {
-    if (!ready) return <View style={styles.screen} />;
-    return <Reader key={id} text={findText(id, SHOW_DRAFTS)} entryParam={entry} start={ready} />;
+    const found = findText(id, SHOW_DRAFTS);
+    if (!ready) return <ReaderShell title={found?.title ?? ''} book={null} />;
+    return <Reader key={id} text={found} entryParam={entry} start={ready} />;
   }
-  if (own?.id !== ownId || !ready) return <View style={styles.screen} />;
+  if (own?.id !== ownId || !ready) {
+    const known = own?.id === ownId ? own : null;
+    return <ReaderShell title={known?.text?.title ?? ''} book={known?.book ?? null} />;
+  }
   return (
     <Reader
       key={id}
@@ -833,7 +919,9 @@ interface ReaderProps {
   start: ReaderStart;
 }
 
-function Reader({
+// Memoised: the screen above is rendered again when the navigation settles,
+// and the reader need not be.
+const Reader = memo(function Reader({
   text,
   entryParam,
   own = false,
@@ -849,7 +937,7 @@ function Reader({
   const insets = useSafeAreaInsets();
 
   const [picked, setPicked] = useState<Picked | null>(null);
-  const [saved, setSaved] = useState<SavedWord[]>([]);
+  const [saved, setSaved] = useState<SavedWord[]>(start.saved);
   const [notice, setNotice] = useState<string | null>(null);
   /** The sentence whose translation the user asked to see. */
   const [translatedFor, setTranslatedFor] = useState<string | null>(null);
@@ -903,8 +991,19 @@ function Reader({
   const [settledFor, setSettledFor] = useState('');
   /** How far the page is scrolled, in steps of SCROLL_BAND_PX. */
   const [scrollBand, setScrollBand] = useState(0);
+  // What was measured of this page the last time (src/reader/frameCache.ts):
+  // with it the first frame is the page as it will stay. What no longer fits
+  // is put right by the measurement.
+  const frameKeys = (size: number, as: ReaderMode, read: boolean) => {
+    const key = `${windowWidth}x${windowHeight}:${insets.top}:${insets.bottom}:${size}:${as}`;
+    return { key, textKey: `${key}:${read ? 1 : 0}` };
+  };
+  const [keptFrame] = useState(() => {
+    const { key, textKey } = frameKeys(start.fontSize, start.mode, start.read);
+    return frameOf(getFrameCache(), text?.id ?? '', key, textKey);
+  });
   /** Top of the first paragraph within the page. */
-  const [firstParagraphTop, setFirstParagraphTop] = useState(0);
+  const [firstParagraphTop, setFirstParagraphTop] = useState(keptFrame.top);
   // How wide every word is comes from the widths kept on the phone
   // (src/reader/widthCache.ts); a word that is not known yet is laid out once
   // to be measured. Lines are then worked out here, so turning the phone or
@@ -951,7 +1050,7 @@ function Reader({
     widthTimer.current = setTimeout(flushWidths, WIDTHS_QUIET_MS);
   };
   /** Width of the page as last laid out. */
-  const [measuredPageWidth, setMeasuredPageWidth] = useState(0);
+  const [measuredPageWidth, setMeasuredPageWidth] = useState(keptFrame.width);
 
   // The title is block 0, so its words can be saved like any other; the
   // paragraphs follow. "paragraph" indexes below refer to these blocks.
@@ -984,6 +1083,16 @@ function Reader({
   useLayoutEffect(() => {
     widthInfo.current = { keys: chunkKeys, kinds };
   }, [chunkKeys, kinds]);
+  /** For the opening times: the words of the text and those not known when it opened. */
+  const [openCount] = useState(() => {
+    let words = 0;
+    let unknown = 0;
+    for (const keys of chunkKeys) {
+      words += keys.length;
+      for (const key of keys) if (!widthCache.widths.has(key)) unknown += 1;
+    }
+    return { words, unknown };
+  });
 
   const paddingLeft = spacing.md + insets.left;
   // Each line ends with the space after its last word.
@@ -1030,9 +1139,9 @@ function Reader({
   );
   const measuredAhead = (p: number) => p <= measuring || (p >= nearParagraph && p <= nearEnd);
   /** Height of the part of the screen the text is read in. */
-  const [viewport, setViewport] = useState(0);
+  const [viewport, setViewport] = useState(keptFrame.viewport);
   /** Height of what follows the text: sources and the "read" button. */
-  const [tailHeight, setTailHeight] = useState(0);
+  const [tailHeight, setTailHeight] = useState(keptFrame.tail);
   // The pages of the book lie side by side in one sideways scroll view (the
   // pager), like the lines in the scroll view of the other mode.
   /** Where the pager stands. */
@@ -1181,7 +1290,51 @@ function Reader({
   );
   const scrolledRef = useRef<((event: ScrollEvent) => void) | null>(null);
   const hearScroll = useCallback((event: ScrollEvent) => scrolledRef.current?.(event), []);
-  const bar = useHidingBar(!overHeader || optionsOpen, { keep: insets.top, listener: hearScroll });
+  const bar = useHidingBar(!overHeader || optionsOpen, {
+    keep: insets.top,
+    listener: hearScroll,
+    // Known before it is laid out: the row of the header under the status bar.
+    startHeight: keptFrame.bar || insets.top + HEADER_ROW,
+  });
+  // Kept for the next opening, once the page is shown as it stays.
+  const barHeight = bar.height;
+  useEffect(() => {
+    if (!text || settledFor !== layoutKey || fullScreen || zoomed || sourcesOpen) return;
+    if (viewport <= 0 || barHeight <= 0) return;
+    const timer = setTimeout(() => {
+      const { key, textKey } = frameKeys(fontSize, mode, isRead);
+      const cache = getFrameCache();
+      const frame = {
+        viewport,
+        bar: barHeight,
+        width: measuredPageWidth,
+        top: firstParagraphTop,
+        tail: tailHeight,
+      };
+      if (noteFrame(cache, text.id, key, textKey, frame)) keepFrameCache(cache);
+    }, FRAME_KEEP_MS);
+    return () => clearTimeout(timer);
+    // frameKeys depends only on what is listed here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    text,
+    settledFor,
+    layoutKey,
+    fullScreen,
+    zoomed,
+    sourcesOpen,
+    viewport,
+    barHeight,
+    measuredPageWidth,
+    firstParagraphTop,
+    tailHeight,
+    fontSize,
+    mode,
+    isRead,
+    windowHeight,
+    insets.top,
+    insets.bottom,
+  ]);
   const router = useRouter();
   // The book a chapter belongs to, shown above its title in the header.
   const inBook = bookTitle ?? (text?.book ? (findBook(text.book)?.title ?? null) : null);
@@ -1404,6 +1557,11 @@ function Reader({
     return { paragraph, chunk: line < 0 ? line : (lines[paragraph]?.[line]?.start ?? 0) };
   };
   const page = mode === 'page' ? pageOf(starts, anchorTop(pageAnchor)) : 0;
+  const placed = useRef({ y: 0, until: 0 });
+  const placeAgain = () => {
+    if (modeRef.current !== 'scroll' || timeNow() > placed.current.until) return;
+    scrollRef.current?.scrollTo({ y: placed.current.y, animated: false });
+  };
   // The page is kept where it is being read: at its page of the book, or,
   // while scrolling, at the same line when lines above it have changed.
   useLayoutEffect(() => {
@@ -1414,6 +1572,10 @@ function Reader({
     scrollY.current = target;
     jumped.current = true;
     scrollRef.current?.scrollTo({ y: target, animated: false });
+    // With the kept numbers this runs before the phone has laid the text
+    // out, and a place beyond what is laid out is not taken: it is asked
+    // for again as the text gets its height.
+    placed.current = { y: target, until: timeNow() + PLACE_AGAIN_MS };
     // anchorTop depends only on what is listed here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageSet, viewport, mode, lineMap]);
@@ -1474,6 +1636,16 @@ function Reader({
   // every change of its lines: a rotation (the old lines are gone at once) or
   // a new font size (which first fades the old page out, see changeFontSize).
   const [pageOpacity] = useState(() => new Animated.Value(0));
+  // How long the opening took, for the settings screen of a test build.
+  const opened = useRef<{ found: number; mounted: number; set: number; done: boolean }>({
+    found: timeNow(),
+    mounted: 0,
+    set: 0,
+    done: false,
+  });
+  useLayoutEffect(() => {
+    opened.current.mounted = timeNow();
+  }, []);
   // How long the page takes to settle after such a change is measured here,
   // on this phone, and the fade-in lasts as long as the slowest one so far.
   const settleTimes = useRef(start.settle);
@@ -1501,6 +1673,21 @@ function Reader({
     // What is drawn after this, off the screen, is not part of the wait.
     if (settleTimer.current) clearTimeout(settleTimer.current);
     finishSettle();
+    if (!opened.current.done) {
+      opened.current.done = true;
+      const since = (at: number) => Math.max(0, Math.round(at - start.began));
+      const { words, unknown } = openCount;
+      const times: OpenTimes = {
+        screen: since(start.screenAt),
+        found: since(opened.current.found),
+        mounted: since(opened.current.mounted),
+        set: since(opened.current.set),
+        shown: since(timeNow()),
+        words,
+        unknown,
+      };
+      setSetting(db, OPEN_SETTING, JSON.stringify(times)).catch(() => {});
+    }
     Animated.timing(pageOpacity, {
       toValue: 1,
       duration: revealDuration.current,
@@ -1512,7 +1699,7 @@ function Reader({
       // The place the text was left at is on the screen now.
       setRestoring(false);
     });
-  }, [pageOpacity, finishSettle]);
+  }, [pageOpacity, finishSettle, db, start, openCount]);
   // Turning the phone lays the old lines out at the new width at once, before
   // the new lines are ready: hide the page the moment the turn is reported.
   useEffect(() => {
@@ -1553,6 +1740,7 @@ function Reader({
     pageOpacity.stopAnimation();
     pageOpacity.setValue(0);
     if (!pageSet) return;
+    if (opened.current.set === 0) opened.current.set = timeNow();
     // What changed: the screen width (rotation) or, after a fade-out, the font size.
     const now = Date.now();
     const turned = shownWindowWidth.current !== windowWidth;
@@ -1757,8 +1945,15 @@ function Reader({
   };
 
   // Reload on focus so words added elsewhere are marked too.
+  const firstFocus = useRef(true);
   useFocusEffect(
     useCallback(() => {
+      if (firstFocus.current) {
+        // They were read before the reader was mounted.
+        firstFocus.current = false;
+        focusOnEntry(start.saved);
+        return;
+      }
       let cancelled = false;
       listWords(db)
         .then((words) => {
@@ -2622,7 +2817,6 @@ function Reader({
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: text.title }} />
       {overHeader && !zoomed && (
         // The room of the status bar stays covered when the header has gone.
         <View style={[styles.statusCover, { height: insets.top }]} />
@@ -2860,6 +3054,7 @@ function Reader({
           onLayout={(event) => {
             const { height } = event.nativeEvent.layout;
             setViewport((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
+            placeAgain();
           }}
         >
           <View
@@ -2870,7 +3065,10 @@ function Reader({
           >
             <Animated.ScrollView
               ref={scrollRef}
-              onContentSizeChange={(_width, height) => setContentHeight(height)}
+              onContentSizeChange={(_width, height) => {
+                setContentHeight(height);
+                placeAgain();
+              }}
               contentContainerStyle={[
                 styles.scroll,
                 // Every page of a book can be brought to the top, the last one too.
@@ -3517,7 +3715,7 @@ function Reader({
       )}
     </View>
   );
-}
+});
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
@@ -3614,6 +3812,8 @@ const makeStyles = (colors: Palette) =>
     headerTitleArea: { flex: 1, height: 48, justifyContent: 'center', paddingLeft: spacing.xs },
     headerButtons: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.xs },
     headerButton: { height: 48, width: 44, alignItems: 'center', justifyContent: 'center' },
+    // The room of the header's four controls while the reader is built.
+    shellButtons: { height: 48, width: 4 * 44 },
     headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
     // A chapter: the book's name stands small above its title.
     headerBook: { fontSize: 12, lineHeight: 15, color: colors.muted },
