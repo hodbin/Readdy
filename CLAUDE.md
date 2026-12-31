@@ -826,13 +826,25 @@ docs/checklists/ step-by-step lists for first-time tasks
   the next (`restart`, `turnId`, `goal`; not yet confirmed on the phone).
   The waits at the start of a pull were cut to one or two frames and a
   pull is recognised after 8 px (the owner asked for less delay).
-- The page is not shown before the kept settings (type size, mode, kind
-  of turn, settle times) and the kept place have been read (`loaded`,
-  2026-12-31): the owner saw a text that was begun, and a chapter opened
-  after another, being laid out and shaking before it settled. With the
-  widths known the page was ready at the first frame, in the default
-  size and mode, and changed when the settings arrived. Likely cause,
-  not reproduced; not confirmed on the phone. The options panel has
+- **How the reader opens** (2026-12-31, after the owner saw a text and a
+  chapter being laid out and shaking as they opened, then, after a first
+  fix, a blank screen, a black band at the bottom and a wait of a second
+  or two). Two causes found in the code. The stack's own header was
+  switched off by the reader itself, so it stood for a frame whenever the
+  screen first showed something else (a chapter or an own text being
+  found) and its going resized the screen: `headerShown: false` is now
+  set in `src/app/_layout.tsx`, keep it there. And the kept settings
+  (type size, mode, kind of turn, settle times), the kept place, the
+  read mark and the bookmarks arrived after the first frame and changed
+  the page: the screen component now reads them all (`readStart`) while
+  it finds the text and hands them to `Reader` as `start`, which begins
+  with them; nothing of it changes after the mount. Do not hold the page
+  back with a flag set after the mount: the lines are laid out by then,
+  no layout report follows, and the reveal waits its whole limit (the
+  first fix did that). The opening fade is 200 ms. In the browser, page
+  mode at a kept place: about 70 ms from the mounted reader to the first
+  words, about 230 ms to full. Not confirmed on the phone.
+  The options panel has
   "Tam ekran" (finding 8 of the second review: a full page has no empty
   paper to tap); in page mode a tap where the header or the page bar was
   brings them back. The user-facing word is "filtre", not "süzgeç" (the

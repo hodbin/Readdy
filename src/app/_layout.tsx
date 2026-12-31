@@ -27,7 +27,10 @@ function Screens() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="welcome" options={{ title: t('welcome.title') }} />
-        <Stack.Screen name="reader/[id]" options={{ title: '' }} />
+        {/* The reader draws its own header. Switched off here, not by the screen:
+            the phone's header stood for a frame while a text was being found,
+            and taking it away resized the screen (a black band at the bottom). */}
+        <Stack.Screen name="reader/[id]" options={{ title: '', headerShown: false }} />
         <Stack.Screen name="quiz/[id]" options={{ title: t('quiz.title') }} />
         <Stack.Screen name="add-word" options={{ title: t('addWord.title') }} />
         <Stack.Screen name="import" options={{ title: t('import.title') }} />

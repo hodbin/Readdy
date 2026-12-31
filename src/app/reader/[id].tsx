@@ -62,6 +62,7 @@ import { lookupSelection, type UnitInfo } from '@/content/glossary';
 import { knownUnits, storeExamples } from '@/content/lexicon';
 import { peekByForm, registerOwnText } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
+import type { DbDriver } from '@/db/driver';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
 import {
@@ -101,7 +102,6 @@ import {
   type LineMap,
 } from '@/reader/pages';
 import {
-  DEFAULT_FONT_SIZE,
   FONT_SIZE_SETTING,
   lineHeightFor,
   parseFontSize,
@@ -125,7 +125,6 @@ import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/
 import { buildSelection } from '@/reader/selection';
 import {
   maxSettleWait,
-  NO_SETTLE_TIMES,
   parseSettleTimes,
   SETTLE_SETTING,
   withMeasurement,
@@ -155,7 +154,7 @@ const HOLD_SLOP = 10;
 const SETTLE_QUIET_MS = 400;
 /** The page fades in when no layout report has come for this long. */
 const REVEAL_QUIET_MS = 30;
-const FADE_IN_MS = 280;
+const FADE_IN_MS = 200;
 /** After a rotation nothing fades out first, so the page comes back faster. */
 const FADE_IN_AFTER_TURN_MS = 160;
 const PARAGRAPH_GAP = spacing.md + 2;
@@ -232,6 +231,44 @@ interface Drag {
   anchor: number;
 }
 
+/** What the reader needs before its first frame, so that nothing changes after it. */
+interface ReaderStart {
+  fontSize: number;
+  mode: ReaderMode;
+  turn: Turn;
+  settle: SettleTimes;
+  /** Where the text was left; null: at its start, or it is opened at a saved word. */
+  place: Anchor | null;
+  read: boolean;
+  bookmarks: Bookmark[];
+}
+
+/** Reads it all at once; what cannot be read keeps its default. */
+async function readStart(db: DbDriver, textId: string, atEntry: boolean): Promise<ReaderStart> {
+  const safe = <T,>(asked: Promise<T>, otherwise: T) => asked.catch(() => otherwise);
+  const [size, mode, turn, settle, position, read, bookmarks] = await Promise.all([
+    safe(getSetting(db, FONT_SIZE_SETTING), null),
+    safe(getSetting(db, READER_MODE_SETTING), null),
+    safe(getSetting(db, READER_TURN_SETTING), null),
+    safe(getSetting(db, SETTLE_SETTING), null),
+    atEntry ? null : safe(getReadingPosition(db, textId), null),
+    safe(isTextRead(db, textId), false),
+    safe(listBookmarks(db, textId), []),
+  ]);
+  return {
+    fontSize: parseFontSize(size),
+    mode: mode === 'page' ? 'page' : 'scroll',
+    turn: TURNS.find((one) => one === turn) ?? 'slide',
+    settle: parseSettleTimes(settle),
+    place:
+      position && position.paragraph > 0
+        ? { paragraph: position.paragraph, chunk: position.chunk }
+        : null,
+    read,
+    bookmarks,
+  };
+}
+
 /**
  * Finds the text: an in-app one at once, one of the user's own from the
  * database, a chapter of a book from the device or, the first time, fetched.
@@ -306,6 +343,21 @@ export default function ReaderScreen() {
     };
   }, [db, ownId]);
 
+  // The kept settings and the kept place, read while the text is found: the
+  // reader's first frame is then already the page as it will stay.
+  const startKey = `${id}:${entry ?? ''}`;
+  const [start, setStart] = useState<{ key: string; value: ReaderStart }>();
+  useEffect(() => {
+    let cancelled = false;
+    readStart(db, id, Boolean(entry)).then((value) => {
+      if (!cancelled) setStart({ key: startKey, value });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [db, id, entry, startKey]);
+  const ready = start?.key === startKey ? start.value : null;
+
   if (chapter) {
     if (fetched?.key !== chapterKey) {
       return (
@@ -329,12 +381,14 @@ export default function ReaderScreen() {
         </View>
       );
     }
-    return <Reader key={id} text={fetched.text} entryParam={entry} />;
+    if (!ready) return <View style={styles.screen} />;
+    return <Reader key={id} text={fetched.text} entryParam={entry} start={ready} />;
   }
   if (ownId === null) {
-    return <Reader key={id} text={findText(id, SHOW_DRAFTS)} entryParam={entry} />;
+    if (!ready) return <View style={styles.screen} />;
+    return <Reader key={id} text={findText(id, SHOW_DRAFTS)} entryParam={entry} start={ready} />;
   }
-  if (own?.id !== ownId) return <View style={styles.center} />;
+  if (own?.id !== ownId || !ready) return <View style={styles.screen} />;
   return (
     <Reader
       key={id}
@@ -345,6 +399,7 @@ export default function ReaderScreen() {
       kinds={own.kinds}
       next={own.next}
       bookTitle={own.book}
+      start={ready}
     />
   );
 }
@@ -770,6 +825,8 @@ interface ReaderProps {
   next?: NextText | null;
   /** The book it is a chapter of, for a book of the user's own. */
   bookTitle?: string | null;
+  /** What was kept for this text and this reader, read before the first frame. */
+  start: ReaderStart;
 }
 
 function Reader({
@@ -780,6 +837,7 @@ function Reader({
   kinds,
   next,
   bookTitle,
+  start,
 }: ReaderProps) {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
@@ -798,12 +856,12 @@ function Reader({
   const [autoTranslations, setAutoTranslations] = useState<Record<string, string | null>>({});
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
+  const [fontSize, setFontSize] = useState(start.fontSize);
   /** The size asked for; `fontSize` follows once the page has faded out. */
-  const wantedFontSize = useRef(DEFAULT_FONT_SIZE);
+  const wantedFontSize = useRef(start.fontSize);
   const fadingOut = useRef(false);
   const [fadeIns, setFadeIns] = useState(0);
-  const [isRead, setIsRead] = useState(false);
+  const [isRead, setIsRead] = useState(start.read);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const focusedEntry = useRef(false);
 
@@ -949,19 +1007,19 @@ function Reader({
   const [measureUpTo, setMeasureUpTo] = useState(0);
   const measuring = Math.max(measureUpTo, firstPortionEnd);
 
-  const [mode, setMode] = useState<ReaderMode>('scroll');
-  const modeRef = useRef<ReaderMode>('scroll');
+  const [mode, setMode] = useState<ReaderMode>(start.mode);
+  const modeRef = useRef<ReaderMode>(start.mode);
   /** In page mode: the place the shown page holds. The page follows it through every new layout. */
-  const [pageAnchor, setPageAnchor] = useState<Anchor>(TEXT_START);
+  const [pageAnchor, setPageAnchor] = useState<Anchor>(start.place ?? TEXT_START);
   /** While scrolling: the line at the top and how far the page is from it; follows the finger without a render. */
-  const anchorRef = useRef<Anchor & { dy: number }>({ ...TEXT_START, dy: 0 });
+  const anchorRef = useRef<Anchor & { dy: number }>(
+    start.place ? { ...start.place, dy: -PAGE_TOP_PAD } : { ...TEXT_START, dy: 0 },
+  );
   const scrollY = useRef(0);
   /** The block where the user is: its portion is measured ahead of its turn. */
-  const [nearParagraph, setNearParagraph] = useState(0);
+  const [nearParagraph, setNearParagraph] = useState(start.place?.paragraph ?? 0);
   /** True from opening a text at the place it was left until that place is shown. */
-  const [restoring, setRestoring] = useState(false);
-  /** The kept settings and the kept place have been read: until then the page is not shown. */
-  const [loaded, setLoaded] = useState(false);
+  const [restoring, setRestoring] = useState(start.place !== null);
   const nearEnd = useMemo(
     () => portionEnd(chunkCounts, nearParagraph),
     [chunkCounts, nearParagraph],
@@ -1014,7 +1072,7 @@ function Reader({
   const optionsOpen = optionsFor === windowWidth;
   const setOptionsOpen = (open: boolean) => setOptionsFor(open ? windowWidth : null);
   /** The place the user marked by hand in this text, if any. */
-  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>(start.bookmarks);
   /** The bookmark being named, with what has been typed. */
   /** True while the list of bookmarks is shown in the panel. */
   const [listOpen, setListOpen] = useState(false);
@@ -1080,7 +1138,7 @@ function Reader({
   /** What a scroll report does; written further down, where its parts are known. */
   /** True when the reader itself moved the text: the header does not leave for that. */
   const jumped = useRef(false);
-  const [turn, setTurn] = useState<Turn>('slide');
+  const [turn, setTurn] = useState<Turn>(start.turn);
   // The pager's offset, for pages that wait under each other; the reader
   // hears every report too.
   const [stripAt] = useState(() => new Animated.Value(0));
@@ -1178,8 +1236,7 @@ function Reader({
   }, [lines, nearParagraph, nearEnd]);
   // The page can be shown as soon as its first portion is set; a page of a
   // book, or the place a text is opened at, also needs its own lines.
-  const pageSet =
-    loaded && firstUnset > firstPortionEnd && (nearSet || !(mode === 'page' || restoring));
+  const pageSet = firstUnset > firstPortionEnd && (nearSet || !(mode === 'page' || restoring));
   /** Height of a paragraph that has not been measured yet. */
   const estimatedHeight = (p: number) =>
     estimateLineCount(
@@ -1407,7 +1464,7 @@ function Reader({
   const [pageOpacity] = useState(() => new Animated.Value(0));
   // How long the page takes to settle after such a change is measured here,
   // on this phone, and the fade-in lasts as long as the slowest one so far.
-  const settleTimes = useRef(NO_SETTLE_TIMES);
+  const settleTimes = useRef(start.settle);
   const settle = useRef({ kind: null as keyof SettleTimes | null, start: 0, last: 0 });
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shownWindowWidth = useRef(windowWidth);
@@ -1695,78 +1752,9 @@ function Reader({
 
   const textId = text?.id;
   useEffect(() => {
-    let cancelled = false;
-    // What decides how the page is laid out: it is shown only once all of it is known.
-    const asked: Promise<unknown>[] = [];
-    asked.push(
-      getSetting(db, SETTLE_SETTING)
-        .then((stored) => {
-          if (!cancelled) settleTimes.current = parseSettleTimes(stored);
-        })
-        .catch(() => {}),
-    );
-    asked.push(
-      getSetting(db, FONT_SIZE_SETTING)
-        .then((stored) => {
-          if (cancelled) return;
-          wantedFontSize.current = parseFontSize(stored);
-          setFontSize(wantedFontSize.current);
-        })
-        .catch(() => {}),
-    );
-    asked.push(
-      getSetting(db, READER_TURN_SETTING)
-        .then((stored) => {
-          const kept = TURNS.find((one) => one === stored);
-          if (!cancelled && kept) setTurn(kept);
-        })
-        .catch(() => {}),
-    );
-    asked.push(
-      getSetting(db, READER_MODE_SETTING)
-        .then((stored) => {
-          if (cancelled || stored !== 'page') return;
-          modeRef.current = 'page';
-          setMode('page');
-        })
-        .catch(() => {}),
-    );
-    if (textId) {
-      isTextRead(db, textId)
-        .then((read) => {
-          if (!cancelled) setIsRead(read);
-        })
-        .catch(() => {});
-      // The list of texts offers the ones opened last.
-      noteTextOpened(db, textId).catch(() => {});
-      listBookmarks(db, textId)
-        .then((list) => {
-          if (!cancelled) setBookmarks(list);
-        })
-        .catch(() => {});
-      // Opened from a saved word the text goes to that word instead.
-      if (!entryParam) {
-        asked.push(
-          getReadingPosition(db, textId)
-            .then((position) => {
-              if (cancelled || !position || position.paragraph === 0) return;
-              const anchor = { paragraph: position.paragraph, chunk: position.chunk };
-              anchorRef.current = { ...anchor, dy: -PAGE_TOP_PAD };
-              setPageAnchor(anchor);
-              setNearParagraph(anchor.paragraph);
-              setRestoring(true);
-            })
-            .catch(() => {}),
-        );
-      }
-    }
-    Promise.all(asked).then(() => {
-      if (!cancelled) setLoaded(true);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [db, textId, entryParam]);
+    // The list of texts offers the ones opened last.
+    if (textId) noteTextOpened(db, textId).catch(() => {});
+  }, [db, textId]);
 
   useEffect(
     () => () => {
@@ -2605,15 +2593,7 @@ function Reader({
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen
-        options={{
-          title: text.title,
-          // The reader draws its own header: taking the phone's away and
-          // bringing it back resized the screen, and for a moment an empty
-          // band showed at the bottom (the owner saw it black, 2026-12-22).
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen options={{ title: text.title }} />
       {overHeader && !zoomed && (
         // The room of the status bar stays covered when the header has gone.
         <View style={[styles.statusCover, { height: insets.top }]} />
