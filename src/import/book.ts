@@ -43,8 +43,11 @@ export interface Book {
   /** Its author, when the file names one. */
   author?: string;
   /** Its cover picture as the file holds it. */
-  cover?: { bytes: Uint8Array; type: 'jpg' | 'png' };
+  cover?: { bytes: Uint8Array; type: CoverType };
 }
+
+/** The kinds of picture a cover may be. */
+export type CoverType = 'jpg' | 'png' | 'gif' | 'webp';
 
 const wordsOf = (sentences: string[]) => countWords([sentences]);
 

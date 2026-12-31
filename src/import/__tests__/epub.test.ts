@@ -98,3 +98,12 @@ describe('chapterFromXhtml and decodeEntities', () => {
     expect(decodeEntities('&lt;a&gt; &#233;&#xE9; &rsquo; &unknown;')).toBe('<a> éé ’ &unknown;');
   });
 });
+
+describe('the cover of an EPUB', () => {
+  it('is the picture of the cover page when the book marks none, and only a real picture', () => {
+    const none = readEpub(book());
+    expect(none.ok && none.book.cover).toBeUndefined();
+    const found = readEpub(book({ 'OEBPS/pic.jpg': 'GIF89a picture' }));
+    expect(found.ok && found.book.cover?.type).toBe('gif');
+  });
+});

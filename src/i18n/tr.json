@@ -56,12 +56,12 @@
     "allLevels": "Tümü",
     "state": {
       "unread": "Okunmadı",
-      "started": "Yarım",
+      "started": "Devam eden",
       "read": "Okundu"
     },
     "noneInFilter": "Bu seçimde metin yok",
-    "noneInFilterText": "Seviyeyi ya da durumu değiştir, ya da süzgeci kaldır.",
-    "clearFilter": "Süzgeci kaldır",
+    "noneInFilterText": "Seviyeyi ya da durumu değiştir, ya da filtreyi kaldır.",
+    "clearFilter": "Filtreyi kaldır",
     "empty": "Henüz okunacak metin yok",
     "notFound": "Metin bulunamadı.",
     "tabTexts": "Metinler",
@@ -158,6 +158,9 @@
     "copied": "Kopyalandı.",
     "copyFailed": "Kopyalanamadı.",
     "bookmarkList": "Yer imleri ({{count}})",
+    "view": "Ekran",
+    "fullScreen": "Tam ekran",
+    "fullScreenOff": "Tam ekrandan çık",
     "turn": "Sayfa geçişi",
     "turns": {
       "slide": "Kaydırma",

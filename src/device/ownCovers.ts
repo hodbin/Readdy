@@ -4,10 +4,12 @@
  */
 import { Directory, File, Paths } from 'expo-file-system';
 
+import type { CoverType } from '@/import/book';
+
 const folder = () => new Directory(Paths.document, 'own-covers');
 
 /** Keeps a cover picture; returns the name of its file, or null when it could not be kept. Never throws. */
-export async function saveOwnCover(bytes: Uint8Array, type: 'jpg' | 'png'): Promise<string | null> {
+export async function saveOwnCover(bytes: Uint8Array, type: CoverType): Promise<string | null> {
   try {
     const directory = folder();
     directory.create({ intermediates: true, idempotent: true });

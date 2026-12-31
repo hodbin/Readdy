@@ -397,6 +397,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   a book of parts ("Kısım 1 / 3"). Only an annotated text over the limit
   is still refused. Seen in the browser with a pasted text of about
   100,000 words.
+  The owner's first real EPUB came in without a cover (2026-12-31; the
+  file was not seen). `readCover` now also takes a GIF or WebP, tells the
+  kind by the first bytes, and looks at the cover page (the guide's
+  `cover` reference, a page item called cover, or a first page that is
+  hardly more than a picture). Not confirmed with the owner's file.
 - The reader's screen component only finds the text (in-app: at once; own:
   from the database) and hands it to `Reader`. An own text has no level;
   without explanations a tapped word shows what that form means in the app's texts
@@ -801,7 +806,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   a page of "Üstten" is moved by the pager's offset on the native side
   and kept that place when the style was taken away. The pages are now
   built anew when "Üstten" is switched on or off (the key of
-  `PageSheet`). Not confirmed on the phone.
+  `PageSheet`). The owner thinks it is gone (2026-12-31).
   On the phone (the owner, 2026-12-29) the curl works and is smooth.
   Two things found there: the distance gone is zero when gesture-handler
   recognises a pull, so the way is read from where the finger came down
@@ -810,6 +815,17 @@ docs/checklists/ step-by-step lists for first-time tasks
   the next (`restart`, `turnId`, `goal`; not yet confirmed on the phone).
   The waits at the start of a pull were cut to one or two frames and a
   pull is recognised after 8 px (the owner asked for less delay).
+- The page is not shown before the kept settings (type size, mode, kind
+  of turn, settle times) and the kept place have been read (`loaded`,
+  2026-12-31): the owner saw a text that was begun, and a chapter opened
+  after another, being laid out and shaking before it settled. With the
+  widths known the page was ready at the first frame, in the default
+  size and mode, and changed when the settings arrived. Likely cause,
+  not reproduced; not confirmed on the phone. The options panel has
+  "Tam ekran" (finding 8 of the second review: a full page has no empty
+  paper to tap); in page mode a tap where the header or the page bar was
+  brings them back. The user-facing word is "filtre", not "süzgeç" (the
+  owner); the state chip says "Devam eden", the owner may still rename it.
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size

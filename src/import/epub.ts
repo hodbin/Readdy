@@ -7,7 +7,7 @@ import { strFromU8, unzipSync } from 'fflate';
 
 import { toPageText } from '@/capture/pageText';
 
-import type { Book, Chapter } from './book';
+import type { Book, Chapter, CoverType } from './book';
 
 /** `drm`: the book is locked by its seller; `invalid`: not a readable EPUB. */
 export type EpubProblem = 'drm' | 'invalid';
@@ -116,19 +116,31 @@ function isLocked(files: Record<string, Uint8Array>): boolean {
   return methods.some((tag) => !FONT_SCRAMBLING.includes(attributes(tag[0]).algorithm ?? ''));
 }
 
+/** What kind of picture these bytes are, by how they begin; null for anything the phone may not show. */
+function pictureType(bytes: Uint8Array): CoverType | null {
+  const [a, b, c, d] = bytes;
+  if (a === 0xff && b === 0xd8) return 'jpg';
+  if (a === 0x89 && b === 0x50 && c === 0x4e && d === 0x47) return 'png';
+  if (a === 0x47 && b === 0x49 && c === 0x46) return 'gif';
+  if (a === 0x52 && b === 0x49 && c === 0x46 && d === 0x46 && bytes[8] === 0x57) return 'webp';
+  return null;
+}
+
 /**
- * The cover picture a book names: the item marked as cover (EPUB 3), the
- * one the old "cover" note points to (EPUB 2), else a picture called cover.
- * Only a JPEG or a PNG; nothing when the book names none.
+ * The cover picture of a book: the item marked as cover (EPUB 3), the one
+ * the old "cover" note points to (EPUB 2), a picture called cover, else the
+ * picture on the page the guide names as cover or on a first page that is
+ * hardly more than a picture. Nothing when none is found.
  */
 function readCover(
   bytes: Uint8Array,
   opf: string,
   opfPath: string,
-): { bytes: Uint8Array; type: 'jpg' | 'png' } | null {
-  const items = [...opf.matchAll(/<(?:\w+:)?item\b[^>]*>/g)]
-    .map((tag) => attributes(tag[0]))
-    .filter((item) => /^image\/(jpeg|jpg|png)$/i.test(item['media-type'] ?? '') && item.href);
+  files: Record<string, Uint8Array>,
+  firstPage: string | undefined,
+): { bytes: Uint8Array; type: CoverType } | null {
+  const all = [...opf.matchAll(/<(?:\w+:)?item\b[^>]*>/g)].map((tag) => attributes(tag[0]));
+  const items = all.filter((item) => /^image\//i.test(item['media-type'] ?? '') && item.href);
   const noted = [...opf.matchAll(/<(?:\w+:)?meta\b[^>]*>/g)]
     .map((tag) => attributes(tag[0]))
     .find((meta) => meta.name === 'cover')?.content;
@@ -136,15 +148,43 @@ function readCover(
     items.find((one) => /\bcover-image\b/.test(one.properties ?? '')) ??
     items.find((one) => noted !== undefined && one.id === noted) ??
     items.find((one) => /cover/i.test(one.id ?? '') || /cover/i.test(one.href));
-  if (!item) return null;
-  const path = resolve(opfPath, decodePath(item.href));
-  try {
-    const picture = unzipSync(bytes, { filter: (file) => file.name === path })[path];
-    if (!picture || picture.length === 0) return null;
-    return { bytes: picture, type: /png$/i.test(item['media-type']) ? 'png' : 'jpg' };
-  } catch {
-    return null;
+  const paths: string[] = [];
+  if (item) paths.push(resolve(opfPath, decodePath(item.href)));
+  // The picture on a cover page.
+  const guide = [...opf.matchAll(/<(?:\w+:)?reference\b[^>]*>/g)]
+    .map((tag) => attributes(tag[0]))
+    .find((one) => one.type === 'cover' && one.href);
+  const coverItem = all.find(
+    (one) => one.href && /html/i.test(one['media-type'] ?? '') && /cover/i.test(one.id ?? ''),
+  );
+  const coverPages = [
+    guide ? resolve(opfPath, decodePath(guide.href)) : undefined,
+    coverItem ? resolve(opfPath, decodePath(coverItem.href)) : undefined,
+    firstPage,
+  ];
+  coverPages.forEach((page, index) => {
+    const file = page ? files[page] : undefined;
+    if (!page || !file) return;
+    const markup = strFromU8(file);
+    // A first page with real text on it is no cover page.
+    if (index === 2 && stripTags(markup.replace(/<head\b[\s\S]*?<\/head\s*>/i, '')).length > 400) {
+      return;
+    }
+    const tag = markup.match(/<(?:\w+:)?(?:img|image)\b[^>]*>/i);
+    const found = tag ? attributes(tag[0]) : {};
+    const href = found.src ?? found['xlink:href'] ?? found.href;
+    if (href && !/^(?:data|https?):/i.test(href)) paths.push(resolve(page, decodePath(href)));
+  });
+  for (const path of paths) {
+    try {
+      const picture = unzipSync(bytes, { filter: (file) => file.name === path })[path];
+      const type = picture && picture.length > 0 ? pictureType(picture) : null;
+      if (picture && type) return { bytes: picture, type };
+    } catch {
+      // Try the next one.
+    }
   }
+  return null;
 }
 
 export function readEpub(bytes: Uint8Array): EpubResult {
@@ -173,8 +213,10 @@ export function readEpub(bytes: Uint8Array): EpubResult {
     if (id && href) pages.set(id, resolve(opfPath, decodePath(href)));
   }
   const chapters: Chapter[] = [];
+  let firstPage: string | undefined;
   for (const tag of opf.matchAll(/<(?:\w+:)?itemref\b[^>]*>/g)) {
     const path = pages.get(attributes(tag[0]).idref ?? '');
+    firstPage ??= path;
     const file = path ? files[path] : undefined;
     if (!file) continue;
     const chapter = chapterFromXhtml(strFromU8(file));
@@ -185,7 +227,7 @@ export function readEpub(bytes: Uint8Array): EpubResult {
   const titleTag = opf.match(/<dc:title\b[^>]*>([\s\S]*?)<\/dc:title\s*>/i);
   const authorTag = opf.match(/<dc:creator\b[^>]*>([\s\S]*?)<\/dc:creator\s*>/i);
   const author = stripTags(authorTag?.[1] ?? '');
-  const cover = readCover(bytes, opf, opfPath);
+  const cover = readCover(bytes, opf, opfPath, files, firstPage);
   return {
     ok: true,
     book: {

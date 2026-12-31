@@ -960,6 +960,8 @@ function Reader({
   const [nearParagraph, setNearParagraph] = useState(0);
   /** True from opening a text at the place it was left until that place is shown. */
   const [restoring, setRestoring] = useState(false);
+  /** The kept settings and the kept place have been read: until then the page is not shown. */
+  const [loaded, setLoaded] = useState(false);
   const nearEnd = useMemo(
     () => portionEnd(chunkCounts, nearParagraph),
     [chunkCounts, nearParagraph],
@@ -1176,7 +1178,8 @@ function Reader({
   }, [lines, nearParagraph, nearEnd]);
   // The page can be shown as soon as its first portion is set; a page of a
   // book, or the place a text is opened at, also needs its own lines.
-  const pageSet = firstUnset > firstPortionEnd && (nearSet || !(mode === 'page' || restoring));
+  const pageSet =
+    loaded && firstUnset > firstPortionEnd && (nearSet || !(mode === 'page' || restoring));
   /** Height of a paragraph that has not been measured yet. */
   const estimatedHeight = (p: number) =>
     estimateLineCount(
@@ -1693,31 +1696,41 @@ function Reader({
   const textId = text?.id;
   useEffect(() => {
     let cancelled = false;
-    getSetting(db, SETTLE_SETTING)
-      .then((stored) => {
-        if (!cancelled) settleTimes.current = parseSettleTimes(stored);
-      })
-      .catch(() => {});
-    getSetting(db, FONT_SIZE_SETTING)
-      .then((stored) => {
-        if (cancelled) return;
-        wantedFontSize.current = parseFontSize(stored);
-        setFontSize(wantedFontSize.current);
-      })
-      .catch(() => {});
-    getSetting(db, READER_TURN_SETTING)
-      .then((stored) => {
-        const kept = TURNS.find((one) => one === stored);
-        if (!cancelled && kept) setTurn(kept);
-      })
-      .catch(() => {});
-    getSetting(db, READER_MODE_SETTING)
-      .then((stored) => {
-        if (cancelled || stored !== 'page') return;
-        modeRef.current = 'page';
-        setMode('page');
-      })
-      .catch(() => {});
+    // What decides how the page is laid out: it is shown only once all of it is known.
+    const asked: Promise<unknown>[] = [];
+    asked.push(
+      getSetting(db, SETTLE_SETTING)
+        .then((stored) => {
+          if (!cancelled) settleTimes.current = parseSettleTimes(stored);
+        })
+        .catch(() => {}),
+    );
+    asked.push(
+      getSetting(db, FONT_SIZE_SETTING)
+        .then((stored) => {
+          if (cancelled) return;
+          wantedFontSize.current = parseFontSize(stored);
+          setFontSize(wantedFontSize.current);
+        })
+        .catch(() => {}),
+    );
+    asked.push(
+      getSetting(db, READER_TURN_SETTING)
+        .then((stored) => {
+          const kept = TURNS.find((one) => one === stored);
+          if (!cancelled && kept) setTurn(kept);
+        })
+        .catch(() => {}),
+    );
+    asked.push(
+      getSetting(db, READER_MODE_SETTING)
+        .then((stored) => {
+          if (cancelled || stored !== 'page') return;
+          modeRef.current = 'page';
+          setMode('page');
+        })
+        .catch(() => {}),
+    );
     if (textId) {
       isTextRead(db, textId)
         .then((read) => {
@@ -1733,18 +1746,23 @@ function Reader({
         .catch(() => {});
       // Opened from a saved word the text goes to that word instead.
       if (!entryParam) {
-        getReadingPosition(db, textId)
-          .then((position) => {
-            if (cancelled || !position || position.paragraph === 0) return;
-            const anchor = { paragraph: position.paragraph, chunk: position.chunk };
-            anchorRef.current = { ...anchor, dy: -PAGE_TOP_PAD };
-            setPageAnchor(anchor);
-            setNearParagraph(anchor.paragraph);
-            setRestoring(true);
-          })
-          .catch(() => {});
+        asked.push(
+          getReadingPosition(db, textId)
+            .then((position) => {
+              if (cancelled || !position || position.paragraph === 0) return;
+              const anchor = { paragraph: position.paragraph, chunk: position.chunk };
+              anchorRef.current = { ...anchor, dy: -PAGE_TOP_PAD };
+              setPageAnchor(anchor);
+              setNearParagraph(anchor.paragraph);
+              setRestoring(true);
+            })
+            .catch(() => {}),
+        );
       }
     }
+    Promise.all(asked).then(() => {
+      if (!cancelled) setLoaded(true);
+    });
     return () => {
       cancelled = true;
     };
@@ -2696,8 +2714,13 @@ function Reader({
           </View>
         )}
         {mode === 'page' && (fullScreen || zoomed) && (
-          // The header's room is kept: the pages must not be cut anew.
-          <View style={{ height: bar.height }} />
+          // The header's room is kept: the pages must not be cut anew. A
+          // full page has no empty paper to tap, so a tap here brings the bars back.
+          <Pressable
+            accessibilityLabel={t('reader.fullScreenOff')}
+            style={{ height: bar.height }}
+            onPress={() => setFullScreen(false)}
+          />
         )}
         {optionsOpen && !fullScreen && !zoomed && (
           // Over the text: opening it changes nothing of the page.
@@ -2719,6 +2742,18 @@ function Reader({
                   onPress={() => setPreference(value)}
                 />
               ))}
+            </View>
+            <View style={styles.optionsRow}>
+              <Text style={styles.optionsLabel}>{t('reader.view')}</Text>
+              <TextLink
+                label={t('reader.fullScreen')}
+                style={styles.optionsCell}
+                onPress={() => {
+                  setOptionsOpen(false);
+                  setPicked(null);
+                  setFullScreen(true);
+                }}
+              />
             </View>
             <View style={styles.optionsRow}>
               <Text style={styles.optionsLabel}>{t('reader.turn')}</Text>
@@ -3160,7 +3195,13 @@ function Reader({
           />
         </View>
       )}
-      {mode === 'page' && fullScreen && <View style={{ height: barRoom }} />}
+      {mode === 'page' && fullScreen && (
+        <Pressable
+          accessibilityLabel={t('reader.fullScreenOff')}
+          style={{ height: barRoom }}
+          onPress={() => setFullScreen(false)}
+        />
+      )}
       {mode === 'page' && !fullScreen && (
         <View
           onLayout={(event) => {
