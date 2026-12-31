@@ -354,6 +354,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   explained own texts a word was saved from, the reader registers a text when
   the first word is saved. Only the entry's own meaning comes from them; the
   stock of wrong answers and `peekByForm` stay the app's texts.
+- **A book of the user's own** (asked by the owner 2026-12-31, who wanted
+  an EPUB brought in whole): a file with several parts (EPUB, DOCX, a
+  long PDF) is taken as "Kitabın tamamı" or "Tek bölüm" in the import
+  screen; an EPUB starts as the whole book. Every part taken becomes an
+  own text that points to a row of `own_books` (`book_id`, `book_order`,
+  migration 15; `addOwnBook`, `listOwnBooks`, `getOwnBook`,
+  `nextOwnChapter`, `deleteOwnBook`). The limit of 20,000 words holds for
+  a chapter, not for the book; parts under 150 words (cover, contents)
+  and over the limit start left out, and the user ticks which go in. A
+  chapter's opening paragraph is dropped when it only repeats its title.
+  "Benimkiler" shows a book as one row (chapters, how many read; a long
+  press deletes it with its chapters, the saved words stay);
+  `src/app/own-book/[id].tsx` lists the chapters with their state, and
+  the reader offers the next chapter (`next` of `Reader`). `listOwnTexts`
+  also returns the chapters (`bookId`): the home tab needs their titles,
+  the texts tab leaves them out. Seen in the browser with a small EPUB
+  made for the test (not the next-chapter button, not a real book, not
+  the phone). A chapter over the limit is not split yet.
 - The reader's screen component only finds the text (in-app: at once; own:
   from the database) and hands it to `Reader`. An own text has no level;
   without explanations a tapped word shows what that form means in the app's texts

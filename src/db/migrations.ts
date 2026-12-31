@@ -229,6 +229,21 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX bookmark_list_text ON bookmark_list (text_id);
     `,
   },
+  {
+    // A book of the user's own: its chapters are own texts that point to it
+    // and keep their order in it.
+    version: 15,
+    sql: `
+      CREATE TABLE own_books (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        title      TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+      ALTER TABLE own_texts ADD COLUMN book_id INTEGER;
+      ALTER TABLE own_texts ADD COLUMN book_order INTEGER;
+      CREATE INDEX own_texts_book ON own_texts (book_id, book_order);
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

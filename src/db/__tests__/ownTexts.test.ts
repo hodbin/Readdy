@@ -1,10 +1,15 @@
 import type { DbDriver } from '../driver';
 import { migrate, MIGRATIONS } from '../migrations';
 import {
+  addOwnBook,
   addOwnText,
+  deleteOwnBook,
   deleteOwnText,
+  getOwnBook,
   getOwnText,
+  listOwnBooks,
   listOwnTexts,
+  nextOwnChapter,
   ownTextId,
   parseOwnTextId,
   loadOwnExplanations,
@@ -41,6 +46,7 @@ describe('own texts', () => {
       wordCount: 11,
       createdAt: 1000,
       explained: false,
+      bookId: null,
       paragraphs: PARAGRAPHS,
       explanations: null,
       figures: null,
@@ -201,5 +207,53 @@ up | function | (gave up: bıraktı)
     const plain = await addOwnText(db, { title: 'Plain', origin: 'paste', paragraphs: [['One.']] });
     expect((await getOwnText(db, plain))?.figures).toBeNull();
     expect(await deleteOwnText(db, plain)).toBeNull();
+  });
+});
+
+describe('own books', () => {
+  const chapter = (book: number, order: number, title: string) =>
+    addOwnText(db, { title, origin: 'epub', paragraphs: PARAGRAPHS, book: { id: book, order } });
+
+  it('keeps the chapters of a book in their order', async () => {
+    const book = await addOwnBook(db, ' A  Book ', 500);
+    const second = await chapter(book, 1, 'Two');
+    const first = await chapter(book, 0, 'One');
+    const alone = await addOwnText(db, { title: 'Alone', origin: 'paste', paragraphs: PARAGRAPHS });
+
+    expect(await listOwnBooks(db)).toEqual([
+      { id: book, title: 'A Book', createdAt: 500, chapters: 2, wordCount: 22 },
+    ]);
+    const found = await getOwnBook(db, book);
+    expect(found?.title).toBe('A Book');
+    expect(found?.chapters.map((one) => one.title)).toEqual(['One', 'Two']);
+    expect(found?.chapters[0].bookId).toBe(book);
+    expect((await getOwnText(db, alone))?.bookId).toBeNull();
+
+    expect(await nextOwnChapter(db, first)).toEqual({ id: second, title: 'Two' });
+    expect(await nextOwnChapter(db, second)).toBeNull();
+    expect(await nextOwnChapter(db, alone)).toBeNull();
+    expect(await getOwnBook(db, book + 1)).toBeNull();
+  });
+
+  it('deletes a book with its chapters and their marks, not the words', async () => {
+    const book = await addOwnBook(db, 'A Book');
+    const first = await chapter(book, 0, 'One');
+    await chapter(book, 1, 'Two');
+    const alone = await addOwnText(db, { title: 'Alone', origin: 'paste', paragraphs: PARAGRAPHS });
+    await setTextRead(db, ownTextId(first), true);
+    await saveWord(db, {
+      surface: 'gave',
+      normalized: 'gave',
+      sentence: 'She gave it up.',
+      spans: [[4, 8]],
+      sourceType: 'text',
+      sourceTextId: ownTextId(first),
+    });
+
+    expect(await deleteOwnBook(db, book)).toEqual([]);
+    expect(await listOwnBooks(db)).toEqual([]);
+    expect((await listOwnTexts(db)).map((one) => one.id)).toEqual([alone]);
+    expect(await isTextRead(db, ownTextId(first))).toBe(false);
+    expect(await listWordsForText(db, ownTextId(first))).toHaveLength(1);
   });
 });

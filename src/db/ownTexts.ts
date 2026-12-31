@@ -19,6 +19,17 @@ export interface OwnTextSummary {
   createdAt: number;
   /** Whether it has explanations (automatic ones: nobody has read them). */
   explained: boolean;
+  /** The book of the user's own it is a chapter of, if any. */
+  bookId: number | null;
+}
+
+/** A book the user brought in whole: its chapters are own texts. */
+export interface OwnBookSummary {
+  id: number;
+  title: string;
+  createdAt: number;
+  chapters: number;
+  wordCount: number;
 }
 
 /** The figures and tables of an own text and the folder its page pictures are in. */
@@ -48,9 +59,11 @@ interface Row {
   word_count: number;
   created_at: number;
   explained: number;
+  book_id: number | null;
 }
 
-const SUMMARY = 'id, title, origin, word_count, created_at, explanations IS NOT NULL AS explained';
+const SUMMARY =
+  'id, title, origin, word_count, created_at, explanations IS NOT NULL AS explained, book_id';
 
 function fromRow(row: Row): OwnTextSummary {
   return {
@@ -60,6 +73,7 @@ function fromRow(row: Row): OwnTextSummary {
     wordCount: row.word_count,
     createdAt: row.created_at,
     explained: row.explained === 1,
+    bookId: row.book_id,
   };
 }
 
@@ -118,6 +132,8 @@ export async function addOwnText(
     explanations?: OwnExplanations;
     figures?: OwnFigures;
     kinds?: string;
+    /** For a chapter: its book and its place in it. */
+    book?: { id: number; order: number };
   },
   now: number = Date.now(),
 ): Promise<number> {
@@ -125,8 +141,9 @@ export async function addOwnText(
   if (!title) throw new Error('An own text needs a title');
   if (input.paragraphs.length === 0) throw new Error('An own text needs at least one sentence');
   const result = await db.run(
-    `INSERT INTO own_texts (title, origin, content, word_count, created_at, explanations, figures, kinds)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO own_texts
+       (title, origin, content, word_count, created_at, explanations, figures, kinds, book_id, book_order)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       title,
       input.origin,
@@ -136,12 +153,14 @@ export async function addOwnText(
       input.explanations ? JSON.stringify(input.explanations) : null,
       input.figures && input.figures.figures.length > 0 ? JSON.stringify(input.figures) : null,
       input.kinds && input.kinds.length === input.paragraphs.length ? input.kinds : null,
+      input.book?.id ?? null,
+      input.book?.order ?? null,
     ],
   );
   return result.lastInsertRowId;
 }
 
-/** Newest first. */
+/** Newest first. The chapters of the user's books are among them (`bookId`). */
 export async function listOwnTexts(db: DbDriver): Promise<OwnTextSummary[]> {
   const rows = await db.getAll<Row>(
     `SELECT ${SUMMARY} FROM own_texts ORDER BY created_at DESC, id DESC`,
@@ -155,6 +174,96 @@ export async function getOwnText(db: DbDriver, id: number): Promise<OwnText | nu
     [id],
   );
   return row ? fromFullRow(row) : null;
+}
+
+/** An empty book; its chapters follow with `addOwnText` and `book`. */
+export async function addOwnBook(
+  db: DbDriver,
+  title: string,
+  now: number = Date.now(),
+): Promise<number> {
+  const name = clean(title);
+  if (!name) throw new Error('An own book needs a title');
+  const result = await db.run('INSERT INTO own_books (title, created_at) VALUES (?, ?)', [
+    name,
+    now,
+  ]);
+  return result.lastInsertRowId;
+}
+
+/** Newest first; a book without a chapter is not listed. */
+export async function listOwnBooks(db: DbDriver): Promise<OwnBookSummary[]> {
+  const rows = await db.getAll<{
+    id: number;
+    title: string;
+    created_at: number;
+    chapters: number;
+    words: number;
+  }>(
+    `SELECT b.id, b.title, b.created_at, COUNT(t.id) AS chapters, SUM(t.word_count) AS words
+     FROM own_books b JOIN own_texts t ON t.book_id = b.id
+     GROUP BY b.id ORDER BY b.created_at DESC, b.id DESC`,
+  );
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    createdAt: row.created_at,
+    chapters: row.chapters,
+    wordCount: row.words,
+  }));
+}
+
+/** A book's title and its chapters in reading order; null when there is no such book. */
+export async function getOwnBook(
+  db: DbDriver,
+  id: number,
+): Promise<{ title: string; chapters: OwnTextSummary[] } | null> {
+  const book = await db.getFirst<{ title: string }>('SELECT title FROM own_books WHERE id = ?', [
+    id,
+  ]);
+  if (!book) return null;
+  const rows = await db.getAll<Row>(
+    `SELECT ${SUMMARY} FROM own_texts WHERE book_id = ? ORDER BY book_order, id`,
+    [id],
+  );
+  return { title: book.title, chapters: rows.map(fromRow) };
+}
+
+/** The chapter after this own text in its book, if it is a chapter and not the last. */
+export async function nextOwnChapter(
+  db: DbDriver,
+  id: number,
+): Promise<{ id: number; title: string } | null> {
+  const row = await db.getFirst<{ id: number; title: string }>(
+    `SELECT n.id, n.title FROM own_texts t
+     JOIN own_texts n ON n.book_id = t.book_id AND n.book_order > t.book_order
+     WHERE t.id = ? ORDER BY n.book_order LIMIT 1`,
+    [id],
+  );
+  return row ?? null;
+}
+
+/**
+ * Deletes a book with its chapters, their "read" marks and kept places; the
+ * words saved from it stay. Returns the folders of the chapters' pictures.
+ */
+export async function deleteOwnBook(db: DbDriver, id: number): Promise<string[]> {
+  const rows = await db.getAll<{ id: number; figures: string | null }>(
+    'SELECT id, figures FROM own_texts WHERE book_id = ?',
+    [id],
+  );
+  await db.transaction(async () => {
+    for (const row of rows) {
+      await db.run('DELETE FROM text_progress WHERE text_id = ?', [ownTextId(row.id)]);
+      await db.run('DELETE FROM reading_positions WHERE text_id = ?', [ownTextId(row.id)]);
+    }
+    await db.run('DELETE FROM own_texts WHERE book_id = ?', [id]);
+    await db.run('DELETE FROM own_books WHERE id = ?', [id]);
+  });
+  for (const row of rows) forgetOwnText(ownTextId(row.id));
+  return rows.flatMap((row) =>
+    row.figures ? [(JSON.parse(row.figures) as OwnFigures).folder] : [],
+  );
 }
 
 /**

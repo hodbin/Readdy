@@ -5,15 +5,22 @@ import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } f
 
 import { SectionLabel } from '@/components/SectionLabel';
 import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
 import { Field } from '@/components/Field';
 import { TextLink } from '@/components/TextLink';
 import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { EXPLANATION_LANGUAGE } from '@/content';
 import { readAnnotatedText, type AnnotatedText } from '@/content/annotated';
 import { useDb } from '@/db/DbProvider';
-import { addOwnText, ownTextId, type OwnTextOrigin } from '@/db/ownTexts';
+import {
+  addOwnBook,
+  addOwnText,
+  deleteOwnBook,
+  ownTextId,
+  type OwnTextOrigin,
+} from '@/db/ownTexts';
 import { discardImportCopy, pickImportFile } from '@/device/importFile';
-import { drawFigures } from '@/device/pageImages';
+import { deletePageImages, drawFigures } from '@/device/pageImages';
 import { pagesToBook, type Book } from '@/import/book';
 import { readDocx } from '@/import/docx';
 import { readEpub } from '@/import/epub';
@@ -47,6 +54,9 @@ function readBook(kind: BookKind, bytes: Uint8Array): { book: Book } | { error: 
   return { error: errors[result.problem] };
 }
 
+// A part shorter than this is a cover, a contents page or the like.
+const SHORT_PART_WORDS = 150;
+
 /** Brings in a text of the user's own: pasted, a .txt file, or a part of a book or document. */
 export default function ImportScreen() {
   const { colors, styles } = useThemed(makeStyles);
@@ -68,6 +78,10 @@ export default function ImportScreen() {
   };
   useEffect(() => dropPdfCopy, []);
   const [chapter, setChapter] = useState(0);
+  /** A file with several parts is brought in whole, as a book, or one part of it. */
+  const [whole, setWhole] = useState(false);
+  /** The parts left out of the book. */
+  const [left, setLeft] = useState<ReadonlySet<number>>(new Set());
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -84,8 +98,18 @@ export default function ImportScreen() {
           : toParagraphs(file?.text ?? pasted),
     [annotated, book, chapter, file, pasted],
   );
-  const words = useMemo(() => countWords(paragraphs), [paragraphs]);
-  const tooLong = words > MAX_IMPORT_WORDS;
+  const single = book?.epub.chapters.length === 1;
+  const asBook = book !== null && !single && whole;
+  const taken = useMemo(
+    () => chapterWords.map((_, index) => index).filter((index) => !left.has(index)),
+    [chapterWords, left],
+  );
+  const words = useMemo(
+    () =>
+      asBook ? taken.reduce((sum, index) => sum + chapterWords[index], 0) : countWords(paragraphs),
+    [asBook, taken, chapterWords, paragraphs],
+  );
+  const tooLong = !asBook && words > MAX_IMPORT_WORDS;
   const estimate = estimateAnalysis(words);
 
   const chapterTitle = (index: number) => {
@@ -94,13 +118,12 @@ export default function ImportScreen() {
     if (one?.pages) return t('import.pages', { from: one.pages[0], to: one.pages[1] });
     return t('import.chapterNoTitle', { n: index + 1 });
   };
-  const single = book?.epub.chapters.length === 1;
   const suggested = annotated
     ? annotated.text.title
     : book
       ? [
           book.epub.title || withoutExtension(book.name),
-          ...(single ? [] : [chapterTitle(chapter)]),
+          ...(single || asBook ? [] : [chapterTitle(chapter)]),
         ].join(' · ')
       : file
         ? withoutExtension(file.name)
@@ -146,6 +169,17 @@ export default function ImportScreen() {
       }
       setFile(null);
       setChapter(0);
+      // A book is taken whole; its very short parts (cover, contents) and the
+      // ones over the limit are left out until the user says otherwise.
+      const sizes = result.book.chapters.map((one) => countWords(one.paragraphs));
+      setWhole(picked.kind === 'epub');
+      setLeft(
+        new Set(
+          sizes.flatMap((size, index) =>
+            size < SHORT_PART_WORDS || size > MAX_IMPORT_WORDS ? [index] : [],
+          ),
+        ),
+      );
       setBook({ name: picked.name, kind: picked.kind, epub: result.book });
     } catch {
       setError(t('import.errorFile'));
@@ -154,7 +188,56 @@ export default function ImportScreen() {
     }
   };
 
+  /** The file as a book: every part taken becomes a chapter. */
+  const saveBook = async () => {
+    if (!book) return;
+    setBusy(true);
+    let bookId: number | null = null;
+    try {
+      bookId = await addOwnBook(db, title.trim() || suggested);
+      let order = 0;
+      for (const index of taken) {
+        const one = book.epub.chapters[index];
+        const figures = (book.kind === 'pdf' && one.figures) || [];
+        const folder =
+          figures.length > 0 && pdfCopy.current
+            ? await drawFigures(pdfCopy.current, figures)
+            : null;
+        const name = chapterTitle(index);
+        // The heading a chapter opens with is its title already. Only where
+        // no figure or kind is counted by paragraph.
+        const repeated =
+          book.kind !== 'pdf' &&
+          one.paragraphs.length > 1 &&
+          one.paragraphs[0].join(' ').trim() === name.trim();
+        await addOwnText(db, {
+          title: name,
+          origin: book.kind,
+          paragraphs: repeated ? one.paragraphs.slice(1) : one.paragraphs,
+          ...(folder ? { figures: { folder, figures, cut: true } } : {}),
+          ...(book.kind === 'pdf' && one.kinds ? { kinds: one.kinds } : {}),
+          book: { id: bookId, order },
+        });
+        order += 1;
+      }
+      router.replace({ pathname: '/own-book/[id]', params: { id: String(bookId) } });
+    } catch {
+      // Half a book is no book.
+      if (bookId !== null) {
+        await deleteOwnBook(db, bookId)
+          .then((folders) => folders.forEach(deletePageImages))
+          .catch(() => {});
+      }
+      setError(t('import.errorSave'));
+      setBusy(false);
+    }
+  };
+
   const onSave = async () => {
+    if (asBook) {
+      if (taken.length === 0) return setError(t('import.errorEmpty'));
+      return saveBook();
+    }
     if (paragraphs.length === 0) return setError(t('import.errorEmpty'));
     if (tooLong) return;
     const origin: OwnTextOrigin = annotated
@@ -225,7 +308,11 @@ export default function ImportScreen() {
 
         {book && !single && (
           <>
-            <SectionLabel>{t('import.chapters')}</SectionLabel>
+            <View style={styles.how}>
+              <Chip label={t('import.wholeBook')} selected={whole} onPress={() => setWhole(true)} />
+              <Chip label={t('import.onePart')} selected={!whole} onPress={() => setWhole(false)} />
+            </View>
+            <SectionLabel>{t(whole ? 'import.chaptersOfBook' : 'import.chapters')}</SectionLabel>
             {book.epub.chapters.map((one, index) => (
               <Pressable
                 key={index}
@@ -233,11 +320,21 @@ export default function ImportScreen() {
                 unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.border }}
                 onPress={() => {
-                  setChapter(index);
                   setError(null);
+                  if (!whole) return setChapter(index);
+                  if (chapterWords[index] > MAX_IMPORT_WORDS) return;
+                  const next = new Set(left);
+                  if (!next.delete(index)) next.add(index);
+                  setLeft(next);
                 }}
               >
-                <View style={[styles.chapterMark, index === chapter && styles.chapterMarkOn]} />
+                <View
+                  style={[
+                    styles.chapterMark,
+                    whole && styles.chapterMarkBox,
+                    (whole ? !left.has(index) : index === chapter) && styles.chapterMarkOn,
+                  ]}
+                />
                 <Text style={styles.chapterTitle} numberOfLines={1}>
                   {chapterTitle(index)}
                 </Text>
@@ -283,10 +380,12 @@ export default function ImportScreen() {
           />
         )}
 
-        {paragraphs.length > 0 && (
+        {(asBook ? taken.length > 0 : paragraphs.length > 0) && (
           <>
             <Text style={styles.summary}>
-              {t('import.summary', { words, paragraphs: paragraphs.length })}
+              {asBook
+                ? t('import.bookSummary', { chapters: taken.length, words })
+                : t('import.summary', { words, paragraphs: paragraphs.length })}
             </Text>
             {tooLong ? (
               <Text style={styles.error}>{t('import.tooLong', { max: MAX_IMPORT_WORDS })}</Text>
@@ -312,7 +411,7 @@ export default function ImportScreen() {
         {error && atSave && <Text style={styles.error}>{error}</Text>}
 
         <Button
-          label={t('import.save')}
+          label={t(asBook ? 'import.saveBook' : 'import.save')}
           style={styles.button}
           disabled={busy || tooLong}
           onPress={onSave}
@@ -362,6 +461,8 @@ const makeStyles = (colors: Palette) =>
       borderWidth: 1,
       borderColor: colors.border,
     },
+    chapterMarkBox: { borderRadius: 3 },
+    how: { marginTop: spacing.lg, flexDirection: 'row', gap: spacing.sm },
     chapterMarkOn: { backgroundColor: colors.text, borderColor: colors.text },
     summary: { marginTop: spacing.lg, fontSize: 14, color: colors.text },
     box: {

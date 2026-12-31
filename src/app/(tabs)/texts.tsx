@@ -28,7 +28,15 @@ import {
 } from '@/content/shelf';
 import { LEVELS, wordCount, type ReadingText } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
-import { deleteOwnText, listOwnTexts, ownTextId, type OwnTextSummary } from '@/db/ownTexts';
+import {
+  deleteOwnBook,
+  deleteOwnText,
+  listOwnBooks,
+  listOwnTexts,
+  ownTextId,
+  type OwnBookSummary,
+  type OwnTextSummary,
+} from '@/db/ownTexts';
 import { getProfile } from '@/db/profileStore';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { getShelfFilter, keepShelfFilter } from '@/db/shelfStore';
@@ -56,6 +64,8 @@ export default function TextsScreen() {
   const [toDelete, setToDelete] = useState<ScannedPage | null>(null);
   const [ownTexts, setOwnTexts] = useState<OwnTextSummary[]>([]);
   const [ownToDelete, setOwnToDelete] = useState<OwnTextSummary | null>(null);
+  const [ownBooks, setOwnBooks] = useState<OwnBookSummary[]>([]);
+  const [bookToDelete, setBookToDelete] = useState<OwnBookSummary | null>(null);
   const [places, setPlaces] = useState<Record<string, ReadingPlace>>({});
   const [filter, setFilter] = useState<ShelfFilter>(getShelfFilter);
   const [profile, setProfile] = useState<Profile | null>(getProfile);
@@ -77,8 +87,9 @@ export default function TextsScreen() {
         listScannedPages(db),
         listOwnTexts(db),
         listReadingPlaces(db),
+        listOwnBooks(db),
       ])
-        .then(([counts, read, scanned, own, where]) => {
+        .then(([counts, read, scanned, own, where, books]) => {
           if (cancelled) return;
           // The questions may have been answered again in the settings meanwhile.
           setProfile(getProfile());
@@ -89,6 +100,7 @@ export default function TextsScreen() {
           setReadIds(read);
           setPages(scanned);
           setOwnTexts(own);
+          setOwnBooks(books);
         })
         .catch(() => {
           // The list is still usable without these extras.
@@ -152,6 +164,21 @@ export default function TextsScreen() {
       });
   };
 
+  const onConfirmDeleteBook = () => {
+    const book = bookToDelete;
+    setBookToDelete(null);
+    if (!book) return;
+    deleteOwnBook(db, book.id)
+      .then((folders) => {
+        folders.forEach(deletePageImages);
+        setOwnBooks((all) => all.filter((other) => other.id !== book.id));
+        setOwnTexts((all) => all.filter((other) => other.bookId !== book.id));
+      })
+      .catch(() => {
+        // The book stays in the list.
+      });
+  };
+
   const tabLabels = {
     texts: t('texts.tabTexts'),
     mine: t('texts.tabMine'),
@@ -193,6 +220,16 @@ export default function TextsScreen() {
   const filtered = filter.level !== null || filter.state !== null;
   const dialogs = (
     <>
+      <ConfirmDialog
+        visible={bookToDelete !== null}
+        title={t('ownBook.deleteTitle')}
+        message={t('ownBook.deleteMessage')}
+        confirmLabel={t('texts.delete')}
+        cancelLabel={t('texts.cancel')}
+        destructive
+        onConfirm={onConfirmDeleteBook}
+        onCancel={() => setBookToDelete(null)}
+      />
       <ConfirmDialog
         visible={ownToDelete !== null}
         title={t('texts.deleteOwnTitle')}
@@ -277,6 +314,8 @@ export default function TextsScreen() {
   );
   const listPadding = [styles.list, { paddingTop: bar.height }];
 
+  // The chapters of a book stand under their book, not in the list.
+  const loose = ownTexts.filter((one) => one.bookId === null);
   if (tab === 'mine') {
     return (
       <View style={styles.screen}>
@@ -287,8 +326,35 @@ export default function TextsScreen() {
           scrollEventThrottle={16}
         >
           <SectionLabel rule>{t('texts.ownHeading')}</SectionLabel>
-          {ownTexts.length === 0 && <Text style={styles.empty}>{t('texts.ownEmpty')}</Text>}
-          {ownTexts.map((item) => {
+          {loose.length + ownBooks.length === 0 && (
+            <Text style={styles.empty}>{t('texts.ownEmpty')}</Text>
+          )}
+          {ownBooks.map((book) => (
+            <View key={`book-${book.id}`} style={styles.pageRow}>
+              <Link href={{ pathname: '/own-book/[id]', params: { id: String(book.id) } }} asChild>
+                <Pressable
+                  style={styles.pageBody}
+                  onLongPress={() => setBookToDelete(book)}
+                  accessibilityHint={t('texts.holdToDelete')}
+                  unstable_pressDelay={PRESS_DELAY}
+                  android_ripple={{ color: colors.border }}
+                >
+                  <Text style={styles.title} numberOfLines={2}>
+                    {book.title}
+                  </Text>
+                  <Text style={styles.meta}>
+                    {t('ownBook.row', {
+                      chapters: book.chapters,
+                      read: ownTexts.filter(
+                        (one) => one.bookId === book.id && readIds.has(ownTextId(one.id)),
+                      ).length,
+                    })}
+                  </Text>
+                </Pressable>
+              </Link>
+            </View>
+          ))}
+          {loose.map((item) => {
             const textId = ownTextId(item.id);
             return (
               <View key={item.id} style={styles.pageRow}>

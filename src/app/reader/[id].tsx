@@ -64,7 +64,13 @@ import { peekByForm, registerOwnText } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
-import { getOwnText, parseOwnTextId, toReadingText } from '@/db/ownTexts';
+import {
+  getOwnText,
+  nextOwnChapter,
+  ownTextId,
+  parseOwnTextId,
+  toReadingText,
+} from '@/db/ownTexts';
 import { loadChapter } from '@/device/bookFiles';
 import { figureImageUri, pageImageUri } from '@/device/pageImages';
 import { translateFromEnglish } from '@/device/translate';
@@ -256,21 +262,28 @@ export default function ReaderScreen() {
   }, [chapter, chapterKey]);
   // undefined while an own text is still being read from the database.
   const [own, setOwn] = useState<
-    | { id: number; text: ReadingText | null; figures: ReaderFigure[]; kinds: string | null }
+    | {
+        id: number;
+        text: ReadingText | null;
+        figures: ReaderFigure[];
+        kinds: string | null;
+        next: NextText | null;
+      }
     | undefined
   >();
 
   useEffect(() => {
     if (ownId === null) return;
     let cancelled = false;
-    getOwnText(db, ownId)
-      .then((found) => {
+    Promise.all([getOwnText(db, ownId), nextOwnChapter(db, ownId)])
+      .then(([found, after]) => {
         if (cancelled) return;
         const folder = found?.figures?.folder;
         setOwn({
           id: ownId,
           text: found ? toReadingText(found) : null,
           kinds: found?.kinds ?? null,
+          next: after ? { id: ownTextId(after.id), title: after.title } : null,
           figures: folder
             ? (found.figures?.figures ?? []).map((figure, index) =>
                 found.figures?.cut
@@ -282,7 +295,7 @@ export default function ReaderScreen() {
         });
       })
       .catch(() => {
-        if (!cancelled) setOwn({ id: ownId, text: null, figures: [], kinds: null });
+        if (!cancelled) setOwn({ id: ownId, text: null, figures: [], kinds: null, next: null });
       });
     return () => {
       cancelled = true;
@@ -326,6 +339,7 @@ export default function ReaderScreen() {
       own
       figures={own.figures}
       kinds={own.kinds}
+      next={own.next}
     />
   );
 }
@@ -732,6 +746,12 @@ const PageCopy = memo(function PageCopy(props: {
   );
 });
 
+/** A text the reader offers to go on with. */
+interface NextText {
+  id: string;
+  title: string;
+}
+
 interface ReaderProps {
   text: ReadingText | null;
   entryParam: string | undefined;
@@ -741,9 +761,11 @@ interface ReaderProps {
   figures?: ReaderFigure[];
   /** What each paragraph is, one letter each (p, h, c, s); nothing when all are running text. */
   kinds?: string | null;
+  /** The chapter after this one, for a chapter of a book of the user's own. */
+  next?: NextText | null;
 }
 
-function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: ReaderProps) {
+function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds, next }: ReaderProps) {
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
@@ -1075,7 +1097,10 @@ function Reader({ text, entryParam, own = false, figures = NO_FIGURES, kinds }: 
   const bar = useHidingBar(!overHeader || optionsOpen, { keep: insets.top, listener: hearScroll });
   const router = useRouter();
   // The chapter after this one, for a chapter of a book.
-  const following = useMemo(() => (text ? nextChapter(text, SHOW_DRAFTS) : null), [text]);
+  const following = useMemo(
+    () => next ?? (text ? nextChapter(text, SHOW_DRAFTS) : null),
+    [next, text],
+  );
 
   // The type of each block: a caption and small print (notes, references) are
   // set smaller and tighter, as in print. Widths scale with the font size, so
