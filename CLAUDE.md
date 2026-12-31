@@ -796,6 +796,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   exported; **the curl itself was never run**: the first try is the
   owner's phone. If it misbehaves, the other two turns do not touch it.
   The arrows of the page bar still slide the pager.
+  The owner saw the pages out of place and a turn shake and stick after
+  changing the kind of turn (2026-12-31). Likely cause, not reproduced:
+  a page of "Üstten" is moved by the pager's offset on the native side
+  and kept that place when the style was taken away. The pages are now
+  built anew when "Üstten" is switched on or off (the key of
+  `PageSheet`). Not confirmed on the phone.
   On the phone (the owner, 2026-12-29) the curl works and is smooth.
   Two things found there: the distance gone is zero when gesture-handler
   recognises a pull, so the way is read from where the finger came down

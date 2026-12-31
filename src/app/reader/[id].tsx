@@ -2456,7 +2456,9 @@ function Reader({
   // pages still needed are kept.
   const pageLeaf = (index: number) => (
     <PageSheet
-      key={`page${index}`}
+      // Built anew when the kind of turn changes: a page that was moved by
+      // the pager's offset on the native side must not keep that place.
+      key={`page${index}${turn === 'over' ? 'o' : ''}`}
       index={index}
       count={starts.length}
       width={windowWidth}
