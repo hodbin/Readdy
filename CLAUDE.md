@@ -121,6 +121,17 @@ the owner to start the next.
   text still starts as `draft`.
 - M7: closed beta prep: privacy-respecting usage metrics, payment, store
   checklist (ML Kit data disclosure included).
+  Started 2026-12-31 at the owner's word with what costs nothing, as
+  drafts for the owner to read: `docs/checklists/closed-beta.md` (the
+  steps; the Play Console account costs a fee, and a personal account
+  needs 12 testers for 14 days before production, both read on Google's
+  pages that day), `docs/store/privacy-policy.md` (Turkish and English;
+  the contact address is the owner's to add), `docs/store/data-safety.md`
+  (ML Kit's disclosure read; Expo's own not read yet),
+  `docs/store/listing.md`, and a `production` profile in `eas.json`
+  (never run; the signing key would be made by Expo's build service, a
+  step to take with the owner). Open, the owner's to decide: usage
+  metrics (none now), payment, how updates reach a store build.
 - M8: other native languages besides Turkish (asked by the owner 2026-12-16;
   the app still teaches English only): interface strings and prepared
   explanations per language, chosen in settings. The explanation files are
