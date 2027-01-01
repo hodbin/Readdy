@@ -1156,7 +1156,21 @@ docs/checklists/ step-by-step lists for first-time tasks
   its own), mixed half into the page colour (a third in the dark looks;
   `src/components/mix.ts`), and the light lies on a plain view around
   the scroll view, stronger than before. Seen in the browser; the phone
-  not confirmed. The books are a tab of their own
+  not confirmed.
+- **Glass bars** (the owner asked, 2027-01-01, after being told it needs
+  a package and a new APK): `expo-blur` (MIT, part of Expo), used only in
+  `src/components/Glass.tsx`: a blur in the page's colour (`glassBar`)
+  over a `BlurTargetView` (Android blurs that view; before Android 12 it
+  is a half clear sheet without blur). The home tab has no stack header:
+  it draws its own bar (the day, the settings gear) as glass over its
+  page, status bar included, and the boxes scroll under it. In the
+  reader's scroll mode the header and the cover of the status bar are
+  glass over the text (`underRef` on the view around the scroll view).
+  **Needs APK 1.11.0.** Seen in the browser (light look); never on the
+  phone: watch the reader's smoothness there, the blur is drawn anew
+  while the text moves under it. If it stutters, drop `Glass` from the
+  reader's header (`overHeader && styles.headerClear`) and keep the home
+  tab's. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the

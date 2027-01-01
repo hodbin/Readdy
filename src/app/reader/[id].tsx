@@ -35,7 +35,10 @@ import {
   type LayoutRectangle,
   type ScaledSize,
 } from 'react-native';
+import { BlurTargetView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Glass } from '@/components/Glass';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
@@ -1061,6 +1064,8 @@ const Reader = memo(function Reader({
   const touchIsTap = useRef(false);
   const touchedAt = useRef(0);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
+  // What the header's glass blurs in scroll mode: the text under it.
+  const underRef = useRef<ComponentRef<typeof View>>(null);
   /** Page position of the page content, measured when a touch starts. */
   const contentOrigin = useRef({ x: 0, y: 0 });
   const paragraphOffsets = useRef<{ x: number; y: number }[]>([]);
@@ -3003,7 +3008,7 @@ const Reader = memo(function Reader({
     <View style={styles.screen}>
       {overHeader && !zoomed && (
         // The room of the status bar stays covered when the header has gone.
-        <View style={[styles.statusCover, { height: insets.top }]} />
+        <Glass target={underRef} style={[styles.statusCover, { height: insets.top }]} />
       )}
       {optionsOpen && !fullScreen && !zoomed && (
         // A touch beside the open panel closes it and does nothing else.
@@ -3025,6 +3030,7 @@ const Reader = memo(function Reader({
             onLayout={bar.onLayout}
             style={[
               styles.header,
+              overHeader && styles.headerClear,
               {
                 paddingTop: insets.top,
                 paddingLeft: sideLeft + spacing.sm,
@@ -3032,6 +3038,10 @@ const Reader = memo(function Reader({
               },
             ]}
           >
+            {overHeader && (
+              // Over the text the header is frosted glass (the owner, 2027-01-01).
+              <Glass target={underRef} style={StyleSheet.absoluteFill} />
+            )}
             <Pressable
               hitSlop={8}
               onPress={() => router.back()}
@@ -3083,7 +3093,8 @@ const Reader = memo(function Reader({
             placeAgain();
           }}
         >
-          <View
+          <BlurTargetView
+            ref={underRef}
             // In page mode the scroll view is not seen: it measures the text
             // for the pages.
             pointerEvents={mode === 'page' ? 'none' : 'auto'}
@@ -3249,7 +3260,7 @@ const Reader = memo(function Reader({
                 {tailBody}
               </View>
             </Animated.ScrollView>
-          </View>
+          </BlurTargetView>
           {mode === 'page' && (
             <Animated.View
               ref={pagerRef}
@@ -4093,13 +4104,13 @@ const makeStyles = (colors: Palette) =>
       left: 0,
       right: 0,
       zIndex: 3,
-      backgroundColor: colors.background,
     },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: colors.background,
     },
+    headerClear: { backgroundColor: 'transparent' },
     headerBack: { height: 48, width: 44, alignItems: 'center', justifyContent: 'center' },
     headerTitleArea: {
       flex: 1,
