@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BlurTargetView } from 'expo-blur';
 import { Link, useFocusEffect, useRouter, type Href } from 'expo-router';
-import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Pressable,
@@ -36,7 +36,10 @@ import {
   type OwnBookSummary,
   type OwnTextSummary,
 } from '@/db/ownTexts';
+import { getCoverTones, keepCoverTones } from '@/db/coverToneStore';
+import { readCoverPixels } from '@/device/coverPixels';
 import { ownCoverUri } from '@/device/ownCovers';
+import { coverPalette } from '@/import/coverPalette';
 import { getProfile } from '@/db/profileStore';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { getActivity } from '@/db/reviewCards';
@@ -63,6 +66,8 @@ interface ShelfBook {
   level: string;
   image?: ImageSourcePropType;
   tones?: readonly string[];
+  /** The file of an own book's cover picture, if it has one. */
+  coverFile?: string | null;
   chapters: string[];
 }
 
@@ -89,6 +94,8 @@ export default function HomeScreen() {
   const under = useRef<ComponentRef<typeof View>>(null);
   // Nothing is shown before the first read: the parts would jump into place.
   const [data, setData] = useState<Loaded | null>(null);
+  // Counts the cover pictures whose colours were worked out in this run.
+  const [, setWorked] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
@@ -179,8 +186,9 @@ export default function HomeScreen() {
         author: own.author ?? '',
         level: '',
         image: own.cover ? { uri: ownCoverUri(own.cover) } : undefined,
-        // A cover picture's colours are not known: then the look's own light.
+        // A cover picture's colours are worked out once and kept (see below).
         tones: own.cover ? undefined : [tone, GILT],
+        coverFile: own.cover,
         chapters: data.ownTexts
           .filter((text) => text.bookId === own.id)
           .sort((one, other) => one.id - other.id)
@@ -195,9 +203,26 @@ export default function HomeScreen() {
     );
   }, [data, profile]);
 
+  // The colours of an own book's cover picture, worked out the first time
+  // the book is shown here (the owner, 2027-01-02).
+  const coverFile = book?.book.coverFile ?? null;
+  useEffect(() => {
+    if (coverFile === null || getCoverTones(coverFile) !== undefined) return;
+    let cancelled = false;
+    readCoverPixels(coverFile)
+      .then((pixels) => {
+        keepCoverTones(coverFile, pixels ? coverPalette(pixels) : null);
+        if (!cancelled) setWorked((count) => count + 1);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [coverFile]);
+
   // The light behind the boxes takes the colours of the book's cover (the
   // owner, 2027-01-01); without a book, the look's own.
-  const tones = book?.book.tones;
+  const tones = coverFile ? (getCoverTones(coverFile) ?? undefined) : book?.book.tones;
   const glow = useMemo(() => {
     const share = isDarkHex(colors.background) ? 0.34 : 0.5;
     const [a, b] =

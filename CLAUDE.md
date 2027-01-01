@@ -1194,8 +1194,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   browser or on the phone. The home tab also offers a book of the user's
   own once it is begun (the unfinished book opened last, the app's or the
   user's; `ShelfBook` in the home tab), and its light then takes the
-  cover's colour and the gilt; an own book with a cover picture keeps the
-  look's own light. Its chapters are taken in the order of their row ids.
+  cover's colour and the gilt; an own book with a cover picture gets the two
+  colours its picture is mostly made of (`coverPalette` in
+  `src/import/coverPalette.ts`, tested; the pixels from a small copy drawn
+  by Skia, `src/device/coverPixels.ts`, never run in a session; worked out
+  the first time the book stands on the home tab and kept by the file's
+  name, `src/db/coverToneStore.ts`). Its chapters are taken in the order of their row ids.
   Not seen in the browser or on the phone. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
