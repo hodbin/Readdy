@@ -1170,7 +1170,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   phone: watch the reader's smoothness there, the blur is drawn anew
   while the text moves under it. If it stutters, drop `Glass` from the
   reader's header (`overHeader && styles.headerClear`) and keep the home
-  tab's.
+  tab's. On the phone (the owner, the same night, APK 1.11.0): the
+  home tab's light was gone (it lay on the blur's target; it is on a plain
+  view inside it now), the day was not to stay (it scrolls away with the
+  page; only the status bar's room is glass), and the reader's hidden
+  header showed through the clear cover of the status bar (the header
+  fades as it leaves, `opacity` of `useHidingBar`, and its own glass
+  begins under the status bar). Not confirmed on the phone.
 - **A cover set in type** (a book without a picture: the user's own
   books; the owner chose it from drawn proposals, 2027-01-01): a cloth
   binding in one of twenty earth colours the owner put together

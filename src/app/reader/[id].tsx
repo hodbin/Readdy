@@ -3022,7 +3022,11 @@ const Reader = memo(function Reader({
       <Animated.View
         style={[
           styles.headerLayer,
-          overHeader && [styles.overHeader, { transform: [{ translateY: bar.translateY }] }],
+          overHeader && [
+            styles.overHeader,
+            // It fades as it leaves: the cover of the status bar is glass too.
+            { opacity: bar.opacity, transform: [{ translateY: bar.translateY }] },
+          ],
         ]}
       >
         {!fullScreen && !zoomed && (
@@ -3040,7 +3044,7 @@ const Reader = memo(function Reader({
           >
             {overHeader && (
               // Over the text the header is frosted glass (the owner, 2027-01-01).
-              <Glass target={underRef} style={StyleSheet.absoluteFill} />
+              <Glass target={underRef} style={[styles.headerGlass, { top: insets.top }]} />
             )}
             <Pressable
               hitSlop={8}
@@ -4111,6 +4115,8 @@ const makeStyles = (colors: Palette) =>
       backgroundColor: colors.background,
     },
     headerClear: { backgroundColor: 'transparent' },
+    // Under the status bar only: its cover is glass already.
+    headerGlass: { position: 'absolute', left: 0, right: 0, bottom: 0 },
     headerBack: { height: 48, width: 44, alignItems: 'center', justifyContent: 'center' },
     headerTitleArea: {
       flex: 1,

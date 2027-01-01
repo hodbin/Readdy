@@ -57,6 +57,18 @@ export function useHidingBar(
     return Animated.multiply(Animated.multiply(gone, -1), free);
   }, [scrollY, base, free, height, keep]);
 
+  // The bar fades as it leaves: what is left of it under a clear cover of the
+  // status bar must not be seen through it.
+  const opacity = useMemo(
+    () =>
+      translateY.interpolate({
+        inputRange: [-Math.max(1, height - keep), 0],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      }),
+    [translateY, height, keep],
+  );
+
   const onLayout = useCallback((event: LayoutChangeEvent) => {
     setHeight(Math.ceil(event.nativeEvent.layout.height));
   }, []);
@@ -76,5 +88,5 @@ export function useHidingBar(
     shift.current += Math.max(1, height) + 1;
     base.setValue(shift.current);
   }, [base, height]);
-  return { height, onLayout, onScroll, translateY, reset, show };
+  return { height, onLayout, onScroll, translateY, opacity, reset, show };
 }

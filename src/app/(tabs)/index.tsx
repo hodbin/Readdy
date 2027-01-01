@@ -185,10 +185,27 @@ export default function HomeScreen() {
     // The bar with the day is glass over it, status bar included, and the
     // boxes scroll under it (the owner, 2027-01-01).
     <View style={styles.scene}>
-      <BlurTargetView ref={under} style={[styles.scene, glow]}>
-        <ScrollView
-          contentContainerStyle={[styles.screen, { paddingTop: insets.top + BAR + spacing.xs }]}
-        >
+      <BlurTargetView ref={under} style={styles.scene}>
+        {/* On a plain view of its own: the blur's target did not draw it on the phone. */}
+        <View style={[styles.light, glow]} />
+        <ScrollView contentContainerStyle={[styles.screen, { paddingTop: insets.top }]}>
+          <View style={styles.bar}>
+            <Text style={styles.day} accessibilityRole="header">
+              {new Date().toLocaleDateString(dateLocale(), {
+                day: 'numeric',
+                month: 'long',
+                weekday: 'long',
+              })}
+            </Text>
+            <Pressable
+              style={styles.gear}
+              onPress={() => router.push('/settings')}
+              accessibilityRole="button"
+              accessibilityLabel={t('words.settings')}
+            >
+              <Ionicons name="settings-outline" size={22} color={colors.text} />
+            </Pressable>
+          </View>
           {book && (
             <View style={styles.box}>
               <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
@@ -368,24 +385,8 @@ export default function HomeScreen() {
           </View>
         </ScrollView>
       </BlurTargetView>
-      <View style={[styles.bar, { paddingTop: insets.top, height: insets.top + BAR }]}>
-        <Glass target={under} style={StyleSheet.absoluteFill} />
-        <Text style={styles.day} accessibilityRole="header">
-          {new Date().toLocaleDateString(dateLocale(), {
-            day: 'numeric',
-            month: 'long',
-            weekday: 'long',
-          })}
-        </Text>
-        <Pressable
-          style={styles.gear}
-          onPress={() => router.push('/settings')}
-          accessibilityRole="button"
-          accessibilityLabel={t('words.settings')}
-        >
-          <Ionicons name="settings-outline" size={22} color={colors.text} />
-        </Pressable>
-      </View>
+      {/* Only the status bar's room stays, as glass; the day scrolls away with the page. */}
+      <Glass target={under} style={[styles.status, { height: insets.top }]} />
     </View>
   );
 }
@@ -400,16 +401,9 @@ const BAR = 56;
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     scene: { flex: 1, backgroundColor: colors.background },
-    bar: {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingLeft: spacing.lg,
-      paddingRight: spacing.sm,
-    },
+    light: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 },
+    status: { position: 'absolute', top: 0, left: 0, right: 0 },
+    bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.xs },
     day: { flex: 1, fontFamily: readingFont, fontSize: 20, fontWeight: '600', color: colors.text },
     gear: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     screen: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.xl },
