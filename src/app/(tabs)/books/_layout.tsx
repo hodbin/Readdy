@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router/stack';
 
+import { usePageLight } from '@/components/pageLight';
 import { ScreenFade } from '@/components/ScreenFade';
 import { useTheme } from '@/components/theme';
 
@@ -11,6 +12,7 @@ export const unstable_settings = { initialRouteName: 'index' };
  */
 export default function BooksLayout() {
   const { colors } = useTheme();
+  const light = usePageLight();
   return (
     <Stack
       screenLayout={({ navigation, children }) => (
@@ -19,7 +21,8 @@ export default function BooksLayout() {
       screenOptions={{
         headerShown: false,
         animation: 'none',
-        contentStyle: { backgroundColor: colors.background },
+        // The light of the tabs, drawn here too: a screen of the stack is not clear.
+        contentStyle: [{ backgroundColor: colors.background }, light],
       }}
     />
   );

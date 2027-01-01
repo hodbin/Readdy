@@ -53,7 +53,7 @@ import {
   summariseWeek,
   type WeekSummary,
 } from '@/review/summary';
-import { isDarkHex, mixHex } from '@/components/mix';
+import { setLightTones, usePageLight } from '@/components/pageLight';
 import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** A book of the app or of the user's own, as the home tab shows it. */
@@ -223,20 +223,10 @@ export default function HomeScreen() {
   // The light behind the boxes takes the colours of the book's cover (the
   // owner, 2027-01-01); without a book, the look's own.
   const tones = coverFile ? (getCoverTones(coverFile) ?? undefined) : book?.book.tones;
-  const glow = useMemo(() => {
-    const share = isDarkHex(colors.background) ? 0.34 : 0.5;
-    const [a, b] =
-      tones && tones.length > 1
-        ? [mixHex(colors.background, tones[0], share), mixHex(colors.background, tones[1], share)]
-        : [colors.glowA, colors.glowB];
-    return {
-      backgroundImage: [
-        `radial-gradient(ellipse 130% 55% at 10% 5%, ${a} 0%, ${a}00 70%)`,
-        `radial-gradient(ellipse 110% 50% at 100% 50%, ${b} 0%, ${b}00 70%)`,
-        `radial-gradient(ellipse 120% 50% at 15% 100%, ${colors.glowC} 0%, ${colors.glowC}00 75%)`,
-      ].join(', '),
-    };
-  }, [colors, tones]);
+  useEffect(() => {
+    if (data) setLightTones(tones);
+  }, [data, tones]);
+  const glow = usePageLight();
 
   if (!data) return <View />;
 

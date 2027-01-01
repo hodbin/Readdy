@@ -138,7 +138,8 @@ export default function OwnBookScreen() {
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: colors.background },
+    // No colour of its own: the tab's light lies behind it.
+    screen: { flex: 1 },
     missing: { padding: spacing.lg },
     content: { paddingTop: spacing.lg, paddingBottom: spacing.xl },
     head: { flexDirection: 'row', gap: spacing.md },
