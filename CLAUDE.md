@@ -521,7 +521,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   app never starts in the phone's theme and then switches.
   Five looks since 2027-01-01 (the owner chose them from numbered
   swatches; light, dark and dim stay as they were): "Sepya" (`sepia`,
-  lightened to `#E8DECA` the same evening, as was "Loş" to `#44413C`,
+  then `#EAE0D0`, a blend with a rose paper kept a little yellow, the same evening, as was "Loş" to `#44413C`,
   both chosen by the owner from numbered sheets;
   a second light look: since later that day brown wrapping
   paper with dark ink, which the owner chose in place of the first,
