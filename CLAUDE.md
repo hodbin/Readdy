@@ -136,8 +136,16 @@ the owner to start the next.
   the app still teaches English only): interface strings and prepared
   explanations per language, chosen in settings. The explanation files are
   already per language (see Content); first candidates are Spanish and
-  Brazilian Portuguese, not decided yet. Each language needs a native speaker to check its
+  Brazilian Portuguese. Each language needs a native speaker to check its
   explanations, as the owner does for Turkish.
+  Decided by the owner 2027-01-01: the two languages are Spanish and
+  Brazilian Portuguese. Nothing is translated until the owner says so;
+  then every text and book goes into both at once, and from then on every
+  new text and book is kept current in all three. The owner will have
+  someone who knows the two languages read the content. The first opening
+  asks which of the three languages is the user's, and the interface
+  itself can be in English or in that language (a user may want the app
+  in English). None of this is built yet.
 
 Out of scope: speaking practice, social features, teaching a language other
 than English, a web version, user accounts, cloud sync.
@@ -418,7 +426,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   file was not seen). `readCover` now also takes a GIF or WebP, tells the
   kind by the first bytes, and looks at the cover page (the guide's
   `cover` reference, a page item called cover, or a first page that is
-  hardly more than a picture). Not confirmed with the owner's file.
+  hardly more than a picture). Not confirmed with the owner's file; the
+  owner will say when an EPUB with a cover has been tried.
 - The reader's screen component only finds the text (in-app: at once; own:
   from the database) and hands it to `Reader`. An own text has no level;
   without explanations a tapped word shows what that form means in the app's texts
@@ -504,8 +513,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   `useThemed(makeStyles)` in the component.
 - The theme follows the phone by default; the user can force light, dark
   or "Loş" (`dim`, a second dark look added 2026-12-25 because the owner
-  was not sure of the first: warm charcoal, less contrast; the owner has
-  still to choose between them or keep both) in
+  was not sure of the first: warm charcoal, less contrast; both stay, the
+  owner 2027-01-01) in
   settings (stored under the `theme` settings key). "Telefonla aynı" takes
   the first dark look. A copy in
   `expo-sqlite/kv-store` is read synchronously for the first frame, so the
@@ -829,7 +838,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   recognises a pull, so the way is read from where the finger came down
   (`downX`); and a second pull while the page before was still coming to
   rest was lost, so such a pull now ends that turn at once and begins
-  the next (`restart`, `turnId`, `goal`; not yet confirmed on the phone).
+  the next (`restart`, `turnId`, `goal`; the owner sees no fault, 2027-01-01).
   The waits at the start of a pull were cut to one or two frames and a
   pull is recognised after 8 px (the owner asked for less delay).
 - **How the reader opens** (2026-12-31, after the owner saw a text and a
@@ -865,7 +874,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   pages follow once the finger has gone 6 px sideways, a finger lifted
   in place opens the page there, a finger that goes 10 px up or down
   first is ignored, and a touch the phone takes away puts the reader
-  back where it was. Not seen on the phone.
+  back where it was. The owner confirmed on the phone that it works
+  (2027-01-01).
   The owner still saw a bare screen before a text (2026-12-31, later).
   The opening is now timed on the phone (`src/reader/openTimes.ts`, from
   the touch that asked for it, noted in the root layout, to the page
@@ -895,7 +905,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   "Tam ekran" (finding 8 of the second review: a full page has no empty
   paper to tap); in page mode a tap where the header or the page bar was
   brings them back. The user-facing word is "filtre", not "süzgeç" (the
-  owner); the state chip says "Devam eden", the owner may still rename it.
+  owner); the state chip says "Devam eden" (the owner keeps it, 2027-01-01).
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size
@@ -1144,7 +1154,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   screen's edge). A phone is never narrowed, upright or turned (the owner
   said no to that, 2026-12-29). Seen in the browser at 820 x 1180 and
   1180 x 820 (tabs, settings, reader in scroll mode with a picked word);
-  not page mode, not a real tablet.
+  not page mode, not a real tablet. The owner tries it first and then
+  goes on, Android tablets and the iPad looked at separately.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
   screen edge add the safe-area insets to their side padding.
 
