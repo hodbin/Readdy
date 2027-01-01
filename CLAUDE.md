@@ -906,6 +906,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   paper to tap); in page mode a tap where the header or the page bar was
   brings them back. The user-facing word is "filtre", not "süzgeç" (the
   owner); the state chip says "Devam eden" (the owner keeps it, 2027-01-01).
+- A tap on a word picks that word alone (the owner, 2027-01-01): a tap on
+  a second word of the same sentence no longer adds to the selection,
+  since the phrase a word belongs to is offered anyway. Several words are
+  picked by holding a word and sliding. The camera add still takes taps
+  one after another (no phrase is offered there). Not seen on the phone.
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size

@@ -2344,8 +2344,8 @@ const Reader = memo(function Reader({
     holdTimer.current = null;
   };
 
-  // A short tap on a word adds it to (or removes it from) the selection; a tap
-  // anywhere else clears the selection.
+  // A short tap on a word picks it alone (a second tap on it lets it go); a
+  // tap anywhere else clears the selection.
   const onTap = (pageX: number, pageY: number) => {
     const word = wordAt(pageX, pageY);
     setNotice(null);
@@ -2360,23 +2360,22 @@ const Reader = memo(function Reader({
     setPicked((current) => {
       if (!word) return null;
       const { paragraph, sentence, anchor: wordIndex } = word;
-      const sameSentence =
-        current && current.paragraph === paragraph && current.sentence === sentence;
-      if (!sameSentence) {
-        // Tapping a word saved from this sentence selects the whole saved
-        // entry, so that a phrase can be removed in one go.
-        const sentenceTokens = tokens[paragraph][sentence];
-        const entry = entryAtWord(saved, blocks[paragraph][sentence], sentenceTokens, wordIndex);
-        return {
-          paragraph,
-          sentence,
-          wordIndexes: entry ? wordIndexesOfEntry(entry, sentenceTokens) : [wordIndex],
-        };
+      // A tap never adds to a selection (the owner, 2027-01-01: a second
+      // word of the sentence is a new pick; the phrase a word belongs to is
+      // offered anyway). Several words are picked by holding and sliding.
+      if (current?.paragraph === paragraph && current.sentence === sentence) {
+        const only = current.wordIndexes.length === 1 && current.wordIndexes[0] === wordIndex;
+        if (only) return null;
       }
-      const wordIndexes = current.wordIndexes.includes(wordIndex)
-        ? current.wordIndexes.filter((index) => index !== wordIndex)
-        : [...current.wordIndexes, wordIndex];
-      return wordIndexes.length > 0 ? { ...current, wordIndexes } : null;
+      // Tapping a word saved from this sentence selects the whole saved
+      // entry, so that a phrase can be removed in one go.
+      const sentenceTokens = tokens[paragraph][sentence];
+      const entry = entryAtWord(saved, blocks[paragraph][sentence], sentenceTokens, wordIndex);
+      return {
+        paragraph,
+        sentence,
+        wordIndexes: entry ? wordIndexesOfEntry(entry, sentenceTokens) : [wordIndex],
+      };
     });
   };
 
