@@ -27,7 +27,7 @@ export const COVER_TONES: readonly string[] = [
 ];
 
 /** Light gilt for a dark cloth, dark bronze for a light one. */
-const GILT = '#EBD6A4';
+export const GILT = '#EBD6A4';
 const BRONZE = '#4A3212';
 
 /** The paper label on a cover, and the lettering on it. */

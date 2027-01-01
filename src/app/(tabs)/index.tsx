@@ -1,12 +1,20 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BlurTargetView } from 'expo-blur';
-import { Link, useFocusEffect, useRouter } from 'expo-router';
+import { Link, useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type ImageSourcePropType,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BookCover } from '@/components/BookCover';
+import { GILT, coverTone } from '@/components/coverTones';
 import { Button } from '@/components/Button';
 import { Glass } from '@/components/Glass';
 import { SectionLabel } from '@/components/SectionLabel';
@@ -20,7 +28,15 @@ import { SUGGEST_COUNT, suggest } from '@/content/profile';
 import { percentRead, readStateOf, readingMinutes, toContinue } from '@/content/shelf';
 import { wordCount } from '@/content/types';
 import { useDb } from '@/db/DbProvider';
-import { listOwnTexts, parseOwnTextId, type OwnTextSummary } from '@/db/ownTexts';
+import {
+  listOwnBooks,
+  listOwnTexts,
+  ownTextId,
+  parseOwnTextId,
+  type OwnBookSummary,
+  type OwnTextSummary,
+} from '@/db/ownTexts';
+import { ownCoverUri } from '@/device/ownCovers';
 import { getProfile } from '@/db/profileStore';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { getActivity } from '@/db/reviewCards';
@@ -37,10 +53,24 @@ import {
 import { isDarkHex, mixHex } from '@/components/mix';
 import { PRESS_DELAY } from '@/components/pressDelay';
 
+/** A book of the app or of the user's own, as the home tab shows it. */
+interface ShelfBook {
+  id: string;
+  /** The row of a book of the user's own; null for the app's. */
+  own: number | null;
+  title: string;
+  author: string;
+  level: string;
+  image?: ImageSourcePropType;
+  tones?: readonly string[];
+  chapters: string[];
+}
+
 interface Loaded {
   places: Record<string, ReadingPlace>;
   readIds: ReadonlySet<string>;
   ownTexts: OwnTextSummary[];
+  ownBooks: OwnBookSummary[];
   week: WeekSummary;
   words: number;
 }
@@ -68,13 +98,14 @@ export default function HomeScreen() {
         listReadingPlaces(db),
         listReadTextIds(db),
         listOwnTexts(db),
+        listOwnBooks(db),
         getActivity(db, start, endOfStudyWeek(start)),
         countWords(db),
       ])
-        .then(([places, readIds, ownTexts, activity, words]) => {
+        .then(([places, readIds, ownTexts, ownBooks, activity, words]) => {
           if (cancelled) return;
           const week = summariseWeek(start, activity.answers, activity.addedAt, activity.readAt);
-          setData({ places, readIds, ownTexts, week, words });
+          setData({ places, readIds, ownTexts, ownBooks, week, words });
         })
         .catch(() => {
           // The screen stays empty; the other tabs still work.
@@ -124,12 +155,38 @@ export default function HomeScreen() {
     return mine.length > 0 ? mine : texts.filter(unread).slice(0, SUGGEST_COUNT);
   }, [data, profile]);
 
+  // The app's books and the user's own in one shape. An own book has no
+  // level, so it is offered only once it is begun (`pickBook`); its chapters
+  // are its texts in the order they were brought in.
   const book = useMemo(() => {
     if (!data) return null;
-    const books = visibleBooks(SHOW_DRAFTS).map((one) => ({
-      ...one,
+    const books: ShelfBook[] = visibleBooks(SHOW_DRAFTS).map((one) => ({
+      id: one.id,
+      own: null,
+      title: one.title,
+      author: one.author,
+      level: one.level,
+      image: one.cover,
+      tones: one.tones,
       chapters: chaptersOf(one, SHOW_DRAFTS).map((chapter) => chapter.id),
     }));
+    for (const own of data.ownBooks) {
+      const tone = coverTone(own.id);
+      books.push({
+        id: `own-book-${own.id}`,
+        own: own.id,
+        title: own.title,
+        author: own.author ?? '',
+        level: '',
+        image: own.cover ? { uri: ownCoverUri(own.cover) } : undefined,
+        // A cover picture's colours are not known: then the look's own light.
+        tones: own.cover ? undefined : [tone, GILT],
+        chapters: data.ownTexts
+          .filter((text) => text.bookId === own.id)
+          .sort((one, other) => one.id - other.id)
+          .map((text) => ownTextId(text.id)),
+      });
+    }
     return pickBook(
       books,
       profile?.level ?? null,
@@ -168,7 +225,17 @@ export default function HomeScreen() {
     [`${week.activeDays}/7`, t('home.days')],
     [week.wordsAdded, t('home.wordsAdded')],
   ];
-  const nextTitle = book?.next ? findChapter(book.next)?.title : undefined;
+  const nextOwn = book?.next ? parseOwnTextId(book.next) : null;
+  const nextTitle = !book?.next
+    ? undefined
+    : nextOwn !== null
+      ? data.ownTexts.find((text) => text.id === nextOwn)?.title
+      : findChapter(book.next)?.title;
+  const bookHref: Href = !book
+    ? '/books'
+    : book.book.own !== null
+      ? { pathname: '/books/own/[id]', params: { id: String(book.book.own) } }
+      : { pathname: '/books/[id]', params: { id: book.book.id } };
 
   const bookBegun = book ? book.read > 0 || book.openedAt !== null : false;
   const openBook = () => {
@@ -176,7 +243,7 @@ export default function HomeScreen() {
     if (bookBegun && book.next) {
       router.push({ pathname: '/reader/[id]', params: { id: book.next } });
     } else {
-      router.push({ pathname: '/books/[id]', params: { id: book.book.id } });
+      router.push(bookHref);
     }
   };
 
@@ -208,7 +275,7 @@ export default function HomeScreen() {
           </View>
           {book && (
             <View style={styles.box}>
-              <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
+              <Link href={bookHref} asChild>
                 <Pressable
                   style={styles.book}
                   unstable_pressDelay={PRESS_DELAY}
@@ -217,17 +284,20 @@ export default function HomeScreen() {
                   <BookCover
                     title={book.book.title}
                     author={book.book.author}
-                    image={book.book.cover}
+                    image={book.book.image}
                     width={64}
+                    tone={book.book.own ?? undefined}
                   />
                   <View style={styles.body}>
                     <SectionLabel style={styles.label}>
                       {t(bookBegun ? 'home.bookGoOn' : 'home.book')}
                     </SectionLabel>
                     <Text style={styles.title}>{book.book.title}</Text>
-                    <Text style={styles.author}>{book.book.author}</Text>
+                    {book.book.author !== '' && (
+                      <Text style={styles.author}>{book.book.author}</Text>
+                    )}
                     <Text style={styles.meta}>
-                      {book.book.level} ·{' '}
+                      {book.book.level !== '' && `${book.book.level} · `}
                       {book.read > 0
                         ? t('home.bookProgress', {
                             read: book.read,

@@ -1191,8 +1191,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   session) and a sheen (a gradient as `backgroundImage`; whether Android
   draws it is not known), and the label is set in spaced capitals. Drawn
   as a sheet and approved from it; the component itself was not seen in the
-  browser or on the phone. Not done: the home tab's light from an own
-  book's colour. The books are a tab of their own
+  browser or on the phone. The home tab also offers a book of the user's
+  own once it is begun (the unfinished book opened last, the app's or the
+  user's; `ShelfBook` in the home tab), and its light then takes the
+  cover's colour and the gilt; an own book with a cover picture keeps the
+  look's own light. Its chapters are taken in the order of their row ids.
+  Not seen in the browser or on the phone. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the

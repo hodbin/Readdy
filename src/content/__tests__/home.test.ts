@@ -46,4 +46,23 @@ describe('bookProgress', () => {
     );
     expect(progress).toMatchObject({ read: 2, next: 'a2', openedAt: null });
   });
+
+  it('offers a book without a level only once it is begun', () => {
+    const shelf = [...books, { id: 'mine', level: '', chapters: ['m1', 'm2'] }];
+    const none = pickBook(
+      shelf,
+      null,
+      () => false,
+      () => undefined,
+    );
+    expect(none?.book.id).toBe('wilde');
+    const begun = pickBook(
+      shelf,
+      'B2',
+      (id) => id === 'm1',
+      (id) => (id === 'm1' ? 9 : undefined),
+    );
+    expect(begun?.book.id).toBe('mine');
+    expect(begun?.next).toBe('m2');
+  });
 });
