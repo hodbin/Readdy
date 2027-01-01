@@ -2212,7 +2212,7 @@ const Reader = memo(function Reader({
   const trackLeft = spacing.xs + sideLeft + PAGE_ARROW;
   const trackWidth = Math.max(
     1,
-    windowWidth - 2 * spacing.xs - sideLeft - sideRight - 2 * PAGE_ARROW - PAGE_NUMBER,
+    windowWidth - 2 * spacing.xs - sideLeft - sideRight - 3 * PAGE_ARROW - PAGE_NUMBER,
   );
   const scrubTo = (pageX: number) => {
     const share = Math.max(
@@ -2933,125 +2933,6 @@ const Reader = memo(function Reader({
             onPress={() => setFullScreen(false)}
           />
         )}
-        {optionsOpen && !fullScreen && !zoomed && (
-          // Over the text: opening it changes nothing of the page.
-          <View
-            style={[
-              styles.options,
-              { top: bar.height },
-              { paddingLeft: spacing.md + sideLeft, paddingRight: spacing.md + sideRight },
-            ]}
-          >
-            <View style={styles.optionsRow}>
-              <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
-              {THEME_PREFERENCES.map((value) => (
-                <Chip
-                  key={value}
-                  plain
-                  label={t(`settings.themes.${value}`)}
-                  selected={value === preference}
-                  onPress={() => setPreference(value)}
-                />
-              ))}
-            </View>
-            <View style={styles.optionsRow}>
-              <Text style={styles.optionsLabel}>{t('reader.view')}</Text>
-              <TextLink
-                label={t('reader.fullScreen')}
-                style={styles.optionsCell}
-                onPress={() => {
-                  setOptionsOpen(false);
-                  setPicked(null);
-                  setFullScreen(true);
-                }}
-              />
-            </View>
-            <View style={styles.optionsRow}>
-              <Text style={styles.optionsLabel}>{t('reader.turn')}</Text>
-              {TURNS.filter((one) => one !== 'curl' || CURL_AVAILABLE).map((one) => (
-                <Chip
-                  key={one}
-                  plain
-                  label={t(`reader.turns.${one}`)}
-                  selected={turn === one}
-                  onPress={() => {
-                    setTurn(one);
-                    setSetting(db, READER_TURN_SETTING, one).catch(() => {});
-                  }}
-                />
-              ))}
-            </View>
-            <View style={styles.optionsRow}>
-              <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
-              <TextLink
-                label={t(mode === 'page' ? 'reader.bookmarkSet' : 'reader.bookmarkSetHere')}
-                style={styles.optionsCell}
-                onPress={placeBookmark}
-              />
-              {bookmarks.length > 0 && (
-                <TextLink
-                  label={t('reader.bookmarkList', { count: bookmarks.length })}
-                  style={styles.optionsCell}
-                  onPress={() => setListOpen((open) => !open)}
-                />
-              )}
-            </View>
-            {listOpen && (
-              <ScrollView style={styles.bookmarkList} keyboardShouldPersistTaps="handled">
-                {bookmarks.map((one) =>
-                  naming?.id === one.id ? (
-                    <View key={one.id} style={styles.bookmarkRow}>
-                      <Field
-                        autoFocus
-                        value={naming.value}
-                        placeholder={t('reader.bookmarkName', { number: one.number })}
-                        onChangeText={(value) => setNaming({ id: one.id, value })}
-                        onSubmitEditing={nameBookmark}
-                        returnKeyType="done"
-                        maxLength={40}
-                        style={styles.bookmarkField}
-                      />
-                      <TextLink label={t('reader.done')} onPress={nameBookmark} />
-                    </View>
-                  ) : (
-                    <View key={one.id} style={styles.bookmarkRow}>
-                      <Pressable
-                        style={styles.bookmarkGo}
-                        onPress={() => goToBookmark(one)}
-                        accessibilityRole="button"
-                        accessibilityHint={t('reader.bookmarkGo')}
-                      >
-                        <Ionicons name="bookmark" size={14} color={colors.text} />
-                        <View style={styles.bookmarkWords}>
-                          <Text numberOfLines={1} style={styles.bookmarkText}>
-                            {bookmarkName(one)}
-                          </Text>
-                          <Text numberOfLines={1} style={styles.bookmarkWhere}>
-                            {bookmarkWhere(one)}
-                          </Text>
-                        </View>
-                      </Pressable>
-                      <Pressable
-                        style={styles.bookmarkIcon}
-                        onPress={() => setNaming({ id: one.id, value: one.name ?? '' })}
-                        accessibilityLabel={t('reader.bookmarkRename')}
-                      >
-                        <Ionicons name="create-outline" size={18} color={colors.muted} />
-                      </Pressable>
-                      <Pressable
-                        style={styles.bookmarkIcon}
-                        onPress={() => dropBookmark(one)}
-                        accessibilityLabel={t('reader.bookmarkRemove')}
-                      >
-                        <Ionicons name="close" size={18} color={colors.muted} />
-                      </Pressable>
-                    </View>
-                  ),
-                )}
-              </ScrollView>
-            )}
-          </View>
-        )}
       </Animated.View>
       <StatusBar hidden={fullScreen || zoomed !== null} />
       <View
@@ -3505,6 +3386,19 @@ const Reader = memo(function Reader({
             </Pressable>
             <Pressable
               style={styles.pageArrow}
+              onPress={() => {
+                setPicked(null);
+                setJumpOpen(false);
+                setOptionsOpen(!optionsOpen);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={t('reader.options')}
+              accessibilityState={{ expanded: optionsOpen }}
+            >
+              <Ionicons name="options-outline" size={20} color={colors.text} />
+            </Pressable>
+            <Pressable
+              style={styles.pageArrow}
               disabled={labelPage + 1 >= starts.length}
               onPress={() => turnPage(1)}
               onLongPress={() => jumpToPage(starts.length - 1)}
@@ -3520,6 +3414,177 @@ const Reader = memo(function Reader({
         </View>
       )}
 
+      {optionsOpen && !fullScreen && !zoomed && (
+        // Over the text: opening it changes nothing of the page.
+        <View
+          style={[
+            styles.options,
+            // At the foot of the screen, within reach of a thumb (the owner,
+            // 2027-01-01); under the header only while a bookmark is named,
+            // where the keyboard would cover it.
+            naming
+              ? { top: bar.height }
+              : mode === 'page'
+                ? { bottom: barRoom }
+                : { bottom: 0, paddingBottom: Math.max(insets.bottom, spacing.xs) },
+            { paddingLeft: spacing.md + sideLeft, paddingRight: spacing.md + sideRight },
+          ]}
+        >
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
+            {THEME_PREFERENCES.map((value) => (
+              <Chip
+                key={value}
+                plain
+                label={t(`settings.themes.${value}`)}
+                selected={value === preference}
+                onPress={() => setPreference(value)}
+              />
+            ))}
+          </View>
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('reader.view')}</Text>
+            <TextLink
+              label={t('reader.fullScreen')}
+              style={styles.optionsCell}
+              onPress={() => {
+                setOptionsOpen(false);
+                setPicked(null);
+                setFullScreen(true);
+              }}
+            />
+          </View>
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('reader.turn')}</Text>
+            {TURNS.filter((one) => one !== 'curl' || CURL_AVAILABLE).map((one) => (
+              <Chip
+                key={one}
+                plain
+                label={t(`reader.turns.${one}`)}
+                selected={turn === one}
+                onPress={() => {
+                  setTurn(one);
+                  setSetting(db, READER_TURN_SETTING, one).catch(() => {});
+                }}
+              />
+            ))}
+          </View>
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
+            <TextLink
+              label={t(mode === 'page' ? 'reader.bookmarkSet' : 'reader.bookmarkSetHere')}
+              style={styles.optionsCell}
+              onPress={placeBookmark}
+            />
+            {bookmarks.length > 0 && (
+              <TextLink
+                label={t('reader.bookmarkList', { count: bookmarks.length })}
+                style={styles.optionsCell}
+                onPress={() => setListOpen((open) => !open)}
+              />
+            )}
+          </View>
+          {listOpen && (
+            <ScrollView style={styles.bookmarkList} keyboardShouldPersistTaps="handled">
+              {bookmarks.map((one) =>
+                naming?.id === one.id ? (
+                  <View key={one.id} style={styles.bookmarkRow}>
+                    <Field
+                      autoFocus
+                      value={naming.value}
+                      placeholder={t('reader.bookmarkName', { number: one.number })}
+                      onChangeText={(value) => setNaming({ id: one.id, value })}
+                      onSubmitEditing={nameBookmark}
+                      returnKeyType="done"
+                      maxLength={40}
+                      style={styles.bookmarkField}
+                    />
+                    <TextLink label={t('reader.done')} onPress={nameBookmark} />
+                  </View>
+                ) : (
+                  <View key={one.id} style={styles.bookmarkRow}>
+                    <Pressable
+                      style={styles.bookmarkGo}
+                      onPress={() => goToBookmark(one)}
+                      accessibilityRole="button"
+                      accessibilityHint={t('reader.bookmarkGo')}
+                    >
+                      <Ionicons name="bookmark" size={14} color={colors.text} />
+                      <View style={styles.bookmarkWords}>
+                        <Text numberOfLines={1} style={styles.bookmarkText}>
+                          {bookmarkName(one)}
+                        </Text>
+                        <Text numberOfLines={1} style={styles.bookmarkWhere}>
+                          {bookmarkWhere(one)}
+                        </Text>
+                      </View>
+                    </Pressable>
+                    <Pressable
+                      style={styles.bookmarkIcon}
+                      onPress={() => setNaming({ id: one.id, value: one.name ?? '' })}
+                      accessibilityLabel={t('reader.bookmarkRename')}
+                    >
+                      <Ionicons name="create-outline" size={18} color={colors.muted} />
+                    </Pressable>
+                    <Pressable
+                      style={styles.bookmarkIcon}
+                      onPress={() => dropBookmark(one)}
+                      accessibilityLabel={t('reader.bookmarkRemove')}
+                    >
+                      <Ionicons name="close" size={18} color={colors.muted} />
+                    </Pressable>
+                  </View>
+                ),
+              )}
+            </ScrollView>
+          )}
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('reader.modeLabel')}</Text>
+            {(['scroll', 'page'] as const).map((one) => (
+              <Chip
+                key={one}
+                plain
+                label={t(`reader.modes.${one}`)}
+                selected={mode === one}
+                onPress={() => {
+                  if (mode !== one) toggleMode();
+                }}
+              />
+            ))}
+          </View>
+          <View style={styles.optionsRow}>
+            <Text style={styles.optionsLabel}>{t('reader.size')}</Text>
+            <Pressable
+              style={styles.headerButton}
+              onPress={() => changeFontSize(-1)}
+              accessibilityLabel={t('reader.smallerText')}
+            >
+              <Text style={styles.headerButtonSmall}>A</Text>
+            </Pressable>
+            <Pressable
+              style={styles.headerButton}
+              onPress={() => changeFontSize(1)}
+              accessibilityLabel={t('reader.largerText')}
+            >
+              <Text style={styles.headerButtonLarge}>A</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
+      {mode === 'scroll' && !fullScreen && !zoomed && !optionsOpen && !selection && !notice && (
+        // The options within reach of a thumb; beside the fast-scroll handle.
+        <Pressable
+          style={[
+            styles.optionsFab,
+            { right: insets.right + 60, bottom: Math.max(insets.bottom, spacing.sm) + spacing.sm },
+          ]}
+          onPress={() => setOptionsOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel={t('reader.options')}
+        >
+          <Ionicons name="options-outline" size={20} color={colors.text} />
+        </Pressable>
+      )}
       {(selection || notice) && (
         <View
           style={[
@@ -3831,9 +3896,22 @@ const makeStyles = (colors: Palette) =>
       left: 0,
       right: 0,
       backgroundColor: colors.background,
+      borderTopWidth: StyleSheet.hairlineWidth,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
+      borderColor: colors.border,
       paddingVertical: spacing.xs,
+      zIndex: 2,
+    },
+    optionsFab: {
+      position: 'absolute',
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border,
     },
     optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
     optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 88 },

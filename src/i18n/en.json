@@ -166,7 +166,13 @@
       "slide": "Slide",
       "over": "Cover",
       "curl": "Curl"
-    }
+    },
+    "modeLabel": "Reading",
+    "modes": {
+      "scroll": "Scrolling",
+      "page": "Pages"
+    },
+    "size": "Text size"
   },
   "words": {
     "title": "Words",

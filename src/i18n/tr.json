@@ -166,7 +166,13 @@
       "slide": "Kaydırma",
       "over": "Üstten",
       "curl": "Kıvrılma"
-    }
+    },
+    "modeLabel": "Okuma",
+    "modes": {
+      "scroll": "Kaydırarak",
+      "page": "Sayfa sayfa"
+    },
+    "size": "Yazı boyutu"
   },
   "words": {
     "title": "Kelimeler",

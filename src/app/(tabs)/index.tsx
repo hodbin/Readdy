@@ -276,6 +276,8 @@ export default function HomeScreen() {
         ))}
       </View>
       <TextLink label={t('home.summary')} onPress={() => router.push('/summary')} />
+      {/* The header's gear is out of a thumb's reach (the owner, 2027-01-01). */}
+      <TextLink label={t('settings.title')} onPress={() => router.push('/settings')} />
     </ScrollView>
   );
 }

@@ -906,6 +906,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   paper to tap); in page mode a tap where the header or the page bar was
   brings them back. The user-facing word is "filtre", not "süzgeç" (the
   owner); the state chip says "Devam eden" (the owner keeps it, 2027-01-01).
+- For one hand (the owner, 2027-01-01, who found the top bar hard to
+  reach): the reader's options panel opens at the foot of the screen
+  (above the page bar in page mode; under the header only while a bookmark
+  is named, because of the keyboard) and also holds the reading mode and
+  the type size. It is opened from the header as before, from a button in
+  the page bar, and in scroll mode from a round button at the lower right
+  beside the fast-scroll handle (away while a word is picked). The home
+  tab ends with links to the weekly summary and the settings. The top
+  bars are unchanged. Seen in the browser, not on the phone.
 - A tap on a word picks that word alone (the owner, 2027-01-01): a tap on
   a second word of the same sentence no longer adds to the selection,
   since the phrase a word belongs to is offered anyway. Several words are
