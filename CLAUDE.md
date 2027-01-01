@@ -1180,8 +1180,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   author in dark ink, because lettering on the cloth itself was hard to
   read. The colour goes by the own book's row id, so each new book takes
   the next colour (`tone` of `BookCover`; without it the title decides).
-  The colours are the book's own and the same in every look. Drawn as a
-  sheet and approved from it; the component itself was not seen in the
+  The colours are the book's own and the same in every look. Over the
+  colour lie a fine grain (`assets/cover-cloth.png`, a tile made in a
+  session) and a sheen (a gradient as `backgroundImage`; whether Android
+  draws it is not known), and the label is set in spaced capitals. Drawn
+  as a sheet and approved from it; the component itself was not seen in the
   browser or on the phone. Not done: the home tab's light from an own
   book's colour. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many

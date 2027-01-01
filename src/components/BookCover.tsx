@@ -7,8 +7,8 @@ import { readingFont, useThemed, type Palette } from './theme';
  * The cover of a book: its own picture (designed for the book, 600 x 870),
  * or, for a book without one, a cover set in type like a cloth binding (the
  * owner chose it from drawn proposals, 2027-01-01): one of twenty colours,
- * a darker spine at the left, a thin frame, and a paper label with the title
- * and the author. `tone` is the book's number; without it the title decides.
+ * a fine grain and a sheen over it, a darker spine at the left, a thin frame,
+ * and a paper label with the title and the author in spaced capitals. `tone` is the book's number; without it the title decides.
  */
 export function BookCover({
   title,
@@ -41,6 +41,8 @@ export function BookCover({
       style={[styles.cover, { width, height: width * 1.45, backgroundColor: cloth }]}
       accessibilityLabel={`${title}, ${author}`}
     >
+      <Image source={CLOTH} resizeMode="repeat" style={styles.grain} />
+      <View style={styles.sheen} />
       <View style={[styles.spine, { width: 9 * unit }]} />
       <View
         style={[
@@ -58,21 +60,27 @@ export function BookCover({
         <View style={[styles.label, { padding: 2.5 * unit }]}>
           <View style={[styles.labelFrame, { padding: 5 * unit, paddingVertical: 9 * unit }]}>
             <Text
-              style={[styles.title, { fontSize: 13.5 * unit, lineHeight: 16.5 * unit }]}
-              numberOfLines={5}
+              style={[
+                styles.title,
+                { fontSize: 10.5 * unit, lineHeight: 15 * unit, letterSpacing: 2.4 * unit },
+              ]}
+              numberOfLines={6}
               adjustsFontSizeToFit
               minimumFontScale={0.5}
             >
-              {title}
+              {title.toUpperCase()}
             </Text>
             {author !== '' && (
               <>
-                <View style={[styles.rule, { width: 16 * unit, marginVertical: 6 * unit }]} />
+                <View style={[styles.rule, { width: 15 * unit, marginVertical: 6 * unit }]} />
                 <Text
-                  style={[styles.author, { fontSize: 7 * unit, letterSpacing: 0.8 * unit }]}
+                  style={[
+                    styles.author,
+                    { fontSize: 6 * unit, lineHeight: 9 * unit, letterSpacing: 1.4 * unit },
+                  ]}
                   numberOfLines={2}
                 >
-                  {author.toLocaleUpperCase('en')}
+                  {author.toUpperCase()}
                 </Text>
               </>
             )}
@@ -82,6 +90,9 @@ export function BookCover({
     </View>
   );
 }
+
+// A tile of fine grain, laid over the cover's colour like the weave of cloth.
+const CLOTH = require('../../assets/cover-cloth.png') as ImageSourcePropType;
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
@@ -97,6 +108,15 @@ const makeStyles = (colors: Palette) =>
       backgroundColor: colors.inset,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
+    },
+    grain: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+    sheen: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      right: 0,
+      bottom: 0,
+      backgroundImage: `linear-gradient(120deg, ${colors.sheenLight}, transparent 42%, ${colors.sheenDark})`,
     },
     spine: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: colors.spine },
     frame: {
