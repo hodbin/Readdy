@@ -50,6 +50,7 @@ import {
   THEME_PREFERENCES,
   useTheme,
   useThemed,
+  palettes,
   type Palette,
   radius,
   readingFont,
@@ -231,6 +232,9 @@ type Turn = (typeof TURNS)[number];
 const TRACK_HEIGHT = 44;
 /** The arrows and the page number that share the row with the bar. */
 const PAGE_ARROW = 44;
+/** The height of one sign in the rail of options. */
+const RAIL_CELL = 46;
+type RailKey = 'full' | 'bookmark' | 'turn' | 'mode' | 'size' | 'theme';
 const PAGE_NUMBER = 60;
 const TRACK_KNOB = 28;
 /** The pager is taken to rest when it has reported nothing for this long. */
@@ -1202,12 +1206,15 @@ const Reader = memo(function Reader({
   // phone closes it.
   const [optionsFor, setOptionsFor] = useState<number | null>(null);
   const optionsOpen = optionsFor === windowWidth;
-  const setOptionsOpen = (open: boolean) => setOptionsFor(open ? windowWidth : null);
+  /** Which sign of the open rail shows its choices beside it. */
+  const [section, setSection] = useState<RailKey | null>(null);
+  const setOptionsOpen = (open: boolean) => {
+    setSection(null);
+    setOptionsFor(open ? windowWidth : null);
+  };
   /** The place the user marked by hand in this text, if any. */
   const [bookmarks, setBookmarks] = useState<Bookmark[]>(start.bookmarks);
   /** The bookmark being named, with what has been typed. */
-  /** True while the list of bookmarks is shown in the panel. */
-  const [listOpen, setListOpen] = useState(false);
   /** The sources under the text are a list behind a link until asked for. */
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [naming, setNaming] = useState<{ id: number; value: string } | null>(null);
@@ -2857,6 +2864,37 @@ const Reader = memo(function Reader({
   // eslint-disable-next-line react-hooks/refs
   curlDoes.current = curlNow;
 
+  // The rail of options: from the round button when the text scrolls, from
+  // the button of the page bar otherwise. The signs from the top down.
+  const railRight = mode === 'page' ? sideRight + PAGE_ARROW : insets.right + 44;
+  const railBottom =
+    mode === 'page' ? barRoom + spacing.xs : Math.max(insets.bottom, spacing.sm) + spacing.sm;
+  const railItems: { key: RailKey; icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
+    { key: 'full', icon: 'expand-outline', label: t('reader.fullScreen') },
+    { key: 'bookmark', icon: 'bookmark-outline', label: t('reader.bookmark') },
+    ...(mode === 'page'
+      ? [{ key: 'turn' as const, icon: 'layers-outline' as const, label: t('reader.turn') }]
+      : []),
+    {
+      key: 'mode',
+      icon: mode === 'page' ? 'book-outline' : 'reorder-four-outline',
+      label: t('reader.modeLabel'),
+    },
+    { key: 'size', icon: 'text-outline', label: t('reader.size') },
+    { key: 'theme', icon: 'contrast-outline', label: t('settings.theme') },
+  ];
+  const railBoxMax = windowWidth - railRight - 44 - spacing.sm - sideLeft - spacing.sm;
+  const pressRail = (key: RailKey) => {
+    if (key === 'full') {
+      setOptionsOpen(false);
+      setPicked(null);
+      setFullScreen(true);
+      return;
+    }
+    setNaming(null);
+    setSection((open) => (open === key ? null : key));
+  };
+
   return (
     <View style={styles.screen}>
       {overHeader && !zoomed && (
@@ -3410,161 +3448,203 @@ const Reader = memo(function Reader({
       )}
 
       {optionsOpen && !fullScreen && !zoomed && (
-        // Over the text: opening it changes nothing of the page.
-        <View
-          style={[
-            styles.options,
-            // At the foot of the screen, within reach of a thumb (the owner,
-            // 2027-01-01); under the header only while a bookmark is named,
-            // where the keyboard would cover it.
-            naming
-              ? { top: bar.height }
-              : mode === 'page'
-                ? { bottom: barRoom }
-                : { bottom: 0, paddingBottom: Math.max(insets.bottom, spacing.xs) },
-            { paddingLeft: spacing.md + sideLeft, paddingRight: spacing.md + sideRight },
-          ]}
-        >
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('settings.theme')}</Text>
-            {THEME_PREFERENCES.map((value) => (
-              <Chip
-                key={value}
-                plain
-                label={t(`settings.themes.${value}`)}
-                selected={value === preference}
-                onPress={() => setPreference(value)}
-              />
-            ))}
-          </View>
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('reader.view')}</Text>
-            <TextLink
-              label={t('reader.fullScreen')}
-              style={styles.optionsCell}
-              onPress={() => {
-                setOptionsOpen(false);
-                setPicked(null);
-                setFullScreen(true);
-              }}
-            />
-          </View>
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('reader.turn')}</Text>
-            {TURNS.filter((one) => one !== 'curl' || CURL_AVAILABLE).map((one) => (
-              <Chip
-                key={one}
-                plain
-                label={t(`reader.turns.${one}`)}
-                selected={turn === one}
-                onPress={() => {
-                  setTurn(one);
-                  setSetting(db, READER_TURN_SETTING, one).catch(() => {});
-                }}
-              />
-            ))}
-          </View>
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('reader.bookmark')}</Text>
-            <TextLink
-              label={t(mode === 'page' ? 'reader.bookmarkSet' : 'reader.bookmarkSetHere')}
-              style={styles.optionsCell}
-              onPress={placeBookmark}
-            />
-            {bookmarks.length > 0 && (
-              <TextLink
-                label={t('reader.bookmarkList', { count: bookmarks.length })}
-                style={styles.optionsCell}
-                onPress={() => setListOpen((open) => !open)}
-              />
-            )}
-          </View>
-          {listOpen && (
-            <ScrollView style={styles.bookmarkList} keyboardShouldPersistTaps="handled">
-              {bookmarks.map((one) =>
-                naming?.id === one.id ? (
-                  <View key={one.id} style={styles.bookmarkRow}>
-                    <Field
-                      autoFocus
-                      value={naming.value}
-                      placeholder={t('reader.bookmarkName', { number: one.number })}
-                      onChangeText={(value) => setNaming({ id: one.id, value })}
-                      onSubmitEditing={nameBookmark}
-                      returnKeyType="done"
-                      maxLength={40}
-                      style={styles.bookmarkField}
-                    />
-                    <TextLink label={t('reader.done')} onPress={nameBookmark} />
-                  </View>
+        // A rail of signs that stands up from the options button (the owner,
+        // 2027-01-01); a sign opens its few choices in a box beside it. Over
+        // the text: opening it changes nothing of the page.
+        <>
+          <View style={[styles.rail, { right: railRight, bottom: railBottom }]}>
+            {railItems.map((one) => (
+              <Pressable
+                key={one.key}
+                style={[styles.railCell, section === one.key && styles.railCellOn]}
+                onPress={() => pressRail(one.key)}
+                accessibilityRole="button"
+                accessibilityLabel={one.label}
+                accessibilityState={{ expanded: section === one.key }}
+              >
+                {one.key === 'size' ? (
+                  <Text style={styles.railLetters}>Aa</Text>
                 ) : (
-                  <View key={one.id} style={styles.bookmarkRow}>
-                    <Pressable
-                      style={styles.bookmarkGo}
-                      onPress={() => goToBookmark(one)}
-                      accessibilityRole="button"
-                      accessibilityHint={t('reader.bookmarkGo')}
-                    >
-                      <Ionicons name="bookmark" size={14} color={colors.text} />
-                      <View style={styles.bookmarkWords}>
-                        <Text numberOfLines={1} style={styles.bookmarkText}>
-                          {bookmarkName(one)}
-                        </Text>
-                        <Text numberOfLines={1} style={styles.bookmarkWhere}>
-                          {bookmarkWhere(one)}
-                        </Text>
-                      </View>
-                    </Pressable>
-                    <Pressable
-                      style={styles.bookmarkIcon}
-                      onPress={() => setNaming({ id: one.id, value: one.name ?? '' })}
-                      accessibilityLabel={t('reader.bookmarkRename')}
-                    >
-                      <Ionicons name="create-outline" size={18} color={colors.muted} />
-                    </Pressable>
-                    <Pressable
-                      style={styles.bookmarkIcon}
-                      onPress={() => dropBookmark(one)}
-                      accessibilityLabel={t('reader.bookmarkRemove')}
-                    >
-                      <Ionicons name="close" size={18} color={colors.muted} />
-                    </Pressable>
-                  </View>
-                ),
-              )}
-            </ScrollView>
-          )}
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('reader.modeLabel')}</Text>
-            {(['scroll', 'page'] as const).map((one) => (
-              <Chip
-                key={one}
-                plain
-                label={t(`reader.modes.${one}`)}
-                selected={mode === one}
-                onPress={() => {
-                  if (mode !== one) toggleMode();
-                }}
-              />
+                  <Ionicons name={one.icon} size={20} color={colors.text} />
+                )}
+              </Pressable>
             ))}
-          </View>
-          <View style={styles.optionsRow}>
-            <Text style={styles.optionsLabel}>{t('reader.size')}</Text>
             <Pressable
-              style={styles.headerButton}
-              onPress={() => changeFontSize(-1)}
-              accessibilityLabel={t('reader.smallerText')}
+              style={styles.railClose}
+              onPress={() => setOptionsOpen(false)}
+              accessibilityRole="button"
+              accessibilityLabel={t('reader.closeOptions')}
             >
-              <Text style={styles.headerButtonSmall}>A</Text>
-            </Pressable>
-            <Pressable
-              style={styles.headerButton}
-              onPress={() => changeFontSize(1)}
-              accessibilityLabel={t('reader.largerText')}
-            >
-              <Text style={styles.headerButtonLarge}>A</Text>
+              <Ionicons name="close" size={20} color={colors.background} />
             </Pressable>
           </View>
-        </View>
+          {section !== null && (
+            <View
+              style={[
+                styles.railBox,
+                { right: railRight + 44 + spacing.sm, maxWidth: railBoxMax },
+                section === 'bookmark' &&
+                  bookmarks.length > 0 && { width: Math.min(railBoxMax, 320) },
+                // Beside its sign; under the header while a bookmark is
+                // named, where the keyboard would cover it.
+                naming
+                  ? { top: bar.height + spacing.sm }
+                  : {
+                      bottom:
+                        railBottom +
+                        44 +
+                        RAIL_CELL *
+                          (railItems.length -
+                            1 -
+                            railItems.findIndex((one) => one.key === section)),
+                    },
+              ]}
+            >
+              {section === 'theme' && (
+                <View style={styles.railRow}>
+                  {THEME_PREFERENCES.map((value) => {
+                    const look = value === 'system' ? null : palettes[value];
+                    return (
+                      <Pressable
+                        key={value}
+                        style={[styles.swatchCell, value === preference && styles.swatchCellOn]}
+                        onPress={() => setPreference(value)}
+                        accessibilityRole="button"
+                        accessibilityLabel={t(`settings.themes.${value}`)}
+                        accessibilityState={{ selected: value === preference }}
+                      >
+                        <View
+                          style={[
+                            styles.swatch,
+                            look && { backgroundColor: look.background, borderColor: look.border },
+                          ]}
+                        >
+                          {look ? (
+                            <Text style={[styles.swatchLetter, { color: look.text }]}>A</Text>
+                          ) : (
+                            <Ionicons name="phone-portrait-outline" size={16} color={colors.text} />
+                          )}
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              )}
+              {section === 'size' && (
+                <View style={styles.railRow}>
+                  <Pressable
+                    style={styles.sizeCell}
+                    onPress={() => changeFontSize(-1)}
+                    accessibilityLabel={t('reader.smallerText')}
+                  >
+                    <Text style={styles.headerButtonSmall}>A</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.sizeCell}
+                    onPress={() => changeFontSize(1)}
+                    accessibilityLabel={t('reader.largerText')}
+                  >
+                    <Text style={styles.headerButtonLarge}>A</Text>
+                  </Pressable>
+                </View>
+              )}
+              {section === 'mode' && (
+                <View style={styles.railRow}>
+                  {(['scroll', 'page'] as const).map((one) => (
+                    <Chip
+                      key={one}
+                      plain
+                      label={t(`reader.modes.${one}`)}
+                      selected={mode === one}
+                      onPress={() => {
+                        if (mode !== one) toggleMode();
+                      }}
+                    />
+                  ))}
+                </View>
+              )}
+              {section === 'turn' && (
+                <View style={styles.railRow}>
+                  {TURNS.filter((one) => one !== 'curl' || CURL_AVAILABLE).map((one) => (
+                    <Chip
+                      key={one}
+                      plain
+                      label={t(`reader.turns.${one}`)}
+                      selected={turn === one}
+                      onPress={() => {
+                        setTurn(one);
+                        setSetting(db, READER_TURN_SETTING, one).catch(() => {});
+                      }}
+                    />
+                  ))}
+                </View>
+              )}
+              {section === 'bookmark' && (
+                <>
+                  <View style={styles.railRow}>
+                    <TextLink
+                      label={t(mode === 'page' ? 'reader.bookmarkSet' : 'reader.bookmarkSetHere')}
+                      style={styles.optionsCell}
+                      onPress={placeBookmark}
+                    />
+                  </View>
+                  <ScrollView style={styles.bookmarkList} keyboardShouldPersistTaps="handled">
+                    {bookmarks.map((one) =>
+                      naming?.id === one.id ? (
+                        <View key={one.id} style={styles.bookmarkRow}>
+                          <Field
+                            autoFocus
+                            value={naming.value}
+                            placeholder={t('reader.bookmarkName', { number: one.number })}
+                            onChangeText={(value) => setNaming({ id: one.id, value })}
+                            onSubmitEditing={nameBookmark}
+                            returnKeyType="done"
+                            maxLength={40}
+                            style={styles.bookmarkField}
+                          />
+                          <TextLink label={t('reader.done')} onPress={nameBookmark} />
+                        </View>
+                      ) : (
+                        <View key={one.id} style={styles.bookmarkRow}>
+                          <Pressable
+                            style={styles.bookmarkGo}
+                            onPress={() => goToBookmark(one)}
+                            accessibilityRole="button"
+                            accessibilityHint={t('reader.bookmarkGo')}
+                          >
+                            <Ionicons name="bookmark" size={14} color={colors.text} />
+                            <View style={styles.bookmarkWords}>
+                              <Text numberOfLines={1} style={styles.bookmarkText}>
+                                {bookmarkName(one)}
+                              </Text>
+                              <Text numberOfLines={1} style={styles.bookmarkWhere}>
+                                {bookmarkWhere(one)}
+                              </Text>
+                            </View>
+                          </Pressable>
+                          <Pressable
+                            style={styles.bookmarkIcon}
+                            onPress={() => setNaming({ id: one.id, value: one.name ?? '' })}
+                            accessibilityLabel={t('reader.bookmarkRename')}
+                          >
+                            <Ionicons name="create-outline" size={18} color={colors.muted} />
+                          </Pressable>
+                          <Pressable
+                            style={styles.bookmarkIcon}
+                            onPress={() => dropBookmark(one)}
+                            accessibilityLabel={t('reader.bookmarkRemove')}
+                          >
+                            <Ionicons name="close" size={18} color={colors.muted} />
+                          </Pressable>
+                        </View>
+                      ),
+                    )}
+                  </ScrollView>
+                </>
+              )}
+            </View>
+          )}
+        </>
       )}
       {mode === 'scroll' && !fullScreen && !zoomed && !optionsOpen && !selection && !notice && (
         // The options within reach of a thumb, beside the fast-scroll handle:
@@ -3899,17 +3979,6 @@ const makeStyles = (colors: Palette) =>
     // A chapter: the book's name stands small above its title.
     headerBook: { fontSize: 12, lineHeight: 15, color: colors.muted },
     headerChapter: { fontSize: 16, lineHeight: 21 },
-    options: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      backgroundColor: colors.background,
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      paddingVertical: spacing.xs,
-      zIndex: 2,
-    },
     optionsFab: {
       position: 'absolute',
       width: 44,
@@ -3922,8 +3991,60 @@ const makeStyles = (colors: Palette) =>
       borderColor: colors.border,
     },
     optionsFabPress: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-    optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 88 },
+    rail: {
+      position: 'absolute',
+      width: 44,
+      borderRadius: 22,
+      overflow: 'hidden',
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.sheetEdge,
+      zIndex: 2,
+    },
+    railCell: { width: 44, height: RAIL_CELL, alignItems: 'center', justifyContent: 'center' },
+    railCellOn: { backgroundColor: colors.selectedCard },
+    railLetters: { fontFamily: readingFont, fontSize: 17, color: colors.text },
+    railClose: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.text,
+    },
+    railBox: {
+      position: 'absolute',
+      borderRadius: 14,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.sheetEdge,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: spacing.xs,
+      zIndex: 2,
+    },
+    railRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+    swatchCell: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 2,
+      borderColor: 'transparent',
+    },
+    swatchCellOn: { borderColor: colors.text },
+    swatch: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    swatchLetter: { fontFamily: readingFont, fontSize: 15 },
+    sizeCell: { width: 56, height: 44, alignItems: 'center', justifyContent: 'center' },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
     // The two letters are one control for the eye: each leans towards the
     // other inside its own box of 44.

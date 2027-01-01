@@ -920,6 +920,17 @@ docs/checklists/ step-by-step lists for first-time tasks
   mode and size are in the panel only. The round button shows itself when
   the page is touched or scrolls and goes three seconds after the last of
   either (`wakeFab`, `FAB_STAY_MS`), and stands 44 from the edge.
+  Then the panel became a rail (the owner chose it from three drawn
+  proposals, 2027-01-01): a strip of signs 44 wide that stands up from
+  the options button (the round one in scroll mode, the page bar's in
+  page mode) and ends in a filled close button: full screen, bookmark,
+  kind of turn (page mode only), reading mode, type size, theme. A sign
+  opens its few choices in a small box to its left (`section`,
+  `railItems`, `pressRail`); the theme is four round swatches in each
+  look's own colours (`palettes`). The box stands under the header while
+  a bookmark is named. The owner means to adjust it after trying. Seen in
+  the browser in both modes and the dark look; not the naming, not on the
+  phone.
 - A tap on a word picks that word alone (the owner, 2027-01-01): a tap on
   a second word of the same sentence no longer adds to the selection,
   since the phrase a word belongs to is offered anyway. Several words are
