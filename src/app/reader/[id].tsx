@@ -42,6 +42,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { ZoomView } from '@/components/ZoomView';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { READING_MAX, useGutter } from '@/components/column';
 import { useHidingBar, type ScrollEvent } from '@/components/hidingBar';
 import { TextLink } from '@/components/TextLink';
 import {
@@ -303,6 +304,7 @@ async function readStart(
  */
 function ReaderShell({ title, book }: { title: string; book: string | null }) {
   const { styles, colors } = useThemed(makeStyles);
+  const gutter = useGutter(READING_MAX);
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -313,8 +315,8 @@ function ReaderShell({ title, book }: { title: string; book: string | null }) {
           styles.header,
           {
             paddingTop: insets.top,
-            paddingLeft: insets.left + spacing.sm,
-            paddingRight: insets.right + spacing.sm,
+            paddingLeft: insets.left + gutter + spacing.sm,
+            paddingRight: insets.right + gutter + spacing.sm,
           },
         ]}
       >
@@ -1096,12 +1098,14 @@ const Reader = memo(function Reader({
     return { words, unknown };
   });
 
-  const paddingLeft = spacing.md + insets.left;
+  // On a tablet the page is a column in the middle: the room beside it
+  // counts as part of the screen's edge everywhere below.
+  const gutter = useGutter(READING_MAX);
+  const sideLeft = insets.left + gutter;
+  const sideRight = insets.right + gutter;
+  const paddingLeft = spacing.md + sideLeft;
   // Each line ends with the space after its last word.
-  const paddingRight = Math.max(
-    0,
-    spacing.md + insets.right - fontSize * SPACE_WIDTH_IN_FONT_SIZES,
-  );
+  const paddingRight = Math.max(0, spacing.md + sideRight - fontSize * SPACE_WIDTH_IN_FONT_SIZES);
   // The window size is known at once after a rotation; the measured width
   // follows a moment later and wins when it belongs to this orientation.
   const expectedPageWidth = windowWidth - paddingLeft - paddingRight;
@@ -2206,10 +2210,10 @@ const Reader = memo(function Reader({
     stripRef.current?.scrollTo({ x: next * windowWidth, animated: true });
   };
   /** The bar under the page: the finger's place along it is a page. */
-  const trackLeft = spacing.xs + insets.left + PAGE_ARROW;
+  const trackLeft = spacing.xs + sideLeft + PAGE_ARROW;
   const trackWidth = Math.max(
     1,
-    windowWidth - 2 * spacing.xs - insets.left - insets.right - 2 * PAGE_ARROW - PAGE_NUMBER,
+    windowWidth - 2 * spacing.xs - sideLeft - sideRight - 2 * PAGE_ARROW - PAGE_NUMBER,
   );
   const scrubTo = (pageX: number) => {
     const share = Math.max(
@@ -2639,10 +2643,7 @@ const Reader = memo(function Reader({
     <>
       {text.sources && pageSet && (
         <View
-          style={[
-            styles.sources,
-            { marginLeft: paddingLeft, marginRight: spacing.md + insets.right },
-          ]}
+          style={[styles.sources, { marginLeft: paddingLeft, marginRight: spacing.md + sideRight }]}
         >
           <TextLink
             label={t('reader.sourcesCount', { count: text.sources.length })}
@@ -2852,8 +2853,8 @@ const Reader = memo(function Reader({
               styles.header,
               {
                 paddingTop: insets.top,
-                paddingLeft: insets.left + spacing.sm,
-                paddingRight: insets.right + spacing.sm,
+                paddingLeft: sideLeft + spacing.sm,
+                paddingRight: sideRight + spacing.sm,
               },
             ]}
           >
@@ -2940,7 +2941,7 @@ const Reader = memo(function Reader({
             style={[
               styles.options,
               { top: bar.height },
-              { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
+              { paddingLeft: spacing.md + sideLeft, paddingRight: spacing.md + sideRight },
             ]}
           >
             <View style={styles.optionsRow}>
@@ -3377,7 +3378,7 @@ const Reader = memo(function Reader({
           style={[
             styles.jumpRow,
             { bottom: barRoom },
-            { paddingLeft: spacing.md + insets.left, paddingRight: spacing.md + insets.right },
+            { paddingLeft: spacing.md + sideLeft, paddingRight: spacing.md + sideRight },
           ]}
         >
           {(
@@ -3428,8 +3429,8 @@ const Reader = memo(function Reader({
             styles.pageBar,
             {
               paddingBottom: insets.bottom,
-              paddingLeft: spacing.xs + insets.left,
-              paddingRight: spacing.xs + insets.right,
+              paddingLeft: spacing.xs + sideLeft,
+              paddingRight: spacing.xs + sideRight,
             },
           ]}
         >
@@ -3535,8 +3536,8 @@ const Reader = memo(function Reader({
                   [styles.barOver, !selection && { bottom: barRoom }]),
             {
               paddingBottom: Math.max(insets.bottom, spacing.md),
-              paddingLeft: spacing.md + insets.left,
-              paddingRight: spacing.md + insets.right,
+              paddingLeft: spacing.md + sideLeft,
+              paddingRight: spacing.md + sideRight,
             },
           ]}
         >

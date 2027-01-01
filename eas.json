@@ -4,6 +4,14 @@
       "channel": "preview",
       "distribution": "internal"
     },
+    "testflight": {
+      "channel": "preview",
+      "distribution": "store",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_SHOW_DRAFTS": "1"
+      }
+    },
     "production": {
       "channel": "production",
       "autoIncrement": true,
@@ -14,5 +22,10 @@
   },
   "cli": {
     "appVersionSource": "remote"
+  },
+  "submit": {
+    "testflight": {
+      "ios": {}
+    }
   }
 }

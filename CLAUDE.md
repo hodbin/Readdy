@@ -178,7 +178,13 @@ in `node_modules` (or the versioned docs) before using an Expo API from memory.
 ## Architecture
 
 - Expo (React Native) + TypeScript, Expo Router. Development on Ubuntu, test
-  device is an Android 13 phone. iOS comes later.
+  device is an Android 13 phone. iOS comes later. Prepared 2027-01-01 (the
+  owner means to pay for the Apple Developer Program and try on an iPhone
+  and an iPad through TestFlight, with no Mac): `ios` in `app.json`
+  (`com.hodbin.readdy`, tablets), the `testflight` profile in `eas.json`,
+  steps in `docs/checklists/ios-testflight.md`. Seen in a session: the
+  iOS bundle exports and `expo prebuild` makes the iOS project; no iOS
+  build was ever run, and nothing was seen on an Apple device.
 - All data is on the device in SQLite (`expo-sqlite`). Reading and review work
   offline.
 
@@ -1126,6 +1132,19 @@ docs/checklists/ step-by-step lists for first-time tasks
   owner found the reader's fade hardly noticeable and was not sure it
   should be longer. Not seen on the phone for the tabs; to go back, set
   `animation: 'none'` in the three layouts.
+- **Tablets** (the owner, 2027-01-01: many will use the app on one, and
+  no other screen size had been tried): on a screen whose shorter side is
+  at least 600 the content is a column in the middle (`src/components/column.ts`,
+  tested: `gutterOf`, `useGutter`, `columnStyle`), 720 wide for lists and
+  forms, 700 for the reader's page. The tabs take it as `sceneStyle` (their
+  header lies inside the column too), the other screens as side padding of
+  the stack's `contentStyle` (their header keeps the whole width), and the
+  reader adds the gutter to the screen's insets (`sideLeft`, `sideRight`;
+  the fast-scroll handle and the cross of an opened figure stay at the
+  screen's edge). A phone is never narrowed, upright or turned (the owner
+  said no to that, 2026-12-29). Seen in the browser at 820 x 1180 and
+  1180 x 820 (tabs, settings, reader in scroll mode with a picked word);
+  not page mode, not a real tablet.
 - The app rotates (`"orientation": "default"`). Screens that draw to the
   screen edge add the safe-area insets to their side padding.
 

@@ -5,6 +5,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useRouter, type Href } from 'expo-router';
 import { Pressable, View, type ColorValue } from 'react-native';
 
+import { columnStyle, useGutter } from '@/components/column';
 import { readingFont, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
@@ -37,6 +38,7 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  const gutter = useGutter();
   const { t } = useTranslation();
   const db = useDb();
   const dueCount = useDueCount();
@@ -95,7 +97,9 @@ export default function TabsLayout() {
         // The title and the last icon stand on the lines of the content under them.
         headerTitleContainerStyle: { marginLeft: spacing.lg },
         headerRightContainerStyle: { paddingRight: spacing.sm },
-        sceneStyle: { backgroundColor: colors.background },
+        // On a tablet a tab is a column in the middle, not the whole width;
+        // its header lies inside the column too.
+        sceneStyle: [{ backgroundColor: colors.background }, columnStyle(gutter)],
         tabBarStyle: {
           backgroundColor: colors.background,
           borderTopColor: colors.border,
