@@ -531,7 +531,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   with less contrast, like an e-ink screen at night (the owner's choice
   from the same swatches; it was a warm near-black). Seen in the browser (reader, settings, home);
   not on the phone.
-- Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
+- Icons are Ionicons from `@expo/vector-icons`; no emoji as icons. The one
+  exception is the reader's options button: `cogs` of
+  `MaterialCommunityIcons`, same package (the owner chose it from
+  numbered sheets, 2027-01-01).
 - The reader lays every word out as its own box (needed to find the word
   under a finger), so text cannot be justified with `textAlign`. Word widths
   are measured once (hidden, then a short fade; see the kept widths below); after that the reader breaks

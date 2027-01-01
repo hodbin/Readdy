@@ -3428,7 +3428,7 @@ const Reader = memo(function Reader({
               accessibilityLabel={t('reader.options')}
               accessibilityState={{ expanded: optionsOpen }}
             >
-              <Ionicons name="settings-outline" size={20} color={colors.text} />
+              <MaterialCommunityIcons name="cogs" size={22} color={colors.text} />
             </Pressable>
             <Pressable
               style={styles.pageArrow}
@@ -3668,7 +3668,7 @@ const Reader = memo(function Reader({
             accessibilityRole="button"
             accessibilityLabel={t('reader.options')}
           >
-            <Ionicons name="settings-outline" size={20} color={colors.text} />
+            <MaterialCommunityIcons name="cogs" size={22} color={colors.text} />
           </Pressable>
         </Animated.View>
       )}
