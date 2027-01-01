@@ -203,36 +203,39 @@ export default function HomeScreen() {
       )}
 
       {last && (
-        <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
-          <Pressable
-            style={[styles.box, styles.line]}
-            unstable_pressDelay={PRESS_DELAY}
-            android_ripple={{ color: colors.border }}
-          >
-            <View style={styles.sign}>
-              <Ionicons name="book-outline" size={20} color={colors.text} />
-            </View>
-            <View style={styles.body}>
-              <SectionLabel style={styles.label}>{t('home.lastText')}</SectionLabel>
-              <Text style={styles.title} numberOfLines={2}>
-                {last.title}
-              </Text>
-              {(last.note || last.percent > 0) && (
-                <Text style={styles.meta}>
-                  {[last.note, last.percent > 0 ? t('home.read', { n: last.percent }) : null]
-                    .filter(Boolean)
-                    .join(' · ')}
+        // The box is a view of its own: a link's child lost the box on the phone.
+        <View style={styles.box}>
+          <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
+            <Pressable
+              style={styles.line}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
+              <View style={styles.sign}>
+                <Ionicons name="book-outline" size={20} color={colors.text} />
+              </View>
+              <View style={styles.body}>
+                <SectionLabel style={styles.label}>{t('home.lastText')}</SectionLabel>
+                <Text style={styles.title} numberOfLines={2}>
+                  {last.title}
                 </Text>
-              )}
-            </View>
-            <Button
-              compact
-              kind="secondary"
-              label={t('home.continue')}
-              onPress={() => router.push({ pathname: '/reader/[id]', params: { id: last.id } })}
-            />
-          </Pressable>
-        </Link>
+                {(last.note || last.percent > 0) && (
+                  <Text style={styles.meta}>
+                    {[last.note, last.percent > 0 ? t('home.read', { n: last.percent }) : null]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+                )}
+              </View>
+              <Button
+                compact
+                kind="secondary"
+                label={t('home.continue')}
+                onPress={() => router.push({ pathname: '/reader/[id]', params: { id: last.id } })}
+              />
+            </Pressable>
+          </Link>
+        </View>
       )}
 
       <View style={[styles.box, styles.line]}>
