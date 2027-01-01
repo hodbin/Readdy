@@ -2,6 +2,7 @@ import '@/i18n';
 
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,6 +10,8 @@ import { useGutter } from '@/components/column';
 import { ScreenFade } from '@/components/ScreenFade';
 import { readingFont, ThemeProvider, useTheme } from '@/components/theme';
 import { DbProvider } from '@/db/DbProvider';
+import { loadReaderFont } from '@/device/readerFonts';
+import { READER_FONTS } from '@/reader/fonts';
 import { noteTouch } from '@/reader/openTimes';
 import { useAutoUpdate } from '@/updates/useAutoUpdate';
 
@@ -65,6 +68,12 @@ function Screens() {
 
 export default function RootLayout() {
   useAutoUpdate();
+  // The reader's typefaces are made ready a moment after the start, so that
+  // choosing one does not wait for its files (the owner, 2027-01-01).
+  useEffect(() => {
+    const timer = setTimeout(() => READER_FONTS.forEach(loadReaderFont), 1500);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <DbProvider>
       <ThemeProvider>
