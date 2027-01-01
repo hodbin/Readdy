@@ -17,6 +17,7 @@ export const BOOK_FILES = [
     year: 1888,
     level: 'C1',
     cover: theHappyPrinceAndOtherTales,
+    tones: ['#3D6A94', '#D9B24A'],
     chapters: [
       'the-happy-prince',
       'the-nightingale-and-the-rose',
@@ -32,6 +33,7 @@ export const BOOK_FILES = [
     year: 1892,
     level: 'C1',
     cover: theAdventuresOfSherlockHolmes,
+    tones: ['#3E5A73', '#E4BB6E'],
     chapters: [
       'a-scandal-in-bohemia',
       'the-red-headed-league',
@@ -54,6 +56,7 @@ export const BOOK_FILES = [
     year: 1895,
     level: 'C1',
     cover: theTimeMachine,
+    tones: ['#DDAE82', '#88513F'],
     chapters: [
       'the-time-machine-01-introduction',
       'the-time-machine-02-the-machine',
@@ -81,6 +84,7 @@ export const BOOK_FILES = [
     year: 1865,
     level: 'B2',
     cover: alicesAdventuresInWonderland,
+    tones: ['#2E5E60', '#E0CA9C'],
     chapters: [
       'alice-01-down-the-rabbit-hole',
       'alice-02-the-pool-of-tears',
@@ -103,6 +107,7 @@ export const BOOK_FILES = [
     year: 1892,
     level: 'C1',
     cover: theYellowWallpaper,
+    tones: ['#D6B560', '#6B6850'],
     chapters: ['the-yellow-wallpaper'],
   },
   {
@@ -112,6 +117,7 @@ export const BOOK_FILES = [
     year: 1890,
     level: 'C1',
     cover: anOccurrenceAtOwlCreekBridge,
+    tones: ['#3B675F', '#ACB6A6'],
     chapters: ['an-occurrence-at-owl-creek-bridge'],
   },
 ];

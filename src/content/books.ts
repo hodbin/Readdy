@@ -17,6 +17,8 @@ export interface Book {
   level: Level;
   /** The cover's picture, made for the book (`content/books/covers`); a book may lack one. */
   cover?: number;
+  /** Two colours of the cover, for the light behind the home tab. */
+  tones?: readonly string[];
   /** Text ids, in reading order. */
   chapters: string[];
 }

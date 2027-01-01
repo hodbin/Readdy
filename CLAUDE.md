@@ -1150,7 +1150,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   that light, so a blur would change nothing. The tab bar and header
   stay solid. Seen in the browser in the light look only; whether
   Android draws the gradients is not known (without them the page is
-  plain paper). The books are a tab of their own
+  plain paper). The owner saw no glass on the phone and wanted
+  the light in the book's colours: a book has `tones` (two colours of
+  its cover, set by hand in `content/books/index.ts`; give a new book
+  its own), mixed half into the page colour (a third in the dark looks;
+  `src/components/mix.ts`), and the light lies on a plain view around
+  the scroll view, stronger than before. Seen in the browser; the phone
+  not confirmed. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the
