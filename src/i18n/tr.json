@@ -414,6 +414,11 @@
       "dark": "Koyu",
       "dim": "Loş"
     },
+    "interfaceLanguage": "Arayüz dili",
+    "interface": {
+      "native": "Türkçe",
+      "en": "English"
+    },
     "diagnostics": "Tanılama (test sürümü)",
     "settleTitle": "Okuyucuda sayfanın yeniden dizilme süresi",
     "settleValues": "En uzun ölçülen: dönüşte {{rotation}} ms, yazı boyutunda {{size}} ms. En fazla bekleme: {{wait}} ms. Sıfırlamak için dokun.",

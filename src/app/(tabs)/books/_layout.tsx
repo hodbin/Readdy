@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router/stack';
 
+import { ScreenFade } from '@/components/ScreenFade';
 import { useTheme } from '@/components/theme';
 
 export const unstable_settings = { initialRouteName: 'index' };
@@ -12,9 +13,12 @@ export default function BooksLayout() {
   const { colors } = useTheme();
   return (
     <Stack
+      screenLayout={({ navigation, children }) => (
+        <ScreenFade navigation={navigation}>{children}</ScreenFade>
+      )}
       screenOptions={{
         headerShown: false,
-        animation: 'fade',
+        animation: 'none',
         contentStyle: { backgroundColor: colors.background },
       }}
     />

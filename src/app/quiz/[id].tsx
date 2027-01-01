@@ -13,6 +13,7 @@ import { findText, SHOW_DRAFTS } from '@/content';
 import { placeOf, scoreOf, type QuizItem } from '@/content/quiz';
 import { useDb } from '@/db/DbProvider';
 import { addQuizResult, listQuizResults, type QuizResult } from '@/db/quizResults';
+import { dateLocale } from '@/i18n/locale';
 
 /** One question as the screen shows it, whatever its kind: a prompt and options. */
 interface Shown {
@@ -139,7 +140,7 @@ export default function QuizScreen() {
             {earlier.slice(0, 5).map((result) => (
               <Text key={result.takenAt} style={styles.earlier}>
                 {t('quiz.earlierRun', {
-                  date: new Date(result.takenAt).toLocaleDateString('tr-TR', {
+                  date: new Date(result.takenAt).toLocaleDateString(dateLocale(), {
                     day: 'numeric',
                     month: 'long',
                   }),

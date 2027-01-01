@@ -39,14 +39,19 @@ import {
   saveReviewSettings,
   type ReviewSettings,
 } from '@/db/reviewSettings';
+import { getInterfaceChoice, type InterfaceChoice } from '@/db/languageStore';
 import { requestReminderPermission, syncReminders } from '@/device/reminders';
+import i18n, { setInterfaceLanguage } from '@/i18n';
 
 const REMINDER_STEP_MINUTES = 30;
+
+const INTERFACE_CHOICES: InterfaceChoice[] = ['native', 'en'];
 
 export default function SettingsScreen() {
   const { colors, styles } = useThemed(makeStyles);
   const { preference, setPreference } = useTheme();
   const { t } = useTranslation();
+  const [interfaceChoice, setInterfaceChoice] = useState(getInterfaceChoice);
   const db = useDb();
   const [askClear, setAskClear] = useState(false);
   const [historyCleared, setHistoryCleared] = useState(false);
@@ -95,6 +100,17 @@ export default function SettingsScreen() {
         channelName: t('reminder.channel'),
       });
     }
+  };
+
+  const onInterface = async (choice: InterfaceChoice) => {
+    setInterfaceChoice(choice);
+    await setInterfaceLanguage(choice);
+    // The reminders planned ahead carry their words: plan them anew.
+    await syncReminders(db, {
+      title: i18n.t('reminder.title'),
+      body: i18n.t('reminder.body'),
+      channelName: i18n.t('reminder.channel'),
+    });
   };
 
   const onToggleReminder = async (on: boolean) => {
@@ -235,6 +251,20 @@ export default function SettingsScreen() {
               label={t(`settings.themes.${value}`)}
               selected={value === preference}
               onPress={() => setPreference(value)}
+            />
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>{t('settings.interfaceLanguage')}</Text>
+        <View style={styles.options}>
+          {INTERFACE_CHOICES.map((value) => (
+            <Chip
+              key={value}
+              label={t(`settings.interface.${value}`)}
+              selected={value === interfaceChoice}
+              onPress={() => onInterface(value)}
             />
           ))}
         </View>

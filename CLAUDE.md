@@ -1132,16 +1132,20 @@ docs/checklists/ step-by-step lists for first-time tasks
   their data then, not on the first visit: the owner saw a tab being laid
   out (2026-12-22). A tab reads everything before it shows anything. The
   review tab keeps an unanswered card as it is when the tab comes back.
-- Screens change with a short fade, as a trial (the owner, 2026-12-31;
-  until then they changed at once, because slides and fades both looked
-  rough on the test phone while a screen was still being laid out): the
-  two stacks have `animation: 'fade'` (on Android its length is the
-  phone's and cannot be set), the tabs fade in `TAB_FADE_MS`
-  (`src/app/(tabs)/_layout.tsx`), and the reader's own text fades in 120
-  ms at the opening. Never a slide: it would read like a page turn. The
-  owner found the reader's fade hardly noticeable and was not sure it
-  should be longer. Not seen on the phone for the tabs; to go back, set
-  `animation: 'none'` in the three layouts.
+- Screens change by the app's own fade (the owner, 2027-01-01, so that
+  Android and iOS look alike; the stack's `fade`, tried the day before,
+  has a length only the phone sets on Android and was hardly noticed):
+  the two stacks have `animation: 'none'` and wrap every screen in
+  `ScreenFade` (`src/components/ScreenFade.tsx`, through `screenLayout`):
+  the content of a screen that is opened or returned to appears in
+  `SCREEN_FADE_MS` (200), and a screen that is left is emptied, so that it
+  never stands whole for a frame before fading in. The tabs fade among
+  themselves in `TAB_FADE_MS` (`src/app/(tabs)/_layout.tsx`); the reader
+  is not wrapped, its text fades in by itself in the same 200 ms. Never a
+  slide: it would read like a page turn. Seen in the browser (a screen
+  opens, going back shows the one before); not on the phone, and not the
+  swipe back of iOS, where the screen underneath would be empty while the
+  finger pulls.
 - **Tablets** (the owner, 2027-01-01: many will use the app on one, and
   no other screen size had been tried): on a screen whose shorter side is
   at least 600 the content is a column in the middle (`src/components/column.ts`,
@@ -1573,8 +1577,18 @@ Never add a paid service without asking.
   (`eval/README.md`). The annotator sees only the sentences. Items are not
   edited once a run exists, and a miss in a run is left as it is.
 - **Tests:** review scheduling and the data layer come with unit tests.
-- **Language:** UI is Turkish, every string goes through i18n
-  (`src/i18n/tr.json`); no hard-coded UI text. Code, comments and commit
+- **Language:** every string of the interface goes through i18n; no
+  hard-coded UI text. The interface is Turkish (`src/i18n/tr.json`) or,
+  chosen in the settings, English (`src/i18n/en.json`, added 2027-01-01
+  at the owner's word; written by an agent, not read by the owner; a test
+  keeps its keys and placeholders equal to the Turkish). A new string goes
+  into both files. The choice is kept with `expo-sqlite/kv-store`
+  (`src/db/languageStore.ts`: the user's own language or English) and the
+  phone's language does not decide. English endings after a number are
+  written "{{n}} word{{n, s}}" and "entr{{n, ies}}" (formatters in
+  `src/i18n/index.ts`); dates take `dateLocale()` (`src/i18n/locale.ts`),
+  capitals `caps`. Seen in the browser: the switch in the settings and
+  the home tab in English (the browser forgets the choice at a reload). Code, comments and commit
   messages are English.
 - **Commits:** small and focused.
 - **First-time tasks** (running on a device, building, store submission): give

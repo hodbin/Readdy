@@ -18,9 +18,10 @@ import {
   summariseWeek,
   type WeekSummary,
 } from '@/review/summary';
+import { dateLocale } from '@/i18n/locale';
 
 const shortDate = (time: number) =>
-  new Date(time).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+  new Date(time).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
 
 /** What the user did this week and the week before: answers, new words, the hardest words. */
 export default function SummaryScreen() {

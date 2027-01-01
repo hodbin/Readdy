@@ -51,6 +51,7 @@ import {
 import { countWordsByText } from '@/db/savedWords';
 import { listReadTextIds } from '@/db/textProgress';
 import { PRESS_DELAY } from '@/components/pressDelay';
+import { dateLocale } from '@/i18n/locale';
 
 export default function TextsScreen() {
   const { colors, styles } = useThemed(makeStyles);
@@ -406,8 +407,8 @@ export default function TextsScreen() {
                   </Text>
                   <Text style={styles.meta}>
                     {item.label || t('texts.pageNoLabel')} ·{' '}
-                    {new Date(item.createdAt).toLocaleDateString('tr-TR')}{' '}
-                    {new Date(item.createdAt).toLocaleTimeString('tr-TR', {
+                    {new Date(item.createdAt).toLocaleDateString(dateLocale())}{' '}
+                    {new Date(item.createdAt).toLocaleTimeString(dateLocale(), {
                       hour: '2-digit',
                       minute: '2-digit',
                     })}

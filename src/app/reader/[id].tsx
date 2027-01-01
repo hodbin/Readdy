@@ -158,8 +158,8 @@ const SETTLE_QUIET_MS = 400;
 /** The page fades in when no layout report has come for this long. */
 const REVEAL_QUIET_MS = 30;
 const FADE_IN_MS = 200;
-/** The text's own fade when a text is opened: the screen fades in around it. */
-const FADE_IN_OPENING_MS = 120;
+/** The text's own fade when a text is opened: as long as any other screen's (`SCREEN_FADE_MS`). */
+const FADE_IN_OPENING_MS = 200;
 /** After a rotation nothing fades out first, so the page comes back faster. */
 const FADE_IN_AFTER_TURN_MS = 160;
 const PARAGRAPH_GAP = spacing.md + 2;
@@ -1758,8 +1758,7 @@ const Reader = memo(function Reader({
     }
     const wait = maxSettleWait(settleTimes.current);
     revealDeadline.current = now + wait;
-    // The opening: the screen itself fades in from the list, so the text
-    // follows quickly and the two do not read as one fade after another.
+    // The opening: the header stands at once and the text appears like any screen's content.
     const opening = !opened.current.done;
     revealDuration.current = turned
       ? FADE_IN_AFTER_TURN_MS

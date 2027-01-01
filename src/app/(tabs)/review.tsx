@@ -83,6 +83,7 @@ import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
 import { caps } from '@/i18n/caps';
 import { PRESS_DELAY } from '@/components/pressDelay';
+import { dateLocale } from '@/i18n/locale';
 
 /** Practice scope for the words answered wrong more than once. */
 const DIFFICULT = 'difficult';
@@ -508,7 +509,7 @@ export default function ReviewScreen() {
 
   const intervalLabel = (ms: number) => {
     const { n, unit } = describeInterval(ms);
-    return t(`review.interval.${unit}`, { n: String(n).replace('.', ',') });
+    return t(`review.interval.${unit}`, { n: n.toLocaleString(dateLocale()) });
   };
 
   if (failed) return <Text style={styles.centerText}>{t('review.loadFailed')}</Text>;
@@ -543,7 +544,7 @@ export default function ReviewScreen() {
             ? t('review.nothingText')
             : dueDay(dueSeen, nextDue) === 'today'
               ? t('review.nextDueToday', {
-                  time: new Date(nextDue).toLocaleTimeString('tr-TR', {
+                  time: new Date(nextDue).toLocaleTimeString(dateLocale(), {
                     hour: '2-digit',
                     minute: '2-digit',
                   }),
@@ -551,7 +552,7 @@ export default function ReviewScreen() {
               : dueDay(dueSeen, nextDue) === 'tomorrow'
                 ? t('review.nextDueTomorrow')
                 : t('review.nextDue', {
-                    date: new Date(nextDue).toLocaleDateString('tr-TR', {
+                    date: new Date(nextDue).toLocaleDateString(dateLocale(), {
                       day: 'numeric',
                       month: 'long',
                     }),

@@ -25,6 +25,7 @@ import type { WordProgress } from '@/review/stats';
 import { filterWords, sourceFilters } from '@/words/filters';
 import { searchWords } from '@/words/search';
 import { PRESS_DELAY } from '@/components/pressDelay';
+import { dateLocale } from '@/i18n/locale';
 
 function textTitle(textId: string): string | undefined {
   return ALL_TEXTS.find((text) => text.id === textId)?.title ?? titleOfChapter(textId);
@@ -41,7 +42,7 @@ function sourceName(word: SavedWord, manualLabel: string): string {
 
 export default function WordsScreen() {
   const { colors, styles } = useThemed(makeStyles);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const db = useDb();
   const router = useRouter();
   const [words, setWords] = useState<SavedWord[]>([]);
@@ -134,7 +135,7 @@ export default function WordsScreen() {
     if (!state) return '';
     const label = t(`words.status.${state.status}`);
     if (state.nextDue === null || state.status === 'suspended') return ` · ${label}`;
-    const date = new Date(state.nextDue).toLocaleDateString(i18n.language, {
+    const date = new Date(state.nextDue).toLocaleDateString(dateLocale(), {
       day: 'numeric',
       month: 'short',
     });

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useGutter } from '@/components/column';
+import { ScreenFade } from '@/components/ScreenFade';
 import { readingFont, ThemeProvider, useTheme } from '@/components/theme';
 import { DbProvider } from '@/db/DbProvider';
 import { noteTouch } from '@/reader/openTimes';
@@ -21,6 +22,14 @@ function Screens() {
     <>
       <StatusBar style={dark ? 'light' : 'dark'} />
       <Stack
+        // The tabs fade among themselves and the reader fades its own text.
+        screenLayout={({ route, navigation, children }) =>
+          route.name === '(tabs)' || route.name === 'reader/[id]' ? (
+            children
+          ) : (
+            <ScreenFade navigation={navigation}>{children}</ScreenFade>
+          )
+        }
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
@@ -28,9 +37,9 @@ function Screens() {
           headerShadowVisible: false,
           // On a tablet a screen is a column in the middle, not the whole width.
           contentStyle: { backgroundColor: colors.background, paddingHorizontal: gutter },
-          // Every screen changes with a short fade (a trial, the owner
-          // 2026-12-31); never a slide, which would read like a page turn.
-          animation: 'fade',
+          // The stack changes at once; the content of a screen fades in by
+          // our own `ScreenFade`, the same on Android and iOS.
+          animation: 'none',
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: whole }} />
