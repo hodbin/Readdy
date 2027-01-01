@@ -915,6 +915,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   beside the fast-scroll handle (away while a word is picked). The home
   tab ends with links to the weekly summary and the settings. The top
   bars are unchanged. Seen in the browser, not on the phone.
+  Later the same day (the owner): the header's four controls (mode, the
+  two "A", options) are gone, the header is the back arrow and the title;
+  mode and size are in the panel only. The round button shows itself when
+  the page is touched or scrolls and goes three seconds after the last of
+  either (`wakeFab`, `FAB_STAY_MS`), and stands 44 from the edge.
 - A tap on a word picks that word alone (the owner, 2027-01-01): a tap on
   a second word of the same sentence no longer adds to the selection,
   since the phrase a word belongs to is offered anyway. Several words are

@@ -168,6 +168,8 @@ const SCROLL_BAND_PX = 100;
 /** Paragraphs this close to the screen are drawn ahead of time. */
 const DRAW_AHEAD_MIN_PX = 400;
 const timeNow = () => Date.now();
+/** How long the round options button stays after the last touch or scroll. */
+const FAB_STAY_MS = 3000;
 const FADE_OUT_MS = 180;
 const WIDTHS_QUIET_MS = 30;
 /** A measured page width this close to the expected one is from the current orientation. */
@@ -341,9 +343,6 @@ function ReaderShell({ title, book }: { title: string; book: string | null }) {
           >
             {title}
           </Text>
-        </View>
-        <View style={styles.headerButtons}>
-          <View style={styles.shellButtons} />
         </View>
       </View>
     </View>
@@ -1294,6 +1293,31 @@ const Reader = memo(function Reader({
     }),
     [],
   );
+  // The round options button of the scroll mode shows itself when the page
+  // is touched or moves and goes `FAB_STAY_MS` after the last of either.
+  const [fabOpacity] = useState(() => new Animated.Value(0));
+  const [fabOn, setFabOn] = useState(false);
+  const fabTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fabAwake = useRef(false);
+  const wakeFab = useCallback(() => {
+    if (fabTimer.current) clearTimeout(fabTimer.current);
+    if (!fabAwake.current) {
+      fabAwake.current = true;
+      setFabOn(true);
+      Animated.timing(fabOpacity, { toValue: 1, duration: 150, useNativeDriver: true }).start();
+    }
+    fabTimer.current = setTimeout(() => {
+      fabAwake.current = false;
+      setFabOn(false);
+      Animated.timing(fabOpacity, { toValue: 0, duration: 300, useNativeDriver: true }).start();
+    }, FAB_STAY_MS);
+  }, [fabOpacity]);
+  useEffect(() => {
+    wakeFab();
+    return () => {
+      if (fabTimer.current) clearTimeout(fabTimer.current);
+    };
+  }, [wakeFab]);
   const scrolledRef = useRef<((event: ScrollEvent) => void) | null>(null);
   const hearScroll = useCallback((event: ScrollEvent) => scrolledRef.current?.(event), []);
   const bar = useHidingBar(!overHeader || optionsOpen, {
@@ -2389,6 +2413,7 @@ const Reader = memo(function Reader({
   };
   const onTouchStart = (event: GestureResponderEvent) => {
     clearHold();
+    wakeFab();
     const gap = fingerGap(event);
     if (gap !== null) {
       // Two fingers set the size of the type: no tap, no hold, and the page
@@ -2783,6 +2808,7 @@ const Reader = memo(function Reader({
   for (let index = firstLeaf; index <= lastLeaf; index++) leaves.push(index);
 
   const onScrolled = (event: ScrollEvent) => {
+    wakeFab();
     const y = event.nativeEvent.contentOffset.y;
     if (jumped.current) {
       jumped.current = false;
@@ -2883,45 +2909,6 @@ const Reader = memo(function Reader({
                 {text.title}
               </Text>
             </Pressable>
-            <View style={styles.headerButtons}>
-              <Pressable
-                style={styles.headerButton}
-                onPress={toggleMode}
-                accessibilityLabel={t(mode === 'page' ? 'reader.scrollMode' : 'reader.pageMode')}
-              >
-                <Ionicons
-                  name={mode === 'page' ? 'reorder-four-outline' : 'book-outline'}
-                  size={20}
-                  color={colors.text}
-                />
-              </Pressable>
-              <Pressable
-                style={styles.headerButton}
-                onPress={() => changeFontSize(-1)}
-                accessibilityLabel={t('reader.smallerText')}
-              >
-                <Text style={[styles.headerButtonSmall, styles.headerLetterLeft]}>A</Text>
-              </Pressable>
-              <Pressable
-                style={styles.headerButton}
-                onPress={() => changeFontSize(1)}
-                accessibilityLabel={t('reader.largerText')}
-              >
-                <Text style={[styles.headerButtonLarge, styles.headerLetterRight]}>A</Text>
-              </Pressable>
-              <Pressable
-                style={styles.headerButton}
-                onPress={() => {
-                  setPicked(null);
-                  setOptionsOpen(!optionsOpen);
-                }}
-                accessibilityRole="button"
-                accessibilityLabel={t('reader.options')}
-                accessibilityState={{ expanded: optionsOpen }}
-              >
-                <Ionicons name="options-outline" size={20} color={colors.text} />
-              </Pressable>
-            </View>
           </View>
         )}
         {mode === 'page' && (fullScreen || zoomed) && (
@@ -3572,18 +3559,28 @@ const Reader = memo(function Reader({
         </View>
       )}
       {mode === 'scroll' && !fullScreen && !zoomed && !optionsOpen && !selection && !notice && (
-        // The options within reach of a thumb; beside the fast-scroll handle.
-        <Pressable
+        // The options within reach of a thumb, beside the fast-scroll handle:
+        // there while the page is touched or moves, gone a moment after.
+        <Animated.View
+          pointerEvents={fabOn ? 'auto' : 'none'}
           style={[
             styles.optionsFab,
-            { right: insets.right + 60, bottom: Math.max(insets.bottom, spacing.sm) + spacing.sm },
+            {
+              opacity: fabOpacity,
+              right: insets.right + 44,
+              bottom: Math.max(insets.bottom, spacing.sm) + spacing.sm,
+            },
           ]}
-          onPress={() => setOptionsOpen(true)}
-          accessibilityRole="button"
-          accessibilityLabel={t('reader.options')}
         >
-          <Ionicons name="options-outline" size={20} color={colors.text} />
-        </Pressable>
+          <Pressable
+            style={styles.optionsFabPress}
+            onPress={() => setOptionsOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={t('reader.options')}
+          >
+            <Ionicons name="options-outline" size={20} color={colors.text} />
+          </Pressable>
+        </Animated.View>
       )}
       {(selection || notice) && (
         <View
@@ -3882,11 +3879,14 @@ const makeStyles = (colors: Palette) =>
       backgroundColor: colors.background,
     },
     headerBack: { height: 48, width: 44, alignItems: 'center', justifyContent: 'center' },
-    headerTitleArea: { flex: 1, height: 48, justifyContent: 'center', paddingLeft: spacing.xs },
-    headerButtons: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.xs },
+    headerTitleArea: {
+      flex: 1,
+      height: 48,
+      justifyContent: 'center',
+      paddingLeft: spacing.xs,
+      paddingRight: spacing.md,
+    },
     headerButton: { height: 48, width: 44, alignItems: 'center', justifyContent: 'center' },
-    // The room of the header's four controls while the reader is built.
-    shellButtons: { height: 48, width: 4 * 44 },
     headerTitle: { fontFamily: readingFont, fontWeight: '600', fontSize: 19, color: colors.text },
     // A chapter: the book's name stands small above its title.
     headerBook: { fontSize: 12, lineHeight: 15, color: colors.muted },
@@ -3913,6 +3913,7 @@ const makeStyles = (colors: Palette) =>
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
     },
+    optionsFabPress: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     optionsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
     optionsLabel: { fontSize: 13, color: colors.muted, minWidth: 88 },
     headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
