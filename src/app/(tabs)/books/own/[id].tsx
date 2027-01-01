@@ -88,6 +88,7 @@ export default function OwnBookScreen() {
           author={shown.author ?? ''}
           image={shown.cover ? { uri: ownCoverUri(shown.cover) } : undefined}
           width={120}
+          tone={Number(id)}
         />
         <View style={styles.about}>
           <Text style={styles.title}>{shown.title}</Text>

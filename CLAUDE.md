@@ -1170,7 +1170,20 @@ docs/checklists/ step-by-step lists for first-time tasks
   phone: watch the reader's smoothness there, the blur is drawn anew
   while the text moves under it. If it stutters, drop `Glass` from the
   reader's header (`overHeader && styles.headerClear`) and keep the home
-  tab's. The books are a tab of their own
+  tab's.
+- **A cover set in type** (a book without a picture: the user's own
+  books; the owner chose it from drawn proposals, 2027-01-01): a cloth
+  binding in one of twenty earth colours the owner put together
+  (`src/components/coverTones.ts`, tested: `COVER_TONES`, `coverTone`),
+  a darker spine at the left, a thin frame (light gilt on a dark cloth,
+  bronze on a light one) and a cream paper label with the title and the
+  author in dark ink, because lettering on the cloth itself was hard to
+  read. The colour goes by the own book's row id, so each new book takes
+  the next colour (`tone` of `BookCover`; without it the title decides).
+  The colours are the book's own and the same in every look. Drawn as a
+  sheet and approved from it; the component itself was not seen in the
+  browser or on the phone. Not done: the home tab's light from an own
+  book's colour. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the

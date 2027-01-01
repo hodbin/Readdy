@@ -56,6 +56,8 @@ const light = {
   glassEdge: 'rgba(255, 255, 255, 0.75)',
   /** The page colour, half seen through: a bar of frosted glass over what scrolls under it. */
   glassBar: 'rgba(248, 244, 234, 0.62)',
+  /** The darker spine of a cover set in type, over the cover's own colour. */
+  spine: 'rgba(0, 0, 0, 0.24)',
 };
 
 export type Palette = typeof light;
@@ -89,6 +91,7 @@ const dark: Palette = {
   glass: 'rgba(255, 255, 255, 0.06)',
   glassEdge: 'rgba(255, 255, 255, 0.12)',
   glassBar: 'rgba(14, 14, 14, 0.62)',
+  spine: 'rgba(0, 0, 0, 0.24)',
 };
 
 /**
@@ -125,6 +128,7 @@ const dim: Palette = {
   glass: 'rgba(255, 255, 255, 0.07)',
   glassEdge: 'rgba(255, 255, 255, 0.14)',
   glassBar: 'rgba(68, 65, 60, 0.62)',
+  spine: 'rgba(0, 0, 0, 0.24)',
 };
 
 /**
@@ -162,6 +166,7 @@ const sepia: Palette = {
   glass: 'rgba(250, 243, 222, 0.5)',
   glassEdge: 'rgba(255, 251, 238, 0.7)',
   glassBar: 'rgba(235, 225, 199, 0.62)',
+  spine: 'rgba(0, 0, 0, 0.24)',
 };
 
 /** A third dark look (the owner, 2027-01-01): the blue of a night sky, cool where the others are warm. */
@@ -194,6 +199,7 @@ const night: Palette = {
   glass: 'rgba(255, 255, 255, 0.06)',
   glassEdge: 'rgba(255, 255, 255, 0.13)',
   glassBar: 'rgba(26, 31, 37, 0.62)',
+  spine: 'rgba(0, 0, 0, 0.24)',
 };
 
 export const palettes = { light, sepia, dim, dark, night };

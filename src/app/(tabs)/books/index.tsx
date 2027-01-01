@@ -84,6 +84,7 @@ export default function BooksScreen() {
                 author={book.author ?? ''}
                 image={book.cover ? { uri: ownCoverUri(book.cover) } : undefined}
                 width={64}
+                tone={book.id}
               />
               <View style={styles.body}>
                 <Text style={styles.title} numberOfLines={2}>
