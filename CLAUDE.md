@@ -521,7 +521,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   app never starts in the phone's theme and then switches.
   Five looks since 2027-01-01 (the owner chose them from numbered
   swatches; light, dark and dim stay as they were): "Sepya" (`sepia`,
-  a second light look: yellowed paper, brown ink) and "Gece mavisi"
+  a second light look: since later that day brown wrapping
+  paper with dark ink, which the owner chose in place of the first,
+  yellowed paper; as dark as small muted type allows) and "Gece mavisi"
   (`night`, a cool dark blue). They are offered from the lightest to the
   darkest after "Telefonla aynı" (`THEME_PREFERENCES`); `dark` of the
   theme is false for light and sepia. The reader's rail shows them as two

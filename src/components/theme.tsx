@@ -108,32 +108,34 @@ const dim: Palette = {
 };
 
 /**
- * A second light look (the owner, 2027-01-01): yellowed paper and brown ink,
- * like an old book.
+ * A second light look (the owner, 2027-01-01): brown wrapping paper with dark
+ * ink, between yellowed paper and the dim look. The true middle of those two
+ * is a grey-brown no ink reads well on, so the page is only as dark as small
+ * muted type still allows.
  */
 const sepia: Palette = {
-  background: '#F4ECD8',
-  surface: '#F8F1E0',
-  inset: '#EDE4CD',
-  text: '#33291E',
-  muted: '#665A48',
-  border: '#DCCFB3',
-  sheetEdge: '#DCCFB3',
-  primary: '#33291E',
-  onPrimary: '#F4ECD8',
-  selected: '#D8CAA9',
+  background: '#D2C4A8',
+  surface: '#D9CCB2',
+  inset: '#C9BA9C',
+  text: '#2A2118',
+  muted: '#4F4435',
+  border: '#B5A585',
+  sheetEdge: '#A39372',
+  primary: '#2A2118',
+  onPrimary: '#D2C4A8',
+  selected: '#B3A281',
   printed: '#FFFFFF',
-  selectedCard: '#EAE0C8',
-  saved: '#EBD79A',
-  savedText: '#7A4A10',
-  danger: '#8C2F23',
-  dangerTint: '#F0DDD0',
-  success: '#2E5A3C',
-  successTint: '#DFE6D0',
-  warning: '#7A4A10',
-  badge: '#E8DDC3',
-  badgeText: '#5F5443',
-  backdrop: 'rgba(51, 41, 30, 0.45)',
+  selectedCard: '#C6B798',
+  saved: '#E0C680',
+  savedText: '#6A3F0A',
+  danger: '#7E271C',
+  dangerTint: '#DDBFAE',
+  success: '#24502F',
+  successTint: '#C2CBAA',
+  warning: '#6A3F0A',
+  badge: '#C4B596',
+  badgeText: '#4F4536',
+  backdrop: 'rgba(42, 33, 24, 0.5)',
 };
 
 /** A third dark look (the owner, 2027-01-01): the blue of a night sky, cool where the others are warm. */
