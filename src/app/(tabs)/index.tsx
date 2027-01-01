@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,7 @@ import { BookCover } from '@/components/BookCover';
 import { Button } from '@/components/Button';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
-import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS, findText, isVisible, visibleTextsByLevel } from '@/content';
 import { chaptersOf, findBook, visibleBooks } from '@/content/books';
 import { findChapter } from '@/content/chapters';
@@ -144,13 +145,20 @@ export default function HomeScreen() {
   ];
   const nextTitle = book?.next ? findChapter(book.next)?.title : undefined;
 
+  const bookBegun = book ? book.read > 0 || book.openedAt !== null : false;
+  const openBook = () => {
+    if (!book) return;
+    if (bookBegun && book.next) {
+      router.push({ pathname: '/reader/[id]', params: { id: book.next } });
+    } else {
+      router.push({ pathname: '/books/[id]', params: { id: book.book.id } });
+    }
+  };
+
   return (
     <ScrollView contentContainerStyle={styles.screen}>
       {book && (
-        <>
-          <SectionLabel rule style={styles.first}>
-            {t(book.read > 0 || book.openedAt !== null ? 'home.bookGoOn' : 'home.book')}
-          </SectionLabel>
+        <View style={styles.box}>
           <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
             <Pressable
               style={styles.book}
@@ -161,9 +169,12 @@ export default function HomeScreen() {
                 title={book.book.title}
                 author={book.book.author}
                 image={book.book.cover}
-                width={76}
+                width={64}
               />
-              <View style={styles.bookBody}>
+              <View style={styles.body}>
+                <SectionLabel style={styles.label}>
+                  {t(bookBegun ? 'home.bookGoOn' : 'home.book')}
+                </SectionLabel>
                 <Text style={styles.title}>{book.book.title}</Text>
                 <Text style={styles.author}>{book.book.author}</Text>
                 <Text style={styles.meta}>
@@ -180,68 +191,94 @@ export default function HomeScreen() {
               </View>
             </Pressable>
           </Link>
-          <TextLink label={t('home.allBooks')} onPress={() => router.navigate('/books')} />
-        </>
+          <View style={styles.foot}>
+            <TextLink label={t('home.allBooks')} onPress={() => router.navigate('/books')} />
+            <Button
+              compact
+              label={t(bookBegun ? 'home.continue' : 'home.openBook')}
+              onPress={openBook}
+            />
+          </View>
+        </View>
       )}
 
       {last && (
-        <>
-          <SectionLabel rule style={book ? undefined : styles.first}>
-            {t('home.lastText')}
-          </SectionLabel>
-          <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
-            <Pressable
-              style={styles.block}
-              unstable_pressDelay={PRESS_DELAY}
-              android_ripple={{ color: colors.border }}
-            >
-              <View style={styles.blockBody}>
-                <Text style={styles.title} numberOfLines={2}>
-                  {last.title}
+        <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
+          <Pressable
+            style={[styles.box, styles.line]}
+            unstable_pressDelay={PRESS_DELAY}
+            android_ripple={{ color: colors.border }}
+          >
+            <View style={styles.sign}>
+              <Ionicons name="book-outline" size={20} color={colors.text} />
+            </View>
+            <View style={styles.body}>
+              <SectionLabel style={styles.label}>{t('home.lastText')}</SectionLabel>
+              <Text style={styles.title} numberOfLines={2}>
+                {last.title}
+              </Text>
+              {(last.note || last.percent > 0) && (
+                <Text style={styles.meta}>
+                  {[last.note, last.percent > 0 ? t('home.read', { n: last.percent }) : null]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </Text>
-                {(last.note || last.percent > 0) && (
-                  <Text style={styles.meta}>
-                    {[last.note, last.percent > 0 ? t('home.read', { n: last.percent }) : null]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                )}
-              </View>
-              <Button
-                compact
-                kind="secondary"
-                label={t('home.continue')}
-                onPress={() => router.push({ pathname: '/reader/[id]', params: { id: last.id } })}
-              />
-            </Pressable>
-          </Link>
-        </>
+              )}
+            </View>
+            <Button
+              compact
+              kind="secondary"
+              label={t('home.continue')}
+              onPress={() => router.push({ pathname: '/reader/[id]', params: { id: last.id } })}
+            />
+          </Pressable>
+        </Link>
       )}
 
-      <SectionLabel rule style={last || book ? undefined : styles.first}>
-        {t('home.today')}
-      </SectionLabel>
-      {due > 0 ? (
-        <>
-          <Text style={styles.line}>{t('home.due', { n: due })}</Text>
+      <View style={[styles.box, styles.line]}>
+        <View style={styles.sign}>
+          <Ionicons
+            name={due > 0 || data.words === 0 ? 'layers-outline' : 'checkmark'}
+            size={20}
+            color={colors.text}
+          />
+        </View>
+        <View style={styles.body}>
+          <SectionLabel style={styles.label}>{t('home.today')}</SectionLabel>
+          {due > 0 ? (
+            <>
+              <Text style={styles.title}>{t('home.dueCount', { n: due })}</Text>
+              <Text style={styles.meta}>{t('home.dueWaiting')}</Text>
+            </>
+          ) : data.words > 0 ? (
+            <Text style={styles.title}>{t('home.nothingDue')}</Text>
+          ) : (
+            <Text style={styles.quiet}>{t('home.noWords')}</Text>
+          )}
+        </View>
+        {due > 0 ? (
           <Button
+            compact
+            kind="secondary"
             label={t('home.startReview')}
-            style={styles.action}
             onPress={() => router.navigate('/review')}
           />
-        </>
-      ) : (
-        <>
-          <Text style={styles.quiet}>{t(data.words > 0 ? 'home.nothingDue' : 'home.noWords')}</Text>
-          {data.words > 0 && (
+        ) : (
+          data.words > 0 && (
             <TextLink label={t('home.practice')} onPress={() => router.navigate('/review')} />
-          )}
-        </>
-      )}
+          )
+        )}
+      </View>
 
       {suggested.length > 0 && (
-        <>
-          <SectionLabel rule>{t('home.forYou')}</SectionLabel>
+        <View style={styles.box}>
+          <View style={styles.line}>
+            <View style={styles.sign}>
+              <Ionicons name="sparkles-outline" size={20} color={colors.text} />
+            </View>
+            <SectionLabel style={[styles.label, styles.body]}>{t('home.forYou')}</SectionLabel>
+            <TextLink label={t('home.allTexts')} onPress={() => router.navigate('/texts')} />
+          </View>
           {suggested.map((text) => (
             <Link
               key={text.id}
@@ -253,61 +290,101 @@ export default function HomeScreen() {
                 unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.border }}
               >
-                <Text style={styles.title}>{text.title}</Text>
-                <Text style={styles.meta}>
-                  {text.level} ·{' '}
-                  {text.topic ? t(`texts.topic.${text.topic}`) : t('texts.genre.story')} ·{' '}
-                  {t('texts.minutes', { n: readingMinutes(wordCount(text)) })}
-                </Text>
+                <View style={styles.body}>
+                  <Text style={styles.rowTitle}>{text.title}</Text>
+                  <Text style={styles.meta}>
+                    {text.level} ·{' '}
+                    {text.topic ? t(`texts.topic.${text.topic}`) : t('texts.genre.story')} ·{' '}
+                    {t('texts.minutes', { n: readingMinutes(wordCount(text)) })}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color={colors.muted} />
               </Pressable>
             </Link>
           ))}
-          <TextLink label={t('home.allTexts')} onPress={() => router.navigate('/texts')} />
-        </>
+        </View>
       )}
 
-      <SectionLabel rule>{t('home.week')}</SectionLabel>
-      <View style={styles.numbers}>
-        {numbers.map(([value, label]) => (
-          <View key={label} style={styles.number}>
-            <Text style={styles.value}>{value}</Text>
-            <Text style={styles.numberLabel}>{label}</Text>
+      <View style={styles.box}>
+        <View style={styles.line}>
+          <View style={styles.sign}>
+            <Ionicons name="stats-chart-outline" size={20} color={colors.text} />
           </View>
-        ))}
+          <SectionLabel style={[styles.label, styles.body]}>{t('home.week')}</SectionLabel>
+          <TextLink label={t('home.summary')} onPress={() => router.push('/summary')} />
+        </View>
+        <View style={styles.numbers}>
+          {numbers.map(([value, label]) => (
+            <View key={label} style={styles.number}>
+              <Text style={styles.value}>{value}</Text>
+              <Text style={styles.numberLabel}>{label}</Text>
+            </View>
+          ))}
+        </View>
       </View>
-      <TextLink label={t('home.summary')} onPress={() => router.push('/summary')} />
       {/* The header's gear is out of a thumb's reach (the owner, 2027-01-01). */}
-      <TextLink label={t('settings.title')} onPress={() => router.push('/settings')} />
+      <View style={styles.last}>
+        <TextLink label={t('settings.title')} onPress={() => router.push('/settings')} />
+      </View>
     </ScrollView>
   );
 }
 
+// Every part is a box of its own, so that none reads as a line under the book
+// (the owner chose this from drawn proposals, 2027-01-01).
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-    screen: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
-    first: { marginTop: spacing.md },
-    block: {
+    screen: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.xl },
+    box: {
+      marginTop: spacing.sm + 2,
+      padding: spacing.md - 2,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      backgroundColor: colors.surface,
+      overflow: 'hidden',
+    },
+    line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md - 4 },
+    sign: {
+      width: 38,
+      height: 38,
+      borderRadius: 19,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.inset,
+    },
+    body: { flex: 1 },
+    label: { marginTop: 0, marginBottom: 2, fontSize: 11 },
+    foot: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing.md,
-      paddingVertical: spacing.md,
+      justifyContent: 'space-between',
+      marginTop: spacing.sm,
     },
-    blockBody: { flex: 1 },
     row: {
-      paddingVertical: spacing.md,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      marginTop: spacing.sm + 2,
+      paddingTop: spacing.sm + 2,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
     },
-    title: { fontFamily: readingFont, fontSize: 19, lineHeight: 26, color: colors.text },
-    author: { marginTop: 2, fontSize: 14, color: colors.text },
-    meta: { marginTop: 2, fontSize: 13, color: colors.muted },
-    line: { marginTop: spacing.sm, fontSize: 16, color: colors.text },
-    quiet: { marginTop: spacing.sm, fontSize: 15, lineHeight: 21, color: colors.muted },
-    action: { marginTop: spacing.md },
-    book: { flexDirection: 'row', gap: spacing.lg, paddingVertical: spacing.md },
-    bookBody: { flex: 1, justifyContent: 'center' },
-    numbers: { flexDirection: 'row', paddingTop: spacing.md },
+    title: {
+      fontFamily: readingFont,
+      fontSize: 17,
+      lineHeight: 23,
+      fontWeight: '700',
+      color: colors.text,
+    },
+    rowTitle: { fontFamily: readingFont, fontSize: 17, lineHeight: 23, color: colors.text },
+    author: { marginTop: 1, fontSize: 13, color: colors.text },
+    meta: { marginTop: 1, fontSize: 13, lineHeight: 18, color: colors.muted },
+    quiet: { fontSize: 14, lineHeight: 20, color: colors.muted },
+    book: { flexDirection: 'row', gap: spacing.md - 2 },
+    numbers: { flexDirection: 'row', paddingTop: spacing.md - 4 },
     number: { flex: 1 },
     value: { fontFamily: readingFont, fontSize: 22, fontWeight: '700', color: colors.text },
     numberLabel: { marginTop: 2, fontSize: 12, color: colors.muted },
+    last: { alignItems: 'center', marginTop: spacing.sm },
   });

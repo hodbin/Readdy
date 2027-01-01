@@ -558,7 +558,6 @@
     "read": "%{{n}} okundu",
     "practice": "Serbest çalış",
     "today": "Bugün",
-    "due": "{{n}} kart tekrar bekliyor",
     "startReview": "Tekrara başla",
     "nothingDue": "Bugünlük tekrar tamam.",
     "noWords": "Okurken kaydettiğin kelimeler burada tekrar için sıraya girer.",
@@ -574,7 +573,10 @@
     "correct": "doğru",
     "days": "gün",
     "wordsAdded": "yeni kelime",
-    "summary": "Haftalık özet"
+    "summary": "Haftalık özet",
+    "dueCount": "{{n}} kart",
+    "dueWaiting": "tekrar bekliyor",
+    "openBook": "Kitabı aç"
   },
   "books": {
     "empty": "Henüz kitap yok",

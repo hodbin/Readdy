@@ -1,6 +1,8 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useCallback, useEffect, useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { dateLocale } from '@/i18n/locale';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useRouter, type Href } from 'expo-router';
 import { Pressable, View, type ColorValue } from 'react-native';
@@ -122,7 +124,12 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: t('tabs.home'),
-          headerTitle: 'Readdy',
+          // The day, not the app's name (the owner, 2027-01-01).
+          headerTitle: new Date().toLocaleDateString(dateLocale(), {
+            day: 'numeric',
+            month: 'long',
+            weekday: 'long',
+          }),
           tabBarIcon: tabIcon('home-outline'),
         }}
       />

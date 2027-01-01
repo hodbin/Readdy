@@ -1135,7 +1135,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   four numbers with a link to the weekly summary. Every part leads to its
   tab; nothing new is stored. Since 2027-01-01 the order is book, text
   to go on with, today's cards, texts to read next, this week (the
-  owner). The books are a tab of their own
+  owner). The same day the parts became boxes (the owner chose it
+  from drawn proposals: each part a bordered box on `surface` with its
+  small label, a round sign and its own button or link, so that none
+  reads as a line under the book; the book's cover is 64 wide and its
+  button opens the next chapter), and the tab's header shows the day
+  ("1 Ocak Cuma") in place of "Readdy". Seen in the browser without a
+  text begun or a card due; not on the phone. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the

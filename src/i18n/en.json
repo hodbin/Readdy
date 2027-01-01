@@ -558,7 +558,6 @@
     "read": "{{n}}% read",
     "practice": "Free practice",
     "today": "Today",
-    "due": "{{n}} card{{n, s}} to review",
     "startReview": "Start review",
     "nothingDue": "Review done for today.",
     "noWords": "The words you save while reading line up here for review.",
@@ -574,7 +573,10 @@
     "correct": "right",
     "days": "days",
     "wordsAdded": "new words",
-    "summary": "Weekly summary"
+    "summary": "Weekly summary",
+    "dueCount": "{{n}} card{{n, s}}",
+    "dueWaiting": "to review",
+    "openBook": "Open the book"
   },
   "books": {
     "empty": "No books yet",
