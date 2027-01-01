@@ -48,6 +48,12 @@ const light = {
   badge: '#EDE6D6',
   badgeText: '#5F5A51',
   backdrop: 'rgba(31, 30, 28, 0.45)',
+  // The home tab: soft light on the page, and boxes one can half see through.
+  glowA: '#D3DBE2',
+  glowB: '#EBD9A6',
+  glowC: '#D9CDBA',
+  glass: 'rgba(255, 253, 247, 0.55)',
+  glassEdge: 'rgba(255, 255, 255, 0.75)',
 };
 
 export type Palette = typeof light;
@@ -75,6 +81,11 @@ const dark: Palette = {
   badge: '#242423',
   badgeText: '#A6A5A0',
   backdrop: 'rgba(0, 0, 0, 0.6)',
+  glowA: '#1C2228',
+  glowB: '#2A2417',
+  glowC: '#181818',
+  glass: 'rgba(255, 255, 255, 0.06)',
+  glassEdge: 'rgba(255, 255, 255, 0.12)',
 };
 
 /**
@@ -105,6 +116,11 @@ const dim: Palette = {
   badge: '#56524A',
   badgeText: '#B3AD9F',
   backdrop: 'rgba(0, 0, 0, 0.55)',
+  glowA: '#4B5157',
+  glowB: '#5A5040',
+  glowC: '#3C3935',
+  glass: 'rgba(255, 255, 255, 0.07)',
+  glassEdge: 'rgba(255, 255, 255, 0.14)',
 };
 
 /**
@@ -136,6 +152,11 @@ const sepia: Palette = {
   badge: '#DBD0AD',
   badgeText: '#4F4536',
   backdrop: 'rgba(42, 33, 24, 0.5)',
+  glowA: '#D2D0BA',
+  glowB: '#E8CE8C',
+  glowC: '#D8C3A0',
+  glass: 'rgba(250, 243, 222, 0.5)',
+  glassEdge: 'rgba(255, 251, 238, 0.7)',
 };
 
 /** A third dark look (the owner, 2027-01-01): the blue of a night sky, cool where the others are warm. */
@@ -162,6 +183,11 @@ const night: Palette = {
   badge: '#222B36',
   badgeText: '#A3ADB8',
   backdrop: 'rgba(0, 0, 0, 0.6)',
+  glowA: '#26384A',
+  glowB: '#3A3322',
+  glowC: '#151A20',
+  glass: 'rgba(255, 255, 255, 0.06)',
+  glassEdge: 'rgba(255, 255, 255, 0.13)',
 };
 
 export const palettes = { light, sepia, dim, dark, night };

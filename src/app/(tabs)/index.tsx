@@ -156,7 +156,7 @@ export default function HomeScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
+    <ScrollView style={styles.scene} contentContainerStyle={styles.screen}>
       {book && (
         <View style={styles.box}>
           <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
@@ -334,17 +334,27 @@ export default function HomeScreen() {
 }
 
 // Every part is a box of its own, so that none reads as a line under the book
-// (the owner chose this from drawn proposals, 2027-01-01).
+// (the owner chose this from drawn proposals, 2027-01-01). The boxes are frosted
+// glass over a soft light: behind them is nothing but that light, so they need
+// no blur, only to be half seen through.
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
+    scene: {
+      backgroundColor: colors.background,
+      backgroundImage: [
+        `radial-gradient(ellipse 120% 60% at 15% 8%, ${colors.glowA} 0%, ${colors.glowA}00 60%)`,
+        `radial-gradient(ellipse 90% 50% at 95% 45%, ${colors.glowB} 0%, ${colors.glowB}00 65%)`,
+        `radial-gradient(ellipse 100% 50% at 20% 95%, ${colors.glowC} 0%, ${colors.glowC}00 70%)`,
+      ].join(', '),
+    },
     screen: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.xl },
     box: {
       marginTop: spacing.sm + 2,
       padding: spacing.md - 2,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.glassEdge,
       borderRadius: radius.lg,
-      backgroundColor: colors.surface,
+      backgroundColor: colors.glass,
       overflow: 'hidden',
     },
     line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md - 4 },
@@ -354,7 +364,7 @@ const makeStyles = (colors: Palette) =>
       borderRadius: 19,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.inset,
+      backgroundColor: colors.glassEdge,
     },
     body: { flex: 1 },
     label: { marginTop: 0, marginBottom: 2, fontSize: 11 },

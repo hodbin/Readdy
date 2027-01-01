@@ -1141,7 +1141,16 @@ docs/checklists/ step-by-step lists for first-time tasks
   reads as a line under the book; the book's cover is 64 wide and its
   button opens the next chapter), and the tab's header shows the day
   ("1 Ocak Cuma") in place of "Readdy". Seen in the browser without a
-  text begun or a card due; not on the phone. The books are a tab of their own
+  text begun or a card due; not on the phone. Then, at the owner's word
+  ("buzlu cam", chosen from five drawn depth treatments; it departs from
+  "no decoration" on this one screen): the home tab's page carries three
+  soft lights (`glowA`, `glowB`, `glowC` of the palette, radial gradients
+  as `backgroundImage` of the scroll view) and the boxes are half seen
+  through (`glass`, `glassEdge`). No blur package: behind a box is only
+  that light, so a blur would change nothing. The tab bar and header
+  stay solid. Seen in the browser in the light look only; whether
+  Android draws the gradients is not known (without them the page is
+  plain paper). The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the
