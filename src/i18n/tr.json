@@ -105,6 +105,15 @@
     "save": "Kaydet",
     "smallerText": "Yazıyı küçült",
     "sizeStep": "Yazı boyutu {{n}} / {{of}}",
+    "font": "Yazı tipi",
+    "fontFailed": "Yazı tipi yüklenemedi.",
+    "fonts": {
+      "serif": "Serif",
+      "inter": "Inter",
+      "garamond": "Garamond",
+      "raleway": "Raleway",
+      "courier": "Courier"
+    },
     "pageMode": "Sayfa sayfa oku",
     "scrollMode": "Kaydırarak oku",
     "previousPage": "Önceki sayfa",

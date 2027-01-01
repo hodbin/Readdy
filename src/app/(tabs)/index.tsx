@@ -146,9 +146,47 @@ export default function HomeScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
-      {last && (
+      {book && (
         <>
           <SectionLabel rule style={styles.first}>
+            {t(book.read > 0 || book.openedAt !== null ? 'home.bookGoOn' : 'home.book')}
+          </SectionLabel>
+          <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
+            <Pressable
+              style={styles.book}
+              unstable_pressDelay={PRESS_DELAY}
+              android_ripple={{ color: colors.border }}
+            >
+              <BookCover
+                title={book.book.title}
+                author={book.book.author}
+                image={book.book.cover}
+                width={76}
+              />
+              <View style={styles.bookBody}>
+                <Text style={styles.title}>{book.book.title}</Text>
+                <Text style={styles.author}>{book.book.author}</Text>
+                <Text style={styles.meta}>
+                  {book.book.level} ·{' '}
+                  {book.read > 0
+                    ? t('home.bookProgress', { read: book.read, all: book.book.chapters.length })
+                    : t('texts.chapters', { n: book.book.chapters.length })}
+                </Text>
+                {book.read > 0 && nextTitle && (
+                  <Text style={styles.meta} numberOfLines={1}>
+                    {t('home.nextChapter', { title: nextTitle })}
+                  </Text>
+                )}
+              </View>
+            </Pressable>
+          </Link>
+          <TextLink label={t('home.allBooks')} onPress={() => router.navigate('/books')} />
+        </>
+      )}
+
+      {last && (
+        <>
+          <SectionLabel rule style={book ? undefined : styles.first}>
             {t('home.lastText')}
           </SectionLabel>
           <Link href={{ pathname: '/reader/[id]', params: { id: last.id } }} asChild>
@@ -180,7 +218,7 @@ export default function HomeScreen() {
         </>
       )}
 
-      <SectionLabel rule style={last ? undefined : styles.first}>
+      <SectionLabel rule style={last || book ? undefined : styles.first}>
         {t('home.today')}
       </SectionLabel>
       {due > 0 ? (
@@ -225,44 +263,6 @@ export default function HomeScreen() {
             </Link>
           ))}
           <TextLink label={t('home.allTexts')} onPress={() => router.navigate('/texts')} />
-        </>
-      )}
-
-      {book && (
-        <>
-          <SectionLabel rule>
-            {t(book.read > 0 || book.openedAt !== null ? 'home.bookGoOn' : 'home.book')}
-          </SectionLabel>
-          <Link href={{ pathname: '/books/[id]', params: { id: book.book.id } }} asChild>
-            <Pressable
-              style={styles.book}
-              unstable_pressDelay={PRESS_DELAY}
-              android_ripple={{ color: colors.border }}
-            >
-              <BookCover
-                title={book.book.title}
-                author={book.book.author}
-                image={book.book.cover}
-                width={76}
-              />
-              <View style={styles.bookBody}>
-                <Text style={styles.title}>{book.book.title}</Text>
-                <Text style={styles.author}>{book.book.author}</Text>
-                <Text style={styles.meta}>
-                  {book.book.level} ·{' '}
-                  {book.read > 0
-                    ? t('home.bookProgress', { read: book.read, all: book.book.chapters.length })
-                    : t('texts.chapters', { n: book.book.chapters.length })}
-                </Text>
-                {book.read > 0 && nextTitle && (
-                  <Text style={styles.meta} numberOfLines={1}>
-                    {t('home.nextChapter', { title: nextTitle })}
-                  </Text>
-                )}
-              </View>
-            </Pressable>
-          </Link>
-          <TextLink label={t('home.allBooks')} onPress={() => router.navigate('/books')} />
         </>
       )}
 

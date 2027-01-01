@@ -105,6 +105,15 @@
     "save": "Save",
     "smallerText": "Smaller text",
     "sizeStep": "Text size {{n}} of {{of}}",
+    "font": "Typeface",
+    "fontFailed": "The typeface could not be loaded.",
+    "fonts": {
+      "serif": "Serif",
+      "inter": "Inter",
+      "garamond": "Garamond",
+      "raleway": "Raleway",
+      "courier": "Courier"
+    },
     "pageMode": "Read in pages",
     "scrollMode": "Read by scrolling",
     "previousPage": "Previous page",

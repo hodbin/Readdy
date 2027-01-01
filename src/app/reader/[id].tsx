@@ -140,6 +140,14 @@ import { addFrame, noSmoothness, SMOOTH_SETTING } from '@/reader/smooth';
 import { tokenize } from '@/reader/tokenize';
 import { noteWidth as learnWidth, widthKey } from '@/reader/widthCache';
 import { getWidthCache, keepWidthCache } from '@/db/widthStore';
+import { loadReaderFont } from '@/device/readerFonts';
+import {
+  FONT_FAMILIES,
+  parseReaderFont,
+  READER_FONT_SETTING,
+  READER_FONTS,
+  type ReaderFont,
+} from '@/reader/fonts';
 import { caps } from '@/i18n/caps';
 
 /** Words picked so far; they always belong to a single sentence. */
@@ -236,7 +244,7 @@ const TRACK_HEIGHT = 44;
 const PAGE_ARROW = 44;
 /** The height of one sign in the rail of options. */
 const RAIL_CELL = 46;
-type RailKey = 'full' | 'bookmark' | 'turn' | 'mode' | 'size' | 'theme';
+type RailKey = 'full' | 'bookmark' | 'turn' | 'mode' | 'font' | 'size' | 'theme';
 const PAGE_NUMBER = 60;
 const TRACK_KNOB = 28;
 /** The pager is taken to rest when it has reported nothing for this long. */
@@ -262,6 +270,8 @@ interface Drag {
 /** What the reader needs before its first frame, so that nothing changes after it. */
 interface ReaderStart {
   fontSize: number;
+  /** The typeface of the text; its files are loaded before the reader is built. */
+  font: ReaderFont;
   mode: ReaderMode;
   turn: Turn;
   settle: SettleTimes;
@@ -276,6 +286,22 @@ interface ReaderStart {
   screenAt: number;
 }
 
+/**
+ * The reader's styles with the text set in a typeface of the app's own: the
+ * running text in its regular file, a heading and the title in its bold one
+ * (a weight asked of a one-weight file would only be smeared bold).
+ */
+function inTypeface<S extends ReturnType<typeof makeStyles>>(styles: S, font: ReaderFont): S {
+  const families = FONT_FAMILIES[font];
+  if (!families) return styles;
+  return {
+    ...styles,
+    chunk: { ...styles.chunk, fontFamily: families.regular },
+    headingChunk: { fontFamily: families.bold, fontWeight: 'normal' },
+    titleChunk: { ...styles.titleChunk, fontFamily: families.bold, fontWeight: 'normal' },
+  };
+}
+
 /** Reads it all at once; what cannot be read keeps its default. */
 async function readStart(
   db: DbDriver,
@@ -283,8 +309,12 @@ async function readStart(
   atEntry: boolean,
 ): Promise<Omit<ReaderStart, 'began' | 'screenAt'>> {
   const safe = <T,>(asked: Promise<T>, otherwise: T) => asked.catch(() => otherwise);
-  const [size, mode, turn, settle, position, read, bookmarks, saved] = await Promise.all([
+  const [size, face, mode, turn, settle, position, read, bookmarks, saved] = await Promise.all([
     safe(getSetting(db, FONT_SIZE_SETTING), null),
+    safe(getSetting(db, READER_FONT_SETTING), null).then(async (stored) => {
+      const font = parseReaderFont(stored);
+      return (await loadReaderFont(font)) ? font : 'serif';
+    }),
     safe(getSetting(db, READER_MODE_SETTING), null),
     safe(getSetting(db, READER_TURN_SETTING), null),
     safe(getSetting(db, SETTLE_SETTING), null),
@@ -295,6 +325,7 @@ async function readStart(
   ]);
   return {
     fontSize: parseFontSize(size),
+    font: face,
     mode: mode === 'page' ? 'page' : 'scroll',
     turn: TURNS.find((one) => one === turn) ?? 'slide',
     settle: parseSettleTimes(settle),
@@ -945,7 +976,13 @@ const Reader = memo(function Reader({
   bookTitle,
   start,
 }: ReaderProps) {
-  const { colors, styles } = useThemed(makeStyles);
+  const { colors, styles: plainStyles } = useThemed(makeStyles);
+  const [font, setFont] = useState<ReaderFont>(start.font);
+  /** The typeface asked for; `font` follows once the page has faded out. */
+  const wantedFont = useRef<ReaderFont>(start.font);
+  /** The names in the list are set in their own typefaces once those are loaded. */
+  const [facesReady, setFacesReady] = useState(false);
+  const styles = useMemo(() => inTypeface(plainStyles, font), [plainStyles, font]);
   const { t } = useTranslation();
   const db = useDb();
   const insets = useSafeAreaInsets();
@@ -1024,8 +1061,12 @@ const Reader = memo(function Reader({
   // to be measured. Lines are then worked out here, so turning the phone or
   // changing the font size needs no new measuring before the page is right.
   const widthCache = useMemo(
-    () => getWidthCache(`${readingFont}:${PixelRatio.getFontScale()}:${PixelRatio.get()}`),
-    [],
+    () =>
+      getWidthCache(
+        `${FONT_FAMILIES[font]?.regular ?? readingFont}:${PixelRatio.getFontScale()}:${PixelRatio.get()}`,
+        font === 'serif' ? '' : font,
+      ),
+    [font],
   );
   /** Counts up when a width was learnt: the lines that waited for it can be set. */
   const [widthsLearnt, setWidthsLearnt] = useState(0);
@@ -2626,12 +2667,27 @@ const Reader = memo(function Reader({
   const changeFontSize = (direction: 1 | -1) =>
     chooseFontSize(stepFontSize(wantedFontSize.current, direction));
 
+  const chooseFont = async (next: ReaderFont) => {
+    if (next === wantedFont.current) return;
+    if (!(await loadReaderFont(next))) {
+      showNotice(t('reader.fontFailed'));
+      return;
+    }
+    wantedFont.current = next;
+    setSetting(db, READER_FONT_SETTING, next).catch(() => {});
+    fadeToChange();
+  };
+
   const chooseFontSize = (next: number) => {
     if (next === wantedFontSize.current) return;
     wantedFontSize.current = next;
     setSetting(db, FONT_SIZE_SETTING, String(next)).catch(() => {});
-    // Fade the page out, change the size, and let it fade back in. Taps
-    // during the fade only move the size that will be shown.
+    fadeToChange();
+  };
+
+  /** Fades the page out, sets the size and typeface asked for, and lets it fade back in. */
+  const fadeToChange = () => {
+    // Taps during the fade only move what will be shown.
     if (fadingOut.current) return;
     fadingOut.current = true;
     Animated.timing(pageOpacity, {
@@ -2642,6 +2698,7 @@ const Reader = memo(function Reader({
     }).start(() => {
       fadingOut.current = false;
       setFontSize(wantedFontSize.current);
+      setFont(wantedFont.current);
       // Fade in even when the size ended up where it started.
       setFadeIns((count) => count + 1);
     });
@@ -2884,11 +2941,17 @@ const Reader = memo(function Reader({
       icon: mode === 'page' ? 'book-outline' : 'reorder-four-outline',
       label: t('reader.modeLabel'),
     },
+    { key: 'font', icon: 'text-outline', label: t('reader.font') },
     { key: 'size', icon: 'text-outline', label: t('reader.size') },
     { key: 'theme', icon: 'contrast-outline', label: t('settings.theme') },
   ];
   const railBoxMax = windowWidth - railRight - 44 - spacing.sm - sideLeft - spacing.sm;
   const pressRail = (key: RailKey) => {
+    if (key === 'font' && !facesReady) {
+      Promise.all(READER_FONTS.map(loadReaderFont)).then((all) => {
+        if (all.every(Boolean)) setFacesReady(true);
+      });
+    }
     if (key === 'full') {
       setOptionsOpen(false);
       setPicked(null);
@@ -3468,6 +3531,8 @@ const Reader = memo(function Reader({
               >
                 {one.key === 'size' ? (
                   <Text style={styles.railLetters}>Aa</Text>
+                ) : one.key === 'font' ? (
+                  <MaterialCommunityIcons name="format-font" size={21} color={colors.text} />
                 ) : (
                   <Ionicons name={one.icon} size={20} color={colors.text} />
                 )}
@@ -3551,6 +3616,31 @@ const Reader = memo(function Reader({
                       })}
                     >
                       <Text style={[styles.sizeLetter, { fontSize: 13 + index * 3 }]}>A</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              )}
+              {section === 'font' && (
+                <View style={styles.fontList}>
+                  {READER_FONTS.map((one) => (
+                    <Pressable
+                      key={one}
+                      style={[styles.fontRow, one === font && styles.sizeCellOn]}
+                      onPress={() => chooseFont(one)}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: one === font }}
+                    >
+                      <Text
+                        style={[
+                          styles.fontName,
+                          facesReady && FONT_FAMILIES[one]
+                            ? { fontFamily: FONT_FAMILIES[one].regular }
+                            : one === 'serif' && { fontFamily: readingFont },
+                        ]}
+                        numberOfLines={1}
+                      >
+                        {t(`reader.fonts.${one}`)}
+                      </Text>
                     </Pressable>
                   ))}
                 </View>
@@ -4059,6 +4149,14 @@ const makeStyles = (colors: Palette) =>
       borderRadius: radius.md,
     },
     sizeCellOn: { backgroundColor: colors.selectedCard },
+    fontList: { width: 176 },
+    fontRow: {
+      height: 44,
+      justifyContent: 'center',
+      paddingHorizontal: spacing.md,
+      borderRadius: radius.md,
+    },
+    fontName: { fontSize: 18, color: colors.text },
     sizeLetter: { fontFamily: readingFont, fontWeight: '600', color: colors.text },
     sources: {
       marginBottom: spacing.lg,

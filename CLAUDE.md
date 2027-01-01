@@ -959,6 +959,23 @@ docs/checklists/ step-by-step lists for first-time tasks
   large, that choose a size directly, the chosen one tinted (2027-01-01;
   for a few hours there were three sizes, the owner took that back). Not
   seen in the browser or on the phone.
+- **Typefaces of the reader** (the owner chose five from numbered
+  samples, 2027-01-01; `src/reader/fonts.ts`, kept as `reader.font`): the
+  phone's serif as before, Inter, EB Garamond, Raleway and Courier Prime.
+  The four are files of the app (`assets/fonts`, regular and bold, SIL
+  Open Font License, each with its licence text beside it), loaded with
+  `expo-font` the first time they are asked for (`src/device/readerFonts.ts`;
+  `readStart` loads the kept one before the reader is built, and falls back
+  to the serif). Only the text and its title change (`inTypeface`: bold is
+  the bold file, never a weight asked of the regular one); headers, sheets
+  and the other screens keep `readingFont`. Every typeface has word widths
+  of its own (`getWidthCache` with a slot), so a change measures the words
+  once and going back finds them. Chosen in the rail ("Yazı tipi", the
+  names set in their own faces), with the fade of a size change. EB
+  Garamond looks smaller at the same size, and Courier Prime leaves many
+  lines unjustified (the gap rule). Seen in the browser in scroll mode;
+  not page mode, not on the phone (whether the update alone brings the
+  files to APK 1.10.0 is not known: `expo-font` is in that APK).
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size
@@ -1110,7 +1127,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   `src/content/home.ts`, tested: the unfinished book opened last, else
   the first of the user's level, never a finished one) and this week in
   four numbers with a link to the weekly summary. Every part leads to its
-  tab; nothing new is stored. The books are a tab of their own
+  tab; nothing new is stored. Since 2027-01-01 the order is book, text
+  to go on with, today's cards, texts to read next, this week (the
+  owner). The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the
