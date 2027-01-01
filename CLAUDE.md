@@ -519,6 +519,14 @@ docs/checklists/ step-by-step lists for first-time tasks
   the first dark look. A copy in
   `expo-sqlite/kv-store` is read synchronously for the first frame, so the
   app never starts in the phone's theme and then switches.
+  Five looks since 2027-01-01 (the owner chose them from numbered
+  swatches; light, dark and dim stay as they were): "Sepya" (`sepia`,
+  a second light look: yellowed paper, brown ink) and "Gece mavisi"
+  (`night`, a cool dark blue). They are offered from the lightest to the
+  darkest after "Telefonla aynı" (`THEME_PREFERENCES`); `dark` of the
+  theme is false for light and sepia. The reader's rail shows them as two
+  rows of three swatches. Seen in the browser (reader, settings, home);
+  not on the phone.
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
 - The reader lays every word out as its own box (needed to find the word
   under a finger), so text cannot be justified with `textAlign`. Word widths

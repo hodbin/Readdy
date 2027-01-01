@@ -418,7 +418,9 @@
       "system": "Telefonla aynı",
       "light": "Açık",
       "dark": "Koyu",
-      "dim": "Loş"
+      "dim": "Loş",
+      "sepia": "Sepya",
+      "night": "Gece mavisi"
     },
     "interfaceLanguage": "Arayüz dili",
     "interface": {

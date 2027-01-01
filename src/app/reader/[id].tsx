@@ -3483,6 +3483,8 @@ const Reader = memo(function Reader({
               style={[
                 styles.railBox,
                 { right: railRight + 44 + spacing.sm, maxWidth: railBoxMax },
+                // The looks stand in two rows of three.
+                section === 'theme' && { width: 3 * 48 + 2 * spacing.sm + 2 },
                 section === 'bookmark' &&
                   bookmarks.length > 0 && { width: Math.min(railBoxMax, 320) },
                 // Beside its sign; under the header while a bookmark is

@@ -418,7 +418,9 @@
       "system": "Same as phone",
       "light": "Light",
       "dark": "Dark",
-      "dim": "Dim"
+      "dim": "Dim",
+      "sepia": "Sepia",
+      "night": "Night blue"
     },
     "interfaceLanguage": "Interface language",
     "interface": {

@@ -107,7 +107,64 @@ const dim: Palette = {
   backdrop: 'rgba(0, 0, 0, 0.55)',
 };
 
-export const palettes = { light, dark, dim };
+/**
+ * A second light look (the owner, 2027-01-01): yellowed paper and brown ink,
+ * like an old book.
+ */
+const sepia: Palette = {
+  background: '#F4ECD8',
+  surface: '#F8F1E0',
+  inset: '#EDE4CD',
+  text: '#33291E',
+  muted: '#665A48',
+  border: '#DCCFB3',
+  sheetEdge: '#DCCFB3',
+  primary: '#33291E',
+  onPrimary: '#F4ECD8',
+  selected: '#D8CAA9',
+  printed: '#FFFFFF',
+  selectedCard: '#EAE0C8',
+  saved: '#EBD79A',
+  savedText: '#7A4A10',
+  danger: '#8C2F23',
+  dangerTint: '#F0DDD0',
+  success: '#2E5A3C',
+  successTint: '#DFE6D0',
+  warning: '#7A4A10',
+  badge: '#E8DDC3',
+  badgeText: '#5F5443',
+  backdrop: 'rgba(51, 41, 30, 0.45)',
+};
+
+/** A third dark look (the owner, 2027-01-01): the blue of a night sky, cool where the others are warm. */
+const night: Palette = {
+  background: '#0E131A',
+  surface: '#151B24',
+  inset: '#19202A',
+  text: '#CDD4DC',
+  muted: '#8C96A2',
+  border: '#273039',
+  sheetEdge: '#5A6675',
+  primary: '#CDD4DC',
+  onPrimary: '#0E131A',
+  selected: '#364250',
+  printed: '#FFFFFF',
+  selectedCard: '#1C2530',
+  saved: '#4A431F',
+  savedText: '#E2CB80',
+  danger: '#DE8C7E',
+  dangerTint: '#33211D',
+  success: '#93C4A1',
+  successTint: '#1B2A24',
+  warning: '#E2CB80',
+  badge: '#222B36',
+  badgeText: '#A3ADB8',
+  backdrop: 'rgba(0, 0, 0, 0.6)',
+};
+
+export const palettes = { light, sepia, dim, dark, night };
+type Look = keyof typeof palettes;
+const LIGHT_LOOKS: Look[] = ['light', 'sepia'];
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
@@ -120,8 +177,16 @@ export const readingFont = Platform.select({
   default: 'Georgia, "Times New Roman", serif',
 });
 
-export type ThemePreference = 'system' | 'light' | 'dark' | 'dim';
-export const THEME_PREFERENCES: ThemePreference[] = ['system', 'light', 'dark', 'dim'];
+export type ThemePreference = 'system' | Look;
+/** In the order they are offered: the phone's, then from the lightest to the darkest. */
+export const THEME_PREFERENCES: ThemePreference[] = [
+  'system',
+  'light',
+  'sepia',
+  'dim',
+  'dark',
+  'night',
+];
 const THEME_KEY = 'theme';
 
 interface Theme {
@@ -138,8 +203,7 @@ const ThemeContext = createContext<Theme>({
   setPreference: () => {},
 });
 
-const isForced = (value: string | null): value is 'light' | 'dark' | 'dim' =>
-  value === 'light' || value === 'dark' || value === 'dim';
+const isForced = (value: string | null): value is Look => value !== null && value in palettes;
 
 /**
  * The preference, read without waiting. The database answers a moment after
@@ -163,7 +227,7 @@ function writeQuickPreference(preference: ThemePreference) {
   }
 }
 
-/** Chooses light, dark or dim from the saved preference, or from the phone when it says "system". */
+/** Chooses one of the looks from the saved preference, or from the phone when it says "system". */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const db = useDb();
   const system = useColorScheme();
@@ -192,8 +256,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   const theme = useMemo(() => {
-    const look = preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
-    return { colors: palettes[look], dark: look !== 'light', preference, setPreference };
+    const look: Look =
+      preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
+    return { colors: palettes[look], dark: !LIGHT_LOOKS.includes(look), preference, setPreference };
   }, [preference, system, setPreference]);
 
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
