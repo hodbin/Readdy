@@ -107,6 +107,11 @@ describe('the word store', () => {
     expect(stemsOf('stopped')).toEqual(['stopp', 'stoppe', 'stop']);
     expect(stemsOf('studies')).toContain('study');
     expect(stemsOf('is')).toEqual([]);
+    expect(stemsOf('arose')).toContain('arise');
+    expect(stemsOf('undergone')).toContain('undergo');
+    expect(stemsOf('wolves')).toContain('wolf');
+    expect(stemsOf('policemen')).toContain('policeman');
+    expect(peekByForm('dwelt')[0]?.related).toBeFalsy();
   });
 
   it('knows the plurals science keeps from Latin and Greek', () => {

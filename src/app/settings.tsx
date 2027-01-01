@@ -17,7 +17,7 @@ import {
   readingFont,
 } from '@/components/theme';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { SHOW_DRAFTS } from '@/content';
+import { EXPLANATION_LANGUAGE, SHOW_DRAFTS } from '@/content';
 import type { Profile } from '@/content/profile';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
@@ -39,7 +39,14 @@ import {
   saveReviewSettings,
   type ReviewSettings,
 } from '@/db/reviewSettings';
+import {
+  EXPLANATION_LANGUAGES,
+  LANGUAGE_NAMES,
+  type ExplanationLanguage,
+} from '@/content/languages';
+import { keepExplanationLanguage } from '@/db/explanationStore';
 import { getInterfaceChoice, type InterfaceChoice } from '@/db/languageStore';
+import { restartApp } from '@/device/restart';
 import { requestReminderPermission, syncReminders } from '@/device/reminders';
 import i18n, { setInterfaceLanguage } from '@/i18n';
 
@@ -52,6 +59,8 @@ export default function SettingsScreen() {
   const { preference, setPreference } = useTheme();
   const { t } = useTranslation();
   const [interfaceChoice, setInterfaceChoice] = useState(getInterfaceChoice);
+  const [explanation, setExplanation] = useState<ExplanationLanguage>(EXPLANATION_LANGUAGE);
+  const [restartNote, setRestartNote] = useState(false);
   const db = useDb();
   const [askClear, setAskClear] = useState(false);
   const [historyCleared, setHistoryCleared] = useState(false);
@@ -100,6 +109,15 @@ export default function SettingsScreen() {
         channelName: t('reminder.channel'),
       });
     }
+  };
+
+  // The texts and the word store are put together for one language when the
+  // app starts, so the choice is kept and the app started again.
+  const onExplanation = async (language: ExplanationLanguage) => {
+    if (language === explanation) return;
+    setExplanation(language);
+    keepExplanationLanguage(language);
+    if (!(await restartApp())) setRestartNote(true);
   };
 
   const onInterface = async (choice: InterfaceChoice) => {
@@ -268,6 +286,22 @@ export default function SettingsScreen() {
             />
           ))}
         </View>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>{t('settings.explanationLanguage')}</Text>
+        <Text style={styles.help}>{t('settings.explanationHint')}</Text>
+        <View style={styles.options}>
+          {EXPLANATION_LANGUAGES.map((value) => (
+            <Chip
+              key={value}
+              label={LANGUAGE_NAMES[value]}
+              selected={value === explanation}
+              onPress={() => void onExplanation(value)}
+            />
+          ))}
+        </View>
+        {restartNote && <Text style={styles.help}>{t('settings.explanationRestart')}</Text>}
       </View>
 
       <SectionLabel rule>{t('settings.reminder')}</SectionLabel>

@@ -17,7 +17,8 @@ export async function translateFromEnglish(text: string): Promise<string | null>
       text: clean,
       // The package's enum values are these plain language tags.
       sourceLanguage: 'en' as never,
-      targetLanguage: EXPLANATION_LANGUAGE as never,
+      // ML Kit knows Portuguese as one language.
+      targetLanguage: EXPLANATION_LANGUAGE.split('-')[0] as never,
       downloadModelIfNeeded: true,
     });
     return typeof result === 'string' && result.trim() ? result.trim() : null;

@@ -1,13 +1,19 @@
 import { GLOSSARY_FILES } from '../../content/glossary';
 import { TEXT_FILES } from '../../content/texts';
+import { readExplanationLanguage } from '@/db/explanationStore';
+
 import type { GlossaryFile } from './glossary';
+import type { ExplanationLanguage } from './languages';
 import { LEVELS, withExplanations, type Level, type ReadingText } from './types';
 
 /**
- * The language words are explained in. One for now; other native languages
- * (M7) add a folder under content/glossary/ and a choice in the settings.
+ * The language words are explained in: the one the user chose in the
+ * settings, Turkish by default. It is fixed for a run of the app (the texts
+ * and the word store are put together for it when they are loaded), so a
+ * change takes a restart. A text without meanings in that language is shown
+ * without its prepared explanations; the word store then answers.
  */
-export const EXPLANATION_LANGUAGE = 'tr';
+export const EXPLANATION_LANGUAGE: ExplanationLanguage = readExplanationLanguage();
 
 const meanings = (GLOSSARY_FILES[EXPLANATION_LANGUAGE] ?? []) as GlossaryFile[];
 

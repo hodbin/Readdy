@@ -1,3 +1,4 @@
+import { irregularBases } from './irregular';
 import { BOOK_WORDS } from '../../content/books/words';
 import { LEXICON_ENTRIES, LEXICON_LEVELS, LEXICON_MEANINGS } from '../../content/lexicon';
 import { tokenize } from '@/reader/tokenize';
@@ -335,6 +336,13 @@ export function stemsOf(form: string): string[] {
   const cut = (ending: string) => form.slice(0, form.length - ending.length);
   const undouble = (stem: string) =>
     /([b-df-hj-np-tv-z])\1$/.test(stem) ? stem.slice(0, -1) : stem;
+  for (const base of irregularBases(form)) add(base);
+  // "wolves", "knives", "policemen", "countrywomen".
+  if (form.endsWith('ves')) {
+    add(`${cut('ves')}f`);
+    add(`${cut('ves')}fe`);
+  }
+  if (form.endsWith('men')) add(`${cut('men')}man`);
   if (form.endsWith('ies')) add(`${cut('ies')}y`);
   if (form.endsWith('es')) add(cut('es'));
   if (form.endsWith('s') && !form.endsWith('ss')) add(cut('s'));

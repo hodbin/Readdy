@@ -432,6 +432,9 @@
       "sepia": "Sepia",
       "night": "Night"
     },
+    "explanationLanguage": "Translation language",
+    "explanationHint": "Word meanings are shown in this language. The app restarts when you change it. The prepared sentence explanations of the texts are in Turkish only for now; in the other languages meanings come from the word store.",
+    "explanationRestart": "Saved. Close the app and open it again for the change to take effect.",
     "interfaceLanguage": "Interface language",
     "interface": {
       "native": "Türkçe",

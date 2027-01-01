@@ -2645,7 +2645,9 @@ const Reader = memo(function Reader({
       : text.glossary?.[picked.paragraph - 1]?.[picked.sentence];
   const found = picked && pickedGloss ? lookupSelection(pickedGloss, picked.wordIndexes) : null;
   // An own text without explanations: show what a single word means in the app's texts.
-  const unexplained = own && !text.glossary;
+  // No prepared meanings: an own text without explanations, or a text of the
+  // app in a language its meanings are not written in yet.
+  const unexplained = !text.glossary;
   const ownPeeks =
     unexplained && selection && picked?.wordIndexes.length === 1
       ? peekByForm(selection.surface)

@@ -432,6 +432,9 @@
       "sepia": "Sepya",
       "night": "Gece"
     },
+    "explanationLanguage": "Çeviri dili",
+    "explanationHint": "Kelimelerin anlamı bu dilde gösterilir. Değiştirince uygulama yeniden başlar. Metinlerin hazır cümle açıklamaları şimdilik yalnızca Türkçe; öteki dillerde anlamlar sözlükten gelir.",
+    "explanationRestart": "Seçim kaydedildi. Geçerli olması için uygulamayı kapatıp yeniden aç.",
     "interfaceLanguage": "Arayüz dili",
     "interface": {
       "native": "Türkçe",
