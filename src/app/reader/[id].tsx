@@ -151,6 +151,11 @@ const NOTICE_MS = 2500;
 const MARK_SIZE = 10;
 /** How long a finger must rest on a word before sliding selects. */
 const HOLD_MS = 350;
+/**
+ * A word is picked only when the finger rested on it at least this long: a
+ * touch shorter than that is a tap on the paper (the owner, 2027-01-01).
+ */
+const PICK_MS = 110;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
 /** A change has settled when no layout report has come for this long. */
@@ -980,6 +985,7 @@ const Reader = memo(function Reader({
   const notPulled = () => timeNow() - pulledAt.current > PULL_PRESS_MS;
   /** True while the current touch can still turn out to be a short tap. */
   const touchIsTap = useRef(false);
+  const touchedAt = useRef(0);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
   /** Page position of the page content, measured when a touch starts. */
   const contentOrigin = useRef({ x: 0, y: 0 });
@@ -2368,10 +2374,10 @@ const Reader = memo(function Reader({
     holdTimer.current = null;
   };
 
-  // A short tap on a word picks it alone (a second tap on it lets it go); a
-  // tap anywhere else clears the selection.
-  const onTap = (pageX: number, pageY: number) => {
-    const word = wordAt(pageX, pageY);
+  // A touch that rested on a word picks it alone (a second one lets it go); a
+  // quick tap, or a tap anywhere else, clears the selection.
+  const onTap = (pageX: number, pageY: number, quick: boolean) => {
+    const word = quick ? null : wordAt(pageX, pageY);
     setNotice(null);
     // A tap on empty paper, with nothing selected, puts the bars away or brings them back.
     if (!word && !picked) {
@@ -2428,6 +2434,7 @@ const Reader = memo(function Reader({
     const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
     const start = { x: touch.pageX, y: touch.pageY };
     holdStart.current = start;
+    touchedAt.current = timeNow();
     touchIsTap.current = true;
     measureContent();
     holdTimer.current = setTimeout(() => {
@@ -2509,7 +2516,8 @@ const Reader = memo(function Reader({
       setDragging(false);
     } else if (touchIsTap.current) {
       const { x, y } = holdStart.current;
-      measureContent(() => onTap(x, y));
+      const quick = timeNow() - touchedAt.current < PICK_MS;
+      measureContent(() => onTap(x, y, quick));
     }
     touchIsTap.current = false;
   };

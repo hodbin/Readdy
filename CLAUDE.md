@@ -925,6 +925,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   since the phrase a word belongs to is offered anyway. Several words are
   picked by holding a word and sliding. The camera add still takes taps
   one after another (no phrase is offered there). Not seen on the phone.
+  Later the same day: a word is picked only when the finger rested on it
+  for 110 ms (`PICK_MS`); a quicker touch counts as a tap on the paper
+  (it lets a selection go, or puts the bars away). The length is a first
+  guess, to be set with the owner on the phone.
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size
