@@ -527,7 +527,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   (`night`, a cool dark blue). They are offered from the lightest to the
   darkest after "Telefonla aynı" (`THEME_PREFERENCES`); `dark` of the
   theme is false for light and sepia. The reader's rail shows them as two
-  rows of three swatches. Seen in the browser (reader, settings, home);
+  rows of three swatches. The dark look is since then a neutral grey
+  with less contrast, like an e-ink screen at night (the owner's choice
+  from the same swatches; it was a warm near-black). Seen in the browser (reader, settings, home);
   not on the phone.
 - Icons are Ionicons from `@expo/vector-icons`; no emoji as icons.
 - The reader lays every word out as its own box (needed to find the word
