@@ -525,7 +525,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   both chosen by the owner from numbered sheets;
   a second light look: since later that day brown wrapping
   paper with dark ink, which the owner chose in place of the first,
-  yellowed paper; as dark as small muted type allows) and "Gece mavisi"
+  yellowed paper; as dark as small muted type allows) and "Gece" (called "Gece mavisi" at first)
   (`night`, a cool dark blue, a step lighter since that evening: `#1A1F25`). They are offered from the lightest to the
   darkest after "Telefonla aynı" (`THEME_PREFERENCES`); `dark` of the
   theme is false for light and sepia. The reader's rail shows them as two
