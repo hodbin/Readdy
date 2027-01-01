@@ -6,6 +6,9 @@ describe('reader font size', () => {
     expect(parseFontSize(null)).toBe(DEFAULT_FONT_SIZE);
     expect(parseFontSize('17')).toBe(DEFAULT_FONT_SIZE);
     expect(parseFontSize('big')).toBe(DEFAULT_FONT_SIZE);
+    // A size of the earlier five steps.
+    expect(parseFontSize('28')).toBe(22);
+    expect(FONT_SIZES).toHaveLength(3);
   });
 
   it('steps up and down and stops at the ends', () => {

@@ -110,6 +110,7 @@ import {
   parseFontSize,
   pinchStep,
   stepFontSize,
+  FONT_SIZES,
 } from '@/reader/fontSize';
 import {
   chunkTokens,
@@ -235,6 +236,8 @@ const TRACK_HEIGHT = 44;
 const PAGE_ARROW = 44;
 /** The height of one sign in the rail of options. */
 const RAIL_CELL = 46;
+/** Names of the three type sizes, smallest first. */
+const SIZE_LABELS = ['reader.sizeSmall', 'reader.sizeMedium', 'reader.sizeLarge'] as const;
 type RailKey = 'full' | 'bookmark' | 'turn' | 'mode' | 'size' | 'theme';
 const PAGE_NUMBER = 60;
 const TRACK_KNOB = 28;
@@ -2622,8 +2625,10 @@ const Reader = memo(function Reader({
     }
   };
 
-  const changeFontSize = (direction: 1 | -1) => {
-    const next = stepFontSize(wantedFontSize.current, direction);
+  const changeFontSize = (direction: 1 | -1) =>
+    chooseFontSize(stepFontSize(wantedFontSize.current, direction));
+
+  const chooseFontSize = (next: number) => {
     if (next === wantedFontSize.current) return;
     wantedFontSize.current = next;
     setSetting(db, FONT_SIZE_SETTING, String(next)).catch(() => {});
@@ -3535,20 +3540,18 @@ const Reader = memo(function Reader({
               )}
               {section === 'size' && (
                 <View style={styles.railRow}>
-                  <Pressable
-                    style={styles.sizeCell}
-                    onPress={() => changeFontSize(-1)}
-                    accessibilityLabel={t('reader.smallerText')}
-                  >
-                    <Text style={styles.headerButtonSmall}>A</Text>
-                  </Pressable>
-                  <Pressable
-                    style={styles.sizeCell}
-                    onPress={() => changeFontSize(1)}
-                    accessibilityLabel={t('reader.largerText')}
-                  >
-                    <Text style={styles.headerButtonLarge}>A</Text>
-                  </Pressable>
+                  {FONT_SIZES.map((size, index) => (
+                    <Pressable
+                      key={size}
+                      style={[styles.sizeCell, size === fontSize && styles.sizeCellOn]}
+                      onPress={() => chooseFontSize(size)}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: size === fontSize }}
+                      accessibilityLabel={t(SIZE_LABELS[index])}
+                    >
+                      <Text style={[styles.sizeLetter, { fontSize: 15 + index * 4 }]}>A</Text>
+                    </Pressable>
+                  ))}
                 </View>
               )}
               {section === 'mode' && (
@@ -4047,14 +4050,15 @@ const makeStyles = (colors: Palette) =>
       borderColor: colors.border,
     },
     swatchLetter: { fontFamily: readingFont, fontSize: 15 },
-    sizeCell: { width: 56, height: 44, alignItems: 'center', justifyContent: 'center' },
-    headerButtonSmall: { fontSize: 15, fontWeight: '700', color: colors.text },
-    // The two letters are one control for the eye: each leans towards the
-    // other inside its own box of 44.
-    headerLetterLeft: { marginLeft: 12 },
-    headerLetterRight: { marginRight: 12 },
-    // A lighter weight at the larger size: the two letters then have strokes alike.
-    headerButtonLarge: { fontSize: 22, fontWeight: '600', color: colors.text },
+    sizeCell: {
+      width: 48,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: radius.md,
+    },
+    sizeCellOn: { backgroundColor: colors.selectedCard },
+    sizeLetter: { fontFamily: readingFont, fontWeight: '600', color: colors.text },
     sources: {
       marginBottom: spacing.lg,
       paddingTop: spacing.xs,
