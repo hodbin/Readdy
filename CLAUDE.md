@@ -521,6 +521,8 @@ docs/checklists/ step-by-step lists for first-time tasks
   app never starts in the phone's theme and then switches.
   Five looks since 2027-01-01 (the owner chose them from numbered
   swatches; light, dark and dim stay as they were): "Sepya" (`sepia`,
+  lightened to `#E8DECA` the same evening, as was "Loş" to `#44413C`,
+  both chosen by the owner from numbered sheets;
   a second light look: since later that day brown wrapping
   paper with dark ink, which the owner chose in place of the first,
   yellowed paper; as dark as small muted type allows) and "Gece mavisi"
@@ -973,8 +975,12 @@ docs/checklists/ step-by-step lists for first-time tasks
   once and going back finds them. Chosen in the rail ("Yazı tipi", the
   names set in their own faces), with the fade of a size change. EB
   Garamond looks smaller at the same size, and Courier Prime leaves many
-  lines unjustified (the gap rule). Seen in the browser in scroll mode;
-  not page mode, not on the phone (whether the update alone brings the
+  lines unjustified (the gap rule). A change of typeface builds the
+  reader anew (`round` in the screen, `onTypeface`): changed inside a
+  standing reader the page stayed empty on the owner's phone, cause not
+  found, while opening the text again showed it. The typefaces are loaded
+  a moment after the app starts (`src/app/_layout.tsx`). Seen in the
+  browser in both modes; the rebuild not on the phone (whether the update alone brings the
   files to APK 1.10.0 is not known: `expo-font` is in that APK).
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,

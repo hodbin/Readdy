@@ -467,7 +467,15 @@ export default function ReaderScreen() {
 
   // The kept settings and the kept place, read while the text is found: the
   // reader's first frame is then already the page as it will stay.
-  const startKey = `${id}:${entry ?? ''}`;
+  /**
+   * Counts up when another typeface was chosen: the reader is then built
+   * anew, as if the text were opened again. Changing the typeface inside a
+   * standing reader left the page empty on the phone (the owner, 2027-01-01).
+   */
+  const [round, setRound] = useState(0);
+  const retype = useCallback(() => setRound((n) => n + 1), []);
+  const atEntry = round === 0 ? entry : undefined;
+  const startKey = `${id}:${entry ?? ''}:${round}`;
   const [start, setStart] = useState<{ key: string; value: ReaderStart }>();
   // The opening is timed from the touch that asked for it (src/reader/openTimes.ts).
   const [opening] = useState(() => {
@@ -475,7 +483,10 @@ export default function ReaderScreen() {
     return { began: openingBegan(now), screenAt: now };
   });
   // Asked for during the first render, not after it: the answer is there sooner.
-  const asked = useMemo(() => readStart(db, id, Boolean(entry)), [db, id, entry]);
+  const asked = useMemo(
+    () => readStart(db, id, Boolean(entry) && round === 0),
+    [db, id, entry, round],
+  );
   useEffect(() => {
     let cancelled = false;
     asked.then((value) => {
@@ -513,12 +524,28 @@ export default function ReaderScreen() {
     if (!ready) {
       return <ReaderShell title={chapter.title} book={findBook(chapter.book)?.title ?? null} />;
     }
-    return <Reader key={id} text={fetched.text} entryParam={entry} start={ready} />;
+    return (
+      <Reader
+        key={`${id}:${round}`}
+        text={fetched.text}
+        entryParam={atEntry}
+        start={ready}
+        onTypeface={retype}
+      />
+    );
   }
   if (ownId === null) {
     const found = findText(id, SHOW_DRAFTS);
     if (!ready) return <ReaderShell title={found?.title ?? ''} book={null} />;
-    return <Reader key={id} text={found} entryParam={entry} start={ready} />;
+    return (
+      <Reader
+        key={`${id}:${round}`}
+        text={found}
+        entryParam={atEntry}
+        start={ready}
+        onTypeface={retype}
+      />
+    );
   }
   if (own?.id !== ownId || !ready) {
     const known = own?.id === ownId ? own : null;
@@ -526,9 +553,10 @@ export default function ReaderScreen() {
   }
   return (
     <Reader
-      key={id}
+      key={`${id}:${round}`}
       text={own.text}
-      entryParam={entry}
+      entryParam={atEntry}
+      onTypeface={retype}
       own
       figures={own.figures}
       kinds={own.kinds}
@@ -962,6 +990,8 @@ interface ReaderProps {
   bookTitle?: string | null;
   /** What was kept for this text and this reader, read before the first frame. */
   start: ReaderStart;
+  /** Another typeface was chosen and kept: the reader is to be built anew. */
+  onTypeface: () => void;
 }
 
 // Memoised: the screen above is rendered again when the navigation settles,
@@ -975,9 +1005,10 @@ const Reader = memo(function Reader({
   next,
   bookTitle,
   start,
+  onTypeface,
 }: ReaderProps) {
   const { colors, styles: plainStyles } = useThemed(makeStyles);
-  const [font, setFont] = useState<ReaderFont>(start.font);
+  const font = start.font;
   /** The typeface asked for; `font` follows once the page has faded out. */
   const wantedFont = useRef<ReaderFont>(start.font);
   /** The names in the list are set in their own typefaces once those are loaded. */
@@ -2674,8 +2705,15 @@ const Reader = memo(function Reader({
       return;
     }
     wantedFont.current = next;
-    setSetting(db, READER_FONT_SETTING, next).catch(() => {});
-    fadeToChange();
+    // The place is written now, so that the new reader opens at it.
+    pendingPosition.current?.();
+    await setSetting(db, READER_FONT_SETTING, next).catch(() => {});
+    Animated.timing(pageOpacity, {
+      toValue: 0,
+      duration: FADE_OUT_MS,
+      easing: Easing.in(Easing.quad),
+      useNativeDriver: false,
+    }).start(() => onTypeface());
   };
 
   const chooseFontSize = (next: number) => {
@@ -2698,7 +2736,6 @@ const Reader = memo(function Reader({
     }).start(() => {
       fadingOut.current = false;
       setFontSize(wantedFontSize.current);
-      setFont(wantedFont.current);
       // Fade in even when the size ended up where it started.
       setFadeIns((count) => count + 1);
     });
