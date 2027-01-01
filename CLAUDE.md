@@ -955,10 +955,10 @@ docs/checklists/ step-by-step lists for first-time tasks
   for 110 ms (`PICK_MS`); a quicker touch counts as a tap on the paper
   (it lets a selection go, or puts the bars away). The length is a first
   guess, to be set with the owner on the phone.
-- Three type sizes since 2027-01-01 (the owner: small, medium, large;
-  16, 19, 22, there were five up to 28): the rail's size box has three
-  "A" that choose a size directly, the chosen one tinted; a kept larger
-  size becomes 22. Not seen in the browser or on the phone.
+- Five type sizes (16 to 28). The rail's size box has five "A", small to
+  large, that choose a size directly, the chosen one tinted (2027-01-01;
+  for a few hours there were three sizes, the owner took that back). Not
+  seen in the browser or on the phone.
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size

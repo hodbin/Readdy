@@ -236,8 +236,6 @@ const TRACK_HEIGHT = 44;
 const PAGE_ARROW = 44;
 /** The height of one sign in the rail of options. */
 const RAIL_CELL = 46;
-/** Names of the three type sizes, smallest first. */
-const SIZE_LABELS = ['reader.sizeSmall', 'reader.sizeMedium', 'reader.sizeLarge'] as const;
 type RailKey = 'full' | 'bookmark' | 'turn' | 'mode' | 'size' | 'theme';
 const PAGE_NUMBER = 60;
 const TRACK_KNOB = 28;
@@ -3547,9 +3545,12 @@ const Reader = memo(function Reader({
                       onPress={() => chooseFontSize(size)}
                       accessibilityRole="button"
                       accessibilityState={{ selected: size === fontSize }}
-                      accessibilityLabel={t(SIZE_LABELS[index])}
+                      accessibilityLabel={t('reader.sizeStep', {
+                        n: index + 1,
+                        of: FONT_SIZES.length,
+                      })}
                     >
-                      <Text style={[styles.sizeLetter, { fontSize: 15 + index * 4 }]}>A</Text>
+                      <Text style={[styles.sizeLetter, { fontSize: 13 + index * 3 }]}>A</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -4051,7 +4052,7 @@ const makeStyles = (colors: Palette) =>
     },
     swatchLetter: { fontFamily: readingFont, fontSize: 15 },
     sizeCell: {
-      width: 48,
+      width: 44,
       height: 44,
       alignItems: 'center',
       justifyContent: 'center',
