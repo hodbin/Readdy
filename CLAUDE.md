@@ -1004,6 +1004,32 @@ docs/checklists/ step-by-step lists for first-time tasks
   a moment after the app starts (`src/app/_layout.tsx`). Seen in the
   browser in both modes; the rebuild not on the phone (whether the update alone brings the
   files to APK 1.10.0 is not known: `expo-font` is in that APK).
+- **Designs of the whole app** ("Temalar", asked by the owner
+  2027-01-02, who means to have three or four and let the reader choose):
+  a design is apart from the five looks. `Design` (`classic`, `museum`) is
+  kept with kv-store (`src/db/designStore.ts`) and handed out by the theme
+  (`useTheme().design`, `setDesign`); a box at the end of the home tab
+  leads to `src/app/themes.tsx`, where one is chosen. The first extra one
+  is "Müze" (chosen from drawn proposals, the tenth): in the light look it
+  has a palette of its own (`museum` in `theme.tsx`; the other looks keep
+  theirs), the home tab opens with a painting that darkens behind the day
+  and ends in the page's colour (`museumHero`), a book of the app has a
+  ticket for a cover (`BookCover` with `book` and `year`: a painting, its
+  number and year, the title in capitals, a dotted line, the author; five
+  grounds), the books tab shows the tickets three in a row, and a text's
+  row has a painting under an arch. The paintings are reduced copies from
+  the open collection of The Metropolitan Museum of Art
+  (`content/museum/`, 17 files, about 580 KB; `SOURCES.md` names each
+  with its object number). Each record said `isPublicDomain: true`; the
+  museum's Open Access policy page refused automated reading and was not
+  read in a session: the owner is to read it before a store build. The
+  museum is named in the themes screen. Not built from the proposal: the
+  arched tab bar, the large day in two lines. A new book needs a painting
+  in `MUSEUM_COVERS` (without one it keeps its own cover) and a new design
+  its entry in `DESIGNS`, both language files and the themes screen. Seen
+  in the browser (light look: themes screen, home, books, a book, texts);
+  not the dark looks, not on the phone (the gradient over the painting
+  and the dotted line may differ on Android).
 - **Highlighter and notes** (asked by the owner 2027-01-02, apart from
   the saved words and the translations): the rail's brush takes the pen
   and shows a bar of its own at the lower left (four colours, the list

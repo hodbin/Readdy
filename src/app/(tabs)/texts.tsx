@@ -13,10 +13,18 @@ import { useHidingBar } from '@/components/hidingBar';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
 import { ProgressLine } from '@/components/ProgressLine';
-import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import {
+  radius,
+  readingFont,
+  spacing,
+  useTheme,
+  useThemed,
+  type Palette,
+} from '@/components/theme';
 import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { suggest, type Profile } from '@/content/profile';
 import { TOPIC_PICTURES } from '@/content/topicPictures';
+import { MUSEUM_TOPICS } from '../../../content/museum';
 import {
   NO_FILTER,
   READ_STATES,
@@ -57,6 +65,7 @@ import { dateLocale } from '@/i18n/locale';
 
 export default function TextsScreen() {
   const { colors, styles } = useThemed(makeStyles);
+  const museum = useTheme().design === 'museum';
   const { t } = useTranslation();
   const db = useDb();
   const [savedCounts, setSavedCounts] = useState<Record<string, number>>({});
@@ -461,7 +470,10 @@ export default function TextsScreen() {
                 unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.border }}
               >
-                <Image source={TOPIC_PICTURES[item.topic ?? 'story']} style={styles.picture} />
+                <Image
+                  source={(museum ? MUSEUM_TOPICS : TOPIC_PICTURES)[item.topic ?? 'story']}
+                  style={[styles.picture, museum && styles.arch]}
+                />
                 <View style={styles.cardBody}>
                   <View style={styles.cardHeader}>
                     <Text style={[styles.title, state === 'read' && styles.titleRead]}>
@@ -543,6 +555,8 @@ const makeStyles = (colors: Palette) =>
       borderBottomColor: colors.border,
     },
     picture: { width: 52, height: 68, borderRadius: radius.sm },
+    // The museum design: a painting under an arch.
+    arch: { borderTopLeftRadius: 26, borderTopRightRadius: 26 },
     cardBody: { flex: 1 },
     cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     title: { flex: 1, fontFamily: readingFont, fontSize: 19, lineHeight: 26, color: colors.text },

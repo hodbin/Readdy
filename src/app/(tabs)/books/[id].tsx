@@ -105,7 +105,14 @@ export default function BookScreen() {
       ]}
     >
       <View style={styles.head}>
-        <BookCover title={book.title} author={book.author} image={book.cover} width={120} />
+        <BookCover
+          title={book.title}
+          author={book.author}
+          image={book.cover}
+          width={120}
+          book={book.id}
+          year={book.year}
+        />
         <View style={styles.about}>
           <Text style={styles.title}>{book.title}</Text>
           <Text style={styles.author}>{book.author}</Text>

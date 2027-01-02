@@ -601,5 +601,20 @@
     "app": "Readdy books",
     "chaptersRead": "{{read}} / {{all}} chapters",
     "finished": "Finished"
+  },
+  "themes": {
+    "title": "Themes",
+    "intro": "A theme changes the look of the whole app: pictures, book covers, colours. Your choice of a light or dark look stays as it is.",
+    "names": {
+      "classic": "Readdy",
+      "museum": "Museum"
+    },
+    "about": {
+      "classic": "Plain paper, ink and gold.",
+      "museum": "Paintings by old masters, book covers as tickets, the colour of a gallery wall."
+    },
+    "chosen": "Chosen",
+    "choose": "Choose this theme",
+    "credit": "The paintings of the Museum theme are from the open access collection of The Metropolitan Museum of Art."
   }
 }

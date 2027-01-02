@@ -11,6 +11,7 @@ import { Storage } from 'expo-sqlite/kv-store';
 import { Platform, useColorScheme } from 'react-native';
 
 import { useDb } from '@/db/DbProvider';
+import { getDesign, keepDesign, type Design } from '@/db/designStore';
 import { getSetting, setSetting } from '@/db/settings';
 
 /**
@@ -242,6 +243,36 @@ const night: Palette = {
   sheenDark: 'rgba(0, 0, 0, 0.15)',
 };
 
+/**
+ * The light look of the museum design: a gallery's cream wall, brown-black
+ * ink and gilt. The other looks stay their own in that design.
+ */
+const museum: Palette = {
+  ...light,
+  background: '#EFE7D8',
+  surface: '#F8F3E8',
+  inset: '#E6DCC8',
+  text: '#2B2722',
+  muted: '#62594B',
+  border: '#D8CCB6',
+  sheetEdge: '#D8CCB6',
+  primary: '#8A6B38',
+  onPrimary: '#FFFAF0',
+  selected: '#D8CCB6',
+  selectedCard: '#E9E0CE',
+  badge: '#E6DCC8',
+  glass: 'rgba(252, 248, 240, 0.86)',
+  glassBar: 'rgba(239, 231, 216, 0.62)',
+};
+
+/** The type and the shade over the painting at the head of the museum design's home tab. */
+export const museumHero = {
+  ink: '#F6ECD8',
+  gilt: '#E3C98F',
+  shade: 'rgba(27, 22, 17, 0.8)',
+  shadeLow: 'rgba(27, 22, 17, 0.25)',
+};
+
 export const palettes = { light, sepia, dim, dark, night };
 type Look = keyof typeof palettes;
 const LIGHT_LOOKS: Look[] = ['light', 'sepia'];
@@ -284,6 +315,9 @@ interface Theme {
   dark: boolean;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
+  /** The design of the whole app; pictures and shapes go by it. */
+  design: Design;
+  setDesign: (design: Design) => void;
 }
 
 const ThemeContext = createContext<Theme>({
@@ -291,6 +325,8 @@ const ThemeContext = createContext<Theme>({
   dark: false,
   preference: 'system',
   setPreference: () => {},
+  design: 'classic',
+  setDesign: () => {},
 });
 
 const isForced = (value: string | null): value is Look => value !== null && value in palettes;
@@ -345,11 +381,24 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [db],
   );
 
+  const [design, setDesignNow] = useState<Design>(getDesign);
+  const setDesign = useCallback((next: Design) => {
+    setDesignNow(next);
+    keepDesign(next);
+  }, []);
+
   const theme = useMemo(() => {
     const look: Look =
       preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
-    return { colors: palettes[look], dark: !LIGHT_LOOKS.includes(look), preference, setPreference };
-  }, [preference, system, setPreference]);
+    return {
+      colors: design === 'museum' && look === 'light' ? museum : palettes[look],
+      dark: !LIGHT_LOOKS.includes(look),
+      preference,
+      setPreference,
+      design,
+      setDesign,
+    };
+  }, [preference, system, setPreference, design, setDesign]);
 
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }

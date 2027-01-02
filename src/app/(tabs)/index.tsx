@@ -4,6 +4,7 @@ import { Link, useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -19,7 +20,16 @@ import { useDisplayFont } from '@/components/displayFont';
 import { Glass } from '@/components/Glass';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
-import { boxLook, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import {
+  boxLook,
+  museumHero,
+  readingFont,
+  spacing,
+  useTheme,
+  useThemed,
+  type Palette,
+} from '@/components/theme';
+import { MUSEUM_HERO } from '../../../content/museum';
 import { SHOW_DRAFTS, findText, isVisible, visibleTextsByLevel } from '@/content';
 import { chaptersOf, findBook, visibleBooks } from '@/content/books';
 import { findChapter } from '@/content/chapters';
@@ -79,6 +89,8 @@ interface Loaded {
  */
 export default function HomeScreen() {
   const { colors, styles } = useThemed(makeStyles);
+  const { design } = useTheme();
+  const museum = design === 'museum';
   const { t } = useTranslation();
   const db = useDb();
   const router = useRouter();
@@ -229,11 +241,26 @@ export default function HomeScreen() {
     <View style={styles.scene}>
       <BlurTargetView ref={under} style={styles.scene}>
         <ScrollView contentContainerStyle={[styles.screen, { paddingTop: insets.top }]}>
-          <View style={styles.bar}>
+          {museum && (
+            // The museum design: a painting at the head of the page, which
+            // darkens behind the day and ends in the page's colour.
+            <View style={styles.hero}>
+              <Image source={MUSEUM_HERO} style={styles.heroPicture} resizeMode="cover" />
+              <View
+                style={[
+                  styles.heroPicture,
+                  {
+                    backgroundImage: `linear-gradient(${museumHero.shade}, ${museumHero.shadeLow} 45%, ${colors.background}00 72%, ${colors.background})`,
+                  },
+                ]}
+              />
+            </View>
+          )}
+          <View style={[styles.bar, museum && styles.barOnHero]}>
             <View style={styles.body}>
-              <Text style={styles.brand}>READDY</Text>
+              <Text style={[styles.brand, museum && styles.brandOnHero]}>READDY</Text>
               <Text
-                style={[styles.day, { fontFamily: display }]}
+                style={[styles.day, { fontFamily: display }, museum && styles.onHero]}
                 numberOfLines={1}
                 accessibilityRole="header"
               >
@@ -250,7 +277,11 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel={t('words.settings')}
             >
-              <Ionicons name="settings-outline" size={22} color={colors.text} />
+              <Ionicons
+                name="settings-outline"
+                size={22}
+                color={museum ? museumHero.ink : colors.text}
+              />
             </Pressable>
           </View>
           {book && (
@@ -267,6 +298,7 @@ export default function HomeScreen() {
                     image={book.book.image}
                     width={64}
                     tone={book.book.own ?? undefined}
+                    book={book.book.own === null ? book.book.id : undefined}
                   />
                   <View style={styles.body}>
                     <SectionLabel style={styles.label}>
@@ -430,6 +462,22 @@ export default function HomeScreen() {
             </View>
           </View>
           {/* The header's gear is out of a thumb's reach (the owner, 2027-01-01). */}
+          <Pressable
+            style={[styles.box, styles.line]}
+            onPress={() => router.push('/themes')}
+            unstable_pressDelay={PRESS_DELAY}
+            android_ripple={{ color: colors.border }}
+            accessibilityRole="button"
+          >
+            <View style={styles.sign}>
+              <Ionicons name="color-palette-outline" size={20} color={colors.text} />
+            </View>
+            <View style={styles.body}>
+              <SectionLabel style={styles.label}>{t('themes.title')}</SectionLabel>
+              <Text style={styles.title}>{t(`themes.names.${design}`)}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={16} color={colors.muted} />
+          </Pressable>
           <View style={styles.last}>
             <TextLink label={t('settings.title')} onPress={() => router.push('/settings')} />
           </View>
@@ -443,6 +491,8 @@ export default function HomeScreen() {
 
 /** The height of the bar with the day, under the status bar. */
 const BAR = 84;
+/** The painting at the head of the museum design's page, and the type over it. */
+const HERO = 300;
 
 // Every part is a box of its own, so that none reads as a line under the book
 // (the owner chose this from drawn proposals, 2027-01-01). The boxes are frosted
@@ -453,6 +503,12 @@ const makeStyles = (colors: Palette) =>
     scene: { flex: 1, backgroundColor: colors.background },
     status: { position: 'absolute', top: 0, left: 0, right: 0 },
     bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.xs },
+    hero: { position: 'absolute', top: 0, left: 0, right: 0, height: HERO },
+    heroPicture: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+    // The first box lies over the foot of the painting.
+    barOnHero: { marginBottom: 86 },
+    onHero: { color: museumHero.ink },
+    brandOnHero: { color: museumHero.gilt },
     day: { fontSize: 28, lineHeight: 36, color: colors.text },
     brand: { fontSize: 10.5, letterSpacing: 3.2, color: colors.muted },
     gear: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },

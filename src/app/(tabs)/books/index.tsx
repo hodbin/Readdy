@@ -6,7 +6,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BookCover } from '@/components/BookCover';
 import { EmptyState } from '@/components/EmptyState';
 import { SectionLabel } from '@/components/SectionLabel';
-import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { readingFont, spacing, useTheme, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS } from '@/content';
 import { chaptersOf, visibleBooks } from '@/content/books';
 import { useDb } from '@/db/DbProvider';
@@ -58,6 +58,10 @@ export default function BooksScreen() {
       };
     }, [db]),
   );
+
+  const museum = useTheme().design === 'museum';
+  /** The list's width, for the size of a ticket. */
+  const [width, setWidth] = useState(0);
 
   if (!readIds) return <View />;
 
@@ -117,9 +121,35 @@ export default function BooksScreen() {
       ListHeaderComponent={ownRows}
       contentContainerStyle={styles.list}
       ListEmptyComponent={<EmptyState title={t('books.empty')} />}
+      // The museum design: the books are tickets, three in a row.
+      key={museum ? 'tickets' : 'rows'}
+      numColumns={museum ? 3 : 1}
+      columnWrapperStyle={museum ? styles.tickets : undefined}
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       renderItem={({ item }) => {
         const chapters = chaptersOf(item, SHOW_DRAFTS);
         const read = chapters.filter((chapter) => readIds.has(chapter.id)).length;
+        if (museum) {
+          if (width === 0) return null;
+          return (
+            <Link href={{ pathname: '/books/[id]', params: { id: item.id } }} asChild>
+              <Pressable style={styles.ticket} accessibilityRole="button">
+                <BookCover
+                  title={item.title}
+                  author={item.author}
+                  image={item.cover}
+                  width={Math.floor((width - 2 * spacing.lg - 2 * TICKET_GAP) / 3)}
+                  book={item.id}
+                  year={item.year}
+                />
+                <Text style={styles.ticketMeta} numberOfLines={1}>
+                  {item.level} ·{' '}
+                  {read === chapters.length ? t('books.finished') : `${read} / ${chapters.length}`}
+                </Text>
+              </Pressable>
+            </Link>
+          );
+        }
         return (
           <Link href={{ pathname: '/books/[id]', params: { id: item.id } }} asChild>
             <Pressable
@@ -127,7 +157,13 @@ export default function BooksScreen() {
               unstable_pressDelay={PRESS_DELAY}
               android_ripple={{ color: colors.border }}
             >
-              <BookCover title={item.title} author={item.author} image={item.cover} width={64} />
+              <BookCover
+                title={item.title}
+                author={item.author}
+                image={item.cover}
+                width={64}
+                book={item.id}
+              />
               <View style={styles.body}>
                 <Text style={styles.title}>{item.title}</Text>
                 <Text style={styles.author}>
@@ -150,6 +186,9 @@ export default function BooksScreen() {
   );
 }
 
+/** The room between two tickets of a row. */
+const TICKET_GAP = 10;
+
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
@@ -161,6 +200,9 @@ const makeStyles = (colors: Palette) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
+    tickets: { gap: TICKET_GAP, marginTop: spacing.md },
+    ticket: { alignItems: 'center' },
+    ticketMeta: { marginTop: 6, fontSize: 12, color: colors.muted },
     body: { flex: 1, justifyContent: 'center' },
     title: { fontFamily: readingFont, fontSize: 19, lineHeight: 25, color: colors.text },
     author: { marginTop: 2, fontSize: 14, color: colors.text },

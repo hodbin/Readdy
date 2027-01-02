@@ -601,5 +601,20 @@
     "app": "Readdy kitapları",
     "chaptersRead": "{{read}} / {{all}} bölüm",
     "finished": "Bitti"
+  },
+  "themes": {
+    "title": "Temalar",
+    "intro": "Tema, uygulamanın tamamının görünümünü değiştirir: resimler, kitap kapakları, renkler. Açık ve koyu görünüm seçimin aynı kalır.",
+    "names": {
+      "classic": "Readdy",
+      "museum": "Müze"
+    },
+    "about": {
+      "classic": "Sade kâğıt, mürekkep ve altın.",
+      "museum": "Eski ustaların tabloları, bilet biçiminde kitap kapakları, galeri duvarı rengi."
+    },
+    "chosen": "Seçili",
+    "choose": "Bu temayı seç",
+    "credit": "Müze temasındaki tablolar The Metropolitan Museum of Art'ın açık erişim koleksiyonundandır."
   }
 }

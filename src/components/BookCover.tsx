@@ -1,7 +1,9 @@
 import { Image, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 
 import { COVER_LABEL, COVER_LABEL_INK, coverInk, coverTone, seedOf } from './coverTones';
-import { readingFont, useThemed, type Palette } from './theme';
+import { MUSEUM_COVERS } from '../../content/museum';
+import { useDisplayFont } from './displayFont';
+import { readingFont, useTheme, useThemed, type Palette } from './theme';
 
 /**
  * The cover of a book: its own picture (designed for the book, 600 x 870),
@@ -16,15 +18,96 @@ export function BookCover({
   width,
   image,
   tone,
+  book,
+  year,
 }: {
   title: string;
   author: string;
   width: number;
   image?: ImageSourcePropType;
   tone?: number;
+  /** The id of a book of the app: a design may have a cover of its own for it. */
+  book?: string;
+  year?: number;
 }) {
   const { styles } = useThemed(makeStyles);
+  const { design } = useTheme();
+  const display = useDisplayFont();
   const unit = width / 120;
+  const painting = design === 'museum' && book !== undefined ? MUSEUM_COVERS[book] : undefined;
+  if (painting !== undefined && book !== undefined) {
+    // The museum design: a ticket with a painting, in one of five grounds.
+    const number = Object.keys(MUSEUM_COVERS).indexOf(book);
+    const [ground, ink] = TICKETS[number % TICKETS.length];
+    // A small ticket is the painting and the title alone.
+    const small = width < 100;
+    return (
+      <View
+        style={[
+          styles.ticket,
+          { width, height: width * 1.45, backgroundColor: ground, padding: 5 * unit },
+          { borderRadius: 9 * unit },
+        ]}
+        accessibilityLabel={`${title}, ${author}`}
+      >
+        <Image source={painting} style={[styles.painting, { borderRadius: 6 * unit }]} />
+        {!small && (
+          <View style={[styles.ticketLine, { marginTop: 5 * unit }]}>
+            <Text style={[styles.ticketNote, { color: ink, fontSize: 7 * unit }]}>
+              {`Nº ${String(number + 1).padStart(2, '0')}`}
+            </Text>
+            <View style={[styles.ticketRule, { backgroundColor: ink }]} />
+            {year !== undefined && (
+              <Text style={[styles.ticketNote, { color: ink, fontSize: 7 * unit }]}>{year}</Text>
+            )}
+          </View>
+        )}
+        <Text
+          style={[
+            styles.ticketTitle,
+            {
+              color: ink,
+              fontFamily: display,
+              fontSize: (small ? 11.5 : 10) * unit,
+              lineHeight: (small ? 13 : 11.5) * unit,
+              letterSpacing: 0.5 * unit,
+              marginTop: (small ? 5 : 3) * unit,
+              height: (small ? 26 : 23) * unit,
+            },
+          ]}
+          numberOfLines={2}
+          adjustsFontSizeToFit
+          minimumFontScale={0.7}
+          allowFontScaling={false}
+        >
+          {title
+            .replace(/ and Other (Tales|Stories)$/, '')
+            .replace(/^The Adventures of /, '')
+            .toUpperCase()}
+        </Text>
+        {!small && (
+          <>
+            <View style={[styles.ticketDots, { borderColor: ink, marginTop: 4 * unit }]} />
+            <Text
+              style={[
+                styles.ticketAuthor,
+                {
+                  color: ink,
+                  fontSize: 5.6 * unit,
+                  letterSpacing: 1.1 * unit,
+                  marginTop: 4 * unit,
+                },
+              ]}
+              numberOfLines={1}
+              allowFontScaling={false}
+            >
+              {author.toUpperCase()}
+            </Text>
+          </>
+        )}
+      </View>
+    );
+  }
   if (image !== undefined) {
     return (
       <Image
@@ -100,6 +183,16 @@ export function BookCover({
   );
 }
 
+// The grounds of the museum's tickets with their ink: sand, pale grey, brick, olive, brown-black.
+// They are the tickets' own and the same in every look.
+const TICKETS = [
+  ['#B9A273', '#1F1A14'],
+  ['#DDD6C8', '#1F1A14'],
+  ['#A65F4F', '#1C120E'],
+  ['#6F6A4C', '#F3EAD6'],
+  ['#2F2A24', '#EAD9B4'],
+] as const;
+
 // A tile of fine grain, laid over the cover's colour like the weave of cloth.
 const CLOTH = require('../../assets/cover-cloth.png') as ImageSourcePropType;
 
@@ -118,6 +211,14 @@ const makeStyles = (colors: Palette) =>
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
     },
+    ticket: { boxShadow: `0 6 12 -6 ${colors.shade}` },
+    painting: { flex: 1, width: '100%' },
+    ticketLine: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    ticketNote: { fontFamily: readingFont },
+    ticketRule: { flex: 1, height: StyleSheet.hairlineWidth, opacity: 0.7 },
+    ticketTitle: { textAlign: 'center', textAlignVertical: 'center' },
+    ticketDots: { borderTopWidth: 1, borderStyle: 'dotted', opacity: 0.55 },
+    ticketAuthor: { textAlign: 'center' },
     grain: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
     sheen: {
       position: 'absolute',
