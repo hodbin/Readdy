@@ -1,3 +1,4 @@
+import { useTabBarRoom } from '@/components/tabBarRoom';
 import { Ionicons } from '@expo/vector-icons';
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -207,6 +208,7 @@ export default function WordsScreen() {
 
   // The top part stays while something is being picked or searched for.
   const bar = useHidingBar(selecting || query !== '');
+  const room = useTabBarRoom();
 
   return (
     <View style={styles.screen}>
@@ -276,7 +278,10 @@ export default function WordsScreen() {
         extraData={selectedIds}
         style={styles.listView}
         keyExtractor={(word) => String(word.id)}
-        contentContainerStyle={[styles.list, { paddingTop: bar.height + spacing.sm }]}
+        contentContainerStyle={[
+          styles.list,
+          { paddingTop: bar.height + spacing.sm, paddingBottom: spacing.lg + room },
+        ]}
         onScroll={bar.onScroll}
         scrollEventThrottle={16}
         ListHeaderComponent={
@@ -396,7 +401,7 @@ export default function WordsScreen() {
         onCancel={() => setConfirmMany(false)}
       />
       {selecting && (
-        <View style={styles.bottomBar}>
+        <View style={[styles.bottomBar, { marginBottom: room }]}>
           <Text style={styles.selectionCount}>
             {t('words.selected', { n: selectedShown.length })}
           </Text>

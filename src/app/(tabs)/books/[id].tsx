@@ -1,3 +1,4 @@
+import { useTabBarRoom } from '@/components/tabBarRoom';
 import { Link, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,7 @@ import { PRESS_DELAY } from '@/components/pressDelay';
 export default function BookScreen() {
   const { styles, colors } = useThemed(makeStyles);
   const { t } = useTranslation();
+  const room = useTabBarRoom();
   const insets = useSafeAreaInsets();
   const db = useDb();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -101,6 +103,7 @@ export default function BookScreen() {
         {
           paddingLeft: spacing.lg + insets.left,
           paddingRight: spacing.lg + insets.right,
+          paddingBottom: spacing.xl + room,
         },
       ]}
     >

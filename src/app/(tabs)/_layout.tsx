@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { columnStyle, useGutter } from '@/components/column';
 import { useDisplayFont } from '@/components/displayFont';
 import { mixHex } from '@/components/mix';
+import { FLOAT_BAR, floatBarFoot } from '@/components/tabBarRoom';
 import { museumHero, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
@@ -218,12 +219,17 @@ export default function TabsLayout() {
           ...(floating && {
             backgroundColor: barColor,
             borderTopWidth: 0,
-            height: 62,
+            // It lies over the page, which shows around it (the owner,
+            // 2027-01-03); the tabs leave room at their foot (`useTabBarRoom`).
+            position: 'absolute' as const,
+            left: FLOAT_BAR.side,
+            right: FLOAT_BAR.side,
+            bottom: floatBarFoot(insets.bottom),
+            height: FLOAT_BAR.height,
+            // The signs and their names stand in the middle of the bar.
+            paddingTop: 3,
             paddingBottom: 0,
-            marginHorizontal: 14,
-            marginTop: 6,
-            marginBottom: Math.max(insets.bottom, 12),
-            borderRadius: 31,
+            borderRadius: FLOAT_BAR.radius,
           }),
         },
         // The museum design: every tab stands under an arch, the open one filled.
@@ -231,7 +237,7 @@ export default function TabsLayout() {
           tabBarItemStyle: {
             marginTop: 8,
             marginHorizontal: 2,
-            paddingTop: 6,
+            paddingTop: 3,
             borderWidth: 1,
             borderBottomWidth: 0,
             borderColor: colors.border,
@@ -279,6 +285,16 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.review'),
           tabBarIcon: tabIcon('layers-outline'),
+          // Its buttons stand at the foot: the whole tab ends above the floating bar.
+          ...(floating && {
+            sceneStyle: [
+              {
+                backgroundColor: colors.background,
+                paddingBottom: FLOAT_BAR.height + FLOAT_BAR.gap + floatBarFoot(insets.bottom),
+              },
+              columnStyle(gutter),
+            ],
+          }),
           tabBarBadge: dueCount > 0 ? dueCount : undefined,
           headerRight: () => (
             <View style={{ flexDirection: 'row' }}>

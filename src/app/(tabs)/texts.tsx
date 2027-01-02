@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTabBarRoom } from '@/components/tabBarRoom';
 import { Link, useFocusEffect, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -67,6 +68,7 @@ import { PRESS_DELAY } from '@/components/pressDelay';
 import { dateLocale } from '@/i18n/locale';
 
 export default function TextsScreen() {
+  const room = useTabBarRoom();
   const { colors, styles } = useThemed(makeStyles);
   const { design } = useTheme();
   const { t } = useTranslation();
@@ -329,7 +331,7 @@ export default function TextsScreen() {
       {tab === 'texts' && filterRows}
     </Animated.View>
   );
-  const listPadding = [styles.list, { paddingTop: bar.height }];
+  const listPadding = [styles.list, { paddingTop: bar.height, paddingBottom: spacing.lg + room }];
 
   // The chapters of a book stand under their book, not in the list.
   const loose = ownTexts.filter((one) => one.bookId === null);

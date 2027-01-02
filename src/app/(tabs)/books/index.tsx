@@ -1,3 +1,4 @@
+import { useTabBarRoom } from '@/components/tabBarRoom';
 import { Link, useFocusEffect, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,7 @@ import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** The books, each with how far the user has read it. */
 export default function BooksScreen() {
+  const room = useTabBarRoom();
   const { colors, styles } = useThemed(makeStyles);
   const { t } = useTranslation();
   const db = useDb();
@@ -120,7 +122,7 @@ export default function BooksScreen() {
       keyExtractor={(book) => book.id}
       extraData={readIds}
       ListHeaderComponent={ownRows}
-      contentContainerStyle={styles.list}
+      contentContainerStyle={[styles.list, { paddingBottom: spacing.lg + room }]}
       ListEmptyComponent={<EmptyState title={t('books.empty')} />}
       // The museum design: the books are tickets, three in a row.
       key={museum ? 'tickets' : 'rows'}

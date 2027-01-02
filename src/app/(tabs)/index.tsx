@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTabBarRoom } from '@/components/tabBarRoom';
 import { BlurTargetView } from 'expo-blur';
 import { Link, useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
@@ -93,6 +94,7 @@ interface Loaded {
 export default function HomeScreen() {
   const { colors, styles } = useThemed(makeStyles);
   const { design, mono, forest, scene } = useTheme();
+  const room = useTabBarRoom();
   const museum = design === 'museum';
   const { t } = useTranslation();
   const db = useDb();
@@ -245,7 +247,12 @@ export default function HomeScreen() {
     // The status bar's room is glass, and the boxes scroll under it.
     <View style={[styles.scene, forest && styles.clear]}>
       <BlurTargetView ref={under} style={[styles.scene, forest && styles.clear]}>
-        <ScrollView contentContainerStyle={[styles.screen, { paddingTop: insets.top }]}>
+        <ScrollView
+          contentContainerStyle={[
+            styles.screen,
+            { paddingTop: insets.top, paddingBottom: spacing.xl + room },
+          ]}
+        >
           {museum && (
             // The museum design: a painting at the head of the page, which
             // darkens behind the day and ends in the page's colour.

@@ -1090,6 +1090,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   screenshot). Seen in the
   browser (light look: home, books); not the other tabs closely, not the
   dark looks, not on the phone.
+  **The floating tab bar lies over the page since 2027-01-03** (the
+  owner: no opaque ground around it, corners less round, its signs in the
+  middle): in the classic light look and in the designs with a scene it
+  is `position: 'absolute'` (`FLOAT_BAR` in `src/components/tabBarRoom.ts`:
+  62 high, radius 22, 14 from the sides), the lists scroll under it and
+  leave `useTabBarRoom()` at their foot (home, texts, words, books, a
+  book's screen); the review tab ends above it as a whole (its buttons
+  stand at the foot). A new tab screen must add that room. Seen in the
+  browser (classic and Winter); not on the phone.
   **The main design is black and white since 2027-01-02** (the owner
   chose it from drawn proposals, the fourth of the thirteenth sheet, and
   it replaces the cream and gold of "The look since 2027-01-02" in the
