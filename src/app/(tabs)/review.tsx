@@ -22,7 +22,7 @@ import { ProgressLine } from '@/components/ProgressLine';
 import { SectionLabel } from '@/components/SectionLabel';
 import { SpeakButton } from '@/components/SpeakButton';
 import { TextLink } from '@/components/TextLink';
-import { spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
+import { boxLook, spacing, useThemed, type Palette, radius, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS } from '@/content';
 import { titleOfChapter } from '@/content/chapters';
@@ -1108,7 +1108,8 @@ const makeStyles = (colors: Palette) =>
     cardTouch: { flexGrow: 1 },
     above: { flex: 2 },
     below: { flex: 3 },
-    card: { paddingVertical: spacing.lg },
+    // The card is a box, like the parts of the home tab.
+    card: { paddingVertical: spacing.lg, paddingHorizontal: spacing.md, ...boxLook(colors) },
     // The label and, when the sentence may be heard, the speaker: the
     // sentence under them has the whole width.
     promptRow: {

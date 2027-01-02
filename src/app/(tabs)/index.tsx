@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BlurTargetView } from 'expo-blur';
 import { Link, useFocusEffect, useRouter, type Href } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Pressable,
@@ -14,12 +14,12 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BookCover } from '@/components/BookCover';
-import { GILT, coverTone } from '@/components/coverTones';
 import { Button } from '@/components/Button';
+import { useDisplayFont } from '@/components/displayFont';
 import { Glass } from '@/components/Glass';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
-import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { boxLook, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS, findText, isVisible, visibleTextsByLevel } from '@/content';
 import { chaptersOf, findBook, visibleBooks } from '@/content/books';
 import { findChapter } from '@/content/chapters';
@@ -36,10 +36,7 @@ import {
   type OwnBookSummary,
   type OwnTextSummary,
 } from '@/db/ownTexts';
-import { getCoverTones, keepCoverTones } from '@/db/coverToneStore';
-import { readCoverPixels } from '@/device/coverPixels';
 import { ownCoverUri } from '@/device/ownCovers';
-import { coverPalette } from '@/import/coverPalette';
 import { getProfile } from '@/db/profileStore';
 import { listReadingPlaces, type ReadingPlace } from '@/db/readingPositions';
 import { getActivity } from '@/db/reviewCards';
@@ -53,7 +50,6 @@ import {
   summariseWeek,
   type WeekSummary,
 } from '@/review/summary';
-import { usePageLight } from '@/components/pageLight';
 import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** A book of the app or of the user's own, as the home tab shows it. */
@@ -65,9 +61,6 @@ interface ShelfBook {
   author: string;
   level: string;
   image?: ImageSourcePropType;
-  tones?: readonly string[];
-  /** The file of an own book's cover picture, if it has one. */
-  coverFile?: string | null;
   chapters: string[];
 }
 
@@ -92,10 +85,9 @@ export default function HomeScreen() {
   const due = useDueCount();
   const insets = useSafeAreaInsets();
   const under = useRef<ComponentRef<typeof View>>(null);
+  const display = useDisplayFont();
   // Nothing is shown before the first read: the parts would jump into place.
   const [data, setData] = useState<Loaded | null>(null);
-  // Counts the cover pictures whose colours were worked out in this run.
-  const [, setWorked] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
@@ -174,11 +166,9 @@ export default function HomeScreen() {
       author: one.author,
       level: one.level,
       image: one.cover,
-      tones: one.tones,
       chapters: chaptersOf(one, SHOW_DRAFTS).map((chapter) => chapter.id),
     }));
     for (const own of data.ownBooks) {
-      const tone = coverTone(own.id);
       books.push({
         id: `own-book-${own.id}`,
         own: own.id,
@@ -186,9 +176,6 @@ export default function HomeScreen() {
         author: own.author ?? '',
         level: '',
         image: own.cover ? { uri: ownCoverUri(own.cover) } : undefined,
-        // A cover picture's colours are worked out once and kept (see below).
-        tones: own.cover ? undefined : [tone, GILT],
-        coverFile: own.cover,
         chapters: data.ownTexts
           .filter((text) => text.bookId === own.id)
           .sort((one, other) => one.id - other.id)
@@ -202,28 +189,6 @@ export default function HomeScreen() {
       (id) => data.places[id]?.updatedAt,
     );
   }, [data, profile]);
-
-  // The colours of an own book's cover picture, worked out the first time
-  // the book is shown here (the owner, 2027-01-02).
-  const coverFile = book?.book.coverFile ?? null;
-  useEffect(() => {
-    if (coverFile === null || getCoverTones(coverFile) !== undefined) return;
-    let cancelled = false;
-    readCoverPixels(coverFile)
-      .then((pixels) => {
-        keepCoverTones(coverFile, pixels ? coverPalette(pixels) : null);
-        if (!cancelled) setWorked((count) => count + 1);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [coverFile]);
-
-  // The light behind the boxes takes the colours of the book's cover (the
-  // owner, 2027-01-01); without a book, the look's own.
-  const tones = coverFile ? (getCoverTones(coverFile) ?? undefined) : book?.book.tones;
-  const glow = usePageLight(tones);
 
   if (!data) return <View />;
 
@@ -260,22 +225,25 @@ export default function HomeScreen() {
   };
 
   return (
-    // The light lies on a plain view: a scroll view may not draw it on Android.
-    // The bar with the day is glass over it, status bar included, and the
-    // boxes scroll under it (the owner, 2027-01-01).
+    // The status bar's room is glass, and the boxes scroll under it.
     <View style={styles.scene}>
       <BlurTargetView ref={under} style={styles.scene}>
-        {/* On a plain view of its own: the blur's target did not draw it on the phone. */}
-        <View style={[styles.light, glow]} />
         <ScrollView contentContainerStyle={[styles.screen, { paddingTop: insets.top }]}>
           <View style={styles.bar}>
-            <Text style={styles.day} accessibilityRole="header">
-              {new Date().toLocaleDateString(dateLocale(), {
-                day: 'numeric',
-                month: 'long',
-                weekday: 'long',
-              })}
-            </Text>
+            <View style={styles.body}>
+              <Text style={styles.brand}>READDY</Text>
+              <Text
+                style={[styles.day, { fontFamily: display }]}
+                numberOfLines={1}
+                accessibilityRole="header"
+              >
+                {new Date().toLocaleDateString(dateLocale(), {
+                  day: 'numeric',
+                  month: 'long',
+                  weekday: 'long',
+                })}
+              </Text>
+            </View>
             <Pressable
               style={styles.gear}
               onPress={() => router.push('/settings')}
@@ -474,29 +442,25 @@ export default function HomeScreen() {
 }
 
 /** The height of the bar with the day, under the status bar. */
-const BAR = 56;
+const BAR = 84;
 
 // Every part is a box of its own, so that none reads as a line under the book
 // (the owner chose this from drawn proposals, 2027-01-01). The boxes are frosted
-// glass over a soft light: behind them is nothing but that light, so they need
-// no blur, only to be half seen through.
+// glass with a soft shadow, on plain paper: the light in a book's colours is
+// gone (the owner, 2027-01-02).
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     scene: { flex: 1, backgroundColor: colors.background },
-    light: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 },
     status: { position: 'absolute', top: 0, left: 0, right: 0 },
     bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.xs },
-    day: { flex: 1, fontFamily: readingFont, fontSize: 20, fontWeight: '600', color: colors.text },
+    day: { fontSize: 28, lineHeight: 36, color: colors.text },
+    brand: { fontSize: 10.5, letterSpacing: 3.2, color: colors.muted },
     gear: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     screen: { paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.xl },
     box: {
       marginTop: spacing.sm + 2,
       padding: spacing.md - 2,
-      borderWidth: 1,
-      borderColor: colors.glassEdge,
-      borderRadius: radius.lg,
-      backgroundColor: colors.glass,
-      overflow: 'hidden',
+      ...boxLook(colors),
     },
     line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md - 4 },
     sign: {

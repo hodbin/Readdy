@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { radius, readingFont, spacing, useThemed, type Palette } from './theme';
+import { readingFont, spacing, useThemed, type Palette } from './theme';
 import { PRESS_DELAY } from '@/components/pressDelay';
 
 interface Props {
@@ -36,9 +36,10 @@ const makeStyles = (colors: Palette) =>
       minHeight: 48,
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      paddingHorizontal: spacing.md,
+      borderColor: colors.inset,
+      borderRadius: 24,
+      backgroundColor: colors.inset,
+      paddingHorizontal: spacing.md + 4,
       paddingVertical: 12,
     },
     right: { borderColor: colors.success, backgroundColor: colors.successTint },

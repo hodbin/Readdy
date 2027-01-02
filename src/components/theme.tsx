@@ -14,29 +14,31 @@ import { useDb } from '@/db/DbProvider';
 import { getSetting, setSetting } from '@/db/settings';
 
 /**
- * The look is an e-reader's: a paper page, ink text, hairlines, no decoration.
- * Ink is also the accent (buttons, links); colour appears only where it
+ * The look is a quiet book page: cream paper, dark ink, one accent of old gold
+ * (`primary`: the main button, the chosen chip, a progress line), boxes of
+ * frosted glass with a soft shadow. Other colour appears only where it
  * carries meaning: right and wrong, and the words the user has saved. Every
- * colour the app draws comes from here, once for light and once for dark.
+ * colour the app draws comes from here, once for each look.
  */
 const light = {
-  background: '#F8F4EA',
-  surface: '#FCFAF4',
+  background: '#F3ECE0',
+  surface: '#FAF5EC',
   /** Slightly sunk areas inside a surface: inputs, answer options. */
-  inset: '#F2EDE1',
-  text: '#1F1E1C',
+  inset: '#EBE2D3',
+  text: '#1F1B17',
   // Small muted type keeps a contrast of 4.5 on the page, on `inset` and on `selectedCard`.
-  muted: '#6E685F',
-  border: '#DDD6C7',
+  muted: '#6A6258',
+  border: '#DDD2C0',
   /** The edge of a sheet that lies over a page of text: plainer to see than a border in the dark looks. */
-  sheetEdge: '#DDD6C7',
-  primary: '#1F1E1C',
-  onPrimary: '#F8F4EA',
+  sheetEdge: '#DDD2C0',
+  /** The one accent: the main button, the chosen chip, a progress line, the tab that is open. */
+  primary: '#86662F',
+  onPrimary: '#FBF5EA',
   /** The word being selected in the reader; pressed states. */
-  selected: '#D9D2C2',
+  selected: '#DDD2C0',
   /** Behind a part of a printed page (a figure of a PDF): white in both themes. */
   printed: '#FFFFFF',
-  selectedCard: '#EFEADD',
+  selectedCard: '#ECE3D4',
   /** Highlight behind a saved word, and its text colour in the reader. */
   saved: '#EFE1B0',
   savedText: '#7A4E12',
@@ -45,17 +47,20 @@ const light = {
   success: '#2E5A3C',
   successTint: '#E6EEE4',
   warning: '#7A4E12',
-  badge: '#EDE6D6',
-  badgeText: '#5F5A51',
-  backdrop: 'rgba(31, 30, 28, 0.45)',
-  // The home tab: soft light on the page, and boxes one can half see through.
+  badge: '#E9E0D0',
+  badgeText: '#5A5248',
+  backdrop: 'rgba(31, 27, 23, 0.45)',
+  // Kept for the page light, which no screen draws now.
   glowA: '#D3DBE2',
   glowB: '#EBD9A6',
   glowC: '#D9CDBA',
-  glass: 'rgba(255, 253, 247, 0.55)',
-  glassEdge: 'rgba(255, 255, 255, 0.75)',
+  // A box: frosted glass a little lighter than the page, with a soft shadow under it.
+  glass: 'rgba(253, 249, 241, 0.82)',
+  glassEdge: 'rgba(255, 255, 255, 0.9)',
+  /** The shadow under a box. */
+  shade: 'rgba(60, 45, 25, 0.28)',
   /** The page colour, half seen through: a bar of frosted glass over what scrolls under it. */
-  glassBar: 'rgba(248, 244, 234, 0.62)',
+  glassBar: 'rgba(243, 236, 224, 0.62)',
   /** The darker spine of a cover set in type, over the cover's own colour. */
   spine: 'rgba(0, 0, 0, 0.24)',
   /** The light and the shade that lie across a cover set in type. */
@@ -73,7 +78,7 @@ const dark: Palette = {
   muted: '#939290',
   border: '#2B2B29',
   sheetEdge: '#6A6A66',
-  primary: '#CBCAC5',
+  primary: '#C9AD72',
   onPrimary: '#0E0E0E',
   selected: '#454542',
   printed: '#FFFFFF',
@@ -93,6 +98,7 @@ const dark: Palette = {
   glowC: '#181818',
   glass: 'rgba(255, 255, 255, 0.06)',
   glassEdge: 'rgba(255, 255, 255, 0.12)',
+  shade: 'rgba(0, 0, 0, 0.5)',
   glassBar: 'rgba(14, 14, 14, 0.62)',
   spine: 'rgba(0, 0, 0, 0.24)',
   sheenLight: 'rgba(255, 255, 255, 0.08)',
@@ -112,8 +118,8 @@ const dim: Palette = {
   muted: '#C8C2B7',
   border: '#635E55',
   sheetEdge: '#938C7F',
-  primary: '#D4CEBF',
-  onPrimary: '#44413C',
+  primary: '#D6BC84',
+  onPrimary: '#2E2B27',
   selected: '#736D61',
   printed: '#FFFFFF',
   selectedCard: '#534F48',
@@ -132,6 +138,7 @@ const dim: Palette = {
   glowC: '#3C3935',
   glass: 'rgba(255, 255, 255, 0.07)',
   glassEdge: 'rgba(255, 255, 255, 0.14)',
+  shade: 'rgba(0, 0, 0, 0.5)',
   glassBar: 'rgba(68, 65, 60, 0.62)',
   spine: 'rgba(0, 0, 0, 0.24)',
   sheenLight: 'rgba(255, 255, 255, 0.08)',
@@ -152,8 +159,8 @@ const sepia: Palette = {
   muted: '#56483C',
   border: '#D2C3A5',
   sheetEdge: '#B3A383',
-  primary: '#2A201A',
-  onPrimary: '#EBE1C7',
+  primary: '#7A5C2A',
+  onPrimary: '#F6ECD6',
   selected: '#CFBF9F',
   printed: '#FFFFFF',
   selectedCard: '#DDD2B1',
@@ -172,6 +179,7 @@ const sepia: Palette = {
   glowC: '#D8C3A0',
   glass: 'rgba(250, 243, 222, 0.5)',
   glassEdge: 'rgba(255, 251, 238, 0.7)',
+  shade: 'rgba(0, 0, 0, 0.5)',
   glassBar: 'rgba(235, 225, 199, 0.62)',
   spine: 'rgba(0, 0, 0, 0.24)',
   sheenLight: 'rgba(255, 255, 255, 0.08)',
@@ -187,7 +195,7 @@ const night: Palette = {
   muted: '#929CA7',
   border: '#303940',
   sheetEdge: '#5E6A76',
-  primary: '#CDD4DC',
+  primary: '#CDB278',
   onPrimary: '#1A1F25',
   selected: '#3E4A56',
   printed: '#FFFFFF',
@@ -207,6 +215,7 @@ const night: Palette = {
   glowC: '#151A20',
   glass: 'rgba(255, 255, 255, 0.06)',
   glassEdge: 'rgba(255, 255, 255, 0.13)',
+  shade: 'rgba(0, 0, 0, 0.5)',
   glassBar: 'rgba(26, 31, 37, 0.62)',
   spine: 'rgba(0, 0, 0, 0.24)',
   sheenLight: 'rgba(255, 255, 255, 0.08)',
@@ -219,7 +228,17 @@ const LIGHT_LOOKS: Look[] = ['light', 'sepia'];
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
-export const radius = { sm: 6, md: 8, lg: 12, pill: 999 };
+export const radius = { sm: 6, md: 8, lg: 12, box: 16, pill: 999 };
+
+/** A box: frosted glass with a soft shadow under it. One look on every screen. */
+export const boxLook = (colors: Palette) =>
+  ({
+    borderWidth: 1,
+    borderColor: colors.glassEdge,
+    borderRadius: radius.box,
+    backgroundColor: colors.glass,
+    boxShadow: `0 8 18 -10 ${colors.shade}`,
+  }) as const;
 
 /** Reading text and titles are set in a serif face, like a book; controls are sans-serif. */
 export const readingFont = Platform.select({

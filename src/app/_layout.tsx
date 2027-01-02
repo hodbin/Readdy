@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useGutter } from '@/components/column';
+import { loadDisplayFont } from '@/components/displayFont';
 import { ScreenFade } from '@/components/ScreenFade';
 import { readingFont, ThemeProvider, useTheme } from '@/components/theme';
 import { DbProvider } from '@/db/DbProvider';
@@ -71,6 +72,7 @@ export default function RootLayout() {
   // The reader's typefaces are made ready a moment after the start, so that
   // choosing one does not wait for its files (the owner, 2027-01-01).
   useEffect(() => {
+    loadDisplayFont();
     const timer = setTimeout(() => READER_FONTS.forEach(loadReaderFont), 1500);
     return () => clearTimeout(timer);
   }, []);

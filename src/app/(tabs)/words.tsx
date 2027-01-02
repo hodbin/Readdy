@@ -12,7 +12,7 @@ import { Chip } from '@/components/Chip';
 import { Field } from '@/components/Field';
 import { useHidingBar } from '@/components/hidingBar';
 import { TextLink } from '@/components/TextLink';
-import { spacing, useThemed, type Palette, readingFont } from '@/components/theme';
+import { boxLook, spacing, useThemed, type Palette, readingFont } from '@/components/theme';
 import { WordSheet } from '@/components/WordSheet';
 import { ALL_TEXTS, findText, SHOW_DRAFTS } from '@/content';
 import { titleOfChapter } from '@/content/chapters';
@@ -448,16 +448,14 @@ const makeStyles = (colors: Palette) =>
     listView: { flex: 1 },
     list: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg },
     total: { fontSize: 12, color: colors.muted, marginTop: spacing.xs },
+    // Every word is a box of its own, like the parts of the home tab.
     card: {
+      marginTop: spacing.sm + 2,
       paddingVertical: 12,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
+      paddingHorizontal: spacing.md - 2,
+      ...boxLook(colors),
     },
-    cardSelected: {
-      backgroundColor: colors.selectedCard,
-      marginHorizontal: -spacing.lg,
-      paddingHorizontal: spacing.lg,
-    },
+    cardSelected: { backgroundColor: colors.selectedCard },
     selectionCount: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
     off: { opacity: 0.5 },
     cardHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },

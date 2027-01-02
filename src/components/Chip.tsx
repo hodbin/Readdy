@@ -14,8 +14,8 @@ interface Props {
 }
 
 /**
- * One choice of a few. The chosen one is filled with ink: that is what
- * "selected" looks like everywhere in the app.
+ * One choice of a few: a filled pill. The chosen one is filled with the
+ * accent.
  */
 export function Chip({
   label,
@@ -56,15 +56,14 @@ const makeStyles = (colors: Palette) =>
     touch: { minHeight: 44, justifyContent: 'center', maxWidth: '100%', flexShrink: 1 },
     pill: {
       minWidth: 44,
-      paddingVertical: 6,
-      paddingHorizontal: 13,
-      borderWidth: 1,
-      borderColor: colors.border,
+      paddingVertical: 7,
+      paddingHorizontal: 14,
       borderRadius: radius.pill,
+      backgroundColor: colors.inset,
     },
-    plain: { borderColor: 'transparent', paddingHorizontal: 11 },
-    on: { backgroundColor: colors.text, borderColor: colors.text },
+    plain: { backgroundColor: 'transparent', paddingHorizontal: 11 },
+    on: { backgroundColor: colors.primary },
     label: { fontSize: 14, color: colors.text, textAlign: 'center' },
-    labelOn: { color: colors.background, fontWeight: '600' },
+    labelOn: { color: colors.onPrimary, fontWeight: '600' },
     off: { color: colors.muted },
   });

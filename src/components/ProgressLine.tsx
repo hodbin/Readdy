@@ -15,6 +15,6 @@ export function ProgressLine({ fraction }: { fraction: number }) {
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-    track: { height: 2, backgroundColor: colors.border, marginTop: spacing.sm },
-    fill: { height: 2, backgroundColor: colors.text },
+    track: { height: 3, borderRadius: 2, backgroundColor: colors.border, marginTop: spacing.sm },
+    fill: { height: 3, borderRadius: 2, backgroundColor: colors.primary },
   });

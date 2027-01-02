@@ -2,15 +2,15 @@
 // is a text of content/texts that names the book; the order is the list here.
 // The words come from old printed editions; nothing of the transcription a
 // text was taken from (its name, header or licence) is kept.
-import alicesAdventuresInWonderland from './covers/alices-adventures-in-wonderland.png';
-import anOccurrenceAtOwlCreekBridge from './covers/an-occurrence-at-owl-creek-bridge.png';
-import theCantervilleGhost from './covers/the-canterville-ghost.png';
-import theGiftOfTheMagiAndOtherStories from './covers/the-gift-of-the-magi-and-other-stories.png';
-import theMonkeysPaw from './covers/the-monkeys-paw.png';
-import theAdventuresOfSherlockHolmes from './covers/the-adventures-of-sherlock-holmes.png';
-import theHappyPrinceAndOtherTales from './covers/the-happy-prince-and-other-tales.png';
-import theTimeMachine from './covers/the-time-machine.png';
-import theYellowWallpaper from './covers/the-yellow-wallpaper.png';
+import alicesAdventuresInWonderland from './covers/alices-adventures-in-wonderland.jpg';
+import anOccurrenceAtOwlCreekBridge from './covers/an-occurrence-at-owl-creek-bridge.jpg';
+import theCantervilleGhost from './covers/the-canterville-ghost.jpg';
+import theGiftOfTheMagiAndOtherStories from './covers/the-gift-of-the-magi-and-other-stories.jpg';
+import theMonkeysPaw from './covers/the-monkeys-paw.jpg';
+import theAdventuresOfSherlockHolmes from './covers/the-adventures-of-sherlock-holmes.jpg';
+import theHappyPrinceAndOtherTales from './covers/the-happy-prince-and-other-tales.jpg';
+import theTimeMachine from './covers/the-time-machine.jpg';
+import theYellowWallpaper from './covers/the-yellow-wallpaper.jpg';
 
 export const BOOK_FILES = [
   {

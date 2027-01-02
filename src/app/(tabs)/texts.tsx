@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useFocusEffect, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, StyleSheet, Text, View, type FlatList } from 'react-native';
+import { Animated, Image, Pressable, StyleSheet, Text, View, type FlatList } from 'react-native';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
@@ -12,9 +12,11 @@ import { EmptyState } from '@/components/EmptyState';
 import { useHidingBar } from '@/components/hidingBar';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
-import { readingFont, spacing, useThemed, type Palette } from '@/components/theme';
+import { ProgressLine } from '@/components/ProgressLine';
+import { radius, readingFont, spacing, useThemed, type Palette } from '@/components/theme';
 import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { suggest, type Profile } from '@/content/profile';
+import { TOPIC_PICTURES } from '@/content/topicPictures';
 import {
   NO_FILTER,
   READ_STATES,
@@ -459,25 +461,32 @@ export default function TextsScreen() {
                 unstable_pressDelay={PRESS_DELAY}
                 android_ripple={{ color: colors.border }}
               >
-                <View style={styles.cardHeader}>
-                  <Text style={[styles.title, state === 'read' && styles.titleRead]}>
-                    {item.title}
+                <Image source={TOPIC_PICTURES[item.topic ?? 'story']} style={styles.picture} />
+                <View style={styles.cardBody}>
+                  <View style={styles.cardHeader}>
+                    <Text style={[styles.title, state === 'read' && styles.titleRead]}>
+                      {item.title}
+                    </Text>
+                  </View>
+                  <Text style={styles.meta}>
+                    {suggested.includes(item) && (
+                      <Text style={styles.forYou}>{t('texts.forYou')} · </Text>
+                    )}
+                    {item.level} ·{' '}
+                    {item.topic ? t(`texts.topic.${item.topic}`) : t('texts.genre.story')} ·{' '}
+                    {t('texts.minutes', { n: readingMinutes(wordCount(item)) })}
+                    {savedCounts[item.id]
+                      ? ` · ${t('texts.savedCount', { n: savedCounts[item.id] })}`
+                      : ''}
+                    {state === 'read' && <Text style={styles.read}> · {t('texts.read')}</Text>}
+                    {state === 'started' &&
+                      ` · ${t('texts.percent', { n: percentRead(places[item.id]?.fraction ?? 0) })}`}
                   </Text>
-                </View>
-                <Text style={styles.meta}>
-                  {suggested.includes(item) && (
-                    <Text style={styles.forYou}>{t('texts.forYou')} · </Text>
+                  {state === 'started' && (
+                    <ProgressLine fraction={places[item.id]?.fraction ?? 0} />
                   )}
-                  {item.level} ·{' '}
-                  {item.topic ? t(`texts.topic.${item.topic}`) : t('texts.genre.story')} ·{' '}
-                  {t('texts.minutes', { n: readingMinutes(wordCount(item)) })}
-                  {savedCounts[item.id]
-                    ? ` · ${t('texts.savedCount', { n: savedCounts[item.id] })}`
-                    : ''}
-                  {state === 'read' && <Text style={styles.read}> · {t('texts.read')}</Text>}
-                  {state === 'started' &&
-                    ` · ${t('texts.percent', { n: percentRead(places[item.id]?.fraction ?? 0) })}`}
-                </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={colors.muted} />
               </Pressable>
             </Link>
           );
@@ -526,10 +535,15 @@ const makeStyles = (colors: Palette) =>
     },
     forYou: { color: colors.text },
     card: {
-      paddingVertical: spacing.md,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md - 2,
+      paddingVertical: spacing.sm + 3,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
+    picture: { width: 52, height: 68, borderRadius: radius.sm },
+    cardBody: { flex: 1 },
     cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     title: { flex: 1, fontFamily: readingFont, fontSize: 19, lineHeight: 26, color: colors.text },
     read: { color: colors.text },

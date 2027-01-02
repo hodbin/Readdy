@@ -507,6 +507,28 @@ docs/checklists/ step-by-step lists for first-time tasks
   surfaces separated by hairlines, serif (`readingFont`) for English text and
   titles. Colour appears only where it carries meaning: right / wrong, saved
   words, destructive actions. No decoration, gradients or shadows.
+- **The look since 2027-01-02** (the owner chose it from numbered sheets and
+  two reference pictures, and it replaces much of the bullet above): cream
+  paper, near-black ink and one accent of old gold (`primary`, `onPrimary`:
+  the main button, the chosen `Chip`, a `ProgressLine`, the open tab and its
+  badge; each look has its own gold, the four dark and sepia ones were not
+  seen). Controls are pills (`Button`, `Chip` filled with `inset`,
+  `AnswerOption`). A box is frosted glass with a soft shadow (`boxLook` in
+  the theme: home tab's parts, a saved word, the review card); the light in
+  a book's colours is gone from the home tab (`pageLight.ts`, the cover
+  colour code and `tones` of a book are left unused). A tab's header is the
+  app's name small over the tab's title large (`TabTitle`, 84 high), the
+  title in EB Garamond (`useDisplayFont`, loaded at start; the phone's serif
+  until then). The nine book covers are one series (flat torn shapes in
+  brown-black, brown, sage, cream and gold, paper grain, spaced capitals;
+  `content/books/covers/<id>.svg` and `.jpg`, drawn by a script that stayed
+  in the scratchpad), and a text's row has a small picture of its topic
+  (`content/topics/`, `TOPIC_PICTURES`), a progress line once begun and a
+  chevron. Only the light look's colours were changed; whether the other
+  looks become the reference's brown, sage and black is the owner's to say.
+  The cover set in type of an own book is unchanged. Seen in the browser
+  (light look, five tabs, no card due, no saved word); `boxShadow` on
+  Android and everything else not on the phone.
 - Colours come from `src/components/theme.tsx` (`light` and `dark` palettes);
   never hard-code a colour in a screen. Each file declares
   `const makeStyles = (colors: Palette) => StyleSheet.create({...})` and calls

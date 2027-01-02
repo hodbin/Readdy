@@ -101,7 +101,7 @@ const makeStyles = (colors: Palette) =>
       gap: spacing.xs,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
-      borderRadius: radius.md,
+      borderRadius: radius.pill,
       borderWidth: 1,
     },
     compact: { minHeight: 44, paddingVertical: 0 },

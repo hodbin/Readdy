@@ -1,54 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" width="600" height="870">
-<defs>
-<clipPath id="d"><rect x="184" y="362" width="232" height="382"/></clipPath>
-<clipPath id="f"><rect x="0" y="744" width="600" height="126"/></clipPath>
-</defs>
-<rect width="600" height="870" fill="#1D2A2C"/>
-<text x="300" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-style="italic" fill="#E9DFC6">The</text>
-<text x="300" y="206" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="98" font-weight="bold" fill="#E9DFC6">Monkey’s</text>
-<text x="300" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="98" font-weight="bold" fill="#E9DFC6">Paw</text>
-<!-- floor -->
-<rect x="0" y="744" width="600" height="126" fill="#141E20"/>
-<g clip-path="url(#f)"><ellipse cx="121" cy="770" rx="104" ry="16" fill="#2A3A3B"/></g>
-<!-- door frame -->
-<rect x="170" y="348" width="260" height="396" fill="#141E20"/>
-<!-- door, lit from the candle on the floor -->
-<g clip-path="url(#d)">
-<rect x="184" y="362" width="232" height="382" fill="#6F6040"/>
-<circle cx="120" cy="720" r="330" fill="#A88D55"/>
-<circle cx="120" cy="720" r="210" fill="#D2B36C"/>
-<g fill="none" stroke="#1D2A2C" stroke-opacity="0.4" stroke-width="4">
-<rect x="208" y="388" width="82" height="150"/>
-<rect x="310" y="388" width="82" height="150"/>
-<rect x="208" y="578" width="82" height="140"/>
-<rect x="310" y="578" width="82" height="140"/>
-</g>
-</g>
-<!-- bolt, high up -->
-<g fill="#141E20">
-<rect x="336" y="374" width="94" height="10" rx="2"/>
-<rect x="344" y="368" width="12" height="22" rx="2"/>
-<rect x="392" y="368" width="12" height="22" rx="2"/>
-<circle cx="372" cy="379" r="8"/>
-<circle cx="402" cy="522" r="8"/>
-</g>
-<!-- chair pulled to the door, under the bolt -->
-<g fill="#141E20">
-<rect x="318" y="548" width="10" height="200"/>
-<rect x="384" y="548" width="10" height="200"/>
-<rect x="318" y="548" width="76" height="14"/>
-<rect x="318" y="590" width="76" height="10"/>
-<rect x="337" y="560" width="6" height="32"/>
-<rect x="353" y="560" width="6" height="32"/>
-<rect x="369" y="560" width="6" height="32"/>
-<path d="M314 658 H398 L410 676 H302 Z"/>
-<rect x="302" y="676" width="108" height="8"/>
-<rect x="304" y="684" width="10" height="88"/>
-<rect x="398" y="684" width="10" height="88"/>
-</g>
-<!-- candle on the floor -->
-<rect x="112" y="724" width="18" height="44" fill="#E9DFC6"/>
-<path d="M121 684 C134 702 131 722 121 722 C111 722 108 702 121 684 Z" fill="#E2C47A"/>
-<rect x="98" y="768" width="46" height="7" rx="2" fill="#9A4A2E"/>
-<text x="300" y="834" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="3" fill="#E9DFC6">W. W. JACOBS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="870" viewBox="0 0 600 870" font-family="'EB Garamond', Georgia, serif" text-anchor="middle"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .5 0"/></filter>
+<filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".006 .02" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .9  0 0 0 .9 -.25"/></filter></defs>
+<g filter="url(#rough)"><rect x="-30" y="-30" width="660" height="930" fill="#231c18"/><g transform="translate(-12 -12) scale(1.04)"><rect width="600" height="870" fill="#231c18"/><circle cx="140" cy="130" r="9" fill="#b8975a"/><circle cx="300" cy="90" r="9" fill="#b8975a"/><circle cx="460" cy="130" r="9" fill="#b8975a"/><path d="M0 470C160 380 380 400 600 450V870H0Z" fill="#8a6a4a"/><path d="M250 410v-90l70-56 70 56v90Z" fill="#d9c8ae"/><path d="M236 326l84-68 84 68" fill="none" stroke="#3b2c26" stroke-width="14" stroke-linejoin="round"/><rect x="308" y="346" width="24" height="34" fill="#b8975a"/><path d="M320 440C300 500 380 520 330 600" fill="none" stroke="#f1e8da" stroke-width="16" stroke-linecap="round"/><path d="M0 560C180 510 380 610 600 540V870H0Z" fill="#5d6f5a"/><path d="M0 800C160 760 300 830 600 790V870H0Z" fill="#d9c8ae"/></g></g>
+<rect width="600" height="870" filter="url(#wash)" opacity=".5"/><rect width="600" height="870" filter="url(#grain)" opacity=".55"/><g fill="#f1e8da"><text x="300" y="606" font-size="21" letter-spacing="7">THE</text>
+<text x="300" y="668" font-size="51.7" letter-spacing="7">MONKEY’S PAW</text>
+
+<text x="300" y="768" font-size="17" letter-spacing="6">W. W. JACOBS</text></g></svg>

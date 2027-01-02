@@ -4,10 +4,12 @@ import { useTranslation } from 'react-i18next';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useRouter, type Href } from 'expo-router';
-import { Pressable, View, type ColorValue } from 'react-native';
+import { Pressable, Text, View, type ColorValue } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { columnStyle, useGutter } from '@/components/column';
-import { readingFont, spacing, useTheme } from '@/components/theme';
+import { useDisplayFont } from '@/components/displayFont';
+import { spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
 import { getReviewQueue } from '@/db/reviewCards';
@@ -19,6 +21,27 @@ import { setDueCount, useDueCount } from '@/review/dueStore';
 const TAB_FADE_MS = 180;
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** The room of a tab's header under the status bar: the app's name small, the tab's title large. */
+const HEADER = 84;
+
+/** A tab's title: the app's name in small spaced capitals, the title large under it. */
+function TabTitle({ children }: { children: string }) {
+  const { colors } = useTheme();
+  const display = useDisplayFont();
+  return (
+    <View>
+      <Text style={{ fontSize: 10.5, letterSpacing: 3.2, color: colors.muted }}>READDY</Text>
+      <Text
+        style={{ fontFamily: display, fontSize: 30, lineHeight: 38, color: colors.text }}
+        numberOfLines={1}
+        accessibilityRole="header"
+      >
+        {children}
+      </Text>
+    </View>
+  );
+}
 
 /** An icon in the header that opens another screen. */
 function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: string }) {
@@ -40,6 +63,7 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
 export default function TabsLayout() {
   const { colors } = useTheme();
   const gutter = useGutter();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const db = useDb();
   const dueCount = useDueCount();
@@ -90,9 +114,10 @@ export default function TabsLayout() {
         // A tab fades into the next one (a trial, the owner 2026-12-31).
         animation: 'fade',
         transitionSpec: { animation: 'timing', config: { duration: TAB_FADE_MS } },
-        headerStyle: { backgroundColor: colors.background },
+        headerStyle: { backgroundColor: colors.background, height: insets.top + HEADER },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: readingFont, fontWeight: '600' },
+        headerTitle: TabTitle,
+        headerTitleAlign: 'left',
         headerShadowVisible: false,
         headerRight: settingsLink,
         // The title and the last icon stand on the lines of the content under them.
@@ -106,13 +131,13 @@ export default function TabsLayout() {
           borderTopColor: colors.border,
           elevation: 0,
         },
-        tabBarActiveTintColor: colors.text,
+        tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontSize: 12 },
         // Beside the icon, not on it.
         tabBarBadgeStyle: {
-          backgroundColor: colors.text,
-          color: colors.background,
+          backgroundColor: colors.primary,
+          color: colors.onPrimary,
           fontSize: 12,
           marginLeft: 8,
           marginTop: -2,
