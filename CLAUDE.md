@@ -1200,12 +1200,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   by Skia, `src/device/coverPixels.ts`, never run in a session; worked out
   the first time the book stands on the home tab and kept by the file's
   name, `src/db/coverToneStore.ts`). Its chapters are taken in the order of their row ids.
-  Not seen in the browser or on the phone. The light lies behind every
-  tab's page since 2027-01-02 (the owner; `src/components/pageLight.ts`:
-  the home tab tells the colours with `setLightTones`, the tabs' scenes
-  and the books tab's stack take `usePageLight` as part of their style;
-  tab headers, the tab bar and the hiding top bars of the texts and words
-  tabs stay solid). The books are a tab of their own
+  Not seen in the browser or on the phone. The light in the
+  book's colours is the home tab's alone (the owner, 2027-01-02, who had
+  it behind every tab for a few hours and took that back;
+  `usePageLight` in `src/components/pageLight.ts`); the other tabs are
+  plain paper. The same day the lettering of a cover set in type was made
+  smaller, the author's name always smaller than the title, and it no
+  longer grows with the phone's font size (not seen on the phone). The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the

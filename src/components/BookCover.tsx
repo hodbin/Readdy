@@ -36,6 +36,10 @@ export function BookCover({
   }
   const cloth = coverTone(tone ?? seedOf(title));
   const ink = coverInk(cloth);
+  // About nine capitals fit on a line of the label: a title with a longer word
+  // is set smaller, so that the word is not cut in two.
+  const longest = Math.max(...title.split(/\s+/).map((word) => word.length));
+  const size = unit * Math.min(1, Math.max(0.7, 9.3 / longest));
   return (
     <View
       style={[styles.cover, { width, height: width * 1.45, backgroundColor: cloth }]}
@@ -62,11 +66,13 @@ export function BookCover({
             <Text
               style={[
                 styles.title,
-                { fontSize: 10.5 * unit, lineHeight: 15 * unit, letterSpacing: 2.4 * unit },
+                { fontSize: 8.5 * size, lineHeight: 12.5 * size, letterSpacing: 1.6 * size },
               ]}
               numberOfLines={6}
               adjustsFontSizeToFit
-              minimumFontScale={0.5}
+              // A long title shrinks to fit, but never to the size of the author's name.
+              minimumFontScale={0.85}
+              allowFontScaling={false}
             >
               {title.toUpperCase()}
             </Text>
@@ -76,9 +82,10 @@ export function BookCover({
                 <Text
                   style={[
                     styles.author,
-                    { fontSize: 6 * unit, lineHeight: 9 * unit, letterSpacing: 1.4 * unit },
+                    { fontSize: 4.8 * unit, lineHeight: 7.2 * unit, letterSpacing: 0.9 * unit },
                   ]}
                   numberOfLines={2}
+                  allowFontScaling={false}
                 >
                   {author.toUpperCase()}
                 </Text>
