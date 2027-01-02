@@ -1006,7 +1006,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   files to APK 1.10.0 is not known: `expo-font` is in that APK).
 - **Designs of the whole app** ("Temalar", asked by the owner
   2027-01-02, who means to have three or four and let the reader choose):
-  a design is apart from the five looks. `Design` (`classic`, `museum`, `brand`, `nature`) is
+  a design is apart from the five looks. `Design` (`classic`, `museum`, `brand`, `nature`, `winter`) is
   kept with kv-store (`src/db/designStore.ts`) and handed out by the theme
   (`useTheme().design`, `setDesign`); a box at the end of the home tab
   leads to `src/app/themes.tsx`, where one is chosen. The first extra one
@@ -1071,6 +1071,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   used. Seen in the browser (light look: home, texts, books); not the
   review and words tabs closely, not the dark looks, not on the phone
   (the gradient over the forest may not be drawn on Android).
+  **"Winter"** is the fifth design (2027-01-02; the owner gave a palette
+  over a snowy mountain and a travel site as references and approved the
+  twentieth sheet): palette `winter` (snow white, steel blue, navy as ink
+  and accent, boxes with a radius of 14). The designs with a picture
+  behind the tabs share `scene` of the theme (`Scene`: ink, tab bar,
+  ground, how much of the height the picture takes, shades, `plain` for
+  titles in a bold sans face; `forest` is true for both): Winter's
+  mountain takes the upper 0.64 of the screen and ends in steel blue. A
+  book's cover is a photograph over a white panel with the number, the
+  title in bold sans and "by" the author (`WINTER_COVERS`); a text's row
+  has a mountain photograph (`winterPicture`, not matched to the topic).
+  The pictures are nineteenth-century photographs from the Met's open
+  collection, toned blue in a session (`content/winter/`, 25 pictures,
+  about 790 KB, `SOURCES.md`; the same note on the policy page holds);
+  the owner's reference pictures are not used. Only the tab titles and
+  the day are sans; titles inside the boxes stay serif. Seen in the
+  browser (light look: home, books); not the other tabs closely, not the
+  dark looks, not on the phone.
   **The main design is black and white since 2027-01-02** (the owner
   chose it from drawn proposals, the fourth of the thirteenth sheet, and
   it replaces the cream and gold of "The look since 2027-01-02" in the

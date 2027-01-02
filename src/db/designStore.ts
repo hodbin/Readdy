@@ -4,7 +4,7 @@ import { Storage } from 'expo-sqlite/kv-store';
  * A design of the whole app: the plain one, or one with pictures and shapes
  * of its own (the owner, 2027-01-02: a few of them, the reader chooses).
  */
-export const DESIGNS = ['classic', 'museum', 'brand', 'nature'] as const;
+export const DESIGNS = ['classic', 'museum', 'brand', 'nature', 'winter'] as const;
 export type Design = (typeof DESIGNS)[number];
 
 const KEY = 'design';

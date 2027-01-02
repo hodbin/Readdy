@@ -609,13 +609,15 @@
       "classic": "Readdy",
       "museum": "Müze",
       "brand": "Brand",
-      "nature": "Forest"
+      "nature": "Forest",
+      "winter": "Winter"
     },
     "about": {
       "classic": "Sade kâğıt, mürekkep ve altın.",
       "museum": "Eski ustaların tabloları, bilet biçiminde kitap kapakları, galeri duvarı rengi.",
       "brand": "Sepya fotoğraflar, ince büyük harfli başlıklar, bej kartlar.",
-      "nature": "Güneşli bir orman, krem kutular, koyu yeşil; kapaklarda manzara tabloları."
+      "nature": "Güneşli bir orman, krem kutular, koyu yeşil; kapaklarda manzara tabloları.",
+      "winter": "Karlı bir dağ, beyaz kutular, çelik mavisi ve lacivert; kapaklarda mavi tonlu dağ fotoğrafları."
     },
     "chosen": "Seçili",
     "choose": "Bu temayı seç",

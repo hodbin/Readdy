@@ -18,7 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { columnStyle, useGutter } from '@/components/column';
 import { useDisplayFont } from '@/components/displayFont';
 import { mixHex } from '@/components/mix';
-import { museumHero, natureForest, spacing, useTheme } from '@/components/theme';
+import { museumHero, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
 import { getReviewQueue } from '@/db/reviewCards';
@@ -27,6 +27,7 @@ import { syncReminders } from '@/device/reminders';
 import { setDueCount, useDueCount } from '@/review/dueStore';
 
 import { NATURE_FOREST } from '../../../content/nature';
+import { WINTER_MOUNTAIN } from '../../../content/winter';
 
 /** How long one tab takes to fade into another. */
 const TAB_FADE_MS = 180;
@@ -38,16 +39,20 @@ const HEADER = 84;
 
 /** A tab's title: the app's name in small spaced capitals, the title large under it. */
 function TabTitle({ children }: { children: string }) {
-  const { colors, forest } = useTheme();
+  const { colors, forest, scene } = useTheme();
   const display = useDisplayFont();
-  const ink = forest ? natureForest.ink : colors.text;
+  const ink = scene?.ink ?? colors.text;
   return (
     <View>
       <Text style={{ fontSize: 10.5, letterSpacing: 3.2, color: forest ? ink : colors.muted }}>
         READDY
       </Text>
       <Text
-        style={{ fontFamily: display, fontSize: 30, lineHeight: 38, color: ink }}
+        style={
+          scene?.plain
+            ? { fontSize: 28, lineHeight: 38, fontWeight: '700', letterSpacing: -0.5, color: ink }
+            : { fontFamily: display, fontSize: 30, lineHeight: 38, color: ink }
+        }
         numberOfLines={1}
         accessibilityRole="header"
       >
@@ -59,7 +64,7 @@ function TabTitle({ children }: { children: string }) {
 
 /** An icon in the header that opens another screen. */
 function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: string }) {
-  const { colors, forest } = useTheme();
+  const { colors, scene } = useTheme();
   return (
     <Link href={href} asChild>
       <Pressable
@@ -68,7 +73,7 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
         accessibilityLabel={label}
         style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md }}
       >
-        <Ionicons name={icon} size={22} color={forest ? natureForest.ink : colors.text} />
+        <Ionicons name={icon} size={22} color={scene?.ink ?? colors.text} />
       </Pressable>
     </Link>
   );
@@ -81,11 +86,12 @@ const SHEET = 20;
 const ARCHES = 74;
 
 export default function TabsLayout() {
-  const { colors, design, mono, forest } = useTheme();
+  const { colors, design, mono, forest, scene } = useTheme();
+  const picture = design === 'winter' ? WINTER_MOUNTAIN : NATURE_FOREST;
   // A bar with round ends that stands clear of the screen's edges.
   const floating = mono || forest;
-  const barColor = forest ? natureForest.bar : colors.text;
-  const barInk = forest ? natureForest.ink : colors.onPrimary;
+  const barColor = scene?.bar ?? colors.text;
+  const barInk = scene?.ink ?? colors.onPrimary;
   const museum = design === 'museum';
   const gutter = useGutter();
   const insets = useSafeAreaInsets();
@@ -146,18 +152,25 @@ export default function TabsLayout() {
         },
         // The nature design: the header lies on the forest, and the page
         // begins under it with round corners.
-        ...(forest && {
+        ...(scene && {
           headerBackground: () => (
-            <View style={{ flex: 1, justifyContent: 'flex-end', overflow: 'hidden' }}>
-              {/* The same forest as behind the tabs, so that the two meet. */}
+            <View
+              style={{
+                flex: 1,
+                justifyContent: 'flex-end',
+                overflow: 'hidden',
+                backgroundColor: scene.ground,
+              }}
+            >
+              {/* The same picture as behind the tabs, so that the two meet. */}
               <Image
-                source={NATURE_FOREST}
+                source={picture}
                 style={{
                   position: 'absolute',
                   top: 0,
                   left: 0,
                   width: '100%',
-                  height: screen.height,
+                  height: screen.height * scene.tall,
                 }}
                 resizeMode="cover"
               />
@@ -168,15 +181,15 @@ export default function TabsLayout() {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  backgroundColor: natureForest.shade,
+                  backgroundColor: scene.veil,
                 }}
               />
               <View
                 style={{
                   height: SHEET,
                   backgroundColor: colors.background,
-                  borderTopLeftRadius: 24,
-                  borderTopRightRadius: 24,
+                  borderTopLeftRadius: Math.max(scene.corner, 18),
+                  borderTopRightRadius: Math.max(scene.corner, 18),
                 }}
               />
             </View>
@@ -290,20 +303,26 @@ export default function TabsLayout() {
       />
     </Tabs>
   );
-  if (!forest) return tabs;
+  if (!scene) return tabs;
   // The nature design: a forest lies behind every tab, darker towards the foot.
   return (
-    <View style={{ flex: 1, backgroundColor: natureForest.bar }}>
+    <View style={{ flex: 1, backgroundColor: scene.ground }}>
       <Image
-        source={NATURE_FOREST}
-        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+        source={picture}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: `${scene.tall * 100}%`,
+        }}
         resizeMode="cover"
       />
       <View
         style={[
           StyleSheet.absoluteFill,
           {
-            backgroundImage: `linear-gradient(${natureForest.shade}, rgba(16, 24, 15, 0) 25%, ${natureForest.shade} 60%, ${natureForest.shadeLow})`,
+            backgroundImage: scene.gradient,
           },
         ]}
       />

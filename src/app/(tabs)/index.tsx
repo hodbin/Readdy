@@ -24,7 +24,6 @@ import {
   boxLook,
   brandPanel,
   museumHero,
-  natureForest,
   readingFont,
   spacing,
   useTheme,
@@ -93,7 +92,7 @@ interface Loaded {
  */
 export default function HomeScreen() {
   const { colors, styles } = useThemed(makeStyles);
-  const { design, mono, forest } = useTheme();
+  const { design, mono, forest, scene } = useTheme();
   const museum = design === 'museum';
   const { t } = useTranslation();
   const db = useDb();
@@ -264,15 +263,18 @@ export default function HomeScreen() {
           )}
           <View style={[styles.bar, museum && styles.barOnHero, forest && styles.barOnForest]}>
             <View style={styles.body}>
-              <Text style={[styles.brand, museum && styles.brandOnHero, forest && styles.onForest]}>
+              <Text
+                style={[styles.brand, museum && styles.brandOnHero, scene && { color: scene.ink }]}
+              >
                 READDY
               </Text>
               <Text
                 style={[
                   styles.day,
-                  { fontFamily: display },
+                  !scene?.plain && { fontFamily: display },
                   museum && styles.onHero,
-                  forest && styles.onForest,
+                  scene && { color: scene.ink },
+                  scene?.plain && styles.plainDay,
                 ]}
                 numberOfLines={museum ? 2 : 1}
                 accessibilityRole="header"
@@ -296,7 +298,7 @@ export default function HomeScreen() {
               <Ionicons
                 name="settings-outline"
                 size={22}
-                color={museum ? museumHero.ink : forest ? natureForest.ink : colors.text}
+                color={museum ? museumHero.ink : (scene?.ink ?? colors.text)}
               />
             </Pressable>
           </View>
@@ -549,7 +551,7 @@ const makeStyles = (colors: Palette) =>
     // The nature design: the forest behind the tabs shows through the page.
     clear: { backgroundColor: 'transparent' },
     barOnForest: { height: 150, alignItems: 'flex-end', paddingBottom: spacing.md },
-    onForest: { color: natureForest.ink },
+    plainDay: { fontWeight: '700', fontSize: 27, letterSpacing: -0.5 },
     lastOnForest: {
       alignSelf: 'center',
       paddingHorizontal: spacing.lg,

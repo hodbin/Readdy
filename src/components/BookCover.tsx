@@ -4,6 +4,7 @@ import { COVER_LABEL, COVER_LABEL_INK, coverInk, coverTone, seedOf } from './cov
 import { BRAND_COVERS } from '../../content/brand';
 import { MUSEUM_COVERS } from '../../content/museum';
 import { NATURE_COVERS } from '../../content/nature';
+import { WINTER_COVERS } from '../../content/winter';
 import { useDisplayFont } from './displayFont';
 import { readingFont, useTheme, useThemed, type Palette } from './theme';
 
@@ -92,6 +93,57 @@ export function BookCover({
             {author}
           </Text>
         )}
+      </View>
+    );
+  }
+  const peak = design === 'winter' && book !== undefined ? WINTER_COVERS[book] : undefined;
+  if (peak !== undefined && book !== undefined) {
+    // The winter design: a photograph over a white panel with the book's
+    // number, its title and the author.
+    const number = Object.keys(WINTER_COVERS).indexOf(book);
+    const small = width < 100;
+    return (
+      <View
+        style={[styles.card, styles.snow, { width, height: width * 1.45 }]}
+        accessibilityLabel={`${title}, ${author}`}
+      >
+        <Image source={peak} style={styles.snowPicture} resizeMode="cover" />
+        <View style={{ flex: 1, padding: (small ? 6 : 8) * unit }}>
+          {!small && (
+            <Text
+              style={[styles.snowNote, { fontSize: 5.6 * unit, marginBottom: 2.5 * unit }]}
+              allowFontScaling={false}
+            >
+              {`Nº ${String(number + 1).padStart(2, '0')}`}
+            </Text>
+          )}
+          <Text
+            style={{
+              color: SNOW_INK,
+              fontWeight: '700',
+              fontSize: (small ? 10 : 8.8) * unit,
+              lineHeight: (small ? 11.5 : 10.4) * unit,
+            }}
+            numberOfLines={3}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+            allowFontScaling={false}
+          >
+            {title}
+          </Text>
+          {!small && (
+            <Text
+              style={[
+                styles.snowNote,
+                { fontSize: 6.2 * unit, position: 'absolute', left: 8 * unit, bottom: 6 * unit },
+              ]}
+              numberOfLines={1}
+              allowFontScaling={false}
+            >
+              {`by ${author}`}
+            </Text>
+          )}
+        </View>
       </View>
     );
   }
@@ -359,6 +411,10 @@ const TICKETS = [
   ['#2F2A24', '#EAD9B4'],
 ] as const;
 
+// The ink of the winter design's covers and of their small lines.
+const SNOW_INK = '#1F3244';
+const SNOW_QUIET = '#4F6A7A';
+
 // The label of the nature design's covers and its ink.
 const LABEL = '#F3EDDC';
 const LABEL_INK = '#1F2D1F';
@@ -390,6 +446,9 @@ const makeStyles = (colors: Palette) =>
     },
     card: { boxShadow: `0 6 12 -6 ${colors.shade}` },
     cardNote: { opacity: 0.7 },
+    snow: { overflow: 'hidden', borderRadius: 4, backgroundColor: '#FFFFFF' },
+    snowPicture: { width: '100%', height: '58%' },
+    snowNote: { fontFamily: readingFont, fontStyle: 'italic', color: SNOW_QUIET },
     landscape: { overflow: 'hidden', borderRadius: 4, backgroundColor: LABEL_INK },
     landscapePicture: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
     landscapeLabel: { position: 'absolute', backgroundColor: LABEL },

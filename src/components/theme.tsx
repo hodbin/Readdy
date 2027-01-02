@@ -321,16 +321,78 @@ const nature: Palette = {
   glassBar: 'rgba(24, 36, 26, 0.45)',
 };
 
+/**
+ * The light look of the winter design: snow white, steel blue and a dark
+ * navy as ink and accent. Behind its tabs lies a mountain (`scene`).
+ */
+const winter: Palette = {
+  ...light,
+  shade: 'rgba(11, 24, 36, 0.35)',
+  badgeText: '#4F6A7A',
+  backdrop: 'rgba(22, 40, 58, 0.5)',
+  background: '#F2F5F7',
+  surface: '#FFFFFF',
+  inset: '#E1E8EC',
+  text: '#1F3244',
+  muted: '#4F6A7A',
+  border: '#D3DDE3',
+  sheetEdge: '#D3DDE3',
+  primary: '#1F3244',
+  onPrimary: '#FFFFFF',
+  selected: '#CBD8E0',
+  selectedCard: '#E4EBEF',
+  badge: '#E1E8EC',
+  glass: 'rgba(255, 255, 255, 0.96)',
+  glassEdge: 'rgba(255, 255, 255, 0.96)',
+  glassBar: 'rgba(31, 50, 68, 0.45)',
+};
+
 /** The light looks of the designs that have one of their own. */
-const DESIGN_LIGHT: Partial<Record<Design, Palette>> = { museum, brand, nature };
+const DESIGN_LIGHT: Partial<Record<Design, Palette>> = { museum, brand, nature, winter };
+
+/**
+ * A picture behind the tabs (the nature and winter designs, light look):
+ * the type over it, the tab bar, the ground where the picture ends, how
+ * much of the screen's height the picture takes, and the shades on it.
+ */
+export interface Scene {
+  ink: string;
+  bar: string;
+  ground: string;
+  tall: number;
+  veil: string;
+  gradient: string;
+  /** Titles over the picture in a bold sans face instead of the display serif. */
+  plain: boolean;
+  corner: number;
+}
+
+const winterMountain: Scene = {
+  ink: '#FFFFFF',
+  bar: '#1F3244',
+  ground: '#5F829A',
+  tall: 0.64,
+  veil: 'rgba(27, 47, 64, 0.45)',
+  gradient:
+    'linear-gradient(rgba(27, 47, 64, 0.53), rgba(27, 47, 64, 0.2) 30%, rgba(95, 130, 154, 0.4) 46%, #5F829A 64%, #587B93)',
+  plain: true,
+  corner: 14,
+};
 
 /** The nature design's forest: the type over it, its tab bar and the shade that lies on it. */
-export const natureForest = {
+const natureForest: Scene = {
   ink: '#F3EDDC',
   bar: '#18241A',
-  shade: 'rgba(16, 24, 15, 0.2)',
-  shadeLow: 'rgba(18, 28, 18, 0.7)',
+  ground: '#18241A',
+  tall: 1,
+  veil: 'rgba(16, 24, 15, 0.2)',
+  gradient:
+    'linear-gradient(rgba(16, 24, 15, 0.2), rgba(16, 24, 15, 0) 25%, rgba(16, 24, 15, 0.2) 60%, rgba(18, 28, 18, 0.7))',
+  plain: false,
+  corner: 24,
 };
+
+const SCENES: Partial<Record<Design, Scene>> = { nature: natureForest, winter: winterMountain };
 
 /** The panel beside the photograph in the brand design's book box, with its ink: the same in every look. */
 export const brandPanel = { ground: '#C9B8A4', ink: '#2B2623', quiet: '#5D5146' };
@@ -357,7 +419,7 @@ export const boxLook = (colors: Palette) =>
     borderWidth: 1,
     borderColor: colors.glassEdge,
     // The main design's light look has rounder boxes.
-    borderRadius: colors === light || colors === nature ? 24 : radius.box,
+    borderRadius: colors === light || colors === nature ? 24 : colors === winter ? 14 : radius.box,
     backgroundColor: colors.glass,
     boxShadow: `0 8 18 -10 ${colors.shade}`,
   }) as const;
@@ -386,8 +448,9 @@ interface Theme {
   dark: boolean;
   /** The main design in its light look: black and white, with a tab bar of its own. */
   mono: boolean;
-  /** The nature design in its light look: a forest lies behind the tabs. */
+  /** A design with a picture behind the tabs, in its light look (the same as `scene !== null`). */
   forest: boolean;
+  scene: Scene | null;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
   /** The design of the whole app; pictures and shapes go by it. */
@@ -400,6 +463,7 @@ const ThemeContext = createContext<Theme>({
   dark: false,
   mono: true,
   forest: false,
+  scene: null,
   preference: 'system',
   setPreference: () => {},
   design: 'classic',
@@ -471,7 +535,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       colors: (look === 'light' ? DESIGN_LIGHT[design] : undefined) ?? palettes[look],
       dark: !LIGHT_LOOKS.includes(look),
       mono: design === 'classic' && look === 'light',
-      forest: design === 'nature' && look === 'light',
+      forest: look === 'light' && SCENES[design] !== undefined,
+      scene: (look === 'light' ? SCENES[design] : undefined) ?? null,
       preference,
       setPreference,
       design,
