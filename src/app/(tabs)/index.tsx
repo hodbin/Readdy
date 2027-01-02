@@ -53,7 +53,7 @@ import {
   summariseWeek,
   type WeekSummary,
 } from '@/review/summary';
-import { setLightTones, usePageLight } from '@/components/pageLight';
+import { usePageLight } from '@/components/pageLight';
 import { PRESS_DELAY } from '@/components/pressDelay';
 
 /** A book of the app or of the user's own, as the home tab shows it. */
@@ -223,10 +223,7 @@ export default function HomeScreen() {
   // The light behind the boxes takes the colours of the book's cover (the
   // owner, 2027-01-01); without a book, the look's own.
   const tones = coverFile ? (getCoverTones(coverFile) ?? undefined) : book?.book.tones;
-  useEffect(() => {
-    if (data) setLightTones(tones);
-  }, [data, tones]);
-  const glow = usePageLight();
+  const glow = usePageLight(tones);
 
   if (!data) return <View />;
 

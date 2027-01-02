@@ -1,28 +1,12 @@
 /**
- * The soft light behind a tab's page: three gradients in the colours of the
- * book on the home tab, else in the look's own. The home tab says which
- * colours; every tab's scene takes the same light (the owner, 2027-01-02).
+ * The soft light behind the home tab's page: three gradients in the colours of
+ * the book shown there, else in the look's own. Only the home tab has it; the
+ * other tabs are plain paper (the owner, 2027-01-02).
  */
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo } from 'react';
 
 import { isDarkHex, mixHex } from './mix';
 import { useTheme, type Palette } from './theme';
-
-let tones: readonly string[] | null = null;
-const listeners = new Set<() => void>();
-
-/** The two colours of the book shown on the home tab; null for the look's own light. */
-export function setLightTones(next: readonly string[] | null | undefined): void {
-  const value = next && next.length > 1 ? next : null;
-  if (value?.join() === tones?.join()) return;
-  tones = value;
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
 
 /** The light as a style: book colours are mixed into the page colour, less in a dark look. */
 export function lightOf(
@@ -42,12 +26,8 @@ export function lightOf(
   };
 }
 
-export function usePageLight(): { backgroundImage: string } {
+/** @param tones the two colours of the book; without them the look's own light */
+export function usePageLight(tones: readonly string[] | undefined): { backgroundImage: string } {
   const { colors } = useTheme();
-  const book = useSyncExternalStore(
-    subscribe,
-    () => tones,
-    () => tones,
-  );
-  return useMemo(() => lightOf(colors, book), [colors, book]);
+  return useMemo(() => lightOf(colors, tones && tones.length > 1 ? tones : null), [colors, tones]);
 }

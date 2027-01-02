@@ -7,7 +7,6 @@ import { Link, useRouter, type Href } from 'expo-router';
 import { Pressable, View, type ColorValue } from 'react-native';
 
 import { columnStyle, useGutter } from '@/components/column';
-import { usePageLight } from '@/components/pageLight';
 import { readingFont, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
@@ -41,7 +40,6 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
 export default function TabsLayout() {
   const { colors } = useTheme();
   const gutter = useGutter();
-  const light = usePageLight();
   const { t } = useTranslation();
   const db = useDb();
   const dueCount = useDueCount();
@@ -102,8 +100,7 @@ export default function TabsLayout() {
         headerRightContainerStyle: { paddingRight: spacing.sm },
         // On a tablet a tab is a column in the middle, not the whole width;
         // its header lies inside the column too.
-        // The home tab's light lies behind every tab's page.
-        sceneStyle: [{ backgroundColor: colors.background }, light, columnStyle(gutter)],
+        sceneStyle: [{ backgroundColor: colors.background }, columnStyle(gutter)],
         tabBarStyle: {
           backgroundColor: colors.background,
           borderTopColor: colors.border,
