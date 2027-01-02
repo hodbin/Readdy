@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { columnStyle, useGutter } from '@/components/column';
 import { useDisplayFont } from '@/components/displayFont';
+import { mixHex } from '@/components/mix';
 import { museumHero, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
@@ -64,7 +65,7 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
 const ARCHES = 74;
 
 export default function TabsLayout() {
-  const { colors, design } = useTheme();
+  const { colors, design, mono } = useTheme();
   const museum = design === 'museum';
   const gutter = useGutter();
   const insets = useSafeAreaInsets();
@@ -135,6 +136,18 @@ export default function TabsLayout() {
           borderTopColor: colors.border,
           elevation: 0,
           ...(museum && { height: ARCHES + insets.bottom, paddingHorizontal: 4 }),
+          // The main design's light look: a black bar with round ends that
+          // stands clear of the screen's edges.
+          ...(mono && {
+            backgroundColor: colors.text,
+            borderTopWidth: 0,
+            height: 62,
+            paddingBottom: 0,
+            marginHorizontal: 14,
+            marginTop: 6,
+            marginBottom: Math.max(insets.bottom, 12),
+            borderRadius: 31,
+          }),
         },
         // The museum design: every tab stands under an arch, the open one filled.
         ...(museum && {
@@ -151,13 +164,14 @@ export default function TabsLayout() {
           },
           tabBarActiveBackgroundColor: colors.text,
         }),
-        tabBarActiveTintColor: museum ? museumHero.gilt : colors.primary,
-        tabBarInactiveTintColor: colors.muted,
+        tabBarActiveTintColor: museum ? museumHero.gilt : mono ? colors.onPrimary : colors.primary,
+        // On the black bar a tab that is not open is a grey between the bar and its lettering.
+        tabBarInactiveTintColor: mono ? mixHex(colors.text, colors.onPrimary, 0.55) : colors.muted,
         tabBarLabelStyle: { fontSize: 12 },
         // Beside the icon, not on it.
         tabBarBadgeStyle: {
-          backgroundColor: colors.primary,
-          color: colors.onPrimary,
+          backgroundColor: mono ? colors.onPrimary : colors.primary,
+          color: mono ? colors.primary : colors.onPrimary,
           fontSize: 12,
           marginLeft: 8,
           marginTop: -2,

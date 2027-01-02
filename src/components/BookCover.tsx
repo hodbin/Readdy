@@ -177,6 +177,55 @@ export function BookCover({
       />
     );
   }
+  if (design === 'classic') {
+    // The main design: a plain binding in dark or light grey, a black spine
+    // and a white label. The greys are the cover's own, the same in every look.
+    const ground = BINDINGS[(tone ?? seedOf(title)) % BINDINGS.length];
+    const longest = Math.max(...title.split(/\s+/).map((word) => word.length));
+    const fit = Math.min(1, 9 / longest);
+    return (
+      <View
+        style={[styles.cover, { width, height: width * 1.45, backgroundColor: ground }]}
+        accessibilityLabel={`${title}, ${author}`}
+      >
+        <View style={[styles.bindingSpine, { width: 10 * unit }]} />
+        <View
+          style={[
+            styles.bindingLabel,
+            {
+              left: 19 * unit,
+              right: 9 * unit,
+              top: 20 * unit,
+              paddingVertical: 8 * unit,
+              paddingHorizontal: 4 * unit,
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.bindingTitle,
+              { fontSize: 11 * unit * fit, lineHeight: 12.5 * unit * fit },
+            ]}
+            numberOfLines={5}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+            allowFontScaling={false}
+          >
+            {title}
+          </Text>
+          {author !== '' && (
+            <Text
+              style={[styles.bindingAuthor, { fontSize: 5.4 * unit, marginTop: 4 * unit }]}
+              numberOfLines={2}
+              allowFontScaling={false}
+            >
+              {author}
+            </Text>
+          )}
+        </View>
+      </View>
+    );
+  }
   const cloth = coverTone(tone ?? seedOf(title));
   const ink = coverInk(cloth);
   // A title with a long word is set smaller, so that the word is not cut in
@@ -243,6 +292,10 @@ export function BookCover({
   );
 }
 
+// The main design's bindings, a book taking them in turn, with the spine, the label and its ink.
+const BINDINGS = ['#3A3A3A', '#D9D9D6'] as const;
+const BINDING = { spine: '#111111', label: '#FFFFFF', ink: '#111111', quiet: '#555555' };
+
 // The grounds of the museum's tickets with their ink: sand, pale grey, brick, olive, brown-black.
 // They are the tickets' own and the same in every look.
 const TICKETS = [
@@ -289,6 +342,16 @@ const makeStyles = (colors: Palette) =>
     ticketTitle: { textAlign: 'center', textAlignVertical: 'center' },
     ticketDots: { borderTopWidth: 1, borderStyle: 'dotted', opacity: 0.55 },
     ticketAuthor: { textAlign: 'center' },
+    bindingSpine: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      backgroundColor: BINDING.spine,
+    },
+    bindingLabel: { position: 'absolute', backgroundColor: BINDING.label, alignItems: 'center' },
+    bindingTitle: { fontFamily: readingFont, textAlign: 'center', color: BINDING.ink },
+    bindingAuthor: { textAlign: 'center', color: BINDING.quiet },
     grain: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
     sheen: {
       position: 'absolute',

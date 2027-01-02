@@ -92,7 +92,7 @@ interface Loaded {
  */
 export default function HomeScreen() {
   const { colors, styles } = useThemed(makeStyles);
-  const { design } = useTheme();
+  const { design, mono } = useTheme();
   const museum = design === 'museum';
   const { t } = useTranslation();
   const db = useDb();
@@ -382,7 +382,7 @@ export default function HomeScreen() {
                   unstable_pressDelay={PRESS_DELAY}
                   android_ripple={{ color: colors.border }}
                 >
-                  <View style={styles.sign}>
+                  <View style={[styles.sign, mono && styles.gone]}>
                     <Ionicons name="book-outline" size={20} color={colors.text} />
                   </View>
                   <View style={styles.body}>
@@ -412,7 +412,7 @@ export default function HomeScreen() {
           )}
 
           <View style={[styles.box, styles.line]}>
-            <View style={styles.sign}>
+            <View style={[styles.sign, mono && styles.gone]}>
               <Ionicons
                 name={due > 0 || data.words === 0 ? 'layers-outline' : 'checkmark'}
                 size={20}
@@ -449,7 +449,7 @@ export default function HomeScreen() {
           {suggested.length > 0 && (
             <View style={styles.box}>
               <View style={styles.line}>
-                <View style={styles.sign}>
+                <View style={[styles.sign, mono && styles.gone]}>
                   <Ionicons name="sparkles-outline" size={20} color={colors.text} />
                 </View>
                 <SectionLabel style={[styles.label, styles.body]}>{t('home.forYou')}</SectionLabel>
@@ -483,7 +483,7 @@ export default function HomeScreen() {
 
           <View style={styles.box}>
             <View style={styles.line}>
-              <View style={styles.sign}>
+              <View style={[styles.sign, mono && styles.gone]}>
                 <Ionicons name="stats-chart-outline" size={20} color={colors.text} />
               </View>
               <SectionLabel style={[styles.label, styles.body]}>{t('home.week')}</SectionLabel>
@@ -506,7 +506,7 @@ export default function HomeScreen() {
             android_ripple={{ color: colors.border }}
             accessibilityRole="button"
           >
-            <View style={styles.sign}>
+            <View style={[styles.sign, mono && styles.gone]}>
               <Ionicons name="color-palette-outline" size={20} color={colors.text} />
             </View>
             <View style={styles.body}>
@@ -582,6 +582,8 @@ const makeStyles = (colors: Palette) =>
       ...boxLook(colors),
     },
     line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md - 4 },
+    // The main design's light look has no round signs in its boxes.
+    gone: { display: 'none' },
     sign: {
       width: 38,
       height: 38,

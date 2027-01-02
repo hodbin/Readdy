@@ -22,24 +22,24 @@ import { getSetting, setSetting } from '@/db/settings';
  * colour the app draws comes from here, once for each look.
  */
 const light = {
-  background: '#F3ECE0',
-  surface: '#FAF5EC',
+  background: '#ECECEA',
+  surface: '#FFFFFF',
   /** Slightly sunk areas inside a surface: inputs, answer options. */
-  inset: '#EBE2D3',
-  text: '#1F1B17',
+  inset: '#E4E4E1',
+  text: '#111111',
   // Small muted type keeps a contrast of 4.5 on the page, on `inset` and on `selectedCard`.
-  muted: '#6A6258',
-  border: '#DDD2C0',
+  muted: '#5C5C5C',
+  border: '#DADAD6',
   /** The edge of a sheet that lies over a page of text: plainer to see than a border in the dark looks. */
-  sheetEdge: '#DDD2C0',
+  sheetEdge: '#DADAD6',
   /** The one accent: the main button, the chosen chip, a progress line, the tab that is open. */
-  primary: '#86662F',
-  onPrimary: '#FBF5EA',
+  primary: '#111111',
+  onPrimary: '#FFFFFF',
   /** The word being selected in the reader; pressed states. */
-  selected: '#DDD2C0',
+  selected: '#DADAD6',
   /** Behind a part of a printed page (a figure of a PDF): white in both themes. */
   printed: '#FFFFFF',
-  selectedCard: '#ECE3D4',
+  selectedCard: '#E2E2DF',
   /** Highlight behind a saved word, and its text colour in the reader. */
   saved: '#EFE1B0',
   savedText: '#7A4E12',
@@ -48,24 +48,24 @@ const light = {
   success: '#2E5A3C',
   successTint: '#E6EEE4',
   warning: '#7A4E12',
-  badge: '#E9E0D0',
-  badgeText: '#5A5248',
-  backdrop: 'rgba(31, 27, 23, 0.45)',
+  badge: '#E4E4E1',
+  badgeText: '#4A4A4A',
+  backdrop: 'rgba(17, 17, 17, 0.45)',
   // Kept for the page light, which no screen draws now.
   glowA: '#D3DBE2',
   glowB: '#EBD9A6',
   glowC: '#D9CDBA',
-  // A box: frosted glass a little lighter than the page, with a soft shadow under it.
-  glass: 'rgba(253, 249, 241, 0.82)',
-  glassEdge: 'rgba(255, 255, 255, 0.9)',
+  // A box: white on the grey page, without an edge or a shadow.
+  glass: '#FFFFFF',
+  glassEdge: '#FFFFFF',
   /** The shadow under a box. */
-  shade: 'rgba(60, 45, 25, 0.28)',
+  shade: 'rgba(0, 0, 0, 0)',
   markYellow: '#E2CB86',
   markGreen: '#B4CDA0',
   markPink: '#E0B0BB',
   markBlue: '#A9C3D8',
   /** The page colour, half seen through: a bar of frosted glass over what scrolls under it. */
-  glassBar: 'rgba(243, 236, 224, 0.62)',
+  glassBar: 'rgba(236, 236, 234, 0.62)',
   /** The darker spine of a cover set in type, over the cover's own colour. */
   spine: 'rgba(0, 0, 0, 0.24)',
   /** The light and the shade that lie across a cover set in type. */
@@ -249,6 +249,10 @@ const night: Palette = {
  */
 const museum: Palette = {
   ...light,
+  glassEdge: 'rgba(255, 255, 255, 0.9)',
+  shade: 'rgba(60, 45, 25, 0.28)',
+  badgeText: '#5A5248',
+  backdrop: 'rgba(31, 27, 23, 0.45)',
   background: '#EFE7D8',
   surface: '#F8F3E8',
   inset: '#E6DCC8',
@@ -271,6 +275,9 @@ const museum: Palette = {
  */
 const brand: Palette = {
   ...light,
+  shade: 'rgba(60, 45, 25, 0.28)',
+  badgeText: '#5A5248',
+  backdrop: 'rgba(31, 27, 23, 0.45)',
   background: '#E4DBCF',
   surface: '#F1ECE4',
   inset: '#D9CEBF',
@@ -315,7 +322,8 @@ export const boxLook = (colors: Palette) =>
   ({
     borderWidth: 1,
     borderColor: colors.glassEdge,
-    borderRadius: radius.box,
+    // The main design's light look has rounder boxes.
+    borderRadius: colors === light ? 24 : radius.box,
     backgroundColor: colors.glass,
     boxShadow: `0 8 18 -10 ${colors.shade}`,
   }) as const;
@@ -342,6 +350,8 @@ const THEME_KEY = 'theme';
 interface Theme {
   colors: Palette;
   dark: boolean;
+  /** The main design in its light look: black and white, with a tab bar of its own. */
+  mono: boolean;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
   /** The design of the whole app; pictures and shapes go by it. */
@@ -352,6 +362,7 @@ interface Theme {
 const ThemeContext = createContext<Theme>({
   colors: light,
   dark: false,
+  mono: true,
   preference: 'system',
   setPreference: () => {},
   design: 'classic',
@@ -422,6 +433,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return {
       colors: (look === 'light' ? DESIGN_LIGHT[design] : undefined) ?? palettes[look],
       dark: !LIGHT_LOOKS.includes(look),
+      mono: design === 'classic' && look === 'light',
       preference,
       setPreference,
       design,

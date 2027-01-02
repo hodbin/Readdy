@@ -1053,6 +1053,22 @@ docs/checklists/ step-by-step lists for first-time tasks
   capitals with an italic weekday. A design with covers of its own shows
   the books three in a row. Seen in the browser (light look), not on the
   phone.
+  **The main design is black and white since 2027-01-02** (the owner
+  chose it from drawn proposals, the fourth of the thirteenth sheet, and
+  it replaces the cream and gold of "The look since 2027-01-02" in the
+  light look of the `classic` design): a light grey page, white boxes
+  with a radius of 24 and no edge, shadow or glass (`boxLook` for the
+  `light` palette), black ink as the one accent, no round signs in the
+  home tab's boxes, and a black tab bar with round ends that stands
+  clear of the edges (`mono` of the theme: the classic design in the
+  light look; the bar stays in the flow, nothing scrolls under it). The
+  museum and brand palettes keep their own edge and shadow. The app's
+  books keep their covers. A book without a picture has, in the classic
+  design, a plain binding: dark or light grey in turn, a black spine, a
+  white label with the title and the author (`BINDINGS` in `BookCover`;
+  the cloth binding in twenty colours stays for the other designs). The
+  other four looks are unchanged. Seen in the browser (five tabs, light
+  look); the binding not, the phone not.
 - **Highlighter and notes** (asked by the owner 2027-01-02, apart from
   the saved words and the translations): the rail's brush takes the pen
   and shows a bar of its own at the lower left (four colours, the list
