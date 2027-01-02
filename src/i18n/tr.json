@@ -182,7 +182,20 @@
       "scroll": "Kaydırarak",
       "page": "Sayfa sayfa"
     },
-    "size": "Yazı boyutu"
+    "size": "Yazı boyutu",
+    "pen": "Vurgulama",
+    "penDone": "Vurgulamayı bitir",
+    "penColors": {
+      "yellow": "Sarı",
+      "green": "Yeşil",
+      "pink": "Pembe",
+      "blue": "Mavi"
+    },
+    "marks": "Vurgular ({{n}})",
+    "marksEmpty": "Henüz vurgu yok. Parmağını kelimelerin üzerinde yana doğru kaydır.",
+    "markNote": "Notu aç",
+    "markNotePlaceholder": "Notun (isteğe bağlı)",
+    "markRemove": "Vurguyu kaldır"
   },
   "words": {
     "title": "Kelimeler",

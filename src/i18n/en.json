@@ -182,7 +182,20 @@
       "scroll": "Scrolling",
       "page": "Pages"
     },
-    "size": "Text size"
+    "size": "Text size",
+    "pen": "Highlighter",
+    "penDone": "Put the highlighter away",
+    "penColors": {
+      "yellow": "Yellow",
+      "green": "Green",
+      "pink": "Pink",
+      "blue": "Blue"
+    },
+    "marks": "Highlights ({{n}})",
+    "marksEmpty": "No highlights yet. Slide a finger sideways over the words.",
+    "markNote": "Open the note",
+    "markNotePlaceholder": "Your note (optional)",
+    "markRemove": "Remove highlight"
   },
   "words": {
     "title": "Words",

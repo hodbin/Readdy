@@ -253,6 +253,25 @@ export const MIGRATIONS: Migration[] = [
       ALTER TABLE own_books ADD COLUMN cover TEXT;
     `,
   },
+  {
+    // Words of a text the user marked with a highlighter: a run of words of
+    // one sentence, its colour, and a note of the user's own if there is one.
+    version: 17,
+    sql: `
+      CREATE TABLE highlights (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        text_id    TEXT NOT NULL,
+        paragraph  INTEGER NOT NULL,
+        sentence   INTEGER NOT NULL,
+        from_word  INTEGER NOT NULL,
+        to_word    INTEGER NOT NULL,
+        color      TEXT NOT NULL,
+        note       TEXT,
+        created_at INTEGER NOT NULL
+      );
+      CREATE INDEX highlights_text ON highlights (text_id);
+    `,
+  },
 ];
 
 export async function getSchemaVersion(db: DbDriver): Promise<number> {

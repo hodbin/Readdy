@@ -25,6 +25,7 @@ import {
   ScrollView,
   Share,
   StatusBar,
+  Keyboard,
   StyleSheet,
   Text,
   View,
@@ -68,6 +69,13 @@ import { knownUnits, storeExamples } from '@/content/lexicon';
 import { peekByForm, registerOwnText } from '@/content/meaning';
 import { useDb } from '@/db/DbProvider';
 import type { DbDriver } from '@/db/driver';
+import {
+  addHighlight,
+  listHighlights,
+  removeHighlight,
+  setHighlightColor,
+  setHighlightNote,
+} from '@/db/highlights';
 import { deleteWord, listWords, saveWord, type SavedWord } from '@/db/savedWords';
 import { getSetting, setSetting } from '@/db/settings';
 import {
@@ -128,6 +136,15 @@ import {
   estimateLineCount,
   portionEnd,
 } from '@/reader/layout';
+import {
+  MARK_COLORS,
+  highlightAt,
+  markedKeeper,
+  planStroke,
+  strokeAcross,
+  type Highlight,
+  type MarkColor,
+} from '@/reader/highlights';
 import { entryAtWord, findEntry, savedWordIndexes, wordIndexesOfEntry } from '@/reader/saved';
 import { buildSelection } from '@/reader/selection';
 import {
@@ -172,6 +189,8 @@ const HOLD_MS = 350;
 const PICK_MS = 110;
 /** Movement, in pixels, that turns a touch into a scroll before then. */
 const HOLD_SLOP = 10;
+/** How far a finger goes before the highlighter takes it for a stroke. */
+const PEN_SLOP = 6;
 /** A change has settled when no layout report has come for this long. */
 const SETTLE_QUIET_MS = 400;
 /** The page fades in when no layout report has come for this long. */
@@ -247,7 +266,7 @@ const TRACK_HEIGHT = 44;
 const PAGE_ARROW = 44;
 /** The height of one sign in the rail of options. */
 const RAIL_CELL = 46;
-type RailKey = 'full' | 'bookmark' | 'turn' | 'mode' | 'font' | 'size' | 'theme';
+type RailKey = 'full' | 'pen' | 'bookmark' | 'turn' | 'mode' | 'font' | 'size' | 'theme';
 const PAGE_NUMBER = 60;
 const TRACK_KNOB = 28;
 /** The pager is taken to rest when it has reported nothing for this long. */
@@ -282,6 +301,8 @@ interface ReaderStart {
   place: Anchor | null;
   read: boolean;
   bookmarks: Bookmark[];
+  /** What the user marked with a highlighter in this text. */
+  highlights: Highlight[];
   /** The saved words: those of this text are marked in it. */
   saved: SavedWord[];
   /** When the opening began and how far it had come when the reader was mounted. */
@@ -312,20 +333,22 @@ async function readStart(
   atEntry: boolean,
 ): Promise<Omit<ReaderStart, 'began' | 'screenAt'>> {
   const safe = <T,>(asked: Promise<T>, otherwise: T) => asked.catch(() => otherwise);
-  const [size, face, mode, turn, settle, position, read, bookmarks, saved] = await Promise.all([
-    safe(getSetting(db, FONT_SIZE_SETTING), null),
-    safe(getSetting(db, READER_FONT_SETTING), null).then(async (stored) => {
-      const font = parseReaderFont(stored);
-      return (await loadReaderFont(font)) ? font : 'serif';
-    }),
-    safe(getSetting(db, READER_MODE_SETTING), null),
-    safe(getSetting(db, READER_TURN_SETTING), null),
-    safe(getSetting(db, SETTLE_SETTING), null),
-    atEntry ? null : safe(getReadingPosition(db, textId), null),
-    safe(isTextRead(db, textId), false),
-    safe(listBookmarks(db, textId), []),
-    safe(listWords(db), []),
-  ]);
+  const [size, face, mode, turn, settle, position, read, bookmarks, saved, highlights] =
+    await Promise.all([
+      safe(getSetting(db, FONT_SIZE_SETTING), null),
+      safe(getSetting(db, READER_FONT_SETTING), null).then(async (stored) => {
+        const font = parseReaderFont(stored);
+        return (await loadReaderFont(font)) ? font : 'serif';
+      }),
+      safe(getSetting(db, READER_MODE_SETTING), null),
+      safe(getSetting(db, READER_TURN_SETTING), null),
+      safe(getSetting(db, SETTLE_SETTING), null),
+      atEntry ? null : safe(getReadingPosition(db, textId), null),
+      safe(isTextRead(db, textId), false),
+      safe(listBookmarks(db, textId), []),
+      safe(listWords(db), []),
+      safe(listHighlights(db, textId), []),
+    ]);
   return {
     fontSize: parseFontSize(size),
     font: face,
@@ -339,6 +362,7 @@ async function readStart(
     read,
     bookmarks,
     saved,
+    highlights,
   };
 }
 
@@ -645,6 +669,8 @@ interface BlockWords {
   type: BlockType | null;
   /** The saved words of each sentence of the block. */
   saved: ReadonlySet<number>[];
+  /** The words of each sentence marked with a highlighter, with their colour. */
+  marked: ReadonlyMap<number, MarkColor>[];
   /** The selection when it is in this block. */
   picked: PickedHere | null;
   styles: ReaderStyles;
@@ -686,29 +712,60 @@ function lineGap(
   return Math.max(0, (pageWidth - sum + allowance) / (count - 1));
 }
 
-/** The words of a chunk, with what is saved and what is selected marked. */
+const NO_MARKS: ReadonlyMap<number, MarkColor> = new Map();
+const MARK_STYLE = {
+  yellow: 'markYellow',
+  green: 'markGreen',
+  pink: 'markPink',
+  blue: 'markBlue',
+} as const;
+
+/** The colour of the room after a word: marked when the next word is marked too. */
+function markAfter(
+  marked: ReadonlyMap<number, MarkColor>[],
+  chunk: Chunk & { sentence: number },
+  next: (Chunk & { sentence: number }) | undefined,
+): MarkColor | undefined {
+  const marks = marked[chunk.sentence];
+  const color = marks?.get(chunk.endsAfter);
+  if (!color || !next) return undefined;
+  if (next.sentence === chunk.sentence) return marks.has(chunk.endsAfter + 1) ? color : undefined;
+  // A stroke that runs on into the next sentence.
+  return marked[next.sentence]?.has(0) ? color : undefined;
+}
+
+/** The words of a chunk, with what is saved, highlighted and selected marked. */
 function chunkPieces(
   chunk: Chunk & { sentence: number },
   saved: ReadonlySet<number>[],
+  marked: ReadonlyMap<number, MarkColor>[],
   pickedHere: ReadonlySet<number>,
   styles: ReaderStyles,
 ) {
+  const marks = marked[chunk.sentence] ?? NO_MARKS;
   return chunk.pieces.map((piece, index) => {
     if (piece.wordIndex < 0) {
       // Punctuation between two selected words joins the highlight.
+      const between = marks.has(piece.after + 1) ? marks.get(piece.after) : undefined;
       return isInsideRun(pickedHere, piece.after) ? (
         <Text key={index} style={styles.picked}>
+          {piece.text}
+        </Text>
+      ) : between ? (
+        <Text key={index} style={styles[MARK_STYLE[between]]}>
           {piece.text}
         </Text>
       ) : (
         piece.text
       );
     }
+    const mark = marks.get(piece.wordIndex);
     return (
       <Text
         key={index}
         style={[
           saved[chunk.sentence].has(piece.wordIndex) && styles.saved,
+          mark && styles[MARK_STYLE[mark]],
           pickedHere.has(piece.wordIndex) && styles.picked,
         ]}
       >
@@ -719,7 +776,7 @@ function chunkPieces(
 }
 
 function chunkNode(
-  { p, chunks, type, saved, picked, styles, onChunkLayout }: BlockWords,
+  { p, chunks, type, saved, marked, picked, styles, onChunkLayout }: BlockWords,
   c: number,
   stretch: boolean,
   report = true,
@@ -728,6 +785,12 @@ function chunkNode(
   const s = chunk.sentence;
   const pickedHere = picked && picked.sentence === s ? picked.set : NOTHING_PICKED;
   const spaceIsPicked = isInsideRun(pickedHere, chunk.endsAfter);
+  const spaceMark = markAfter(marked, chunk, chunks[c + 1]);
+  const spaceStyle = spaceIsPicked
+    ? styles.picked
+    : spaceMark
+      ? styles[MARK_STYLE[spaceMark]]
+      : undefined;
   return (
     <Fragment key={c}>
       <Text
@@ -742,13 +805,13 @@ function chunkNode(
         }
         onLayout={report ? (event) => onChunkLayout(p, c, event.nativeEvent.layout) : undefined}
       >
-        {chunkPieces(chunk, saved, pickedHere, styles)}
-        {c < chunks.length - 1 && <Text style={spaceIsPicked && styles.picked}> </Text>}
+        {chunkPieces(chunk, saved, marked, pickedHere, styles)}
+        {c < chunks.length - 1 && <Text style={spaceStyle}> </Text>}
       </Text>
       {stretch && (
         // Takes up the extra space of a justified line; part of the
         // highlight when the words on both sides are selected.
-        <View style={[styles.stretch, spaceIsPicked && styles.picked]} />
+        <View style={[styles.stretch, spaceStyle]} />
       )}
     </Fragment>
   );
@@ -763,7 +826,7 @@ const TextLine = memo(function TextLine({ line, ...words }: BlockWords & { line:
   // about 250 views a screen, this makes about 25). A justified line is
   // spread by giving the space after each word extra room. Where a word is
   // under a finger follows from the kept widths (see rectsOf).
-  const { chunks, type, saved, picked, styles } = words;
+  const { chunks, type, saved, marked, picked, styles } = words;
   const font = type?.font ?? 0;
   const gap = lineGap(line, words.keys, words.known, font, words.pageWidth);
   const last = line.end - 1;
@@ -782,13 +845,15 @@ const TextLine = memo(function TextLine({ line, ...words }: BlockWords & { line:
         const c = line.start + i;
         const pickedHere =
           picked && picked.sentence === chunk.sentence ? picked.set : NOTHING_PICKED;
+        const spaceMark = markAfter(marked, chunk, chunks[c + 1]);
         return (
           <Fragment key={c}>
-            {chunkPieces(chunk, saved, pickedHere, styles)}
+            {chunkPieces(chunk, saved, marked, pickedHere, styles)}
             {c < last && (
               <Text
                 style={[
                   gap > 0 && { letterSpacing: gap },
+                  spaceMark && styles[MARK_STYLE[spaceMark]],
                   isInsideRun(pickedHere, chunk.endsAfter) && styles.picked,
                 ]}
               >
@@ -853,6 +918,7 @@ const PageCopy = memo(function PageCopy(props: {
   chunks: (Chunk & { sentence: number })[][];
   types: BlockType[];
   saved: ReadonlySet<number>[][];
+  marked: ReadonlyMap<number, MarkColor>[][];
   keys: string[][];
   known: ReadonlyMap<string, number>;
   figures: { figure: ReaderFigure; width: number; height: number }[][];
@@ -938,6 +1004,7 @@ const PageCopy = memo(function PageCopy(props: {
           chunks={props.chunks[p]}
           type={props.types[p]}
           saved={props.saved[p]}
+          marked={props.marked[p]}
           picked={props.picked?.paragraph === p ? props.picked : null}
           styles={styles}
           onChunkLayout={NO_REPORT}
@@ -1043,6 +1110,22 @@ const Reader = memo(function Reader({
   const focusedEntry = useRef(false);
 
   const [dragging, setDragging] = useState(false);
+  // The highlighter: what is marked in this text, the pen in the hand (null:
+  // put away), the stroke under the finger, the highlight whose box is open.
+  const [highlights, setHighlights] = useState<Highlight[]>(start.highlights);
+  const [pen, setPen] = useState<MarkColor | null>(null);
+  const [penColor, setPenColor] = useState<MarkColor>('yellow');
+  const [stroke, setStroke] = useState<Highlight[] | null>(null);
+  const [markOpen, setMarkOpen] = useState<{ id: number; note: string } | null>(null);
+  const [marksListed, setMarksListed] = useState(false);
+  const [keepMarked] = useState(markedKeeper);
+  const penDown = useRef(false);
+  const strokeFrom = useRef<Drag | null>(null);
+  const strokeCounts = useRef<number[][]>([]);
+  const strokeKey = useRef('');
+  const strokeLive = useRef<Highlight[] | null>(null);
+  const marksNow = useRef(start.highlights);
+  const markQueue = useRef<Promise<void>>(Promise.resolve());
   const drag = useRef<Drag | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdStart = useRef({ x: 0, y: 0 });
@@ -1895,6 +1978,11 @@ const Reader = memo(function Reader({
       ),
     [saved, blocks, tokens],
   );
+  const shape = useMemo(() => blocks.map((block) => block.length), [blocks]);
+  const markedIndexes = useMemo(
+    () => keepMarked(stroke ? [...highlights, ...stroke] : highlights, shape),
+    [keepMarked, highlights, stroke, shape],
+  );
   const pickedHere = useMemo<PickedHere | null>(
     () =>
       picked && {
@@ -2172,6 +2260,15 @@ const Reader = memo(function Reader({
       const chunk = paragraphChunks[p][hit];
       const wordIndex = wordAtFraction(chunk, (localX - rect.x) / rect.width);
       return wordIndex < 0 ? null : { paragraph: p, sentence: chunk.sentence, anchor: wordIndex };
+    }
+    return null;
+  };
+
+  /** The word under the finger, or the one beside it when the finger is on a space. */
+  const wordNear = (pageX: number, pageY: number): Drag | null => {
+    for (const dx of [0, -8, 8, -16, 16, -24, 24]) {
+      const word = wordAt(pageX + dx, pageY);
+      if (word) return word;
     }
     return null;
   };
@@ -2495,6 +2592,119 @@ const Reader = memo(function Reader({
     });
   };
 
+  // The highlighter. With the pen in the hand a finger slid over the words
+  // marks them; when it is lifted the stroke is kept. A stroke that touches
+  // an older highlight of the sentence becomes one with it.
+  const takePen = (color: MarkColor) => {
+    setPenColor(color);
+    setPen(color);
+    setPicked(null);
+    setNotice(null);
+  };
+  const dropPen = () => {
+    setPen(null);
+    setMarksListed(false);
+    strokeFrom.current = null;
+    strokeLive.current = null;
+    setStroke(null);
+  };
+  const strokeTo = (end: Drag) => {
+    const from = strokeFrom.current;
+    if (!from || pen === null) return;
+    const key = `${end.paragraph}.${end.sentence}.${end.anchor}`;
+    if (key === strokeKey.current) return;
+    strokeKey.current = key;
+    const live = strokeAcross(
+      { paragraph: from.paragraph, sentence: from.sentence, word: from.anchor },
+      { paragraph: end.paragraph, sentence: end.sentence, word: end.anchor },
+      strokeCounts.current,
+    ).map((run) => ({ ...run, id: -1, color: pen, note: null }));
+    strokeLive.current = live;
+    setStroke(live);
+  };
+  const keepStroke = () => {
+    const live = strokeLive.current;
+    strokeLive.current = null;
+    strokeKey.current = '';
+    if (!live || live.length === 0 || !text) {
+      setStroke(null);
+      return;
+    }
+    const id = text.id;
+    // One stroke after another: each is planned on what the one before left.
+    markQueue.current = markQueue.current.then(async () => {
+      let list = marksNow.current;
+      for (const run of live) {
+        const plan = planStroke(list, run.paragraph, run);
+        const mark = { ...run, from: plan.from, to: plan.to, note: plan.note };
+        try {
+          const added = await addHighlight(db, id, mark, plan.remove);
+          list = [...list.filter((one) => !plan.remove.includes(one.id)), added];
+        } catch {
+          break;
+        }
+      }
+      // As they stand in the text: the list shows them in that order.
+      list = [...list].sort(
+        (a, b) => a.paragraph - b.paragraph || a.sentence - b.sentence || a.from - b.from,
+      );
+      marksNow.current = list;
+      setHighlights(list);
+      if (!strokeFrom.current) setStroke(null);
+    });
+  };
+  const changeMarks = (change: (list: Highlight[]) => Highlight[]) => {
+    marksNow.current = change(marksNow.current);
+    setHighlights(marksNow.current);
+  };
+  const openMark = (one: Highlight) => {
+    setMarksListed(false);
+    setMarkOpen({ id: one.id, note: one.note ?? '' });
+  };
+  const closeMark = () => {
+    if (!markOpen) return;
+    const { id, note } = markOpen;
+    const trimmed = note.trim() === '' ? null : note.trim();
+    setMarkOpen(null);
+    Keyboard.dismiss();
+    const old = marksNow.current.find((one) => one.id === id);
+    if (!old || old.note === trimmed) return;
+    changeMarks((list) => list.map((one) => (one.id === id ? { ...one, note: trimmed } : one)));
+    setHighlightNote(db, id, note).catch(() => {});
+  };
+  const colorMark = (id: number, color: MarkColor) => {
+    changeMarks((list) => list.map((one) => (one.id === id ? { ...one, color } : one)));
+    setHighlightColor(db, id, color).catch(() => {});
+  };
+  const dropMark = (id: number) => {
+    setMarkOpen(null);
+    Keyboard.dismiss();
+    changeMarks((list) => list.filter((one) => one.id !== id));
+    removeHighlight(db, id).catch(() => {});
+  };
+  /** The marked words as they stand in the text. */
+  const markText = (one: Highlight) =>
+    (paragraphChunks[one.paragraph] ?? [])
+      .filter(
+        (chunk) =>
+          chunk.sentence === one.sentence &&
+          chunk.firstWord >= 0 &&
+          chunk.lastWord >= one.from &&
+          chunk.firstWord <= one.to,
+      )
+      .map((chunk) => chunk.pieces.map((piece) => piece.text).join(''))
+      .join(' ');
+  const goToMark = (one: Highlight) => {
+    setMarksListed(false);
+    const chunk = (paragraphChunks[one.paragraph] ?? []).findIndex(
+      (other) =>
+        other.sentence === one.sentence &&
+        one.from >= other.firstWord &&
+        one.from <= other.lastWord,
+    );
+    jumpTo({ paragraph: one.paragraph, chunk: Math.max(0, chunk) });
+  };
+
   // All touches on the page are handled here rather than with Text.onPress, so
   // that one finger can tap, hold, and then slide. Holding a word selects it;
   // sliding on from there extends the selection within the sentence.
@@ -2523,6 +2733,11 @@ const Reader = memo(function Reader({
     touchedAt.current = timeNow();
     touchIsTap.current = true;
     measureContent();
+    if (pen !== null) {
+      // With the pen in the hand nothing is picked: the finger marks.
+      penDown.current = true;
+      return;
+    }
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null;
       touchIsTap.current = false;
@@ -2551,6 +2766,37 @@ const Reader = memo(function Reader({
       return;
     }
     const touch = event.nativeEvent.touches?.[0] ?? event.nativeEvent;
+    if (pen !== null) {
+      if (!penDown.current) return;
+      if (!strokeFrom.current) {
+        const dx = Math.abs(touch.pageX - holdStart.current.x);
+        const dy = Math.abs(touch.pageY - holdStart.current.y);
+        if (dx + dy < PEN_SLOP) return;
+        touchIsTap.current = false;
+        // A finger that sets off up or down scrolls the text; a stroke
+        // begins sideways, along the line.
+        const word =
+          mode === 'scroll' && dy > dx ? null : wordNear(holdStart.current.x, holdStart.current.y);
+        if (!word) {
+          penDown.current = false;
+          return;
+        }
+        strokeFrom.current = word;
+        strokeKey.current = '';
+        strokeCounts.current = paragraphChunks.map((chunks) => {
+          const counts: number[] = [];
+          for (const chunk of chunks) {
+            counts[chunk.sentence] = Math.max(counts[chunk.sentence] ?? 0, chunk.lastWord + 1);
+          }
+          return counts;
+        });
+        setDragging(true); // stops the page scrolling under the finger
+        strokeTo(word);
+      }
+      const at = wordAt(touch.pageX, touch.pageY);
+      if (at) strokeTo(at);
+      return;
+    }
     const current = drag.current;
     if (!current) {
       // Moving before the hold time is a scroll, not a selection.
@@ -2596,6 +2842,30 @@ const Reader = memo(function Reader({
       setDragging(false);
       return;
     }
+    if (pen !== null) {
+      const tapped = touchIsTap.current && penDown.current;
+      penDown.current = false;
+      touchIsTap.current = false;
+      if (strokeFrom.current) {
+        strokeFrom.current = null;
+        setDragging(false);
+        keepStroke();
+      } else if (tapped) {
+        // A tap on a highlight opens its box: colour, note, remove.
+        const { x, y } = holdStart.current;
+        measureContent(() => {
+          const word = wordNear(x, y);
+          const hit =
+            word &&
+            highlightAt(marksNow.current, word.paragraph, {
+              sentence: word.sentence,
+              word: word.anchor,
+            });
+          if (hit) openMark(hit);
+        });
+      }
+      return;
+    }
     if (drag.current) {
       // The selection stays; lifting the finger only ends the slide.
       drag.current = null;
@@ -2615,6 +2885,14 @@ const Reader = memo(function Reader({
     if (pinch.current !== null) {
       pinch.current = null;
       setDragging(false);
+      return;
+    }
+    penDown.current = false;
+    if (strokeFrom.current) {
+      // The stroke made so far is kept.
+      strokeFrom.current = null;
+      setDragging(false);
+      keepStroke();
       return;
     }
     if (!drag.current) return;
@@ -2870,6 +3148,7 @@ const Reader = memo(function Reader({
           chunks={paragraphChunks}
           types={blockType}
           saved={savedIndexes}
+          marked={markedIndexes}
           keys={chunkKeys}
           known={widthCache.widths}
           figures={blockFigures}
@@ -2900,6 +3179,7 @@ const Reader = memo(function Reader({
                     chunks={paragraphChunks[0]}
                     type={null}
                     saved={savedIndexes[0]}
+                    marked={markedIndexes[0]}
                     picked={pickedHere?.paragraph === 0 ? pickedHere : null}
                     styles={styles}
                     onChunkLayout={NO_REPORT}
@@ -2976,6 +3256,7 @@ const Reader = memo(function Reader({
     mode === 'page' ? barRoom + spacing.xs : Math.max(insets.bottom, spacing.sm) + spacing.sm;
   const railItems: { key: RailKey; icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
     { key: 'full', icon: 'expand-outline', label: t('reader.fullScreen') },
+    { key: 'pen', icon: 'brush-outline', label: t('reader.pen') },
     { key: 'bookmark', icon: 'bookmark-outline', label: t('reader.bookmark') },
     ...(mode === 'page'
       ? [{ key: 'turn' as const, icon: 'layers-outline' as const, label: t('reader.turn') }]
@@ -3002,9 +3283,16 @@ const Reader = memo(function Reader({
       setFullScreen(true);
       return;
     }
+    if (key === 'pen') {
+      // The pen has a bar of its own: colours, the list, done.
+      setOptionsOpen(false);
+      takePen(penColor);
+      return;
+    }
     setNaming(null);
     setSection((open) => (open === key ? null : key));
   };
+  const markShown = markOpen ? highlights.find((one) => one.id === markOpen.id) : undefined;
 
   return (
     <View style={styles.screen}>
@@ -3173,6 +3461,7 @@ const Reader = memo(function Reader({
                     chunks,
                     type: p === 0 ? null : blockType[p],
                     saved: savedIndexes[p],
+                    marked: markedIndexes[p],
                     picked: pickedHere?.paragraph === p ? pickedHere : null,
                     styles,
                     onChunkLayout,
@@ -3274,7 +3563,7 @@ const Reader = memo(function Reader({
               style={[styles.pager, { opacity: pageSet ? pageOpacity : 0 }]}
             >
               <PageCurl
-                enabled={curls && pageSet && !dragging}
+                enabled={curls && pageSet && !dragging && pen === null}
                 paper={colors.background}
                 host={curlHost}
               >
@@ -3285,7 +3574,7 @@ const Reader = memo(function Reader({
                   bounces={false}
                   overScrollMode="never"
                   showsHorizontalScrollIndicator={false}
-                  scrollEnabled={pageSet && !dragging && !curls}
+                  scrollEnabled={pageSet && !dragging && !curls && pen === null}
                   contentOffset={{ x: page * windowWidth, y: 0 }}
                   scrollEventThrottle={16}
                   onScrollBeginDrag={() => {
@@ -3797,30 +4086,185 @@ const Reader = memo(function Reader({
           )}
         </>
       )}
-      {mode === 'scroll' && !fullScreen && !zoomed && !optionsOpen && !selection && !notice && (
-        // The options within reach of a thumb, beside the fast-scroll handle:
-        // there while the page is touched or moves, gone a moment after.
-        <Animated.View
-          pointerEvents={fabOn ? 'auto' : 'none'}
-          style={[
-            styles.optionsFab,
-            {
-              opacity: fabOpacity,
-              right: insets.right + 44,
-              bottom: Math.max(insets.bottom, spacing.sm) + spacing.sm,
-            },
-          ]}
-        >
-          <Pressable
-            style={styles.optionsFabPress}
-            onPress={() => setOptionsOpen(true)}
-            accessibilityRole="button"
-            accessibilityLabel={t('reader.options')}
-          >
-            <MaterialCommunityIcons name="cogs" size={22} color={colors.text} />
-          </Pressable>
-        </Animated.View>
+      {pen !== null && !zoomed && !optionsOpen && !markOpen && (
+        <>
+          {marksListed && (
+            <View
+              style={[
+                styles.railBox,
+                styles.markList,
+                {
+                  left: sideLeft + spacing.md,
+                  bottom: railBottom + 44 + spacing.sm,
+                  width: Math.min(windowWidth - sideLeft - sideRight - 2 * spacing.md, 340),
+                },
+              ]}
+            >
+              {highlights.length === 0 ? (
+                <Text style={styles.markEmpty}>{t('reader.marksEmpty')}</Text>
+              ) : (
+                <ScrollView style={styles.markRows}>
+                  {highlights.map((one) => (
+                    <View key={one.id} style={styles.bookmarkRow}>
+                      <Pressable
+                        style={styles.bookmarkGo}
+                        onPress={() => goToMark(one)}
+                        accessibilityRole="button"
+                        accessibilityHint={t('reader.bookmarkGo')}
+                      >
+                        <View style={[styles.markDot, styles[MARK_STYLE[one.color]]]} />
+                        <View style={styles.bookmarkWords}>
+                          <Text numberOfLines={1} style={styles.bookmarkText}>
+                            {markText(one)}
+                          </Text>
+                          {one.note !== null && (
+                            <Text numberOfLines={1} style={styles.bookmarkWhere}>
+                              {one.note}
+                            </Text>
+                          )}
+                        </View>
+                      </Pressable>
+                      <Pressable
+                        style={styles.bookmarkIcon}
+                        onPress={() => openMark(one)}
+                        accessibilityLabel={t('reader.markNote')}
+                      >
+                        <Ionicons name="create-outline" size={18} color={colors.muted} />
+                      </Pressable>
+                    </View>
+                  ))}
+                </ScrollView>
+              )}
+            </View>
+          )}
+          <View style={[styles.penBar, { left: sideLeft + spacing.md, bottom: railBottom }]}>
+            {MARK_COLORS.map((color) => (
+              <Pressable
+                key={color}
+                style={styles.penCell}
+                onPress={() => takePen(color)}
+                accessibilityRole="button"
+                accessibilityLabel={t(`reader.penColors.${color}`)}
+                accessibilityState={{ selected: color === pen }}
+              >
+                <View
+                  style={[
+                    styles.penDot,
+                    styles[MARK_STYLE[color]],
+                    color === pen && styles.penDotOn,
+                  ]}
+                />
+              </Pressable>
+            ))}
+            <Pressable
+              style={styles.penList}
+              onPress={() => setMarksListed((open) => !open)}
+              accessibilityRole="button"
+              accessibilityLabel={t('reader.marks', { n: highlights.length })}
+              accessibilityState={{ expanded: marksListed }}
+            >
+              <Ionicons name="list-outline" size={20} color={colors.text} />
+              <Text style={styles.penCount}>{highlights.length}</Text>
+            </Pressable>
+            <Pressable
+              style={styles.railClose}
+              onPress={dropPen}
+              accessibilityRole="button"
+              accessibilityLabel={t('reader.penDone')}
+            >
+              <Ionicons name="checkmark" size={20} color={colors.background} />
+            </Pressable>
+          </View>
+        </>
       )}
+      {markOpen && markShown && (
+        <>
+          <Pressable
+            style={[styles.optionsShield, styles.markShield]}
+            onPress={closeMark}
+            accessibilityRole="button"
+            accessibilityLabel={t('reader.done')}
+          />
+          <View
+            style={[
+              styles.railBox,
+              styles.markBox,
+              {
+                // Under the header: the keyboard comes up from below.
+                top: (fullScreen ? insets.top : bar.height) + spacing.sm,
+                left: sideLeft + spacing.md,
+                right: sideRight + spacing.md,
+              },
+            ]}
+          >
+            <Text numberOfLines={2} style={[styles.markQuote, styles[MARK_STYLE[markShown.color]]]}>
+              {markText(markShown)}
+            </Text>
+            <View style={styles.railRow}>
+              {MARK_COLORS.map((color) => (
+                <Pressable
+                  key={color}
+                  style={styles.penCell}
+                  onPress={() => colorMark(markShown.id, color)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(`reader.penColors.${color}`)}
+                  accessibilityState={{ selected: color === markShown.color }}
+                >
+                  <View
+                    style={[
+                      styles.penDot,
+                      styles[MARK_STYLE[color]],
+                      color === markShown.color && styles.penDotOn,
+                    ]}
+                  />
+                </Pressable>
+              ))}
+            </View>
+            <Field
+              multiline
+              value={markOpen.note}
+              placeholder={t('reader.markNotePlaceholder')}
+              onChangeText={(note) => setMarkOpen({ id: markShown.id, note })}
+              maxLength={1000}
+              style={styles.markField}
+            />
+            <View style={styles.markActions}>
+              <TextLink label={t('reader.markRemove')} onPress={() => dropMark(markShown.id)} />
+              <Button compact label={t('reader.done')} onPress={closeMark} />
+            </View>
+          </View>
+        </>
+      )}
+      {mode === 'scroll' &&
+        pen === null &&
+        !fullScreen &&
+        !zoomed &&
+        !optionsOpen &&
+        !selection &&
+        !notice && (
+          // The options within reach of a thumb, beside the fast-scroll handle:
+          // there while the page is touched or moves, gone a moment after.
+          <Animated.View
+            pointerEvents={fabOn ? 'auto' : 'none'}
+            style={[
+              styles.optionsFab,
+              {
+                opacity: fabOpacity,
+                right: insets.right + 44,
+                bottom: Math.max(insets.bottom, spacing.sm) + spacing.sm,
+              },
+            ]}
+          >
+            <Pressable
+              style={styles.optionsFabPress}
+              onPress={() => setOptionsOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel={t('reader.options')}
+            >
+              <MaterialCommunityIcons name="cogs" size={22} color={colors.text} />
+            </Pressable>
+          </Animated.View>
+        )}
       {(selection || notice) && (
         <View
           style={[
@@ -4316,6 +4760,48 @@ const makeStyles = (colors: Palette) =>
     chunk: { fontFamily: readingFont, fontSize: 19, lineHeight: 32, color: colors.text },
     headingChunk: { fontWeight: '700' },
     picked: { backgroundColor: colors.selected },
+    markYellow: { backgroundColor: colors.markYellow },
+    markGreen: { backgroundColor: colors.markGreen },
+    markPink: { backgroundColor: colors.markPink },
+    markBlue: { backgroundColor: colors.markBlue },
+    penBar: {
+      position: 'absolute',
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: 44,
+      borderRadius: 22,
+      paddingLeft: spacing.xs,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.sheetEdge,
+      zIndex: 2,
+    },
+    penCell: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
+    penDot: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
+    penDotOn: { borderWidth: 2, borderColor: colors.text },
+    penList: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      height: 44,
+      paddingHorizontal: spacing.sm,
+    },
+    penCount: { fontSize: 14, color: colors.text },
+    markShield: { zIndex: 3 },
+    markList: { paddingVertical: spacing.xs },
+    markRows: { maxHeight: 240 },
+    markEmpty: { fontSize: 14, color: colors.muted, padding: spacing.sm },
+    markDot: { width: 14, height: 14, borderRadius: 7 },
+    markBox: { padding: spacing.md, gap: spacing.sm, zIndex: 4 },
+    markQuote: {
+      fontFamily: readingFont,
+      fontSize: 16,
+      lineHeight: 24,
+      color: colors.text,
+      alignSelf: 'flex-start',
+    },
+    markField: { minHeight: 88 },
+    markActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     saved: { color: colors.savedText, textDecorationLine: 'underline' },
     bar: {
       borderTopWidth: 1,

@@ -1004,6 +1004,33 @@ docs/checklists/ step-by-step lists for first-time tasks
   a moment after the app starts (`src/app/_layout.tsx`). Seen in the
   browser in both modes; the rebuild not on the phone (whether the update alone brings the
   files to APK 1.10.0 is not known: `expo-font` is in that APK).
+- **Highlighter and notes** (asked by the owner 2027-01-02, apart from
+  the saved words and the translations): the rail's brush takes the pen
+  and shows a bar of its own at the lower left (four colours, the list
+  with its count, a check mark that puts the pen away). With the pen in
+  the hand a finger slid over the words marks them, over lines,
+  sentences and paragraphs (`strokeAcross`), live, and the stroke is kept
+  when the finger is lifted; nothing is picked meanwhile. In scroll mode
+  a stroke begins sideways (a finger that sets off up or down scrolls);
+  in page mode the pager and the curl are off while the pen is in the
+  hand, and pages are turned with the arrows. A highlight is a run of
+  words of one sentence (`highlights`, migration 17,
+  `src/db/highlights.ts`; rules in `src/reader/highlights.ts`, tested):
+  a stroke that touches or overlaps older ones of the sentence becomes
+  one with them in the new colour and keeps their note. A tap on a
+  highlight with the pen in the hand opens its box under the header (the
+  words, the colour, a note of up to 1,000 characters, remove); the list
+  leads to each and shows the notes. The colours are palette keys
+  (`markYellow` and so on; see-through in the three dark looks). The
+  marks reach the lines as `marked` of `BlockWords`, and a paragraph
+  whose marks did not change keeps its array (`markedKeeper`). They stay
+  on the device, not in the backup. Not built: a sign in the text that a
+  highlight has a note, reaching the note with the pen put away, marks
+  in the title. Seen in the browser in scroll mode (light look); not page
+  mode, not the dark looks, not on the phone. In the browser preview a
+  touch at the end of a text lands about 50 px too high, for picking a
+  word as well (seen 2027-01-02, older than this change, cause not
+  looked for; the owner has not seen it on the phone).
 - Two fingers on the page set the type size (asked by the owner
   2026-12-29): the reader's own touch handlers see the second finger,
   stop the page from scrolling or turning (`dragging`) and step the size
