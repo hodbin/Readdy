@@ -1206,7 +1206,13 @@ docs/checklists/ step-by-step lists for first-time tasks
   `usePageLight` in `src/components/pageLight.ts`); the other tabs are
   plain paper. The same day the lettering of a cover set in type was made
   smaller, the author's name always smaller than the title, and it no
-  longer grows with the phone's font size (not seen on the phone). The books are a tab of their own
+  longer grows with the phone's font size; a title with a long word is
+  set smaller still, by the room of the label's line, so that the word is
+  not cut in two (seen in the browser on covers 64 and 120 wide, whose
+  serif is wider than the phone's; not on the phone, where
+  `adjustsFontSizeToFit` also plays a part). On a cover 64 wide the
+  author's name is under 3 px and cannot be read: the row beside it
+  names the author. The books are a tab of their own
   (`books.tsx`): a list with cover, author, year, level and how many
   chapters are read, in place of the grid of covers. The texts tab
   (`texts.tsx`) keeps two chips, "Metinler" and "Benimkiler". Seen in the

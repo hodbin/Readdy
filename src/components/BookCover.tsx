@@ -36,10 +36,12 @@ export function BookCover({
   }
   const cloth = coverTone(tone ?? seedOf(title));
   const ink = coverInk(cloth);
-  // About nine capitals fit on a line of the label: a title with a longer word
-  // is set smaller, so that the word is not cut in two.
+  // A title with a long word is set smaller, so that the word is not cut in
+  // two. The label's line is 72 units less the six hairlines around it, which
+  // do not shrink with the cover; a wide capital with its spacing takes 8.4.
   const longest = Math.max(...title.split(/\s+/).map((word) => word.length));
-  const size = unit * Math.min(1, Math.max(0.7, 9.3 / longest));
+  const line = 72 * unit - 6 * StyleSheet.hairlineWidth - 1;
+  const size = unit * Math.min(1, Math.max(0.55, line / (longest * 8.4 * unit)));
   return (
     <View
       style={[styles.cover, { width, height: width * 1.45, backgroundColor: cloth }]}
