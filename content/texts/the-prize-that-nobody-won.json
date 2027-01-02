@@ -1,0 +1,5345 @@
+{
+  "id": "the-prize-that-nobody-won",
+  "title": "The Prize That Nobody Won",
+  "level": "C2",
+  "status": "draft",
+  "genre": "real",
+  "topic": "technology",
+  "sources": [
+    {
+      "title": "Longitude found: the story of Harrison's timekeepers",
+      "publisher": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+    },
+    {
+      "title": "Marine timekeeper, H4",
+      "publisher": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142"
+    },
+    {
+      "title": "There was no such thing as the Longitude Prize #2 (Rebekah Higgitt)",
+      "publisher": "teleskopos, 15 May 2014",
+      "url": "https://teleskopos.wordpress.com/2014/05/15/there-was-no-such-thing-as-the-longitude-prize-2/"
+    },
+    {
+      "title": "Barbados or bust: longitude on trial (Rebekah Higgitt)",
+      "publisher": "teleskopos, 9 January 2014",
+      "url": "https://teleskopos.wordpress.com/2014/01/09/barbados-or-bust-longitude-on-trial/"
+    },
+    {
+      "title": "The Longitude Prize Committee: a new Board of Longitude? (Rebekah Higgitt)",
+      "publisher": "teleskopos, 2 June 2014",
+      "url": "https://teleskopos.wordpress.com/2014/06/02/the-longitude-prize-committee-a-new-board-of-longitude/"
+    },
+    {
+      "title": "English attack on the Longitude Problem",
+      "publisher": "MacTutor, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Longitude2/"
+    },
+    {
+      "title": "Longitude and the Académie Royale",
+      "publisher": "MacTutor, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Longitude1/"
+    },
+    {
+      "title": "John Harrison",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Harrison"
+    },
+    {
+      "title": "Longitude rewards",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Longitude_rewards"
+    },
+    {
+      "title": "Nevil Maskelyne",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nevil_Maskelyne"
+    },
+    {
+      "title": "Scilly naval disaster of 1707",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707"
+    }
+  ],
+  "paragraphs": [
+    [
+      "In 1736, as HMS Orford neared the end of her passage from Lisbon, her officers sighted a headland and took it for Start Point in Devon.",
+      "A passenger begged to differ.",
+      "He was a carpenter who had no business holding opinions on navigation, but he had brought a clock on board with him, and the clock maintained that they were looking at the Lizard, some sixty miles to the west.",
+      "The clock was right."
+    ],
+    [
+      "It was not that the sailors of the day were fools.",
+      "They could find their latitude, the distance north or south of the equator, from the height of the midday sun and a page of tables.",
+      "Longitude, the distance east or west, was another matter: for that a master had to reckon up his speed, his heading and the hours that had gone by, and season the result with instinct.",
+      "On a long voyage small errors bred larger ones, and the sum was apt to be corrected by a rock."
+    ],
+    [
+      "The most notorious of these corrections came on an October night in 1707, when four warships returning from the Mediterranean under Sir Cloudesley Shovell struck the rocks of the Isles of Scilly and took at least fourteen hundred men down with them.",
+      "Legend, unable to leave so terrible a night alone, has since supplied a common sailor who warned the admiral that the fleet was astray and was hanged for his pains; he first turns up in 1780, and historians can find no trace of him in the papers of the time.",
+      "Nor was longitude the only culprit, for the compasses and the charts were poor too.",
+      "But the dead make an eloquent argument, and in 1714 Parliament, prompted rather more by hopeful men of science than by seamen, passed the Longitude Act."
+    ],
+    [
+      "The Act promised twenty thousand pounds for a method that would fix a ship's longitude to within half a degree on a voyage to the West Indies.",
+      "The air was already thick with schemes.",
+      "One of them, a joke, one trusts, would have put a wounded dog aboard every ship, to yelp on the stroke of the hour whenever its old bandage was dipped in a magic solution on shore.",
+      "Absurd as it sounds, the dog had grasped the principle."
+    ],
+    [
+      "For longitude is time in disguise.",
+      "The earth turns through fifteen degrees in an hour, so a navigator who knows that it is noon where he stands and three in the afternoon at Greenwich knows also that he is forty-five degrees to the west of it.",
+      "Noon he can have from the sun for nothing; the trick is to carry Greenwich about with him.",
+      "One way was to take along a clock that would not lose its head at sea, and the other was to use the clock that hung there already: the moon creeps across the background of the stars by roughly its own breadth every hour, like the hand of an enormous dial.",
+      "Unfortunately nobody could yet read the dial, for the moon's path had defied even Newton; and nobody could make the clock, since heat and cold, damp and the motion of the ship had been the undoing of every watch so far."
+    ],
+    [
+      "John Harrison, the passenger on the Orford, set about making it all the same.",
+      "He had taught himself the trade, and nobody had told him what could not be done.",
+      "With his brother James he had built clocks, largely of wood, that are said to have strayed by no more than a second in a month.",
+      "The sea clock he carried to Lisbon did away with the pendulum, which a ship would have thrown into confusion, in favour of two linked balances that steadied each other.",
+      "The Commissioners appointed under the Act, who appear not to have met once in twenty-three years, bestirred themselves in 1737 to inspect this “curious instrument” and voted him five hundred pounds towards a better one."
+    ],
+    [
+      "He was as good as his word, and then thought better of it.",
+      "The second clock was hardly finished when he found a flaw in its design and refused to send it to sea; the third kept him busy for nineteen years and never satisfied him.",
+      "It was a magnificent dead end.",
+      "What rescued him was a pocket watch.",
+      "One made to his own design in the early 1750s kept time so well that it dawned on him that he had been working on the wrong scale: the answer lay not in calming a great slow machine but in making a small one beat so fast that the sea could not get a word in.",
+      "The result, finished in 1759 and known today as H4, looks like a watch for a giant's waistcoat, some thirteen centimetres across, and ticks five times a second."
+    ],
+    [
+      "By then, however, the moon had been coming along nicely.",
+      "In the 1750s the astronomer Tobias Mayer had drawn up tables that foretold its movements with unheard-of accuracy.",
+      "The arithmetic was gruelling, but arithmetic, unlike a watch, could be printed and handed round.",
+      "Two solutions to a riddle that had baffled Europe for more than two centuries were ripening side by side, and their champions did not altogether relish the coincidence."
+    ],
+    [
+      "In November 1761 Harrison, who was sixty-eight, sent his son William to Jamaica with the watch.",
+      "At Jamaica, once its steady daily loss had been allowed for, it proved to be a mere five seconds out.",
+      "The Harrisons thought that this settled the matter; the Commissioners thought that it settled nothing.",
+      "Jamaica's own longitude was uncertain, they objected, nobody had agreed beforehand how much the watch might be expected to lose, and the whole thing could have been a fluke.",
+      "It was maddening, and it was not unreasonable."
+    ],
+    [
+      "A second trial, to Barbados, pitted the watch against the moon, and both against a special chair meant to hold an observer steady while he watched the satellites of Jupiter.",
+      "The chair was a fiasco.",
+      "The moon, in the hands of a young clergyman named Nevil Maskelyne, put the island within thirty miles of its true position, and the watch, which followed in 1764, came within ten.",
+      "Both had done what the Act demanded.",
+      "Yet in 1765 Parliament laid down fresh terms: Harrison was to have half the money when he had explained how the watch worked, and the other half when it had been shown that others could copy it.",
+      "To the Commissioners, who had a navy to equip and not a museum, a marvel that only one old man could make was not yet a method; to Harrison, who had been at it for more than thirty years, they were simply moving the goalposts."
+    ],
+    [
+      "Then came the appointment that gave the story its villain.",
+      "Maskelyne was made Astronomer Royal, which brought with it a seat among the Commissioners, and in 1766 the watch was handed over to him to be tested at Greenwich.",
+      "For ten months it performed badly.",
+      "Harrison protested that it had been tilted at angles no ship would inflict on it, and was convinced that the champion of the moon had it in for him.",
+      "Generations of readers have taken his word for it, since a lone genius thwarted by a jealous professor makes irresistible reading.",
+      "Historians who have combed the archives are less easily persuaded: Maskelyne had no method of his own in the running, and in his long years in office he did a great deal for timekeepers too."
+    ],
+    [
+      "Harrison made another watch and took his grievance to the top.",
+      "In 1772 George III had it tried out at his palace for ten weeks, found it true to a third of a second a day, and took up the old man's cause.",
+      "The following year, when Harrison was eighty, Parliament voted him a further eight thousand seven hundred and fifty pounds.",
+      "All told he had been paid upwards of twenty-two thousand, which is more than the Act had ever offered, and yet the reward itself was never granted, to him or to anybody else.",
+      "Whether he won it depends on what one means by winning."
+    ],
+    [
+      "The sea, for its part, declined to take sides.",
+      "James Cook, who had relied on the moon on his first voyage, took a copy of H4 on his second and praised it warmly.",
+      "But such watches cost a fortune, and even the best had to be checked against the heavens now and then, so for decades the two rivals sailed together, the watch for convenience and the moon to keep it honest."
+    ],
+    [
+      "Meanwhile the tables that Maskelyne brought out year after year for the followers of the moon were reckoned from his own observatory, and sailors fell into the habit of counting their longitude from there.",
+      "In 1884 the world made the habit official.",
+      "So it is that a ship that works out where it is, by whatever means, still measures its distance from the hill where the finest watch of its age was once examined for ten months, and found wanting."
+    ]
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Prize", "noun", "prize"],
+        ["That", "function"],
+        ["Nobody", "function"],
+        ["Won", "verb", "win"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["1736", "number"],
+            ["as", "function"],
+            ["HMS", "name"],
+            ["Orford", "name"],
+            ["neared", "verb", "near"],
+            ["the", "function"],
+            ["end", "noun", "end"],
+            ["of", "function"],
+            ["her", "function"],
+            ["passage", "noun", "passage"],
+            ["from", "function"],
+            ["Lisbon", "name"],
+            ["her", "function"],
+            ["officers", "noun", "officer"],
+            ["sighted", "verb", "sight"],
+            ["a", "function"],
+            ["headland", "noun", "headland"],
+            ["and", "function"],
+            ["took", "verb", "take"],
+            ["it", "function"],
+            ["for", "function"],
+            ["Start", "name"],
+            ["Point", "name"],
+            ["in", "function"],
+            ["Devon", "name"]
+          ],
+          "units": [
+            {
+              "words": [19, 21],
+              "kind": "phrasal-verb",
+              "base": "take somebody or something for"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["A", "function"],
+            ["passenger", "noun", "passenger"],
+            ["begged", "verb", "beg"],
+            ["to", "function"],
+            ["differ", "verb", "differ"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "idiom",
+              "base": "beg to differ"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["was", "function"],
+            ["a", "function"],
+            ["carpenter", "noun", "carpenter"],
+            ["who", "function"],
+            ["had", "verb", "have"],
+            ["no", "function"],
+            ["business", "noun", "business"],
+            ["holding", "verb", "hold"],
+            ["opinions", "noun", "opinion"],
+            ["on", "function"],
+            ["navigation", "noun", "navigation"],
+            ["but", "function"],
+            ["he", "function"],
+            ["had", "function"],
+            ["brought", "verb", "bring"],
+            ["a", "function"],
+            ["clock", "noun", "clock"],
+            ["on", "function"],
+            ["board", "noun", "board"],
+            ["with", "function"],
+            ["him", "function"],
+            ["and", "function"],
+            ["the", "function"],
+            ["clock", "noun", "clock"],
+            ["maintained", "verb", "maintain"],
+            ["that", "function"],
+            ["they", "function"],
+            ["were", "function"],
+            ["looking", "verb", "look"],
+            ["at", "function"],
+            ["the", "function"],
+            ["Lizard", "name"],
+            ["some", "function"],
+            ["sixty", "number"],
+            ["miles", "noun", "mile"],
+            ["to", "function"],
+            ["the", "function"],
+            ["west", "noun", "west"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7, 8],
+              "kind": "idiom",
+              "base": "have no business doing something"
+            },
+            {
+              "words": [8, 9],
+              "kind": "collocation",
+              "base": "hold an opinion"
+            },
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [18, 19],
+              "kind": "fixed-phrase",
+              "base": "on board"
+            },
+            {
+              "words": [28, 29],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            },
+            {
+              "words": [29, 30],
+              "kind": "phrasal-verb",
+              "base": "look at"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["clock", "noun", "clock"],
+            ["was", "function"],
+            ["right", "adjective", "right"]
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["It", "function"],
+            ["was", "function"],
+            ["not", "function"],
+            ["that", "function"],
+            ["the", "function"],
+            ["sailors", "noun", "sailor"],
+            ["of", "function"],
+            ["the", "function"],
+            ["day", "noun", "day"],
+            ["were", "function"],
+            ["fools", "noun", "fool"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "it is not that"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "fixed-phrase",
+              "base": "of the day"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["could", "function"],
+            ["find", "verb", "find"],
+            ["their", "function"],
+            ["latitude", "noun", "latitude"],
+            ["the", "function"],
+            ["distance", "noun", "distance"],
+            ["north", "adverb", "north"],
+            ["or", "function"],
+            ["south", "adverb", "south"],
+            ["of", "function"],
+            ["the", "function"],
+            ["equator", "noun", "equator"],
+            ["from", "function"],
+            ["the", "function"],
+            ["height", "noun", "height"],
+            ["of", "function"],
+            ["the", "function"],
+            ["midday", "noun", "midday"],
+            ["sun", "noun", "sun"],
+            ["and", "function"],
+            ["a", "function"],
+            ["page", "noun", "page"],
+            ["of", "function"],
+            ["tables", "noun", "table"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "could + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Longitude", "noun", "longitude"],
+            ["the", "function"],
+            ["distance", "noun", "distance"],
+            ["east", "adverb", "east"],
+            ["or", "function"],
+            ["west", "adverb", "west"],
+            ["was", "function"],
+            ["another", "function"],
+            ["matter", "noun", "matter"],
+            ["for", "function"],
+            ["that", "function"],
+            ["a", "function"],
+            ["master", "noun", "master"],
+            ["had", "function"],
+            ["to", "function"],
+            ["reckon", "verb", "reckon"],
+            ["up", "function"],
+            ["his", "function"],
+            ["speed", "noun", "speed"],
+            ["his", "function"],
+            ["heading", "noun", "heading"],
+            ["and", "function"],
+            ["the", "function"],
+            ["hours", "noun", "hour"],
+            ["that", "function"],
+            ["had", "function"],
+            ["gone", "verb", "go"],
+            ["by", "function"],
+            ["and", "function"],
+            ["season", "verb", "season"],
+            ["the", "function"],
+            ["result", "noun", "result"],
+            ["with", "function"],
+            ["instinct", "noun", "instinct"]
+          ],
+          "units": [
+            {
+              "words": [6, 7, 8],
+              "kind": "idiom",
+              "base": "be another matter"
+            },
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "had to + verb"
+            },
+            {
+              "words": [15, 16],
+              "kind": "phrasal-verb",
+              "base": "reckon up"
+            },
+            {
+              "words": [25, 26],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [26, 27],
+              "kind": "phrasal-verb",
+              "base": "go by"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["On", "function"],
+            ["a", "function"],
+            ["long", "adjective", "long"],
+            ["voyage", "noun", "voyage"],
+            ["small", "adjective", "small"],
+            ["errors", "noun", "error"],
+            ["bred", "verb", "breed"],
+            ["larger", "adjective", "large"],
+            ["ones", "function"],
+            ["and", "function"],
+            ["the", "function"],
+            ["sum", "noun", "sum"],
+            ["was", "function"],
+            ["apt", "adjective", "apt"],
+            ["to", "function"],
+            ["be", "function"],
+            ["corrected", "verb", "correct"],
+            ["by", "function"],
+            ["a", "function"],
+            ["rock", "noun", "rock"]
+          ],
+          "units": [
+            {
+              "words": [12, 13, 14],
+              "kind": "fixed-phrase",
+              "base": "be apt to"
+            },
+            {
+              "words": [15, 16],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["most", "function"],
+            ["notorious", "adjective", "notorious"],
+            ["of", "function"],
+            ["these", "function"],
+            ["corrections", "noun", "correction"],
+            ["came", "verb", "come"],
+            ["on", "function"],
+            ["an", "function"],
+            ["October", "name"],
+            ["night", "noun", "night"],
+            ["in", "function"],
+            ["1707", "number"],
+            ["when", "function"],
+            ["four", "number"],
+            ["warships", "noun", "warship"],
+            ["returning", "verb", "return"],
+            ["from", "function"],
+            ["the", "function"],
+            ["Mediterranean", "name"],
+            ["under", "function"],
+            ["Sir", "name"],
+            ["Cloudesley", "name"],
+            ["Shovell", "name"],
+            ["struck", "verb", "strike"],
+            ["the", "function"],
+            ["rocks", "noun", "rock"],
+            ["of", "function"],
+            ["the", "function"],
+            ["Isles", "name"],
+            ["of", "function"],
+            ["Scilly", "name"],
+            ["and", "function"],
+            ["took", "verb", "take"],
+            ["at", "function"],
+            ["least", "function"],
+            ["fourteen", "number"],
+            ["hundred", "number"],
+            ["men", "noun", "man"],
+            ["down", "function"],
+            ["with", "function"],
+            ["them", "function"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "the most + adjective"
+            },
+            {
+              "words": [34, 35],
+              "kind": "fixed-phrase",
+              "base": "at least"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Legend", "noun", "legend"],
+            ["unable", "adjective", "unable"],
+            ["to", "function"],
+            ["leave", "verb", "leave"],
+            ["so", "function"],
+            ["terrible", "adjective", "terrible"],
+            ["a", "function"],
+            ["night", "noun", "night"],
+            ["alone", "adverb", "alone"],
+            ["has", "function"],
+            ["since", "adverb", "since"],
+            ["supplied", "verb", "supply"],
+            ["a", "function"],
+            ["common", "adjective", "common"],
+            ["sailor", "noun", "sailor"],
+            ["who", "function"],
+            ["warned", "verb", "warn"],
+            ["the", "function"],
+            ["admiral", "noun", "admiral"],
+            ["that", "function"],
+            ["the", "function"],
+            ["fleet", "noun", "fleet"],
+            ["was", "function"],
+            ["astray", "adverb", "astray"],
+            ["and", "function"],
+            ["was", "function"],
+            ["hanged", "verb", "hang"],
+            ["for", "function"],
+            ["his", "function"],
+            ["pains", "noun", "pain"],
+            ["he", "function"],
+            ["first", "adverb", "first"],
+            ["turns", "verb", "turn"],
+            ["up", "function"],
+            ["in", "function"],
+            ["1780", "number"],
+            ["and", "function"],
+            ["historians", "noun", "historian"],
+            ["can", "function"],
+            ["find", "verb", "find"],
+            ["no", "function"],
+            ["trace", "noun", "trace"],
+            ["of", "function"],
+            ["him", "function"],
+            ["in", "function"],
+            ["the", "function"],
+            ["papers", "noun", "paper"],
+            ["of", "function"],
+            ["the", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "fixed-phrase",
+              "base": "be unable to"
+            },
+            {
+              "words": [3, 8],
+              "kind": "idiom",
+              "base": "leave somebody or something alone"
+            },
+            {
+              "words": [9, 11],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [25, 26],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [27, 28, 29],
+              "kind": "idiom",
+              "base": "for one's pains"
+            },
+            {
+              "words": [32, 33],
+              "kind": "phrasal-verb",
+              "base": "turn up"
+            },
+            {
+              "words": [38, 39],
+              "kind": "grammar",
+              "base": "can + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Nor", "function"],
+            ["was", "function"],
+            ["longitude", "noun", "longitude"],
+            ["the", "function"],
+            ["only", "adjective", "only"],
+            ["culprit", "noun", "culprit"],
+            ["for", "function"],
+            ["the", "function"],
+            ["compasses", "noun", "compass"],
+            ["and", "function"],
+            ["the", "function"],
+            ["charts", "noun", "chart"],
+            ["were", "function"],
+            ["poor", "adjective", "poor"],
+            ["too", "function"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "grammar",
+              "base": "nor + auxiliary + subject"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["But", "function"],
+            ["the", "function"],
+            ["dead", "noun", "dead"],
+            ["make", "verb", "make"],
+            ["an", "function"],
+            ["eloquent", "adjective", "eloquent"],
+            ["argument", "noun", "argument"],
+            ["and", "function"],
+            ["in", "function"],
+            ["1714", "number"],
+            ["Parliament", "name"],
+            ["prompted", "verb", "prompt"],
+            ["rather", "function"],
+            ["more", "function"],
+            ["by", "function"],
+            ["hopeful", "adjective", "hopeful"],
+            ["men", "noun", "man"],
+            ["of", "function"],
+            ["science", "noun", "science"],
+            ["than", "function"],
+            ["by", "function"],
+            ["seamen", "noun", "seaman"],
+            ["passed", "verb", "pass"],
+            ["the", "function"],
+            ["Longitude", "noun", "longitude"],
+            ["Act", "noun", "act"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 6],
+              "kind": "collocation",
+              "base": "make an argument"
+            },
+            {
+              "words": [13, 19],
+              "kind": "grammar",
+              "base": "more … than"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "fixed-phrase",
+              "base": "man of science"
+            },
+            {
+              "words": [22, 25],
+              "kind": "collocation",
+              "base": "pass an act"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["Act", "noun", "act"],
+            ["promised", "verb", "promise"],
+            ["twenty", "number"],
+            ["thousand", "number"],
+            ["pounds", "noun", "pound"],
+            ["for", "function"],
+            ["a", "function"],
+            ["method", "noun", "method"],
+            ["that", "function"],
+            ["would", "function"],
+            ["fix", "verb", "fix"],
+            ["a", "function"],
+            ["ship's", "noun", "ship"],
+            ["longitude", "noun", "longitude"],
+            ["to", "function"],
+            ["within", "function"],
+            ["half", "function"],
+            ["a", "function"],
+            ["degree", "noun", "degree"],
+            ["on", "function"],
+            ["a", "function"],
+            ["voyage", "noun", "voyage"],
+            ["to", "function"],
+            ["the", "function"],
+            ["West", "name"],
+            ["Indies", "name"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "grammar",
+              "base": "would + verb"
+            },
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "to within"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["air", "noun", "air"],
+            ["was", "function"],
+            ["already", "adverb", "already"],
+            ["thick", "adjective", "thick"],
+            ["with", "function"],
+            ["schemes", "noun", "scheme"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "idiom",
+              "base": "be thick with"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "function"],
+            ["of", "function"],
+            ["them", "function"],
+            ["a", "function"],
+            ["joke", "noun", "joke"],
+            ["one", "function"],
+            ["trusts", "verb", "trust"],
+            ["would", "function"],
+            ["have", "function"],
+            ["put", "verb", "put"],
+            ["a", "function"],
+            ["wounded", "adjective", "wounded"],
+            ["dog", "noun", "dog"],
+            ["aboard", "function"],
+            ["every", "function"],
+            ["ship", "noun", "ship"],
+            ["to", "function"],
+            ["yelp", "verb", "yelp"],
+            ["on", "function"],
+            ["the", "function"],
+            ["stroke", "noun", "stroke"],
+            ["of", "function"],
+            ["the", "function"],
+            ["hour", "noun", "hour"],
+            ["whenever", "function"],
+            ["its", "function"],
+            ["old", "adjective", "old"],
+            ["bandage", "noun", "bandage"],
+            ["was", "function"],
+            ["dipped", "verb", "dip"],
+            ["in", "function"],
+            ["a", "function"],
+            ["magic", "adjective", "magic"],
+            ["solution", "noun", "solution"],
+            ["on", "function"],
+            ["shore", "noun", "shore"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9],
+              "kind": "grammar",
+              "base": "would have + past participle"
+            },
+            {
+              "words": [18, 19, 20, 21],
+              "kind": "fixed-phrase",
+              "base": "on the stroke of"
+            },
+            {
+              "words": [28, 29],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [34, 35],
+              "kind": "fixed-phrase",
+              "base": "on shore"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Absurd", "adjective", "absurd"],
+            ["as", "function"],
+            ["it", "function"],
+            ["sounds", "verb", "sound"],
+            ["the", "function"],
+            ["dog", "noun", "dog"],
+            ["had", "function"],
+            ["grasped", "verb", "grasp"],
+            ["the", "function"],
+            ["principle", "noun", "principle"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "grammar",
+              "base": "adjective + as it + verb"
+            },
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["For", "function"],
+            ["longitude", "noun", "longitude"],
+            ["is", "function"],
+            ["time", "noun", "time"],
+            ["in", "function"],
+            ["disguise", "noun", "disguise"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "fixed-phrase",
+              "base": "in disguise"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["earth", "noun", "earth"],
+            ["turns", "verb", "turn"],
+            ["through", "function"],
+            ["fifteen", "number"],
+            ["degrees", "noun", "degree"],
+            ["in", "function"],
+            ["an", "function"],
+            ["hour", "noun", "hour"],
+            ["so", "function"],
+            ["a", "function"],
+            ["navigator", "noun", "navigator"],
+            ["who", "function"],
+            ["knows", "verb", "know"],
+            ["that", "function"],
+            ["it", "function"],
+            ["is", "function"],
+            ["noon", "noun", "noon"],
+            ["where", "function"],
+            ["he", "function"],
+            ["stands", "verb", "stand"],
+            ["and", "function"],
+            ["three", "number"],
+            ["in", "function"],
+            ["the", "function"],
+            ["afternoon", "noun", "afternoon"],
+            ["at", "function"],
+            ["Greenwich", "name"],
+            ["knows", "verb", "know"],
+            ["also", "adverb", "also"],
+            ["that", "function"],
+            ["he", "function"],
+            ["is", "function"],
+            ["forty-five", "number"],
+            ["degrees", "noun", "degree"],
+            ["to", "function"],
+            ["the", "function"],
+            ["west", "noun", "west"],
+            ["of", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [35, 36, 37, 38],
+              "kind": "fixed-phrase",
+              "base": "to the west of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Noon", "noun", "noon"],
+            ["he", "function"],
+            ["can", "function"],
+            ["have", "verb", "have"],
+            ["from", "function"],
+            ["the", "function"],
+            ["sun", "noun", "sun"],
+            ["for", "function"],
+            ["nothing", "function"],
+            ["the", "function"],
+            ["trick", "noun", "trick"],
+            ["is", "function"],
+            ["to", "function"],
+            ["carry", "verb", "carry"],
+            ["Greenwich", "name"],
+            ["about", "function"],
+            ["with", "function"],
+            ["him", "function"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [7, 8],
+              "kind": "fixed-phrase",
+              "base": "for nothing"
+            },
+            {
+              "words": [13, 15],
+              "kind": "phrasal-verb",
+              "base": "carry something about"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "function"],
+            ["way", "noun", "way"],
+            ["was", "function"],
+            ["to", "function"],
+            ["take", "verb", "take"],
+            ["along", "function"],
+            ["a", "function"],
+            ["clock", "noun", "clock"],
+            ["that", "function"],
+            ["would", "function"],
+            ["not", "function"],
+            ["lose", "verb", "lose"],
+            ["its", "function"],
+            ["head", "noun", "head"],
+            ["at", "function"],
+            ["sea", "noun", "sea"],
+            ["and", "function"],
+            ["the", "function"],
+            ["other", "function"],
+            ["was", "function"],
+            ["to", "function"],
+            ["use", "verb", "use"],
+            ["the", "function"],
+            ["clock", "noun", "clock"],
+            ["that", "function"],
+            ["hung", "verb", "hang"],
+            ["there", "adverb", "there"],
+            ["already", "adverb", "already"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["creeps", "verb", "creep"],
+            ["across", "function"],
+            ["the", "function"],
+            ["background", "noun", "background"],
+            ["of", "function"],
+            ["the", "function"],
+            ["stars", "noun", "star"],
+            ["by", "function"],
+            ["roughly", "adverb", "roughly"],
+            ["its", "function"],
+            ["own", "function"],
+            ["breadth", "noun", "breadth"],
+            ["every", "function"],
+            ["hour", "noun", "hour"],
+            ["like", "function"],
+            ["the", "function"],
+            ["hand", "noun", "hand"],
+            ["of", "function"],
+            ["an", "function"],
+            ["enormous", "adjective", "enormous"],
+            ["dial", "noun", "dial"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "take along"
+            },
+            {
+              "words": [9, 10, 11],
+              "kind": "grammar",
+              "base": "would not + verb"
+            },
+            {
+              "words": [11, 12, 13],
+              "kind": "idiom",
+              "base": "lose one's head"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "at sea"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Unfortunately", "adverb", "unfortunately"],
+            ["nobody", "function"],
+            ["could", "function"],
+            ["yet", "adverb", "yet"],
+            ["read", "verb", "read"],
+            ["the", "function"],
+            ["dial", "noun", "dial"],
+            ["for", "function"],
+            ["the", "function"],
+            ["moon's", "noun", "moon"],
+            ["path", "noun", "path"],
+            ["had", "function"],
+            ["defied", "verb", "defy"],
+            ["even", "adverb", "even"],
+            ["Newton", "name"],
+            ["and", "function"],
+            ["nobody", "function"],
+            ["could", "function"],
+            ["make", "verb", "make"],
+            ["the", "function"],
+            ["clock", "noun", "clock"],
+            ["since", "function"],
+            ["heat", "noun", "heat"],
+            ["and", "function"],
+            ["cold", "noun", "cold"],
+            ["damp", "noun", "damp"],
+            ["and", "function"],
+            ["the", "function"],
+            ["motion", "noun", "motion"],
+            ["of", "function"],
+            ["the", "function"],
+            ["ship", "noun", "ship"],
+            ["had", "function"],
+            ["been", "verb", "be"],
+            ["the", "function"],
+            ["undoing", "noun", "undoing"],
+            ["of", "function"],
+            ["every", "function"],
+            ["watch", "noun", "watch"],
+            ["so", "function"],
+            ["far", "adverb", "far"]
+          ],
+          "units": [
+            {
+              "words": [2, 4],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [32, 33],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [33, 34, 35, 36],
+              "kind": "idiom",
+              "base": "be the undoing of"
+            },
+            {
+              "words": [39, 40],
+              "kind": "fixed-phrase",
+              "base": "so far"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["John", "name"],
+            ["Harrison", "name"],
+            ["the", "function"],
+            ["passenger", "noun", "passenger"],
+            ["on", "function"],
+            ["the", "function"],
+            ["Orford", "name"],
+            ["set", "verb", "set"],
+            ["about", "function"],
+            ["making", "verb", "make"],
+            ["it", "function"],
+            ["all", "function"],
+            ["the", "function"],
+            ["same", "function"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "set about doing something"
+            },
+            {
+              "words": [11, 12, 13],
+              "kind": "fixed-phrase",
+              "base": "all the same"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["He", "function"],
+            ["had", "function"],
+            ["taught", "verb", "teach"],
+            ["himself", "function"],
+            ["the", "function"],
+            ["trade", "noun", "trade"],
+            ["and", "function"],
+            ["nobody", "function"],
+            ["had", "function"],
+            ["told", "verb", "tell"],
+            ["him", "function"],
+            ["what", "function"],
+            ["could", "function"],
+            ["not", "function"],
+            ["be", "function"],
+            ["done", "verb", "do"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [2, 3],
+              "kind": "collocation",
+              "base": "teach oneself"
+            },
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [12, 13, 14, 15],
+              "kind": "grammar",
+              "base": "could not be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["With", "function"],
+            ["his", "function"],
+            ["brother", "noun", "brother"],
+            ["James", "name"],
+            ["he", "function"],
+            ["had", "function"],
+            ["built", "verb", "build"],
+            ["clocks", "noun", "clock"],
+            ["largely", "adverb", "largely"],
+            ["of", "function"],
+            ["wood", "noun", "wood"],
+            ["that", "function"],
+            ["are", "function"],
+            ["said", "verb", "say"],
+            ["to", "function"],
+            ["have", "function"],
+            ["strayed", "verb", "stray"],
+            ["by", "function"],
+            ["no", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["a", "function"],
+            ["second", "noun", "second"],
+            ["in", "function"],
+            ["a", "function"],
+            ["month", "noun", "month"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [12, 13, 14, 15, 16],
+              "kind": "grammar",
+              "base": "be said to have + past participle"
+            },
+            {
+              "words": [18, 19, 20],
+              "kind": "fixed-phrase",
+              "base": "no more than"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["sea", "noun", "sea"],
+            ["clock", "noun", "clock"],
+            ["he", "function"],
+            ["carried", "verb", "carry"],
+            ["to", "function"],
+            ["Lisbon", "name"],
+            ["did", "verb", "do"],
+            ["away", "function"],
+            ["with", "function"],
+            ["the", "function"],
+            ["pendulum", "noun", "pendulum"],
+            ["which", "function"],
+            ["a", "function"],
+            ["ship", "noun", "ship"],
+            ["would", "function"],
+            ["have", "function"],
+            ["thrown", "verb", "throw"],
+            ["into", "function"],
+            ["confusion", "noun", "confusion"],
+            ["in", "function"],
+            ["favour", "noun", "favour"],
+            ["of", "function"],
+            ["two", "number"],
+            ["linked", "adjective", "linked"],
+            ["balances", "noun", "balance"],
+            ["that", "function"],
+            ["steadied", "verb", "steady"],
+            ["each", "function"],
+            ["other", "function"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9],
+              "kind": "phrasal-verb",
+              "base": "do away with"
+            },
+            {
+              "words": [15, 16, 17],
+              "kind": "grammar",
+              "base": "would have + past participle"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "collocation",
+              "base": "throw something into confusion"
+            },
+            {
+              "words": [20, 21, 22],
+              "kind": "fixed-phrase",
+              "base": "in favour of"
+            },
+            {
+              "words": [28, 29],
+              "kind": "fixed-phrase",
+              "base": "each other"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["Commissioners", "noun", "commissioner"],
+            ["appointed", "verb", "appoint"],
+            ["under", "function"],
+            ["the", "function"],
+            ["Act", "noun", "act"],
+            ["who", "function"],
+            ["appear", "verb", "appear"],
+            ["not", "function"],
+            ["to", "function"],
+            ["have", "function"],
+            ["met", "verb", "meet"],
+            ["once", "adverb", "once"],
+            ["in", "function"],
+            ["twenty-three", "number"],
+            ["years", "noun", "year"],
+            ["bestirred", "verb", "bestir"],
+            ["themselves", "function"],
+            ["in", "function"],
+            ["1737", "number"],
+            ["to", "function"],
+            ["inspect", "verb", "inspect"],
+            ["this", "function"],
+            ["curious", "adjective", "curious"],
+            ["instrument", "noun", "instrument"],
+            ["and", "function"],
+            ["voted", "verb", "vote"],
+            ["him", "function"],
+            ["five", "number"],
+            ["hundred", "number"],
+            ["pounds", "noun", "pound"],
+            ["towards", "function"],
+            ["a", "function"],
+            ["better", "adjective", "good"],
+            ["one", "function"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9, 10, 11],
+              "kind": "grammar",
+              "base": "appear not to have + past participle"
+            },
+            {
+              "words": [16, 17],
+              "kind": "idiom",
+              "base": "bestir oneself"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["He", "function"],
+            ["was", "function"],
+            ["as", "function"],
+            ["good", "adjective", "good"],
+            ["as", "function"],
+            ["his", "function"],
+            ["word", "noun", "word"],
+            ["and", "function"],
+            ["then", "adverb", "then"],
+            ["thought", "verb", "think"],
+            ["better", "adverb", "well"],
+            ["of", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3, 4, 5, 6],
+              "kind": "idiom",
+              "base": "be as good as one's word"
+            },
+            {
+              "words": [9, 10, 11, 12],
+              "kind": "idiom",
+              "base": "think better of something"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["second", "adjective", "second"],
+            ["clock", "noun", "clock"],
+            ["was", "function"],
+            ["hardly", "adverb", "hardly"],
+            ["finished", "adjective", "finished"],
+            ["when", "function"],
+            ["he", "function"],
+            ["found", "verb", "find"],
+            ["a", "function"],
+            ["flaw", "noun", "flaw"],
+            ["in", "function"],
+            ["its", "function"],
+            ["design", "noun", "design"],
+            ["and", "function"],
+            ["refused", "verb", "refuse"],
+            ["to", "function"],
+            ["send", "verb", "send"],
+            ["it", "function"],
+            ["to", "function"],
+            ["sea", "noun", "sea"],
+            ["the", "function"],
+            ["third", "noun", "third"],
+            ["kept", "verb", "keep"],
+            ["him", "function"],
+            ["busy", "adjective", "busy"],
+            ["for", "function"],
+            ["nineteen", "number"],
+            ["years", "noun", "year"],
+            ["and", "function"],
+            ["never", "adverb", "never"],
+            ["satisfied", "verb", "satisfy"],
+            ["him", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 6],
+              "kind": "fixed-phrase",
+              "base": "hardly … when"
+            },
+            {
+              "words": [23, 25],
+              "kind": "collocation",
+              "base": "keep somebody busy"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["was", "function"],
+            ["a", "function"],
+            ["magnificent", "adjective", "magnificent"],
+            ["dead", "adjective", "dead"],
+            ["end", "noun", "end"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "idiom",
+              "base": "dead end"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["What", "function"],
+            ["rescued", "verb", "rescue"],
+            ["him", "function"],
+            ["was", "function"],
+            ["a", "function"],
+            ["pocket", "noun", "pocket"],
+            ["watch", "noun", "watch"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "collocation",
+              "base": "pocket watch"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["One", "function"],
+            ["made", "verb", "make"],
+            ["to", "function"],
+            ["his", "function"],
+            ["own", "function"],
+            ["design", "noun", "design"],
+            ["in", "function"],
+            ["the", "function"],
+            ["early", "adjective", "early"],
+            ["1750s", "number"],
+            ["kept", "verb", "keep"],
+            ["time", "noun", "time"],
+            ["so", "function"],
+            ["well", "adverb", "well"],
+            ["that", "function"],
+            ["it", "function"],
+            ["dawned", "verb", "dawn"],
+            ["on", "function"],
+            ["him", "function"],
+            ["that", "function"],
+            ["he", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["working", "verb", "work"],
+            ["on", "function"],
+            ["the", "function"],
+            ["wrong", "adjective", "wrong"],
+            ["scale", "noun", "scale"],
+            ["the", "function"],
+            ["answer", "noun", "answer"],
+            ["lay", "verb", "lie"],
+            ["not", "function"],
+            ["in", "function"],
+            ["calming", "verb", "calm"],
+            ["a", "function"],
+            ["great", "adjective", "great"],
+            ["slow", "adjective", "slow"],
+            ["machine", "noun", "machine"],
+            ["but", "function"],
+            ["in", "function"],
+            ["making", "verb", "make"],
+            ["a", "function"],
+            ["small", "adjective", "small"],
+            ["one", "function"],
+            ["beat", "verb", "beat"],
+            ["so", "function"],
+            ["fast", "adverb", "fast"],
+            ["that", "function"],
+            ["the", "function"],
+            ["sea", "noun", "sea"],
+            ["could", "function"],
+            ["not", "function"],
+            ["get", "verb", "get"],
+            ["a", "function"],
+            ["word", "noun", "word"],
+            ["in", "function"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "collocation",
+              "base": "keep time"
+            },
+            {
+              "words": [12, 13, 14],
+              "kind": "grammar",
+              "base": "so … that"
+            },
+            {
+              "words": [16, 17],
+              "kind": "phrasal-verb",
+              "base": "dawn on somebody"
+            },
+            {
+              "words": [21, 22, 23],
+              "kind": "grammar",
+              "base": "had been + -ing"
+            },
+            {
+              "words": [30, 32],
+              "kind": "phrasal-verb",
+              "base": "lie in something"
+            },
+            {
+              "words": [31, 38],
+              "kind": "fixed-phrase",
+              "base": "not … but"
+            },
+            {
+              "words": [40, 41, 42, 43, 44],
+              "kind": "grammar",
+              "base": "make + object + verb"
+            },
+            {
+              "words": [50, 51, 52],
+              "kind": "grammar",
+              "base": "could not + verb"
+            },
+            {
+              "words": [52, 53, 54, 55],
+              "kind": "idiom",
+              "base": "get a word in"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["result", "noun", "result"],
+            ["finished", "verb", "finish"],
+            ["in", "function"],
+            ["1759", "number"],
+            ["and", "function"],
+            ["known", "verb", "know"],
+            ["today", "adverb", "today"],
+            ["as", "function"],
+            ["H4", "name"],
+            ["looks", "verb", "look"],
+            ["like", "function"],
+            ["a", "function"],
+            ["watch", "noun", "watch"],
+            ["for", "function"],
+            ["a", "function"],
+            ["giant's", "noun", "giant"],
+            ["waistcoat", "noun", "waistcoat"],
+            ["some", "function"],
+            ["thirteen", "number"],
+            ["centimetres", "noun", "centimetre"],
+            ["across", "function"],
+            ["and", "function"],
+            ["ticks", "verb", "tick"],
+            ["five", "number"],
+            ["times", "noun", "time"],
+            ["a", "function"],
+            ["second", "noun", "second"]
+          ],
+          "units": [
+            {
+              "words": [6, 8],
+              "kind": "fixed-phrase",
+              "base": "known as"
+            },
+            {
+              "words": [10, 11],
+              "kind": "phrasal-verb",
+              "base": "look like"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["By", "function"],
+            ["then", "adverb", "then"],
+            ["however", "adverb", "however"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["had", "function"],
+            ["been", "function"],
+            ["coming", "verb", "come"],
+            ["along", "function"],
+            ["nicely", "adverb", "nicely"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "by then"
+            },
+            {
+              "words": [5, 6, 7],
+              "kind": "grammar",
+              "base": "had been + -ing"
+            },
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "come along"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["the", "function"],
+            ["1750s", "number"],
+            ["the", "function"],
+            ["astronomer", "noun", "astronomer"],
+            ["Tobias", "name"],
+            ["Mayer", "name"],
+            ["had", "function"],
+            ["drawn", "verb", "draw"],
+            ["up", "function"],
+            ["tables", "noun", "table"],
+            ["that", "function"],
+            ["foretold", "verb", "foretell"],
+            ["its", "function"],
+            ["movements", "noun", "movement"],
+            ["with", "function"],
+            ["unheard-of", "adjective", "unheard-of"],
+            ["accuracy", "noun", "accuracy"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "draw up"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["arithmetic", "noun", "arithmetic"],
+            ["was", "function"],
+            ["gruelling", "adjective", "gruelling"],
+            ["but", "function"],
+            ["arithmetic", "noun", "arithmetic"],
+            ["unlike", "function"],
+            ["a", "function"],
+            ["watch", "noun", "watch"],
+            ["could", "function"],
+            ["be", "function"],
+            ["printed", "verb", "print"],
+            ["and", "function"],
+            ["handed", "verb", "hand"],
+            ["round", "function"]
+          ],
+          "units": [
+            {
+              "words": [9, 10, 11],
+              "kind": "grammar",
+              "base": "could be + past participle"
+            },
+            {
+              "words": [13, 14],
+              "kind": "phrasal-verb",
+              "base": "hand round"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Two", "number"],
+            ["solutions", "noun", "solution"],
+            ["to", "function"],
+            ["a", "function"],
+            ["riddle", "noun", "riddle"],
+            ["that", "function"],
+            ["had", "function"],
+            ["baffled", "verb", "baffle"],
+            ["Europe", "name"],
+            ["for", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["two", "number"],
+            ["centuries", "noun", "century"],
+            ["were", "function"],
+            ["ripening", "verb", "ripen"],
+            ["side", "noun", "side"],
+            ["by", "function"],
+            ["side", "noun", "side"],
+            ["and", "function"],
+            ["their", "function"],
+            ["champions", "noun", "champion"],
+            ["did", "function"],
+            ["not", "function"],
+            ["altogether", "adverb", "altogether"],
+            ["relish", "verb", "relish"],
+            ["the", "function"],
+            ["coincidence", "noun", "coincidence"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [10, 11],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            },
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            },
+            {
+              "words": [16, 17, 18],
+              "kind": "fixed-phrase",
+              "base": "side by side"
+            },
+            {
+              "words": [23, 24],
+              "kind": "fixed-phrase",
+              "base": "not altogether"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["In", "function"],
+            ["November", "name"],
+            ["1761", "number"],
+            ["Harrison", "name"],
+            ["who", "function"],
+            ["was", "function"],
+            ["sixty-eight", "number"],
+            ["sent", "verb", "send"],
+            ["his", "function"],
+            ["son", "noun", "son"],
+            ["William", "name"],
+            ["to", "function"],
+            ["Jamaica", "name"],
+            ["with", "function"],
+            ["the", "function"],
+            ["watch", "noun", "watch"]
+          ]
+        },
+        {
+          "words": [
+            ["At", "function"],
+            ["Jamaica", "name"],
+            ["once", "function"],
+            ["its", "function"],
+            ["steady", "adjective", "steady"],
+            ["daily", "adjective", "daily"],
+            ["loss", "noun", "loss"],
+            ["had", "function"],
+            ["been", "function"],
+            ["allowed", "verb", "allow"],
+            ["for", "function"],
+            ["it", "function"],
+            ["proved", "verb", "prove"],
+            ["to", "function"],
+            ["be", "function"],
+            ["a", "function"],
+            ["mere", "adjective", "mere"],
+            ["five", "number"],
+            ["seconds", "noun", "second"],
+            ["out", "adverb", "out"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "phrasal-verb",
+              "base": "allow for something"
+            },
+            {
+              "words": [12, 13, 14],
+              "kind": "fixed-phrase",
+              "base": "prove to be"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["Harrisons", "name"],
+            ["thought", "verb", "think"],
+            ["that", "function"],
+            ["this", "function"],
+            ["settled", "verb", "settle"],
+            ["the", "function"],
+            ["matter", "noun", "matter"],
+            ["the", "function"],
+            ["Commissioners", "noun", "commissioner"],
+            ["thought", "verb", "think"],
+            ["that", "function"],
+            ["it", "function"],
+            ["settled", "verb", "settle"],
+            ["nothing", "function"]
+          ],
+          "units": [
+            {
+              "words": [5, 6, 7],
+              "kind": "collocation",
+              "base": "settle the matter"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Jamaica's", "name"],
+            ["own", "function"],
+            ["longitude", "noun", "longitude"],
+            ["was", "function"],
+            ["uncertain", "adjective", "uncertain"],
+            ["they", "function"],
+            ["objected", "verb", "object"],
+            ["nobody", "function"],
+            ["had", "function"],
+            ["agreed", "verb", "agree"],
+            ["beforehand", "adverb", "beforehand"],
+            ["how", "function"],
+            ["much", "function"],
+            ["the", "function"],
+            ["watch", "noun", "watch"],
+            ["might", "function"],
+            ["be", "function"],
+            ["expected", "verb", "expect"],
+            ["to", "function"],
+            ["lose", "verb", "lose"],
+            ["and", "function"],
+            ["the", "function"],
+            ["whole", "adjective", "whole"],
+            ["thing", "noun", "thing"],
+            ["could", "function"],
+            ["have", "function"],
+            ["been", "verb", "be"],
+            ["a", "function"],
+            ["fluke", "noun", "fluke"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "fixed-phrase",
+              "base": "how much"
+            },
+            {
+              "words": [15, 16, 17],
+              "kind": "grammar",
+              "base": "might be + past participle"
+            },
+            {
+              "words": [24, 25, 26],
+              "kind": "grammar",
+              "base": "could have + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["was", "function"],
+            ["maddening", "adjective", "maddening"],
+            ["and", "function"],
+            ["it", "function"],
+            ["was", "function"],
+            ["not", "function"],
+            ["unreasonable", "adjective", "unreasonable"]
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["A", "function"],
+            ["second", "adjective", "second"],
+            ["trial", "noun", "trial"],
+            ["to", "function"],
+            ["Barbados", "name"],
+            ["pitted", "verb", "pit"],
+            ["the", "function"],
+            ["watch", "noun", "watch"],
+            ["against", "function"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["and", "function"],
+            ["both", "function"],
+            ["against", "function"],
+            ["a", "function"],
+            ["special", "adjective", "special"],
+            ["chair", "noun", "chair"],
+            ["meant", "verb", "mean"],
+            ["to", "function"],
+            ["hold", "verb", "hold"],
+            ["an", "function"],
+            ["observer", "noun", "observer"],
+            ["steady", "adjective", "steady"],
+            ["while", "function"],
+            ["he", "function"],
+            ["watched", "verb", "watch"],
+            ["the", "function"],
+            ["satellites", "noun", "satellite"],
+            ["of", "function"],
+            ["Jupiter", "name"]
+          ],
+          "units": [
+            {
+              "words": [5, 8],
+              "kind": "phrasal-verb",
+              "base": "pit somebody or something against"
+            },
+            {
+              "words": [17, 18],
+              "kind": "fixed-phrase",
+              "base": "be meant to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["chair", "noun", "chair"],
+            ["was", "function"],
+            ["a", "function"],
+            ["fiasco", "noun", "fiasco"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["moon", "noun", "moon"],
+            ["in", "function"],
+            ["the", "function"],
+            ["hands", "noun", "hand"],
+            ["of", "function"],
+            ["a", "function"],
+            ["young", "adjective", "young"],
+            ["clergyman", "noun", "clergyman"],
+            ["named", "verb", "name"],
+            ["Nevil", "name"],
+            ["Maskelyne", "name"],
+            ["put", "verb", "put"],
+            ["the", "function"],
+            ["island", "noun", "island"],
+            ["within", "function"],
+            ["thirty", "number"],
+            ["miles", "noun", "mile"],
+            ["of", "function"],
+            ["its", "function"],
+            ["true", "adjective", "true"],
+            ["position", "noun", "position"],
+            ["and", "function"],
+            ["the", "function"],
+            ["watch", "noun", "watch"],
+            ["which", "function"],
+            ["followed", "verb", "follow"],
+            ["in", "function"],
+            ["1764", "number"],
+            ["came", "verb", "come"],
+            ["within", "function"],
+            ["ten", "number"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "in the hands of"
+            },
+            {
+              "words": [29, 30],
+              "kind": "fixed-phrase",
+              "base": "come within (ten miles)"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Both", "function"],
+            ["had", "function"],
+            ["done", "verb", "do"],
+            ["what", "function"],
+            ["the", "function"],
+            ["Act", "noun", "act"],
+            ["demanded", "verb", "demand"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Yet", "adverb", "yet"],
+            ["in", "function"],
+            ["1765", "number"],
+            ["Parliament", "name"],
+            ["laid", "verb", "lay"],
+            ["down", "function"],
+            ["fresh", "adjective", "fresh"],
+            ["terms", "noun", "term"],
+            ["Harrison", "name"],
+            ["was", "function"],
+            ["to", "function"],
+            ["have", "verb", "have"],
+            ["half", "function"],
+            ["the", "function"],
+            ["money", "noun", "money"],
+            ["when", "function"],
+            ["he", "function"],
+            ["had", "function"],
+            ["explained", "verb", "explain"],
+            ["how", "function"],
+            ["the", "function"],
+            ["watch", "noun", "watch"],
+            ["worked", "verb", "work"],
+            ["and", "function"],
+            ["the", "function"],
+            ["other", "function"],
+            ["half", "function"],
+            ["when", "function"],
+            ["it", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["shown", "verb", "show"],
+            ["that", "function"],
+            ["others", "function"],
+            ["could", "function"],
+            ["copy", "verb", "copy"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "lay down"
+            },
+            {
+              "words": [9, 10, 11],
+              "kind": "grammar",
+              "base": "was to + verb"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [29, 30, 31],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [34, 35],
+              "kind": "grammar",
+              "base": "could + verb"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["To", "function"],
+            ["the", "function"],
+            ["Commissioners", "noun", "commissioner"],
+            ["who", "function"],
+            ["had", "function"],
+            ["a", "function"],
+            ["navy", "noun", "navy"],
+            ["to", "function"],
+            ["equip", "verb", "equip"],
+            ["and", "function"],
+            ["not", "function"],
+            ["a", "function"],
+            ["museum", "noun", "museum"],
+            ["a", "function"],
+            ["marvel", "noun", "marvel"],
+            ["that", "function"],
+            ["only", "adverb", "only"],
+            ["one", "function"],
+            ["old", "adjective", "old"],
+            ["man", "noun", "man"],
+            ["could", "function"],
+            ["make", "verb", "make"],
+            ["was", "function"],
+            ["not", "function"],
+            ["yet", "adverb", "yet"],
+            ["a", "function"],
+            ["method", "noun", "method"],
+            ["to", "function"],
+            ["Harrison", "name"],
+            ["who", "function"],
+            ["had", "function"],
+            ["been", "verb", "be"],
+            ["at", "function"],
+            ["it", "function"],
+            ["for", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["thirty", "number"],
+            ["years", "noun", "year"],
+            ["they", "function"],
+            ["were", "function"],
+            ["simply", "adverb", "simply"],
+            ["moving", "verb", "move"],
+            ["the", "function"],
+            ["goalposts", "noun", "goalpost"]
+          ],
+          "units": [
+            {
+              "words": [20, 21],
+              "kind": "grammar",
+              "base": "could + verb"
+            },
+            {
+              "words": [23, 24],
+              "kind": "fixed-phrase",
+              "base": "not yet"
+            },
+            {
+              "words": [30, 31],
+              "kind": "grammar",
+              "base": "had been … for"
+            },
+            {
+              "words": [31, 32, 33],
+              "kind": "idiom",
+              "base": "be at it"
+            },
+            {
+              "words": [35, 36],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            },
+            {
+              "words": [40, 42],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            },
+            {
+              "words": [42, 43, 44],
+              "kind": "idiom",
+              "base": "move the goalposts"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["came", "verb", "come"],
+            ["the", "function"],
+            ["appointment", "noun", "appointment"],
+            ["that", "function"],
+            ["gave", "verb", "give"],
+            ["the", "function"],
+            ["story", "noun", "story"],
+            ["its", "function"],
+            ["villain", "noun", "villain"]
+          ]
+        },
+        {
+          "words": [
+            ["Maskelyne", "name"],
+            ["was", "function"],
+            ["made", "verb", "make"],
+            ["Astronomer", "noun", "astronomer"],
+            ["Royal", "adjective", "royal"],
+            ["which", "function"],
+            ["brought", "verb", "bring"],
+            ["with", "function"],
+            ["it", "function"],
+            ["a", "function"],
+            ["seat", "noun", "seat"],
+            ["among", "function"],
+            ["the", "function"],
+            ["Commissioners", "noun", "commissioner"],
+            ["and", "function"],
+            ["in", "function"],
+            ["1766", "number"],
+            ["the", "function"],
+            ["watch", "noun", "watch"],
+            ["was", "function"],
+            ["handed", "verb", "hand"],
+            ["over", "function"],
+            ["to", "function"],
+            ["him", "function"],
+            ["to", "function"],
+            ["be", "function"],
+            ["tested", "verb", "test"],
+            ["at", "function"],
+            ["Greenwich", "name"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [3, 4],
+              "kind": "fixed-phrase",
+              "base": "Astronomer Royal"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "collocation",
+              "base": "bring something with it"
+            },
+            {
+              "words": [19, 20],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [20, 21],
+              "kind": "phrasal-verb",
+              "base": "hand over"
+            },
+            {
+              "words": [24, 25, 26],
+              "kind": "grammar",
+              "base": "to be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["For", "function"],
+            ["ten", "number"],
+            ["months", "noun", "month"],
+            ["it", "function"],
+            ["performed", "verb", "perform"],
+            ["badly", "adverb", "badly"]
+          ]
+        },
+        {
+          "words": [
+            ["Harrison", "name"],
+            ["protested", "verb", "protest"],
+            ["that", "function"],
+            ["it", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["tilted", "verb", "tilt"],
+            ["at", "function"],
+            ["angles", "noun", "angle"],
+            ["no", "function"],
+            ["ship", "noun", "ship"],
+            ["would", "function"],
+            ["inflict", "verb", "inflict"],
+            ["on", "function"],
+            ["it", "function"],
+            ["and", "function"],
+            ["was", "function"],
+            ["convinced", "adjective", "convinced"],
+            ["that", "function"],
+            ["the", "function"],
+            ["champion", "noun", "champion"],
+            ["of", "function"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["had", "verb", "have"],
+            ["it", "function"],
+            ["in", "function"],
+            ["for", "function"],
+            ["him", "function"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "would + verb"
+            },
+            {
+              "words": [12, 13],
+              "kind": "phrasal-verb",
+              "base": "inflict something on"
+            },
+            {
+              "words": [24, 25, 26, 27],
+              "kind": "idiom",
+              "base": "have it in for somebody"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Generations", "noun", "generation"],
+            ["of", "function"],
+            ["readers", "noun", "reader"],
+            ["have", "function"],
+            ["taken", "verb", "take"],
+            ["his", "function"],
+            ["word", "noun", "word"],
+            ["for", "function"],
+            ["it", "function"],
+            ["since", "function"],
+            ["a", "function"],
+            ["lone", "adjective", "lone"],
+            ["genius", "noun", "genius"],
+            ["thwarted", "verb", "thwart"],
+            ["by", "function"],
+            ["a", "function"],
+            ["jealous", "adjective", "jealous"],
+            ["professor", "noun", "professor"],
+            ["makes", "verb", "make"],
+            ["irresistible", "adjective", "irresistible"],
+            ["reading", "noun", "reading"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [4, 5, 6, 7, 8],
+              "kind": "idiom",
+              "base": "take somebody's word for it"
+            },
+            {
+              "words": [18, 20],
+              "kind": "collocation",
+              "base": "make (good) reading"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Historians", "noun", "historian"],
+            ["who", "function"],
+            ["have", "function"],
+            ["combed", "verb", "comb"],
+            ["the", "function"],
+            ["archives", "noun", "archive"],
+            ["are", "function"],
+            ["less", "function"],
+            ["easily", "adverb", "easily"],
+            ["persuaded", "verb", "persuade"],
+            ["Maskelyne", "name"],
+            ["had", "verb", "have"],
+            ["no", "function"],
+            ["method", "noun", "method"],
+            ["of", "function"],
+            ["his", "function"],
+            ["own", "function"],
+            ["in", "function"],
+            ["the", "function"],
+            ["running", "noun", "running"],
+            ["and", "function"],
+            ["in", "function"],
+            ["his", "function"],
+            ["long", "adjective", "long"],
+            ["years", "noun", "year"],
+            ["in", "function"],
+            ["office", "noun", "office"],
+            ["he", "function"],
+            ["did", "verb", "do"],
+            ["a", "function"],
+            ["great", "adjective", "great"],
+            ["deal", "noun", "deal"],
+            ["for", "function"],
+            ["timekeepers", "noun", "timekeeper"],
+            ["too", "function"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [6, 9],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [14, 15, 16],
+              "kind": "fixed-phrase",
+              "base": "of one's own"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "idiom",
+              "base": "in the running"
+            },
+            {
+              "words": [25, 26],
+              "kind": "fixed-phrase",
+              "base": "in office"
+            },
+            {
+              "words": [29, 30, 31],
+              "kind": "fixed-phrase",
+              "base": "a great deal"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Harrison", "name"],
+            ["made", "verb", "make"],
+            ["another", "function"],
+            ["watch", "noun", "watch"],
+            ["and", "function"],
+            ["took", "verb", "take"],
+            ["his", "function"],
+            ["grievance", "noun", "grievance"],
+            ["to", "function"],
+            ["the", "function"],
+            ["top", "noun", "top"]
+          ],
+          "units": [
+            {
+              "words": [8, 9, 10],
+              "kind": "idiom",
+              "base": "to the top"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1772", "number"],
+            ["George", "name"],
+            ["III", "number"],
+            ["had", "function"],
+            ["it", "function"],
+            ["tried", "verb", "try"],
+            ["out", "function"],
+            ["at", "function"],
+            ["his", "function"],
+            ["palace", "noun", "palace"],
+            ["for", "function"],
+            ["ten", "number"],
+            ["weeks", "noun", "week"],
+            ["found", "verb", "find"],
+            ["it", "function"],
+            ["true", "adjective", "true"],
+            ["to", "function"],
+            ["a", "function"],
+            ["third", "noun", "third"],
+            ["of", "function"],
+            ["a", "function"],
+            ["second", "noun", "second"],
+            ["a", "function"],
+            ["day", "noun", "day"],
+            ["and", "function"],
+            ["took", "verb", "take"],
+            ["up", "function"],
+            ["the", "function"],
+            ["old", "adjective", "old"],
+            ["man's", "noun", "man"],
+            ["cause", "noun", "cause"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6, 7],
+              "kind": "grammar",
+              "base": "have something + past participle"
+            },
+            {
+              "words": [6, 7],
+              "kind": "phrasal-verb",
+              "base": "try out"
+            },
+            {
+              "words": [26, 27, 31],
+              "kind": "collocation",
+              "base": "take up somebody's cause"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["following", "adjective", "following"],
+            ["year", "noun", "year"],
+            ["when", "function"],
+            ["Harrison", "name"],
+            ["was", "function"],
+            ["eighty", "number"],
+            ["Parliament", "name"],
+            ["voted", "verb", "vote"],
+            ["him", "function"],
+            ["a", "function"],
+            ["further", "adjective", "further"],
+            ["eight", "number"],
+            ["thousand", "number"],
+            ["seven", "number"],
+            ["hundred", "number"],
+            ["and", "function"],
+            ["fifty", "number"],
+            ["pounds", "noun", "pound"]
+          ]
+        },
+        {
+          "words": [
+            ["All", "function"],
+            ["told", "verb", "tell"],
+            ["he", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["paid", "verb", "pay"],
+            ["upwards", "function"],
+            ["of", "function"],
+            ["twenty-two", "number"],
+            ["thousand", "number"],
+            ["which", "function"],
+            ["is", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["the", "function"],
+            ["Act", "noun", "act"],
+            ["had", "function"],
+            ["ever", "adverb", "ever"],
+            ["offered", "verb", "offer"],
+            ["and", "function"],
+            ["yet", "adverb", "yet"],
+            ["the", "function"],
+            ["reward", "noun", "reward"],
+            ["itself", "function"],
+            ["was", "function"],
+            ["never", "adverb", "never"],
+            ["granted", "verb", "grant"],
+            ["to", "function"],
+            ["him", "function"],
+            ["or", "function"],
+            ["to", "function"],
+            ["anybody", "function"],
+            ["else", "function"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "all told"
+            },
+            {
+              "words": [3, 4, 5],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [6, 7],
+              "kind": "fixed-phrase",
+              "base": "upwards of"
+            },
+            {
+              "words": [3, 18],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [19, 20],
+              "kind": "fixed-phrase",
+              "base": "and yet"
+            },
+            {
+              "words": [24, 26],
+              "kind": "grammar",
+              "base": "be + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Whether", "function"],
+            ["he", "function"],
+            ["won", "verb", "win"],
+            ["it", "function"],
+            ["depends", "verb", "depend"],
+            ["on", "function"],
+            ["what", "function"],
+            ["one", "function"],
+            ["means", "verb", "mean"],
+            ["by", "function"],
+            ["winning", "verb", "win"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "depend on"
+            },
+            {
+              "words": [8, 9],
+              "kind": "phrasal-verb",
+              "base": "mean something by"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["sea", "noun", "sea"],
+            ["for", "function"],
+            ["its", "function"],
+            ["part", "noun", "part"],
+            ["declined", "verb", "decline"],
+            ["to", "function"],
+            ["take", "verb", "take"],
+            ["sides", "noun", "side"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "for one's part"
+            },
+            {
+              "words": [7, 8],
+              "kind": "idiom",
+              "base": "take sides"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["James", "name"],
+            ["Cook", "name"],
+            ["who", "function"],
+            ["had", "function"],
+            ["relied", "verb", "rely"],
+            ["on", "function"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["on", "function"],
+            ["his", "function"],
+            ["first", "adjective", "first"],
+            ["voyage", "noun", "voyage"],
+            ["took", "verb", "take"],
+            ["a", "function"],
+            ["copy", "noun", "copy"],
+            ["of", "function"],
+            ["H4", "name"],
+            ["on", "function"],
+            ["his", "function"],
+            ["second", "noun", "second"],
+            ["and", "function"],
+            ["praised", "verb", "praise"],
+            ["it", "function"],
+            ["warmly", "adverb", "warmly"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [4, 5],
+              "kind": "phrasal-verb",
+              "base": "rely on"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["But", "function"],
+            ["such", "function"],
+            ["watches", "noun", "watch"],
+            ["cost", "verb", "cost"],
+            ["a", "function"],
+            ["fortune", "noun", "fortune"],
+            ["and", "function"],
+            ["even", "adverb", "even"],
+            ["the", "function"],
+            ["best", "adjective", "good"],
+            ["had", "function"],
+            ["to", "function"],
+            ["be", "function"],
+            ["checked", "verb", "check"],
+            ["against", "function"],
+            ["the", "function"],
+            ["heavens", "noun", "heaven"],
+            ["now", "adverb", "now"],
+            ["and", "function"],
+            ["then", "adverb", "then"],
+            ["so", "function"],
+            ["for", "function"],
+            ["decades", "noun", "decade"],
+            ["the", "function"],
+            ["two", "number"],
+            ["rivals", "noun", "rival"],
+            ["sailed", "verb", "sail"],
+            ["together", "adverb", "together"],
+            ["the", "function"],
+            ["watch", "noun", "watch"],
+            ["for", "function"],
+            ["convenience", "noun", "convenience"],
+            ["and", "function"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["to", "function"],
+            ["keep", "verb", "keep"],
+            ["it", "function"],
+            ["honest", "adjective", "honest"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "idiom",
+              "base": "cost a fortune"
+            },
+            {
+              "words": [10, 11, 12, 13],
+              "kind": "grammar",
+              "base": "had to be + past participle"
+            },
+            {
+              "words": [13, 14],
+              "kind": "phrasal-verb",
+              "base": "check something against"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "fixed-phrase",
+              "base": "now and then"
+            },
+            {
+              "words": [36, 38],
+              "kind": "idiom",
+              "base": "keep somebody honest"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Meanwhile", "adverb", "meanwhile"],
+            ["the", "function"],
+            ["tables", "noun", "table"],
+            ["that", "function"],
+            ["Maskelyne", "name"],
+            ["brought", "verb", "bring"],
+            ["out", "function"],
+            ["year", "noun", "year"],
+            ["after", "function"],
+            ["year", "noun", "year"],
+            ["for", "function"],
+            ["the", "function"],
+            ["followers", "noun", "follower"],
+            ["of", "function"],
+            ["the", "function"],
+            ["moon", "noun", "moon"],
+            ["were", "function"],
+            ["reckoned", "verb", "reckon"],
+            ["from", "function"],
+            ["his", "function"],
+            ["own", "function"],
+            ["observatory", "noun", "observatory"],
+            ["and", "function"],
+            ["sailors", "noun", "sailor"],
+            ["fell", "verb", "fall"],
+            ["into", "function"],
+            ["the", "function"],
+            ["habit", "noun", "habit"],
+            ["of", "function"],
+            ["counting", "verb", "count"],
+            ["their", "function"],
+            ["longitude", "noun", "longitude"],
+            ["from", "function"],
+            ["there", "adverb", "there"]
+          ],
+          "units": [
+            {
+              "words": [5, 6],
+              "kind": "phrasal-verb",
+              "base": "bring out"
+            },
+            {
+              "words": [7, 8, 9],
+              "kind": "fixed-phrase",
+              "base": "year after year"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [24, 25, 26, 27, 28],
+              "kind": "collocation",
+              "base": "fall into the habit of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["1884", "number"],
+            ["the", "function"],
+            ["world", "noun", "world"],
+            ["made", "verb", "make"],
+            ["the", "function"],
+            ["habit", "noun", "habit"],
+            ["official", "adjective", "official"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6, 7],
+              "kind": "grammar",
+              "base": "make + object + adjective"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["So", "adverb", "so"],
+            ["it", "function"],
+            ["is", "function"],
+            ["that", "function"],
+            ["a", "function"],
+            ["ship", "noun", "ship"],
+            ["that", "function"],
+            ["works", "verb", "work"],
+            ["out", "function"],
+            ["where", "function"],
+            ["it", "function"],
+            ["is", "function"],
+            ["by", "function"],
+            ["whatever", "function"],
+            ["means", "noun", "means"],
+            ["still", "adverb", "still"],
+            ["measures", "verb", "measure"],
+            ["its", "function"],
+            ["distance", "noun", "distance"],
+            ["from", "function"],
+            ["the", "function"],
+            ["hill", "noun", "hill"],
+            ["where", "function"],
+            ["the", "function"],
+            ["finest", "adjective", "fine"],
+            ["watch", "noun", "watch"],
+            ["of", "function"],
+            ["its", "function"],
+            ["age", "noun", "age"],
+            ["was", "function"],
+            ["once", "adverb", "once"],
+            ["examined", "verb", "examine"],
+            ["for", "function"],
+            ["ten", "number"],
+            ["months", "noun", "month"],
+            ["and", "function"],
+            ["found", "verb", "find"],
+            ["wanting", "adjective", "wanting"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "so it is that"
+            },
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "work out"
+            },
+            {
+              "words": [12, 13, 14],
+              "kind": "fixed-phrase",
+              "base": "by whatever means"
+            },
+            {
+              "words": [29, 31],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [36, 37],
+              "kind": "idiom",
+              "base": "be found wanting"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "What does the incident on the Orford show?",
+      "options": [
+        "That carpenters made better officers than sailors did",
+        "That a clock could reveal a ship's position when her officers were mistaken",
+        "That the officers had steered deliberately for the Lizard",
+        "That Harrison knew the English coast better than the crew"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "The tale of the sailor hanged for warning the admiral is confirmed by documents of 1707.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "Why does the writer say that the dog “had grasped the principle”?",
+      "options": [
+        "Because the scheme, silly as it was, rested on knowing the time at a distant place",
+        "Because dogs had been used successfully on earlier voyages",
+        "Because the animal could sense how near the land was",
+        "Because the magic solution was later shown to work"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "The moon could serve as a clock only if its movements could be predicted accurately.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What made Harrison change direction after nineteen years on his third clock?",
+      "options": [
+        "The Commissioners refused to pay for any more large machines",
+        "His brother showed him how to work in metal",
+        "A watch made to his design suggested that small and fast was better than large and slow",
+        "The third clock was lost during a trial at sea"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "At Jamaica, once its steady daily loss had been allowed for, it proved to be a mere five seconds out.",
+      "word": "it",
+      "options": ["Jamaica", "the daily loss", "the watch"],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The writer considers the Commissioners' doubts after the voyage to Jamaica to have been wholly unjustified.",
+      "answer": false
+    },
+    {
+      "kind": "reference",
+      "sentence": "To the Commissioners, who had a navy to equip and not a museum, a marvel that only one old man could make was not yet a method; to Harrison, who had been at it for more than thirty years, they were simply moving the goalposts.",
+      "word": "they",
+      "options": ["the Commissioners", "other watchmakers", "thirty years of work"],
+      "answer": 0
+    },
+    {
+      "kind": "choice",
+      "question": "How do historians who have studied the archives tend to see Maskelyne?",
+      "options": [
+        "As a rival inventor who stole Harrison's design",
+        "As a clergyman with no real knowledge of the sky",
+        "As the man who secured Harrison his final payment",
+        "As less of an enemy to timekeepers than the popular story makes him"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "true-false",
+      "statement": "In the end Harrison was paid more than the Act's largest sum, though he was never formally granted the reward.",
+      "answer": true
+    }
+  ],
+  "examples": [
+    {
+      "at": [0, 0],
+      "words": [19, 21],
+      "sentences": [
+        {
+          "text": "Everyone took her for my sister.",
+          "spans": [
+            [9, 13],
+            [18, 21]
+          ]
+        },
+        {
+          "text": "I'm sorry, I took you for a waiter.",
+          "spans": [
+            [13, 17],
+            [22, 25]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "We had a rough passage across the sea that night.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "The passage to the island takes three days by ship.",
+          "spans": [[4, 11]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "After a week at sea, the crew finally sighted land.",
+          "spans": [[38, 45]]
+        },
+        {
+          "text": "A bear was sighted near the village yesterday evening.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [0, 0],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The lighthouse stands on a headland high above the sea.",
+          "spans": [[27, 35]]
+        },
+        {
+          "text": "We walked round the headland to the next beach.",
+          "spans": [[20, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "He said the film was boring, but I beg to differ.",
+          "spans": [[35, 48]]
+        },
+        {
+          "text": "She called it an easy exam; her students begged to differ.",
+          "spans": [[41, 57]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [5, 6, 7, 8],
+      "sentences": [
+        {
+          "text": "You have no business reading my letters.",
+          "spans": [[4, 28]]
+        },
+        {
+          "text": "He had no business telling us how to raise our children.",
+          "spans": [[3, 26]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "She holds strong opinions about how children should be taught.",
+          "spans": [
+            [4, 9],
+            [17, 25]
+          ]
+        },
+        {
+          "text": "People who hold different opinions can still be friends.",
+          "spans": [
+            [11, 15],
+            [26, 34]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [18, 19],
+      "sentences": [
+        {
+          "text": "There were two doctors on board when he fell ill.",
+          "spans": [[23, 31]]
+        },
+        {
+          "text": "Nobody is allowed on board without a ticket.",
+          "spans": [[18, 26]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "Before satellites, navigation at night depended on the stars.",
+          "spans": [[19, 29]]
+        },
+        {
+          "text": "The captain gave us a lesson in navigation with a map.",
+          "spans": [[32, 42]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [25],
+      "sentences": [
+        {
+          "text": "He has always maintained that he never saw the letter.",
+          "spans": [[14, 24]]
+        },
+        {
+          "text": "She maintains that the accident was not her fault.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [0, 1, 2, 3],
+      "sentences": [
+        {
+          "text": "It was not that I disliked him; I was just tired.",
+          "spans": [[0, 15]]
+        },
+        {
+          "text": "It is not that the job is hard, but it is badly paid.",
+          "spans": [[0, 14]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [6, 7, 8],
+      "sentences": [
+        {
+          "text": "He painted the famous actors of the day.",
+          "spans": [[29, 39]]
+        },
+        {
+          "text": "The newspapers of the day hardly mentioned the accident.",
+          "spans": [[15, 25]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "Cities at the same latitude can have very different winters.",
+          "spans": [[19, 27]]
+        },
+        {
+          "text": "Few trees can grow at such a northern latitude.",
+          "spans": [[38, 46]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [6, 7, 8],
+      "sentences": [
+        {
+          "text": "Learning the rules was easy, but playing well was another matter.",
+          "spans": [[46, 64]]
+        },
+        {
+          "text": "I can cook for two, but forty guests is another matter.",
+          "spans": [[37, 54]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "She reckoned up the cost of the whole holiday.",
+          "spans": [[4, 15]]
+        },
+        {
+          "text": "Let's reckon up how much we owe each other.",
+          "spans": [[6, 15]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [26, 27],
+      "sentences": [
+        {
+          "text": "Ten years have gone by since we left that house.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "As the weeks went by, she began to feel at home.",
+          "spans": [[13, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "A map shows the longitude of a city, east or west.",
+          "spans": [[16, 25]]
+        },
+        {
+          "text": "Two places on the same longitude share the same noon.",
+          "spans": [[23, 32]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The ship's master ordered the crew to lower the boats.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "Only the master may decide to leave the ship.",
+          "spans": [[9, 15]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "The pilot changed heading to avoid the storm.",
+          "spans": [[18, 25]]
+        },
+        {
+          "text": "Keep the same heading until you see the harbour.",
+          "spans": [[14, 21]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [29],
+      "sentences": [
+        {
+          "text": "He seasoned his stories with a little humour.",
+          "spans": [[3, 11]]
+        },
+        {
+          "text": "She seasons every speech with jokes about her childhood.",
+          "spans": [[4, 11]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [33],
+      "sentences": [
+        {
+          "text": "My instinct told me not to trust him.",
+          "spans": [[3, 11]]
+        },
+        {
+          "text": "A good goalkeeper often acts on instinct.",
+          "spans": [[32, 40]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [12, 13, 14],
+      "sentences": [
+        {
+          "text": "He is apt to forget names when he is tired.",
+          "spans": [[3, 12]]
+        },
+        {
+          "text": "Old pipes are apt to freeze in very cold weather.",
+          "spans": [[10, 20]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The voyage across the ocean lasted six weeks.",
+          "spans": [[4, 10]]
+        },
+        {
+          "text": "Many passengers were ill during the long sea voyage.",
+          "spans": [[45, 51]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Secrets breed fear in a small office.",
+          "spans": [[8, 13]]
+        },
+        {
+          "text": "Years of broken promises had bred anger among the workers.",
+          "spans": [[29, 33]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "This road is notorious for its terrible accidents.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "He was notorious for never paying his debts.",
+          "spans": [[7, 16]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [3, 8],
+      "sentences": [
+        {
+          "text": "Leave your brother alone, he is trying to study.",
+          "spans": [
+            [0, 5],
+            [19, 24]
+          ]
+        },
+        {
+          "text": "She wished the reporters would leave her family alone.",
+          "spans": [
+            [31, 36],
+            [48, 53]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [27, 28, 29],
+      "sentences": [
+        {
+          "text": "She tried to help and got only insults for her pains.",
+          "spans": [[39, 52]]
+        },
+        {
+          "text": "He warned his boss and lost his job for his pains.",
+          "spans": [[36, 49]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [32, 33],
+      "sentences": [
+        {
+          "text": "My lost keys turned up in the fridge.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "An old letter turned up when they moved the piano.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [23],
+      "sentences": [
+        {
+          "text": "The letter went astray and arrived two years later.",
+          "spans": [[16, 22]]
+        },
+        {
+          "text": "In the fog we were soon far astray.",
+          "spans": [[28, 34]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "The whole fleet left the harbour before sunrise.",
+          "spans": [[10, 15]]
+        },
+        {
+          "text": "The admiral lost half his fleet in the storm.",
+          "spans": [[26, 31]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [41],
+      "sentences": [
+        {
+          "text": "The police found no trace of the missing boat.",
+          "spans": [[20, 25]]
+        },
+        {
+          "text": "He left the town without a trace.",
+          "spans": [[27, 32]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The roof was leaking, and an old pipe was the culprit.",
+          "spans": [[46, 53]]
+        },
+        {
+          "text": "Too much coffee is often the culprit when you cannot sleep.",
+          "spans": [[29, 36]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The captain studied the charts before entering the bay.",
+          "spans": [[24, 30]]
+        },
+        {
+          "text": "These rocks are not marked on the old charts.",
+          "spans": [[38, 44]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [3, 4, 6],
+      "sentences": [
+        {
+          "text": "He made an excellent argument for building a new school.",
+          "spans": [
+            [3, 10],
+            [21, 29]
+          ]
+        },
+        {
+          "text": "These numbers make a strong argument against the plan.",
+          "spans": [
+            [14, 20],
+            [28, 36]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [22, 25],
+      "sentences": [
+        {
+          "text": "Parliament passed an act to protect the forests.",
+          "spans": [[11, 24]]
+        },
+        {
+          "text": "The act was passed after a long night of talks.",
+          "spans": [
+            [4, 7],
+            [12, 18]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "Her eloquent speech moved the whole room to tears.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "The empty chair was an eloquent reminder of his absence.",
+          "spans": [[23, 31]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The accident prompted the council to build a bridge.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "What prompted you to change your mind?",
+          "spans": [[5, 13]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "The machine measures distances to within a millimetre.",
+          "spans": [[31, 40]]
+        },
+        {
+          "text": "He guessed my age to within a year.",
+          "spans": [[18, 27]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The radio signal helped us to fix the boat's position.",
+          "spans": [[30, 33]]
+        },
+        {
+          "text": "Scientists have fixed the age of the skull at 9,000 years.",
+          "spans": [[16, 21]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "In summer the air here is thick with insects.",
+          "spans": [[26, 36]]
+        },
+        {
+          "text": "The office was thick with rumours about the new boss.",
+          "spans": [[15, 25]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "Her latest scheme for getting rich is selling old chairs.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "The council has a scheme to turn the factory into flats.",
+          "spans": [[18, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [18, 19, 20, 21],
+      "sentences": [
+        {
+          "text": "The guests arrived on the stroke of eight.",
+          "spans": [[19, 35]]
+        },
+        {
+          "text": "He shut the shop on the stroke of noon every Saturday.",
+          "spans": [[17, 33]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [34, 35],
+      "sentences": [
+        {
+          "text": "The sailors spent only one night on shore.",
+          "spans": [[33, 41]]
+        },
+        {
+          "text": "Her father worked on shore and hated boats.",
+          "spans": [[18, 26]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The puppy gave a cry and yelped when I stepped on its foot.",
+          "spans": [[25, 31]]
+        },
+        {
+          "text": "We heard a dog yelp behind the locked door.",
+          "spans": [[15, 19]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [33],
+      "sentences": [
+        {
+          "text": "Clean the wound with a weak salt solution.",
+          "spans": [[33, 41]]
+        },
+        {
+          "text": "The blue solution turned clear when she heated it.",
+          "spans": [[9, 17]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [0],
+      "sentences": [
+        {
+          "text": "It is absurd to wear a coat in this heat.",
+          "spans": [[6, 12]]
+        },
+        {
+          "text": "He gave an absurd excuse about a flying cow.",
+          "spans": [[11, 17]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "I read it twice before I grasped the main idea.",
+          "spans": [[25, 32]]
+        },
+        {
+          "text": "The children quickly grasped how the game worked.",
+          "spans": [[21, 28]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The king walked through the market in disguise.",
+          "spans": [[35, 46]]
+        },
+        {
+          "text": "Losing that job was good luck in disguise.",
+          "spans": [[30, 41]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "My uncle repaired the car for nothing.",
+          "spans": [[26, 37]]
+        },
+        {
+          "text": "You can have these old books for nothing.",
+          "spans": [[29, 40]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [13, 15],
+      "sentences": [
+        {
+          "text": "She carries a small notebook about with her.",
+          "spans": [
+            [4, 11],
+            [29, 34]
+          ]
+        },
+        {
+          "text": "I don't want to carry this heavy bag about all day.",
+          "spans": [
+            [16, 21],
+            [37, 42]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "The trick is to add the milk very slowly.",
+          "spans": [[4, 9]]
+        },
+        {
+          "text": "There is a trick to opening this old door.",
+          "spans": [[11, 16]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "Take a warm jacket along, the evenings are cold.",
+          "spans": [
+            [0, 4],
+            [19, 24]
+          ]
+        },
+        {
+          "text": "We took along some sandwiches for the journey.",
+          "spans": [[3, 13]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [11, 12, 13],
+      "sentences": [
+        {
+          "text": "Stay calm and don't lose your head in the exam.",
+          "spans": [[20, 34]]
+        },
+        {
+          "text": "When the fire started, the manager lost his head.",
+          "spans": [[35, 48]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [14, 15],
+      "sentences": [
+        {
+          "text": "Her husband was at sea when the baby was born.",
+          "spans": [[16, 22]]
+        },
+        {
+          "text": "They spent forty days at sea without seeing land.",
+          "spans": [[22, 28]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [30],
+      "sentences": [
+        {
+          "text": "The traffic crept along at ten kilometres an hour.",
+          "spans": [[12, 17]]
+        },
+        {
+          "text": "The shadow of the tower creeps across the square.",
+          "spans": [[24, 30]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [41],
+      "sentences": [
+        {
+          "text": "The river is twice the breadth of this street.",
+          "spans": [[23, 30]]
+        },
+        {
+          "text": "Measure the length and breadth of the room.",
+          "spans": [[23, 30]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [50],
+      "sentences": [
+        {
+          "text": "The numbers on the dial shine in the dark.",
+          "spans": [[19, 23]]
+        },
+        {
+          "text": "His watch has a white dial and black hands.",
+          "spans": [[22, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [33, 34, 35, 36],
+      "sentences": [
+        {
+          "text": "Gambling was the undoing of a rich young man.",
+          "spans": [[9, 27]]
+        },
+        {
+          "text": "His bad temper will be the undoing of him one day.",
+          "spans": [[20, 37]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The disease has defied every doctor who studied it.",
+          "spans": [[16, 22]]
+        },
+        {
+          "text": "The old lock defied all our efforts to open it.",
+          "spans": [[13, 19]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [25],
+      "sentences": [
+        {
+          "text": "The damp has ruined the books in the cellar.",
+          "spans": [[4, 8]]
+        },
+        {
+          "text": "You can smell the damp in these old walls.",
+          "spans": [[18, 22]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "She set about cleaning the kitchen at once.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "We opened the box and set about building the shelf.",
+          "spans": [[22, 31]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [11, 12, 13],
+      "sentences": [
+        {
+          "text": "It was raining, but we went out all the same.",
+          "spans": [[32, 44]]
+        },
+        {
+          "text": "I don't need help, but thank you all the same.",
+          "spans": [[33, 45]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "She taught herself to play the guitar from videos.",
+          "spans": [[4, 18]]
+        },
+        {
+          "text": "He taught himself Spanish before the trip.",
+          "spans": [[3, 17]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "He learned his trade in his uncle's workshop.",
+          "spans": [[15, 20]]
+        },
+        {
+          "text": "Her grandfather was a baker by trade.",
+          "spans": [[31, 36]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [18, 19, 20],
+      "sentences": [
+        {
+          "text": "The whole journey took no more than ten minutes.",
+          "spans": [[23, 35]]
+        },
+        {
+          "text": "Use no more than two spoons of sugar.",
+          "spans": [[4, 16]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "Two sheep had strayed from the path in the snow.",
+          "spans": [[14, 21]]
+        },
+        {
+          "text": "The plane strayed a few kilometres off its route.",
+          "spans": [[10, 17]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [7, 8, 9],
+      "sentences": [
+        {
+          "text": "The school did away with uniforms last year.",
+          "spans": [[11, 24]]
+        },
+        {
+          "text": "Online tickets have done away with long queues.",
+          "spans": [[20, 34]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "The strike threw the whole city into confusion.",
+          "spans": [
+            [11, 16],
+            [32, 46]
+          ]
+        },
+        {
+          "text": "Our plans were thrown into confusion by the storm.",
+          "spans": [[15, 36]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [20, 21, 22],
+      "sentences": [
+        {
+          "text": "They gave up meat in favour of vegetables.",
+          "spans": [[18, 30]]
+        },
+        {
+          "text": "The old system was dropped in favour of a simpler one.",
+          "spans": [[27, 39]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The pendulum of the old clock swings slowly.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "When the pendulum stops, the clock stops too.",
+          "spans": [[9, 17]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [27],
+      "sentences": [
+        {
+          "text": "He put a book under the table to steady it.",
+          "spans": [[33, 39]]
+        },
+        {
+          "text": "A strong hand steadied the ladder as she climbed.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "It is nearly noon; bestir yourself and get dressed!",
+          "spans": [[19, 34]]
+        },
+        {
+          "text": "After weeks of complaints, the council finally bestirred itself.",
+          "spans": [[47, 63]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "She was appointed head of the school last May.",
+          "spans": [[8, 17]]
+        },
+        {
+          "text": "The company has appointed a new manager.",
+          "spans": [[16, 25]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "An engineer came to inspect the bridge after the flood.",
+          "spans": [[20, 27]]
+        },
+        {
+          "text": "Inspect the fruit carefully before you buy it.",
+          "spans": [[0, 7]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [1, 2, 3, 4, 5, 6],
+      "sentences": [
+        {
+          "text": "He promised to call, and he was as good as his word.",
+          "spans": [[28, 51]]
+        },
+        {
+          "text": "She is as good as her word, so don't worry.",
+          "spans": [[4, 26]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [9, 10, 11, 12],
+      "sentences": [
+        {
+          "text": "I nearly sent an angry reply, but thought better of it.",
+          "spans": [[34, 54]]
+        },
+        {
+          "text": "He wanted to jump into the cold lake, then thought better of it.",
+          "spans": [[43, 63]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [4, 6],
+      "sentences": [
+        {
+          "text": "I had hardly sat down when the phone rang.",
+          "spans": [
+            [6, 12],
+            [22, 26]
+          ]
+        },
+        {
+          "text": "The film had hardly begun when the lights went out.",
+          "spans": [
+            [13, 19],
+            [26, 30]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [23, 25],
+      "sentences": [
+        {
+          "text": "The garden keeps my father busy all summer.",
+          "spans": [
+            [11, 16],
+            [27, 31]
+          ]
+        },
+        {
+          "text": "Three small children kept her busy from morning to night.",
+          "spans": [
+            [21, 25],
+            [30, 34]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "There is one serious flaw in your plan.",
+          "spans": [[21, 25]]
+        },
+        {
+          "text": "The glass was cheap because it had a small flaw.",
+          "spans": [[43, 47]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The police followed the clue, but it was a dead end.",
+          "spans": [[43, 51]]
+        },
+        {
+          "text": "He felt that his job was a dead end.",
+          "spans": [[27, 35]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "My grandfather's old clock still keeps perfect time.",
+          "spans": [
+            [33, 38],
+            [47, 51]
+          ]
+        },
+        {
+          "text": "This cheap watch does not keep time very well.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [16, 17],
+      "sentences": [
+        {
+          "text": "It slowly dawned on me that I was on the wrong train.",
+          "spans": [[10, 19]]
+        },
+        {
+          "text": "The truth dawned on her when she saw the empty room.",
+          "spans": [[10, 19]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [30, 32],
+      "sentences": [
+        {
+          "text": "The secret of the soup lies in the fresh herbs.",
+          "spans": [[23, 30]]
+        },
+        {
+          "text": "The problem lay in the old wires, not in the lamp.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [52, 53, 54, 55],
+      "sentences": [
+        {
+          "text": "My aunt talked so much that nobody could get a word in.",
+          "spans": [[41, 54]]
+        },
+        {
+          "text": "I tried to explain, but I couldn't get a word in.",
+          "spans": [[35, 48]]
+        }
+      ]
+    },
+    {
+      "at": [6, 5],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "He wore a grey suit with a red waistcoat.",
+          "spans": [[31, 40]]
+        },
+        {
+          "text": "The waiter's white shirt and black waistcoat looked smart.",
+          "spans": [[35, 44]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "Call me at nine; I will be home by then.",
+          "spans": [[32, 39]]
+        },
+        {
+          "text": "The doctor came at noon, but by then the fever had gone.",
+          "spans": [[29, 36]]
+        }
+      ]
+    },
+    {
+      "at": [7, 0],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "How is your new book coming along?",
+          "spans": [[21, 33]]
+        },
+        {
+          "text": "Her English is coming along well since the summer.",
+          "spans": [[15, 27]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "The lawyer drew up a contract for the house.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "We drew up a list of guests last night.",
+          "spans": [[3, 10]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The old woman claimed she could foretell the future.",
+          "spans": [[32, 40]]
+        },
+        {
+          "text": "Nobody could have foretold such a cold spring.",
+          "spans": [[18, 26]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "In those days, a woman pilot was unheard-of.",
+          "spans": [[33, 43]]
+        },
+        {
+          "text": "The tickets were sold at unheard-of prices.",
+          "spans": [[25, 35]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "She handed round the biscuits with the coffee.",
+          "spans": [[4, 16]]
+        },
+        {
+          "text": "Old photos were handed round after dinner.",
+          "spans": [[16, 28]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "After a gruelling ten-hour climb, they reached the top.",
+          "spans": [[8, 17]]
+        },
+        {
+          "text": "Nurses often work gruelling night shifts.",
+          "spans": [[18, 27]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [16, 17, 18],
+      "sentences": [
+        {
+          "text": "The two sisters sat side by side on the sofa.",
+          "spans": [[20, 32]]
+        },
+        {
+          "text": "Put the pictures side by side and compare them.",
+          "spans": [[17, 29]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [23, 24],
+      "sentences": [
+        {
+          "text": "I was not altogether happy with his answer.",
+          "spans": [[6, 20]]
+        },
+        {
+          "text": "Her story was not altogether true.",
+          "spans": [[14, 28]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The children could not solve the old man's riddle.",
+          "spans": [[43, 49]]
+        },
+        {
+          "text": "How the cat got out is still a riddle.",
+          "spans": [[31, 37]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "His strange behaviour baffled the doctors.",
+          "spans": [[22, 29]]
+        },
+        {
+          "text": "The last question baffled even the best students.",
+          "spans": [[18, 25]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Let the plan ripen for a few weeks before you start.",
+          "spans": [[13, 18]]
+        },
+        {
+          "text": "The tomatoes are ripening slowly this year.",
+          "spans": [[17, 25]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "She was a champion of free education for girls.",
+          "spans": [[10, 18]]
+        },
+        {
+          "text": "The small farmers found a champion in the new mayor.",
+          "spans": [[26, 34]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [25],
+      "sentences": [
+        {
+          "text": "I do not relish the idea of getting up at four.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "He relished every minute of his free day.",
+          "spans": [[3, 11]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [27],
+      "sentences": [
+        {
+          "text": "What a coincidence! We have the same birthday.",
+          "spans": [[7, 18]]
+        },
+        {
+          "text": "It was no coincidence that they arrived together.",
+          "spans": [[10, 21]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "We left early to allow for heavy traffic.",
+          "spans": [[17, 26]]
+        },
+        {
+          "text": "The price does not allow for any extra work.",
+          "spans": [[19, 28]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [12, 13, 14],
+      "sentences": [
+        {
+          "text": "The cheap hotel proved to be very comfortable.",
+          "spans": [[16, 28]]
+        },
+        {
+          "text": "His advice proved to be worth following.",
+          "spans": [[11, 23]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The ticket cost a mere two euros.",
+          "spans": [[18, 22]]
+        },
+        {
+          "text": "He was a mere child when his father died.",
+          "spans": [[9, 13]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [5, 6, 7],
+      "sentences": [
+        {
+          "text": "One look at the receipt settled the matter.",
+          "spans": [[24, 42]]
+        },
+        {
+          "text": "Let's ask the referee and settle the matter.",
+          "spans": [[26, 43]]
+        }
+      ]
+    },
+    {
+      "at": [8, 3],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "If you had told me beforehand, I would have cooked.",
+          "spans": [[19, 29]]
+        },
+        {
+          "text": "Buy the tickets beforehand, because they sell out fast.",
+          "spans": [[16, 26]]
+        }
+      ]
+    },
+    {
+      "at": [8, 3],
+      "words": [28],
+      "sentences": [
+        {
+          "text": "His first goal was a fluke; he slipped and kicked it in.",
+          "spans": [[21, 26]]
+        },
+        {
+          "text": "She won twice, so it was not a fluke.",
+          "spans": [[31, 36]]
+        }
+      ]
+    },
+    {
+      "at": [8, 4],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The noise of that tap is maddening at night.",
+          "spans": [[25, 34]]
+        },
+        {
+          "text": "He has a maddening habit of answering with questions.",
+          "spans": [[9, 18]]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [5, 8],
+      "sentences": [
+        {
+          "text": "The final pitted two old friends against each other.",
+          "spans": [
+            [10, 16],
+            [33, 40]
+          ]
+        },
+        {
+          "text": "The game pits a young team against the champions.",
+          "spans": [
+            [9, 13],
+            [27, 34]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [17, 18],
+      "sentences": [
+        {
+          "text": "This lamp is meant to stay on all night.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "The joke was meant to cheer her up.",
+          "spans": [[13, 21]]
+        }
+      ]
+    },
+    {
+      "at": [9, 1],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "The party was a fiasco, because nobody had bought any food.",
+          "spans": [[16, 22]]
+        },
+        {
+          "text": "After the fiasco of the first show, they changed everything.",
+          "spans": [[10, 16]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [2, 3, 4, 5],
+      "sentences": [
+        {
+          "text": "The decision is now in the hands of the judge.",
+          "spans": [[20, 35]]
+        },
+        {
+          "text": "Even a cheap camera works well in the hands of an artist.",
+          "spans": [[31, 46]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [29, 30],
+      "sentences": [
+        {
+          "text": "The car came within a metre of hitting the wall.",
+          "spans": [[8, 19]]
+        },
+        {
+          "text": "Do not let the dog come within ten metres of the sheep.",
+          "spans": [[19, 30]]
+        }
+      ]
+    },
+    {
+      "at": [9, 4],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "The club has laid down strict rules for new members.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "The law lays down how much water a factory may use.",
+          "spans": [[8, 17]]
+        }
+      ]
+    },
+    {
+      "at": [9, 4],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "Read the terms carefully before you sign.",
+          "spans": [[9, 14]]
+        },
+        {
+          "text": "They agreed on the terms of the sale.",
+          "spans": [[19, 24]]
+        }
+      ]
+    },
+    {
+      "at": [9, 5],
+      "words": [31, 32, 33],
+      "sentences": [
+        {
+          "text": "We have been at it since six and need a break.",
+          "spans": [[8, 18]]
+        },
+        {
+          "text": "The neighbours are still digging; they have been at it all day.",
+          "spans": [[44, 54]]
+        }
+      ]
+    },
+    {
+      "at": [9, 5],
+      "words": [42, 43, 44],
+      "sentences": [
+        {
+          "text": "I did all you asked, and now you are moving the goalposts.",
+          "spans": [[37, 57]]
+        },
+        {
+          "text": "It is unfair to move the goalposts after the exam.",
+          "spans": [[16, 34]]
+        }
+      ]
+    },
+    {
+      "at": [9, 5],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "It costs a lot to equip a modern hospital.",
+          "spans": [[18, 23]]
+        },
+        {
+          "text": "The new lab is equipped with the best computers.",
+          "spans": [[15, 23]]
+        }
+      ]
+    },
+    {
+      "at": [9, 5],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The old bridge is a marvel of engineering.",
+          "spans": [[20, 26]]
+        },
+        {
+          "text": "It is a marvel that nobody was hurt.",
+          "spans": [[8, 14]]
+        }
+      ]
+    },
+    {
+      "at": [10, 0],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "In this film the villain is a smiling old lady.",
+          "spans": [[17, 24]]
+        },
+        {
+          "text": "The actor is tired of always playing the villain.",
+          "spans": [[41, 48]]
+        }
+      ]
+    },
+    {
+      "at": [10, 1],
+      "words": [6, 7, 8],
+      "sentences": [
+        {
+          "text": "The new job brought with it long hours and little sleep.",
+          "spans": [[12, 27]]
+        },
+        {
+          "text": "Every summer brings with it thousands of tourists.",
+          "spans": [[13, 27]]
+        }
+      ]
+    },
+    {
+      "at": [10, 1],
+      "words": [20, 21],
+      "sentences": [
+        {
+          "text": "He handed over the keys and left the flat.",
+          "spans": [[3, 14]]
+        },
+        {
+          "text": "Please hand over your passport at the desk.",
+          "spans": [[7, 16]]
+        }
+      ]
+    },
+    {
+      "at": [10, 1],
+      "words": [10],
+      "sentences": [
+        {
+          "text": "She won a seat on the city council.",
+          "spans": [[10, 14]]
+        },
+        {
+          "text": "He lost his seat in parliament at the last election.",
+          "spans": [[12, 16]]
+        }
+      ]
+    },
+    {
+      "at": [10, 3],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "I would not inflict my singing on my friends.",
+          "spans": [
+            [12, 19],
+            [31, 33]
+          ]
+        },
+        {
+          "text": "The storm inflicted great damage on the village.",
+          "spans": [
+            [10, 19],
+            [33, 35]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [10, 3],
+      "words": [24, 25, 26, 27],
+      "sentences": [
+        {
+          "text": "My teacher has it in for me; I always get the hard questions.",
+          "spans": [[11, 24]]
+        },
+        {
+          "text": "He thinks the whole office has it in for him.",
+          "spans": [[27, 40]]
+        }
+      ]
+    },
+    {
+      "at": [10, 3],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "She tilted the mirror to see the back of her head.",
+          "spans": [[4, 10]]
+        },
+        {
+          "text": "Don't tilt the box, or the cake will slide.",
+          "spans": [[6, 10]]
+        }
+      ]
+    },
+    {
+      "at": [10, 4],
+      "words": [4, 5, 6, 7, 8],
+      "sentences": [
+        {
+          "text": "He says the water is safe, but I won't take his word for it.",
+          "spans": [[39, 59]]
+        },
+        {
+          "text": "The food there is wonderful; take my word for it.",
+          "spans": [[29, 48]]
+        }
+      ]
+    },
+    {
+      "at": [10, 4],
+      "words": [18, 20],
+      "sentences": [
+        {
+          "text": "Her diary makes fascinating reading.",
+          "spans": [
+            [10, 15],
+            [28, 35]
+          ]
+        },
+        {
+          "text": "The report does not make pleasant reading.",
+          "spans": [
+            [20, 24],
+            [34, 41]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [10, 4],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "A lone tree stood in the middle of the field.",
+          "spans": [[2, 6]]
+        },
+        {
+          "text": "We saw a lone rider on the empty road.",
+          "spans": [[9, 13]]
+        }
+      ]
+    },
+    {
+      "at": [10, 4],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Bad weather thwarted their plan to climb the mountain.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "The robbery was thwarted by a brave shop assistant.",
+          "spans": [[16, 24]]
+        }
+      ]
+    },
+    {
+      "at": [10, 4],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "The smell of fresh bread was irresistible.",
+          "spans": [[29, 41]]
+        },
+        {
+          "text": "He made us an irresistible offer for the old car.",
+          "spans": [[14, 26]]
+        }
+      ]
+    },
+    {
+      "at": [10, 5],
+      "words": [14, 15, 16],
+      "sentences": [
+        {
+          "text": "She wants a room of her own.",
+          "spans": [[17, 27]]
+        },
+        {
+          "text": "He has no children of his own.",
+          "spans": [[19, 29]]
+        }
+      ]
+    },
+    {
+      "at": [10, 5],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "Three cities are still in the running for the games.",
+          "spans": [[23, 37]]
+        },
+        {
+          "text": "After that mistake he was no longer in the running for the job.",
+          "spans": [[36, 50]]
+        }
+      ]
+    },
+    {
+      "at": [10, 5],
+      "words": [25, 26],
+      "sentences": [
+        {
+          "text": "The mayor has been in office for eight years.",
+          "spans": [[19, 28]]
+        },
+        {
+          "text": "She did more in one year in office than others in ten.",
+          "spans": [[25, 34]]
+        }
+      ]
+    },
+    {
+      "at": [10, 5],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "Volunteers combed the forest for the missing child.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "I combed the whole house and still couldn't find my ring.",
+          "spans": [[2, 8]]
+        }
+      ]
+    },
+    {
+      "at": [11, 0],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "If the manager won't listen, I will go to the top.",
+          "spans": [[39, 49]]
+        },
+        {
+          "text": "She took her complaint straight to the top.",
+          "spans": [[32, 42]]
+        }
+      ]
+    },
+    {
+      "at": [11, 0],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "The workers met to discuss their grievances about pay.",
+          "spans": [[33, 43]]
+        },
+        {
+          "text": "He has had a grievance against the company since he was fired.",
+          "spans": [[13, 22]]
+        }
+      ]
+    },
+    {
+      "at": [11, 1],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "You can try out the bicycle before you buy it.",
+          "spans": [[8, 15]]
+        },
+        {
+          "text": "We tried out a new recipe on our guests.",
+          "spans": [[3, 12]]
+        }
+      ]
+    },
+    {
+      "at": [11, 1],
+      "words": [26, 27, 31],
+      "sentences": [
+        {
+          "text": "A famous lawyer took up the family's cause.",
+          "spans": [
+            [16, 23],
+            [37, 42]
+          ]
+        },
+        {
+          "text": "The newspaper took up the cause of the fishermen.",
+          "spans": [
+            [14, 21],
+            [26, 31]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [11, 3],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "All told, the repairs cost us two thousand pounds.",
+          "spans": [[0, 8]]
+        },
+        {
+          "text": "There were sixty guests, all told.",
+          "spans": [[25, 33]]
+        }
+      ]
+    },
+    {
+      "at": [11, 3],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "The concert attracted upwards of ten thousand people.",
+          "spans": [[22, 32]]
+        },
+        {
+          "text": "They paid upwards of a million for that house.",
+          "spans": [[10, 20]]
+        }
+      ]
+    },
+    {
+      "at": [11, 3],
+      "words": [19, 20],
+      "sentences": [
+        {
+          "text": "The room was small and dark, and yet she loved it.",
+          "spans": [[29, 36]]
+        },
+        {
+          "text": "He had slept ten hours, and yet he felt tired.",
+          "spans": [[24, 31]]
+        }
+      ]
+    },
+    {
+      "at": [11, 3],
+      "words": [26],
+      "sentences": [
+        {
+          "text": "The bank granted them a loan to open a shop.",
+          "spans": [[9, 16]]
+        },
+        {
+          "text": "The judge granted her another month to pay.",
+          "spans": [[10, 17]]
+        }
+      ]
+    },
+    {
+      "at": [11, 4],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "What do you mean by \"almost ready\"?",
+          "spans": [[12, 19]]
+        },
+        {
+          "text": "I asked her what she meant by that strange remark.",
+          "spans": [[21, 29]]
+        }
+      ]
+    },
+    {
+      "at": [12, 0],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "Anna liked the flat; her husband, for his part, hated it.",
+          "spans": [[34, 46]]
+        },
+        {
+          "text": "I, for my part, have nothing to hide.",
+          "spans": [[3, 14]]
+        }
+      ]
+    },
+    {
+      "at": [12, 0],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "My parents argue a lot, but I never take sides.",
+          "spans": [[36, 46]]
+        },
+        {
+          "text": "A good teacher doesn't take sides in a quarrel.",
+          "spans": [[23, 33]]
+        }
+      ]
+    },
+    {
+      "at": [12, 0],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "She politely declined to answer the question.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "He was offered a better job but declined it.",
+          "spans": [[32, 40]]
+        }
+      ]
+    },
+    {
+      "at": [12, 1],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "You can rely on her to keep a secret.",
+          "spans": [[8, 15]]
+        },
+        {
+          "text": "Many villages rely on a single well for water.",
+          "spans": [[14, 21]]
+        }
+      ]
+    },
+    {
+      "at": [12, 2],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "Repairing that old roof will cost a fortune.",
+          "spans": [[29, 43]]
+        },
+        {
+          "text": "Her wedding dress cost a fortune.",
+          "spans": [[18, 32]]
+        }
+      ]
+    },
+    {
+      "at": [12, 2],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "Check the names against the list at the door.",
+          "spans": [
+            [0, 5],
+            [16, 23]
+          ]
+        },
+        {
+          "text": "The copy was carefully checked against the original.",
+          "spans": [[23, 38]]
+        }
+      ]
+    },
+    {
+      "at": [12, 2],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "We still meet now and then for a coffee.",
+          "spans": [[14, 26]]
+        },
+        {
+          "text": "Now and then a boat passed the window.",
+          "spans": [[0, 12]]
+        }
+      ]
+    },
+    {
+      "at": [12, 2],
+      "words": [36, 38],
+      "sentences": [
+        {
+          "text": "A free press helps to keep politicians honest.",
+          "spans": [
+            [22, 26],
+            [39, 45]
+          ]
+        },
+        {
+          "text": "Regular tests keep the factory honest about quality.",
+          "spans": [
+            [14, 18],
+            [31, 37]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [13, 0],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "She brought out her first novel at the age of sixty.",
+          "spans": [[4, 15]]
+        },
+        {
+          "text": "The company brings out a new phone every spring.",
+          "spans": [[12, 22]]
+        }
+      ]
+    },
+    {
+      "at": [13, 0],
+      "words": [7, 8, 9],
+      "sentences": [
+        {
+          "text": "They go back to the same beach year after year.",
+          "spans": [[31, 46]]
+        },
+        {
+          "text": "The birds build their nest here year after year.",
+          "spans": [[32, 47]]
+        }
+      ]
+    },
+    {
+      "at": [13, 0],
+      "words": [24, 25, 26, 27, 28],
+      "sentences": [
+        {
+          "text": "I fell into the habit of reading at breakfast.",
+          "spans": [[2, 24]]
+        },
+        {
+          "text": "They had fallen into the habit of eating in front of the television.",
+          "spans": [[9, 33]]
+        }
+      ]
+    },
+    {
+      "at": [13, 0],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "On clear nights the observatory is open to visitors.",
+          "spans": [[20, 31]]
+        },
+        {
+          "text": "They built an observatory on the mountain to study the stars.",
+          "spans": [[14, 25]]
+        }
+      ]
+    },
+    {
+      "at": [13, 2],
+      "words": [0, 1, 2, 3],
+      "sentences": [
+        {
+          "text": "He lost his map. So it is that he found our village.",
+          "spans": [[17, 30]]
+        },
+        {
+          "text": "She missed a bus, and so it is that we met.",
+          "spans": [[22, 35]]
+        }
+      ]
+    },
+    {
+      "at": [13, 2],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "Can you work out how much we have to pay?",
+          "spans": [[8, 16]]
+        },
+        {
+          "text": "It took me an hour to work out the answer.",
+          "spans": [[22, 30]]
+        }
+      ]
+    },
+    {
+      "at": [13, 2],
+      "words": [12, 13, 14],
+      "sentences": [
+        {
+          "text": "We must get home tonight, by whatever means.",
+          "spans": [[26, 43]]
+        },
+        {
+          "text": "He wanted to win, by whatever means.",
+          "spans": [[18, 35]]
+        }
+      ]
+    },
+    {
+      "at": [13, 2],
+      "words": [36, 37],
+      "sentences": [
+        {
+          "text": "The old brakes were tested and found wanting.",
+          "spans": [[31, 44]]
+        },
+        {
+          "text": "In the crisis many leaders were found wanting.",
+          "spans": [[32, 45]]
+        }
+      ]
+    }
+  ]
+}

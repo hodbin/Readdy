@@ -1,0 +1,2500 @@
+{
+  "id": "the-prize-that-nobody-won",
+  "language": "tr",
+  "title": {
+    "text": "Kimsenin Kazanamadığı Ödül",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["ödül", "ödül"],
+      ["(ilgi zamiri: -diği)"],
+      ["hiç kimse"],
+      ["kazandı", "kazanmak"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "1736'da HMS Orford, Lizbon'dan başlayan yolculuğunun sonuna yaklaşırken subayları bir burun gördüler ve burayı Devon'daki Start Point sandılar.",
+        "words": [
+          ["-de"],
+          ["1736"],
+          ["-ken"],
+          ["HMS (Majestelerinin gemisi)"],
+          ["Orford (gemi adı)"],
+          ["yaklaştı", "yaklaşmak"],
+          ["(belirli tanımlık)"],
+          ["son", "son"],
+          ["-in"],
+          ["onun (gemi)"],
+          ["deniz yolculuğu", "deniz yolculuğu"],
+          ["-den"],
+          ["Lizbon"],
+          ["onun (gemi)"],
+          ["subaylar", "subay"],
+          ["gördü, uzaktan seçti", "uzaktan görmek"],
+          ["bir"],
+          ["burun (denize uzanan kara)", "burun"],
+          ["ve"],
+          ["(took … for: sandı)", "almak"],
+          ["onu"],
+          ["(took … for: sandı)"],
+          ["Start (burun adı)"],
+          ["Point (burun)"],
+          ["-de"],
+          ["Devon (İngiltere'de bölge)"]
+        ],
+        "units": ["-i ... sanmak, -i ... ile karıştırmak"]
+      },
+      {
+        "text": "Yolculardan biri aynı fikirde değildi.",
+        "words": [
+          ["bir"],
+          ["yolcu", "yolcu"],
+          ["(begged to differ: aynı fikirde değildi)", "rica etmek"],
+          ["(begged to differ: aynı fikirde değildi)"],
+          ["(begged to differ: aynı fikirde değildi)", "farklı düşünmek"]
+        ],
+        "units": ["(kibarca) aynı fikirde olmadığını söylemek"]
+      },
+      {
+        "text": "Bu adam, denizcilik üzerine fikir beyan etmek haddine olmayan bir marangozdu; ama gemiye yanında bir saat getirmişti ve saat, baktıkları yerin altmış mil kadar batıdaki Lizard olduğunu öne sürüyordu.",
+        "words": [
+          ["o (erkek)"],
+          ["-di"],
+          ["bir"],
+          ["marangoz", "marangoz"],
+          ["(ilgi zamiri: -en)"],
+          ["(had no business: haddine değildi)", "sahip olmak"],
+          ["(had no business: haddine değildi)"],
+          ["(had no business: haddine değildi)", "hak, iş"],
+          ["(holding opinions: fikir sahibi olmak)", "taşımak"],
+          ["fikirler", "fikir"],
+          ["hakkında, üzerine"],
+          ["seyir, yön bulma", "seyir, yön bulma"],
+          ["ama"],
+          ["o (erkek)"],
+          ["(had brought: getirmişti)"],
+          ["(had brought: getirmişti)", "getirmek"],
+          ["bir"],
+          ["saat", "saat"],
+          ["(on board: gemiye)"],
+          ["(on board: gemiye)", "güverte"],
+          ["yanında"],
+          ["kendisi"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["öne sürüyordu", "iddia etmek"],
+          ["(bağlaç: -diğini)"],
+          ["onlar"],
+          ["(were looking at: bakıyorlardı)"],
+          ["(were looking at: bakıyorlardı)", "bakmak"],
+          ["(were looking at: bakıyorlardı)"],
+          ["(belirli tanımlık)"],
+          ["Lizard (burun adı)"],
+          ["yaklaşık, ... kadar"],
+          ["altmış"],
+          ["mil", "mil"],
+          ["-e doğru, -de"],
+          ["(belirli tanımlık)"],
+          ["batı", "batı"]
+        ],
+        "units": [
+          "-meye hakkı olmamak, haddine olmamak",
+          "bir görüşe sahip olmak",
+          "getirmişti (daha önce olmuş bitmiş)",
+          "gemide, gemiye (taşıtın içinde)",
+          "bakıyorlardı (o sırada süren eylem)",
+          "-e bakmak"
+        ]
+      },
+      {
+        "text": "Saat haklıydı.",
+        "words": [["(belirli tanımlık)"], ["saat", "saat"], ["-di"], ["haklı, doğru", "doğru"]]
+      }
+    ],
+    [
+      {
+        "text": "Sorun, o dönemin denizcilerinin aptal olması değildi.",
+        "words": [
+          ["o"],
+          ["-di"],
+          ["değil"],
+          ["(bağlaç: -mesi)"],
+          ["(belirli tanımlık)"],
+          ["denizciler", "denizci"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["(of the day: o dönemin)", "dönem, gün"],
+          ["-di"],
+          ["aptallar", "aptal"]
+        ],
+        "units": ["mesele ... olması değil, ... olduğundan değil", "o dönemin, zamanın"]
+      },
+      {
+        "text": "Enlemlerini, yani ekvatorun kuzeyine ya da güneyine olan uzaklıklarını, öğle güneşinin yüksekliğinden ve bir sayfa dolusu cetvelden bulabiliyorlardı.",
+        "words": [
+          ["onlar"],
+          ["(could find: bulabiliyorlardı)"],
+          ["(could find: bulabiliyorlardı)", "bulmak"],
+          ["onların"],
+          ["enlem", "enlem"],
+          ["(belirli tanımlık)"],
+          ["uzaklık", "uzaklık"],
+          ["kuzeyinde, kuzeye", "kuzeye"],
+          ["veya"],
+          ["güneyinde, güneye", "güneye"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ekvator", "ekvator"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["yükseklik", "yükseklik"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["öğle", "öğle"],
+          ["güneş", "güneş"],
+          ["ve"],
+          ["bir"],
+          ["sayfa", "sayfa"],
+          ["-in"],
+          ["(sayılardan oluşan) cetveller", "cetvel, tablo"]
+        ],
+        "units": ["bulabiliyorlardı (geçmişte yapabilme)"]
+      },
+      {
+        "text": "Boylam, yani doğuya ya da batıya uzaklık ise başka bir meseleydi: Kaptanın onu bulmak için hızını, rotasını ve geçen saatleri hesaplaması, sonucu da sezgisiyle harmanlaması gerekiyordu.",
+        "words": [
+          ["boylam", "boylam"],
+          ["(belirli tanımlık)"],
+          ["uzaklık", "uzaklık"],
+          ["doğuya", "doğuya"],
+          ["veya"],
+          ["batıya", "batıya"],
+          ["-di"],
+          ["(another matter: başka bir mesele)"],
+          ["(another matter: başka bir mesele)", "mesele"],
+          ["için"],
+          ["o, bu"],
+          ["bir"],
+          ["kaptan, süvari", "gemi kaptanı"],
+          ["(had to: -mek zorundaydı)"],
+          ["(had to: -mek zorundaydı)"],
+          ["(reckon up: hesaplamak)", "hesaplamak"],
+          ["(reckon up: hesaplamak)"],
+          ["onun (erkek)"],
+          ["hız", "hız"],
+          ["onun (erkek)"],
+          ["rota, gidiş yönü", "rota"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["saatler", "saat"],
+          ["(ilgi zamiri: -en)"],
+          ["(had gone by: geçmişti)"],
+          ["(had gone by: geçmişti)", "gitmek"],
+          ["(had gone by: geçmişti)"],
+          ["ve"],
+          ["çeşnilendirmek, harmanlamak", "baharatlamak"],
+          ["(belirli tanımlık)"],
+          ["sonuç", "sonuç"],
+          ["ile"],
+          ["sezgi, içgüdü", "içgüdü"]
+        ],
+        "units": [
+          "bambaşka bir mesele olmak",
+          "hesaplamak zorundaydı (geçmişte zorunluluk)",
+          "(toplayarak) hesaplamak",
+          "geçmişti (daha önce olmuş bitmiş)",
+          "(zaman) geçmek"
+        ]
+      },
+      {
+        "text": "Uzun bir yolculukta küçük hatalar daha büyüklerini doğuruyordu ve hesabı çoğu kez bir kayalık düzeltiyordu.",
+        "words": [
+          ["-de"],
+          ["bir"],
+          ["uzun", "uzun"],
+          ["deniz yolculuğu", "deniz yolculuğu"],
+          ["küçük", "küçük"],
+          ["hatalar", "hata"],
+          ["doğurdu, yol açtı", "doğurmak, üretmek"],
+          ["daha büyük", "büyük"],
+          ["olanlar (hatalar)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["hesap", "hesap"],
+          ["(was apt to: -meye yatkındı)"],
+          ["(was apt to: -meye yatkındı)", "yatkın"],
+          ["(was apt to: -meye yatkındı)"],
+          ["(be corrected: düzeltilmek)"],
+          ["(be corrected: düzeltilmek)", "düzeltmek"],
+          ["tarafından"],
+          ["bir"],
+          ["kaya", "kaya"]
+        ],
+        "units": ["-meye yatkın olmak, çoğu kez -mek", "düzeltilmek (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Bu düzeltmelerin en kötü ünlüsü, 1707 yılının bir ekim gecesinde geldi: Sir Cloudesley Shovell komutasında Akdeniz'den dönen dört savaş gemisi Scilly Adaları'nın kayalarına çarptı ve en az bin dört yüz kişiyi beraberinde dibe götürdü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["en"],
+          ["kötü ünlü", "kötü ünlü, adı çıkmış"],
+          ["-in"],
+          ["bu"],
+          ["düzeltmeler", "düzeltme"],
+          ["geldi", "gelmek"],
+          ["-de"],
+          ["bir"],
+          ["ekim"],
+          ["gece", "gece"],
+          ["-de"],
+          ["1707"],
+          ["(-diği zaman)"],
+          ["dört"],
+          ["savaş gemileri", "savaş gemisi"],
+          ["dönen", "dönmek"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["Akdeniz"],
+          ["komutasında"],
+          ["Sir (unvan)"],
+          ["Cloudesley (erkek adı)"],
+          ["Shovell (soyadı)"],
+          ["çarptı", "çarpmak"],
+          ["(belirli tanımlık)"],
+          ["kayalar", "kaya"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["Adalar"],
+          ["(adanın adını bağlar)"],
+          ["Scilly (ada grubu)"],
+          ["ve"],
+          ["(took … down: dibe götürdü)", "götürmek"],
+          ["(at least: en az)"],
+          ["(at least: en az)"],
+          ["on dört"],
+          ["yüz"],
+          ["adamlar", "adam"],
+          ["(took … down: dibe götürdü)"],
+          ["ile birlikte"],
+          ["onlar"]
+        ],
+        "units": ["en kötü ünlü (en üstünlük)", "en az"]
+      },
+      {
+        "text": "Böylesine korkunç bir geceyi rahat bırakamayan efsane, sonradan bir de, amirali filonun rotadan saptığı konusunda uyaran ve bu zahmetine karşılık asılan sıradan bir denizci ekledi; bu denizci ilk kez 1780'de ortaya çıkar ve tarihçiler dönemin belgelerinde onun izine rastlayamaz.",
+        "words": [
+          ["efsane", "efsane"],
+          ["(unable to: -emeyen)", "yapamaz durumda"],
+          ["(unable to: -emeyen)"],
+          ["(leave … alone: rahat bırakmak)", "bırakmak"],
+          ["bu kadar, böylesine"],
+          ["korkunç", "korkunç"],
+          ["bir"],
+          ["gece", "gece"],
+          ["(leave … alone: rahat bırakmak)", "yalnız"],
+          ["(has supplied: eklemiştir)"],
+          ["o zamandan beri, sonradan", "o zamandan beri"],
+          ["(has supplied: eklemiştir)", "sağlamak"],
+          ["bir"],
+          ["sıradan, rütbesiz", "sıradan"],
+          ["denizci", "denizci"],
+          ["(ilgi zamiri: -en)"],
+          ["uyardı", "uyarmak"],
+          ["(belirli tanımlık)"],
+          ["amiral", "amiral"],
+          ["(bağlaç: -diği konusunda)"],
+          ["(belirli tanımlık)"],
+          ["filo, donanma", "filo"],
+          ["-di"],
+          ["yolundan sapmış", "yolunu şaşırmış halde"],
+          ["ve"],
+          ["(was hanged: asıldı)"],
+          ["(was hanged: asıldı)", "asmak"],
+          ["(for his pains: zahmetine karşılık)"],
+          ["(for his pains: zahmetine karşılık)"],
+          ["(for his pains: zahmetine karşılık)", "zahmet, acı"],
+          ["o (erkek)"],
+          ["ilk kez", "ilk kez"],
+          ["(turns up: ortaya çıkar)", "dönmek"],
+          ["(turns up: ortaya çıkar)"],
+          ["-de"],
+          ["1780"],
+          ["ve"],
+          ["tarihçiler", "tarihçi"],
+          ["(can find: bulabilir)"],
+          ["(can find: bulabilir)", "bulmak"],
+          ["hiçbir"],
+          ["iz", "iz"],
+          ["-in"],
+          ["onun (erkek)"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["belgeler", "belge"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["dönem", "dönem, zaman"]
+        ],
+        "units": [
+          "-ememek, -ecek durumda olmamak",
+          "rahat bırakmak, ilişmemek",
+          "eklemiştir (sonucu bugüne uzanan)",
+          "asıldı (edilgen)",
+          "zahmetine karşılık (çoğu kez nankörce bir karşılık)",
+          "ortaya çıkmak",
+          "bulabilir (yapabilme)"
+        ]
+      },
+      {
+        "text": "Tek suçlu da boylam değildi; çünkü pusulalar ve haritalar da kötüydü.",
+        "words": [
+          ["ne de, (o) da değil"],
+          ["-di"],
+          ["boylam", "boylam"],
+          ["(belirli tanımlık)"],
+          ["tek", "tek"],
+          ["suçlu, sorumlu", "suçlu"],
+          ["çünkü"],
+          ["(belirli tanımlık)"],
+          ["pusulalar", "pusula"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["deniz haritaları", "deniz haritası"],
+          ["-di"],
+          ["kötü, yetersiz", "yetersiz"],
+          ["de, da"]
+        ],
+        "units": ["boylam da değildi (nor ile devrik cümle)"]
+      },
+      {
+        "text": "Ama ölüler etkili bir savdır; 1714'te Parlamento, denizcilerden çok umutlu bilim insanlarının dürtmesiyle Boylam Yasası'nı çıkardı.",
+        "words": [
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["ölüler", "ölüler"],
+          ["(make an argument: bir sav oluşturmak)", "oluşturmak"],
+          ["bir"],
+          ["etkili konuşan, ikna edici", "etkili, dokunaklı"],
+          ["sav, gerekçe", "sav"],
+          ["ve"],
+          ["-de"],
+          ["1714"],
+          ["Parlamento"],
+          ["harekete geçirilmiş", "harekete geçirmek"],
+          ["(rather more: epeyce daha çok)"],
+          ["(more … than: -den çok)"],
+          ["tarafından"],
+          ["umutlu", "umutlu"],
+          ["(men of science: bilim insanları)", "adam"],
+          ["(men of science: bilim insanları)"],
+          ["(men of science: bilim insanları)", "bilim"],
+          ["(more … than: -den çok)"],
+          ["tarafından"],
+          ["denizciler", "denizci"],
+          ["(passed the Act: yasayı çıkardı)", "(yasa) çıkarmak"],
+          ["(belirli tanımlık)"],
+          ["boylam", "boylam"],
+          ["yasa", "yasa"]
+        ],
+        "units": [
+          "bir sav ortaya koymak, gerekçe oluşturmak",
+          "-den çok (karşılaştırma)",
+          "bilim insanı",
+          "yasa çıkarmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Yasa, Batı Hint Adaları'na yapılacak bir yolculukta geminin boylamını yarım derecelik bir hata payıyla saptayacak bir yöntem için yirmi bin sterlin vaat ediyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["yasa", "yasa"],
+          ["vaat etti", "vaat etmek"],
+          ["yirmi"],
+          ["bin"],
+          ["sterlin", "sterlin"],
+          ["karşılığında, için"],
+          ["bir"],
+          ["yöntem", "yöntem"],
+          ["(ilgi zamiri: -ecek)"],
+          ["(would fix: saptayacak)"],
+          ["(would fix: saptayacak)", "saptamak"],
+          ["bir"],
+          ["geminin", "gemi"],
+          ["boylam", "boylam"],
+          ["(to within: ... hata payıyla)"],
+          ["(to within: ... hata payıyla)"],
+          ["yarım"],
+          ["bir"],
+          ["derece", "derece"],
+          ["-de"],
+          ["bir"],
+          ["deniz yolculuğu", "deniz yolculuğu"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Batı"],
+          ["(West Indies: Batı Hint Adaları)"]
+        ],
+        "units": ["saptayacak (geçmişe göre gelecek)", "en çok ... yanılma payıyla"]
+      },
+      {
+        "text": "Ortalık zaten türlü projeden geçilmiyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["hava, ortalık", "hava"],
+          ["-di"],
+          ["zaten, çoktan", "zaten"],
+          ["(thick with: ile dolu)", "yoğun"],
+          ["(thick with: ile dolu)"],
+          ["projeler, tasarılar", "tasarı"]
+        ],
+        "units": ["-den geçilmemek, ile dolup taşmak"]
+      },
+      {
+        "text": "Bunlardan biri (şaka olduğuna inanmak istiyor insan) her gemiye yaralı bir köpek bindirecekti; köpeğin eski sargısı karada sihirli bir çözeltiye her batırıldığında, hayvan tam saat başında uluyup haber verecekti.",
+        "words": [
+          ["biri"],
+          ["-in"],
+          ["onların"],
+          ["bir"],
+          ["şaka", "şaka"],
+          ["insan, kişi"],
+          ["inanmak ister, umar", "güvenle ummak"],
+          ["(would have put: bindirecekti)"],
+          ["(would have put: bindirecekti)"],
+          ["(would have put: bindirecekti)", "koymak"],
+          ["bir"],
+          ["yaralı", "yaralı"],
+          ["köpek", "köpek"],
+          ["gemiye, gemide"],
+          ["her"],
+          ["gemi", "gemi"],
+          ["-mek için"],
+          ["acıyla havlamak", "acıyla ciyaklamak"],
+          ["(on the stroke of: tam ... vurduğunda)"],
+          ["(belirli tanımlık)"],
+          ["(on the stroke of: tam ... vurduğunda)", "(saat için) vuruş"],
+          ["(on the stroke of: tam ... vurduğunda)"],
+          ["(belirli tanımlık)"],
+          ["saat (başı)", "saat"],
+          ["ne zaman ... -se"],
+          ["onun (köpek)"],
+          ["eski", "eski"],
+          ["sargı, bandaj", "sargı"],
+          ["(was dipped: batırıldı)"],
+          ["(was dipped: batırıldı)", "batırmak"],
+          ["-de"],
+          ["bir"],
+          ["sihirli", "sihirli"],
+          ["çözelti", "çözelti"],
+          ["(on shore: karada)"],
+          ["(on shore: karada)", "kıyı"]
+        ],
+        "units": [
+          "koyacaktı, koymuş olacaktı (gerçekleşmemiş)",
+          "(saat) tam ... vurduğunda",
+          "batırıldı (edilgen)",
+          "karada"
+        ]
+      },
+      {
+        "text": "Kulağa ne kadar saçma gelse de köpek işin ilkesini kavramıştı.",
+        "words": [
+          ["saçma", "saçma"],
+          ["(-se de, ne kadar ... olsa da)"],
+          ["o, bu"],
+          ["kulağa gelir", "kulağa gelmek"],
+          ["(belirli tanımlık)"],
+          ["köpek", "köpek"],
+          ["(had grasped: kavramıştı)"],
+          ["(had grasped: kavramıştı)", "kavramak"],
+          ["(belirli tanımlık)"],
+          ["ilke", "ilke"]
+        ],
+        "units": ["ne kadar saçma gelse de (karşıtlık)", "kavramıştı (daha önce olmuş bitmiş)"]
+      }
+    ],
+    [
+      {
+        "text": "Çünkü boylam, kılık değiştirmiş zamandır.",
+        "words": [
+          ["çünkü"],
+          ["boylam", "boylam"],
+          ["-dir"],
+          ["zaman", "zaman"],
+          ["(in disguise: kılık değiştirmiş)"],
+          ["(in disguise: kılık değiştirmiş)", "kılık değiştirme"]
+        ],
+        "units": ["kılık değiştirmiş, gizlenmiş"]
+      },
+      {
+        "text": "Dünya bir saatte on beş derece döner; dolayısıyla bulunduğu yerde öğle vakti, Greenwich'te ise öğleden sonra üç olduğunu bilen bir denizci, aynı zamanda oranın kırk beş derece batısında olduğunu da bilir.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"],
+          ["döner", "dönmek"],
+          ["boyunca, kadar (açı)"],
+          ["on beş"],
+          ["derece", "derece"],
+          ["-de"],
+          ["bir"],
+          ["saat", "saat"],
+          ["bu yüzden"],
+          ["bir"],
+          ["seyir subayı, yön bulan kişi", "seyir subayı"],
+          ["(ilgi zamiri: -en)"],
+          ["bilir", "bilmek"],
+          ["(bağlaç: -diğini)"],
+          ["(zaman öznesi)"],
+          ["-dir"],
+          ["öğle vakti", "öğle"],
+          ["(-diği yerde)"],
+          ["o (erkek)"],
+          ["durur, bulunur", "durmak"],
+          ["ve"],
+          ["üç"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["öğleden sonra", "öğleden sonra"],
+          ["-de"],
+          ["Greenwich (yer adı)"],
+          ["bilir", "bilmek"],
+          ["ayrıca, da", "ayrıca"],
+          ["(bağlaç: -diğini)"],
+          ["o (erkek)"],
+          ["-dir"],
+          ["kırk beş"],
+          ["derece", "derece"],
+          ["(to the west of: -in batısında)"],
+          ["(belirli tanımlık)"],
+          ["(to the west of: -in batısında)", "batı"],
+          ["(to the west of: -in batısında)"],
+          ["ora (Greenwich)"]
+        ],
+        "units": ["-in batısında"]
+      },
+      {
+        "text": "Öğle vaktini güneşten bedavaya alabilir; işin püf noktası, Greenwich'i yanında taşımaktır.",
+        "words": [
+          ["öğle vakti", "öğle"],
+          ["o (erkek)"],
+          ["(can have: alabilir)"],
+          ["(can have: alabilir)", "almak, edinmek"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["güneş", "güneş"],
+          ["(for nothing: bedavaya)"],
+          ["(for nothing: bedavaya)"],
+          ["(belirli tanımlık)"],
+          ["püf noktası", "püf noktası, hüner"],
+          ["-dir"],
+          ["(mastar eki: -mek)"],
+          ["(carry about: yanında taşımak)", "taşımak"],
+          ["Greenwich (yer adı)"],
+          ["(carry about: yanında taşımak)"],
+          ["yanında"],
+          ["kendisi"]
+        ],
+        "units": ["alabilir (yapabilme)", "bedavaya, karşılıksız", "yanında taşıyıp dolaşmak"]
+      },
+      {
+        "text": "Yollardan biri, denizde soğukkanlılığını yitirmeyecek bir saati yanına almaktı; öbürü ise zaten orada asılı duran saati kullanmak: Ay, yıldızlardan oluşan fonun önünde, dev bir kadranın ibresi gibi, saatte aşağı yukarı kendi genişliği kadar ağır ağır ilerler.",
+        "words": [
+          ["bir"],
+          ["yol, yöntem", "yol"],
+          ["-di"],
+          ["(mastar eki: -mek)"],
+          ["(take along: yanına almak)", "almak"],
+          ["(take along: yanına almak)"],
+          ["bir"],
+          ["saat", "saat"],
+          ["(ilgi zamiri: -ecek)"],
+          ["(would not lose: kaybetmeyecek)"],
+          ["(would not lose: kaybetmeyecek)"],
+          ["(lose its head: soğukkanlılığını yitirmek)", "kaybetmek"],
+          ["(lose its head: soğukkanlılığını yitirmek)"],
+          ["(lose its head: soğukkanlılığını yitirmek)", "baş"],
+          ["(at sea: denizde)"],
+          ["(at sea: denizde)", "deniz"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["diğeri, öbürü"],
+          ["-di"],
+          ["(mastar eki: -mek)"],
+          ["kullanmak", "kullanmak"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["(ilgi zamiri: -en)"],
+          ["asılı duruyordu", "asılı durmak"],
+          ["orada", "orada"],
+          ["zaten", "zaten"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["ağır ağır ilerler", "sürünmek, ağır ağır ilerlemek"],
+          ["üzerinde, bir yandan öbür yana"],
+          ["(belirli tanımlık)"],
+          ["arka plan, fon", "arka plan"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["yıldızlar", "yıldız"],
+          ["kadar (ölçü)"],
+          ["aşağı yukarı", "aşağı yukarı"],
+          ["onun (ay)"],
+          ["kendi"],
+          ["genişlik, en", "genişlik"],
+          ["her"],
+          ["saat", "saat"],
+          ["gibi"],
+          ["(belirli tanımlık)"],
+          ["(saatte) ibre", "ibre, el"],
+          ["-in"],
+          ["bir"],
+          ["dev, kocaman", "dev"],
+          ["kadran", "kadran"]
+        ],
+        "units": [
+          "yanına almak",
+          "kaybetmeyecek (geçmişe göre gelecek)",
+          "soğukkanlılığını yitirmek, paniğe kapılmak",
+          "denizde"
+        ]
+      },
+      {
+        "text": "Ne yazık ki henüz kimse kadranı okuyamıyordu, çünkü Ay'ın izlediği yol Newton'ı bile çaresiz bırakmıştı; saati de kimse yapamıyordu, çünkü sıcak ve soğuk, nem ve geminin hareketi o güne kadarki her saatin sonunu getirmişti.",
+        "words": [
+          ["ne yazık ki", "ne yazık ki"],
+          ["hiç kimse"],
+          ["(could read: okuyabiliyordu)"],
+          ["henüz", "henüz"],
+          ["(could read: okuyabiliyordu)", "okumak"],
+          ["(belirli tanımlık)"],
+          ["kadran", "kadran"],
+          ["çünkü"],
+          ["(belirli tanımlık)"],
+          ["ayın", "ay"],
+          ["yol, yörünge", "yol"],
+          ["(had defied: meydan okumuştu)"],
+          ["(had defied: meydan okumuştu)", "meydan okumak, çözülmeye direnmek"],
+          ["bile", "bile"],
+          ["Newton (bilim insanı)"],
+          ["ve"],
+          ["hiç kimse"],
+          ["(could make: yapabiliyordu)"],
+          ["(could make: yapabiliyordu)", "yapmak"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["çünkü, -diği için"],
+          ["sıcak", "sıcak"],
+          ["ve"],
+          ["soğuk", "soğuk"],
+          ["nem, rutubet", "nem"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["hareket", "hareket"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["gemi", "gemi"],
+          ["(had been: olmuştu)"],
+          ["(had been: olmuştu)", "olmak"],
+          ["(belirli tanımlık)"],
+          ["(the undoing of: -in sonu)", "yıkım, mahvolma nedeni"],
+          ["-in"],
+          ["her"],
+          ["(taşınır küçük) saat", "saat"],
+          ["(so far: o güne kadar)"],
+          ["(so far: o güne kadar)", "uzak"]
+        ],
+        "units": [
+          "okuyabiliyordu (nobody ile: okuyamıyordu)",
+          "çaresiz bırakmıştı (daha önce olmuş bitmiş)",
+          "yapabiliyordu (nobody ile: yapamıyordu)",
+          "olmuştu (daha önce olmuş bitmiş)",
+          "-in sonunu getirmek, mahvına yol açmak",
+          "şimdiye kadar, o güne kadar"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Orford'daki yolcu, yani John Harrison, yine de bu saati yapmaya koyuldu.",
+        "words": [
+          ["John (erkek adı)"],
+          ["Harrison (soyadı)"],
+          ["(belirli tanımlık)"],
+          ["yolcu", "yolcu"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["Orford (gemi adı)"],
+          ["(set about: koyuldu)", "başlamak"],
+          ["(set about: koyuldu)"],
+          ["yapmaya", "yapmak"],
+          ["onu (saat)"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"],
+          ["(all the same: yine de)"]
+        ],
+        "units": ["-e koyulmak, girişmek", "yine de, buna rağmen"]
+      },
+      {
+        "text": "Mesleği kendi kendine öğrenmişti ve neyin yapılamayacağını ona söyleyen olmamıştı.",
+        "words": [
+          ["o (erkek)"],
+          ["(had taught himself: kendi kendine öğrenmişti)"],
+          ["(had taught himself: kendi kendine öğrenmişti)", "öğretmek"],
+          ["(had taught himself: kendi kendine öğrenmişti)"],
+          ["(belirli tanımlık)"],
+          ["meslek, zanaat", "zanaat"],
+          ["ve"],
+          ["hiç kimse"],
+          ["(had told: söylemişti)"],
+          ["(had told: söylemişti)", "söylemek"],
+          ["ona (erkek)"],
+          ["ne, neyin"],
+          ["(could not be done: yapılamazdı)"],
+          ["(could not be done: yapılamazdı)"],
+          ["(could not be done: yapılamazdı)"],
+          ["(could not be done: yapılamazdı)", "yapmak"]
+        ],
+        "units": [
+          "öğretmişti (daha önce olmuş bitmiş)",
+          "kendi kendine öğrenmek",
+          "söylemişti (nobody ile: söylememişti)",
+          "yapılamazdı (edilgen olanaksızlık)"
+        ]
+      },
+      {
+        "text": "Kardeşi James'le birlikte, ayda en çok bir saniye şaştığı söylenen, büyük ölçüde ahşaptan saatler yapmıştı.",
+        "words": [
+          ["ile"],
+          ["onun (erkek)"],
+          ["erkek kardeş", "erkek kardeş"],
+          ["James (erkek adı)"],
+          ["o (erkek)"],
+          ["(had built: yapmıştı)"],
+          ["(had built: yapmıştı)", "yapmak"],
+          ["saatler", "saat"],
+          ["büyük ölçüde", "büyük ölçüde"],
+          ["-den"],
+          ["tahta, ahşap", "tahta"],
+          ["(ilgi zamiri: -en)"],
+          ["(are said to: -diği söylenir)"],
+          ["(are said to: -diği söylenir)", "söylemek"],
+          ["(are said to: -diği söylenir)"],
+          ["(to have strayed: sapmış olmak)"],
+          ["(to have strayed: sapmış olmak)", "sapmak"],
+          ["kadar (ölçü)"],
+          ["(no more than: en çok)"],
+          ["(no more than: en çok)"],
+          ["(no more than: en çok)"],
+          ["bir"],
+          ["saniye", "saniye"],
+          ["-de"],
+          ["bir"],
+          ["ay", "ay"]
+        ],
+        "units": [
+          "yapmıştı (daha önce olmuş bitmiş)",
+          "şaşmış olduğu söylenir (başkasından aktarma)",
+          "en çok, ancak"
+        ]
+      },
+      {
+        "text": "Lizbon'a götürdüğü deniz saatinde, geminin altüst edeceği sarkaçtan vazgeçilmiş, onun yerine birbirini dengeleyen, birbirine bağlı iki salınım kolu konmuştu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["deniz", "deniz"],
+          ["saat", "saat"],
+          ["o (erkek)"],
+          ["taşıdı, götürdü", "taşımak"],
+          ["-e"],
+          ["Lizbon"],
+          ["(did away with: ortadan kaldırdı)", "yapmak"],
+          ["(did away with: ortadan kaldırdı)"],
+          ["(did away with: ortadan kaldırdı)"],
+          ["(belirli tanımlık)"],
+          ["sarkaç", "sarkaç"],
+          ["ki onu"],
+          ["bir"],
+          ["gemi", "gemi"],
+          ["(would have thrown: altüst ederdi)"],
+          ["(would have thrown: altüst ederdi)"],
+          ["(thrown into confusion: altüst etmiş)", "atmak"],
+          ["(thrown into confusion: altüst etmiş)"],
+          ["(thrown into confusion: altüst etmiş)", "karışıklık"],
+          ["(in favour of: -in yerine)"],
+          ["(in favour of: -in yerine)", "yeğleme"],
+          ["(in favour of: -in yerine)"],
+          ["iki"],
+          ["birbirine bağlı", "bağlantılı"],
+          ["(saatte) balanslar, salınan parçalar", "balans, denge parçası"],
+          ["(ilgi zamiri: -en)"],
+          ["dengeledi", "dengelemek, sabit tutmak"],
+          ["(each other: birbirini)"],
+          ["(each other: birbirini)"]
+        ],
+        "units": [
+          "ortadan kaldırmak, vazgeçmek",
+          "atardı, sokardı (gerçekleşmemiş)",
+          "altüst etmek, karmaşaya sürüklemek",
+          "-i yeğleyerek, -in yerine",
+          "birbiri"
+        ]
+      },
+      {
+        "text": "Yasa uyarınca atanmış olan ve görünüşe bakılırsa yirmi üç yıl içinde bir kez bile toplanmamış olan Komiserler, 1737'de bu “tuhaf alet”i incelemek üzere yerlerinden kımıldadılar ve daha iyisi için ona beş yüz sterlin verilmesini kabul ettiler.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["komiserler (kurul üyeleri)", "kurul üyesi"],
+          ["atanmış", "atamak"],
+          ["uyarınca, gereğince"],
+          ["(belirli tanımlık)"],
+          ["yasa", "yasa"],
+          ["(ilgi zamiri: -en)"],
+          ["(appear not to: -memiş görünürler)", "görünmek"],
+          ["(appear not to: -memiş görünürler)"],
+          ["(appear not to: -memiş görünürler)"],
+          ["(to have met: toplanmış olmak)"],
+          ["(to have met: toplanmış olmak)", "toplanmak"],
+          ["bir kez", "bir kez"],
+          ["içinde (süre)"],
+          ["yirmi üç"],
+          ["yıl", "yıl"],
+          ["(bestirred themselves: yerlerinden kımıldadılar)", "harekete geçirmek"],
+          ["(bestirred themselves: yerlerinden kımıldadılar)"],
+          ["-de"],
+          ["1737"],
+          ["-mek için"],
+          ["incelemek", "incelemek"],
+          ["bu"],
+          ["tuhaf, ilginç", "tuhaf"],
+          ["alet", "alet"],
+          ["ve"],
+          ["oyla verdi", "oylayarak vermek"],
+          ["ona (erkek)"],
+          ["beş"],
+          ["yüz"],
+          ["sterlin", "sterlin"],
+          ["için (katkı olarak)"],
+          ["bir"],
+          ["daha iyi", "iyi"],
+          ["olan (saat)"]
+        ],
+        "units": [
+          "toplanmamış görünüyorlar (geçmişe dair tahmin)",
+          "(nihayet) yerinden kımıldamak, harekete geçmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Sözünü tuttu, sonra da fikrini değiştirdi.",
+        "words": [
+          ["o (erkek)"],
+          ["-di"],
+          ["(as good as his word: sözünün eri)"],
+          ["(as good as his word: sözünün eri)", "iyi"],
+          ["(as good as his word: sözünün eri)"],
+          ["(as good as his word: sözünün eri)"],
+          ["(as good as his word: sözünün eri)", "söz"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["(thought better of: vazgeçti)", "düşünmek"],
+          ["(thought better of: vazgeçti)", "iyi"],
+          ["(thought better of: vazgeçti)"],
+          ["ondan"]
+        ],
+        "units": ["sözünü tutmak, sözünün eri olmak", "(yeniden düşünüp) vazgeçmek"]
+      },
+      {
+        "text": "İkinci saat daha yeni bitmişti ki tasarımında bir kusur buldu ve onu denize göndermeyi reddetti; üçüncüsü onu on dokuz yıl uğraştırdı ve hiçbir zaman tatmin etmedi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ikinci", "ikinci"],
+          ["saat", "saat"],
+          ["-di"],
+          ["(hardly … when: daha yeni ... -mişti ki)", "ancak, güçlükle"],
+          ["bitmiş", "bitmiş"],
+          ["(hardly … when: daha yeni ... -mişti ki)"],
+          ["o (erkek)"],
+          ["buldu", "bulmak"],
+          ["bir"],
+          ["kusur", "kusur"],
+          ["-de"],
+          ["onun (saat)"],
+          ["tasarım", "tasarım"],
+          ["ve"],
+          ["reddetti", "reddetmek"],
+          ["(mastar eki: -mek)"],
+          ["göndermek", "göndermek"],
+          ["onu"],
+          ["(to sea: denize)"],
+          ["deniz", "deniz"],
+          ["(belirli tanımlık)"],
+          ["üçüncü", "üçüncü"],
+          ["(kept him busy: onu uğraştırdı)", "tutmak"],
+          ["onu (erkek)"],
+          ["(kept him busy: onu uğraştırdı)", "meşgul"],
+          ["boyunca"],
+          ["on dokuz"],
+          ["yıl", "yıl"],
+          ["ve"],
+          ["hiçbir zaman", "hiçbir zaman"],
+          ["tatmin etti", "tatmin etmek"],
+          ["onu (erkek)"]
+        ],
+        "units": ["daha yeni ... -mişti ki, -er -mez", "-i uğraştırmak, meşgul etmek"]
+      },
+      {
+        "text": "Görkemli bir çıkmaz sokaktı.",
+        "words": [
+          ["o"],
+          ["-di"],
+          ["bir"],
+          ["görkemli", "görkemli"],
+          ["(dead end: çıkmaz sokak)", "ölü"],
+          ["(dead end: çıkmaz sokak)", "son"]
+        ],
+        "units": ["çıkmaz sokak, sonu gelmeyen yol"]
+      },
+      {
+        "text": "Onu kurtaran bir cep saati oldu.",
+        "words": [
+          ["(-en şey)"],
+          ["kurtardı", "kurtarmak"],
+          ["onu (erkek)"],
+          ["-di"],
+          ["bir"],
+          ["(pocket watch: cep saati)", "cep"],
+          ["(pocket watch: cep saati)", "saat"]
+        ],
+        "units": ["cep saati"]
+      },
+      {
+        "text": "1750'lerin başında kendi tasarımına göre yapılmış bir saat zamanı öyle iyi tutuyordu ki yanlış ölçekte çalışmakta olduğunu anlamaya başladı: Çözüm, büyük ve ağır bir makineyi sakinleştirmekte değil, küçük bir makineyi denizin araya giremeyeceği kadar hızlı attırmaktaydı.",
+        "words": [
+          ["biri (saat)"],
+          ["yapılmış", "yapmak"],
+          ["(to his own design: kendi tasarımına göre)"],
+          ["onun (erkek)"],
+          ["kendi"],
+          ["tasarım", "tasarım"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["... başları", "erken"],
+          ["1750'ler"],
+          ["(kept time: zamanı doğru gösterdi)", "tutmak"],
+          ["(kept time: zamanı doğru gösterdi)", "zaman"],
+          ["(so … that: öyle ... ki)"],
+          ["iyi", "iyi"],
+          ["(so … that: öyle ... ki)"],
+          ["(biçimsel özne)"],
+          ["(dawned on him: kafasına dank etti)", "(gün) ağarmak, kafada belirmek"],
+          ["(dawned on him: kafasına dank etti)"],
+          ["(dawned on him: kafasına dank etti)"],
+          ["(bağlaç: -diği)"],
+          ["o (erkek)"],
+          ["(had been working: çalışıyordu)"],
+          ["(had been working: çalışıyordu)"],
+          ["(had been working: çalışıyordu)", "çalışmak"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["yanlış", "yanlış"],
+          ["ölçek", "ölçek"],
+          ["(belirli tanımlık)"],
+          ["çözüm, yanıt", "yanıt"],
+          ["(lay in: -de yatıyordu)", "bulunmak, yatmak"],
+          ["(not … but: değil, ...)"],
+          ["-mekte"],
+          ["sakinleştirmek", "sakinleştirmek"],
+          ["bir"],
+          ["büyük, koca", "büyük"],
+          ["yavaş", "yavaş"],
+          ["makine", "makine"],
+          ["(not … but: değil, ...)"],
+          ["-mekte"],
+          ["(making … beat: attırmak)", "-tirmek, sağlamak"],
+          ["bir"],
+          ["küçük", "küçük"],
+          ["olan (makine)"],
+          ["(making … beat: attırmak)", "atmak, vurmak"],
+          ["(so … that: öyle ... ki)"],
+          ["hızlı", "hızlı"],
+          ["(so … that: öyle ... ki)"],
+          ["(belirli tanımlık)"],
+          ["deniz", "deniz"],
+          ["(could not get: -emezdi)"],
+          ["(could not get: -emezdi)"],
+          ["(get a word in: araya girmek)", "sokmak"],
+          ["(get a word in: araya girmek)"],
+          ["(get a word in: araya girmek)", "söz"],
+          ["(get a word in: araya girmek)"]
+        ],
+        "units": [
+          "(saat) zamanı doğru göstermek, şaşmamak",
+          "o kadar iyi ki (sonuç)",
+          "kafasına dank etmek, yavaş yavaş anlamak",
+          "çalışıyordu (o ana kadar süren eylem)",
+          "(çözüm, neden) -de yatmak",
+          "... değil, ...",
+          "küçük bir makineyi attırmak (ettirgen)",
+          "-emezdi (geçmişte yapamama)",
+          "(çok konuşan birinin arasında) söze girebilmek, araya girmek"
+        ]
+      },
+      {
+        "text": "1759'da biten ve bugün H4 adıyla bilinen sonuç, bir devin yeleği için yapılmış bir saate benzer; çapı on üç santimetre kadardır ve saniyede beş kez tik tak eder.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["sonuç", "sonuç"],
+          ["bitirilmiş", "bitirmek"],
+          ["-de"],
+          ["1759"],
+          ["ve"],
+          ["(known as: olarak bilinen)", "bilmek"],
+          ["bugün", "bugün"],
+          ["(known as: olarak bilinen)"],
+          ["H4 (Harrison'ın dördüncü saati)"],
+          ["(looks like: -e benzer)", "görünmek"],
+          ["(looks like: -e benzer)"],
+          ["bir"],
+          ["saat", "saat"],
+          ["için"],
+          ["bir"],
+          ["devin", "dev"],
+          ["yelek", "yelek"],
+          ["yaklaşık, ... kadar"],
+          ["on üç"],
+          ["santimetre", "santimetre"],
+          ["çapında, eninde"],
+          ["ve"],
+          ["tik tak eder", "tik tak etmek"],
+          ["beş"],
+          ["kez", "kez"],
+          ["(a second: saniyede)"],
+          ["saniye", "saniye"]
+        ],
+        "units": ["olarak bilinen", "-e benzemek"]
+      }
+    ],
+    [
+      {
+        "text": "Ne var ki o zamana kadar ay da epey yol almıştı.",
+        "words": [
+          ["(by then: o zamana kadar)"],
+          ["(by then: o zamana kadar)", "o zaman"],
+          ["ne var ki", "ancak"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["(had been coming along: ilerliyordu)"],
+          ["(had been coming along: ilerliyordu)"],
+          ["(had been coming along: ilerliyordu)", "gelmek"],
+          ["(had been coming along: ilerliyordu)"],
+          ["güzelce", "güzelce"]
+        ],
+        "units": ["o zamana kadar", "geliyordu (o ana kadar süren eylem)", "ilerlemek, gelişmek"]
+      },
+      {
+        "text": "1750'lerde gökbilimci Tobias Mayer, ayın hareketlerini duyulmamış bir doğrulukla önceden bildiren cetveller hazırlamıştı.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["1750'ler"],
+          ["(belirli tanımlık)"],
+          ["gökbilimci", "gökbilimci"],
+          ["Tobias (erkek adı)"],
+          ["Mayer (soyadı)"],
+          ["(had drawn up: hazırlamıştı)"],
+          ["(had drawn up: hazırlamıştı)", "çizmek"],
+          ["(had drawn up: hazırlamıştı)"],
+          ["(sayılardan oluşan) cetveller", "cetvel, tablo"],
+          ["(ilgi zamiri: -en)"],
+          ["önceden bildirdi", "önceden bildirmek"],
+          ["onun (ay)"],
+          ["hareketler", "hareket"],
+          ["ile"],
+          ["duyulmamış, görülmemiş", "duyulmamış"],
+          ["doğruluk", "doğruluk"]
+        ],
+        "units": ["çizmişti (daha önce olmuş bitmiş)", "(belge, liste) hazırlamak, düzenlemek"]
+      },
+      {
+        "text": "Hesapları insanı canından bezdirirdi, ama hesap, bir saatin tersine, basılıp elden ele dağıtılabilirdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["aritmetik, hesap", "aritmetik"],
+          ["-di"],
+          ["çok yorucu", "çok yorucu, yıpratıcı"],
+          ["ama"],
+          ["aritmetik, hesap", "aritmetik"],
+          ["-in tersine"],
+          ["bir"],
+          ["saat", "saat"],
+          ["(could be printed: basılabilirdi)"],
+          ["(could be printed: basılabilirdi)"],
+          ["(could be printed: basılabilirdi)", "basmak"],
+          ["ve"],
+          ["(handed round: dağıtılmış)", "vermek"],
+          ["(handed round: dağıtılmış)"]
+        ],
+        "units": ["basılabilirdi (edilgen olanak)", "elden ele dağıtmak"]
+      },
+      {
+        "text": "Avrupa'yı iki yüzyıldan fazla uğraştırmış bir bilmecenin iki çözümü yan yana olgunlaşıyordu ve savunucuları bu rastlantıdan pek de hoşnut değildi.",
+        "words": [
+          ["iki"],
+          ["çözümler", "çözüm"],
+          ["-in, -e"],
+          ["bir"],
+          ["bilmece", "bilmece"],
+          ["(ilgi zamiri: -en)"],
+          ["(had baffled: şaşırtmıştı)"],
+          ["(had baffled: şaşırtmıştı)", "şaşırtmak, içinden çıkılmaz gelmek"],
+          ["Avrupa"],
+          ["boyunca"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["iki"],
+          ["yüzyıl", "yüzyıl"],
+          ["(were ripening: olgunlaşıyordu)"],
+          ["(were ripening: olgunlaşıyordu)", "olgunlaşmak"],
+          ["(side by side: yan yana)", "yan"],
+          ["(side by side: yan yana)"],
+          ["(side by side: yan yana)", "yan"],
+          ["ve"],
+          ["onların"],
+          ["savunucular", "savunucu"],
+          ["(did not relish: hoşlanmadı)"],
+          ["(did not relish: hoşlanmadı)"],
+          ["(not altogether: pek de değil)", "tümüyle"],
+          ["hoşlanmak", "hoşlanmak, zevk almak"],
+          ["(belirli tanımlık)"],
+          ["rastlantı", "rastlantı"]
+        ],
+        "units": [
+          "şaşırtmıştı (daha önce olmuş bitmiş)",
+          "-den fazla",
+          "olgunlaşıyordu (o sırada süren eylem)",
+          "yan yana",
+          "pek de ... değil, tümüyle ... değil"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Kasım 1761'de, altmış sekiz yaşındaki Harrison, oğlu William'ı saatle birlikte Jamaika'ya gönderdi.",
+        "words": [
+          ["-de"],
+          ["kasım"],
+          ["1761"],
+          ["Harrison (soyadı)"],
+          ["(ilgi zamiri: -en)"],
+          ["-di"],
+          ["altmış sekiz"],
+          ["gönderdi", "göndermek"],
+          ["onun (erkek)"],
+          ["oğul", "oğul"],
+          ["William (erkek adı)"],
+          ["-e"],
+          ["Jamaika"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"]
+        ]
+      },
+      {
+        "text": "Jamaika'da, her gün düzenli olarak geri kaldığı süre hesaba katılınca, saatin yalnızca beş saniye şaştığı anlaşıldı.",
+        "words": [
+          ["-de"],
+          ["Jamaika"],
+          ["-ince, bir kez ... -di mi"],
+          ["onun (saat)"],
+          ["düzenli, değişmeyen", "düzenli"],
+          ["günlük", "günlük"],
+          ["geri kalma", "kayıp"],
+          ["(had been allowed for: hesaba katılmıştı)"],
+          ["(had been allowed for: hesaba katılmıştı)"],
+          ["(had been allowed for: hesaba katılmıştı)", "izin vermek, pay bırakmak"],
+          ["(had been allowed for: hesaba katılmıştı)"],
+          ["o"],
+          ["(proved to be: olduğu anlaşıldı)", "-diği anlaşılmak"],
+          ["(proved to be: olduğu anlaşıldı)"],
+          ["(proved to be: olduğu anlaşıldı)"],
+          ["(a mere: yalnızca)"],
+          ["yalnızca, topu topu", "yalnızca"],
+          ["beş"],
+          ["saniye", "saniye"],
+          ["yanlış, şaşmış", "hatalı, şaşmış"]
+        ],
+        "units": [
+          "(hesaba) katılmıştı (daha önce, edilgen)",
+          "-i hesaba katmak, -e pay bırakmak",
+          "olduğu anlaşılmak, çıkmak"
+        ]
+      },
+      {
+        "text": "Harrison'lar bunun meseleyi kapattığını düşündü; Komiserler ise hiçbir şeyi kapatmadığını.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Harrison'lar (aile)"],
+          ["düşündü", "düşünmek"],
+          ["(bağlaç: -diğini)"],
+          ["bu"],
+          ["(settled the matter: meseleyi kapattı)", "çözüme bağlamak"],
+          ["(belirli tanımlık)"],
+          ["mesele", "mesele"],
+          ["(belirli tanımlık)"],
+          ["komiserler (kurul üyeleri)", "kurul üyesi"],
+          ["düşündü", "düşünmek"],
+          ["(bağlaç: -diğini)"],
+          ["o"],
+          ["çözüme bağladı", "çözüme bağlamak"],
+          ["hiçbir şey"]
+        ],
+        "units": ["meseleyi kapatmak, çözüme bağlamak"]
+      },
+      {
+        "text": "İtirazlarına göre Jamaika'nın kendi boylamı kesin değildi, saatin ne kadar geri kalmasının bekleneceği konusunda önceden kimse anlaşmamıştı ve bütün bunlar bir şans eseri olabilirdi.",
+        "words": [
+          ["Jamaika'nın"],
+          ["kendi"],
+          ["boylam", "boylam"],
+          ["-di"],
+          ["belirsiz", "belirsiz"],
+          ["onlar"],
+          ["itiraz etti", "itiraz etmek"],
+          ["hiç kimse"],
+          ["(had agreed: anlaşmıştı)"],
+          ["(had agreed: anlaşmıştı)", "anlaşmak, kararlaştırmak"],
+          ["önceden", "önceden"],
+          ["(how much: ne kadar)"],
+          ["(how much: ne kadar)"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["(might be expected: beklenebilirdi)"],
+          ["(might be expected: beklenebilirdi)"],
+          ["(might be expected: beklenebilirdi)", "beklemek"],
+          ["(mastar eki: -mek)"],
+          ["geri kalmak", "(saat) geri kalmak"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["bütün", "bütün, tüm"],
+          ["iş, olay", "şey"],
+          ["(could have been: olabilirdi)"],
+          ["(could have been: olabilirdi)"],
+          ["(could have been: olabilirdi)", "olmak"],
+          ["bir"],
+          ["şans eseri, rastlantı", "şans eseri"]
+        ],
+        "units": [
+          "anlaşmıştı (nobody ile: anlaşmamıştı)",
+          "ne kadar",
+          "beklenebilirdi (edilgen olasılık)",
+          "olabilirdi (geçmişe dair olasılık)"
+        ]
+      },
+      {
+        "text": "Çileden çıkarıcıydı; ama mantıksız da değildi.",
+        "words": [
+          ["o"],
+          ["-di"],
+          ["çileden çıkarıcı", "çileden çıkarıcı"],
+          ["ve"],
+          ["o"],
+          ["-di"],
+          ["değil"],
+          ["mantıksız", "mantıksız, makul olmayan"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Barbados'a yapılan ikinci deneme saati ayla, ikisini de Jüpiter'in uydularını izlerken gözlemciyi sabit tutması için tasarlanmış özel bir koltukla yarıştırdı.",
+        "words": [
+          ["bir"],
+          ["ikinci", "ikinci"],
+          ["deneme", "deneme"],
+          ["-e"],
+          ["Barbados (Karayip adası)"],
+          ["(pitted against: ile yarıştırdı)", "karşı karşıya getirmek"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["(pitted against: ile yarıştırdı)"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["ve"],
+          ["ikisi de"],
+          ["-e karşı"],
+          ["bir"],
+          ["özel", "özel"],
+          ["koltuk, sandalye", "sandalye"],
+          ["(meant to: -mesi amaçlanan)", "amaçlamak"],
+          ["(meant to: -mesi amaçlanan)"],
+          ["tutmak", "tutmak"],
+          ["bir"],
+          ["gözlemci", "gözlemci"],
+          ["sabit", "sabit"],
+          ["-ken"],
+          ["o (erkek)"],
+          ["izledi", "izlemek"],
+          ["(belirli tanımlık)"],
+          ["uydular", "uydu"],
+          ["-in"],
+          ["Jüpiter"]
+        ],
+        "units": [
+          "-i ile karşı karşıya getirmek, yarıştırmak",
+          "-mesi amaçlanmak, için tasarlanmak"
+        ]
+      },
+      {
+        "text": "Koltuk tam bir fiyaskoydu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["koltuk, sandalye", "sandalye"],
+          ["-di"],
+          ["bir"],
+          ["fiyasko", "fiyasko"]
+        ]
+      },
+      {
+        "text": "Ay, Nevil Maskelyne adlı genç bir din adamının elinde, adayı gerçek konumundan otuz mil içinde bir noktaya yerleştirdi; 1764'te onun ardından gelen saat ise on mil içinde kaldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["(in the hands of: -in elinde)"],
+          ["(belirli tanımlık)"],
+          ["(in the hands of: -in elinde)", "el"],
+          ["(in the hands of: -in elinde)"],
+          ["bir"],
+          ["genç", "genç"],
+          ["din adamı, papaz", "din adamı"],
+          ["adlı", "ad vermek"],
+          ["Nevil (erkek adı)"],
+          ["Maskelyne (soyadı)"],
+          ["yerleştirdi, saptadı", "koymak"],
+          ["(belirli tanımlık)"],
+          ["ada", "ada"],
+          ["içinde (uzaklık)"],
+          ["otuz"],
+          ["mil", "mil"],
+          ["-den (uzaklık)"],
+          ["onun (ada)"],
+          ["gerçek", "gerçek"],
+          ["konum", "konum"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["ki o"],
+          ["ardından geldi", "izlemek, ardından gelmek"],
+          ["-de"],
+          ["1764"],
+          ["(came within: kadar yaklaştı)", "gelmek"],
+          ["(came within: kadar yaklaştı)"],
+          ["on"]
+        ],
+        "units": ["-in elinde, -in denetiminde", "(belli bir uzaklığa) kadar yaklaşmak"]
+      },
+      {
+        "text": "İkisi de Yasa'nın istediğini yapmıştı.",
+        "words": [
+          ["ikisi de"],
+          ["(had done: yapmıştı)"],
+          ["(had done: yapmıştı)", "yapmak"],
+          ["(-diği şeyi)"],
+          ["(belirli tanımlık)"],
+          ["yasa", "yasa"],
+          ["istedi, şart koştu", "talep etmek"]
+        ],
+        "units": ["yapmıştı (daha önce olmuş bitmiş)"]
+      },
+      {
+        "text": "Yine de 1765'te Parlamento yeni koşullar koydu: Harrison paranın yarısını saatin nasıl çalıştığını açıkladığında, öbür yarısını da başkalarının onu kopyalayabileceği gösterildiğinde alacaktı.",
+        "words": [
+          ["yine de, oysa", "yine de"],
+          ["-de"],
+          ["1765"],
+          ["Parlamento"],
+          ["(laid down: koydu)", "koymak"],
+          ["(laid down: koydu)"],
+          ["yeni", "yeni"],
+          ["koşullar", "koşul"],
+          ["Harrison (soyadı)"],
+          ["(was to have: alacaktı)"],
+          ["(was to have: alacaktı)"],
+          ["(was to have: alacaktı)", "almak"],
+          ["yarısı"],
+          ["(belirli tanımlık)"],
+          ["para", "para"],
+          ["(-diği zaman)"],
+          ["o (erkek)"],
+          ["(had explained: açıklamıştı)"],
+          ["(had explained: açıklamıştı)", "açıklamak"],
+          ["nasıl"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["çalıştı", "çalışmak"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["diğer, öbür"],
+          ["yarısı"],
+          ["(-diği zaman)"],
+          ["(biçimsel özne)"],
+          ["(had been shown: gösterilmişti)"],
+          ["(had been shown: gösterilmişti)"],
+          ["(had been shown: gösterilmişti)", "göstermek"],
+          ["(bağlaç: -diği)"],
+          ["başkaları"],
+          ["(could copy: kopyalayabilirdi)"],
+          ["(could copy: kopyalayabilirdi)", "kopyalamak"],
+          ["onu"]
+        ],
+        "units": [
+          "(kural, koşul) koymak",
+          "alacaktı (önceden belirlenmiş)",
+          "açıklamıştı (daha önce olmuş bitmiş)",
+          "gösterilmişti (daha önce, edilgen)",
+          "kopyalayabilirdi (yapabilme)"
+        ]
+      },
+      {
+        "text": "Bir müzeyi değil, bir donanmayı donatmak zorunda olan Komiserlere göre, yalnızca yaşlı bir adamın yapabildiği bir harika henüz bir yöntem sayılmazdı; otuz yılı aşkın süredir bu işle uğraşan Harrison'a göre ise düpedüz oyunun kurallarını değiştiriyorlardı.",
+        "words": [
+          ["-e göre"],
+          ["(belirli tanımlık)"],
+          ["komiserler (kurul üyeleri)", "kurul üyesi"],
+          ["(ilgi zamiri: -en)"],
+          ["(had … to equip: donatmak zorundaydı)"],
+          ["bir"],
+          ["donanma", "donanma"],
+          ["(had … to equip: donatmak zorundaydı)"],
+          ["donatmak", "donatmak"],
+          ["ve"],
+          ["değil"],
+          ["bir"],
+          ["müze", "müze"],
+          ["bir"],
+          ["harika", "harika"],
+          ["(ilgi zamiri: -diği)"],
+          ["yalnızca", "yalnızca"],
+          ["bir, tek"],
+          ["yaşlı", "yaşlı"],
+          ["adam", "adam"],
+          ["(could make: yapabilirdi)"],
+          ["(could make: yapabilirdi)", "yapmak"],
+          ["-di"],
+          ["(not yet: henüz değil)"],
+          ["(not yet: henüz değil)", "henüz"],
+          ["bir"],
+          ["yöntem", "yöntem"],
+          ["-e göre"],
+          ["Harrison (soyadı)"],
+          ["(ilgi zamiri: -en)"],
+          ["(had been at it: uğraşıyordu)"],
+          ["(had been at it: uğraşıyordu)", "olmak"],
+          ["(had been at it: uğraşıyordu)"],
+          ["(had been at it: uğraşıyordu)"],
+          ["-dir, boyunca"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["otuz"],
+          ["yıl", "yıl"],
+          ["onlar"],
+          ["(were moving: değiştiriyorlardı)"],
+          ["düpedüz", "sadece, düpedüz"],
+          ["(moving the goalposts: kuralları değiştirmek)", "yerini değiştirmek"],
+          ["(moving the goalposts: kuralları değiştirmek)"],
+          ["(moving the goalposts: kuralları değiştirmek)", "kale direği"]
+        ],
+        "units": [
+          "yapabilirdi (yapabilme)",
+          "henüz değil",
+          "-dir ... idi (o ana kadar süren durum)",
+          "bir işle uğraşıp durmak",
+          "-den fazla",
+          "değiştiriyorlardı (o sırada süren eylem)",
+          "(haksızca) kuralları oyun sırasında değiştirmek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ardından, öyküye kötü adamını kazandıran atama geldi.",
+        "words": [
+          ["sonra, ardından", "sonra"],
+          ["geldi", "gelmek"],
+          ["(belirli tanımlık)"],
+          ["atama", "atama"],
+          ["(ilgi zamiri: -en)"],
+          ["verdi", "vermek"],
+          ["(belirli tanımlık)"],
+          ["öykü", "öykü"],
+          ["onun (öykü)"],
+          ["(öyküde) kötü adam", "kötü adam"]
+        ]
+      },
+      {
+        "text": "Maskelyne, Komiserler arasında bir koltuğu da beraberinde getiren Kraliyet Gökbilimciliğine atandı ve 1766'da saat, Greenwich'te denenmek üzere ona teslim edildi.",
+        "words": [
+          ["Maskelyne (soyadı)"],
+          ["(was made: yapıldı)"],
+          ["(was made: yapıldı)", "atamak, yapmak"],
+          ["(Astronomer Royal: Kraliyet Gökbilimcisi)", "gökbilimci"],
+          ["(Astronomer Royal: Kraliyet Gökbilimcisi)", "kraliyete ait"],
+          ["ki bu"],
+          ["(brought with it: beraberinde getirdi)", "getirmek"],
+          ["(brought with it: beraberinde getirdi)"],
+          ["(brought with it: beraberinde getirdi)"],
+          ["bir"],
+          ["koltuk (üyelik)", "koltuk, üyelik"],
+          ["arasında"],
+          ["(belirli tanımlık)"],
+          ["komiserler (kurul üyeleri)", "kurul üyesi"],
+          ["ve"],
+          ["-de"],
+          ["1766"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["(was handed over: teslim edildi)"],
+          ["(was handed over: teslim edildi)", "vermek"],
+          ["(was handed over: teslim edildi)"],
+          ["-e"],
+          ["ona (erkek)"],
+          ["(to be tested: denenmek üzere)"],
+          ["(to be tested: denenmek üzere)"],
+          ["(to be tested: denenmek üzere)", "denemek, sınamak"],
+          ["-de"],
+          ["Greenwich (yer adı)"]
+        ],
+        "units": [
+          "(göreve) getirildi (edilgen)",
+          "Kraliyet Gökbilimcisi (İngiltere'de bir unvan)",
+          "beraberinde getirmek",
+          "verildi (edilgen)",
+          "teslim etmek, devretmek",
+          "denenmek üzere (edilgen mastar)"
+        ]
+      },
+      {
+        "text": "Saat on ay boyunca kötü bir sonuç verdi.",
+        "words": [
+          ["boyunca"],
+          ["on"],
+          ["ay", "ay"],
+          ["o"],
+          ["çalıştı, sonuç verdi", "(iyi, kötü) çalışmak"],
+          ["kötü", "kötü"]
+        ]
+      },
+      {
+        "text": "Harrison, saatin hiçbir geminin onu maruz bırakmayacağı açılarda eğildiğini söyleyerek itiraz etti ve ay yönteminin savunucusunun kendisine diş bilediğinden emindi.",
+        "words": [
+          ["Harrison (soyadı)"],
+          ["itiraz etti", "itiraz etmek"],
+          ["(bağlaç: -diğini)"],
+          ["o"],
+          ["(had been tilted: eğilmişti)"],
+          ["(had been tilted: eğilmişti)"],
+          ["(had been tilted: eğilmişti)", "eğmek"],
+          ["-de (açı)"],
+          ["açılar", "açı"],
+          ["hiçbir"],
+          ["gemi", "gemi"],
+          ["(would inflict: maruz bırakırdı)"],
+          ["(would inflict: maruz bırakırdı)", "(kötü bir şeye) uğratmak"],
+          ["(inflict on: -e uğratmak)"],
+          ["ona (saat)"],
+          ["ve"],
+          ["-di"],
+          ["emin, inanmış", "emin"],
+          ["(bağlaç: -diğine)"],
+          ["(belirli tanımlık)"],
+          ["savunucu", "savunucu"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["(had it in for: diş biliyordu)", "sahip olmak"],
+          ["(had it in for: diş biliyordu)"],
+          ["(had it in for: diş biliyordu)"],
+          ["(had it in for: diş biliyordu)"],
+          ["onu (erkek)"]
+        ],
+        "units": [
+          "eğilmişti (daha önce, edilgen)",
+          "uğratırdı (no ship ile: uğratmazdı)",
+          "-i (kötü bir şeye) uğratmak, başına getirmek",
+          "-e diş bilemek, kin gütmek"
+        ]
+      },
+      {
+        "text": "Kuşaklar boyu okurlar onun sözüne inandı; çünkü kıskanç bir profesörün engellediği yalnız bir dâhi, elden bırakılmaz bir okumalıktır.",
+        "words": [
+          ["kuşaklar", "kuşak"],
+          ["-in"],
+          ["okurlar", "okur"],
+          ["(have taken: almıştır)"],
+          ["(taken his word: sözüne inanmış)", "almak"],
+          ["(taken his word: sözüne inanmış)"],
+          ["(taken his word: sözüne inanmış)", "söz"],
+          ["(taken his word for it: sözüne inanmış)"],
+          ["(taken his word for it: sözüne inanmış)"],
+          ["çünkü, -diği için"],
+          ["bir"],
+          ["yalnız, tek başına", "yalnız"],
+          ["dâhi", "dâhi"],
+          ["engellenmiş", "engellemek"],
+          ["tarafından"],
+          ["bir"],
+          ["kıskanç", "kıskanç"],
+          ["profesör", "profesör"],
+          ["(makes reading: okuma sağlar)", "oluşturmak, olmak"],
+          ["karşı konulmaz", "karşı konulmaz"],
+          ["okuma, okumalık", "okuma"]
+        ],
+        "units": [
+          "almıştır (bugüne uzanan)",
+          "(araştırmadan) sözüne inanmak",
+          "okunması (keyifli vb.) olmak"
+        ]
+      },
+      {
+        "text": "Arşivleri didik didik eden tarihçileri ikna etmek ise o kadar kolay değildir: Maskelyne'in yarışta kendine ait bir yöntemi yoktu ve görevde kaldığı uzun yıllar boyunca deniz saatleri için de çok şey yaptı.",
+        "words": [
+          ["tarihçiler", "tarihçi"],
+          ["(ilgi zamiri: -en)"],
+          ["(have combed: taramıştır)"],
+          ["(have combed: taramıştır)", "didik didik aramak, taramak"],
+          ["(belirli tanımlık)"],
+          ["arşivler", "arşiv"],
+          ["(are persuaded: ikna olur)"],
+          ["(less easily: daha zor)"],
+          ["kolayca", "kolayca"],
+          ["(are persuaded: ikna olur)", "ikna etmek"],
+          ["Maskelyne (soyadı)"],
+          ["vardı", "sahip olmak"],
+          ["hiçbir"],
+          ["yöntem", "yöntem"],
+          ["(of his own: kendine ait)"],
+          ["(of his own: kendine ait)"],
+          ["(of his own: kendine ait)"],
+          ["(in the running: yarışta)"],
+          ["(in the running: yarışta)"],
+          ["(in the running: yarışta)", "yarış, koşu"],
+          ["ve"],
+          ["(süre) -de, boyunca"],
+          ["onun (erkek)"],
+          ["uzun", "uzun"],
+          ["yıllar", "yıl"],
+          ["(in office: görevde)"],
+          ["(in office: görevde)", "makam, görev"],
+          ["o (erkek)"],
+          ["yaptı", "yapmak"],
+          ["(a great deal: çok şey)"],
+          ["(a great deal: çok şey)", "büyük"],
+          ["(a great deal: çok şey)", "miktar"],
+          ["için"],
+          ["(hassas) saatler", "zamanı gösteren aygıt"],
+          ["de, da"]
+        ],
+        "units": [
+          "taramıştır (sonucu bugüne uzanan)",
+          "ikna edilir (edilgen)",
+          "kendine ait",
+          "yarışta, kazanma şansı olan",
+          "görevde, makamda",
+          "çok şey, epeyce"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Harrison bir saat daha yaptı ve şikâyetini en tepeye taşıdı.",
+        "words": [
+          ["Harrison (soyadı)"],
+          ["yaptı", "yapmak"],
+          ["bir ... daha"],
+          ["saat", "saat"],
+          ["ve"],
+          ["götürdü, taşıdı", "götürmek"],
+          ["onun (erkek)"],
+          ["şikâyet, haksızlık duygusu", "şikâyet"],
+          ["(to the top: en tepeye)"],
+          ["(to the top: en tepeye)"],
+          ["(to the top: en tepeye)", "tepe"]
+        ],
+        "units": ["en yetkili kişiye, en tepeye"]
+      },
+      {
+        "text": "1772'de III. George saati on hafta boyunca sarayında denetti, günde üçte bir saniyeye kadar doğru olduğunu gördü ve yaşlı adamın davasına sahip çıktı.",
+        "words": [
+          ["-de"],
+          ["1772"],
+          ["George (III. George, İngiltere kralı)"],
+          ["üçüncü"],
+          ["(had it tried out: denetti)"],
+          ["onu (saat)"],
+          ["(had it tried out: denetti)", "denemek"],
+          ["(had it tried out: denetti)"],
+          ["-de"],
+          ["onun (erkek)"],
+          ["saray", "saray"],
+          ["boyunca"],
+          ["on"],
+          ["hafta", "hafta"],
+          ["buldu, gördü", "bulmak"],
+          ["onu (saat)"],
+          ["doğru, şaşmaz", "doğru"],
+          ["(hata payıyla) -e kadar"],
+          ["bir"],
+          ["üçte bir", "üçte bir"],
+          ["-in"],
+          ["bir"],
+          ["saniye", "saniye"],
+          ["(a day: günde)"],
+          ["(a day: günde)", "gün"],
+          ["ve"],
+          ["(took up: sahip çıktı)", "almak"],
+          ["(took up: sahip çıktı)"],
+          ["(belirli tanımlık)"],
+          ["yaşlı", "yaşlı"],
+          ["adamın", "adam"],
+          ["dava", "dava"]
+        ],
+        "units": ["denetti (başkasına yaptırma)", "denemek, sınamak", "-in davasına sahip çıkmak"]
+      },
+      {
+        "text": "Ertesi yıl, Harrison seksen yaşındayken, Parlamento ona sekiz bin yedi yüz elli sterlin daha verilmesini kabul etti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ertesi, izleyen", "izleyen"],
+          ["yıl", "yıl"],
+          ["-ken"],
+          ["Harrison (soyadı)"],
+          ["-di"],
+          ["seksen"],
+          ["Parlamento"],
+          ["oyla verdi", "oylayarak vermek"],
+          ["ona (erkek)"],
+          ["bir"],
+          ["ek, ... daha", "ek"],
+          ["sekiz"],
+          ["bin"],
+          ["yedi"],
+          ["yüz"],
+          ["ve"],
+          ["elli"],
+          ["sterlin", "sterlin"]
+        ]
+      },
+      {
+        "text": "Hepsi hepsi yirmi iki bin sterlinin üzerinde para almıştı; bu, Yasa'nın önerdiğinden de fazladır; ama asıl ödül ne ona ne de bir başkasına verildi.",
+        "words": [
+          ["(all told: hepsi birden)"],
+          ["(all told: hepsi birden)", "saymak, söylemek"],
+          ["o (erkek)"],
+          ["(had been paid: ödenmişti)"],
+          ["(had been paid: ödenmişti)"],
+          ["(had been paid: ödenmişti)", "ödemek"],
+          ["(upwards of: -in üzerinde)"],
+          ["(upwards of: -in üzerinde)"],
+          ["yirmi iki"],
+          ["bin"],
+          ["ki bu"],
+          ["-dir"],
+          ["(more than: -den fazla)"],
+          ["(more than: -den fazla)"],
+          ["(belirli tanımlık)"],
+          ["yasa", "yasa"],
+          ["(had offered: önermişti)"],
+          ["herhangi bir zaman", "herhangi bir zaman"],
+          ["(had offered: önermişti)", "önermek"],
+          ["(and yet: ama yine de)"],
+          ["(and yet: ama yine de)", "yine de"],
+          ["(belirli tanımlık)"],
+          ["ödül", "ödül"],
+          ["kendisi"],
+          ["(was granted: verildi)"],
+          ["hiçbir zaman", "hiçbir zaman"],
+          ["(was granted: verildi)", "vermek, bahşetmek"],
+          ["-e"],
+          ["ona (erkek)"],
+          ["veya, ne de"],
+          ["-e"],
+          ["(anybody else: başka biri)"],
+          ["(anybody else: başka biri)"]
+        ],
+        "units": [
+          "toplamda, hepsi birden",
+          "ödenmişti (daha önce, edilgen)",
+          "-in üzerinde, -den fazla",
+          "önermişti (daha önce olmuş bitmiş)",
+          "ama yine de",
+          "verildi (never ile: hiç verilmedi)"
+        ]
+      },
+      {
+        "text": "Ödülü kazanıp kazanmadığı, kazanmaktan ne anladığınıza bağlıdır.",
+        "words": [
+          ["(-ip -mediği)"],
+          ["o (erkek)"],
+          ["kazandı", "kazanmak"],
+          ["onu (ödül)"],
+          ["(depends on: -e bağlıdır)", "bağlı olmak"],
+          ["(depends on: -e bağlıdır)"],
+          ["ne"],
+          ["insan, kişi"],
+          ["(means by: -den kasteder)", "kastetmek"],
+          ["(means by: -den kasteder)"],
+          ["kazanmak", "kazanmak"]
+        ],
+        "units": ["-e bağlı olmak", "-den (belli bir şeyi) kastetmek"]
+      }
+    ],
+    [
+      {
+        "text": "Deniz ise taraf tutmaya yanaşmadı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["deniz", "deniz"],
+          ["(for its part: kendi payına)"],
+          ["(for its part: kendi payına)"],
+          ["(for its part: kendi payına)", "pay"],
+          ["geri çevirdi, yanaşmadı", "geri çevirmek"],
+          ["(mastar eki: -mek)"],
+          ["(take sides: taraf tutmak)", "almak"],
+          ["(take sides: taraf tutmak)", "taraf"]
+        ],
+        "units": ["kendi payına, -e gelince", "taraf tutmak"]
+      },
+      {
+        "text": "İlk seferinde aya güvenmiş olan James Cook, ikincisinde yanına H4'ün bir kopyasını aldı ve onu sıcak sözlerle övdü.",
+        "words": [
+          ["James (erkek adı)"],
+          ["Cook (soyadı)"],
+          ["(ilgi zamiri: -en)"],
+          ["(had relied on: güvenmişti)"],
+          ["(had relied on: güvenmişti)", "güvenmek"],
+          ["(had relied on: güvenmişti)"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["-de"],
+          ["onun (erkek)"],
+          ["ilk", "ilk"],
+          ["deniz yolculuğu", "deniz yolculuğu"],
+          ["yanına aldı", "yanına almak"],
+          ["bir"],
+          ["kopya", "kopya"],
+          ["-in"],
+          ["H4 (Harrison'ın dördüncü saati)"],
+          ["-de"],
+          ["onun (erkek)"],
+          ["ikinci", "ikinci"],
+          ["ve"],
+          ["övdü", "övmek"],
+          ["onu"],
+          ["sıcak sözlerle", "sıcak bir biçimde"]
+        ],
+        "units": ["güvenmişti (daha önce olmuş bitmiş)", "-e güvenmek, dayanmak"]
+      },
+      {
+        "text": "Ama böyle saatler bir servet tutuyordu ve en iyilerinin bile arada bir gökyüzüne bakılarak denetlenmesi gerekiyordu; bu yüzden iki rakip onlarca yıl birlikte yol aldı: saat kolaylık olsun diye, ay da onu dürüst tutmak için.",
+        "words": [
+          ["ama"],
+          ["böyle, bu tür"],
+          ["saatler", "saat"],
+          ["(cost a fortune: servet tuttu)", "mal olmak"],
+          ["bir"],
+          ["(cost a fortune: servet tuttu)", "servet"],
+          ["ve"],
+          ["bile", "bile"],
+          ["(belirli tanımlık)"],
+          ["en iyisi", "iyi"],
+          ["(had to be checked: denetlenmesi gerekiyordu)"],
+          ["(had to be checked: denetlenmesi gerekiyordu)"],
+          ["(had to be checked: denetlenmesi gerekiyordu)"],
+          ["(had to be checked: denetlenmesi gerekiyordu)", "denetlemek"],
+          ["ile karşılaştırarak"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü", "gök"],
+          ["(now and then: arada bir)", "şimdi"],
+          ["(now and then: arada bir)"],
+          ["(now and then: arada bir)", "o zaman"],
+          ["bu yüzden"],
+          ["boyunca"],
+          ["onlarca yıl", "on yıl"],
+          ["(belirli tanımlık)"],
+          ["iki"],
+          ["rakipler", "rakip"],
+          ["denizde yol aldı", "denizde yol almak"],
+          ["birlikte", "birlikte"],
+          ["(belirli tanımlık)"],
+          ["saat", "saat"],
+          ["için"],
+          ["kolaylık", "kolaylık"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["-mek için"],
+          ["(keep it honest: onu dürüst tutmak)", "tutmak"],
+          ["onu"],
+          ["dürüst", "dürüst"]
+        ],
+        "units": [
+          "servet tutmak, ateş pahası olmak",
+          "denetlenmesi gerekiyordu (edilgen zorunluluk)",
+          "-i ile karşılaştırarak doğrulamak",
+          "arada bir",
+          "-in doğruluktan sapmasını önlemek"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bu arada Maskelyne'in ay yöntemini izleyenler için her yıl yayımladığı cetveller kendi gözlemevine göre hesaplanıyordu ve denizciler boylamlarını oradan saymaya alıştılar.",
+        "words": [
+          ["bu arada", "bu arada"],
+          ["(belirli tanımlık)"],
+          ["(sayılardan oluşan) cetveller", "cetvel, tablo"],
+          ["(ilgi zamiri: -diği)"],
+          ["Maskelyne (soyadı)"],
+          ["(brought out: yayımladı)", "getirmek"],
+          ["(brought out: yayımladı)"],
+          ["(year after year: her yıl)", "yıl"],
+          ["(year after year: her yıl)"],
+          ["(year after year: her yıl)", "yıl"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["izleyenler, yandaşlar", "izleyen, yandaş"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["(were reckoned: hesaplanıyordu)"],
+          ["(were reckoned: hesaplanıyordu)", "hesaplamak"],
+          ["-den, temel alınarak"],
+          ["onun (erkek)"],
+          ["kendi"],
+          ["gözlemevi", "gözlemevi"],
+          ["ve"],
+          ["denizciler", "denizci"],
+          ["(fell into the habit: alışkanlık edindi)", "düşmek"],
+          ["(fell into the habit: alışkanlık edindi)"],
+          ["(belirli tanımlık)"],
+          ["alışkanlık", "alışkanlık"],
+          ["-me"],
+          ["saymak", "saymak"],
+          ["onların"],
+          ["boylam", "boylam"],
+          ["-den"],
+          ["ora", "orada"]
+        ],
+        "units": [
+          "yayımlamak, piyasaya çıkarmak",
+          "her yıl, yıllar boyunca",
+          "hesaplanıyordu (edilgen)",
+          "-me alışkanlığı edinmek"
+        ]
+      },
+      {
+        "text": "1884'te dünya bu alışkanlığı resmîleştirdi.",
+        "words": [
+          ["-de"],
+          ["1884"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"],
+          ["(made official: resmîleştirdi)", "-leştirmek, yapmak"],
+          ["(belirli tanımlık)"],
+          ["alışkanlık", "alışkanlık"],
+          ["resmî", "resmî"]
+        ],
+        "units": ["alışkanlığı resmî hale getirdi"]
+      },
+      {
+        "text": "İşte böyle; hangi yolla olursa olsun nerede bulunduğunu hesaplayan bir gemi, uzaklığını hâlâ, çağının en iyi saatinin bir zamanlar on ay boyunca incelenip yetersiz bulunduğu tepeden ölçer.",
+        "words": [
+          ["(so it is that: işte böylece)", "böyle"],
+          ["(so it is that: işte böylece)"],
+          ["(so it is that: işte böylece)"],
+          ["(so it is that: işte böylece)"],
+          ["bir"],
+          ["gemi", "gemi"],
+          ["(ilgi zamiri: -en)"],
+          ["(works out: hesaplar)", "çalışmak"],
+          ["(works out: hesaplar)"],
+          ["nerede"],
+          ["o (gemi)"],
+          ["-dir"],
+          ["(by whatever means: hangi yolla olursa olsun)"],
+          ["(by whatever means: hangi yolla olursa olsun)"],
+          ["(by whatever means: hangi yolla olursa olsun)", "yol, araç"],
+          ["hâlâ", "hâlâ"],
+          ["ölçer", "ölçmek"],
+          ["onun (gemi)"],
+          ["uzaklık", "uzaklık"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["tepe", "tepe"],
+          ["(ilgi zamiri: -diği yer)"],
+          ["(belirli tanımlık)"],
+          ["en iyi, en kusursuz", "çok iyi, seçkin"],
+          ["saat", "saat"],
+          ["-in"],
+          ["onun (saat)"],
+          ["çağ", "çağ"],
+          ["(was examined: incelendi)"],
+          ["bir zamanlar", "bir zamanlar"],
+          ["(was examined: incelendi)", "incelemek"],
+          ["boyunca"],
+          ["on"],
+          ["ay", "ay"],
+          ["ve"],
+          ["(found wanting: yetersiz bulundu)", "bulmak"],
+          ["(found wanting: yetersiz bulundu)", "eksik, yetersiz"]
+        ],
+        "units": [
+          "işte böylece, bu yüzdendir ki",
+          "hesaplamak, bulup çıkarmak",
+          "hangi yolla olursa olsun",
+          "incelendi (edilgen)",
+          "yetersiz bulunmak, sınavı geçememek"
+        ]
+      }
+    ]
+  ],
+  "examples": [
+    ["Herkes onu kız kardeşim sandı.", "Özür dilerim, sizi garson sandım."],
+    [
+      "O gece denizi geçerken çalkantılı bir yolculuk yaptık.",
+      "Adaya deniz yolculuğu gemiyle üç gün sürer."
+    ],
+    [
+      "Denizde bir hafta geçirdikten sonra mürettebat sonunda karayı gördü.",
+      "Dün akşam köyün yakınında bir ayı görüldü."
+    ],
+    [
+      "Deniz feneri, denize yukarıdan bakan bir burunda duruyor.",
+      "Burnun etrafından dolaşıp bir sonraki plaja yürüdük."
+    ],
+    [
+      "Filmin sıkıcı olduğunu söyledi, ama ben aynı fikirde değilim.",
+      "Sınavın kolay olduğunu söyledi; öğrencileri aynı fikirde değildi."
+    ],
+    [
+      "Mektuplarımı okumaya hakkın yok.",
+      "Çocuklarımızı nasıl yetiştireceğimizi söylemek onun haddi değildi."
+    ],
+    [
+      "Çocukların nasıl eğitilmesi gerektiği konusunda güçlü görüşleri var.",
+      "Farklı görüşlere sahip insanlar yine de dost olabilir."
+    ],
+    ["Hastalandığında gemide iki doktor vardı.", "Biletsiz kimse gemiye alınmaz."],
+    [
+      "Uydulardan önce gece yön bulmak yıldızlara bağlıydı.",
+      "Kaptan bize haritayla yön bulma dersi verdi."
+    ],
+    ["Mektubu hiç görmediğini her zaman öne sürdü.", "Kazanın kendi suçu olmadığını iddia ediyor."],
+    [
+      "Ondan hoşlanmadığımdan değildi, sadece yorgundum.",
+      "Mesele işin zor olması değil, parasının az olması."
+    ],
+    [
+      "Zamanın ünlü oyuncularının resimlerini yaptı.",
+      "Dönemin gazeteleri kazadan neredeyse hiç söz etmedi."
+    ],
+    [
+      "Aynı enlemdeki kentlerin kışları çok farklı olabilir.",
+      "Bu kadar kuzey bir enlemde pek az ağaç yetişebilir."
+    ],
+    [
+      "Kuralları öğrenmek kolaydı, ama iyi oynamak bambaşka bir meseleydi.",
+      "İki kişilik yemek yapabilirim, ama kırk konuk başka bir mesele."
+    ],
+    ["Bütün tatilin masrafını hesapladı.", "Birbirimize ne kadar borcumuz olduğunu hesaplayalım."],
+    ["O evden ayrılalı on yıl geçti.", "Haftalar geçtikçe kendini evinde hissetmeye başladı."],
+    [
+      "Harita bir kentin boylamını doğu ya da batı olarak gösterir.",
+      "Aynı boylamdaki iki yerde öğle aynı anda olur."
+    ],
+    [
+      "Geminin kaptanı mürettebata sandalları indirmelerini emretti.",
+      "Gemiyi terk etme kararını yalnızca kaptan verebilir."
+    ],
+    [
+      "Pilot, fırtınadan kaçınmak için rotayı değiştirdi.",
+      "Limanı görene kadar aynı rotayı koruyun."
+    ],
+    [
+      "Öykülerini biraz mizahla çeşnilendirirdi.",
+      "Her konuşmasını çocukluğuna dair şakalarla süsler."
+    ],
+    [
+      "İçgüdüm bana ona güvenmememi söyledi.",
+      "İyi bir kaleci çoğu zaman içgüdüsüyle hareket eder."
+    ],
+    [
+      "Yorgun olduğunda adları unutmaya yatkındır.",
+      "Eski borular çok soğuk havada çoğu kez donar."
+    ],
+    [
+      "Okyanusu geçen deniz yolculuğu altı hafta sürdü.",
+      "Uzun deniz yolculuğunda birçok yolcu hastalandı."
+    ],
+    [
+      "Küçük bir ofiste sırlar korku doğurur.",
+      "Yıllarca tutulmayan sözler işçiler arasında öfke doğurmuştu."
+    ],
+    [
+      "Bu yolun korkunç kazalarıyla adı çıkmıştır.",
+      "Borçlarını hiç ödememesiyle kötü ün salmıştı."
+    ],
+    [
+      "Kardeşini rahat bırak, ders çalışmaya çalışıyor.",
+      "Gazetecilerin ailesini rahat bırakmasını diliyordu."
+    ],
+    [
+      "Yardım etmeye çalıştı ve zahmetinin karşılığında yalnızca hakaret işitti.",
+      "Patronunu uyardı ve bu zahmetine karşılık işinden oldu."
+    ],
+    [
+      "Kaybolan anahtarlarım buzdolabında ortaya çıktı.",
+      "Piyanoyu taşıdıklarında eski bir mektup ortaya çıktı."
+    ],
+    [
+      "Mektup yolunu şaşırdı ve iki yıl sonra ulaştı.",
+      "Siste kısa sürede yolumuzdan iyice saptık."
+    ],
+    ["Bütün filo gün doğmadan limandan ayrıldı.", "Amiral, filosunun yarısını fırtınada kaybetti."],
+    ["Polis kayıp teknenin izine rastlamadı.", "İz bırakmadan kasabadan ayrıldı."],
+    ["Çatı akıyordu; suçlu eski bir boruydu.", "Uyuyamadığınızda suçlu çoğu zaman fazla kahvedir."],
+    [
+      "Kaptan körfeze girmeden önce deniz haritalarını inceledi.",
+      "Bu kayalar eski deniz haritalarında işaretli değil."
+    ],
+    [
+      "Yeni bir okul yapılması için mükemmel bir gerekçe ortaya koydu.",
+      "Bu sayılar plana karşı güçlü bir gerekçe oluşturuyor."
+    ],
+    [
+      "Parlamento, ormanları korumak için bir yasa çıkardı.",
+      "Yasa, uzun bir görüşme gecesinin ardından çıkarıldı."
+    ],
+    [
+      "Etkili konuşması salondaki herkesi ağlattı.",
+      "Boş sandalye, yokluğunun dokunaklı bir hatırlatıcısıydı."
+    ],
+    ["Kaza, belediyeyi bir köprü yapmaya itti.", "Fikrini değiştirmene ne yol açtı?"],
+    [
+      "Makine uzaklıkları bir milimetreye kadar doğru ölçer.",
+      "Yaşımı en çok bir yıl yanılmayla tahmin etti."
+    ],
+    [
+      "Radyo sinyali teknenin konumunu saptamamıza yardım etti.",
+      "Bilim insanları kafatasının yaşını 9.000 yıl olarak saptadı."
+    ],
+    [
+      "Yazın burada hava böcekten geçilmez.",
+      "Ofis, yeni patronla ilgili söylentilerden geçilmiyordu."
+    ],
+    [
+      "Zengin olmak için son projesi eski sandalyeler satmak.",
+      "Belediyenin fabrikayı dairelere dönüştürme projesi var."
+    ],
+    ["Konuklar saat tam sekizde geldi.", "Her cumartesi tam öğle vurduğunda dükkânı kapatırdı."],
+    [
+      "Denizciler karada yalnızca bir gece geçirdi.",
+      "Babası karada çalışıyordu ve teknelerden nefret ederdi."
+    ],
+    [
+      "Ayağına bastığımda yavru köpek ciyakladı.",
+      "Kilitli kapının ardında bir köpeğin acıyla havladığını duyduk."
+    ],
+    ["Yarayı hafif bir tuz çözeltisiyle temizleyin.", "Mavi çözelti, ısıtınca berraklaştı."],
+    ["Bu sıcakta palto giymek saçma.", "Uçan bir inekle ilgili saçma bir bahane uydurdu."],
+    [
+      "Ana fikri kavrayana kadar onu iki kez okudum.",
+      "Çocuklar oyunun nasıl işlediğini çabucak kavradı."
+    ],
+    [
+      "Kral pazarda kılık değiştirmiş halde dolaştı.",
+      "O işi kaybetmek, aslında kılık değiştirmiş bir şanstı."
+    ],
+    ["Dayım arabayı bedavaya onardı.", "Bu eski kitapları bedavaya alabilirsin."],
+    ["Yanında küçük bir defter taşır.", "Bu ağır çantayı bütün gün yanımda taşımak istemiyorum."],
+    ["İşin püf noktası, sütü çok yavaş eklemek.", "Bu eski kapıyı açmanın bir püf noktası var."],
+    [
+      "Yanına kalın bir ceket al, akşamlar soğuk oluyor.",
+      "Yolculuk için yanımıza birkaç sandviç aldık."
+    ],
+    ["Sakin ol, sınavda paniğe kapılma.", "Yangın başlayınca müdür soğukkanlılığını yitirdi."],
+    ["Bebek doğduğunda kocası denizdeydi.", "Kara görmeden denizde kırk gün geçirdiler."],
+    [
+      "Trafik saatte on kilometreyle ağır ağır ilerliyordu.",
+      "Kulenin gölgesi meydanda ağır ağır ilerler."
+    ],
+    ["Nehrin genişliği bu caddenin iki katı.", "Odanın boyunu ve enini ölç."],
+    [
+      "Kadrandaki sayılar karanlıkta parlıyor.",
+      "Saatinin beyaz bir kadranı ve siyah ibreleri var."
+    ],
+    ["Kumar, zengin bir genç adamın sonunu getirdi.", "Huysuzluğu bir gün onun sonunu getirecek."],
+    [
+      "Hastalık, onu inceleyen her doktoru çaresiz bıraktı.",
+      "Eski kilit, açmak için gösterdiğimiz bütün çabalara direndi."
+    ],
+    ["Bodrumdaki kitapları nem mahvetti.", "Bu eski duvarlarda nemin kokusu alınıyor."],
+    ["Hemen mutfağı temizlemeye koyuldu.", "Kutuyu açıp rafı kurmaya koyulduk."],
+    [
+      "Yağmur yağıyordu, ama yine de dışarı çıktık.",
+      "Yardıma ihtiyacım yok, ama yine de teşekkür ederim."
+    ],
+    [
+      "Gitar çalmayı videolardan kendi kendine öğrendi.",
+      "Yolculuktan önce kendi kendine İspanyolca öğrendi."
+    ],
+    ["Zanaatını amcasının atölyesinde öğrendi.", "Büyükbabası meslekten fırıncıydı."],
+    ["Bütün yolculuk en çok on dakika sürdü.", "En çok iki kaşık şeker kullanın."],
+    ["İki koyun karda yoldan sapmıştı.", "Uçak rotasından birkaç kilometre saptı."],
+    ["Okul geçen yıl üniformayı kaldırdı.", "İnternet biletleri uzun kuyrukları ortadan kaldırdı."],
+    ["Grev bütün kenti altüst etti.", "Planlarımız fırtına yüzünden altüst oldu."],
+    [
+      "Etten vazgeçip onun yerine sebzeyi seçtiler.",
+      "Eski sistem bırakıldı, yerine daha basit biri getirildi."
+    ],
+    ["Eski saatin sarkacı yavaşça sallanıyor.", "Sarkaç durunca saat de durur."],
+    [
+      "Masayı sabitlemek için altına bir kitap koydu.",
+      "O tırmanırken güçlü bir el merdiveni sabit tuttu."
+    ],
+    [
+      "Neredeyse öğle oldu; kımılda da giyin!",
+      "Haftalarca süren şikâyetlerden sonra belediye sonunda harekete geçti."
+    ],
+    ["Geçen mayısta okulun müdürlüğüne atandı.", "Şirket yeni bir müdür atadı."],
+    [
+      "Selden sonra köprüyü incelemek için bir mühendis geldi.",
+      "Satın almadan önce meyveyi dikkatle inceleyin."
+    ],
+    ["Arayacağına söz verdi ve sözünü tuttu.", "Sözünün eridir, o yüzden merak etme."],
+    [
+      "Az kalsın öfkeli bir yanıt gönderecektim, ama vazgeçtim.",
+      "Soğuk göle atlamak istedi, sonra vazgeçti."
+    ],
+    ["Daha yeni oturmuştum ki telefon çaldı.", "Film daha yeni başlamıştı ki elektrikler kesildi."],
+    ["Bahçe, babamı bütün yaz uğraştırır.", "Üç küçük çocuk onu sabahtan akşama uğraştırıyordu."],
+    ["Planında ciddi bir kusur var.", "Bardak ucuzdu, çünkü küçük bir kusuru vardı."],
+    [
+      "Polis ipucunu izledi, ama bu bir çıkmaz sokaktı.",
+      "İşinin bir çıkmaz sokak olduğunu hissediyordu."
+    ],
+    ["Büyükbabamın eski saati hâlâ hiç şaşmıyor.", "Bu ucuz saat zamanı pek doğru göstermiyor."],
+    ["Yanlış trende olduğumu yavaş yavaş anladım.", "Boş odayı görünce gerçek kafasına dank etti."],
+    ["Çorbanın sırrı taze otlarda yatıyor.", "Sorun lambada değil, eski kablolardaydı."],
+    [
+      "Teyzem o kadar çok konuştu ki kimse araya giremedi.",
+      "Açıklamaya çalıştım, ama araya giremedim."
+    ],
+    [
+      "Kırmızı yelekli gri bir takım elbise giymişti.",
+      "Garsonun beyaz gömleği ve siyah yeleği şıktı."
+    ],
+    [
+      "Beni dokuzda ara; o zamana kadar evde olurum.",
+      "Doktor öğlen geldi, ama o zamana kadar ateşi düşmüştü."
+    ],
+    ["Yeni kitabın nasıl gidiyor?", "İngilizcesi yazdan beri iyi ilerliyor."],
+    ["Avukat ev için bir sözleşme hazırladı.", "Dün gece bir konuk listesi hazırladık."],
+    [
+      "Yaşlı kadın geleceği önceden bildirebildiğini öne sürüyordu.",
+      "Böyle soğuk bir baharı kimse önceden bildiremezdi."
+    ],
+    ["O günlerde kadın pilot duyulmamış bir şeydi.", "Biletler görülmemiş fiyatlara satıldı."],
+    [
+      "Kahveyle birlikte bisküvileri elden ele dağıttı.",
+      "Yemekten sonra eski fotoğraflar elden ele dolaştırıldı."
+    ],
+    [
+      "On saatlik yıpratıcı bir tırmanıştan sonra zirveye ulaştılar.",
+      "Hemşireler çoğu kez çok yorucu gece vardiyalarında çalışır."
+    ],
+    ["İki kız kardeş kanepede yan yana oturdu.", "Resimleri yan yana koyup karşılaştır."],
+    ["Yanıtından pek de memnun kalmadım.", "Anlattığı öykü tümüyle doğru değildi."],
+    [
+      "Çocuklar yaşlı adamın bilmecesini çözemedi.",
+      "Kedinin nasıl dışarı çıktığı hâlâ bir bilmece."
+    ],
+    [
+      "Tuhaf davranışı doktorları şaşırttı.",
+      "Son soru en iyi öğrencilere bile içinden çıkılmaz geldi."
+    ],
+    [
+      "Başlamadan önce planın birkaç hafta olgunlaşmasını bekle.",
+      "Domatesler bu yıl yavaş olgunlaşıyor."
+    ],
+    [
+      "Kızlar için ücretsiz eğitimin savunucusuydu.",
+      "Küçük çiftçiler yeni belediye başkanında bir savunucu buldu."
+    ],
+    ["Dörtte kalkma fikrinden hoşlanmıyorum.", "Boş gününün her dakikasından zevk aldı."],
+    ["Ne rastlantı! Doğum günümüz aynı.", "Birlikte gelmeleri rastlantı değildi."],
+    ["Yoğun trafiği hesaba katarak erken çıktık.", "Fiyat ek işleri hesaba katmıyor."],
+    ["Ucuz otelin çok rahat olduğu anlaşıldı.", "Öğüdünün tutulmaya değer olduğu anlaşıldı."],
+    ["Bilet topu topu iki avroydu.", "Babası öldüğünde daha yalnızca bir çocuktu."],
+    ["Fişe bir bakış meseleyi kapattı.", "Hakeme soralım da meseleyi kapatalım."],
+    ["Bana önceden söyleseydin yemek yapardım.", "Biletleri önceden al, çünkü çabuk tükeniyor."],
+    [
+      "İlk golü şans eseriydi; kayıp topu içeri vurdu.",
+      "İki kez kazandı, yani bu şans eseri değildi."
+    ],
+    [
+      "O musluğun sesi geceleri çileden çıkarıcı.",
+      "Sorularla yanıt vermek gibi çileden çıkarıcı bir huyu var."
+    ],
+    [
+      "Final, iki eski dostu karşı karşıya getirdi.",
+      "Maç, genç bir takımı şampiyonlarla karşı karşıya getiriyor."
+    ],
+    ["Bu lamba bütün gece açık kalsın diye tasarlandı.", "Şakanın amacı onu neşelendirmekti."],
+    [
+      "Parti bir fiyaskoydu, çünkü kimse yiyecek almamıştı.",
+      "İlk gösterinin fiyaskosundan sonra her şeyi değiştirdiler."
+    ],
+    ["Karar artık yargıcın elinde.", "Ucuz bir kamera bile bir sanatçının elinde iyi iş görür."],
+    [
+      "Araba duvara çarpmaya bir metre kadar yaklaştı.",
+      "Köpeğin koyunlara on metreden fazla yaklaşmasına izin verme."
+    ],
+    [
+      "Kulüp, yeni üyeler için katı kurallar koydu.",
+      "Yasa, bir fabrikanın ne kadar su kullanabileceğini belirler."
+    ],
+    ["İmzalamadan önce koşulları dikkatle oku.", "Satışın koşulları üzerinde anlaştılar."],
+    [
+      "Altıdan beri bu işle uğraşıyoruz, molaya ihtiyacımız var.",
+      "Komşular hâlâ kazıyor; bütün gündür bununla uğraşıyorlar."
+    ],
+    [
+      "İstediğin her şeyi yaptım, şimdi de kuralları değiştiriyorsun.",
+      "Sınavdan sonra kuralları değiştirmek haksızlık."
+    ],
+    [
+      "Modern bir hastaneyi donatmak çok pahalıdır.",
+      "Yeni laboratuvar en iyi bilgisayarlarla donatılmış."
+    ],
+    ["Eski köprü bir mühendislik harikasıdır.", "Kimsenin yaralanmaması bir harika."],
+    [
+      "Bu filmde kötü adam rolünde gülümseyen yaşlı bir hanım var.",
+      "Oyuncu hep kötü adamı oynamaktan bıktı."
+    ],
+    [
+      "Yeni iş beraberinde uzun saatler ve az uyku getirdi.",
+      "Her yaz beraberinde binlerce turist getirir."
+    ],
+    ["Anahtarları teslim edip daireden ayrıldı.", "Lütfen pasaportunuzu bankoda teslim edin."],
+    ["Belediye meclisinde bir koltuk kazandı.", "Son seçimde parlamentodaki koltuğunu kaybetti."],
+    ["Arkadaşlarıma şarkı söylememin eziyetini çektirmem.", "Fırtına köye büyük zarar verdi."],
+    [
+      "Öğretmenim bana kafayı taktı; zor sorular hep bana geliyor.",
+      "Bütün ofisin ona diş bilediğini sanıyor."
+    ],
+    ["Başının arkasını görmek için aynayı eğdi.", "Kutuyu eğme, yoksa pasta kayar."],
+    [
+      "Suyun güvenli olduğunu söylüyor, ama ben buna sözüyle inanmam.",
+      "Oradaki yemekler harika; sözüme inan."
+    ],
+    ["Günlüğü büyüleyici bir okumalık.", "Raporu okumak hiç de hoş değil."],
+    ["Tarlanın ortasında tek başına bir ağaç duruyordu.", "Boş yolda yalnız bir atlı gördük."],
+    [
+      "Kötü hava, dağa tırmanma planlarını engelledi.",
+      "Soygun, cesur bir tezgâhtar tarafından engellendi."
+    ],
+    [
+      "Taze ekmek kokusu karşı konulmazdı.",
+      "Eski araba için bize karşı konulmaz bir teklif yaptı."
+    ],
+    ["Kendine ait bir oda istiyor.", "Kendi çocuğu yok."],
+    ["Oyunlar için üç kent hâlâ yarışta.", "O hatadan sonra iş için artık şansı kalmamıştı."],
+    [
+      "Belediye başkanı sekiz yıldır görevde.",
+      "Görevdeki bir yılında başkalarının on yılda yaptığından fazlasını yaptı."
+    ],
+    [
+      "Gönüllüler kayıp çocuk için ormanı didik didik aradı.",
+      "Bütün evi didik didik ettim, yine de yüzüğümü bulamadım."
+    ],
+    ["Müdür dinlemezse en tepeye giderim.", "Şikâyetini doğrudan en tepeye götürdü."],
+    [
+      "İşçiler ücretle ilgili şikâyetlerini konuşmak için toplandı.",
+      "Kovulduğundan beri şirkete karşı bir şikâyeti var."
+    ],
+    [
+      "Satın almadan önce bisikleti deneyebilirsin.",
+      "Konuklarımızın üzerinde yeni bir tarif denedik."
+    ],
+    ["Ünlü bir avukat ailenin davasına sahip çıktı.", "Gazete balıkçıların davasına sahip çıktı."],
+    ["Onarımlar bize toplamda iki bin sterline mal oldu.", "Hepsi birden altmış konuk vardı."],
+    ["Konser on binin üzerinde insan çekti.", "O ev için bir milyondan fazla ödediler."],
+    [
+      "Oda küçük ve karanlıktı, ama o yine de burayı seviyordu.",
+      "On saat uyumuştu, ama yine de yorgun hissediyordu."
+    ],
+    [
+      "Banka, dükkân açmaları için onlara kredi verdi.",
+      "Yargıç ona ödemesi için bir ay daha verdi."
+    ],
+    ["\"Neredeyse hazır\" derken ne kastediyorsun?", "O tuhaf sözle neyi kastettiğini sordum."],
+    [
+      "Anna daireyi sevdi; kocası ise kendi payına ondan nefret etti.",
+      "Bana gelince, saklayacak hiçbir şeyim yok."
+    ],
+    [
+      "Annemle babam çok tartışır, ama ben asla taraf tutmam.",
+      "İyi bir öğretmen kavgada taraf tutmaz."
+    ],
+    ["Soruyu yanıtlamayı kibarca geri çevirdi.", "Ona daha iyi bir iş önerildi, ama geri çevirdi."],
+    [
+      "Sır saklaması konusunda ona güvenebilirsin.",
+      "Birçok köy su için tek bir kuyuya bağımlıdır."
+    ],
+    ["O eski çatıyı onarmak bir servet tutar.", "Gelinliği bir servete mal oldu."],
+    [
+      "Adları kapıdaki listeyle karşılaştırarak doğrula.",
+      "Kopya, aslıyla karşılaştırılarak dikkatle denetlendi."
+    ],
+    [
+      "Hâlâ arada bir kahve içmek için buluşuruz.",
+      "Arada bir pencerenin önünden bir tekne geçiyordu."
+    ],
+    [
+      "Özgür basın, politikacıların doğruluktan sapmamasına yardım eder.",
+      "Düzenli testler fabrikanın kalite konusunda dürüst kalmasını sağlar."
+    ],
+    [
+      "İlk romanını altmış yaşında yayımladı.",
+      "Şirket her bahar yeni bir telefon piyasaya çıkarır."
+    ],
+    ["Her yıl aynı plaja dönerler.", "Kuşlar yuvalarını her yıl buraya yapar."],
+    [
+      "Kahvaltıda okuma alışkanlığı edindim.",
+      "Televizyon karşısında yemek yeme alışkanlığı edinmişlerdi."
+    ],
+    [
+      "Açık gecelerde gözlemevi ziyaretçilere açıktır.",
+      "Yıldızları incelemek için dağa bir gözlemevi kurdular."
+    ],
+    [
+      "Haritasını kaybetmiş. İşte böylece köyümüzü bulmuş.",
+      "Bir otobüsü kaçırdı ve işte böylece tanıştık."
+    ],
+    [
+      "Ne kadar ödememiz gerektiğini hesaplayabilir misin?",
+      "Yanıtı bulup çıkarmam bir saatimi aldı."
+    ],
+    [
+      "Bu gece hangi yolla olursa olsun eve varmalıyız.",
+      "Hangi yolla olursa olsun kazanmak istiyordu."
+    ],
+    ["Eski frenler denendi ve yetersiz bulundu.", "Krizde birçok lider yetersiz kaldı."]
+  ]
+}
