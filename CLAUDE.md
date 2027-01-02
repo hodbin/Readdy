@@ -1030,6 +1030,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   in the browser (light look: themes screen, home, books, a book, texts);
   not the dark looks, not on the phone (the gradient over the painting
   and the dotted line may differ on Android).
+  Then built (the owner asked for the rest): the tab bar of the museum
+  design stands under arches, the open tab filled with ink and its sign
+  in gilt (`tabBarItemStyle` in `(tabs)/_layout.tsx`, `ARCHES`), and the
+  day is large in two lines over the painting. Seen in the browser; the
+  arches on Android not.
   Later the same day: a topic has three to five paintings and a text
   takes one by its id (`museumPicture`; the owner found the seven
   repeated too often), 33 files, about 950 KB. **"Brand"** is the third

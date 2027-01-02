@@ -266,14 +266,17 @@ export default function HomeScreen() {
               <Text style={[styles.brand, museum && styles.brandOnHero]}>READDY</Text>
               <Text
                 style={[styles.day, { fontFamily: display }, museum && styles.onHero]}
-                numberOfLines={1}
+                numberOfLines={museum ? 2 : 1}
                 accessibilityRole="header"
               >
-                {new Date().toLocaleDateString(dateLocale(), {
-                  day: 'numeric',
-                  month: 'long',
-                  weekday: 'long',
-                })}
+                {museum
+                  ? // The museum design: the day large, in two lines over the painting.
+                    `${new Date().toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' })}\n${new Date().toLocaleDateString(dateLocale(), { weekday: 'long' })}`
+                  : new Date().toLocaleDateString(dateLocale(), {
+                      day: 'numeric',
+                      month: 'long',
+                      weekday: 'long',
+                    })}
               </Text>
             </View>
             <Pressable
@@ -566,8 +569,8 @@ const makeStyles = (colors: Palette) =>
     hero: { position: 'absolute', top: 0, left: 0, right: 0, height: HERO },
     heroPicture: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
     // The first box lies over the foot of the painting.
-    barOnHero: { marginBottom: 86 },
-    onHero: { color: museumHero.ink },
+    barOnHero: { height: 116, marginBottom: 58 },
+    onHero: { color: museumHero.ink, fontSize: 34, lineHeight: 38 },
     brandOnHero: { color: museumHero.gilt },
     day: { fontSize: 28, lineHeight: 36, color: colors.text },
     brand: { fontSize: 10.5, letterSpacing: 3.2, color: colors.muted },

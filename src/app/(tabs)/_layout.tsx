@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { columnStyle, useGutter } from '@/components/column';
 import { useDisplayFont } from '@/components/displayFont';
-import { spacing, useTheme } from '@/components/theme';
+import { museumHero, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
 import { getReviewQueue } from '@/db/reviewCards';
@@ -60,8 +60,12 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
   );
 }
 
+/** The height of the museum design's tab bar, with its arches. */
+const ARCHES = 74;
+
 export default function TabsLayout() {
-  const { colors } = useTheme();
+  const { colors, design } = useTheme();
+  const museum = design === 'museum';
   const gutter = useGutter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
@@ -130,8 +134,24 @@ export default function TabsLayout() {
           backgroundColor: colors.background,
           borderTopColor: colors.border,
           elevation: 0,
+          ...(museum && { height: ARCHES + insets.bottom, paddingHorizontal: 4 }),
         },
-        tabBarActiveTintColor: colors.primary,
+        // The museum design: every tab stands under an arch, the open one filled.
+        ...(museum && {
+          tabBarItemStyle: {
+            marginTop: 8,
+            marginHorizontal: 2,
+            paddingTop: 6,
+            borderWidth: 1,
+            borderBottomWidth: 0,
+            borderColor: colors.border,
+            borderTopLeftRadius: 40,
+            borderTopRightRadius: 40,
+            overflow: 'hidden' as const,
+          },
+          tabBarActiveBackgroundColor: colors.text,
+        }),
+        tabBarActiveTintColor: museum ? museumHero.gilt : colors.primary,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontSize: 12 },
         // Beside the icon, not on it.
