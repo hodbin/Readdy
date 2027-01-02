@@ -27,6 +27,7 @@ import theDayTheSunReachedTheWires from './the-day-the-sun-reached-the-wires.jso
 import theFlowerThatNeverRuinedHolland from './the-flower-that-never-ruined-holland.json';
 import theShipThatKeptItsCrew from './the-ship-that-kept-its-crew.json';
 import theManTheTextbooksMade from './the-man-the-textbooks-made.json';
+import thePrizeThatNobodyWon from './the-prize-that-nobody-won.json';
 import theMachineFromTheSeaFloor from './the-machine-from-the-sea-floor.json';
 import waterForAMillionPeople from './water-for-a-million-people.json';
 import whenALanguageFallsSilent from './when-a-language-falls-silent.json';
@@ -66,6 +67,7 @@ export const TEXT_FILES: unknown[] = [
   theFlowerThatNeverRuinedHolland,
   theShipThatKeptItsCrew,
   theManTheTextbooksMade,
+  thePrizeThatNobodyWon,
   theMachineFromTheSeaFloor,
   waterForAMillionPeople,
   whenALanguageFallsSilent,
