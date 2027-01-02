@@ -1085,8 +1085,9 @@ docs/checklists/ step-by-step lists for first-time tasks
   The pictures are nineteenth-century photographs from the Met's open
   collection, toned blue in a session (`content/winter/`, 25 pictures,
   about 790 KB, `SOURCES.md`; the same note on the policy page holds);
-  the owner's reference pictures are not used. Only the tab titles and
-  the day are sans; titles inside the boxes stay serif. Seen in the
+  the owner's reference pictures are not used. Only the tab titles are sans; the day of the home tab and the titles
+  inside the boxes stay serif (the owner chose the home tab so from a
+  screenshot). Seen in the
   browser (light look: home, books); not the other tabs closely, not the
   dark looks, not on the phone.
   **The main design is black and white since 2027-01-02** (the owner

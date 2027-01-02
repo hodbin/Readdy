@@ -271,10 +271,9 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.day,
-                  !scene?.plain && { fontFamily: display },
+                  { fontFamily: display },
                   museum && styles.onHero,
                   scene && { color: scene.ink },
-                  scene?.plain && styles.plainDay,
                 ]}
                 numberOfLines={museum ? 2 : 1}
                 accessibilityRole="header"
@@ -551,7 +550,6 @@ const makeStyles = (colors: Palette) =>
     // The nature design: the forest behind the tabs shows through the page.
     clear: { backgroundColor: 'transparent' },
     barOnForest: { height: 150, alignItems: 'flex-end', paddingBottom: spacing.md },
-    plainDay: { fontWeight: '700', fontSize: 27, letterSpacing: -0.5 },
     lastOnForest: {
       alignSelf: 'center',
       paddingHorizontal: spacing.lg,
