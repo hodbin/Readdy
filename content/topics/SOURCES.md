@@ -1,0 +1,27 @@
+# Photographs beside the texts
+
+Each picture (208 x 272) is white paper over a photograph with a torn upper
+edge, like the covers of the books. The photographs are from the collection
+of The Metropolitan Museum of Art, New York, taken on 2027-01-02 from the
+museum's collection API (the field `primaryImageSmall`); each record said
+`isPublicDomain: true` that day. The museum's Open Access policy page was
+not read in a session (see `content/museum/SOURCES.md`). Each was cut and
+made grey.
+
+| File               | Title                                                                                                               | Artist                          | Date      | Object | Credit line                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------- | --------- | ------ | ------------------------------------------------------------------------------------------ |
+| `technology-1.jpg` | Locomotive #133, U.S.M.R.R.                                                                                         | Andrew Joseph Russell           | 1861–65   | 268079 | Harris Brisbane Dick Fund, 1933                                                            |
+| `technology-2.jpg` | The Wonderful Universe Explorer, The Great 36-inch Equatorial Telescope, Lick Observatory, Mt. Hamilton, California | Underwood & Underwood           | 1902      | 813899 | Gift of Weston J. Naef, in memory of Kathleen W. Naef and Weston J. Naef Sr., 1982         |
+| `science-1.jpg`    | Lunar Photograph, South Pole                                                                                        | Paul Henry                      | 1890      | 267137 | Gift of Rolf Mayer, 1995                                                                   |
+| `science-2.jpg`    | The Moon                                                                                                            | John Adams Whipple              | 1857–60   | 262301 | Robert O. Dougan Collection, Gift of Warner Communications Inc., 1978                      |
+| `history-1.jpg`    | Pyramides de Gizèh                                                                                                  | Gustave Le Gray                 | 1865–69   | 291694 | Gift of Robert Shapazian, 2009                                                             |
+| `history-2.jpg`    | [The Roman Forum]                                                                                                   | Félix Bonfils                   | ca. 1870s | 260950 | The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1973                         |
+| `geography-1.jpg`  | Swiss Glacier                                                                                                       | John Joscelyn Coghill           | 1850s     | 269573 | David Hunter McAlpin Fund, 1952                                                            |
+| `geography-2.jpg`  | Cathedral Rock, River View                                                                                          | Carleton E. Watkins             | 1861      | 286424 | Gilman Collection, Museum Purchase, 2005                                                   |
+| `nature-1.jpg`     | [Flower Study, Rose of Sharon]                                                                                      | Adolphe Braun                   | ca. 1854  | 265726 | Gift of Gilman Paper Company, in memory of Samuel J. Wagstaff Jr., 1987                    |
+| `nature-2.jpg`     | [The Great Wave, Sète]                                                                                              | Gustave Le Gray                 | 1857      | 261941 | Gift of John Goldsmith Phillips, 1976                                                      |
+| `society-1.jpg`    | Laborers at Quartermaster's Wharf, Alexandria, Virginia                                                             | Andrew Joseph Russell           | 1863–65   | 268212 | Harris Brisbane Dick Fund, 1933                                                            |
+| `society-2.jpg`    | Shelling Beans, Argentelle                                                                                          | Louis-Adolphe Humbert de Molard | 1851      | 285463 | Gilman Collection, Purchase, Mr. and Mrs. Henry R. Kravis Gift, 2005                       |
+| `story-1.jpg`      | Rowing Home the Schoof-Stuff                                                                                        | Peter Henry Emerson             | 1886      | 286418 | Gilman Collection, Purchase, Mrs. Walter Annenberg and The Annenberg Foundation Gift, 2005 |
+| `story-2.jpg`      | Fontainebleau, chemin sablonneux montant                                                                            | Gustave Le Gray                 | ca. 1856  | 283123 | Gilman Collection, Gift of The Howard Gilman Foundation, 2005                              |
+| `story-3.jpg`      | Couple Seated, Woman Reading                                                                                        | Hill and Adamson                | 1843–47   | 268375 | Harris Brisbane Dick Fund, 1937                                                            |

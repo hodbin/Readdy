@@ -523,7 +523,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   brown-black, brown, sage, cream and gold, paper grain, spaced capitals;
   `content/books/covers/<id>.svg` and `.jpg`, drawn by a script that stayed
   in the scratchpad), and a text's row has a small picture of its topic
-  (`content/topics/`, `TOPIC_PICTURES`), a progress line once begun and a
+  (`content/topics/`, `topicPicture`), a progress line once begun and a
   chevron. Only the light look's colours were changed; whether the other
   looks become the reference's brown, sage and black is the owner's to say.
   The cover set in type of an own book is unchanged. Seen in the browser
@@ -1069,7 +1069,11 @@ docs/checklists/ step-by-step lists for first-time tasks
   book's number, and a grey photograph that fits the book, from the Met's
   open collection (`content/books/covers/<id>.jpg`, `SOURCES.md` there;
   drawn by a script that stayed in the scratchpad; the `.svg` files are
-  the series before). A new book needs such a cover. A book without a
+  the series before). A new book needs such a cover. The pictures beside
+  the texts are in the same manner without lettering (the owner, the same
+  day, from a numbered sheet): two a topic and three for a story
+  (`content/topics/<topic>-<n>.jpg`, `SOURCES.md` there), and a text
+  takes one by its id (`topicPicture`). A book without a
   picture has, in the classic design, a plain binding: dark or light grey in turn, a black spine, a
   white label with the title and the author (`BINDINGS` in `BookCover`;
   the cloth binding in twenty colours stays for the other designs). The

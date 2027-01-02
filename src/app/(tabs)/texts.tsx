@@ -23,7 +23,7 @@ import {
 } from '@/components/theme';
 import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { suggest, type Profile } from '@/content/profile';
-import { TOPIC_PICTURES } from '@/content/topicPictures';
+import { topicPicture } from '@/content/topicPictures';
 import { BRAND_TOPICS } from '../../../content/brand';
 import { museumPicture } from '../../../content/museum';
 import {
@@ -475,7 +475,9 @@ export default function TextsScreen() {
                   source={
                     design === 'museum'
                       ? museumPicture(item.topic ?? 'story', item.id)
-                      : (design === 'brand' ? BRAND_TOPICS : TOPIC_PICTURES)[item.topic ?? 'story']
+                      : design === 'brand'
+                        ? BRAND_TOPICS[item.topic ?? 'story']
+                        : topicPicture(item.topic ?? 'story', item.id)
                   }
                   style={[
                     styles.picture,

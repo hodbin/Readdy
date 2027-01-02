@@ -1,1 +1,1 @@
-export { TOPIC_PICTURES } from '../../content/topics';
+export { topicPicture } from '../../content/topics';
