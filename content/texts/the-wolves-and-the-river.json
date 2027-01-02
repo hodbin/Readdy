@@ -1,0 +1,5083 @@
+{
+  "id": "the-wolves-and-the-river",
+  "title": "The Wolves and the River",
+  "level": "C2",
+  "status": "draft",
+  "genre": "real",
+  "topic": "nature",
+  "sources": [
+    {
+      "title": "The Big Scientific Debate: Trophic Cascades (D. W. Smith, R. O. Peterson, D. R. MacNulty, M. Kohl)",
+      "publisher": "U.S. National Park Service, Yellowstone Science, 2016",
+      "url": "https://www.nps.gov/articles/the-big-scientific-debate-trophic-cascades.htm"
+    },
+    {
+      "title": "Elk",
+      "publisher": "U.S. National Park Service, Yellowstone National Park",
+      "url": "https://www.nps.gov/yell/learn/nature/elk.htm"
+    },
+    {
+      "title": "Beaver",
+      "publisher": "U.S. National Park Service, Yellowstone National Park",
+      "url": "https://www.nps.gov/yell/learn/nature/beaver.htm"
+    },
+    {
+      "title": "Apex predators not a quick fix for restoring ecosystems, 20-year CSU study finds",
+      "publisher": "Natural Resource Ecology Laboratory, Colorado State University, 2024",
+      "url": "https://www.nrel.colostate.edu/?p=13352"
+    },
+    {
+      "title": "Does restoring apex predators to food webs restore ecosystems? (abstract; N. T. Hobbs and others)",
+      "publisher": "Ecological Monographs, 2024",
+      "url": "https://doi.org/10.1002/ecm.1598"
+    },
+    {
+      "title": "Sampling bias exaggerates a textbook example of a trophic cascade (E. M. Brice, E. J. Larsen, D. R. MacNulty)",
+      "publisher": "Ecology Letters, 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298920/"
+    },
+    {
+      "title": "Are wolves saving Yellowstone's aspen? (abstract; M. J. Kauffman, J. F. Brodie, E. S. Jules)",
+      "publisher": "Ecology, 2010",
+      "url": "https://doi.org/10.1890/09-1949.1"
+    },
+    {
+      "title": "Diel predator activity drives a dynamic landscape of fear (abstract; M. T. Kohl and others)",
+      "publisher": "Ecological Monographs, 2018",
+      "url": "https://doi.org/10.1002/ecm.1313"
+    },
+    {
+      "title": "Can large carnivores change streams via a trophic cascade? (abstract; R. L. Beschta, W. J. Ripple)",
+      "publisher": "Ecohydrology, 2018",
+      "url": "https://doi.org/10.1002/eco.2048"
+    },
+    {
+      "title": "A Century of Overabundant Ungulates in Yellowstone's Lamar Valley: First Elk and Now Bison (R. L. Beschta, W. J. Ripple, J. B. Kauffman)",
+      "publisher": "Environmental Management, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13272254/"
+    },
+    {
+      "title": "The strength of the Yellowstone trophic cascade after wolf reintroduction (abstract; W. J. Ripple and others)",
+      "publisher": "Global Ecology and Conservation, 2025",
+      "url": "https://doi.org/10.1016/j.gecco.2025.e03428"
+    },
+    {
+      "title": "Yellowstone wolves may not have reshaped the national park after all (material from Utah State University)",
+      "publisher": "ScienceDaily, June 2026",
+      "url": "https://www.sciencedaily.com/releases/2026/06/260613215510.htm"
+    },
+    {
+      "title": "Did reintroducing wolves to Yellowstone really cause an ecological cascade?",
+      "publisher": "Live Science, 2025",
+      "url": "https://www.livescience.com/animals/land-mammals/did-reintroducing-wolves-to-yellowstone-really-cause-an-ecological-cascade"
+    },
+    {
+      "title": "Was Yellowstone's celebrated wolf reintroduction all it's cracked up to be? (James Fair)",
+      "publisher": "BBC Wildlife, Discover Wildlife, March 2026",
+      "url": "https://www.discoverwildlife.com/mammals/yellowstone-wolf-reintroduction"
+    },
+    {
+      "title": "Yellowstone Wolves and the Forces That Structure Natural Systems (Andy P. Dobson)",
+      "publisher": "PLOS Biology, 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4275297/"
+    },
+    {
+      "title": "History of wolves in Yellowstone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_wolves_in_Yellowstone"
+    }
+  ],
+  "paragraphs": [
+    [
+      "The most satisfying story ever told about a river has a wolf in it.",
+      "You may have come across it online, in a film called How Wolves Change Rivers, narrated by the British writer George Monbiot.",
+      "Wolves return to Yellowstone after seventy years; the elk, reminded of what fear is for, desert the valleys where they might be cornered; the nibbled saplings shoot up into groves; birds and beavers move in; roots knit the banks together, and the rivers, which had been straying all over the place, settle down in their beds.",
+      "The villain of the nursery tale turns out to have been a landscape gardener all along.",
+      "It is an enchanting film, and ecologists have spent the better part of three decades trying to establish how much of it is so."
+    ],
+    [
+      "That the wolves came back at all was remarkable enough.",
+      "Rangers had killed the last of the park's own, a pair of pups, in 1926, when ridding a wilderness of its predators passed for good housekeeping.",
+      "The elk prospered accordingly.",
+      "By the early 1930s visiting scientists were calling the state of the range deplorable, and for more than thirty years the authorities found themselves trapping and shooting elk, doing by hand what they had dismissed the wolves for doing free of charge.",
+      "In the late 1960s the culling was given up, and the herds swelled once more.",
+      "At long last, in January 1995, fourteen wolves from Alberta arrived in the Lamar Valley, where they cooled their heels in pens until the spring; seventeen more followed a year later."
+    ],
+    [
+      "What came next looked like a vindication.",
+      "Some seventeen thousand elk had been counted on the park's northern range at the time of the release; by 2013 there were fewer than four thousand, though the figure has since crept back up.",
+      "In places, aspens, willows and cottonwoods that had been cropped short for decades began to climb out of the animals' reach.",
+      "Ecologists call this a trophic cascade: an effect that tumbles down the food chain, from the hunter to the hunted and from the hunted to whatever the hunted eat.",
+      "Two researchers at Oregon State University, William Ripple and Robert Beschta, charted it in paper after paper, the textbooks took it up, and the film did the rest."
+    ],
+    [
+      "The first thread to come loose was the fear.",
+      "The idea had been an elegant one: elk would shun the spots where an ambush was likely, and there, whatever the size of the herd, the trees would be left in peace.",
+      "Yet when Matthew Kauffman and his colleagues put it to the test, young aspens turned out to be eaten no less greedily where the danger was greatest.",
+      "Tracking collars later suggested why.",
+      "Wolves do most of their hunting around dawn and dusk, and the elk, who are nobody's fools, steer clear of risky ground while the wolves are about and help themselves the rest of the time.",
+      "Terror, it would appear, keeps office hours."
+    ],
+    [
+      "If the elk had not been frightened off, perhaps there were simply fewer of them to feed.",
+      "So there were, but the wolves had had plenty of help.",
+      "Hunters were waiting beyond the park boundary, drought took its toll, and cougars and grizzly bears were staging a comeback of their own, to rather less applause.",
+      "Tom Hobbs, an ecologist at Colorado State University, maintains that for the first ten years there were too few wolves to account for the decline, and that the apex predator at work was the one with the rifle.",
+      "Luke Painter, who has worked with Ripple, grants that hunting and hard winters knocked the herd down; what has kept it down ever since, he argues, is in no small part the wolves."
+    ],
+    [
+      "Hobbs and his colleague David Cooper had meanwhile been pursuing a humbler suspect.",
+      "Beavers and willows, they reasoned, had always lived off each other: the willows supplied food and timber, and the dams, by holding back the streams, kept the ground moist enough for willows.",
+      "Once the elk had stripped the one, the other packed up and left.",
+      "With no dams to check them, the small streams cut down into their beds, and the water in the soil sank out of reach of the roots.",
+      "The running water had indeed been reshaped, then, but by the absence of wolves, and nothing guaranteed that their presence would put matters right."
+    ],
+    [
+      "To find out, the team fenced off plots in 2001, built sham beaver dams out of logs and pond liner, and settled down to wait for twenty years.",
+      "Willows given both a fence and a dam grew more than three times as tall as those left to fend for themselves, which, like the willows at twenty-one other sites picked at random, stayed stubbornly short.",
+      "An ecosystem knocked out of one equilibrium, they concluded, can settle quite comfortably into another, and may see no reason to budge merely because the original tenant has returned.",
+      "As for the real beavers, their colonies have multiplied, but at least some of the newcomers probably made their way in from the national forest to the north, where 129 of them had been let loose between 1986 and 1999.",
+      "Even the beavers, in other words, had had a helping hand."
+    ],
+    [
+      "Then there is the small matter of the ruler.",
+      "Most of the encouraging figures for aspen had been obtained by measuring the tallest young trees in each stand, which is a little like gauging the height of a nation by dropping in on its basketball team.",
+      "When Elaine Brice and two colleagues compared them with a random sample, the cascade was still there, but the customary method had exaggerated the new growth between four and seven times.",
+      "In 2025 Ripple's group announced that the crowns of the willows had swollen by about fifteen hundred per cent, which would make the cascade one of the strongest on record.",
+      "Critics led by Daniel MacNulty of Utah State University retorted that the volume had been calculated from the height in the first place, so that all the study had proved was that height predicts height.",
+      "Ripple stands by his methods, and the exchange of papers shows no sign of abating.",
+      "It is worth noticing, all the same, how narrow the battlefield has become: hardly anyone denies that there is a cascade, and what divides the two camps is little more than an adjective."
+    ],
+    [
+      "And the rivers, which gave the film its title?",
+      "In 2018 Beschta and Ripple described a stream called Blacktail Deer Creek, where tall willows once again shade the water and a modest new floodplain is taking shape inside the old, oversized channel.",
+      "They claimed no more than the beginnings of a recovery, and a creek is not quite a river.",
+      "Along the Lamar itself, where the first wolves were set free, photographs taken in 1969 and 2020 show the trees thinning out and the channel growing wider.",
+      "The culprits, according to a paper that the same two men helped to write in 2026, are the bison, which have flourished as the elk have dwindled, and which wolves, having a healthy regard for their own ribs, mostly leave alone."
+    ],
+    [
+      "Does it matter, if a charming tale brings people round to a much maligned animal?",
+      "MacNulty thinks it does.",
+      "Colorado voted by a whisker in 2020 to bring wolves back, after a campaign in which Yellowstone's blessings were freely invoked, and a creature hired to mend rivers may one day be sacked for failing to.",
+      "None of the scientists wants the wolves gone: their kills feed bears, eagles and ravens, and a predator hardly needs a second job to justify its existence.",
+      "The moral that Hobbs draws is a plainer one, and less suited to music: it is far easier to keep an ecosystem whole than to put it together again."
+    ],
+    [
+      "There is a sign in the Lamar Valley, MacNulty says, that explains the cascade to visitors and directs their gaze to a stand of young aspens across the way.",
+      "What it does not mention is another stand, a proper wood in 1954, which has vanished altogether since the wolves returned.",
+      "Both are perfectly real, and anyone who points to only one of them is telling a story.",
+      "The wolves, for their part, have never claimed to be anything but wolves."
+    ]
+  ],
+  "analysis": {
+    "title": {
+      "words": [
+        ["The", "function"],
+        ["Wolves", "noun", "wolf"],
+        ["and", "function"],
+        ["the", "function"],
+        ["River", "noun", "river"]
+      ]
+    },
+    "paragraphs": [
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["most", "function"],
+            ["satisfying", "adjective", "satisfying"],
+            ["story", "noun", "story"],
+            ["ever", "adverb", "ever"],
+            ["told", "verb", "tell"],
+            ["about", "function"],
+            ["a", "function"],
+            ["river", "noun", "river"],
+            ["has", "verb", "have"],
+            ["a", "function"],
+            ["wolf", "noun", "wolf"],
+            ["in", "function"],
+            ["it", "function"]
+          ],
+          "units": [
+            {
+              "words": [9, 12, 13],
+              "kind": "grammar",
+              "base": "have something in it"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["You", "function"],
+            ["may", "function"],
+            ["have", "function"],
+            ["come", "verb", "come"],
+            ["across", "function"],
+            ["it", "function"],
+            ["online", "adverb", "online"],
+            ["in", "function"],
+            ["a", "function"],
+            ["film", "noun", "film"],
+            ["called", "verb", "call"],
+            ["How", "function"],
+            ["Wolves", "noun", "wolf"],
+            ["Change", "verb", "change"],
+            ["Rivers", "noun", "river"],
+            ["narrated", "verb", "narrate"],
+            ["by", "function"],
+            ["the", "function"],
+            ["British", "adjective", "british"],
+            ["writer", "noun", "writer"],
+            ["George", "name"],
+            ["Monbiot", "name"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "grammar",
+              "base": "may have + past participle"
+            },
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "come across"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Wolves", "noun", "wolf"],
+            ["return", "verb", "return"],
+            ["to", "function"],
+            ["Yellowstone", "name"],
+            ["after", "function"],
+            ["seventy", "number"],
+            ["years", "noun", "year"],
+            ["the", "function"],
+            ["elk", "noun", "elk"],
+            ["reminded", "verb", "remind"],
+            ["of", "function"],
+            ["what", "function"],
+            ["fear", "noun", "fear"],
+            ["is", "function"],
+            ["for", "function"],
+            ["desert", "verb", "desert"],
+            ["the", "function"],
+            ["valleys", "noun", "valley"],
+            ["where", "function"],
+            ["they", "function"],
+            ["might", "function"],
+            ["be", "function"],
+            ["cornered", "verb", "corner"],
+            ["the", "function"],
+            ["nibbled", "adjective", "nibbled"],
+            ["saplings", "noun", "sapling"],
+            ["shoot", "verb", "shoot"],
+            ["up", "function"],
+            ["into", "function"],
+            ["groves", "noun", "grove"],
+            ["birds", "noun", "bird"],
+            ["and", "function"],
+            ["beavers", "noun", "beaver"],
+            ["move", "verb", "move"],
+            ["in", "function"],
+            ["roots", "noun", "root"],
+            ["knit", "verb", "knit"],
+            ["the", "function"],
+            ["banks", "noun", "bank"],
+            ["together", "adverb", "together"],
+            ["and", "function"],
+            ["the", "function"],
+            ["rivers", "noun", "river"],
+            ["which", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["straying", "verb", "stray"],
+            ["all", "function"],
+            ["over", "function"],
+            ["the", "function"],
+            ["place", "noun", "place"],
+            ["settle", "verb", "settle"],
+            ["down", "function"],
+            ["in", "function"],
+            ["their", "function"],
+            ["beds", "noun", "bed"]
+          ],
+          "units": [
+            {
+              "words": [11, 13, 14],
+              "kind": "grammar",
+              "base": "what … is for"
+            },
+            {
+              "words": [20, 21, 22],
+              "kind": "grammar",
+              "base": "might be + past participle"
+            },
+            {
+              "words": [26, 27],
+              "kind": "phrasal-verb",
+              "base": "shoot up"
+            },
+            {
+              "words": [33, 34],
+              "kind": "phrasal-verb",
+              "base": "move in"
+            },
+            {
+              "words": [36, 39],
+              "kind": "collocation",
+              "base": "knit together"
+            },
+            {
+              "words": [44, 45, 46],
+              "kind": "grammar",
+              "base": "had been + -ing"
+            },
+            {
+              "words": [47, 48, 49, 50],
+              "kind": "idiom",
+              "base": "all over the place"
+            },
+            {
+              "words": [51, 52],
+              "kind": "phrasal-verb",
+              "base": "settle down"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["villain", "noun", "villain"],
+            ["of", "function"],
+            ["the", "function"],
+            ["nursery", "noun", "nursery"],
+            ["tale", "noun", "tale"],
+            ["turns", "verb", "turn"],
+            ["out", "function"],
+            ["to", "function"],
+            ["have", "function"],
+            ["been", "verb", "be"],
+            ["a", "function"],
+            ["landscape", "noun", "landscape"],
+            ["gardener", "noun", "gardener"],
+            ["all", "function"],
+            ["along", "adverb", "along"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "collocation",
+              "base": "nursery tale"
+            },
+            {
+              "words": [6, 7, 8],
+              "kind": "phrasal-verb",
+              "base": "turn out"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "grammar",
+              "base": "to have + past participle"
+            },
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "landscape gardener"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "all along"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["is", "function"],
+            ["an", "function"],
+            ["enchanting", "adjective", "enchanting"],
+            ["film", "noun", "film"],
+            ["and", "function"],
+            ["ecologists", "noun", "ecologist"],
+            ["have", "function"],
+            ["spent", "verb", "spend"],
+            ["the", "function"],
+            ["better", "adjective", "good"],
+            ["part", "noun", "part"],
+            ["of", "function"],
+            ["three", "number"],
+            ["decades", "noun", "decade"],
+            ["trying", "verb", "try"],
+            ["to", "function"],
+            ["establish", "verb", "establish"],
+            ["how", "function"],
+            ["much", "function"],
+            ["of", "function"],
+            ["it", "function"],
+            ["is", "function"],
+            ["so", "function"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [9, 10, 11, 12],
+              "kind": "idiom",
+              "base": "the better part of"
+            },
+            {
+              "words": [18, 19, 20],
+              "kind": "grammar",
+              "base": "how much of"
+            },
+            {
+              "words": [22, 23],
+              "kind": "fixed-phrase",
+              "base": "be so"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["That", "function"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"],
+            ["came", "verb", "come"],
+            ["back", "adverb", "back"],
+            ["at", "function"],
+            ["all", "function"],
+            ["was", "function"],
+            ["remarkable", "adjective", "remarkable"],
+            ["enough", "adverb", "enough"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "phrasal-verb",
+              "base": "come back"
+            },
+            {
+              "words": [5, 6],
+              "kind": "fixed-phrase",
+              "base": "at all"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Rangers", "noun", "ranger"],
+            ["had", "function"],
+            ["killed", "verb", "kill"],
+            ["the", "function"],
+            ["last", "adjective", "last"],
+            ["of", "function"],
+            ["the", "function"],
+            ["park's", "noun", "park"],
+            ["own", "function"],
+            ["a", "function"],
+            ["pair", "noun", "pair"],
+            ["of", "function"],
+            ["pups", "noun", "pup"],
+            ["in", "function"],
+            ["1926", "number"],
+            ["when", "function"],
+            ["ridding", "verb", "rid"],
+            ["a", "function"],
+            ["wilderness", "noun", "wilderness"],
+            ["of", "function"],
+            ["its", "function"],
+            ["predators", "noun", "predator"],
+            ["passed", "verb", "pass"],
+            ["for", "function"],
+            ["good", "adjective", "good"],
+            ["housekeeping", "noun", "housekeeping"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [16, 19],
+              "kind": "collocation",
+              "base": "rid something of"
+            },
+            {
+              "words": [22, 23],
+              "kind": "phrasal-verb",
+              "base": "pass for"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["elk", "noun", "elk"],
+            ["prospered", "verb", "prosper"],
+            ["accordingly", "adverb", "accordingly"]
+          ]
+        },
+        {
+          "words": [
+            ["By", "function"],
+            ["the", "function"],
+            ["early", "adjective", "early"],
+            ["1930s", "number"],
+            ["visiting", "adjective", "visiting"],
+            ["scientists", "noun", "scientist"],
+            ["were", "function"],
+            ["calling", "verb", "call"],
+            ["the", "function"],
+            ["state", "noun", "state"],
+            ["of", "function"],
+            ["the", "function"],
+            ["range", "noun", "range"],
+            ["deplorable", "adjective", "deplorable"],
+            ["and", "function"],
+            ["for", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["thirty", "number"],
+            ["years", "noun", "year"],
+            ["the", "function"],
+            ["authorities", "noun", "authority"],
+            ["found", "verb", "find"],
+            ["themselves", "function"],
+            ["trapping", "verb", "trap"],
+            ["and", "function"],
+            ["shooting", "verb", "shoot"],
+            ["elk", "noun", "elk"],
+            ["doing", "verb", "do"],
+            ["by", "function"],
+            ["hand", "noun", "hand"],
+            ["what", "function"],
+            ["they", "function"],
+            ["had", "function"],
+            ["dismissed", "verb", "dismiss"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"],
+            ["for", "function"],
+            ["doing", "verb", "do"],
+            ["free", "adjective", "free"],
+            ["of", "function"],
+            ["charge", "noun", "charge"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            },
+            {
+              "words": [16, 17],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            },
+            {
+              "words": [22, 23, 24],
+              "kind": "grammar",
+              "base": "find oneself + -ing"
+            },
+            {
+              "words": [29, 30],
+              "kind": "fixed-phrase",
+              "base": "by hand"
+            },
+            {
+              "words": [33, 34],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [39, 40, 41],
+              "kind": "fixed-phrase",
+              "base": "free of charge"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["the", "function"],
+            ["late", "adjective", "late"],
+            ["1960s", "number"],
+            ["the", "function"],
+            ["culling", "noun", "culling"],
+            ["was", "function"],
+            ["given", "verb", "give"],
+            ["up", "function"],
+            ["and", "function"],
+            ["the", "function"],
+            ["herds", "noun", "herd"],
+            ["swelled", "verb", "swell"],
+            ["once", "adverb", "once"],
+            ["more", "function"]
+          ],
+          "units": [
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "was/were + past participle"
+            },
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "give up"
+            },
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "once more"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["At", "function"],
+            ["long", "adjective", "long"],
+            ["last", "adjective", "last"],
+            ["in", "function"],
+            ["January", "name"],
+            ["1995", "number"],
+            ["fourteen", "number"],
+            ["wolves", "noun", "wolf"],
+            ["from", "function"],
+            ["Alberta", "name"],
+            ["arrived", "verb", "arrive"],
+            ["in", "function"],
+            ["the", "function"],
+            ["Lamar", "name"],
+            ["Valley", "noun", "valley"],
+            ["where", "function"],
+            ["they", "function"],
+            ["cooled", "verb", "cool"],
+            ["their", "function"],
+            ["heels", "noun", "heel"],
+            ["in", "function"],
+            ["pens", "noun", "pen"],
+            ["until", "function"],
+            ["the", "function"],
+            ["spring", "noun", "spring"],
+            ["seventeen", "number"],
+            ["more", "function"],
+            ["followed", "verb", "follow"],
+            ["a", "function"],
+            ["year", "noun", "year"],
+            ["later", "adverb", "late"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "fixed-phrase",
+              "base": "at long last"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "idiom",
+              "base": "cool one's heels"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["What", "function"],
+            ["came", "verb", "come"],
+            ["next", "adverb", "next"],
+            ["looked", "verb", "look"],
+            ["like", "function"],
+            ["a", "function"],
+            ["vindication", "noun", "vindication"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "collocation",
+              "base": "look like"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Some", "function"],
+            ["seventeen", "number"],
+            ["thousand", "number"],
+            ["elk", "noun", "elk"],
+            ["had", "function"],
+            ["been", "function"],
+            ["counted", "verb", "count"],
+            ["on", "function"],
+            ["the", "function"],
+            ["park's", "noun", "park"],
+            ["northern", "adjective", "northern"],
+            ["range", "noun", "range"],
+            ["at", "function"],
+            ["the", "function"],
+            ["time", "noun", "time"],
+            ["of", "function"],
+            ["the", "function"],
+            ["release", "noun", "release"],
+            ["by", "function"],
+            ["2013", "number"],
+            ["there", "function"],
+            ["were", "function"],
+            ["fewer", "function"],
+            ["than", "function"],
+            ["four", "number"],
+            ["thousand", "number"],
+            ["though", "function"],
+            ["the", "function"],
+            ["figure", "noun", "figure"],
+            ["has", "function"],
+            ["since", "adverb", "since"],
+            ["crept", "verb", "creep"],
+            ["back", "adverb", "back"],
+            ["up", "adverb", "up"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [12, 13, 14, 15],
+              "kind": "fixed-phrase",
+              "base": "at the time of"
+            },
+            {
+              "words": [20, 21],
+              "kind": "grammar",
+              "base": "there is/are"
+            },
+            {
+              "words": [22, 23],
+              "kind": "fixed-phrase",
+              "base": "fewer than"
+            },
+            {
+              "words": [29, 31],
+              "kind": "grammar",
+              "base": "has + past participle"
+            },
+            {
+              "words": [31, 33],
+              "kind": "phrasal-verb",
+              "base": "creep up"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["places", "noun", "place"],
+            ["aspens", "noun", "aspen"],
+            ["willows", "noun", "willow"],
+            ["and", "function"],
+            ["cottonwoods", "noun", "cottonwood"],
+            ["that", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["cropped", "verb", "crop"],
+            ["short", "adjective", "short"],
+            ["for", "function"],
+            ["decades", "noun", "decade"],
+            ["began", "verb", "begin"],
+            ["to", "function"],
+            ["climb", "verb", "climb"],
+            ["out", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["animals", "noun", "animal"],
+            ["reach", "noun", "reach"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "in places"
+            },
+            {
+              "words": [7, 8, 9],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [16, 17, 20],
+              "kind": "collocation",
+              "base": "out of reach"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Ecologists", "noun", "ecologist"],
+            ["call", "verb", "call"],
+            ["this", "function"],
+            ["a", "function"],
+            ["trophic", "adjective", "trophic"],
+            ["cascade", "noun", "cascade"],
+            ["an", "function"],
+            ["effect", "noun", "effect"],
+            ["that", "function"],
+            ["tumbles", "verb", "tumble"],
+            ["down", "function"],
+            ["the", "function"],
+            ["food", "noun", "food"],
+            ["chain", "noun", "chain"],
+            ["from", "function"],
+            ["the", "function"],
+            ["hunter", "noun", "hunter"],
+            ["to", "function"],
+            ["the", "function"],
+            ["hunted", "noun", "hunted"],
+            ["and", "function"],
+            ["from", "function"],
+            ["the", "function"],
+            ["hunted", "noun", "hunted"],
+            ["to", "function"],
+            ["whatever", "function"],
+            ["the", "function"],
+            ["hunted", "noun", "hunted"],
+            ["eat", "verb", "eat"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "collocation",
+              "base": "trophic cascade"
+            },
+            {
+              "words": [12, 13],
+              "kind": "collocation",
+              "base": "food chain"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Two", "number"],
+            ["researchers", "noun", "researcher"],
+            ["at", "function"],
+            ["Oregon", "name"],
+            ["State", "noun", "state"],
+            ["University", "noun", "university"],
+            ["William", "name"],
+            ["Ripple", "name"],
+            ["and", "function"],
+            ["Robert", "name"],
+            ["Beschta", "name"],
+            ["charted", "verb", "chart"],
+            ["it", "function"],
+            ["in", "function"],
+            ["paper", "noun", "paper"],
+            ["after", "function"],
+            ["paper", "noun", "paper"],
+            ["the", "function"],
+            ["textbooks", "noun", "textbook"],
+            ["took", "verb", "take"],
+            ["it", "function"],
+            ["up", "function"],
+            ["and", "function"],
+            ["the", "function"],
+            ["film", "noun", "film"],
+            ["did", "verb", "do"],
+            ["the", "function"],
+            ["rest", "noun", "rest"]
+          ],
+          "units": [
+            {
+              "words": [14, 15, 16],
+              "kind": "fixed-phrase",
+              "base": "… after …"
+            },
+            {
+              "words": [19, 21],
+              "kind": "phrasal-verb",
+              "base": "take up"
+            },
+            {
+              "words": [25, 26, 27],
+              "kind": "idiom",
+              "base": "do the rest"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["The", "function"],
+            ["first", "adjective", "first"],
+            ["thread", "noun", "thread"],
+            ["to", "function"],
+            ["come", "verb", "come"],
+            ["loose", "adjective", "loose"],
+            ["was", "function"],
+            ["the", "function"],
+            ["fear", "noun", "fear"]
+          ],
+          "units": [
+            {
+              "words": [4, 5],
+              "kind": "collocation",
+              "base": "come loose"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["idea", "noun", "idea"],
+            ["had", "function"],
+            ["been", "verb", "be"],
+            ["an", "function"],
+            ["elegant", "adjective", "elegant"],
+            ["one", "function"],
+            ["elk", "noun", "elk"],
+            ["would", "function"],
+            ["shun", "verb", "shun"],
+            ["the", "function"],
+            ["spots", "noun", "spot"],
+            ["where", "function"],
+            ["an", "function"],
+            ["ambush", "noun", "ambush"],
+            ["was", "function"],
+            ["likely", "adjective", "likely"],
+            ["and", "function"],
+            ["there", "function"],
+            ["whatever", "function"],
+            ["the", "function"],
+            ["size", "noun", "size"],
+            ["of", "function"],
+            ["the", "function"],
+            ["herd", "noun", "herd"],
+            ["the", "function"],
+            ["trees", "noun", "tree"],
+            ["would", "function"],
+            ["be", "function"],
+            ["left", "verb", "leave"],
+            ["in", "function"],
+            ["peace", "noun", "peace"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "would + verb"
+            },
+            {
+              "words": [27, 28, 29],
+              "kind": "grammar",
+              "base": "would be + past participle"
+            },
+            {
+              "words": [29, 30, 31],
+              "kind": "collocation",
+              "base": "leave something in peace"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Yet", "function"],
+            ["when", "function"],
+            ["Matthew", "name"],
+            ["Kauffman", "name"],
+            ["and", "function"],
+            ["his", "function"],
+            ["colleagues", "noun", "colleague"],
+            ["put", "verb", "put"],
+            ["it", "function"],
+            ["to", "function"],
+            ["the", "function"],
+            ["test", "noun", "test"],
+            ["young", "adjective", "young"],
+            ["aspens", "noun", "aspen"],
+            ["turned", "verb", "turn"],
+            ["out", "function"],
+            ["to", "function"],
+            ["be", "function"],
+            ["eaten", "verb", "eat"],
+            ["no", "function"],
+            ["less", "adverb", "little"],
+            ["greedily", "adverb", "greedily"],
+            ["where", "function"],
+            ["the", "function"],
+            ["danger", "noun", "danger"],
+            ["was", "function"],
+            ["greatest", "adjective", "great"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9, 10, 11],
+              "kind": "idiom",
+              "base": "put something to the test"
+            },
+            {
+              "words": [14, 15, 16],
+              "kind": "phrasal-verb",
+              "base": "turn out"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "be + past participle"
+            },
+            {
+              "words": [19, 20],
+              "kind": "fixed-phrase",
+              "base": "no less"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Tracking", "noun", "tracking"],
+            ["collars", "noun", "collar"],
+            ["later", "adverb", "late"],
+            ["suggested", "verb", "suggest"],
+            ["why", "function"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "collocation",
+              "base": "tracking collar"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Wolves", "noun", "wolf"],
+            ["do", "verb", "do"],
+            ["most", "function"],
+            ["of", "function"],
+            ["their", "function"],
+            ["hunting", "noun", "hunting"],
+            ["around", "function"],
+            ["dawn", "noun", "dawn"],
+            ["and", "function"],
+            ["dusk", "noun", "dusk"],
+            ["and", "function"],
+            ["the", "function"],
+            ["elk", "noun", "elk"],
+            ["who", "function"],
+            ["are", "verb", "be"],
+            ["nobody's", "function"],
+            ["fools", "noun", "fool"],
+            ["steer", "verb", "steer"],
+            ["clear", "adjective", "clear"],
+            ["of", "function"],
+            ["risky", "adjective", "risky"],
+            ["ground", "noun", "ground"],
+            ["while", "function"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"],
+            ["are", "function"],
+            ["about", "adverb", "about"],
+            ["and", "function"],
+            ["help", "verb", "help"],
+            ["themselves", "function"],
+            ["the", "function"],
+            ["rest", "noun", "rest"],
+            ["of", "function"],
+            ["the", "function"],
+            ["time", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [14, 15, 16],
+              "kind": "idiom",
+              "base": "be nobody's fool"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "idiom",
+              "base": "steer clear of"
+            },
+            {
+              "words": [28, 29],
+              "kind": "idiom",
+              "base": "help oneself"
+            },
+            {
+              "words": [30, 31, 32, 33, 34],
+              "kind": "fixed-phrase",
+              "base": "the rest of the time"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Terror", "noun", "terror"],
+            ["it", "function"],
+            ["would", "function"],
+            ["appear", "verb", "appear"],
+            ["keeps", "verb", "keep"],
+            ["office", "noun", "office"],
+            ["hours", "noun", "hour"]
+          ],
+          "units": [
+            {
+              "words": [1, 2, 3],
+              "kind": "fixed-phrase",
+              "base": "it would appear"
+            },
+            {
+              "words": [4, 5, 6],
+              "kind": "collocation",
+              "base": "keep office hours"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["If", "function"],
+            ["the", "function"],
+            ["elk", "noun", "elk"],
+            ["had", "function"],
+            ["not", "function"],
+            ["been", "function"],
+            ["frightened", "verb", "frighten"],
+            ["off", "function"],
+            ["perhaps", "adverb", "perhaps"],
+            ["there", "function"],
+            ["were", "function"],
+            ["simply", "adverb", "simply"],
+            ["fewer", "function"],
+            ["of", "function"],
+            ["them", "function"],
+            ["to", "function"],
+            ["feed", "verb", "feed"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5, 6],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [6, 7],
+              "kind": "phrasal-verb",
+              "base": "frighten off"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "there is/are"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["So", "function"],
+            ["there", "function"],
+            ["were", "function"],
+            ["but", "function"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"],
+            ["had", "function"],
+            ["had", "verb", "have"],
+            ["plenty", "noun", "plenty"],
+            ["of", "function"],
+            ["help", "noun", "help"]
+          ],
+          "units": [
+            {
+              "words": [0, 1, 2],
+              "kind": "grammar",
+              "base": "so + auxiliary/there + be"
+            },
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [8, 9],
+              "kind": "fixed-phrase",
+              "base": "plenty of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Hunters", "noun", "hunter"],
+            ["were", "function"],
+            ["waiting", "verb", "wait"],
+            ["beyond", "function"],
+            ["the", "function"],
+            ["park", "noun", "park"],
+            ["boundary", "noun", "boundary"],
+            ["drought", "noun", "drought"],
+            ["took", "verb", "take"],
+            ["its", "function"],
+            ["toll", "noun", "toll"],
+            ["and", "function"],
+            ["cougars", "noun", "cougar"],
+            ["and", "function"],
+            ["grizzly", "adjective", "grizzly"],
+            ["bears", "noun", "bear"],
+            ["were", "function"],
+            ["staging", "verb", "stage"],
+            ["a", "function"],
+            ["comeback", "noun", "comeback"],
+            ["of", "function"],
+            ["their", "function"],
+            ["own", "function"],
+            ["to", "function"],
+            ["rather", "adverb", "rather"],
+            ["less", "function"],
+            ["applause", "noun", "applause"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "idiom",
+              "base": "take its toll"
+            },
+            {
+              "words": [14, 15],
+              "kind": "collocation",
+              "base": "grizzly bear"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "was/were + -ing"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "collocation",
+              "base": "stage a comeback"
+            },
+            {
+              "words": [20, 21, 22],
+              "kind": "fixed-phrase",
+              "base": "of one's own"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Tom", "name"],
+            ["Hobbs", "name"],
+            ["an", "function"],
+            ["ecologist", "noun", "ecologist"],
+            ["at", "function"],
+            ["Colorado", "name"],
+            ["State", "noun", "state"],
+            ["University", "noun", "university"],
+            ["maintains", "verb", "maintain"],
+            ["that", "function"],
+            ["for", "function"],
+            ["the", "function"],
+            ["first", "adjective", "first"],
+            ["ten", "number"],
+            ["years", "noun", "year"],
+            ["there", "function"],
+            ["were", "function"],
+            ["too", "adverb", "too"],
+            ["few", "function"],
+            ["wolves", "noun", "wolf"],
+            ["to", "function"],
+            ["account", "verb", "account"],
+            ["for", "function"],
+            ["the", "function"],
+            ["decline", "noun", "decline"],
+            ["and", "function"],
+            ["that", "function"],
+            ["the", "function"],
+            ["apex", "noun", "apex"],
+            ["predator", "noun", "predator"],
+            ["at", "function"],
+            ["work", "noun", "work"],
+            ["was", "function"],
+            ["the", "function"],
+            ["one", "function"],
+            ["with", "function"],
+            ["the", "function"],
+            ["rifle", "noun", "rifle"]
+          ],
+          "units": [
+            {
+              "words": [15, 16],
+              "kind": "grammar",
+              "base": "there is/are"
+            },
+            {
+              "words": [17, 18, 20],
+              "kind": "grammar",
+              "base": "too … to + verb"
+            },
+            {
+              "words": [21, 22],
+              "kind": "phrasal-verb",
+              "base": "account for"
+            },
+            {
+              "words": [28, 29],
+              "kind": "collocation",
+              "base": "apex predator"
+            },
+            {
+              "words": [30, 31],
+              "kind": "fixed-phrase",
+              "base": "at work"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Luke", "name"],
+            ["Painter", "name"],
+            ["who", "function"],
+            ["has", "function"],
+            ["worked", "verb", "work"],
+            ["with", "function"],
+            ["Ripple", "name"],
+            ["grants", "verb", "grant"],
+            ["that", "function"],
+            ["hunting", "noun", "hunting"],
+            ["and", "function"],
+            ["hard", "adjective", "hard"],
+            ["winters", "noun", "winter"],
+            ["knocked", "verb", "knock"],
+            ["the", "function"],
+            ["herd", "noun", "herd"],
+            ["down", "function"],
+            ["what", "function"],
+            ["has", "function"],
+            ["kept", "verb", "keep"],
+            ["it", "function"],
+            ["down", "function"],
+            ["ever", "adverb", "ever"],
+            ["since", "function"],
+            ["he", "function"],
+            ["argues", "verb", "argue"],
+            ["is", "function"],
+            ["in", "function"],
+            ["no", "function"],
+            ["small", "adjective", "small"],
+            ["part", "noun", "part"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "has + past participle"
+            },
+            {
+              "words": [13, 16],
+              "kind": "phrasal-verb",
+              "base": "knock down"
+            },
+            {
+              "words": [18, 19],
+              "kind": "grammar",
+              "base": "has + past participle"
+            },
+            {
+              "words": [19, 21],
+              "kind": "phrasal-verb",
+              "base": "keep down"
+            },
+            {
+              "words": [22, 23],
+              "kind": "fixed-phrase",
+              "base": "ever since"
+            },
+            {
+              "words": [27, 28, 29, 30],
+              "kind": "fixed-phrase",
+              "base": "in no small part"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Hobbs", "name"],
+            ["and", "function"],
+            ["his", "function"],
+            ["colleague", "noun", "colleague"],
+            ["David", "name"],
+            ["Cooper", "name"],
+            ["had", "function"],
+            ["meanwhile", "adverb", "meanwhile"],
+            ["been", "function"],
+            ["pursuing", "verb", "pursue"],
+            ["a", "function"],
+            ["humbler", "adjective", "humble"],
+            ["suspect", "noun", "suspect"]
+          ],
+          "units": [
+            {
+              "words": [6, 8, 9],
+              "kind": "grammar",
+              "base": "had been + -ing"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Beavers", "noun", "beaver"],
+            ["and", "function"],
+            ["willows", "noun", "willow"],
+            ["they", "function"],
+            ["reasoned", "verb", "reason"],
+            ["had", "function"],
+            ["always", "adverb", "always"],
+            ["lived", "verb", "live"],
+            ["off", "function"],
+            ["each", "function"],
+            ["other", "function"],
+            ["the", "function"],
+            ["willows", "noun", "willow"],
+            ["supplied", "verb", "supply"],
+            ["food", "noun", "food"],
+            ["and", "function"],
+            ["timber", "noun", "timber"],
+            ["and", "function"],
+            ["the", "function"],
+            ["dams", "noun", "dam"],
+            ["by", "function"],
+            ["holding", "verb", "hold"],
+            ["back", "function"],
+            ["the", "function"],
+            ["streams", "noun", "stream"],
+            ["kept", "verb", "keep"],
+            ["the", "function"],
+            ["ground", "noun", "ground"],
+            ["moist", "adjective", "moist"],
+            ["enough", "adverb", "enough"],
+            ["for", "function"],
+            ["willows", "noun", "willow"]
+          ],
+          "units": [
+            {
+              "words": [5, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "live off"
+            },
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "each other"
+            },
+            {
+              "words": [21, 22],
+              "kind": "phrasal-verb",
+              "base": "hold back"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Once", "function"],
+            ["the", "function"],
+            ["elk", "noun", "elk"],
+            ["had", "function"],
+            ["stripped", "verb", "strip"],
+            ["the", "function"],
+            ["one", "function"],
+            ["the", "function"],
+            ["other", "function"],
+            ["packed", "verb", "pack"],
+            ["up", "function"],
+            ["and", "function"],
+            ["left", "verb", "leave"]
+          ],
+          "units": [
+            {
+              "words": [3, 4],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "phrasal-verb",
+              "base": "pack up"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["With", "function"],
+            ["no", "function"],
+            ["dams", "noun", "dam"],
+            ["to", "function"],
+            ["check", "verb", "check"],
+            ["them", "function"],
+            ["the", "function"],
+            ["small", "adjective", "small"],
+            ["streams", "noun", "stream"],
+            ["cut", "verb", "cut"],
+            ["down", "adverb", "down"],
+            ["into", "function"],
+            ["their", "function"],
+            ["beds", "noun", "bed"],
+            ["and", "function"],
+            ["the", "function"],
+            ["water", "noun", "water"],
+            ["in", "function"],
+            ["the", "function"],
+            ["soil", "noun", "soil"],
+            ["sank", "verb", "sink"],
+            ["out", "function"],
+            ["of", "function"],
+            ["reach", "noun", "reach"],
+            ["of", "function"],
+            ["the", "function"],
+            ["roots", "noun", "root"]
+          ],
+          "units": [
+            {
+              "words": [21, 22, 23],
+              "kind": "collocation",
+              "base": "out of reach"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["running", "adjective", "running"],
+            ["water", "noun", "water"],
+            ["had", "function"],
+            ["indeed", "adverb", "indeed"],
+            ["been", "function"],
+            ["reshaped", "verb", "reshape"],
+            ["then", "adverb", "then"],
+            ["but", "function"],
+            ["by", "function"],
+            ["the", "function"],
+            ["absence", "noun", "absence"],
+            ["of", "function"],
+            ["wolves", "noun", "wolf"],
+            ["and", "function"],
+            ["nothing", "function"],
+            ["guaranteed", "verb", "guarantee"],
+            ["that", "function"],
+            ["their", "function"],
+            ["presence", "noun", "presence"],
+            ["would", "function"],
+            ["put", "verb", "put"],
+            ["matters", "noun", "matter"],
+            ["right", "adjective", "right"]
+          ],
+          "units": [
+            {
+              "words": [3, 5, 6],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [20, 21],
+              "kind": "grammar",
+              "base": "would + verb"
+            },
+            {
+              "words": [21, 22, 23],
+              "kind": "idiom",
+              "base": "put matters right"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["To", "function"],
+            ["find", "verb", "find"],
+            ["out", "function"],
+            ["the", "function"],
+            ["team", "noun", "team"],
+            ["fenced", "verb", "fence"],
+            ["off", "function"],
+            ["plots", "noun", "plot"],
+            ["in", "function"],
+            ["2001", "number"],
+            ["built", "verb", "build"],
+            ["sham", "adjective", "sham"],
+            ["beaver", "noun", "beaver"],
+            ["dams", "noun", "dam"],
+            ["out", "function"],
+            ["of", "function"],
+            ["logs", "noun", "log"],
+            ["and", "function"],
+            ["pond", "noun", "pond"],
+            ["liner", "noun", "liner"],
+            ["and", "function"],
+            ["settled", "verb", "settle"],
+            ["down", "function"],
+            ["to", "function"],
+            ["wait", "verb", "wait"],
+            ["for", "function"],
+            ["twenty", "number"],
+            ["years", "noun", "year"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "phrasal-verb",
+              "base": "find out"
+            },
+            {
+              "words": [5, 6],
+              "kind": "phrasal-verb",
+              "base": "fence off"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "out of"
+            },
+            {
+              "words": [18, 19],
+              "kind": "collocation",
+              "base": "pond liner"
+            },
+            {
+              "words": [21, 22, 23],
+              "kind": "phrasal-verb",
+              "base": "settle down to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Willows", "noun", "willow"],
+            ["given", "verb", "give"],
+            ["both", "function"],
+            ["a", "function"],
+            ["fence", "noun", "fence"],
+            ["and", "function"],
+            ["a", "function"],
+            ["dam", "noun", "dam"],
+            ["grew", "verb", "grow"],
+            ["more", "function"],
+            ["than", "function"],
+            ["three", "number"],
+            ["times", "noun", "time"],
+            ["as", "function"],
+            ["tall", "adjective", "tall"],
+            ["as", "function"],
+            ["those", "function"],
+            ["left", "verb", "leave"],
+            ["to", "function"],
+            ["fend", "verb", "fend"],
+            ["for", "function"],
+            ["themselves", "function"],
+            ["which", "function"],
+            ["like", "function"],
+            ["the", "function"],
+            ["willows", "noun", "willow"],
+            ["at", "function"],
+            ["twenty-one", "number"],
+            ["other", "function"],
+            ["sites", "noun", "site"],
+            ["picked", "verb", "pick"],
+            ["at", "function"],
+            ["random", "noun", "random"],
+            ["stayed", "verb", "stay"],
+            ["stubbornly", "adverb", "stubbornly"],
+            ["short", "adjective", "short"]
+          ],
+          "units": [
+            {
+              "words": [2, 5],
+              "kind": "fixed-phrase",
+              "base": "both … and"
+            },
+            {
+              "words": [9, 10],
+              "kind": "fixed-phrase",
+              "base": "more than"
+            },
+            {
+              "words": [12, 13, 15],
+              "kind": "grammar",
+              "base": "… times as … as"
+            },
+            {
+              "words": [19, 20, 21],
+              "kind": "idiom",
+              "base": "fend for oneself"
+            },
+            {
+              "words": [31, 32],
+              "kind": "fixed-phrase",
+              "base": "at random"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["An", "function"],
+            ["ecosystem", "noun", "ecosystem"],
+            ["knocked", "verb", "knock"],
+            ["out", "function"],
+            ["of", "function"],
+            ["one", "function"],
+            ["equilibrium", "noun", "equilibrium"],
+            ["they", "function"],
+            ["concluded", "verb", "conclude"],
+            ["can", "function"],
+            ["settle", "verb", "settle"],
+            ["quite", "adverb", "quite"],
+            ["comfortably", "adverb", "comfortably"],
+            ["into", "function"],
+            ["another", "function"],
+            ["and", "function"],
+            ["may", "function"],
+            ["see", "verb", "see"],
+            ["no", "function"],
+            ["reason", "noun", "reason"],
+            ["to", "function"],
+            ["budge", "verb", "budge"],
+            ["merely", "adverb", "merely"],
+            ["because", "function"],
+            ["the", "function"],
+            ["original", "adjective", "original"],
+            ["tenant", "noun", "tenant"],
+            ["has", "function"],
+            ["returned", "verb", "return"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "collocation",
+              "base": "knock out of"
+            },
+            {
+              "words": [9, 10],
+              "kind": "grammar",
+              "base": "can + verb"
+            },
+            {
+              "words": [10, 13],
+              "kind": "phrasal-verb",
+              "base": "settle into"
+            },
+            {
+              "words": [16, 17],
+              "kind": "grammar",
+              "base": "may + verb"
+            },
+            {
+              "words": [27, 28],
+              "kind": "grammar",
+              "base": "has + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["As", "function"],
+            ["for", "function"],
+            ["the", "function"],
+            ["real", "adjective", "real"],
+            ["beavers", "noun", "beaver"],
+            ["their", "function"],
+            ["colonies", "noun", "colony"],
+            ["have", "function"],
+            ["multiplied", "verb", "multiply"],
+            ["but", "function"],
+            ["at", "function"],
+            ["least", "function"],
+            ["some", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["newcomers", "noun", "newcomer"],
+            ["probably", "adverb", "probably"],
+            ["made", "verb", "make"],
+            ["their", "function"],
+            ["way", "noun", "way"],
+            ["in", "function"],
+            ["from", "function"],
+            ["the", "function"],
+            ["national", "adjective", "national"],
+            ["forest", "noun", "forest"],
+            ["to", "function"],
+            ["the", "function"],
+            ["north", "noun", "north"],
+            ["where", "function"],
+            ["129", "number"],
+            ["of", "function"],
+            ["them", "function"],
+            ["had", "function"],
+            ["been", "function"],
+            ["let", "verb", "let"],
+            ["loose", "adjective", "loose"],
+            ["between", "function"],
+            ["1986", "number"],
+            ["and", "function"],
+            ["1999", "number"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "fixed-phrase",
+              "base": "as for"
+            },
+            {
+              "words": [7, 8],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [10, 11],
+              "kind": "fixed-phrase",
+              "base": "at least"
+            },
+            {
+              "words": [17, 18, 19],
+              "kind": "collocation",
+              "base": "make one's way"
+            },
+            {
+              "words": [32, 33, 34],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [34, 35],
+              "kind": "collocation",
+              "base": "let loose"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Even", "adverb", "even"],
+            ["the", "function"],
+            ["beavers", "noun", "beaver"],
+            ["in", "function"],
+            ["other", "function"],
+            ["words", "noun", "word"],
+            ["had", "function"],
+            ["had", "verb", "have"],
+            ["a", "function"],
+            ["helping", "adjective", "helping"],
+            ["hand", "noun", "hand"]
+          ],
+          "units": [
+            {
+              "words": [3, 4, 5],
+              "kind": "fixed-phrase",
+              "base": "in other words"
+            },
+            {
+              "words": [6, 7],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [8, 9, 10],
+              "kind": "idiom",
+              "base": "a helping hand"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Then", "adverb", "then"],
+            ["there", "function"],
+            ["is", "function"],
+            ["the", "function"],
+            ["small", "adjective", "small"],
+            ["matter", "noun", "matter"],
+            ["of", "function"],
+            ["the", "function"],
+            ["ruler", "noun", "ruler"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "grammar",
+              "base": "there is/are"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Most", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["encouraging", "adjective", "encouraging"],
+            ["figures", "noun", "figure"],
+            ["for", "function"],
+            ["aspen", "noun", "aspen"],
+            ["had", "function"],
+            ["been", "function"],
+            ["obtained", "verb", "obtain"],
+            ["by", "function"],
+            ["measuring", "verb", "measure"],
+            ["the", "function"],
+            ["tallest", "adjective", "tall"],
+            ["young", "adjective", "young"],
+            ["trees", "noun", "tree"],
+            ["in", "function"],
+            ["each", "function"],
+            ["stand", "noun", "stand"],
+            ["which", "function"],
+            ["is", "function"],
+            ["a", "function"],
+            ["little", "adverb", "little"],
+            ["like", "function"],
+            ["gauging", "verb", "gauge"],
+            ["the", "function"],
+            ["height", "noun", "height"],
+            ["of", "function"],
+            ["a", "function"],
+            ["nation", "noun", "nation"],
+            ["by", "function"],
+            ["dropping", "verb", "drop"],
+            ["in", "function"],
+            ["on", "function"],
+            ["its", "function"],
+            ["basketball", "noun", "basketball"],
+            ["team", "noun", "team"]
+          ],
+          "units": [
+            {
+              "words": [7, 8, 9],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [21, 22],
+              "kind": "fixed-phrase",
+              "base": "a little"
+            },
+            {
+              "words": [31, 32, 33],
+              "kind": "phrasal-verb",
+              "base": "drop in on"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["When", "function"],
+            ["Elaine", "name"],
+            ["Brice", "name"],
+            ["and", "function"],
+            ["two", "number"],
+            ["colleagues", "noun", "colleague"],
+            ["compared", "verb", "compare"],
+            ["them", "function"],
+            ["with", "function"],
+            ["a", "function"],
+            ["random", "adjective", "random"],
+            ["sample", "noun", "sample"],
+            ["the", "function"],
+            ["cascade", "noun", "cascade"],
+            ["was", "function"],
+            ["still", "adverb", "still"],
+            ["there", "adverb", "there"],
+            ["but", "function"],
+            ["the", "function"],
+            ["customary", "adjective", "customary"],
+            ["method", "noun", "method"],
+            ["had", "function"],
+            ["exaggerated", "verb", "exaggerate"],
+            ["the", "function"],
+            ["new", "adjective", "new"],
+            ["growth", "noun", "growth"],
+            ["between", "function"],
+            ["four", "number"],
+            ["and", "function"],
+            ["seven", "number"],
+            ["times", "noun", "time"]
+          ],
+          "units": [
+            {
+              "words": [10, 11],
+              "kind": "collocation",
+              "base": "random sample"
+            },
+            {
+              "words": [21, 22],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["2025", "number"],
+            ["Ripple's", "name"],
+            ["group", "noun", "group"],
+            ["announced", "verb", "announce"],
+            ["that", "function"],
+            ["the", "function"],
+            ["crowns", "noun", "crown"],
+            ["of", "function"],
+            ["the", "function"],
+            ["willows", "noun", "willow"],
+            ["had", "function"],
+            ["swollen", "verb", "swell"],
+            ["by", "function"],
+            ["about", "adverb", "about"],
+            ["fifteen", "number"],
+            ["hundred", "number"],
+            ["per", "function"],
+            ["cent", "noun", "cent"],
+            ["which", "function"],
+            ["would", "function"],
+            ["make", "verb", "make"],
+            ["the", "function"],
+            ["cascade", "noun", "cascade"],
+            ["one", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["strongest", "adjective", "strong"],
+            ["on", "function"],
+            ["record", "noun", "record"]
+          ],
+          "units": [
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "had + past participle"
+            },
+            {
+              "words": [17, 18],
+              "kind": "fixed-phrase",
+              "base": "per cent"
+            },
+            {
+              "words": [20, 21],
+              "kind": "grammar",
+              "base": "would + verb"
+            },
+            {
+              "words": [28, 29],
+              "kind": "fixed-phrase",
+              "base": "on record"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Critics", "noun", "critic"],
+            ["led", "verb", "lead"],
+            ["by", "function"],
+            ["Daniel", "name"],
+            ["MacNulty", "name"],
+            ["of", "function"],
+            ["Utah", "name"],
+            ["State", "noun", "state"],
+            ["University", "noun", "university"],
+            ["retorted", "verb", "retort"],
+            ["that", "function"],
+            ["the", "function"],
+            ["volume", "noun", "volume"],
+            ["had", "function"],
+            ["been", "function"],
+            ["calculated", "verb", "calculate"],
+            ["from", "function"],
+            ["the", "function"],
+            ["height", "noun", "height"],
+            ["in", "function"],
+            ["the", "function"],
+            ["first", "adjective", "first"],
+            ["place", "noun", "place"],
+            ["so", "function"],
+            ["that", "function"],
+            ["all", "function"],
+            ["the", "function"],
+            ["study", "noun", "study"],
+            ["had", "function"],
+            ["proved", "verb", "prove"],
+            ["was", "function"],
+            ["that", "function"],
+            ["height", "noun", "height"],
+            ["predicts", "verb", "predict"],
+            ["height", "noun", "height"]
+          ],
+          "units": [
+            {
+              "words": [13, 14, 15],
+              "kind": "grammar",
+              "base": "had been + past participle"
+            },
+            {
+              "words": [19, 20, 21, 22],
+              "kind": "fixed-phrase",
+              "base": "in the first place"
+            },
+            {
+              "words": [23, 24],
+              "kind": "fixed-phrase",
+              "base": "so that"
+            },
+            {
+              "words": [28, 29],
+              "kind": "grammar",
+              "base": "had + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Ripple", "name"],
+            ["stands", "verb", "stand"],
+            ["by", "function"],
+            ["his", "function"],
+            ["methods", "noun", "method"],
+            ["and", "function"],
+            ["the", "function"],
+            ["exchange", "noun", "exchange"],
+            ["of", "function"],
+            ["papers", "noun", "paper"],
+            ["shows", "verb", "show"],
+            ["no", "function"],
+            ["sign", "noun", "sign"],
+            ["of", "function"],
+            ["abating", "verb", "abate"]
+          ],
+          "units": [
+            {
+              "words": [1, 2],
+              "kind": "phrasal-verb",
+              "base": "stand by"
+            },
+            {
+              "words": [10, 11, 12, 13],
+              "kind": "collocation",
+              "base": "show no sign of"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["It", "function"],
+            ["is", "function"],
+            ["worth", "adjective", "worth"],
+            ["noticing", "verb", "notice"],
+            ["all", "function"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["how", "function"],
+            ["narrow", "adjective", "narrow"],
+            ["the", "function"],
+            ["battlefield", "noun", "battlefield"],
+            ["has", "function"],
+            ["become", "verb", "become"],
+            ["hardly", "adverb", "hardly"],
+            ["anyone", "function"],
+            ["denies", "verb", "deny"],
+            ["that", "function"],
+            ["there", "function"],
+            ["is", "function"],
+            ["a", "function"],
+            ["cascade", "noun", "cascade"],
+            ["and", "function"],
+            ["what", "function"],
+            ["divides", "verb", "divide"],
+            ["the", "function"],
+            ["two", "number"],
+            ["camps", "noun", "camp"],
+            ["is", "function"],
+            ["little", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["an", "function"],
+            ["adjective", "noun", "adjective"]
+          ],
+          "units": [
+            {
+              "words": [4, 5, 6],
+              "kind": "fixed-phrase",
+              "base": "all the same"
+            },
+            {
+              "words": [11, 12],
+              "kind": "grammar",
+              "base": "has + past participle"
+            },
+            {
+              "words": [13, 14],
+              "kind": "fixed-phrase",
+              "base": "hardly anyone"
+            },
+            {
+              "words": [17, 18],
+              "kind": "grammar",
+              "base": "there is/are"
+            },
+            {
+              "words": [28, 29, 30],
+              "kind": "fixed-phrase",
+              "base": "little more than"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["And", "function"],
+            ["the", "function"],
+            ["rivers", "noun", "river"],
+            ["which", "function"],
+            ["gave", "verb", "give"],
+            ["the", "function"],
+            ["film", "noun", "film"],
+            ["its", "function"],
+            ["title", "noun", "title"]
+          ]
+        },
+        {
+          "words": [
+            ["In", "function"],
+            ["2018", "number"],
+            ["Beschta", "name"],
+            ["and", "function"],
+            ["Ripple", "name"],
+            ["described", "verb", "describe"],
+            ["a", "function"],
+            ["stream", "noun", "stream"],
+            ["called", "verb", "call"],
+            ["Blacktail", "name"],
+            ["Deer", "name"],
+            ["Creek", "name"],
+            ["where", "function"],
+            ["tall", "adjective", "tall"],
+            ["willows", "noun", "willow"],
+            ["once", "adverb", "once"],
+            ["again", "adverb", "again"],
+            ["shade", "verb", "shade"],
+            ["the", "function"],
+            ["water", "noun", "water"],
+            ["and", "function"],
+            ["a", "function"],
+            ["modest", "adjective", "modest"],
+            ["new", "adjective", "new"],
+            ["floodplain", "noun", "floodplain"],
+            ["is", "function"],
+            ["taking", "verb", "take"],
+            ["shape", "noun", "shape"],
+            ["inside", "function"],
+            ["the", "function"],
+            ["old", "adjective", "old"],
+            ["oversized", "adjective", "oversized"],
+            ["channel", "noun", "channel"]
+          ],
+          "units": [
+            {
+              "words": [15, 16],
+              "kind": "fixed-phrase",
+              "base": "once again"
+            },
+            {
+              "words": [25, 26],
+              "kind": "grammar",
+              "base": "am/is/are + -ing"
+            },
+            {
+              "words": [26, 27],
+              "kind": "collocation",
+              "base": "take shape"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["They", "function"],
+            ["claimed", "verb", "claim"],
+            ["no", "function"],
+            ["more", "function"],
+            ["than", "function"],
+            ["the", "function"],
+            ["beginnings", "noun", "beginning"],
+            ["of", "function"],
+            ["a", "function"],
+            ["recovery", "noun", "recovery"],
+            ["and", "function"],
+            ["a", "function"],
+            ["creek", "noun", "creek"],
+            ["is", "function"],
+            ["not", "function"],
+            ["quite", "adverb", "quite"],
+            ["a", "function"],
+            ["river", "noun", "river"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "no more than"
+            },
+            {
+              "words": [14, 15],
+              "kind": "fixed-phrase",
+              "base": "not quite"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Along", "function"],
+            ["the", "function"],
+            ["Lamar", "name"],
+            ["itself", "function"],
+            ["where", "function"],
+            ["the", "function"],
+            ["first", "adjective", "first"],
+            ["wolves", "noun", "wolf"],
+            ["were", "function"],
+            ["set", "verb", "set"],
+            ["free", "adjective", "free"],
+            ["photographs", "noun", "photograph"],
+            ["taken", "verb", "take"],
+            ["in", "function"],
+            ["1969", "number"],
+            ["and", "function"],
+            ["2020", "number"],
+            ["show", "verb", "show"],
+            ["the", "function"],
+            ["trees", "noun", "tree"],
+            ["thinning", "verb", "thin"],
+            ["out", "function"],
+            ["and", "function"],
+            ["the", "function"],
+            ["channel", "noun", "channel"],
+            ["growing", "verb", "grow"],
+            ["wider", "adjective", "wide"]
+          ],
+          "units": [
+            {
+              "words": [8, 9],
+              "kind": "grammar",
+              "base": "was/were + past participle"
+            },
+            {
+              "words": [9, 10],
+              "kind": "collocation",
+              "base": "set free"
+            },
+            {
+              "words": [20, 21],
+              "kind": "phrasal-verb",
+              "base": "thin out"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["culprits", "noun", "culprit"],
+            ["according", "function"],
+            ["to", "function"],
+            ["a", "function"],
+            ["paper", "noun", "paper"],
+            ["that", "function"],
+            ["the", "function"],
+            ["same", "adjective", "same"],
+            ["two", "number"],
+            ["men", "noun", "man"],
+            ["helped", "verb", "help"],
+            ["to", "function"],
+            ["write", "verb", "write"],
+            ["in", "function"],
+            ["2026", "number"],
+            ["are", "function"],
+            ["the", "function"],
+            ["bison", "noun", "bison"],
+            ["which", "function"],
+            ["have", "function"],
+            ["flourished", "verb", "flourish"],
+            ["as", "function"],
+            ["the", "function"],
+            ["elk", "noun", "elk"],
+            ["have", "function"],
+            ["dwindled", "verb", "dwindle"],
+            ["and", "function"],
+            ["which", "function"],
+            ["wolves", "noun", "wolf"],
+            ["having", "verb", "have"],
+            ["a", "function"],
+            ["healthy", "adjective", "healthy"],
+            ["regard", "noun", "regard"],
+            ["for", "function"],
+            ["their", "function"],
+            ["own", "function"],
+            ["ribs", "noun", "rib"],
+            ["mostly", "adverb", "mostly"],
+            ["leave", "verb", "leave"],
+            ["alone", "adjective", "alone"]
+          ],
+          "units": [
+            {
+              "words": [2, 3],
+              "kind": "fixed-phrase",
+              "base": "according to"
+            },
+            {
+              "words": [20, 21],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [25, 26],
+              "kind": "grammar",
+              "base": "have + past participle"
+            },
+            {
+              "words": [39, 40],
+              "kind": "collocation",
+              "base": "leave alone"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["Does", "function"],
+            ["it", "function"],
+            ["matter", "verb", "matter"],
+            ["if", "function"],
+            ["a", "function"],
+            ["charming", "adjective", "charming"],
+            ["tale", "noun", "tale"],
+            ["brings", "verb", "bring"],
+            ["people", "noun", "people"],
+            ["round", "function"],
+            ["to", "function"],
+            ["a", "function"],
+            ["much", "adverb", "much"],
+            ["maligned", "adjective", "maligned"],
+            ["animal", "noun", "animal"]
+          ],
+          "units": [
+            {
+              "words": [7, 9, 10],
+              "kind": "phrasal-verb",
+              "base": "bring somebody round to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["MacNulty", "name"],
+            ["thinks", "verb", "think"],
+            ["it", "function"],
+            ["does", "function"]
+          ]
+        },
+        {
+          "words": [
+            ["Colorado", "name"],
+            ["voted", "verb", "vote"],
+            ["by", "function"],
+            ["a", "function"],
+            ["whisker", "noun", "whisker"],
+            ["in", "function"],
+            ["2020", "number"],
+            ["to", "function"],
+            ["bring", "verb", "bring"],
+            ["wolves", "noun", "wolf"],
+            ["back", "adverb", "back"],
+            ["after", "function"],
+            ["a", "function"],
+            ["campaign", "noun", "campaign"],
+            ["in", "function"],
+            ["which", "function"],
+            ["Yellowstone's", "name"],
+            ["blessings", "noun", "blessing"],
+            ["were", "function"],
+            ["freely", "adverb", "freely"],
+            ["invoked", "verb", "invoke"],
+            ["and", "function"],
+            ["a", "function"],
+            ["creature", "noun", "creature"],
+            ["hired", "verb", "hire"],
+            ["to", "function"],
+            ["mend", "verb", "mend"],
+            ["rivers", "noun", "river"],
+            ["may", "function"],
+            ["one", "function"],
+            ["day", "noun", "day"],
+            ["be", "function"],
+            ["sacked", "verb", "sack"],
+            ["for", "function"],
+            ["failing", "verb", "fail"],
+            ["to", "function"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "idiom",
+              "base": "by a whisker"
+            },
+            {
+              "words": [8, 10],
+              "kind": "phrasal-verb",
+              "base": "bring back"
+            },
+            {
+              "words": [18, 20],
+              "kind": "grammar",
+              "base": "was/were + past participle"
+            },
+            {
+              "words": [28, 31, 32],
+              "kind": "grammar",
+              "base": "may be + past participle"
+            },
+            {
+              "words": [29, 30],
+              "kind": "fixed-phrase",
+              "base": "one day"
+            },
+            {
+              "words": [34, 35],
+              "kind": "collocation",
+              "base": "fail to"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["None", "function"],
+            ["of", "function"],
+            ["the", "function"],
+            ["scientists", "noun", "scientist"],
+            ["wants", "verb", "want"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"],
+            ["gone", "adjective", "gone"],
+            ["their", "function"],
+            ["kills", "noun", "kill"],
+            ["feed", "verb", "feed"],
+            ["bears", "noun", "bear"],
+            ["eagles", "noun", "eagle"],
+            ["and", "function"],
+            ["ravens", "noun", "raven"],
+            ["and", "function"],
+            ["a", "function"],
+            ["predator", "noun", "predator"],
+            ["hardly", "adverb", "hardly"],
+            ["needs", "verb", "need"],
+            ["a", "function"],
+            ["second", "adjective", "second"],
+            ["job", "noun", "job"],
+            ["to", "function"],
+            ["justify", "verb", "justify"],
+            ["its", "function"],
+            ["existence", "noun", "existence"]
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["moral", "noun", "moral"],
+            ["that", "function"],
+            ["Hobbs", "name"],
+            ["draws", "verb", "draw"],
+            ["is", "function"],
+            ["a", "function"],
+            ["plainer", "adjective", "plain"],
+            ["one", "function"],
+            ["and", "function"],
+            ["less", "function"],
+            ["suited", "adjective", "suited"],
+            ["to", "function"],
+            ["music", "noun", "music"],
+            ["it", "function"],
+            ["is", "function"],
+            ["far", "adverb", "far"],
+            ["easier", "adjective", "easy"],
+            ["to", "function"],
+            ["keep", "verb", "keep"],
+            ["an", "function"],
+            ["ecosystem", "noun", "ecosystem"],
+            ["whole", "adjective", "whole"],
+            ["than", "function"],
+            ["to", "function"],
+            ["put", "verb", "put"],
+            ["it", "function"],
+            ["together", "adverb", "together"],
+            ["again", "adverb", "again"]
+          ],
+          "units": [
+            {
+              "words": [25, 27],
+              "kind": "phrasal-verb",
+              "base": "put together"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "words": [
+            ["There", "function"],
+            ["is", "function"],
+            ["a", "function"],
+            ["sign", "noun", "sign"],
+            ["in", "function"],
+            ["the", "function"],
+            ["Lamar", "name"],
+            ["Valley", "noun", "valley"],
+            ["MacNulty", "name"],
+            ["says", "verb", "say"],
+            ["that", "function"],
+            ["explains", "verb", "explain"],
+            ["the", "function"],
+            ["cascade", "noun", "cascade"],
+            ["to", "function"],
+            ["visitors", "noun", "visitor"],
+            ["and", "function"],
+            ["directs", "verb", "direct"],
+            ["their", "function"],
+            ["gaze", "noun", "gaze"],
+            ["to", "function"],
+            ["a", "function"],
+            ["stand", "noun", "stand"],
+            ["of", "function"],
+            ["young", "adjective", "young"],
+            ["aspens", "noun", "aspen"],
+            ["across", "function"],
+            ["the", "function"],
+            ["way", "noun", "way"]
+          ],
+          "units": [
+            {
+              "words": [0, 1],
+              "kind": "grammar",
+              "base": "there is/are"
+            },
+            {
+              "words": [26, 27, 28],
+              "kind": "fixed-phrase",
+              "base": "across the way"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["What", "function"],
+            ["it", "function"],
+            ["does", "function"],
+            ["not", "function"],
+            ["mention", "verb", "mention"],
+            ["is", "function"],
+            ["another", "function"],
+            ["stand", "noun", "stand"],
+            ["a", "function"],
+            ["proper", "adjective", "proper"],
+            ["wood", "noun", "wood"],
+            ["in", "function"],
+            ["1954", "number"],
+            ["which", "function"],
+            ["has", "function"],
+            ["vanished", "verb", "vanish"],
+            ["altogether", "adverb", "altogether"],
+            ["since", "function"],
+            ["the", "function"],
+            ["wolves", "noun", "wolf"],
+            ["returned", "verb", "return"]
+          ],
+          "units": [
+            {
+              "words": [14, 15],
+              "kind": "grammar",
+              "base": "has + past participle"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["Both", "function"],
+            ["are", "function"],
+            ["perfectly", "adverb", "perfectly"],
+            ["real", "adjective", "real"],
+            ["and", "function"],
+            ["anyone", "function"],
+            ["who", "function"],
+            ["points", "verb", "point"],
+            ["to", "function"],
+            ["only", "adverb", "only"],
+            ["one", "function"],
+            ["of", "function"],
+            ["them", "function"],
+            ["is", "function"],
+            ["telling", "verb", "tell"],
+            ["a", "function"],
+            ["story", "noun", "story"]
+          ],
+          "units": [
+            {
+              "words": [7, 8],
+              "kind": "phrasal-verb",
+              "base": "point to"
+            },
+            {
+              "words": [13, 14],
+              "kind": "grammar",
+              "base": "am/is/are + -ing"
+            }
+          ]
+        },
+        {
+          "words": [
+            ["The", "function"],
+            ["wolves", "noun", "wolf"],
+            ["for", "function"],
+            ["their", "function"],
+            ["part", "noun", "part"],
+            ["have", "function"],
+            ["never", "adverb", "never"],
+            ["claimed", "verb", "claim"],
+            ["to", "function"],
+            ["be", "verb", "be"],
+            ["anything", "function"],
+            ["but", "function"],
+            ["wolves", "noun", "wolf"]
+          ],
+          "units": [
+            {
+              "words": [2, 3, 4],
+              "kind": "fixed-phrase",
+              "base": "for one's part"
+            },
+            {
+              "words": [5, 6, 7],
+              "kind": "grammar",
+              "base": "have never + past participle"
+            },
+            {
+              "words": [10, 11],
+              "kind": "fixed-phrase",
+              "base": "anything but"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "quiz": [
+    {
+      "kind": "choice",
+      "question": "How does the writer present the online film described at the beginning?",
+      "options": [
+        "As a dishonest film made to please tourists",
+        "As a delightful story whose truth has to be examined",
+        "As a scientific record accepted by most ecologists",
+        "As a dull lesson that few people have watched"
+      ],
+      "answer": 1
+    },
+    {
+      "kind": "true-false",
+      "statement": "After the wolves had gone, the park authorities spent decades reducing the number of elk themselves.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What did the tracking collars help to explain?",
+      "options": [
+        "Why hunters preferred to wait outside the park",
+        "Why the elk left the park in winter",
+        "Why wolves rarely attack bison",
+        "Why elk went on eating in places where wolves were dangerous"
+      ],
+      "answer": 3
+    },
+    {
+      "kind": "reference",
+      "sentence": "Once the elk had stripped the one, the other packed up and left.",
+      "word": "the one",
+      "options": ["the willows", "the beavers", "the small streams"],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "According to Hobbs and Cooper, it was the disappearance of the wolves that led, step by step, to the streams cutting deeper.",
+      "answer": true
+    },
+    {
+      "kind": "choice",
+      "question": "What did the long experiment with fences and dams suggest?",
+      "options": [
+        "That a damaged ecosystem may not recover simply because its predators come back",
+        "That beavers do more harm to willows than elk do",
+        "That willows grow best when nobody interferes with them",
+        "That wolves avoid places where there are dams"
+      ],
+      "answer": 0
+    },
+    {
+      "kind": "true-false",
+      "statement": "When Brice and her colleagues used a random sample, they found no trace of a trophic cascade.",
+      "answer": false
+    },
+    {
+      "kind": "choice",
+      "question": "What was the critics' main objection to the figure of fifteen hundred per cent?",
+      "options": [
+        "The willows had been measured by students",
+        "The study had counted other kinds of trees as willows",
+        "The size of the crowns had been worked out from the height that was then used to predict it",
+        "The study had been paid for by supporters of the wolves"
+      ],
+      "answer": 2
+    },
+    {
+      "kind": "reference",
+      "sentence": "The culprits, according to a paper that the same two men helped to write in 2026, are the bison, which have flourished as the elk have dwindled, and which wolves, having a healthy regard for their own ribs, mostly leave alone.",
+      "word": "which",
+      "options": ["the elk", "the two men", "the bison"],
+      "answer": 2
+    },
+    {
+      "kind": "true-false",
+      "statement": "The writer's point about the sign in the Lamar Valley is that the young aspens it describes do not exist.",
+      "answer": false
+    }
+  ],
+  "examples": [
+    {
+      "at": [0, 1],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "I came across an old photo while cleaning the drawer.",
+          "spans": [[2, 13]]
+        },
+        {
+          "text": "Have you ever come across this word in a newspaper?",
+          "spans": [[14, 25]]
+        }
+      ]
+    },
+    {
+      "at": [0, 1],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "A famous actor narrated the programme about the sea.",
+          "spans": [[15, 23]]
+        },
+        {
+          "text": "The story is narrated by a ten-year-old girl.",
+          "spans": [[13, 21]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [26, 27],
+      "sentences": [
+        {
+          "text": "The boy shot up last summer and needs new trousers.",
+          "spans": [[8, 15]]
+        },
+        {
+          "text": "After the rain, the grass shot up in a few days.",
+          "spans": [[26, 33]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [33, 34],
+      "sentences": [
+        {
+          "text": "The house was empty until a young couple moved in.",
+          "spans": [[41, 49]]
+        },
+        {
+          "text": "Once the cats had gone, the mice moved in.",
+          "spans": [[33, 41]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [36, 39],
+      "sentences": [
+        {
+          "text": "Years of hard work had knit the small team together.",
+          "spans": [
+            [23, 27],
+            [43, 51]
+          ]
+        },
+        {
+          "text": "The doctor says the bones will knit together in six weeks.",
+          "spans": [[31, 44]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [47, 48, 49, 50],
+      "sentences": [
+        {
+          "text": "He never tidies up; his clothes are all over the place.",
+          "spans": [[36, 54]]
+        },
+        {
+          "text": "The wind blew my papers all over the place.",
+          "spans": [[24, 42]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [51, 52],
+      "sentences": [
+        {
+          "text": "The children finally settled down after an hour of shouting.",
+          "spans": [[21, 33]]
+        },
+        {
+          "text": "The sea was wild at first, but it settled down by evening.",
+          "spans": [[34, 46]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Most of the shops have deserted the old town centre.",
+          "spans": [[23, 31]]
+        },
+        {
+          "text": "The birds deserted the island after the hotel was built.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "The police cornered the thief at the end of the street.",
+          "spans": [[11, 19]]
+        },
+        {
+          "text": "A frightened cat will scratch you if it is cornered.",
+          "spans": [[43, 51]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "We found nibbled carrots in the garden; a rabbit had been there.",
+          "spans": [[9, 16]]
+        },
+        {
+          "text": "The mouse had left a nibbled piece of cheese on the floor.",
+          "spans": [[21, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [25],
+      "sentences": [
+        {
+          "text": "They planted fifty saplings, and now there is a small forest.",
+          "spans": [[19, 27]]
+        },
+        {
+          "text": "A strong wind can easily break a young sapling.",
+          "spans": [[39, 46]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [29],
+      "sentences": [
+        {
+          "text": "We had lunch in the shade of an olive grove.",
+          "spans": [[38, 43]]
+        },
+        {
+          "text": "Small groves of trees stood between the fields.",
+          "spans": [[6, 12]]
+        }
+      ]
+    },
+    {
+      "at": [0, 2],
+      "words": [46],
+      "sentences": [
+        {
+          "text": "The dog strayed from the path and got lost in the forest.",
+          "spans": [[8, 15]]
+        },
+        {
+          "text": "Please stay with the guide and do not stray from the group.",
+          "spans": [[38, 43]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "My grandmother told me that nursery tale every night at bedtime.",
+          "spans": [[28, 40]]
+        },
+        {
+          "text": "In the nursery tale, three little pigs each build a house.",
+          "spans": [[7, 19]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [6, 7, 8],
+      "sentences": [
+        {
+          "text": "The quiet man next door turned out to be a famous writer.",
+          "spans": [[24, 37]]
+        },
+        {
+          "text": "The cheap hotel turned out to be the best one in town.",
+          "spans": [[16, 29]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "The landscape gardener drew a plan with a pond and trees.",
+          "spans": [[4, 22]]
+        },
+        {
+          "text": "They paid a landscape gardener to design the hotel's garden.",
+          "spans": [[12, 30]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [14, 15],
+      "sentences": [
+        {
+          "text": "I looked everywhere, but the keys were in my pocket all along.",
+          "spans": [[52, 61]]
+        },
+        {
+          "text": "She knew the truth all along but said nothing until yesterday.",
+          "spans": [[19, 28]]
+        }
+      ]
+    },
+    {
+      "at": [0, 3],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "In this film the villain steals the money and blames his brother.",
+          "spans": [[17, 24]]
+        },
+        {
+          "text": "The actor is a kind man, but he always plays the villain.",
+          "spans": [[49, 56]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [9, 10, 11, 12],
+      "sentences": [
+        {
+          "text": "We waited for the better part of the day.",
+          "spans": [[14, 32]]
+        },
+        {
+          "text": "He spent the better part of his salary on a new phone.",
+          "spans": [[9, 27]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [22, 23],
+      "sentences": [
+        {
+          "text": "People say he is rich, but I don't think that is so.",
+          "spans": [[46, 51]]
+        },
+        {
+          "text": "If that is so, why did nobody tell us?",
+          "spans": [[8, 13]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "The village looked enchanting under the snow, like a picture in a book.",
+          "spans": [[19, 29]]
+        },
+        {
+          "text": "Everyone fell silent and listened to her enchanting voice.",
+          "spans": [[41, 51]]
+        }
+      ]
+    },
+    {
+      "at": [0, 4],
+      "words": [17],
+      "sentences": [
+        {
+          "text": "The police are trying to establish what time he left the house.",
+          "spans": [[25, 34]]
+        },
+        {
+          "text": "Doctors could not establish the cause of the illness.",
+          "spans": [[18, 27]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [3, 4],
+      "sentences": [
+        {
+          "text": "She went abroad to study and came back five years later.",
+          "spans": [[29, 38]]
+        },
+        {
+          "text": "The cat came back by itself after two days.",
+          "spans": [[8, 17]]
+        }
+      ]
+    },
+    {
+      "at": [1, 0],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "We were lucky to find a room at all in August.",
+          "spans": [[29, 35]]
+        },
+        {
+          "text": "It is surprising that the old car moves at all.",
+          "spans": [[40, 46]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [16, 19],
+      "sentences": [
+        {
+          "text": "It took us a month to rid the kitchen of ants.",
+          "spans": [
+            [22, 25],
+            [38, 40]
+          ]
+        },
+        {
+          "text": "The new mayor promised to rid the town of crime.",
+          "spans": [
+            [26, 29],
+            [39, 41]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [22, 23],
+      "sentences": [
+        {
+          "text": "With that haircut she could pass for a teenager.",
+          "spans": [[28, 36]]
+        },
+        {
+          "text": "A cup of weak coffee and a biscuit passed for breakfast there.",
+          "spans": [[35, 45]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [18],
+      "sentences": [
+        {
+          "text": "For three days they walked through wilderness, without seeing a single road.",
+          "spans": [[35, 45]]
+        },
+        {
+          "text": "Bears and wolves still live in the northern wilderness.",
+          "spans": [[44, 54]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "Small fish hide from predators among the plants.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "The lion is a predator; it hunts other animals for food.",
+          "spans": [[14, 22]]
+        }
+      ]
+    },
+    {
+      "at": [1, 1],
+      "words": [25],
+      "sentences": [
+        {
+          "text": "She does the cooking and he does the housekeeping.",
+          "spans": [[37, 49]]
+        },
+        {
+          "text": "Good housekeeping means a clean kitchen and no wasted food.",
+          "spans": [[5, 17]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [2],
+      "sentences": [
+        {
+          "text": "The town prospered when the railway arrived.",
+          "spans": [[9, 18]]
+        },
+        {
+          "text": "Small shops cannot prosper if nobody lives in the centre.",
+          "spans": [[19, 26]]
+        }
+      ]
+    },
+    {
+      "at": [1, 2],
+      "words": [3],
+      "sentences": [
+        {
+          "text": "It was a dangerous job, and he was paid accordingly.",
+          "spans": [[40, 51]]
+        },
+        {
+          "text": "The weather will be cold, so please dress accordingly.",
+          "spans": [[42, 53]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [29, 30],
+      "sentences": [
+        {
+          "text": "This sweater cannot go in the machine; wash it by hand.",
+          "spans": [[47, 54]]
+        },
+        {
+          "text": "She writes all her letters by hand, never on a computer.",
+          "spans": [[27, 34]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [39, 40, 41],
+      "sentences": [
+        {
+          "text": "Children under six can visit the museum free of charge.",
+          "spans": [[40, 54]]
+        },
+        {
+          "text": "The shop repaired my watch free of charge; I paid nothing.",
+          "spans": [[27, 41]]
+        }
+      ]
+    },
+    {
+      "at": [1, 3],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "The prisoners lived in deplorable conditions, without clean water.",
+          "spans": [[23, 33]]
+        },
+        {
+          "text": "The roof leaks and the walls are wet; the school is in a deplorable state.",
+          "spans": [[57, 67]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "He gave up smoking after his doctor's warning.",
+          "spans": [[3, 10]]
+        },
+        {
+          "text": "After two hours we gave up the search and went home.",
+          "spans": [[19, 26]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "The bell rang once more, and then everything was quiet.",
+          "spans": [[14, 23]]
+        },
+        {
+          "text": "Could you explain that once more, please?",
+          "spans": [[23, 32]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [5],
+      "sentences": [
+        {
+          "text": "The culling of deer is necessary when there are too many of them.",
+          "spans": [[4, 11]]
+        },
+        {
+          "text": "Animal lovers protested against the culling of wild birds.",
+          "spans": [[36, 43]]
+        }
+      ]
+    },
+    {
+      "at": [1, 4],
+      "words": [12],
+      "sentences": [
+        {
+          "text": "The crowd swelled from fifty people to five thousand.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "In summer the number of visitors swells every weekend.",
+          "spans": [[33, 39]]
+        }
+      ]
+    },
+    {
+      "at": [1, 5],
+      "words": [0, 1, 2],
+      "sentences": [
+        {
+          "text": "At long last, after three hours, the bus arrived.",
+          "spans": [[0, 12]]
+        },
+        {
+          "text": "He has finished his book at long last; it took ten years.",
+          "spans": [[25, 37]]
+        }
+      ]
+    },
+    {
+      "at": [1, 5],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "The manager let us cool our heels in the corridor for an hour.",
+          "spans": [[19, 33]]
+        },
+        {
+          "text": "He cooled his heels at the police station until his lawyer came.",
+          "spans": [[3, 19]]
+        }
+      ]
+    },
+    {
+      "at": [2, 0],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The judge's decision was a vindication for the man who had been blamed.",
+          "spans": [[27, 38]]
+        },
+        {
+          "text": "The excellent results were a complete vindication of her method.",
+          "spans": [[38, 49]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [12, 13, 14, 15],
+      "sentences": [
+        {
+          "text": "Nobody was in the house at the time of the fire.",
+          "spans": [[24, 38]]
+        },
+        {
+          "text": "She was only twenty at the time of her marriage.",
+          "spans": [[20, 34]]
+        }
+      ]
+    },
+    {
+      "at": [2, 1],
+      "words": [31, 33],
+      "sentences": [
+        {
+          "text": "Prices have crept up little by little since January.",
+          "spans": [[12, 20]]
+        },
+        {
+          "text": "The temperature crept slowly up to thirty degrees.",
+          "spans": [
+            [16, 21],
+            [29, 31]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "The road is good, but in places it is very narrow.",
+          "spans": [[22, 31]]
+        },
+        {
+          "text": "The paint on the door had come off in places.",
+          "spans": [[35, 44]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [16, 17, 20],
+      "sentences": [
+        {
+          "text": "Keep medicines out of children's reach.",
+          "spans": [
+            [15, 21],
+            [33, 38]
+          ]
+        },
+        {
+          "text": "The ball was on the roof, out of reach.",
+          "spans": [[26, 38]]
+        }
+      ]
+    },
+    {
+      "at": [2, 2],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The sheep had cropped the grass until the field looked like a carpet.",
+          "spans": [[14, 21]]
+        },
+        {
+          "text": "The horses cropped the grass along the fence all morning.",
+          "spans": [[11, 18]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "When sharks disappear, a trophic cascade can change the whole sea.",
+          "spans": [[25, 40]]
+        },
+        {
+          "text": "In a trophic cascade, fewer hunters can mean fewer plants.",
+          "spans": [[5, 20]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [12, 13],
+      "sentences": [
+        {
+          "text": "Grass is at the bottom of the food chain and lions are at the top.",
+          "spans": [[30, 40]]
+        },
+        {
+          "text": "The poison entered the food chain through small fish.",
+          "spans": [[23, 33]]
+        }
+      ]
+    },
+    {
+      "at": [2, 3],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The little boy tumbled down the stairs but was not hurt.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "Stones came tumbling down the hill onto the road.",
+          "spans": [[12, 20]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [19, 21],
+      "sentences": [
+        {
+          "text": "The newspapers took up the story, and soon everyone was talking about it.",
+          "spans": [[15, 22]]
+        },
+        {
+          "text": "A famous lawyer has taken their case up.",
+          "spans": [
+            [20, 25],
+            [37, 39]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [25, 26, 27],
+      "sentences": [
+        {
+          "text": "We put the seeds in the ground, and the sun did the rest.",
+          "spans": [[44, 56]]
+        },
+        {
+          "text": "Just press this button; the machine will do the rest.",
+          "spans": [[41, 52]]
+        }
+      ]
+    },
+    {
+      "at": [2, 4],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "The book charts the growth of the city over two centuries.",
+          "spans": [[9, 15]]
+        },
+        {
+          "text": "The nurse charted the patient's progress every day.",
+          "spans": [[10, 17]]
+        }
+      ]
+    },
+    {
+      "at": [3, 0],
+      "words": [4, 5],
+      "sentences": [
+        {
+          "text": "One of the wheels came loose, so we had to stop.",
+          "spans": [[18, 28]]
+        },
+        {
+          "text": "A button on my coat has come loose; I must sew it.",
+          "spans": [[24, 34]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [29, 30, 31],
+      "sentences": [
+        {
+          "text": "I have work to do; please leave me in peace.",
+          "spans": [
+            [26, 31],
+            [35, 43]
+          ]
+        },
+        {
+          "text": "The baby is asleep, so leave her in peace.",
+          "spans": [
+            [23, 28],
+            [33, 41]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "He shuns crowds and always travels early in the morning.",
+          "spans": [[3, 8]]
+        },
+        {
+          "text": "After the quarrel her old friends shunned her at parties.",
+          "spans": [[34, 41]]
+        }
+      ]
+    },
+    {
+      "at": [3, 1],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "The soldiers walked into an ambush on the mountain road.",
+          "spans": [[28, 34]]
+        },
+        {
+          "text": "The cat waited in ambush behind the sofa.",
+          "spans": [[18, 24]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [7, 8, 9, 10, 11],
+      "sentences": [
+        {
+          "text": "The new bridge was put to the test by last night's storm.",
+          "spans": [[19, 34]]
+        },
+        {
+          "text": "She says the glass is unbreakable; let's put it to the test.",
+          "spans": [
+            [41, 44],
+            [48, 59]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [19, 20],
+      "sentences": [
+        {
+          "text": "The second exam was no less difficult than the first.",
+          "spans": [[20, 27]]
+        },
+        {
+          "text": "Her brother is no less clever, but he is lazy.",
+          "spans": [[15, 22]]
+        }
+      ]
+    },
+    {
+      "at": [3, 2],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "The hungry dog ate the meat greedily and looked for more.",
+          "spans": [[28, 36]]
+        },
+        {
+          "text": "He drank the cold water greedily after the long run.",
+          "spans": [[24, 32]]
+        }
+      ]
+    },
+    {
+      "at": [3, 3],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "The scientists put tracking collars on ten bears to follow them.",
+          "spans": [[19, 35]]
+        },
+        {
+          "text": "Thanks to its tracking collar, we found the lost dog in an hour.",
+          "spans": [[14, 29]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [14, 15, 16],
+      "sentences": [
+        {
+          "text": "Don't try to trick her; she is nobody's fool.",
+          "spans": [[28, 44]]
+        },
+        {
+          "text": "He looks innocent, but he is nobody's fool in business.",
+          "spans": [[26, 42]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "Steer clear of that restaurant; the food made me ill.",
+          "spans": [[0, 14]]
+        },
+        {
+          "text": "At dinner we steered clear of politics to avoid an argument.",
+          "spans": [[13, 29]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [28, 29],
+      "sentences": [
+        {
+          "text": "There is cake on the table; please help yourself.",
+          "spans": [[35, 48]]
+        },
+        {
+          "text": "The guests helped themselves to more soup.",
+          "spans": [[11, 28]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [30, 31, 32, 33, 34],
+      "sentences": [
+        {
+          "text": "I work in the mornings and read the rest of the time.",
+          "spans": [[32, 52]]
+        },
+        {
+          "text": "It rained for an hour, but the rest of the time it was sunny.",
+          "spans": [[27, 47]]
+        }
+      ]
+    },
+    {
+      "at": [3, 4],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The street lights come on at dusk, when the sun has gone down.",
+          "spans": [[29, 33]]
+        },
+        {
+          "text": "We must leave now if we want to get home before dusk.",
+          "spans": [[48, 52]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [1, 2, 3],
+      "sentences": [
+        {
+          "text": "The shop is dark, so it would appear that they have closed.",
+          "spans": [[21, 36]]
+        },
+        {
+          "text": "It would appear that someone has taken my umbrella by mistake.",
+          "spans": [[0, 15]]
+        }
+      ]
+    },
+    {
+      "at": [3, 5],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "The doctor keeps office hours and never answers calls at night.",
+          "spans": [[11, 29]]
+        },
+        {
+          "text": "I work from home, but I still keep office hours.",
+          "spans": [[30, 47]]
+        }
+      ]
+    },
+    {
+      "at": [4, 0],
+      "words": [6, 7],
+      "sentences": [
+        {
+          "text": "The noise of the car frightened off the birds.",
+          "spans": [[21, 35]]
+        },
+        {
+          "text": "High prices have frightened many customers off.",
+          "spans": [
+            [17, 27],
+            [43, 46]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [4, 1],
+      "words": [8, 9],
+      "sentences": [
+        {
+          "text": "Don't hurry; we have plenty of time.",
+          "spans": [[21, 30]]
+        },
+        {
+          "text": "There is plenty of food for everyone.",
+          "spans": [[9, 18]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "Years of heavy work have taken their toll on his back.",
+          "spans": [[25, 41]]
+        },
+        {
+          "text": "The long winter took its toll, and many old trees died.",
+          "spans": [[16, 29]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "The singer is staging a comeback after ten years of silence.",
+          "spans": [[14, 32]]
+        },
+        {
+          "text": "Our team staged a comeback in the last ten minutes and won.",
+          "spans": [[9, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "After two years of drought, the lake was almost empty.",
+          "spans": [[19, 26]]
+        },
+        {
+          "text": "The farmers lost their crops because of the drought.",
+          "spans": [[44, 51]]
+        }
+      ]
+    },
+    {
+      "at": [4, 2],
+      "words": [26],
+      "sentences": [
+        {
+          "text": "The applause went on for five minutes after the concert.",
+          "spans": [[4, 12]]
+        },
+        {
+          "text": "She bowed to loud applause and left the stage.",
+          "spans": [[18, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [21, 22],
+      "sentences": [
+        {
+          "text": "Bad weather may account for the low number of visitors.",
+          "spans": [[16, 27]]
+        },
+        {
+          "text": "How do you account for the missing money?",
+          "spans": [[11, 22]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [28, 29],
+      "sentences": [
+        {
+          "text": "In this sea the shark is the apex predator; nothing hunts it.",
+          "spans": [[29, 42]]
+        },
+        {
+          "text": "Without an apex predator, the number of deer grew quickly.",
+          "spans": [[11, 24]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [30, 31],
+      "sentences": [
+        {
+          "text": "Several forces were at work, and no one could control them.",
+          "spans": [[20, 27]]
+        },
+        {
+          "text": "You can see the sculptor's imagination at work in every stone.",
+          "spans": [[39, 46]]
+        }
+      ]
+    },
+    {
+      "at": [4, 3],
+      "words": [8],
+      "sentences": [
+        {
+          "text": "He maintains that he was at home all evening.",
+          "spans": [[3, 12]]
+        },
+        {
+          "text": "She still maintains that the earlier plan was better.",
+          "spans": [[10, 19]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [13, 16],
+      "sentences": [
+        {
+          "text": "The bad news knocked the price of the house down.",
+          "spans": [
+            [13, 20],
+            [44, 48]
+          ]
+        },
+        {
+          "text": "A cold spring knocked down the number of bees.",
+          "spans": [[14, 26]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [19, 21],
+      "sentences": [
+        {
+          "text": "We turn off the lights to keep the cost down.",
+          "spans": [
+            [26, 30],
+            [40, 44]
+          ]
+        },
+        {
+          "text": "Cats help to keep down the number of mice.",
+          "spans": [[13, 22]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [22, 23],
+      "sentences": [
+        {
+          "text": "They met at school and have been friends ever since.",
+          "spans": [[41, 51]]
+        },
+        {
+          "text": "He fell off a horse once and has feared them ever since.",
+          "spans": [[45, 55]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [27, 28, 29, 30],
+      "sentences": [
+        {
+          "text": "We won, in no small part thanks to our goalkeeper.",
+          "spans": [[8, 24]]
+        },
+        {
+          "text": "Her success is due in no small part to her mother's support.",
+          "spans": [[19, 35]]
+        }
+      ]
+    },
+    {
+      "at": [4, 4],
+      "words": [7],
+      "sentences": [
+        {
+          "text": "He granted that the plan was clever, but he still said no.",
+          "spans": [[3, 10]]
+        },
+        {
+          "text": "I grant that it is expensive, but it will last for years.",
+          "spans": [[2, 7]]
+        }
+      ]
+    },
+    {
+      "at": [5, 0],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "The police pursued the car through the narrow streets.",
+          "spans": [[11, 18]]
+        },
+        {
+          "text": "The journalist has been pursuing the truth for months.",
+          "spans": [[24, 32]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "The family lived off the vegetables from their garden.",
+          "spans": [[11, 20]]
+        },
+        {
+          "text": "He is thirty and still lives off his parents.",
+          "spans": [[23, 32]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [21, 22],
+      "sentences": [
+        {
+          "text": "The wall holds back the sea during storms.",
+          "spans": [[9, 19]]
+        },
+        {
+          "text": "The police could not hold back the crowd any longer.",
+          "spans": [[21, 30]]
+        }
+      ]
+    },
+    {
+      "at": [5, 1],
+      "words": [28],
+      "sentences": [
+        {
+          "text": "Keep the soil moist, but do not give too much water.",
+          "spans": [[14, 19]]
+        },
+        {
+          "text": "The cake was soft and moist, not dry at all.",
+          "spans": [[22, 27]]
+        }
+      ]
+    },
+    {
+      "at": [5, 2],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The circus packed up and moved to the next town.",
+          "spans": [[11, 20]]
+        },
+        {
+          "text": "It started to rain, so we packed up and went home.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [5, 3],
+      "words": [4],
+      "sentences": [
+        {
+          "text": "New laws were needed to check the spread of the disease.",
+          "spans": [[24, 29]]
+        },
+        {
+          "text": "The trees along the field check the force of the wind.",
+          "spans": [[26, 31]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [21, 22, 23],
+      "sentences": [
+        {
+          "text": "I made a mistake, and I want to put matters right.",
+          "spans": [[32, 49]]
+        },
+        {
+          "text": "An apology will not put matters right after such an insult.",
+          "spans": [[20, 37]]
+        }
+      ]
+    },
+    {
+      "at": [5, 4],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "The internet has reshaped the way we buy things.",
+          "spans": [[17, 25]]
+        },
+        {
+          "text": "The flood reshaped the whole coast in one night.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "I want to find out who broke the window.",
+          "spans": [[10, 18]]
+        },
+        {
+          "text": "She found out the truth from an old letter.",
+          "spans": [[4, 13]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [5, 6],
+      "sentences": [
+        {
+          "text": "They fenced off the building site to keep children out.",
+          "spans": [[5, 15]]
+        },
+        {
+          "text": "Part of the beach has been fenced off to protect the turtles.",
+          "spans": [[27, 37]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [21, 22, 23],
+      "sentences": [
+        {
+          "text": "After dinner we settled down to watch a film.",
+          "spans": [[16, 31]]
+        },
+        {
+          "text": "He made some tea and settled down to work.",
+          "spans": [[21, 36]]
+        }
+      ]
+    },
+    {
+      "at": [6, 0],
+      "words": [11],
+      "sentences": [
+        {
+          "text": "It was a sham marriage, arranged only for the papers.",
+          "spans": [[9, 13]]
+        },
+        {
+          "text": "The sham doctor had never studied medicine.",
+          "spans": [[4, 8]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [19, 20, 21],
+      "sentences": [
+        {
+          "text": "The parents went out and left the boys to fend for themselves.",
+          "spans": [[42, 61]]
+        },
+        {
+          "text": "Young birds must soon learn to fend for themselves.",
+          "spans": [[31, 50]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [31, 32],
+      "sentences": [
+        {
+          "text": "She opened the book at random and began to read.",
+          "spans": [[20, 29]]
+        },
+        {
+          "text": "The winners were chosen at random by a computer.",
+          "spans": [[24, 33]]
+        }
+      ]
+    },
+    {
+      "at": [6, 1],
+      "words": [34],
+      "sentences": [
+        {
+          "text": "He stubbornly refused to wear a coat in the snow.",
+          "spans": [[3, 13]]
+        },
+        {
+          "text": "The old door stubbornly stayed shut however hard we pushed.",
+          "spans": [[13, 23]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [10, 13],
+      "sentences": [
+        {
+          "text": "It took her a month to settle into the new school.",
+          "spans": [[23, 34]]
+        },
+        {
+          "text": "He settled quickly into life in the village.",
+          "spans": [
+            [3, 10],
+            [19, 23]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [6],
+      "sentences": [
+        {
+          "text": "A small push was enough to upset the equilibrium of the boat.",
+          "spans": [[37, 48]]
+        },
+        {
+          "text": "Prices move until supply and demand reach equilibrium.",
+          "spans": [[42, 53]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "We pushed the car together, but it would not budge.",
+          "spans": [[45, 50]]
+        },
+        {
+          "text": "The donkey stood in the road and refused to budge.",
+          "spans": [[44, 49]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "I am not angry; I merely asked a question.",
+          "spans": [[18, 24]]
+        },
+        {
+          "text": "He is merely a child and cannot understand this.",
+          "spans": [[6, 12]]
+        }
+      ]
+    },
+    {
+      "at": [6, 2],
+      "words": [26],
+      "sentences": [
+        {
+          "text": "The tenant pays the rent on the first day of the month.",
+          "spans": [[4, 10]]
+        },
+        {
+          "text": "The flat is empty because the last tenant moved out.",
+          "spans": [[35, 41]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [0, 1],
+      "sentences": [
+        {
+          "text": "The room was lovely. As for the food, it was terrible.",
+          "spans": [[21, 27]]
+        },
+        {
+          "text": "My sister loves cats; as for me, I prefer dogs.",
+          "spans": [[22, 28]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [17, 18, 19],
+      "sentences": [
+        {
+          "text": "We made our way slowly through the crowd to the exit.",
+          "spans": [[3, 15]]
+        },
+        {
+          "text": "After the match the fans made their way home.",
+          "spans": [[25, 39]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [34, 35],
+      "sentences": [
+        {
+          "text": "Someone had let loose the horses, and they were on the road.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "The dogs were let loose in the garden at night.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [6, 3],
+      "words": [15],
+      "sentences": [
+        {
+          "text": "Two newcomers joined our class this week.",
+          "spans": [[4, 13]]
+        },
+        {
+          "text": "People in the village were kind to newcomers.",
+          "spans": [[35, 44]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [3, 4, 5],
+      "sentences": [
+        {
+          "text": "The shop is losing money; in other words, it will close soon.",
+          "spans": [[26, 40]]
+        },
+        {
+          "text": "He said he was \"between jobs\"; in other words, he was unemployed.",
+          "spans": [[31, 45]]
+        }
+      ]
+    },
+    {
+      "at": [6, 4],
+      "words": [8, 9, 10],
+      "sentences": [
+        {
+          "text": "Our neighbours always give us a helping hand when we move furniture.",
+          "spans": [[30, 44]]
+        },
+        {
+          "text": "New students sometimes need a helping hand in the first week.",
+          "spans": [[28, 42]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [31, 32, 33],
+      "sentences": [
+        {
+          "text": "We dropped in on my aunt on the way home.",
+          "spans": [[3, 16]]
+        },
+        {
+          "text": "He has a habit of dropping in on friends without calling.",
+          "spans": [[18, 32]]
+        }
+      ]
+    },
+    {
+      "at": [7, 1],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "It is hard to gauge how deep the water is.",
+          "spans": [[14, 19]]
+        },
+        {
+          "text": "The teacher asked a few questions to gauge our level.",
+          "spans": [[37, 42]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "They asked a random sample of a thousand voters.",
+          "spans": [[13, 26]]
+        },
+        {
+          "text": "A random sample of the apples was tested for chemicals.",
+          "spans": [[2, 15]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "It is customary to take off your shoes at the door here.",
+          "spans": [[6, 15]]
+        },
+        {
+          "text": "He sat in his customary place by the window.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [7, 2],
+      "words": [22],
+      "sentences": [
+        {
+          "text": "He exaggerates everything; the fish was not that big.",
+          "spans": [[3, 14]]
+        },
+        {
+          "text": "The newspaper exaggerated the number of people at the meeting.",
+          "spans": [[14, 25]]
+        }
+      ]
+    },
+    {
+      "at": [7, 3],
+      "words": [28, 29],
+      "sentences": [
+        {
+          "text": "Last month was the hottest July on record.",
+          "spans": [[32, 41]]
+        },
+        {
+          "text": "It is the oldest building on record in the region.",
+          "spans": [[26, 35]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [19, 20, 21, 22],
+      "sentences": [
+        {
+          "text": "If you don't like fish, why did you order it in the first place?",
+          "spans": [[45, 63]]
+        },
+        {
+          "text": "We should not have come here in the first place.",
+          "spans": [[29, 47]]
+        }
+      ]
+    },
+    {
+      "at": [7, 4],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "\"Do it yourself!\" she retorted when he complained about the food.",
+          "spans": [[22, 30]]
+        },
+        {
+          "text": "When I called him lazy, he retorted that I was no better.",
+          "spans": [[27, 35]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [1, 2],
+      "sentences": [
+        {
+          "text": "The minister stands by every word of his speech.",
+          "spans": [[13, 22]]
+        },
+        {
+          "text": "I said it last year, and I still stand by it.",
+          "spans": [[33, 41]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [10, 11, 12, 13],
+      "sentences": [
+        {
+          "text": "The rain shows no sign of stopping, so let's stay inside.",
+          "spans": [[9, 25]]
+        },
+        {
+          "text": "At eighty she shows no sign of slowing down.",
+          "spans": [[14, 30]]
+        }
+      ]
+    },
+    {
+      "at": [7, 5],
+      "words": [14],
+      "sentences": [
+        {
+          "text": "We waited in the cave until the storm abated.",
+          "spans": [[38, 44]]
+        },
+        {
+          "text": "The pain abated an hour after she took the medicine.",
+          "spans": [[9, 15]]
+        }
+      ]
+    },
+    {
+      "at": [7, 6],
+      "words": [4, 5, 6],
+      "sentences": [
+        {
+          "text": "I knew he would say no, but I asked him all the same.",
+          "spans": [[40, 52]]
+        },
+        {
+          "text": "It was raining; all the same, we enjoyed the walk.",
+          "spans": [[16, 28]]
+        }
+      ]
+    },
+    {
+      "at": [7, 6],
+      "words": [13, 14],
+      "sentences": [
+        {
+          "text": "It was so early that hardly anyone was on the beach.",
+          "spans": [[21, 34]]
+        },
+        {
+          "text": "Hardly anyone under forty remembers that singer.",
+          "spans": [[0, 13]]
+        }
+      ]
+    },
+    {
+      "at": [7, 6],
+      "words": [28, 29, 30],
+      "sentences": [
+        {
+          "text": "The airport was little more than a field with a hut.",
+          "spans": [[16, 32]]
+        },
+        {
+          "text": "He earns little more than his rent.",
+          "spans": [[9, 25]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [15, 16],
+      "sentences": [
+        {
+          "text": "The train was late once again, so I missed the meeting.",
+          "spans": [[19, 29]]
+        },
+        {
+          "text": "After the repair, the old clock is working once again.",
+          "spans": [[43, 53]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [26, 27],
+      "sentences": [
+        {
+          "text": "The new library is slowly taking shape; the walls are already up.",
+          "spans": [[26, 38]]
+        },
+        {
+          "text": "An idea for a story took shape in her mind.",
+          "spans": [[20, 30]]
+        }
+      ]
+    },
+    {
+      "at": [8, 1],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "They should not build houses on a floodplain; the river will cover them.",
+          "spans": [[34, 44]]
+        },
+        {
+          "text": "The floodplain beside the river is under water every spring.",
+          "spans": [[4, 14]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "The repair took no more than ten minutes.",
+          "spans": [[16, 28]]
+        },
+        {
+          "text": "It was no more than a small cut, but he cried loudly.",
+          "spans": [[7, 19]]
+        }
+      ]
+    },
+    {
+      "at": [8, 2],
+      "words": [14, 15],
+      "sentences": [
+        {
+          "text": "The soup is not quite ready; wait two more minutes.",
+          "spans": [[12, 21]]
+        },
+        {
+          "text": "Her story is not quite true; she left something out.",
+          "spans": [[13, 22]]
+        }
+      ]
+    },
+    {
+      "at": [8, 3],
+      "words": [9, 10],
+      "sentences": [
+        {
+          "text": "The fisherman set the turtle free and it swam away.",
+          "spans": [
+            [14, 17],
+            [29, 33]
+          ]
+        },
+        {
+          "text": "The prisoners were set free at the end of the war.",
+          "spans": [[19, 27]]
+        }
+      ]
+    },
+    {
+      "at": [8, 3],
+      "words": [20, 21],
+      "sentences": [
+        {
+          "text": "The crowd began to thin out after midnight.",
+          "spans": [[19, 27]]
+        },
+        {
+          "text": "The houses thin out as you leave the city.",
+          "spans": [[11, 19]]
+        }
+      ]
+    },
+    {
+      "at": [8, 4],
+      "words": [2, 3],
+      "sentences": [
+        {
+          "text": "According to the map, the village is two kilometres away.",
+          "spans": [[0, 12]]
+        },
+        {
+          "text": "According to my doctor, I should walk more.",
+          "spans": [[0, 12]]
+        }
+      ]
+    },
+    {
+      "at": [8, 4],
+      "words": [39, 40],
+      "sentences": [
+        {
+          "text": "Leave the dog alone while it is eating.",
+          "spans": [
+            [0, 5],
+            [14, 19]
+          ]
+        },
+        {
+          "text": "Wasps will not sting you if you leave them alone.",
+          "spans": [
+            [32, 37],
+            [43, 48]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [8, 4],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "Someone ate the cake, and the culprit had chocolate on his face.",
+          "spans": [[30, 37]]
+        },
+        {
+          "text": "The police found the broken car but not the culprits.",
+          "spans": [[44, 52]]
+        }
+      ]
+    },
+    {
+      "at": [8, 4],
+      "words": [21],
+      "sentences": [
+        {
+          "text": "Roses flourish in this garden because it gets a lot of sun.",
+          "spans": [[6, 14]]
+        },
+        {
+          "text": "The little theatre flourished under its new manager.",
+          "spans": [[19, 29]]
+        }
+      ]
+    },
+    {
+      "at": [8, 4],
+      "words": [26],
+      "sentences": [
+        {
+          "text": "The number of students dwindled from thirty to four.",
+          "spans": [[23, 31]]
+        },
+        {
+          "text": "Our money was dwindling, so we ate only bread and soup.",
+          "spans": [[14, 23]]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [7, 9, 10],
+      "sentences": [
+        {
+          "text": "In the end she brought her father round to the idea.",
+          "spans": [
+            [15, 22],
+            [34, 42]
+          ]
+        },
+        {
+          "text": "It took weeks to bring them round to our view.",
+          "spans": [
+            [17, 22],
+            [28, 36]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [9, 0],
+      "words": [13],
+      "sentences": [
+        {
+          "text": "Spinach is a maligned vegetable, but it is delicious if cooked well.",
+          "spans": [[13, 21]]
+        },
+        {
+          "text": "This much maligned film is better than the critics say.",
+          "spans": [[10, 18]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "She won the race by a whisker; the judges had to check the photo.",
+          "spans": [[17, 29]]
+        },
+        {
+          "text": "The truck missed our car by a whisker.",
+          "spans": [[25, 37]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [8, 10],
+      "sentences": [
+        {
+          "text": "The school wants to bring back the old uniform.",
+          "spans": [[20, 30]]
+        },
+        {
+          "text": "Many people would like to bring the trams back.",
+          "spans": [
+            [26, 31],
+            [42, 46]
+          ]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [29, 30],
+      "sentences": [
+        {
+          "text": "Save your money; you may need it one day.",
+          "spans": [[33, 40]]
+        },
+        {
+          "text": "One day you will laugh about this.",
+          "spans": [[0, 7]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [34, 35],
+      "sentences": [
+        {
+          "text": "He failed to answer the letter, so they cancelled his ticket.",
+          "spans": [[3, 12]]
+        },
+        {
+          "text": "The driver was fined for failing to stop at the red light.",
+          "spans": [[25, 35]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [20],
+      "sentences": [
+        {
+          "text": "The owner invoked an old law to close the path.",
+          "spans": [[10, 17]]
+        },
+        {
+          "text": "She invoked her right to remain silent.",
+          "spans": [[4, 11]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [26],
+      "sentences": [
+        {
+          "text": "My grandfather could mend any broken clock.",
+          "spans": [[21, 25]]
+        },
+        {
+          "text": "Can you mend the hole in this sock?",
+          "spans": [[8, 12]]
+        }
+      ]
+    },
+    {
+      "at": [9, 2],
+      "words": [32],
+      "sentences": [
+        {
+          "text": "He was sacked because he was late every day.",
+          "spans": [[7, 13]]
+        },
+        {
+          "text": "The factory sacked fifty workers last month.",
+          "spans": [[12, 18]]
+        }
+      ]
+    },
+    {
+      "at": [9, 3],
+      "words": [24],
+      "sentences": [
+        {
+          "text": "How can you justify spending so much on shoes?",
+          "spans": [[12, 19]]
+        },
+        {
+          "text": "Nothing can justify such cruelty to animals.",
+          "spans": [[12, 19]]
+        }
+      ]
+    },
+    {
+      "at": [9, 4],
+      "words": [25, 27],
+      "sentences": [
+        {
+          "text": "It took me an hour to put the bookcase together.",
+          "spans": [
+            [22, 25],
+            [39, 47]
+          ]
+        },
+        {
+          "text": "We put together the pieces of the broken plate.",
+          "spans": [[3, 15]]
+        }
+      ]
+    },
+    {
+      "at": [9, 4],
+      "words": [1],
+      "sentences": [
+        {
+          "text": "The moral of the story is that lies never last long.",
+          "spans": [[4, 9]]
+        },
+        {
+          "text": "Every tale in this book ends with a moral.",
+          "spans": [[36, 41]]
+        }
+      ]
+    },
+    {
+      "at": [10, 0],
+      "words": [26, 27, 28],
+      "sentences": [
+        {
+          "text": "The baker across the way opens at six.",
+          "spans": [[10, 24]]
+        },
+        {
+          "text": "We could see a light in the house across the way.",
+          "spans": [[34, 48]]
+        }
+      ]
+    },
+    {
+      "at": [10, 0],
+      "words": [19],
+      "sentences": [
+        {
+          "text": "He kept his gaze on the sea and said nothing.",
+          "spans": [[12, 16]]
+        },
+        {
+          "text": "She lowered her gaze when the teacher looked at her.",
+          "spans": [[16, 20]]
+        }
+      ]
+    },
+    {
+      "at": [10, 1],
+      "words": [9],
+      "sentences": [
+        {
+          "text": "You need a proper meal, not just a sandwich.",
+          "spans": [[11, 17]]
+        },
+        {
+          "text": "It was not a proper holiday, because I worked every morning.",
+          "spans": [[13, 19]]
+        }
+      ]
+    },
+    {
+      "at": [10, 1],
+      "words": [16],
+      "sentences": [
+        {
+          "text": "The noise grew weaker and then stopped altogether.",
+          "spans": [[39, 49]]
+        },
+        {
+          "text": "He used to smoke a little, but now he has stopped altogether.",
+          "spans": [[50, 60]]
+        }
+      ]
+    },
+    {
+      "at": [10, 2],
+      "words": [7, 8],
+      "sentences": [
+        {
+          "text": "The guide pointed to a white house on the hill.",
+          "spans": [[10, 20]]
+        },
+        {
+          "text": "She pointed to a mistake in the last line.",
+          "spans": [[4, 14]]
+        }
+      ]
+    },
+    {
+      "at": [10, 3],
+      "words": [2, 3, 4],
+      "sentences": [
+        {
+          "text": "The workers, for their part, promised to return the next day.",
+          "spans": [[13, 27]]
+        },
+        {
+          "text": "I, for my part, have nothing against the plan.",
+          "spans": [[3, 14]]
+        }
+      ]
+    },
+    {
+      "at": [10, 3],
+      "words": [10, 11],
+      "sentences": [
+        {
+          "text": "He never talks about anything but football.",
+          "spans": [[21, 33]]
+        },
+        {
+          "text": "The child refuses to eat anything but pasta.",
+          "spans": [[25, 37]]
+        }
+      ]
+    }
+  ]
+}
