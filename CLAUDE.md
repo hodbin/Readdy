@@ -1053,7 +1053,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   capitals with an italic weekday. A design with covers of its own shows
   the books three in a row. Seen in the browser (light look), not on the
   phone.
-  **"Nature"** is the fourth design (2027-01-02; the owner gave an example
+  **"Forest"** (id `nature`; shown as "Nature" for a few hours, renamed at the owner's word) is the fourth design (2027-01-02; the owner gave an example
   picture after two drawn proposals were refused as stifling): in the
   light look (`forest` of the theme) a forest lies behind the tabs
   (`content/nature/forest.jpg`, drawn in `(tabs)/_layout.tsx` behind the
