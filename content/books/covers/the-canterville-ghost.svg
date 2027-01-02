@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" width="600" height="870">
+  <rect width="600" height="870" fill="#213A42"/>
+  <!-- tall window with the moon -->
+  <path d="M74 732 V452 C74 380 124 334 184 334 C244 334 294 380 294 452 V732 Z" fill="#2F525B"/>
+  <circle cx="134" cy="428" r="30" fill="#D9B45C"/>
+  <path d="M184 334 V732 M74 470 H294 M74 600 H294" stroke="#172A31" stroke-width="8" fill="none"/>
+  <path d="M74 732 V452 C74 380 124 334 184 334 C244 334 294 380 294 452 V732" fill="none" stroke="#172A31" stroke-width="10"/>
+  <!-- floor -->
+  <rect y="728" width="600" height="142" fill="#172A31"/>
+  <!-- blood-stain -->
+  <path d="M84 776 C80 764 104 756 128 760 C150 752 186 758 190 770 C200 774 196 786 180 786 C170 796 132 794 120 789 C104 794 86 788 84 776 Z" fill="#A4473B"/>
+  <ellipse cx="216" cy="790" rx="9" ry="5" fill="#A4473B"/>
+  <!-- ghost -->
+  <path d="M320 744 C322 620 326 545 340 492 C352 442 374 404 414 404 C456 404 480 444 490 496 C504 570 512 650 518 744 q-24 -40 -49 -4 q-25 -38 -50 2 q-25 -40 -50 -2 q-24 -36 -49 4 Z" fill="#ECE5D2"/>
+  <ellipse cx="382" cy="480" rx="9" ry="14" fill="#213A42" transform="rotate(12 382 480)"/>
+  <ellipse cx="426" cy="478" rx="9" ry="14" fill="#213A42" transform="rotate(12 426 478)"/>
+  <ellipse cx="398" cy="524" rx="7" ry="9" fill="#213A42"/>
+  <!-- chain -->
+  <g fill="none" stroke="#D9B45C" stroke-width="6">
+    <ellipse cx="333" cy="606" rx="9" ry="14"/>
+    <ellipse cx="329" cy="631" rx="9" ry="14" transform="rotate(12 329 631)"/>
+    <ellipse cx="321" cy="655" rx="9" ry="14" transform="rotate(22 321 655)"/>
+    <ellipse cx="310" cy="678" rx="9" ry="14" transform="rotate(30 310 678)"/>
+    <ellipse cx="296" cy="699" rx="9" ry="14" transform="rotate(40 296 699)"/>
+    <ellipse cx="278" cy="715" rx="9" ry="14" transform="rotate(60 278 715)"/>
+    <ellipse cx="255" cy="722" rx="9" ry="14" transform="rotate(85 255 722)"/>
+    <ellipse cx="231" cy="722" rx="9" ry="14" transform="rotate(92 231 722)"/>
+  </g>
+  <!-- bottle of oil -->
+  <rect x="118" y="650" width="54" height="84" rx="7" fill="#D9B45C"/>
+  <rect x="135" y="624" width="20" height="30" fill="#D9B45C"/>
+  <rect x="131" y="612" width="28" height="14" rx="3" fill="#A4473B"/>
+  <rect x="126" y="674" width="38" height="36" fill="#ECE5D2"/>
+  <path d="M133 687 H157 M133 698 H157" stroke="#213A42" stroke-width="3"/>
+  <!-- title -->
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#ECE5D2" text-anchor="middle">
+    <text x="300" y="108" font-size="54" font-style="italic" fill="#D9B45C">The</text>
+    <text x="300" y="192" font-size="88" font-weight="bold">Canterville</text>
+    <text x="300" y="280" font-size="88" font-weight="bold">Ghost</text>
+    <text x="300" y="836" font-size="38" fill="#D9B45C" letter-spacing="2">Oscar Wilde</text>
+  </g>
+</svg>

@@ -4,6 +4,9 @@
 // text was taken from (its name, header or licence) is kept.
 import alicesAdventuresInWonderland from './covers/alices-adventures-in-wonderland.png';
 import anOccurrenceAtOwlCreekBridge from './covers/an-occurrence-at-owl-creek-bridge.png';
+import theCantervilleGhost from './covers/the-canterville-ghost.png';
+import theGiftOfTheMagiAndOtherStories from './covers/the-gift-of-the-magi-and-other-stories.png';
+import theMonkeysPaw from './covers/the-monkeys-paw.png';
 import theAdventuresOfSherlockHolmes from './covers/the-adventures-of-sherlock-holmes.png';
 import theHappyPrinceAndOtherTales from './covers/the-happy-prince-and-other-tales.png';
 import theTimeMachine from './covers/the-time-machine.png';
@@ -119,5 +122,49 @@ export const BOOK_FILES = [
     cover: anOccurrenceAtOwlCreekBridge,
     tones: ['#3B675F', '#ACB6A6'],
     chapters: ['an-occurrence-at-owl-creek-bridge'],
+  },
+  {
+    id: 'the-canterville-ghost',
+    title: 'The Canterville Ghost',
+    author: 'Oscar Wilde',
+    year: 1887,
+    level: 'C1',
+    cover: theCantervilleGhost,
+    tones: ['#213A42', '#D9B45C'],
+    chapters: [
+      'the-canterville-ghost-01',
+      'the-canterville-ghost-02',
+      'the-canterville-ghost-03',
+      'the-canterville-ghost-04',
+      'the-canterville-ghost-05',
+      'the-canterville-ghost-06',
+      'the-canterville-ghost-07',
+    ],
+  },
+  {
+    id: 'the-monkeys-paw',
+    title: 'The Monkey’s Paw',
+    author: 'W. W. Jacobs',
+    year: 1902,
+    level: 'C1',
+    cover: theMonkeysPaw,
+    tones: ['#1D2A2C', '#D2B36C'],
+    chapters: ['the-monkeys-paw'],
+  },
+  {
+    id: 'the-gift-of-the-magi-and-other-stories',
+    title: 'The Gift of the Magi and Other Stories',
+    author: 'O. Henry',
+    year: 1906,
+    level: 'C1',
+    cover: theGiftOfTheMagiAndOtherStories,
+    tones: ['#1F3B3D', '#C9A455'],
+    chapters: [
+      'the-gift-of-the-magi',
+      'the-cop-and-the-anthem',
+      'after-twenty-years',
+      'the-last-leaf',
+      'the-ransom-of-red-chief',
+    ],
   },
 ];

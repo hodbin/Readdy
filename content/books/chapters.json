@@ -16,6 +16,14 @@
     "words": 8518
   },
   {
+    "id": "after-twenty-years",
+    "book": "the-gift-of-the-magi-and-other-stories",
+    "title": "After Twenty Years",
+    "level": "C1",
+    "status": "draft",
+    "words": 1261
+  },
+  {
     "id": "alice-01-down-the-rabbit-hole",
     "book": "alices-adventures-in-wonderland",
     "title": "Down the Rabbit-Hole",
@@ -176,6 +184,70 @@
     "words": 9615
   },
   {
+    "id": "the-canterville-ghost-01",
+    "book": "the-canterville-ghost",
+    "title": "Chapter I",
+    "level": "C1",
+    "status": "draft",
+    "words": 1492
+  },
+  {
+    "id": "the-canterville-ghost-02",
+    "book": "the-canterville-ghost",
+    "title": "Chapter II",
+    "level": "C1",
+    "status": "draft",
+    "words": 1176
+  },
+  {
+    "id": "the-canterville-ghost-03",
+    "book": "the-canterville-ghost",
+    "title": "Chapter III",
+    "level": "C1",
+    "status": "draft",
+    "words": 2279
+  },
+  {
+    "id": "the-canterville-ghost-04",
+    "book": "the-canterville-ghost",
+    "title": "Chapter IV",
+    "level": "C1",
+    "status": "draft",
+    "words": 1696
+  },
+  {
+    "id": "the-canterville-ghost-05",
+    "book": "the-canterville-ghost",
+    "title": "Chapter V",
+    "level": "C1",
+    "status": "draft",
+    "words": 1661
+  },
+  {
+    "id": "the-canterville-ghost-06",
+    "book": "the-canterville-ghost",
+    "title": "Chapter VI",
+    "level": "C1",
+    "status": "draft",
+    "words": 1525
+  },
+  {
+    "id": "the-canterville-ghost-07",
+    "book": "the-canterville-ghost",
+    "title": "Chapter VII",
+    "level": "C1",
+    "status": "draft",
+    "words": 1468
+  },
+  {
+    "id": "the-cop-and-the-anthem",
+    "book": "the-gift-of-the-magi-and-other-stories",
+    "title": "The Cop and the Anthem",
+    "level": "C1",
+    "status": "draft",
+    "words": 2264
+  },
+  {
     "id": "the-devoted-friend",
     "book": "the-happy-prince-and-other-tales",
     "title": "The Devoted Friend",
@@ -192,12 +264,28 @@
     "words": 7314
   },
   {
+    "id": "the-gift-of-the-magi",
+    "book": "the-gift-of-the-magi-and-other-stories",
+    "title": "The Gift of the Magi",
+    "level": "C1",
+    "status": "draft",
+    "words": 2061
+  },
+  {
     "id": "the-happy-prince",
     "book": "the-happy-prince-and-other-tales",
     "title": "The Happy Prince",
     "level": "C1",
     "status": "reviewed",
     "words": 3471
+  },
+  {
+    "id": "the-last-leaf",
+    "book": "the-gift-of-the-magi-and-other-stories",
+    "title": "The Last Leaf",
+    "level": "C1",
+    "status": "draft",
+    "words": 2346
   },
   {
     "id": "the-man-with-the-twisted-lip",
@@ -208,12 +296,28 @@
     "words": 9199
   },
   {
+    "id": "the-monkeys-paw",
+    "book": "the-monkeys-paw",
+    "title": "The Monkey’s Paw",
+    "level": "C1",
+    "status": "draft",
+    "words": 3934
+  },
+  {
     "id": "the-nightingale-and-the-rose",
     "book": "the-happy-prince-and-other-tales",
     "title": "The Nightingale and the Rose",
     "level": "C1",
     "status": "reviewed",
     "words": 2323
+  },
+  {
+    "id": "the-ransom-of-red-chief",
+    "book": "the-gift-of-the-magi-and-other-stories",
+    "title": "The Ransom of Red Chief",
+    "level": "C1",
+    "status": "draft",
+    "words": 4152
   },
   {
     "id": "the-red-headed-league",

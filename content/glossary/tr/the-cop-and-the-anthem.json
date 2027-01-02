@@ -1,0 +1,3310 @@
+{
+  "id": "the-cop-and-the-anthem",
+  "language": "tr",
+  "title": {
+    "text": "Polis ve İlahi",
+    "words": [
+      ["(belirli tanımlık)"],
+      ["polis", "polis, aynasız"],
+      ["ve"],
+      ["(belirli tanımlık)"],
+      ["ilahi", "ilahi"]
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "text": "Soapy, Madison Meydanı’ndaki bankında huzursuzca kıpırdandı.",
+        "words": [
+          ["üzerinde"],
+          ["onun (erkek)"],
+          ["bank", "bank"],
+          ["-deki"],
+          ["Madison (meydanın adı)"],
+          ["Meydanı"],
+          ["Soapy (erkek adı)"],
+          ["kıpırdandı", "kıpırdamak"],
+          ["huzursuzca", "huzursuzca"]
+        ]
+      },
+      {
+        "text": "Yaban kazları geceleri yükseklerden ötüyorsa, fok kürkü olmayan kadınlar kocalarına iyi davranmaya başlıyorsa ve Soapy parktaki bankında huzursuzca kıpırdanıyorsa, bilin ki kış kapıdadır.",
+        "words": [
+          ["-diğinde"],
+          ["yabani", "yabani"],
+          ["kazlar", "kaz"],
+          ["öter", "(kaz) ötmek"],
+          ["yükseklerde", "yüksekte"],
+          ["(of nights: geceleri)"],
+          ["geceleri", "gece"],
+          ["ve"],
+          ["-diğinde"],
+          ["kadınlar", "kadın"],
+          ["-siz, olmayan"],
+          ["fok kürkü", "fok derisi, fok kürkü"],
+          ["mantolar", "manto, palto"],
+          ["olmaya başlar", "(giderek) olmak"],
+          ["iyi, sevecen", "nazik, sevecen"],
+          ["-e karşı"],
+          ["onların"],
+          ["kocaları", "koca"],
+          ["ve"],
+          ["-diğinde"],
+          ["Soapy"],
+          ["kıpırdanır", "kıpırdamak"],
+          ["huzursuzca", "huzursuzca"],
+          ["üzerinde"],
+          ["onun (erkek)"],
+          ["bank", "bank"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["park", "park"],
+          ["siz, insan"],
+          ["-ebilir"],
+          ["bilmek", "bilmek"],
+          ["-diğini"],
+          ["kış", "kış"],
+          ["-dir"],
+          ["yakın", "yakında"],
+          ["(near at hand: çok yakın)"],
+          ["(near at hand: çok yakın)", "el"]
+        ],
+        "units": [
+          "geceleri (eski)",
+          "çok yakın, eli kulağında",
+          "yaban kazı",
+          "bilebilirsiniz (olanak)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy’nin kucağına kuru bir yaprak düştü.",
+        "words": [
+          ["bir"],
+          ["kuru, ölü", "ölü, kurumuş"],
+          ["yaprak", "yaprak"],
+          ["düştü", "düşmek"],
+          ["-e, içine"],
+          ["Soapy’nin"],
+          ["kucak", "kucak"]
+        ]
+      },
+      {
+        "text": "Ayaz Baba’nın kartvizitiydi bu.",
+        "words": [
+          ["bu, o"],
+          ["-di"],
+          ["(Jack Frost: Ayaz Baba)"],
+          ["(Jack Frost: Ayaz Baba’nın)"],
+          ["kartvizit", "kartvizit"]
+        ],
+        "units": ["Ayaz Baba (kişi gibi düşünülen don, ayaz)"]
+      },
+      {
+        "text": "Ayaz Baba, Madison Meydanı’nın gedikli sakinlerine karşı naziktir; her yılki ziyaretini önceden adamakıllı haber verir.",
+        "words": [
+          ["Ayaz Baba"],
+          ["-dir"],
+          ["nazik", "nazik, sevecen"],
+          ["-e karşı"],
+          ["(belirli tanımlık)"],
+          ["gedikli, devamlı", "sürekli, müdavim"],
+          ["sakinler", "bir yerin sakini"],
+          ["-in"],
+          ["Madison"],
+          ["Meydanı"],
+          ["ve"],
+          ["(haber) verir", "vermek"],
+          ["yeterli, adil", "adil, yeterli"],
+          ["uyarı, haber", "uyarı"],
+          ["hakkında, -i"],
+          ["onun (erkek)"],
+          ["her yılki", "yıllık"],
+          ["ziyaret", "kısa ziyaret"]
+        ],
+        "units": ["önceden açıkça haber vermek"]
+      },
+      {
+        "text": "Dört sokağın köşesinde kartını, Açık Hava Konağı’nın uşağı olan Kuzey Rüzgârı’na uzatır ki konağın sakinleri hazırlıklarını yapabilsin.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["köşeler", "köşe"],
+          ["-in"],
+          ["dört"],
+          ["sokaklar", "sokak"],
+          ["o (erkek)"],
+          ["uzatır, verir", "elden vermek, uzatmak"],
+          ["onun (erkek)"],
+          ["kartvizit (argo)", "mukavva, kartvizit"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Kuzey"],
+          ["Rüzgârı"],
+          ["uşak", "üniformalı uşak"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["konak", "konak, malikâne"],
+          ["-in"],
+          ["bütün"],
+          ["açık hava", "açık hava"],
+          ["(so that: -sin diye)"],
+          ["(so that: -sin diye)"],
+          ["(belirli tanımlık)"],
+          ["sakinler", "sakin, oturan kişi"],
+          ["oranın, onun", "bunun, onun"],
+          ["-ebilsin"],
+          ["(make ready: hazırlanmak)", "yapmak"],
+          ["hazır", "hazır"]
+        ],
+        "units": [
+          "-sin diye, -mesi için",
+          "hazırlanmak, hazırlık yapmak",
+          "yapabilsin (so that ile amaç)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy’nin zihni, yaklaşan kışın sertliğine karşı önlem almak üzere tek kişilik bir Bütçe Komisyonu kurma vaktinin geldiği gerçeğini kavradı.",
+        "words": [
+          ["Soapy’nin"],
+          ["zihin", "zihin, akıl"],
+          ["oldu, (farkına) vardı", "olmak"],
+          ["farkında", "farkında, haberdar"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["gerçek", "gerçek, olgu"],
+          ["-diği"],
+          ["(belirli tanımlık)"],
+          ["vakit", "zaman, vakit"],
+          ["(had come: gelmişti)"],
+          ["(had come: gelmişti)", "gelmek"],
+          ["için"],
+          ["onun (erkek)"],
+          ["(mastar eki: -mek)"],
+          ["dönüştürmek", "dönüştürmek"],
+          ["kendini"],
+          ["-e, haline"],
+          ["bir"],
+          ["tek kişilik", "tek, tekil"],
+          ["komisyon", "komisyon, kurul"],
+          ["-in"],
+          ["yollar", "yol"],
+          ["ve"],
+          ["kaynaklar, araçlar", "araç, olanak"],
+          ["-mek için"],
+          ["önlem almak", "önlem almak"],
+          ["karşı"],
+          ["(belirli tanımlık)"],
+          ["yaklaşan", "gelecek, yaklaşan"],
+          ["(kışın) sertlik", "sertlik, çetinlik"]
+        ],
+        "units": [
+          "-in farkına varmak (resmî)",
+          "kendini -e dönüştürmek (kurul dili)",
+          "bütçe ve gelir kaynakları komisyonu",
+          "-e karşı önlem almak",
+          "gelmişti (daha önce olmuş bitmiş)"
+        ]
+      },
+      {
+        "text": "İşte bu yüzden bankında huzursuzca kıpırdanıyordu.",
+        "words": [
+          ["ve"],
+          ["bu yüzden", "bu nedenle"],
+          ["o (erkek)"],
+          ["kıpırdandı", "kıpırdamak"],
+          ["huzursuzca", "huzursuzca"],
+          ["üzerinde"],
+          ["onun (erkek)"],
+          ["bank", "bank"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy’nin kışlama konusundaki emelleri pek öyle yüksek değildi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kışlamayla ilgili", "kışlamaya ilişkin"],
+          ["emeller", "emel, hırs"],
+          ["-in"],
+          ["Soapy"],
+          ["-di"],
+          ["değil"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["en yüksek", "yüksek"]
+        ]
+      },
+      {
+        "text": "Bunların arasında ne Akdeniz gezileri vardı ne de Vezüv Körfezi’nde süzülen, insana uyku getiren güney gökleri.",
+        "words": [
+          ["içinde"],
+          ["onların"],
+          ["(there were: vardı)"],
+          ["(there were: vardı)"],
+          ["hiç"],
+          ["düşünceler, tasarılar", "düşünce, dikkate alma"],
+          ["hakkında"],
+          ["Akdeniz", "Akdeniz’e ait"],
+          ["gemi gezileri", "gemi gezisi"],
+          ["hakkında"],
+          ["uyku getiren", "uyku getiren, uyuşturucu"],
+          ["güney", "güneye ait"],
+          ["gökler", "gökyüzü"],
+          ["süzülen", "süzülmek, sürüklenmek"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["Vezüv", "Vezüv’e ait"],
+          ["körfez", "körfez, koy"]
+        ]
+      },
+      {
+        "text": "Ruhunun özlediği şey, Ada’da üç aydı.",
+        "words": [
+          ["üç"],
+          ["ay", "ay"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["Ada (hapishane)", "ada"],
+          ["-di"],
+          ["-diği şey"],
+          ["onun (erkek)"],
+          ["ruh", "ruh"],
+          ["özlediği, can attığı", "çok istemek, can atmak"]
+        ]
+      },
+      {
+        "text": "Kuzey rüzgârından da mavi üniformalılardan da uzakta, yemeği yatağı garanti, arkadaşları hoş üç ay, Soapy’ye arzu edilecek şeylerin özü gibi geliyordu.",
+        "words": [
+          ["üç"],
+          ["ay", "ay"],
+          ["-lik, -li"],
+          ["garantili", "kesin, güvence altında"],
+          ["yemek", "(pansiyonda) yemek"],
+          ["ve"],
+          ["yatak", "yatak"],
+          ["ve"],
+          ["hoş, kafa dengi", "kafa dengi, hoş"],
+          ["arkadaşlar, ortam", "arkadaşlık, eşlik"],
+          ["güvende", "güvende"],
+          ["-den"],
+          ["Boreas (kuzey rüzgârı tanrısı)"],
+          ["ve"],
+          ["polisler (mavi ceketliler)", "mavi üniformalı polis"],
+          ["göründü", "gibi görünmek"],
+          ["-e"],
+          ["Soapy"],
+          ["(belirli tanımlık)"],
+          ["öz", "öz, esas"],
+          ["-in"],
+          ["şeyler", "şey"],
+          ["arzu edilir", "arzu edilir, istenen"]
+        ],
+        "units": ["yemek ve yatacak yer", "kafa dengi arkadaşlar, hoş bir ortam"]
+      }
+    ],
+    [
+      {
+        "text": "Konuksever Blackwell Adası yıllardır onun kışlık mekânıydı.",
+        "words": [
+          ["boyunca, -dir"],
+          ["yıllar", "yıl"],
+          ["(belirli tanımlık)"],
+          ["konuksever", "konuksever"],
+          ["Blackwell Adası (hapishane adası)"],
+          ["(had been: olmuştu)"],
+          ["(had been: olmuştu)"],
+          ["onun (erkek)"],
+          ["kış, kışlık", "kış"],
+          ["barınak, konut", "barınak, kalacak yer"]
+        ],
+        "units": ["yıllardır, yıllarca", "kışlık barınak", "-di, olmuştu (o ana kadar süren durum)"]
+      },
+      {
+        "text": "Daha talihli New York’lu hemşehrileri her kış Palm Beach’e ve Riviera’ya biletlerini nasıl alıyorsa, Soapy de Ada’ya yıllık hicreti için mütevazı hazırlıklarını öyle yapardı.",
+        "words": [
+          ["tıpkı", "tam, tıpkı"],
+          ["-diği gibi"],
+          ["onun (erkek)"],
+          ["daha"],
+          ["talihli", "talihli, şanslı"],
+          ["hemşehri, aynı yerden", "aynı gruptan olan"],
+          ["(New Yorkers: New York’lular)"],
+          ["(New Yorkers: New York’lular)"],
+          ["(had bought: almıştı)"],
+          ["(had bought: almıştı)", "satın almak"],
+          ["onların"],
+          ["biletler", "bilet"],
+          ["-e"],
+          ["Palm Beach (Florida’da tatil yeri)"],
+          ["(Palm Beach: Florida’da tatil yeri)"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["Riviera (Akdeniz kıyısı)"],
+          ["her"],
+          ["kış", "kış"],
+          ["öyle de"],
+          ["Soapy"],
+          ["(had made: yapmıştı)"],
+          ["(had made: yapmıştı)", "yapmak"],
+          ["onun (erkek)"],
+          ["mütevazı", "mütevazı, alçakgönüllü"],
+          ["hazırlıklar", "hazırlık, düzenleme"],
+          ["için"],
+          ["onun (erkek)"],
+          ["yıllık", "yıllık"],
+          ["hicret", "hicret, göç"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Ada", "ada"]
+        ],
+        "units": [
+          "nasıl … ise öyle de",
+          "hazırlık yapmak",
+          "almıştı (daha önce olmuş)",
+          "yapmıştı (daha önce olmuş)"
+        ]
+      },
+      {
+        "text": "Ve şimdi vakit gelmişti.",
+        "words": [
+          ["ve"],
+          ["şimdi", "şimdi"],
+          ["(belirli tanımlık)"],
+          ["vakit", "zaman, vakit"],
+          ["(was come: gelmişti)"],
+          ["(was come: gelmişti)", "gelmek"]
+        ],
+        "units": ["gelmişti (eski; bugün had come)"]
+      },
+      {
+        "text": "Bir önceki gece, yaşlı meydandaki fışkıran havuzun yakınında, bankında uyurken ceketinin altına, ayak bileklerine ve kucağına yaydığı üç pazar gazetesi soğuğu püskürtmeyi başaramamıştı.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["önceki", "önceki"],
+          ["gece", "gece"],
+          ["üç"],
+          ["pazar günü", "dinî dinlenme günü, pazar"],
+          ["gazeteler", "gazete"],
+          ["dağıtılmış, yayılmış", "dağıtmak"],
+          ["altına"],
+          ["onun (erkek)"],
+          ["ceket", "ceket, palto"],
+          ["çevresine"],
+          ["onun (erkek)"],
+          ["ayak bilekleri", "ayak bileği"],
+          ["ve"],
+          ["üzerine"],
+          ["onun (erkek)"],
+          ["kucak", "kucak"],
+          ["(had failed: başaramamıştı)"],
+          ["(had failed: başaramamıştı)", "başaramamak"],
+          ["(mastar eki: -mek)"],
+          ["püskürtmek", "püskürtmek, geri atmak"],
+          ["(belirli tanımlık)"],
+          ["soğuk", "soğuk"],
+          ["-ken"],
+          ["o (erkek)"],
+          ["uyudu", "uyumak"],
+          ["üzerinde"],
+          ["onun (erkek)"],
+          ["bank", "bank"],
+          ["yakınında"],
+          ["(belirli tanımlık)"],
+          ["fışkıran", "fışkıran"],
+          ["fıskiyeli havuz", "çeşme, fıskiye"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["eski, yaşlı", "çok eski"],
+          ["meydan", "meydan"]
+        ],
+        "units": ["başaramamıştı (daha önce olmuş)"]
+      },
+      {
+        "text": "Böylece Ada, Soapy’nin zihninde tam zamanında, kocaman beliriverdi.",
+        "words": [
+          ["böylece"],
+          ["(belirli tanımlık)"],
+          ["Ada", "ada"],
+          ["belirdi", "belirmek"],
+          ["kocaman", "büyük"],
+          ["ve"],
+          ["tam zamanında", "zamanında olan"],
+          ["-de"],
+          ["Soapy’nin"],
+          ["zihin", "zihin, akıl"]
+        ],
+        "units": ["(zihinde) büyük yer tutmak"]
+      },
+      {
+        "text": "Kentin yoksulları için hayırseverlik adına sunulan imkânları küçümserdi.",
+        "words": [
+          ["o (erkek)"],
+          ["küçümsedi", "küçümsemek, hor görmek"],
+          ["(belirli tanımlık)"],
+          ["imkânlar, yardımlar", "sağlanan şey, önlem"],
+          ["sağlanan", "yapmak"],
+          ["(in the name of: adına)"],
+          ["(in the name of: adına)"],
+          ["ad", "ad"],
+          ["(in the name of: adına)"],
+          ["hayırseverlik", "hayır, sadaka"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["kentin", "kent"],
+          ["yardıma muhtaçlar", "bakıma muhtaç kişi"]
+        ],
+        "units": ["adına", "(ihtiyaç için) imkân sağlamak"]
+      },
+      {
+        "text": "Soapy’ye göre Kanun, Hayırseverlikten daha merhametliydi.",
+        "words": [
+          ["(in Soapy’s opinion: Soapy’ye göre)"],
+          ["Soapy’nin"],
+          ["görüş", "görüş, fikir"],
+          ["(belirli tanımlık)"],
+          ["Kanun", "kanun, yasa"],
+          ["-di"],
+          ["daha"],
+          ["merhametli, iyi huylu", "iyi huylu, sevecen"],
+          ["-den"],
+          ["Hayırseverlik", "hayırseverlik"]
+        ],
+        "units": ["-e göre", "-den daha (karşılaştırma)"]
+      },
+      {
+        "text": "Kapısını çalıp sade yaşama uygun yatacak yer ve yiyecek bulabileceği belediye kurumlarının, hayır kurumlarının sonu yoktu.",
+        "words": [
+          ["(there was: vardı)"],
+          ["(there was: vardı)"],
+          ["bir"],
+          ["sonsuz", "sonsuz"],
+          ["dizi, tur", "tur, dizi"],
+          ["-in"],
+          ["kurumlar", "kurum"],
+          ["belediyeye ait", "belediyeye ait"],
+          ["ve"],
+          ["hayır işlerine ait", "sadakayla ilgili, hayır amaçlı"],
+          ["-e"],
+          ["ki onlar"],
+          ["o (erkek)"],
+          ["-ebilirdi"],
+          ["(set out: yola çıkmak)", "koymak, başlamak"],
+          ["(set out: yola çıkmak)"],
+          ["ve"],
+          ["almak", "almak"],
+          ["yatacak yer", "kalacak yer"],
+          ["ve"],
+          ["yiyecek", "yiyecek"],
+          ["uygun", "uygun, uyumlu"],
+          ["-e, ile"],
+          ["(belirli tanımlık)"],
+          ["sade", "sade, basit"],
+          ["yaşam", "yaşam"]
+        ],
+        "units": ["yola çıkmak, koyulmak", "-e uygun, ile uyumlu", "çıkabilirdi (olanak)"]
+      },
+      {
+        "text": "Ama Soapy gibi gururlu biri için sadakanın armağanları bedelsiz değildir.",
+        "words": [
+          ["ama"],
+          ["için"],
+          ["biri"],
+          ["-li, sahibi"],
+          ["Soapy’nin"],
+          ["gururlu", "gururlu"],
+          ["ruh, mizaç", "ruh, mizaç"],
+          ["(belirli tanımlık)"],
+          ["armağanlar", "armağan"],
+          ["-in"],
+          ["hayırseverlik, sadaka", "hayır, sadaka"],
+          ["-dir"],
+          ["yük getiren, koşullu", "yük altında, yükümlü"]
+        ]
+      },
+      {
+        "text": "Hayırseverliğin elinden gördüğünüz her iyiliğin bedelini parayla olmasa bile gururunuz kırılarak ödersiniz.",
+        "words": [
+          ["eğer"],
+          ["değilse"],
+          ["ile"],
+          ["para", "madeni para"],
+          ["siz, insan"],
+          ["-meli, zorunda"],
+          ["ödemek", "ödemek"],
+          ["ile"],
+          ["aşağılanma", "aşağılanma"],
+          ["-in"],
+          ["ruh, gurur", "ruh"],
+          ["karşılığında"],
+          ["her"],
+          ["iyilik, yardım", "yarar, yardım"],
+          ["alınan, görülen", "almak"],
+          ["(at the hands of: elinden)"],
+          ["(at the hands of: elinden)"],
+          ["(at the hands of: elinden)", "el"],
+          ["(at the hands of: elinden)"],
+          ["hayırseverlik", "hayırseverlik"]
+        ],
+        "units": ["-in elinden, tarafından", "ödemek zorundasınız (zorunluluk)"]
+      },
+      {
+        "text": "Nasıl Sezar’ın bir Brutus’ü varsa, her sadaka yatağının banyo diye bir haracı, her somun ekmeğin de özel hayatınızı didikleyen bir sorgu diye bir karşılığı vardır.",
+        "words": [
+          ["gibi, nasıl ki"],
+          ["Sezar (Romalı önder)"],
+          ["vardı, sahipti", "sahip olmak"],
+          ["onun (erkek)"],
+          ["Brutus (Sezar’ı öldürenlerden)"],
+          ["her"],
+          ["yatak", "yatak"],
+          ["-in"],
+          ["sadaka, hayır", "hayır, sadaka"],
+          ["-meli"],
+          ["olmalı", "sahip olmak"],
+          ["onun"],
+          ["haraç, bedel", "geçiş ücreti, bedel"],
+          ["olarak, diye"],
+          ["bir"],
+          ["banyo", "banyo"],
+          ["her"],
+          ["somun", "somun"],
+          ["(loaf of bread: somun ekmek)"],
+          ["ekmek", "ekmek"],
+          ["onun"],
+          ["karşılık, bedel", "karşılık, tazminat"],
+          ["olarak, diye"],
+          ["bir"],
+          ["özel", "özel"],
+          ["ve"],
+          ["kişisel", "kişisel"],
+          ["sorgu", "sorgulama, engizisyon"]
+        ],
+        "units": ["somun ekmek", "olmalı (zorunluluk)"]
+      },
+      {
+        "text": "Bu yüzden kanunun konuğu olmak daha iyidir; kanun, kurallarla yürüse de bir beyefendinin özel işlerine gereğinden fazla burnunu sokmaz.",
+        "words": [
+          ["bu yüzden (eski)"],
+          ["(biçimsel özne)"],
+          ["-dir"],
+          ["daha iyi", "iyi"],
+          ["(mastar eki: -mek)"],
+          ["olmak"],
+          ["bir"],
+          ["konuk", "konuk"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["kanun", "kanun, yasa"],
+          ["ki o"],
+          ["-se de"],
+          ["yürütülen", "yürütmek"],
+          ["ile, göre"],
+          ["kurallar", "kural"],
+          ["(does not meddle: karışmaz)"],
+          ["(does not meddle: karışmaz)"],
+          ["karışmak", "karışmak, burnunu sokmak"],
+          ["gereğinden fazla", "gereğinden fazla"],
+          ["-e"],
+          ["bir"],
+          ["beyefendinin", "beyefendi"],
+          ["özel", "özel"],
+          ["işler", "iş, mesele"]
+        ],
+        "units": ["-e karışmak, burnunu sokmak", "özel işler, özel hayat"]
+      }
+    ],
+    [
+      {
+        "text": "Ada’ya gitmeye karar veren Soapy, hemen bu arzusunu gerçekleştirmeye koyuldu.",
+        "words": [
+          ["Soapy"],
+          ["(having decided: karar vermiş olarak)"],
+          ["(having decided: karar vermiş olarak)", "karar vermek"],
+          ["(mastar eki: -mek)"],
+          ["gitmek", "gitmek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Ada", "ada"],
+          ["(at once: hemen)"],
+          ["(at once: hemen)", "bir kez"],
+          ["(set about: girişti)", "koymak, başlamak"],
+          ["(set about: girişti)"],
+          ["gerçekleştirmeye", "gerçekleştirmek, başarmak"],
+          ["onun (erkek)"],
+          ["arzu", "arzu, istek"]
+        ],
+        "units": ["hemen, derhal", "-e girişmek, koyulmak", "karar verince (önce olmuş eylem)"]
+      },
+      {
+        "text": "Bunu yapmanın birçok kolay yolu vardı.",
+        "words": [
+          ["(there were: vardı)"],
+          ["(there were: vardı)"],
+          ["birçok"],
+          ["kolay", "kolay"],
+          ["yollar", "yol"],
+          ["-in"],
+          ["yapmanın", "yapmak"],
+          ["bunu"]
+        ]
+      },
+      {
+        "text": "En hoşu, pahalı bir lokantada keyfine göre yemek, sonra da parası olmadığını bildirip sessiz sedasız, patırtısız bir polise teslim edilmekti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["en hoş", "hoş"],
+          ["-di"],
+          ["(mastar eki: -mek)"],
+          ["yemek yemek", "akşam yemeği yemek"],
+          ["lüks içinde", "lüks içinde"],
+          ["-de"],
+          ["bir, herhangi bir"],
+          ["pahalı", "pahalı"],
+          ["lokanta", "lokanta"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["-dikten sonra"],
+          ["bildirdikten", "bildirmek, ilan etmek"],
+          ["borcunu ödeyemezlik", "ödeme güçsüzlüğü, iflas"],
+          ["(be handed over: teslim edilmek)"],
+          ["(be handed over: teslim edilmek)", "elden vermek, uzatmak"],
+          ["(be handed over: teslim edilmek)"],
+          ["sessizce", "sessizce"],
+          ["ve"],
+          ["-siz"],
+          ["patırtı, gürültü", "patırtı, velvele"],
+          ["-e"],
+          ["bir"],
+          ["polis", "polis memuru"]
+        ],
+        "units": ["teslim etmek", "teslim edilmek (edilgen)"]
+      },
+      {
+        "text": "Gerisini anlayışlı bir sulh hâkimi hallederdi.",
+        "words": [
+          ["bir"],
+          ["anlayışlı, uysal", "yardımsever, uysal"],
+          ["sulh hâkimi", "sulh hâkimi"],
+          ["(would do: yapardı)"],
+          ["yapmak, halletmek", "yapmak"],
+          ["(belirli tanımlık)"],
+          ["geri kalan", "geri kalan"]
+        ],
+        "units": ["gerisini halletmek", "yapardı (varsayılan durum)"]
+      }
+    ],
+    [
+      {
+        "text": "Soapy bankından kalktı, ağır ağır meydandan çıktı, Broadway ile Fifth Avenue’nun birleştiği yerdeki dümdüz asfalt denizini geçti.",
+        "words": [
+          ["Soapy"],
+          ["bıraktı, ayrıldı", "ayrılmak"],
+          ["onun (erkek)"],
+          ["bank", "bank"],
+          ["ve"],
+          ["ağır ağır yürüdü", "gezinmek, ağır ağır yürümek"],
+          ["dışarı"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["meydan", "meydan"],
+          ["ve"],
+          ["bir yandan öbür yana"],
+          ["(belirli tanımlık)"],
+          ["dümdüz", "düz"],
+          ["deniz", "deniz"],
+          ["-in"],
+          ["asfalt", "asfalt"],
+          ["-diği yerde"],
+          ["Broadway (New York’ta cadde)"],
+          ["ve"],
+          ["Fifth Avenue (New York’ta cadde)"],
+          ["(Fifth Avenue: New York’ta cadde)"],
+          ["akar", "akmak"],
+          ["birbirine, birlikte", "birlikte"]
+        ],
+        "units": ["-den dışarı"]
+      },
+      {
+        "text": "Broadway’den yukarı saptı ve üzümün, ipekböceğinin ve protoplazmanın en seçkin ürünlerinin her gece bir araya geldiği ışıl ışıl bir lokantanın önünde durdu.",
+        "words": [
+          ["yukarı doğru"],
+          ["Broadway"],
+          ["o (erkek)"],
+          ["saptı, döndü", "dönmek"],
+          ["ve"],
+          ["durdu", "durmak"],
+          ["-de, önünde"],
+          ["bir"],
+          ["ışıl ışıl", "parıldayan"],
+          ["lokanta", "kafe, lokanta"],
+          ["ki orada"],
+          ["(are gathered: toplanır)"],
+          ["(are gathered: toplanır)", "toplamak"],
+          ["bir araya", "birlikte"],
+          ["her gece", "her gece"],
+          ["(belirli tanımlık)"],
+          ["en seçkin", "seçkin, kaliteli"],
+          ["ürünler", "ürün"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["üzüm (şarap)", "üzüm"],
+          ["(belirli tanımlık)"],
+          ["ipekböceği (ipek giysiler)", "ipekböceği"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["protoplazma (seçkin insanlar)", "protoplazma, canlı madde"]
+        ],
+        "units": ["bir araya toplamak", "toplanır (edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Soapy, yeleğinin en alt düğmesinden yukarısı için kendine güveniyordu.",
+        "words": [
+          ["Soapy"],
+          ["vardı, duyuyordu", "sahip olmak"],
+          ["güven", "güven"],
+          ["-e"],
+          ["kendine"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["en alt", "alçak, aşağı"],
+          ["düğme", "düğme"],
+          ["-in"],
+          ["onun (erkek)"],
+          ["yelek", "yelek"],
+          ["yukarı doğru", "yukarı doğru"]
+        ],
+        "units": ["-e güvenmek"]
+      },
+      {
+        "text": "Tıraşlıydı, ceketi düzgündü; hazır bağlanmış, tertemiz siyah kravatını da bir Şükran Günü’nde misyoner bir hanım armağan etmişti.",
+        "words": [
+          ["o (erkek)"],
+          ["-di"],
+          ["tıraşlı", "tıraşlı"],
+          ["ve"],
+          ["onun (erkek)"],
+          ["ceket", "ceket, palto"],
+          ["-di"],
+          ["düzgün", "düzgün, uygun"],
+          ["ve"],
+          ["onun (erkek)"],
+          ["derli toplu", "düzgün, derli toplu"],
+          ["siyah", "siyah"],
+          ["hazır bağlanmış", "hazır bağlanmış"],
+          ["(uzun) kravat", "düz bağlanan uzun kravat"],
+          ["(had been presented: armağan edilmişti)"],
+          ["(had been presented: armağan edilmişti)"],
+          ["(had been presented: armağan edilmişti)", "armağan etmek, sunmak"],
+          ["-e"],
+          ["ona (erkek)"],
+          ["tarafından"],
+          ["bir"],
+          ["hanım", "hanım"],
+          ["misyoner", "misyoner"],
+          ["-de"],
+          ["(Thanksgiving Day: Şükran Günü)"],
+          ["(Thanksgiving Day: Şükran Günü)"]
+        ],
+        "units": ["Şükran Günü", "armağan edilmişti (daha önce olmuş, edilgen)"]
+      },
+      {
+        "text": "Kuşku uyandırmadan lokantadaki bir masaya ulaşabilirse başarı onundu.",
+        "words": [
+          ["eğer"],
+          ["o (erkek)"],
+          ["-ebilse"],
+          ["ulaşmak", "ulaşmak"],
+          ["bir"],
+          ["masa", "masa"],
+          ["-deki"],
+          ["(belirli tanımlık)"],
+          ["lokanta", "lokanta"],
+          ["kuşku uyandırmadan", "kuşkulanılmayan"],
+          ["başarı", "başarı"],
+          ["(would be: olurdu)"],
+          ["(would be: olurdu)"],
+          ["onunki, onun"]
+        ],
+        "units": ["ulaşabilse (olanak, koşul)", "olurdu (koşula bağlı sonuç)"]
+      },
+      {
+        "text": "Masanın üstünde görünecek olan kısmı garsonun aklında hiçbir kuşku uyandırmazdı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["kısım", "kısım, parça"],
+          ["-in"],
+          ["onun (erkek)"],
+          ["-en, ki o"],
+          ["(would show: görünecek)"],
+          ["görünmek", "görünmek"],
+          ["üstünde"],
+          ["(belirli tanımlık)"],
+          ["masa", "masa"],
+          ["(would raise: uyandırırdı)"],
+          ["uyandırmak", "uyandırmak, doğurmak"],
+          ["hiçbir"],
+          ["kuşku", "kuşku"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["garsonun", "garson"],
+          ["akıl", "zihin, akıl"]
+        ],
+        "units": [
+          "kuşku uyandırmak",
+          "görünecek olan (varsayılan durum)",
+          "uyandırırdı (varsayılan durum)"
+        ]
+      },
+      {
+        "text": "Kızarmış bir yaban ördeği, diye düşündü Soapy, tam yerinde olurdu; yanında bir şişe Chablis, ardından Camembert peyniri, küçük bir fincan kahve ve bir puro.",
+        "words": [
+          ["bir"],
+          ["kızarmış", "fırında kızarmış"],
+          ["yeşilbaş", "yeşilbaş ördek"],
+          ["ördek", "ördek"],
+          ["düşündü", "düşünmek"],
+          ["Soapy"],
+          ["(would be: olurdu)"],
+          ["(would be: olurdu)"],
+          ["aşağı yukarı", "aşağı yukarı"],
+          ["(belirli tanımlık)"],
+          ["uygun şey", "şey"],
+          ["ile, yanında"],
+          ["bir"],
+          ["şişe", "şişe"],
+          ["(bottle of: bir şişe)"],
+          ["Chablis (beyaz Fransız şarabı)"],
+          ["ve"],
+          ["sonra", "sonra"],
+          ["Camembert (Fransız peyniri)"],
+          ["bir"],
+          ["küçük fincan kahve", "küçük kahve fincanı"],
+          ["ve"],
+          ["bir"],
+          ["puro", "puro"]
+        ],
+        "units": ["tam uygun şey, tam yerinde", "olurdu (varsayılan durum)"]
+      },
+      {
+        "text": "Puro için bir dolar yeterdi.",
+        "words": [
+          ["bir"],
+          ["dolar", "dolar"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["puro", "puro"],
+          ["(would be: olurdu)"],
+          ["(would be: olurdu)"],
+          ["yeterli", "yeterli"]
+        ],
+        "units": ["olurdu (varsayılan durum)"]
+      },
+      {
+        "text": "Toplam hesap, lokanta yönetimini öyle dehşetli bir intikam gösterisine kışkırtacak kadar yüksek olmazdı; yine de bu yemek onu tok ve mutlu bir halde kış sığınağına uğurlardı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["toplam", "toplam"],
+          ["(would not be: olmazdı)"],
+          ["(would not be: olmazdı)"],
+          ["(would not be: olmazdı)"],
+          ["o kadar"],
+          ["yüksek", "yüksek"],
+          ["(so … as to: -ecek kadar)"],
+          ["(so … as to: -ecek kadar)"],
+          ["(call forth: yol açmak)", "çağırmak"],
+          ["(call forth: yol açmak)"],
+          ["herhangi bir"],
+          ["en üst düzeyde", "en yüksek, üstün"],
+          ["gösteri, belirti", "belirti, dışavurum"],
+          ["-in"],
+          ["intikam", "intikam"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["lokanta", "kafe, lokanta"],
+          ["yönetim", "yönetim"],
+          ["ve"],
+          ["yine de", "yine de"],
+          ["(belirli tanımlık)"],
+          ["yemek, et", "et"],
+          ["(would leave: bırakırdı)"],
+          ["(bir halde) bırakmak", "bırakmak"],
+          ["onu (erkek)"],
+          ["doymuş, tok", "dolu, doymuş"],
+          ["ve"],
+          ["mutlu", "mutlu"],
+          ["için"],
+          ["(belirli tanımlık)"],
+          ["yolculuk", "yolculuk"],
+          ["-e"],
+          ["onun (erkek)"],
+          ["kış, kışlık", "kış"],
+          ["sığınak", "sığınak"]
+        ],
+        "units": [
+          "-ecek kadar yüksek (derece ve sonuç)",
+          "-e yol açmak, uyandırmak",
+          "yine de, buna karşın",
+          "olmazdı (varsayılan durum)",
+          "bırakırdı (varsayılan durum)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ama Soapy lokantanın kapısından adımını atar atmaz şef garsonun gözü yıpranmış pantolonuna ve dökülen ayakkabılarına takıldı.",
+        "words": [
+          ["ama"],
+          ["-ince, -irken"],
+          ["Soapy"],
+          ["(set foot: adım attı)", "koymak"],
+          ["ayak", "ayak"],
+          ["içine"],
+          ["(belirli tanımlık)"],
+          ["lokanta", "lokanta"],
+          ["kapı", "kapı"],
+          ["(belirli tanımlık)"],
+          ["baş, şef", "baş, şef"],
+          ["garsonun", "garson"],
+          ["göz", "göz"],
+          ["(fell upon: -e takıldı)", "düşmek"],
+          ["-e, üzerine"],
+          ["onun (erkek)"],
+          ["yıpranmış, saçaklanmış", "yıpranmış, tiftiklenmiş"],
+          ["pantolon", "pantolon"],
+          ["ve"],
+          ["dökülen, perişan", "çökmüş"],
+          ["ayakkabılar", "ayakkabı"]
+        ],
+        "units": ["-e adım atmak", "şef garson", "gözü -e takılmak"]
+      },
+      {
+        "text": "Güçlü, hazır eller onu geri çevirdi, sessizce ve aceleyle kaldırıma çıkardı; böylece tehlikedeki ördeği alçakça bir sondan kurtardı.",
+        "words": [
+          ["güçlü", "güçlü"],
+          ["ve"],
+          ["hazır", "hazır"],
+          ["eller", "el"],
+          ["döndürdü", "döndürmek, çevirmek"],
+          ["onu (erkek)"],
+          ["(turned about: geri çevirdi)"],
+          ["ve"],
+          ["götürdü", "taşımak, götürmek"],
+          ["onu (erkek)"],
+          ["içinde"],
+          ["sessizlik", "sessizlik"],
+          ["ve"],
+          ["acele", "acele"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["kaldırım", "kaldırım"],
+          ["ve"],
+          ["önledi", "önlemek, savuşturmak"],
+          ["(belirli tanımlık)"],
+          ["alçakça, onursuz", "alçakça, onursuz"],
+          ["yazgı, son", "yazgı"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["tehdit altındaki", "tehdit altında"],
+          ["yeşilbaş ördek", "yeşilbaş ördek"]
+        ],
+        "units": ["geriye döndürmek"]
+      }
+    ],
+    [
+      {
+        "text": "Soapy Broadway’den ayrılıp bir yan sokağa saptı.",
+        "words": [["Soapy"], ["saptı", "dönmek"], ["-den ayrılıp"], ["Broadway"]],
+        "units": ["(yoldan) sapmak, ayrılmak"]
+      },
+      {
+        "text": "Anlaşılan o imrenilen adaya giden yolu, damak zevkine hitap eden bir yol olmayacaktı.",
+        "words": [
+          ["(biçimsel özne)"],
+          ["göründü", "gibi görünmek"],
+          ["-diği, ki"],
+          ["onun (erkek)"],
+          ["yol, güzergâh", "güzergâh, yol"],
+          ["-e giden"],
+          ["(belirli tanımlık)"],
+          ["imrenilen", "göz dikilen, imrenilen"],
+          ["ada", "ada"],
+          ["(was not to be: olmayacaktı)"],
+          ["(was not to be: olmayacaktı)"],
+          ["(was not to be: olmayacaktı)"],
+          ["(was not to be: olmayacaktı)"],
+          ["bir"],
+          ["damak zevkine uygun", "zevkine düşkünlere özgü"],
+          ["(yol yerine geçer) olanı"]
+        ],
+        "units": ["olmayacaktı (önceden belirlenmiş gelecek)"]
+      },
+      {
+        "text": "Mahpusluğa girmenin başka bir yolunu bulmak gerekiyordu.",
+        "words": [
+          ["bir"],
+          ["başka"],
+          ["yol", "yol"],
+          ["-in"],
+          ["girmenin", "girmek"],
+          ["hapishane (şaka yollu)", "araf, hapishane"],
+          ["-meli"],
+          ["(must be thought of: bulunmalı)"],
+          ["(must be thought of: bulunmalı)", "düşünmek"],
+          ["(thought of: bulunmuş)"]
+        ],
+        "units": ["(aklına getirip) bulmak, düşünmek", "düşünülmeli (zorunluluk, edilgen)"]
+      }
+    ],
+    [
+      {
+        "text": "Sixth Avenue’nun bir köşesinde, kalın vitrin camının ardındaki elektrik ışıkları ve ustaca dizilmiş mallar bir mağaza vitrinini göze çarpar kılıyordu.",
+        "words": [
+          ["-de"],
+          ["bir"],
+          ["köşe", "köşe"],
+          ["-in"],
+          ["Sixth Avenue (New York’ta cadde)"],
+          ["(Sixth Avenue: New York’ta cadde)"],
+          ["elektrikli", "elektrikli"],
+          ["ışıklar", "ışık"],
+          ["ve"],
+          ["ustaca", "ustaca, kurnazca"],
+          ["sergilenen", "sergilenen"],
+          ["mallar", "satılık mallar"],
+          ["arkasında"],
+          ["kalın vitrin camı", "kalın düz cam"],
+          ["kılıyordu", "(bir hale) getirmek"],
+          ["bir"],
+          ["mağaza, dükkân", "dükkân"],
+          ["vitrin", "pencere, vitrin"],
+          ["göze çarpan", "göze çarpan"]
+        ],
+        "units": ["vitrin"]
+      },
+      {
+        "text": "Soapy bir parke taşı aldı ve cama fırlattı.",
+        "words": [
+          ["Soapy"],
+          ["aldı", "almak"],
+          ["bir"],
+          ["parke taşı", "parke taşı, arnavutkaldırımı taşı"],
+          ["ve"],
+          ["fırlattı", "hızla fırlatmak, çarpmak"],
+          ["onu"],
+          ["içinden"],
+          ["(belirli tanımlık)"],
+          ["cam", "cam"]
+        ]
+      },
+      {
+        "text": "En önde bir polis, insanlar köşeyi dönüp koşarak geldiler.",
+        "words": [
+          ["insanlar", "insanlar"],
+          ["geldi", "gelmek"],
+          ["koşarak", "koşmak"],
+          ["(köşeyi) dönerek"],
+          ["(belirli tanımlık)"],
+          ["köşe", "köşe"],
+          ["bir"],
+          ["polis", "polis memuru"],
+          ["(in the lead: en önde)"],
+          ["(in the lead: en önde)"],
+          ["(in the lead: en önde)", "öncülük, ön sıra"]
+        ],
+        "units": ["en önde, başta", "köşeyi dönünce"]
+      },
+      {
+        "text": "Soapy elleri cebinde kıpırdamadan durdu ve pirinç düğmeleri görünce gülümsedi.",
+        "words": [
+          ["Soapy"],
+          ["durdu", "ayakta durmak"],
+          ["kıpırdamadan", "kıpırdamadan"],
+          ["ile, olarak"],
+          ["onun (erkek)"],
+          ["eller", "el"],
+          ["-de"],
+          ["onun (erkek)"],
+          ["cepler", "cep"],
+          ["ve"],
+          ["gülümsedi", "gülümsemek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["görüntü, görme", "görme, görüntü"],
+          ["-in"],
+          ["pirinç (metal)", "pirinç alaşımı"],
+          ["düğmeler", "düğme"]
+        ],
+        "units": ["kıpırdamadan durmak", "-i görünce", "pirinç düğmeler (polis üniforması)"]
+      }
+    ],
+    [
+      {
+        "text": "“Bunu yapan adam nerede?” diye sordu polis memuru heyecanla.",
+        "words": [
+          ["nerede"],
+          ["(belirli tanımlık)"],
+          ["adam", "adam"],
+          ["-en, ki o"],
+          ["yapan (did yerine)", "yapmak"],
+          ["bunu, onu"],
+          ["sordu", "sormak, soruşturmak"],
+          ["(belirli tanımlık)"],
+          ["polis memuru", "polis memuru"],
+          ["heyecanla", "heyecanla"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Benim bu işle bir ilgim olabileceği hiç aklınıza gelmiyor mu?” dedi Soapy; sesinde iğneleme yok değildi ama talihini selamlayan biri gibi dostçaydı.",
+        "words": [
+          ["-mıyor musunuz"],
+          ["siz"],
+          ["(figure out: akıl etmek)", "hesaplamak, düşünmek"],
+          ["(figure out: akıl etmek)"],
+          ["-diğini"],
+          ["ben"],
+          ["(might have had: olmuş olabilir)"],
+          ["(might have had: olmuş olabilir)"],
+          ["(might have had: olmuş olabilir)", "sahip olmak"],
+          ["bir şey"],
+          ["(mastar eki: -mek)"],
+          ["(had something to do with: ilgisi vardı)", "yapmak"],
+          ["ile"],
+          ["bununla, onunla"],
+          ["dedi", "demek"],
+          ["Soapy"],
+          ["değil"],
+          ["-siz"],
+          ["iğneleme", "iğneleme, alay"],
+          ["ama"],
+          ["dostça", "dostça"],
+          ["gibi"],
+          ["insan, biri"],
+          ["selamlar", "selamlamak"],
+          ["iyi", "iyi"],
+          ["talih", "talih"]
+        ],
+        "units": [
+          "akıl etmek, çözmek",
+          "ile bir ilgisi olmak",
+          "olmuş olabilir (geçmişe dair olasılık)",
+          "iyi talih"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Polisin aklı, Soapy’yi bir ipucu olarak bile kabul etmedi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polisin", "polis memuru"],
+          ["akıl", "zihin, akıl"],
+          ["reddetti", "reddetmek"],
+          ["(mastar eki: -mek)"],
+          ["kabul etmek", "kabul etmek"],
+          ["Soapy"],
+          ["bile", "bile"],
+          ["olarak"],
+          ["bir"],
+          ["ipucu", "ipucu"]
+        ]
+      },
+      {
+        "text": "Vitrin kıran adamlar, kanunun adamlarıyla sohbet etmek için orada kalmaz.",
+        "words": [
+          ["adamlar", "adam"],
+          ["-en, ki onlar"],
+          ["kırar", "parçalamak, kırmak"],
+          ["vitrinler, camlar", "pencere, vitrin"],
+          ["(do not remain: kalmazlar)"],
+          ["(do not remain: kalmazlar)"],
+          ["kalmak", "kalmak"],
+          ["-mek için"],
+          ["görüşmek, konuşmak", "görüşmek, pazarlık etmek"],
+          ["ile"],
+          ["(belirli tanımlık)"],
+          ["kanunun", "kanun, yasa"],
+          ["emir kulları, adamlar", "emir kulu, uşak"]
+        ],
+        "units": ["kanunun adamları, polisler (şaka yollu)"]
+      },
+      {
+        "text": "Tabanları yağlarlar.",
+        "words": [
+          ["onlar"],
+          ["(take to their heels: kaçarlar)", "almak"],
+          ["(take to their heels: kaçarlar)"],
+          ["onların"],
+          ["(take to their heels: kaçarlar)", "topuk"]
+        ],
+        "units": ["tabanları yağlamak, kaçmak"]
+      },
+      {
+        "text": "Polis, sokağın biraz aşağısında tramvaya yetişmek için koşan bir adam gördü.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["gördü", "görmek"],
+          ["bir"],
+          ["adam", "adam"],
+          ["yarı", "yarı yarıya"],
+          ["yol", "yol"],
+          ["aşağısında, ilerisinde"],
+          ["(belirli tanımlık)"],
+          ["blok (iki sokak arası)", "iki sokak arası, blok"],
+          ["koşan", "koşmak"],
+          ["-mek için"],
+          ["yetişmek", "yetişmek, yakalamak"],
+          ["bir"],
+          ["tramvay", "tramvay, araba"]
+        ],
+        "units": ["-in ortalarında, yarı yolunda", "tramvaya yetişmek (eski)"]
+      },
+      {
+        "text": "Copunu çekip kovalamacaya katıldı.",
+        "words": [
+          ["ile"],
+          ["çekilmiş", "çekilmiş"],
+          ["cop", "sopa, cop"],
+          ["o (erkek)"],
+          ["katıldı", "katılmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["kovalamaca", "kovalama, takip"]
+        ],
+        "units": ["-e katılmak"]
+      },
+      {
+        "text": "İki denemesi de boşa giden Soapy, içi tiksintiyle dolu, aylak aylak yürüdü.",
+        "words": [
+          ["Soapy"],
+          ["ile"],
+          ["tiksinti", "tiksinti"],
+          ["-de"],
+          ["onun (erkek)"],
+          ["yürek", "yürek, kalp"],
+          ["aylak aylak yürüdü", "aylaklık etmek"],
+          ["(yol) boyunca"],
+          ["iki kez", "iki kez"],
+          ["başarısız", "başarısız"]
+        ],
+        "units": ["aylak aylak yürümek"]
+      }
+    ],
+    [
+      {
+        "text": "Sokağın karşı tarafında pek iddialı olmayan bir lokanta vardı.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["karşı", "karşı"],
+          ["taraf", "taraf, yan"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["sokak", "sokak"],
+          ["vardı"],
+          ["bir"],
+          ["lokanta", "lokanta"],
+          ["-li, sahibi"],
+          ["hiç, olmayan"],
+          ["büyük", "büyük"],
+          ["iddia, gösteriş", "iddia, gösteriş"]
+        ],
+        "units": ["pek iddialı olmayan"]
+      },
+      {
+        "text": "Büyük iştahlara ve mütevazı keselere hizmet ederdi.",
+        "words": [
+          ["o"],
+          ["hizmet ederdi", "hizmet vermek"],
+          ["-e"],
+          ["büyük", "büyük"],
+          ["iştahlar", "iştah"],
+          ["ve"],
+          ["mütevazı", "mütevazı, sınırlı"],
+          ["keseler", "para kesesi"]
+        ],
+        "units": ["-e hizmet etmek, hitap etmek"]
+      },
+      {
+        "text": "Tabakları da havası da ağırdı; çorbası da örtüleri de incecikti.",
+        "words": [
+          ["onun"],
+          ["tabak çanak", "tabak çanak"],
+          ["ve"],
+          ["hava", "hava, ortam"],
+          ["-di"],
+          ["kalın, ağır", "kalın, yoğun"],
+          ["onun"],
+          ["çorba", "çorba"],
+          ["ve"],
+          ["masa örtüleri", "sofra örtüleri, peçeteler"],
+          ["ince, sulu", "ince, sulu"]
+        ]
+      },
+      {
+        "text": "Soapy suçlayıcı ayakkabılarıyla her şeyi ele veren pantolonunu buraya kimse karşı çıkmadan soktu.",
+        "words": [
+          ["içine"],
+          ["bu"],
+          ["yer", "yer"],
+          ["Soapy"],
+          ["götürdü", "götürmek"],
+          ["onun (erkek)"],
+          ["suçlayıcı", "suçlayıcı"],
+          ["ayakkabılar", "ayakkabı"],
+          ["ve"],
+          ["ele veren", "ele veren, açığa vuran"],
+          ["pantolon", "pantolon"],
+          ["-meden"],
+          ["karşı çıkma", "itiraz, meydan okuma"]
+        ]
+      },
+      {
+        "text": "Bir masaya oturdu; biftek, gözleme, lokma ve turta yiyip bitirdi.",
+        "words": [
+          ["-de"],
+          ["bir"],
+          ["masa", "masa"],
+          ["o (erkek)"],
+          ["oturdu", "oturmak"],
+          ["ve"],
+          ["yiyip bitirdi", "tüketmek, yiyip bitirmek"],
+          ["biftek", "biftek"],
+          ["tavada gözlemeler", "kalın tava gözlemesi"],
+          ["halka lokmalar", "halka şeklinde tatlı lokma"],
+          ["ve"],
+          ["turta", "turta"]
+        ]
+      },
+      {
+        "text": "Sonra da garsona, en ufak madeni parayla bile tanışıklığı olmadığı gerçeğini açıkladı.",
+        "words": [
+          ["ve"],
+          ["sonra", "sonra"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["garson", "garson"],
+          ["(he yerine baskı hatası: o)"],
+          ["açığa vurdu", "açığa vurmak, ele vermek"],
+          ["(belirli tanımlık)"],
+          ["gerçek", "gerçek, olgu"],
+          ["-diği"],
+          ["(belirli tanımlık)"],
+          ["en ufak", "ufacık, minicik"],
+          ["madeni para", "madeni para"],
+          ["ve, ile"],
+          ["kendisi"],
+          ["-di"],
+          ["yabancılar", "yabancı"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Hadi, iş başına, bir polis çağırın,” dedi Soapy.",
+        "words": [
+          ["hadi", "haydi, şimdi"],
+          ["(get busy: işe koyulun)", "olmak"],
+          ["meşgul", "meşgul"],
+          ["ve"],
+          ["çağırın", "çağırmak"],
+          ["bir"],
+          ["polis (argo)", "polis, aynasız"],
+          ["dedi", "demek"],
+          ["Soapy"]
+        ],
+        "units": ["işe koyulmak"]
+      },
+      {
+        "text": "“Bir beyefendiyi de bekletmeyin.”",
+        "words": [
+          ["ve"],
+          ["-meyin"],
+          ["(keep waiting: bekletmek)", "(bir halde) tutmak"],
+          ["bir"],
+          ["beyefendi", "beyefendi"],
+          ["bekler halde", "beklemek"]
+        ],
+        "units": ["birini bekletmek"]
+      }
+    ],
+    [
+      {
+        "text": "“Size polis falan yok,” dedi garson; sesi tereyağlı çörek gibi yumuşak, gözü Manhattan kokteylindeki kiraz gibi kıpkırmızıydı.",
+        "words": [
+          ["hiç, yok"],
+          ["polis (argo)", "polis, aynasız"],
+          ["için"],
+          ["(you: siz) (argo)"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["garson", "garson"],
+          ["ile, -li"],
+          ["bir"],
+          ["ses", "ses"],
+          ["gibi"],
+          ["tereyağı", "tereyağı"],
+          ["çörekler", "kek, çörek"],
+          ["ve"],
+          ["bir"],
+          ["göz", "göz"],
+          ["gibi"],
+          ["(belirli tanımlık)"],
+          ["kiraz", "kiraz"],
+          ["-deki"],
+          ["bir"],
+          ["Manhattan (viskili kokteyl)"],
+          ["kokteyl", "kokteyl"]
+        ]
+      },
+      {
+        "text": "“Hey, Con!”",
+        "words": [["hey"], ["Con (erkek adı)"]]
+      }
+    ],
+    [
+      {
+        "text": "İki garson Soapy’yi tertemiz bir hareketle, sol kulağının üstüne, taş gibi kaldırıma fırlattı.",
+        "words": [
+          ["ustaca, düzgünce", "düzgünce, ustaca"],
+          ["üzerine"],
+          ["onun (erkek)"],
+          ["sol", "sol"],
+          ["kulak", "kulak"],
+          ["üzerine"],
+          ["(belirli tanımlık)"],
+          ["katı, duygusuz", "katı, duygusuz"],
+          ["kaldırım", "kaldırım"],
+          ["iki"],
+          ["garsonlar", "garson"],
+          ["fırlattı", "fırlatmak"],
+          ["Soapy"]
+        ]
+      },
+      {
+        "text": "Marangoz metresi gibi eklem eklem açılarak doğruldu ve giysilerinin tozunu silkeledi.",
+        "words": [
+          ["o (erkek)"],
+          ["ayağa kalktı", "ayağa kalkmak"],
+          ["eklem", "eklem"],
+          ["(joint by joint: eklem eklem)"],
+          ["eklem", "eklem"],
+          ["gibi"],
+          ["bir"],
+          ["marangozun", "marangoz"],
+          ["(katlanır) metre", "cetvel"],
+          ["açılır", "açılmak"],
+          ["ve"],
+          ["(vurarak) silkeledi", "vurmak, dövmek"],
+          ["(belirli tanımlık)"],
+          ["toz", "toz"],
+          ["-den"],
+          ["onun (erkek)"],
+          ["giysiler", "giysiler"]
+        ],
+        "units": ["eklem eklem", "katlanır marangoz metresi"]
+      },
+      {
+        "text": "Tutuklanmak artık yalnızca tozpembe bir düş gibiydi.",
+        "words": [
+          ["tutuklanma", "tutuklama"],
+          ["göründü", "gibi görünmek"],
+          ["yalnızca", "yalnızca"],
+          ["bir"],
+          ["tozpembe", "pembe, tozpembe"],
+          ["düş", "düş, rüya"]
+        ]
+      },
+      {
+        "text": "Ada çok uzaklarda görünüyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["Ada", "ada"],
+          ["göründü", "gibi görünmek"],
+          ["çok", "çok"],
+          ["uzak", "uzakta"],
+          ["uzakta", "uzakta"]
+        ],
+        "units": ["çok uzakta"]
+      },
+      {
+        "text": "İki kapı ötedeki eczanenin önünde duran bir polis güldü ve sokaktan aşağı yürüyüp gitti.",
+        "words": [
+          ["bir"],
+          ["polis", "polis memuru"],
+          ["-en, ki o"],
+          ["duran", "ayakta durmak"],
+          ["önünde"],
+          ["bir"],
+          ["ilaç", "ilaç"],
+          ["mağaza, dükkân", "mağaza, dükkân"],
+          ["iki"],
+          ["kapı", "kapı"],
+          ["ötede", "uzakta"],
+          ["güldü", "gülmek"],
+          ["ve"],
+          ["yürüdü", "yürümek"],
+          ["aşağı doğru"],
+          ["(belirli tanımlık)"],
+          ["sokak", "sokak"]
+        ],
+        "units": ["eczane", "iki kapı ötede"]
+      }
+    ],
+    [
+      {
+        "text": "Soapy’nin tutuklanmaya yeniden kur yapacak cesareti bulması için beş sokak yürümesi gerekti.",
+        "words": [
+          ["beş"],
+          ["blok (sokak arası)", "iki sokak arası, blok"],
+          ["Soapy"],
+          ["yol aldı", "yol almak"],
+          ["-meden önce"],
+          ["onun (erkek)"],
+          ["cesaret", "cesaret"],
+          ["izin verdi", "izin vermek"],
+          ["ona (erkek)"],
+          ["(mastar eki: -mek)"],
+          ["kur yapmak, peşinden koşmak", "kur yapmak"],
+          ["yakalanma", "yakalama, yakalanma"],
+          ["yeniden", "yeniden"]
+        ]
+      },
+      {
+        "text": "Bu kez karşısına, budalaca kendi kendine “çantada keklik” dediği bir fırsat çıktı.",
+        "words": [
+          ["bu"],
+          ["kez", "kez"],
+          ["(belirli tanımlık)"],
+          ["fırsat", "fırsat"],
+          ["sundu", "sunmak"],
+          ["-diği şeyi"],
+          ["o (erkek)"],
+          ["budalaca", "budalaca"],
+          ["adlandırdı", "adlandırmak"],
+          ["-e"],
+          ["kendi kendine"],
+          ["bir"],
+          ["çantada keklik (argo)", "çok kolay iş, çantada keklik"]
+        ],
+        "units": ["bu kez"]
+      },
+      {
+        "text": "Sade ve hoş görünüşlü genç bir kadın bir vitrinin önünde durmuş, sergilenen tıraş taslarıyla hokka takımlarına canlı bir ilgiyle bakıyordu; vitrinin iki metre kadar ötesinde de sert tavırlı, iriyarı bir polis yangın musluğuna yaslanmıştı.",
+        "words": [
+          ["bir"],
+          ["genç", "genç"],
+          ["kadın", "kadın"],
+          ["-li, sahibi"],
+          ["bir"],
+          ["sade, ağırbaşlı", "gösterişsiz, ağırbaşlı"],
+          ["ve"],
+          ["hoş", "hoş"],
+          ["görünüş", "görünüş, kılık"],
+          ["(was standing: duruyordu)"],
+          ["(was standing: duruyordu)", "ayakta durmak"],
+          ["önünde"],
+          ["bir"],
+          ["sergi", "sergi, gösteri"],
+          ["vitrin", "pencere, vitrin"],
+          ["bakarak", "uzun uzun bakmak"],
+          ["ile"],
+          ["canlı", "canlı, neşeli"],
+          ["ilgi", "ilgi"],
+          ["-e"],
+          ["onun"],
+          ["sergilenenler", "sergi, teşhir"],
+          ["-in"],
+          ["tıraş", "tıraş olma"],
+          ["taslar, kupalar", "kupa, maşrapa"],
+          ["ve"],
+          ["hokka takımları", "hokka takımı"],
+          ["ve"],
+          ["iki"],
+          ["yarda", "yarda"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["vitrin", "pencere, vitrin"],
+          ["bir"],
+          ["iriyarı", "büyük, iri"],
+          ["polis", "polis memuru"],
+          ["-li, sahibi"],
+          ["sert", "sert, katı"],
+          ["tavır", "tavır, davranış"],
+          ["yaslandı", "yaslanmak"],
+          ["-e"],
+          ["bir"],
+          ["su", "su"],
+          ["(water plug: yangın musluğu)", "tıkaç, tapa"]
+        ],
+        "units": [
+          "vitrin",
+          "-e uzun uzun bakmak",
+          "tıraş tası",
+          "-e yaslanmak",
+          "yangın musluğu (eski)",
+          "duruyordu (o anda süren eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy’nin niyeti, o aşağılık ve lanetlenmiş “kadın avcısı” rolüne bürünmekti.",
+        "words": [
+          ["(it was … to: niyeti -mekti)"],
+          ["-ydi", "olmak"],
+          ["Soapy’nin (erkek adı)"],
+          ["niyet, plan", "niyet"],
+          ["(mastar eki: -mek)"],
+          ["üstlenmek, bürünmek", "üstlenmek"],
+          ["(belirli tanımlık)"],
+          ["rol", "rol"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["aşağılık", "aşağılık"],
+          ["ve"],
+          ["lanetlenmiş", "lanetlenmiş"],
+          ["kadın avcısı, sarkıntı (eski argo)", "sokakta kadınlara asılan adam"]
+        ],
+        "units": ["-in rolüne bürünmek"]
+      },
+      {
+        "text": "Kurbanının ince ve zarif görünüşü ile görevine düşkün polisin hemen oracıkta oluşu, çok geçmeden kolunda o hoş resmî pençeyi hissedeceğine inanması için ona cesaret veriyordu; bu pençe de ona o derli toplu, küçücük adadaki kışlık yerini garantileyecekti.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ince, kibar", "ince"],
+          ["ve"],
+          ["zarif", "zarif"],
+          ["görünüş", "görünüş"],
+          ["-in"],
+          ["onun (erkek), kendi"],
+          ["kurban", "kurban"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["yakınlık, bitişiklik", "bitişiklik"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["görevine düşkün", "vicdanlı, görevine düşkün"],
+          ["polis", "polis"],
+          ["cesaretlendirdi", "cesaretlendirmek"],
+          ["onu (erkek), ona"],
+          ["(mastar eki: -mek)"],
+          ["inanmak", "inanmak"],
+          ["(-diğine, -eceğine)"],
+          ["o (erkek)"],
+          ["(would feel: hissedecekti)"],
+          ["yakında, çok geçmeden", "yakında"],
+          ["hissetmek", "hissetmek"],
+          ["(belirli tanımlık)"],
+          ["hoş", "hoş"],
+          ["resmî", "resmî"],
+          ["pençe, kavrayış", "sıkıca kavrama"],
+          ["üzerinde"],
+          ["onun (erkek), kendi"],
+          ["kol", "kol"],
+          ["(bağlaç: ki o)"],
+          ["(would insure: garantileyecekti)"],
+          ["garantilemek", "garantilemek"],
+          ["onun (erkek), kendi"],
+          ["kış, kışlık", "kış"],
+          ["barınacak yer", "kalacak yer"],
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["pek, tam (eski)", "pek, çok"],
+          ["küçük", "küçük"],
+          ["derli toplu, sıkı", "derli toplu"],
+          ["küçük", "küçük"],
+          ["ada, adacık", "ada"]
+        ],
+        "units": [
+          "hissedecekti (geçmişten bakınca gelecek)",
+          "garantileyecekti (geçmişten bakınca gelecek)",
+          "kışlık barınak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy, misyoner hanımın verdiği hazır kravatı düzeltti, içeri kaçan kol ağızlarını çekip ortaya çıkardı, şapkasını can yakacak bir eğimle yan yatırdı ve genç kadına doğru yan yan sokuldu.",
+        "words": [
+          ["Soapy (erkek adı)"],
+          ["düzeltti", "düzeltmek"],
+          ["(belirli tanımlık)"],
+          ["hanım, kadın", "hanım"],
+          ["misyonerin", "misyoner"],
+          ["hazır (bağlanmış)", "hazır"],
+          ["kravat", "kravat"],
+          ["çekti", "çekmek, sürüklemek"],
+          ["onun (erkek), kendi"],
+          ["içeri kaçan, çekinen", "geri çekilen"],
+          ["kol ağızları, manşetler", "manşet"],
+          ["-e, içine"],
+          ["(belirli tanımlık)"],
+          ["açık, göz önü", "açık, göz önü"],
+          ["yerleştirdi", "yerleştirmek"],
+          ["onun (erkek), kendi"],
+          ["şapka", "şapka"],
+          ["(at a cant: eğik olarak)"],
+          ["bir"],
+          ["can yakan, çok çekici", "can yakan, çok çekici"],
+          ["eğim, yana yatma", "eğim"],
+          ["ve"],
+          ["yan yan sokuldu", "yan yan sokulmak"],
+          ["-e doğru"],
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["kadın", "kadın"]
+        ],
+        "units": ["açığa, göz önüne"]
+      },
+      {
+        "text": "Ona göz süzdü, ansızın öksürük ve “öhö” nöbetlerine tutuldu, gülümsedi, sırıttı ve “kadın avcısı”nın o küstah, aşağılık nakaratını baştan sona yüzsüzce sıraladı.",
+        "words": [
+          ["o (erkek)"],
+          ["(made eyes at: göz süzdü)", "yapmak"],
+          ["(made eyes at: göz süzdü)", "göz"],
+          ["(made eyes at: göz süzdü)"],
+          ["ona (kadın)"],
+          ["(was taken with: -e tutuldu)"],
+          ["(was taken with: -e tutuldu)", "yakalamak, tutmak"],
+          ["(was taken with: -e tutuldu)"],
+          ["ani", "ani"],
+          ["öksürükler", "öksürük"],
+          ["ve"],
+          ["öhö sesleri, boğaz temizlemeler", "öhö sesi"],
+          ["gülümsedi", "gülümsemek"],
+          ["sırıttı", "sırıtmak"],
+          ["ve"],
+          ["(went through: baştan sona yaptı)", "gitmek"],
+          ["yüzsüzce", "yüzsüzce"],
+          ["(went through: baştan sona yaptı)"],
+          ["(belirli tanımlık)"],
+          ["küstah", "küstah"],
+          ["ve"],
+          ["aşağılık", "aşağılık"],
+          ["nakarat, bitmeyen dizi", "uzayıp giden nakarat"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["kadın avcısı, sarkıntı (eski argo)", "sokakta kadınlara asılan adam"]
+        ],
+        "units": [
+          "birine göz süzmek, kur yapmak",
+          "(bir nöbete, hastalığa) tutulmak",
+          "baştan sona yapmak, sıralamak"
+        ]
+      },
+      {
+        "text": "Soapy, göz ucuyla bile polisin gözünü ayırmadan kendisini izlediğini gördü.",
+        "words": [
+          ["(with half an eye: göz ucuyla)"],
+          ["(with half an eye: göz ucuyla)"],
+          ["(with half an eye: göz ucuyla)"],
+          ["(with half an eye: göz ucuyla)", "göz"],
+          ["Soapy (erkek adı)"],
+          ["gördü", "görmek"],
+          ["(-diğini)"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["(was watching: izliyordu)"],
+          ["izliyor", "izlemek"],
+          ["onu (erkek), ona"],
+          ["gözünü ayırmadan", "gözünü ayırmadan"]
+        ],
+        "units": ["göz ucuyla, şöyle bir bakışla", "izliyordu (o sırada süren eylem)"]
+      },
+      {
+        "text": "Genç kadın birkaç adım uzaklaştı ve bütün dikkatini yeniden tıraş taslarına verdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["kadın", "kadın"],
+          ["(moved away: uzaklaştı)", "hareket etmek"],
+          ["uzağa", "uzağa"],
+          ["(a few: birkaç)"],
+          ["(a few: birkaç)"],
+          ["adım", "adım"],
+          ["ve"],
+          ["yeniden", "yeniden"],
+          ["verdi, bahşetti", "bahşetmek"],
+          ["onun (kadın), kendi"],
+          ["dalgın, kendini vermiş", "kendini kaptırmış"],
+          ["dikkat", "dikkat"],
+          ["-e, üzerine"],
+          ["(belirli tanımlık)"],
+          ["tıraş", "tıraş"],
+          ["taslar, maşrapalar", "maşrapa, kupa"]
+        ],
+        "units": ["uzaklaşmak", "birkaç", "-e vermek, bahşetmek", "tıraş tası"]
+      },
+      {
+        "text": "Soapy peşinden gitti, cesaretle yanına sokuldu, şapkasını çıkarıp selam verdi ve şöyle dedi:",
+        "words": [
+          ["Soapy (erkek adı)"],
+          ["peşinden gitti", "peşinden gitmek"],
+          ["cesaretle", "cesaretle"],
+          ["adım atarak", "adım atmak"],
+          ["-e"],
+          ["onun (kadın)"],
+          ["yan", "yan"],
+          ["kaldırdı", "kaldırmak"],
+          ["onun (erkek), kendi"],
+          ["şapka", "şapka"],
+          ["ve"],
+          ["dedi", "demek"]
+        ],
+        "units": ["şapkasını kaldırıp selam vermek"]
+      }
+    ],
+    [
+      {
+        "text": "“Vay, merhaba Bedelia!",
+        "words": [["vay, ah (ünlem)"], ["(ah there: vay, merhaba)"], ["Bedelia (kadın adı)"]]
+      },
+      {
+        "text": "Gelip benim bahçede oynamak istemez misin?”",
+        "words": [
+          ["-maz mısın (olumsuz soru)"],
+          ["sen"],
+          ["istemek", "istemek"],
+          ["(mastar eki: -mek)"],
+          ["gelmek", "gelmek"],
+          ["ve"],
+          ["oynamak", "oynamak"],
+          ["-de, içinde"],
+          ["benim"],
+          ["bahçe, avlu", "bahçe, avlu"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Polis hâlâ bakıyordu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["(was looking: bakıyordu)"],
+          ["hâlâ", "hâlâ"],
+          ["bakıyor", "bakmak"]
+        ],
+        "units": ["bakıyordu (o sırada süren eylem)"]
+      },
+      {
+        "text": "Tacize uğrayan genç kadının parmağıyla bir işaret etmesi yeterdi; Soapy de o zaman adadaki sığınağının yolunu tutmuş sayılırdı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["rahat verilmeyen, tacize uğrayan", "eziyet edilen"],
+          ["genç", "genç"],
+          ["kadın", "kadın"],
+          ["(had but to: -mesi yeterdi)"],
+          ["sadece, yalnızca (eski)"],
+          ["(had but to: -mesi yeterdi)"],
+          ["işaret edip çağırmak", "el işaretiyle çağırmak"],
+          ["bir"],
+          ["parmak", "parmak"],
+          ["ve"],
+          ["Soapy (erkek adı)"],
+          ["(would be: olurdu)"],
+          ["olmak", "olmak"],
+          ["neredeyse, hemen hemen", "neredeyse"],
+          ["(en route: yolda)"],
+          ["(en route: yolda)", "yol"],
+          ["-e doğru"],
+          ["onun (erkek), kendi"],
+          ["adadaki, adaya özgü", "adaya özgü"],
+          ["sığınak", "sığınak"]
+        ],
+        "units": [
+          "-mesi yetmek, tek yapması gereken -mek olmak",
+          "olurdu (koşula bağlı sonuç)",
+          "-e doğru yolda"
+        ]
+      },
+      {
+        "text": "Karakolun o rahat sıcaklığını daha şimdiden hissedebildiğini hayal ediyordu.",
+        "words": [
+          ["daha şimdiden", "şimdiden"],
+          ["o (erkek)"],
+          ["hayal etti, sandı", "hayal etmek"],
+          ["o (erkek)"],
+          ["(could feel: hissedebiliyordu)"],
+          ["hissetmek", "hissetmek"],
+          ["(belirli tanımlık)"],
+          ["rahat, sıcacık", "rahat, sıcacık"],
+          ["sıcaklık", "sıcaklık"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["karakol", "karakol"]
+        ],
+        "units": ["hissedebiliyordu (yapabilme)"]
+      },
+      {
+        "text": "Genç kadın ona döndü, elini uzatıp Soapy’nin ceketinin kolunu yakaladı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["kadın", "kadın"],
+          ["yüzünü döndü", "yüzünü dönmek"],
+          ["onu (erkek), ona"],
+          ["ve"],
+          ["uzatarak", "uzatmak"],
+          ["(stretch out: uzatmak)"],
+          ["bir"],
+          ["el", "el"],
+          ["yakaladı", "yakalamak"],
+          ["Soapy’nin (erkek adı)"],
+          ["ceket", "ceket"],
+          ["kol (giysi)", "giysi kolu"]
+        ],
+        "units": ["uzatmak", "ceket kolu"]
+      }
+    ],
+    [
+      {
+        "text": "“Tabii, Mike,” dedi neşeyle, “bana bir maşrapa bira ısmarlarsan.",
+        "words": [
+          ["tabii", "tabii"],
+          ["Mike (erkek adı)"],
+          ["o (kadın)"],
+          ["dedi", "demek"],
+          ["neşeyle", "neşeyle"],
+          ["eğer, -se"],
+          ["sen (will: -irsen)"],
+          ["(blow me to: bana ısmarla)", "ısmarlamak (eski argo)"],
+          ["bana"],
+          ["(blow me to: bana ısmarla)"],
+          ["bir"],
+          ["kova, koca maşrapa", "kova"],
+          ["(dolusu)"],
+          ["bira (argo)", "bira (argo)"]
+        ],
+        "units": ["birine bir şey ısmarlamak (eski argo)"]
+      },
+      {
+        "text": "Seninle daha önce konuşurdum ama polis bakıyordu.”",
+        "words": [
+          ["ben (would have spoke: konuşurdum)"],
+          ["(would have spoke: konuşurdum)"],
+          ["konuşmuş (spoken yerine)", "konuşmak"],
+          ["ile"],
+          ["sen, seninle"],
+          ["daha önce", "erken"],
+          ["ama"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["(was watching: izliyordu)"],
+          ["izliyor", "izlemek"]
+        ],
+        "units": [
+          "konuşurdum (geçmişte gerçekleşmemiş)",
+          "ile konuşmak",
+          "izliyordu (o sırada süren eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Genç kadın bir sarmaşık gibi onun meşesine dolanmışken, Soapy kederinden yıkılmış hâlde polisin önünden geçip gitti.",
+        "words": [
+          ["(iken, -erek)"],
+          ["(belirli tanımlık)"],
+          ["genç", "genç"],
+          ["kadın", "kadın"],
+          ["rolünü oynayarak", "rolünü oynamak"],
+          ["(belirli tanımlık)"],
+          ["sarılan, tutunan", "sarılan, yapışan"],
+          ["sarmaşık", "sarmaşık"],
+          ["-e"],
+          ["onun (erkek), kendi"],
+          ["meşe", "meşe"],
+          ["Soapy (erkek adı)"],
+          ["yürüdü", "yürümek"],
+          ["önünden, yanından"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["yıkılmış, yenik", "yenik düşmüş"],
+          ["ile, -den"],
+          ["keder, karamsarlık", "keder, karamsarlık"]
+        ],
+        "units": ["(bir duygunun) altında ezilmiş"]
+      },
+      {
+        "text": "Özgürlüğe mahkûm gibiydi.",
+        "words": [
+          ["o (erkek)"],
+          ["gibi görünüyordu", "gibi görünmek"],
+          ["mahkûm", "mahkûm"],
+          ["-e"],
+          ["özgürlük", "özgürlük"]
+        ],
+        "units": ["-e mahkûm"]
+      }
+    ],
+    [
+      {
+        "text": "Bir sonraki köşede yanındaki kadını silkeleyip attı ve koştu.",
+        "words": [
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["bir sonraki", "sonraki"],
+          ["köşe", "köşe"],
+          ["o (erkek)"],
+          ["(shook off: başından attı)", "silkelemek"],
+          ["(shook off: başından attı)"],
+          ["onun (erkek), kendi"],
+          ["yanındaki kişi", "yol arkadaşı"],
+          ["ve"],
+          ["koştu, kaçtı", "koşmak"]
+        ],
+        "units": ["silkeleyip atmak, başından savmak"]
+      },
+      {
+        "text": "Geceleri en hafif sokakların, en hafif yüreklerin, en hafif yeminlerin ve en hafif operet sözlerinin bulunduğu semtte durdu.",
+        "words": [
+          ["o (erkek)"],
+          ["durdu", "durmak"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["semt", "semt, bölge"],
+          ["-diği (yer)"],
+          ["(by night: geceleri)"],
+          ["gece", "gece"],
+          ["(are found: bulunur)"],
+          ["bulunan", "bulmak"],
+          ["(belirli tanımlık)"],
+          ["en hafif (aydınlık da demek: kelime oyunu)", "hafif"],
+          ["sokaklar", "sokak"],
+          ["yürekler", "yürek"],
+          ["yeminler", "yemin"],
+          ["ve"],
+          ["operet sözleri, librettolar", "opera veya operet metni"]
+        ],
+        "units": ["geceleyin", "bulunur (edilgen)"]
+      },
+      {
+        "text": "Kürklü kadınlar ve paltolu adamlar kış havasında neşeyle dolaşıyordu.",
+        "words": [
+          ["kadınlar", "kadın"],
+          ["-li, giymiş"],
+          ["kürkler", "kürk"],
+          ["ve"],
+          ["adamlar", "adam"],
+          ["-li, giymiş"],
+          ["kalın paltolar", "kalın palto"],
+          ["dolaşıyordu", "hareket etmek"],
+          ["neşeyle", "neşeyle"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["kış gibi, soğuk", "kış gibi"],
+          ["hava", "hava"]
+        ]
+      },
+      {
+        "text": "Soapy’yi birden bir korku sardı: Ya korkunç bir büyü onu tutuklanmaya karşı bağışık kıldıysa?",
+        "words": [
+          ["bir"],
+          ["ani", "ani"],
+          ["korku", "korku"],
+          ["sardı, kapladı", "sarmak, ele geçirmek"],
+          ["Soapy (erkek adı)"],
+          ["(-diği korkusu)"],
+          ["bir, herhangi bir"],
+          ["korkunç", "korkunç"],
+          ["büyü", "büyü"],
+          ["(had rendered: kılmıştı)"],
+          ["kılmış, hâle getirmiş", "kılmak, hâle getirmek"],
+          ["onu (erkek), ona"],
+          ["bağışık", "bağışık"],
+          ["-e karşı"],
+          ["tutuklanma", "tutuklanma"]
+        ],
+        "units": ["kılmıştı (daha önce olmuş)", "-e karşı bağışık"]
+      },
+      {
+        "text": "Bu düşünce biraz da panik getirdi; göz kamaştırıcı bir tiyatronun önünde heybetle dikilip oyalanan bir başka polise rastlayınca, eline geçen ilk samana, “huzuru bozma” suçuna sarıldı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["düşünce", "düşünce"],
+          ["getirdi", "getirmek"],
+          ["(a little: biraz)"],
+          ["(a little: biraz)"],
+          ["(biraz … -den)"],
+          ["panik", "panik"],
+          ["(peşinden, üstüne)"],
+          ["o, onun"],
+          ["ve"],
+          ["-ince"],
+          ["o (erkek)"],
+          ["(came upon: rastladı)", "gelmek"],
+          ["(came upon: rastladı)"],
+          ["başka bir"],
+          ["polis", "polis memuru"],
+          ["aylaklık eden, oyalanan", "aylak aylak durmak"],
+          ["heybetle", "heybetle"],
+          ["(in front of: önünde)"],
+          ["(in front of: önünde)"],
+          ["(in front of: önünde)"],
+          ["bir"],
+          ["göz kamaştırıcı (nadir)", "göz kamaştırıcı"],
+          ["tiyatro", "tiyatro"],
+          ["o (erkek)"],
+          ["(caught at: sarıldı)", "yakalamak"],
+          ["(caught at: sarıldı)"],
+          ["(belirli tanımlık)"],
+          ["eldeki, en yakın", "en yakın"],
+          ["saman çöpü", "saman çöpü"],
+          ["(yani)"],
+          ["düzeni bozan", "düzeni bozan"],
+          ["davranış", "davranış"]
+        ],
+        "units": [
+          "biraz",
+          "-e rastlamak",
+          "-in önünde",
+          "denize düşüp yılana sarılmak, en ufak umuda tutunmak",
+          "kamu huzurunu bozma (suçu)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy kaldırımda, o boğuk sesi çıktığı kadar, sarhoş ağzıyla abuk sabuk bağırmaya başladı.",
+        "words": [
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["kaldırım", "kaldırım"],
+          ["Soapy (erkek adı)"],
+          ["başladı", "başlamak"],
+          ["(mastar eki: -mek)"],
+          ["bağırmak", "bağırmak"],
+          ["sarhoş, sarhoşça", "sarhoş"],
+          ["abuk sabuk sözler", "anlamsız sözler"],
+          ["(at the top of his voice: avazı çıktığı kadar)"],
+          ["(belirli tanımlık)"],
+          ["(at the top of his voice: avazı çıktığı kadar)", "en üst nokta"],
+          ["-in"],
+          ["onun (erkek), kendi"],
+          ["boğuk, kulak tırmalayan", "sert, kulak tırmalayan"],
+          ["ses", "ses"]
+        ],
+        "units": ["avazı çıktığı kadar"]
+      },
+      {
+        "text": "Dans etti, uludu, saçmaladı ve daha başka türlü yollarla yeri göğü inletti.",
+        "words": [
+          ["o (erkek)"],
+          ["dans etti", "dans etmek"],
+          ["uludu", "ulumak"],
+          ["sayıkladı, saçmaladı", "saçma sapan bağırmak"],
+          ["ve"],
+          ["başka şekillerde", "başka şekilde"],
+          ["rahatsız etti", "rahatsız etmek"],
+          ["(belirli tanımlık)"],
+          ["gökyüzü (eski)", "gökyüzü (eski)"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Polis copunu çevirdi, Soapy’ye sırtını döndü ve bir vatandaşa şöyle dedi:",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["çevirdi, döndürdü", "parmaklarında çevirmek"],
+          ["onun (erkek), kendi"],
+          ["cop", "cop"],
+          ["döndü", "döndürmek"],
+          ["onun (erkek), kendi"],
+          ["sırt", "sırt"],
+          ["-e"],
+          ["Soapy (erkek adı)"],
+          ["ve"],
+          ["dedi, belirtti", "belirtmek"],
+          ["-e"],
+          ["bir"],
+          ["vatandaş", "vatandaş"]
+        ],
+        "units": ["-e sırtını dönmek"]
+      }
+    ],
+    [
+      {
+        "text": "“Şu Yale’li delikanlılardan biri; Hartford Koleji’ne çektikleri sıfırı kutluyor.",
+        "words": [
+          ["(it is): bu, -dir (eski)"],
+          ["biri"],
+          ["-den"],
+          ["(those): şu, o"],
+          ["Yale (üniversite)"],
+          ["delikanlılar", "delikanlı"],
+          ["(celebrating): kutluyor, kutlayan", "kutlamak"],
+          ["(belirli tanımlık)"],
+          ["(goose egg: sıfır)", "kaz"],
+          ["(goose egg: sıfır)", "yumurta"],
+          ["onlar, -dikleri"],
+          ["(gave): verdikleri", "vermek"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["Hartford (kent)"],
+          ["Kolej"]
+        ],
+        "units": ["(maçta) sıfır sayı (argo)"]
+      },
+      {
+        "text": "Gürültücüler ama zararları yok.",
+        "words": [["gürültücü", "gürültücü"], ["ama"], ["yok, hiç"], ["zarar", "zarar"]]
+      },
+      {
+        "text": "Onlara ilişmeyelim diye emir aldık.”",
+        "words": [
+          ["biz (have: var)"],
+          ["emir, talimat", "talimat"],
+          ["(mastar eki: -mek)"],
+          ["(leave): bırakmak", "bırakmak"],
+          ["onları"],
+          ["olmak", "olmak"]
+        ],
+        "units": ["birini kendi hâline bırakmak, ilişmemek"]
+      }
+    ],
+    [
+      {
+        "text": "Soapy perişan bir hâlde, işe yaramayan şamatasını kesti.",
+        "words": [
+          ["kederli, perişan", "avutulmaz, kederli"],
+          ["Soapy (erkek adı)"],
+          ["kesti, bıraktı", "kesmek, son vermek"],
+          ["onun (erkek), kendi"],
+          ["işe yaramayan, boşuna", "boşuna"],
+          ["şamata, gürültü", "şamata"]
+        ]
+      },
+      {
+        "text": "Hiçbir polis ona el sürmeyecek miydi?",
+        "words": [
+          ["(would lay: koyacak mıydı)"],
+          ["hiç", "hiçbir zaman"],
+          ["bir"],
+          ["polis", "polis memuru"],
+          ["koymak", "koymak"],
+          ["eller", "el"],
+          ["üzerine"],
+          ["onu (erkek), ona"]
+        ],
+        "units": ["birini yakalamak, el sürmek", "koyacak mıydı (geçmişten bakınca gelecek)"]
+      },
+      {
+        "text": "Hayalinde Ada, ulaşılmaz bir cennet köşesi gibi görünüyordu.",
+        "words": [
+          ["-de, içinde"],
+          ["onun (erkek), kendi"],
+          ["hayal", "hayal"],
+          ["(belirli tanımlık)"],
+          ["Ada (Blackwell adasındaki hapishane)"],
+          ["gibi göründü", "gibi görünmek"],
+          ["bir"],
+          ["ulaşılmaz", "ulaşılmaz"],
+          ["Arkadya (huzurlu kır cenneti)"]
+        ]
+      },
+      {
+        "text": "Dondurucu rüzgâra karşı ince ceketini ilikledi.",
+        "words": [
+          ["o (erkek)"],
+          ["ilikledi", "iliklemek"],
+          ["onun (erkek), kendi"],
+          ["ince", "ince"],
+          ["ceket", "ceket"],
+          ["-e karşı"],
+          ["(belirli tanımlık)"],
+          ["dondurucu", "dondurucu"],
+          ["rüzgâr", "rüzgâr"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Bir puro dükkânında, sallanan bir çakmak alevinde purosunu yakan iyi giyimli bir adam gördü.",
+        "words": [
+          ["-de, içinde"],
+          ["bir"],
+          ["puro", "puro"],
+          ["dükkân", "dükkân"],
+          ["o (erkek)"],
+          ["gördü", "görmek"],
+          ["bir"],
+          ["iyi giyimli", "iyi giyimli"],
+          ["adam", "adam"],
+          ["yakan, yakarken", "yakmak"],
+          ["bir"],
+          ["puro", "puro"],
+          ["-de"],
+          ["bir"],
+          ["sallanan, asılı", "sallanan"],
+          ["ateş, alev", "ateş"]
+        ],
+        "units": ["puro yakmak"]
+      },
+      {
+        "text": "İpek şemsiyesini içeri girerken kapının yanına bırakmıştı.",
+        "words": [
+          ["onun (erkek), kendi"],
+          ["ipek", "ipek"],
+          ["şemsiye", "şemsiye"],
+          ["o (erkek)"],
+          ["(had set: koymuştu)"],
+          ["koymuş", "koymak"],
+          ["yanına"],
+          ["(belirli tanımlık)"],
+          ["kapı", "kapı"],
+          ["(on entering: girerken)"],
+          ["girerken", "girmek"]
+        ],
+        "units": ["koymuştu (daha önce olmuş)", "girerken, girince (o anda)"]
+      },
+      {
+        "text": "Soapy içeri girdi, şemsiyeyi ele geçirdi ve onunla ağır ağır uzaklaştı.",
+        "words": [
+          ["Soapy (erkek adı)"],
+          ["adım attı", "adım atmak"],
+          ["içeri", "içeri"],
+          ["ele geçirdi", "ele geçirmek"],
+          ["(belirli tanımlık)"],
+          ["şemsiye", "şemsiye"],
+          ["ve"],
+          ["salına salına yürüdü", "salına salına yürümek"],
+          ["(sauntered off: uzaklaştı)"],
+          ["ile"],
+          ["o, onunla"],
+          ["yavaşça", "yavaşça"]
+        ],
+        "units": ["salına salına uzaklaşmak"]
+      },
+      {
+        "text": "Purosunu yakan adam telaşla peşinden geldi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["adam", "adam"],
+          ["başındaki, -deki"],
+          ["(belirli tanımlık)"],
+          ["puro", "puro"],
+          ["ateş, alev", "ateş"],
+          ["peşinden geldi", "peşinden gitmek"],
+          ["telaşla, aceleyle", "aceleyle"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Şemsiyem,” dedi sertçe.",
+        "words": [
+          ["benim"],
+          ["şemsiye", "şemsiye"],
+          ["o (erkek)"],
+          ["dedi", "demek"],
+          ["sertçe", "sertçe"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Ya, öyle mi?” diye alay etti Soapy, küçük hırsızlığın üstüne bir de hakaret ekleyerek.",
+        "words": [
+          ["ya, öyle mi (ünlem)"],
+          ["-dir, öyle mi", "olmak"],
+          ["o"],
+          ["alayla söyledi", "küçümseyerek alay etmek"],
+          ["Soapy (erkek adı)"],
+          ["ekleyerek", "eklemek"],
+          ["hakaret", "hakaret"],
+          ["-e"],
+          ["(petit larceny: adi hırsızlık)", "küçük (hukuk)"],
+          ["hırsızlık", "hırsızlık"]
+        ],
+        "units": [
+          "yetmezmiş gibi bir de hakaret etmek, üstüne tuz biber ekmek",
+          "küçük (değeri az) hırsızlık suçu"
+        ]
+      },
+      {
+        "text": "“Peki, neden polis çağırmıyorsunuz?",
+        "words": [
+          ["peki, e"],
+          ["neden"],
+          ["-mıyorsunuz (olumsuzluk)"],
+          ["siz"],
+          ["çağırmak", "çağırmak"],
+          ["bir"],
+          ["polis", "polis memuru"]
+        ]
+      },
+      {
+        "text": "Onu ben aldım.",
+        "words": [["ben"], ["aldım", "almak"], ["onu"]]
+      },
+      {
+        "text": "Şemsiyenizmiş!",
+        "words": [["sizin"], ["şemsiye", "şemsiye"]]
+      },
+      {
+        "text": "Neden polis çağırmıyorsunuz?",
+        "words": [
+          ["neden"],
+          ["-mıyorsunuz (olumsuzluk)"],
+          ["siz"],
+          ["çağırmak", "çağırmak"],
+          ["bir"],
+          ["polis", "polis"]
+        ]
+      },
+      {
+        "text": "İşte köşede bir tane duruyor.”",
+        "words": [
+          ["işte, orada", "orada"],
+          ["duruyor", "ayakta durmak"],
+          ["bir tane"],
+          ["-de"],
+          ["(belirli tanımlık)"],
+          ["köşe", "köşe"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Şemsiyenin sahibi adımlarını yavaşlattı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["şemsiye", "şemsiye"],
+          ["sahip", "sahip"],
+          ["yavaşlattı", "yavaşlatmak"],
+          ["onun (erkek), kendi"],
+          ["adımlar", "adım"]
+        ]
+      },
+      {
+        "text": "Soapy de aynısını yaptı; talihin yine kendisine karşı döneceği içine doğmuştu.",
+        "words": [
+          ["Soapy (erkek adı)"],
+          ["yaptı", "yapmak"],
+          ["aynı şekilde", "aynı şekilde"],
+          ["ile"],
+          ["bir"],
+          ["önsezi", "önsezi"],
+          ["(-eceği önsezisi)"],
+          ["şans, talih", "şans"],
+          ["(would run: gidecekti)"],
+          ["yine", "yine"],
+          ["gitmek, işlemek", "gitmek, işlemek"],
+          ["-e karşı"],
+          ["onu (erkek), ona"]
+        ],
+        "units": ["aynısını yapmak", "gidecekti (geçmişten bakınca gelecek)", "-in aleyhine gitmek"]
+      },
+      {
+        "text": "Polis ikisine merakla baktı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["baktı", "bakmak"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["ikisi, iki"],
+          ["merakla", "merakla"]
+        ],
+        "units": ["-e bakmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Tabii,” dedi şemsiyeli adam, “yani... şey, böyle yanlışlıklar nasıl olur, bilirsiniz... Ben... Eğer şemsiye sizinse umarım beni bağışlarsınız... Onu bu sabah bir lokantadan almıştım... Sizin olduğunu tanıdıysanız, eh... umarım...”",
+        "words": [
+          ["(of course: tabii)"],
+          ["(of course: tabii)"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["şemsiye", "şemsiye"],
+          ["adam", "adam"],
+          ["(that is: yani)"],
+          ["(that is: yani)", "olmak"],
+          ["şey, yani"],
+          ["siz"],
+          ["bilirsiniz", "bilmek"],
+          ["nasıl"],
+          ["bu, bunlar"],
+          ["yanlışlıklar", "yanlışlık"],
+          ["olur, meydana gelir", "meydana gelmek"],
+          ["ben"],
+          ["eğer, -se"],
+          ["o (is: -ise)"],
+          ["sizin"],
+          ["şemsiye", "şemsiye"],
+          ["ben"],
+          ["umarım", "ummak"],
+          ["siz (will: -eceksiniz)"],
+          ["bağışlamak", "bağışlamak"],
+          ["beni"],
+          ["ben"],
+          ["(picked up: aldım)", "almak, seçmek"],
+          ["onu"],
+          ["(picked up: aldım)"],
+          ["bu"],
+          ["sabah", "sabah"],
+          ["-de, içinde"],
+          ["bir"],
+          ["lokanta", "lokanta"],
+          ["eğer, -se"],
+          ["siz"],
+          ["tanırsanız", "tanımak"],
+          ["onu"],
+          ["olarak"],
+          ["sizinki"],
+          ["eh, o zaman (ünlem)"],
+          ["ben"],
+          ["umarım", "ummak"],
+          ["siz (will: -eceksiniz)"]
+        ],
+        "units": [
+          "tabii, elbette",
+          "yani, şöyle ki",
+          "bağışlayacaksınız (gelecek)",
+          "(bir yerden) almak",
+          "-in … olduğunu tanımak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "“Elbette benim,” dedi Soapy hırsla.",
+        "words": [
+          ["(of course: elbette)"],
+          ["(of course: elbette)"],
+          ["o (is: -dir)"],
+          ["benimki, benim"],
+          ["dedi", "demek"],
+          ["Soapy (erkek adı)"],
+          ["hırsla, hınçla", "hınçla"]
+        ],
+        "units": ["tabii, elbette"]
+      }
+    ],
+    [
+      {
+        "text": "Eski şemsiye sahibi geri çekildi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["eski şemsiyeli", "eski şemsiyeli"],
+          ["adam", "adam"],
+          ["geri çekildi", "geri çekilmek"]
+        ]
+      },
+      {
+        "text": "Polis, iki blok öteden yaklaşmakta olan bir tramvayın önünden karşıya geçsin diye, opera pelerinli uzun boylu bir sarışına yardım etmeye koştu.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"],
+          ["acele etti, koştu", "acele etmek"],
+          ["(mastar eki: -mek)"],
+          ["yardım etmek", "yardım etmek"],
+          ["bir"],
+          ["uzun boylu", "uzun boylu"],
+          ["sarışın kadın", "sarışın kadın"],
+          ["-li, giymiş"],
+          ["bir"],
+          ["opera", "opera"],
+          ["pelerin", "pelerin"],
+          ["karşısına, öbür yanına"],
+          ["(belirli tanımlık)"],
+          ["cadde, sokak", "sokak"],
+          ["(in front of: önünde)"],
+          ["(in front of: önünde)"],
+          ["(in front of: önünde)"],
+          ["bir"],
+          ["(street car: tramvay)", "sokak"],
+          ["(street car: tramvay)", "araba, vagon"],
+          ["(bağlaç: -en)"],
+          ["(was approaching: yaklaşıyordu)"],
+          ["yaklaşıyor", "yaklaşmak"],
+          ["iki"],
+          ["blok, sokak arası", "blok"],
+          ["ötede", "uzakta"]
+        ],
+        "units": [
+          "opera pelerini, gece pelerini",
+          "-in önünde",
+          "tramvay",
+          "yaklaşıyordu (o sırada süren eylem)"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy, yol çalışmalarının harap ettiği bir sokaktan doğuya doğru yürüdü.",
+        "words": [
+          ["Soapy (erkek adı)"],
+          ["yürüdü", "yürümek"],
+          ["doğuya doğru", "doğuya doğru"],
+          ["içinden, boyunca"],
+          ["bir"],
+          ["sokak", "sokak"],
+          ["zarar görmüş", "zarar görmüş"],
+          ["tarafından, -den"],
+          ["iyileştirme çalışmaları", "iyileştirme"]
+        ]
+      },
+      {
+        "text": "Şemsiyeyi öfkeyle bir kazı çukuruna fırlattı.",
+        "words": [
+          ["o (erkek)"],
+          ["fırlattı", "fırlatmak"],
+          ["(belirli tanımlık)"],
+          ["şemsiye", "şemsiye"],
+          ["öfkeyle", "öfkeyle"],
+          ["içine"],
+          ["bir"],
+          ["kazı çukuru", "kazı çukuru"]
+        ]
+      },
+      {
+        "text": "Kask takıp cop taşıyan adamlara homurdandı.",
+        "words": [
+          ["o (erkek)"],
+          ["homurdandı", "homurdanmak"],
+          ["-e karşı"],
+          ["(belirli tanımlık)"],
+          ["adamlar", "adam"],
+          ["(bağlaç: -en)"],
+          ["giyen, takan", "takmak, giymek"],
+          ["kasklar", "kask"],
+          ["ve"],
+          ["taşıyan", "taşımak"],
+          ["coplar", "cop"]
+        ]
+      },
+      {
+        "text": "O ellerine düşmek istediği için, onlar da kendisine hiç hata işlemeyen bir kral gözüyle bakıyorlardı sanki.",
+        "words": [
+          ["çünkü, -diği için"],
+          ["o (erkek)"],
+          ["istedi", "istemek"],
+          ["(mastar eki: -mek)"],
+          ["düşmek", "düşmek"],
+          ["-e, içine"],
+          ["onların"],
+          ["pençeler, eller", "pençe"],
+          ["onlar"],
+          ["gibi görünüyordu", "gibi görünmek"],
+          ["(mastar eki: -mek)"],
+          ["gözüyle bakmak", "saymak, gözüyle bakmak"],
+          ["onu (erkek), ona"],
+          ["olarak, diye"],
+          ["bir"],
+          ["kral", "kral"],
+          ["(bağlaç: -en)"],
+          ["(could do no wrong: hata işleyemezdi)"],
+          ["yapmak", "yapmak"],
+          ["hiçbir"],
+          ["hata, kötülük", "yanlış iş, kötülük"]
+        ],
+        "units": [
+          "birinin eline, pençesine düşmek",
+          "… gözüyle bakmak, … saymak",
+          "hiç hata yapmaz sayılmak"
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Soapy sonunda doğudaki avenue’lardan birine vardı; buranın ışıltısı da gürültüsü de pek hafifti.",
+        "words": [
+          ["(at length: sonunda)"],
+          ["(at length: sonunda)", "uzunluk"],
+          ["Soapy (erkek adı)"],
+          ["vardı, ulaştı", "varmak"],
+          ["biri"],
+          ["-den"],
+          ["(belirli tanımlık)"],
+          ["avenue’lar, geniş caddeler", "geniş cadde"],
+          ["(to the east: doğuda)"],
+          ["(belirli tanımlık)"],
+          ["doğu", "doğu"],
+          ["-diği (yer)"],
+          ["(belirli tanımlık)"],
+          ["ışıltı", "ışıltı"],
+          ["ve"],
+          ["gürültü patırtı", "kargaşa"],
+          ["-ydi", "olmak"],
+          ["sadece, ancak (eski)"],
+          ["hafif, belli belirsiz", "hafif, belli belirsiz"]
+        ],
+        "units": ["sonunda, en sonunda"]
+      },
+      {
+        "text": "Bu cadde boyunca yüzünü Madison Meydanı’na çevirdi; çünkü yuva, parktaki bir banktan ibaret olsa bile insanda yuvaya dönme içgüdüsü yaşar.",
+        "words": [
+          ["o (erkek)"],
+          ["çevirdi, yöneltti", "yöneltmek"],
+          ["onun (erkek), kendi"],
+          ["yüz", "yüz"],
+          ["boyunca, aşağı doğru"],
+          ["bu, bunun"],
+          ["-e doğru"],
+          ["Madison (meydan adı)"],
+          ["Meydan"],
+          ["çünkü"],
+          ["(belirli tanımlık)"],
+          ["yuvaya dönen", "yuvasına dönen"],
+          ["içgüdü", "içgüdü"],
+          ["yaşar, ayakta kalır", "hayatta kalmak"],
+          ["bile", "bile"],
+          ["-diği zaman"],
+          ["(belirli tanımlık)"],
+          ["yuva, ev", "ev"],
+          ["-dir", "olmak"],
+          ["bir"],
+          ["park", "park"],
+          ["bank", "bank"]
+        ],
+        "units": ["yuvaya dönme içgüdüsü", "-diği zaman bile", "park bankı"]
+      }
+    ],
+    [
+      {
+        "text": "Ama alışılmadık ölçüde sessiz bir köşede Soapy durakaldı.",
+        "words": [
+          ["ama"],
+          ["-de"],
+          ["bir"],
+          ["alışılmadık ölçüde", "alışılmadık ölçüde"],
+          ["sessiz", "sessiz"],
+          ["köşe", "köşe"],
+          ["Soapy (erkek adı)"],
+          ["(came to a standstill: durdu)", "gelmek"],
+          ["(came to a standstill: durdu)"],
+          ["bir"],
+          ["(came to a standstill: durdu)", "durma, hareketsizlik"]
+        ],
+        "units": ["durmak, durakalmak"]
+      },
+      {
+        "text": "Burada, kendine özgü, girintili çıkıntılı, üçgen çatılı eski bir kilise vardı.",
+        "words": [
+          ["burada", "burada"],
+          ["vardı", "olmak, bulunmak"],
+          ["bir"],
+          ["eski", "eski"],
+          ["kilise", "kilise"],
+          ["kendine özgü, eski ve hoş", "eski ve hoş"],
+          ["ve"],
+          ["girintili çıkıntılı, yayvan", "düzensizce yayılan"],
+          ["ve"],
+          ["üçgen çatılı", "üçgen çatılı"]
+        ]
+      },
+      {
+        "text": "Menekşe rengi bir vitraydan yumuşak bir ışık süzülüyordu; belli ki orgcu orada, yaklaşan pazar gününün ilahisini iyice kavradığından emin olmak için tuşların başında oyalanıyordu.",
+        "words": [
+          ["içinden, arasından"],
+          ["bir"],
+          ["menekşe rengine boyanmış", "menekşe rengine boyanmış"],
+          ["pencere", "pencere"],
+          ["bir"],
+          ["yumuşak", "yumuşak"],
+          ["ışık", "ışık"],
+          ["parlıyordu", "yumuşakça parlamak"],
+          ["-diği (yer)"],
+          ["(no doubt: kuşkusuz)"],
+          ["(no doubt: kuşkusuz)", "kuşku"],
+          ["(belirli tanımlık)"],
+          ["orgcu", "orgcu"],
+          ["oyalanıyordu", "oyalanmak"],
+          ["üzerinde, başında"],
+          ["(belirli tanımlık)"],
+          ["tuşlar", "tuş"],
+          ["(making sure: emin olarak)", "yapmak"],
+          ["emin", "emin"],
+          ["-in"],
+          ["onun (erkek), kendi"],
+          ["ustalık, hâkimiyet", "tam hâkimiyet"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["gelecek, yaklaşan", "yaklaşan"],
+          ["pazar ibadeti günü", "kutsal dinlenme günü"],
+          ["ilahi", "ilahi"]
+        ],
+        "units": ["kuşkusuz, belli ki", "-den emin olmak"]
+      },
+      {
+        "text": "Çünkü Soapy’nin kulağına tatlı bir müzik süzülüp geliyordu; bu müzik onu yakaladı ve demir parmaklığın kıvrımlarına yapışmış hâlde, mıhlanmış gibi tuttu.",
+        "words": [
+          ["çünkü"],
+          ["(there drifted: süzülüp geldi)"],
+          ["süzüldü", "süzülmek, sürüklenmek"],
+          ["dışarıya", "dışarı"],
+          ["-e"],
+          ["Soapy’nin (erkek adı)"],
+          ["kulaklar", "kulak"],
+          ["tatlı", "tatlı"],
+          ["müzik", "müzik"],
+          ["(bağlaç: -en)"],
+          ["yakaladı", "yakalamak"],
+          ["ve"],
+          ["tuttu", "tutmak"],
+          ["onu (erkek), ona"],
+          ["mıhlanmış, donakalmış", "donakalmış"],
+          ["-e dayalı"],
+          ["(belirli tanımlık)"],
+          ["kıvrımlar", "kıvrım"],
+          ["-in"],
+          ["(belirli tanımlık)"],
+          ["demir", "demir"],
+          ["parmaklık", "parmaklık, çit"]
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Ay yukarıda, parlak ve dingindi; araç da yaya da azdı; serçeler saçak altlarında uykulu uykulu cıvıldaşıyordu. Bir süre için burası bir köy kilisesinin avlusu olabilirdi.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["ay", "ay"],
+          ["-ydi", "olmak"],
+          ["yukarıda", "yukarıda"],
+          ["parlak, ışıltılı", "ışıltılı"],
+          ["ve"],
+          ["dingin", "dingin"],
+          ["araçlar", "araç"],
+          ["ve"],
+          ["yayalar", "yaya"],
+          ["-ydi", "olmak"],
+          ["az", "az"],
+          ["serçeler", "serçe"],
+          ["cıvıldaşıyordu", "cıvıldamak"],
+          ["uykulu uykulu", "uykulu uykulu"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["saçak altları", "saçak"],
+          ["boyunca, süresince"],
+          ["bir"],
+          ["kısa, az", "az, kısa"],
+          ["süre", "süre"],
+          ["(belirli tanımlık)"],
+          ["manzara, görünüm", "manzara"],
+          ["(might have been: olabilirdi)"],
+          ["(might have been: olabilirdi)"],
+          ["olmuş", "olmak"],
+          ["bir"],
+          ["kır, köy", "kır, köy"],
+          ["kilise avlusu", "kilise avlusu"]
+        ],
+        "units": ["kısa bir süre için", "olabilirdi (geçmişe ilişkin olasılık)"]
+      },
+      {
+        "text": "Orgcunun çaldığı ilahi de Soapy’yi demir parmaklığa çimento gibi yapıştırmıştı; çünkü hayatında annelerin, güllerin, hevesli emellerin, dostların, lekesiz düşüncelerin ve tertemiz yakaların bulunduğu günlerde onu çok iyi bilirdi.",
+        "words": [
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["ilahi", "ilahi"],
+          ["(bağlaç: -diği)"],
+          ["(belirli tanımlık)"],
+          ["orgcu", "orgcu"],
+          ["çaldığı", "çalmak"],
+          ["sımsıkı yapıştırdı", "çimentolamak, yapıştırmak"],
+          ["Soapy (erkek adı)"],
+          ["-e"],
+          ["(belirli tanımlık)"],
+          ["demir", "demir"],
+          ["parmaklık", "parmaklık, çit"],
+          ["çünkü"],
+          ["o (erkek)"],
+          ["(had known: bilirdi)"],
+          ["bilmiş, tanımış", "bilmek"],
+          ["onu"],
+          ["iyi, iyice", "iyi"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["günler", "gün"],
+          ["-diği (zaman)"],
+          ["onun (erkek), kendi"],
+          ["hayat", "hayat"],
+          ["içeriyordu", "içermek"],
+          ["(such … as: … gibi)"],
+          ["şeyler", "şey"],
+          ["(such … as: … gibi)"],
+          ["anneler", "anne"],
+          ["ve"],
+          ["güller", "gül"],
+          ["ve"],
+          ["emeller, hırslar", "emel"],
+          ["ve"],
+          ["dostlar", "dost"],
+          ["ve"],
+          ["lekesiz, tertemiz", "lekesiz"],
+          ["düşünceler", "düşünce"],
+          ["ve"],
+          ["yakalar", "yaka"]
+        ],
+        "units": ["bilirdi (daha önceki bir dönemde)", "… gibi"]
+      }
+    ],
+    [
+      {
+        "text": "Soapy’nin her etkiye açık ruh hâli ile eski kilisenin çevresindeki havanın birleşmesi, ruhunda ani ve harika bir değişiklik yarattı.",
+        "words": [
+          ["(belirli tanımlık)"],
+          ["birleşme, bir araya gelme", "bir araya gelme"],
+          ["-in"],
+          ["Soapy’nin (erkek adı)"],
+          ["etkiye açık", "etkiye açık"],
+          ["hâl, durum", "durum"],
+          ["(state of mind: ruh hâli)"],
+          ["(state of mind: ruh hâli)", "zihin"],
+          ["ve"],
+          ["(belirli tanımlık)"],
+          ["etkiler", "etki"],
+          ["çevresindeki"],
+          ["(belirli tanımlık)"],
+          ["eski", "eski"],
+          ["kilise", "kilise"],
+          ["yarattı (eski)", "meydana getirmek"],
+          ["bir"],
+          ["ani", "ani"],
+          ["ve"],
+          ["harika", "harika"],
+          ["değişiklik", "değişiklik"],
+          ["-de, içinde"],
+          ["onun (erkek), kendi"],
+          ["ruh", "ruh"]
+        ],
+        "units": ["ruh hâli", "bir değişiklik yaratmak"]
+      },
+      {
+        "text": "İçine yuvarlandığı çukuru; varlığını oluşturan o alçalmış günleri, yakışıksız arzuları, ölü umutları, harap olmuş yetileri ve adi dürtüleri birden dehşetle gördü.",
+        "words": [
+          ["o (erkek)"],
+          ["gördü, baktı", "bakmak, görmek"],
+          ["ile"],
+          ["ani, çabuk", "ani, çabuk"],
+          ["dehşet", "dehşet"],
+          ["(belirli tanımlık)"],
+          ["çukur", "çukur"],
+          ["içine"],
+          ["-diği (ki ona)"],
+          ["o (erkek)"],
+          ["(had tumbled: yuvarlanmıştı)"],
+          ["yuvarlanmış", "yuvarlanmak"],
+          ["(belirli tanımlık)"],
+          ["alçalmış, onursuz", "alçalmış"],
+          ["günler", "gün"],
+          ["yakışıksız, değersiz", "yakışıksız"],
+          ["arzular", "arzu"],
+          ["ölü", "ölü"],
+          ["umutlar", "umut"],
+          ["harap olmuş", "harap olmuş"],
+          ["yetiler", "yeti"],
+          ["ve"],
+          ["adi, alçakça", "adi, alçakça"],
+          ["dürtüler, güdüler", "güdü"],
+          ["(bağlaç: -en)"],
+          ["(made up: oluşturdu)", "yapmak"],
+          ["(made up: oluşturdu)"],
+          ["onun (erkek), kendi"],
+          ["varlık, yaşam", "varoluş"]
+        ],
+        "units": ["yuvarlanmıştı (daha önce olmuş)", "oluşturmak"]
+      }
+    ],
+    [
+      {
+        "text": "Aynı anda yüreği de bu yeni ruh hâline heyecanla karşılık verdi.",
+        "words": [
+          ["ve"],
+          ["ayrıca, da", "ayrıca"],
+          ["(in a moment: bir anda)"],
+          ["bir"],
+          ["an", "an"],
+          ["onun (erkek), kendi"],
+          ["yürek", "yürek"],
+          ["karşılık verdi", "karşılık vermek"],
+          ["heyecanla, ürpererek", "heyecan verici biçimde"],
+          ["-e"],
+          ["bu"],
+          ["yeni, alışılmadık", "yeni, alışılmadık"],
+          ["ruh hâli", "ruh hâli"]
+        ],
+        "units": ["bir anda", "-e karşılık vermek"]
+      },
+      {
+        "text": "Ani ve güçlü bir dürtü onu umutsuz kaderiyle savaşmaya itti.",
+        "words": [
+          ["bir"],
+          ["anlık, ani", "anlık"],
+          ["ve"],
+          ["güçlü", "güçlü"],
+          ["dürtü", "dürtü"],
+          ["itti, yöneltti", "harekete geçirmek"],
+          ["onu (erkek), ona"],
+          ["(mastar eki: -mek)"],
+          ["savaşmak", "savaşmak"],
+          ["ile"],
+          ["onun (erkek), kendi"],
+          ["umutsuz", "umutsuz"],
+          ["kader", "kader"]
+        ]
+      },
+      {
+        "text": "Kendini bataklıktan çekip çıkaracak, yeniden adam olacak, içini ele geçirmiş kötülüğü yenecekti.",
+        "words": [
+          ["o (erkek)"],
+          ["(would pull: çekecekti)"],
+          ["çekmek", "çekmek"],
+          ["kendini"],
+          ["(out of: -den dışarı)"],
+          ["(out of: -den dışarı)"],
+          ["(belirli tanımlık)"],
+          ["bataklık, çamur", "bataklık, çamur"],
+          ["o (erkek)"],
+          ["(would make: yapacaktı)"],
+          ["yapmak", "yapmak"],
+          ["bir"],
+          ["adam", "adam"],
+          ["-den"],
+          ["kendisi, kendinden"],
+          ["yeniden", "yeniden"],
+          ["o (erkek)"],
+          ["(would conquer: yenecekti)"],
+          ["yenmek", "yenmek"],
+          ["(belirli tanımlık)"],
+          ["kötülük", "kötülük"],
+          ["(bağlaç: -en)"],
+          ["(had taken: almıştı)"],
+          ["(taken possession of: ele geçirmiş)", "almak"],
+          ["(taken possession of: ele geçirmiş)", "sahiplik"],
+          ["(taken possession of: ele geçirmiş)"],
+          ["onu (erkek), ona"]
+        ],
+        "units": [
+          "çekecekti (geçmişten bakınca gelecek)",
+          "-den çekip çıkarmak",
+          "yapacaktı (geçmişten bakınca gelecek)",
+          "adam etmek",
+          "yenecekti (geçmişten bakınca gelecek)",
+          "almıştı (daha önce olmuş)",
+          "-i ele geçirmek"
+        ]
+      },
+      {
+        "text": "Vakit vardı; henüz sayılır ölçüde gençti; eski ateşli emellerini diriltecek ve hiç sendelemeden peşlerinden gidecekti.",
+        "words": [
+          ["(there was: vardı)"],
+          ["vardı", "olmak, bulunmak"],
+          ["vakit", "vakit"],
+          ["o (erkek)"],
+          ["-ydi", "olmak"],
+          ["oldukça, nispeten", "nispeten"],
+          ["genç", "genç"],
+          ["henüz, hâlâ", "henüz, hâlâ"],
+          ["o (erkek)"],
+          ["(would resurrect: diriltecekti)"],
+          ["diriltmek", "diriltmek"],
+          ["onun (erkek), kendi"],
+          ["eski", "eski"],
+          ["ateşli, istekli", "istekli"],
+          ["emeller", "emel"],
+          ["ve"],
+          ["peşinden gitmek", "peşinden gitmek"],
+          ["onları, onların"],
+          ["-meden"],
+          ["sendeleme, duraksama", "sendelemek, duraksamak"]
+        ],
+        "units": ["diriltecekti (geçmişten bakınca gelecek)", "sendelemeden (-meden, -madan)"]
+      },
+      {
+        "text": "O ağırbaşlı ama tatlı org sesleri içinde bir devrim başlatmıştı.",
+        "words": [
+          ["o, şu"],
+          ["ağırbaşlı, ciddi", "ağırbaşlı"],
+          ["ama"],
+          ["tatlı", "tatlı"],
+          ["org", "org"],
+          ["notalar, sesler", "nota"],
+          ["(had set up: başlatmıştı)"],
+          ["(set up: başlatmış)", "kurmak"],
+          ["(set up: başlatmış)"],
+          ["bir"],
+          ["devrim", "devrim"],
+          ["-de, içinde"],
+          ["o (onun içinde)"]
+        ],
+        "units": ["-mıştı (daha önce olmuş)", "başlatmak, yol açmak"]
+      },
+      {
+        "text": "Yarın şehrin uğultulu iş merkezine gidip iş bulacaktı.",
+        "words": [
+          ["yarın", "yarın"],
+          ["o (erkek)"],
+          ["(would go: gidecekti)"],
+          ["gitmek", "gitmek"],
+          ["-e, içine"],
+          ["(belirli tanımlık)"],
+          ["uğultulu, gürüldeyen", "gürüldeyen"],
+          ["şehir merkezindeki", "şehir merkezindeki"],
+          ["semt, bölge", "bölge"],
+          ["ve"],
+          ["bulmak", "bulmak"],
+          ["iş", "iş"]
+        ],
+        "units": ["gidecekti (geçmişten bakınca gelecek)", "iş bulmak"]
+      },
+      {
+        "text": "Bir kürk ithalatçısı bir zamanlar ona arabacılık işi önermişti.",
+        "words": [
+          ["bir"],
+          ["kürk", "kürk"],
+          ["ithalatçı", "ithalatçı"],
+          ["(had offered: önermişti)"],
+          ["bir zamanlar", "bir zamanlar"],
+          ["önermiş", "önermek"],
+          ["onu (erkek), ona"],
+          ["bir"],
+          ["iş, yer", "iş, görev"],
+          ["olarak"],
+          ["arabacı, sürücü", "sürücü"]
+        ],
+        "units": ["önermişti (daha önce olmuş)"]
+      },
+      {
+        "text": "Yarın onu bulup bu işi isteyecekti.",
+        "words": [
+          ["o (erkek)"],
+          ["(would find: bulacaktı)"],
+          ["bulmak", "bulmak"],
+          ["onu (erkek), ona"],
+          ["yarın", "yarın"],
+          ["ve"],
+          ["istemek", "istemek"],
+          ["(ask for: istemek)"],
+          ["(belirli tanımlık)"],
+          ["iş, görev", "iş, görev"]
+        ],
+        "units": ["bulacaktı (geçmişten bakınca gelecek)", "istemek, talep etmek"]
+      },
+      {
+        "text": "Bu dünyada adı sanı olan biri olacaktı.",
+        "words": [
+          ["o (erkek)"],
+          ["(would be: olacaktı)"],
+          ["olmak", "olmak"],
+          ["önemli biri"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["dünya", "dünya"]
+        ],
+        "units": ["olacaktı (geçmişten bakınca gelecek)", "adı sanı olan, önemli biri olmak"]
+      },
+      {
+        "text": "O artık...",
+        "words": [["o (erkek)"], ["-ecekti (cümle yarım kalıyor)"]]
+      }
+    ],
+    [
+      {
+        "text": "Soapy kolunda bir el hissetti.",
+        "words": [
+          ["Soapy (erkek adı)"],
+          ["hissetti", "hissetmek"],
+          ["bir"],
+          ["el", "el"],
+          ["konmuş, konduğunu", "koymak"],
+          ["üzerine"],
+          ["onun (erkek), kendi"],
+          ["kol", "kol"]
+        ]
+      },
+      {
+        "text": "Hızla dönünce bir polisin geniş yüzüyle karşılaştı.",
+        "words": [
+          ["o (erkek)"],
+          ["baktı", "bakmak"],
+          ["hızla", "hızla"],
+          ["arkasına, çevresine", "çevresine"],
+          ["-e, içine"],
+          ["(belirli tanımlık)"],
+          ["geniş", "geniş"],
+          ["yüz", "yüz"],
+          ["-in"],
+          ["bir"],
+          ["polis", "polis memuru"]
+        ],
+        "units": ["dönüp bakmak"]
+      }
+    ],
+    [
+      {
+        "text": "“Burada ne yapıyorsunuz?” diye sordu polis memuru.",
+        "words": [
+          ["ne"],
+          ["(are you doing: yapıyorsunuz)"],
+          ["siz"],
+          ["(doing): yapıyor", "yapmak"],
+          ["burada", "burada"],
+          ["sordu", "sormak"],
+          ["(belirli tanımlık)"],
+          ["polis memuru", "polis memuru"]
+        ],
+        "units": ["yapıyorsunuz (şu anda süren eylem)"]
+      }
+    ],
+    [
+      {
+        "text": "“Hiç,” dedi Soapy.",
+        "words": [["(nothing): hiç, hiçbir şey"], ["dedi", "demek"], ["Soapy (erkek adı)"]]
+      }
+    ],
+    [
+      {
+        "text": "“Öyleyse benimle gelin,” dedi polis.",
+        "words": [
+          ["öyleyse", "öyleyse"],
+          ["(come along: benimle gelin)", "gelmek"],
+          ["(come along: benimle gelin)"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis memuru"]
+        ],
+        "units": ["birlikte gelmek"]
+      }
+    ],
+    [
+      {
+        "text": "Ertesi sabah polis mahkemesinde sulh hâkimi, “Ada’da üç ay,” dedi.",
+        "words": [
+          ["üç"],
+          ["ay", "ay"],
+          ["-de, üzerinde"],
+          ["(belirli tanımlık)"],
+          ["Ada (Blackwell adasındaki hapishane)"],
+          ["dedi", "demek"],
+          ["(belirli tanımlık)"],
+          ["sulh hâkimi", "sulh hâkimi"],
+          ["-de, içinde"],
+          ["(belirli tanımlık)"],
+          ["polis", "polis"],
+          ["mahkeme", "mahkeme"],
+          ["(belirli tanımlık)"],
+          ["ertesi", "sonraki, ertesi"],
+          ["sabah", "sabah"]
+        ],
+        "units": ["polis mahkemesi (küçük suçlara bakan)"]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" width="600" height="870">
+  <rect width="600" height="870" fill="#1F3B3D"/>
+  <rect x="22" y="22" width="556" height="826" fill="none" stroke="#C9A455" stroke-width="2"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#F2E7CD">
+    <text x="300" y="128" font-size="70">The Gift</text>
+    <text x="300" y="206" font-size="70">of the Magi</text>
+    <text x="300" y="258" font-size="32" font-style="italic" fill="#C9A455">and Other Stories</text>
+  </g>
+
+  <!-- chain: from the watch's bow round the watch and away under the comb -->
+  <path d="M 450 440 C 478 384, 546 404, 544 500 C 542 600, 516 692, 400 708 C 300 722, 200 684, 100 700"
+        fill="none" stroke="#C9A455" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 9"/>
+  <rect x="82" y="668" width="12" height="62" rx="6" fill="#C9A455" transform="rotate(8 88 699)"/>
+
+  <!-- comb -->
+  <g transform="translate(190 425) rotate(-12) scale(1.12)">
+    <g fill="#B4572F">
+      <rect x="-84" y="0" width="14" height="170" rx="7"/>
+      <rect x="-58" y="0" width="12" height="176" rx="6"/>
+      <rect x="-34" y="0" width="12" height="180" rx="6"/>
+      <rect x="-6" y="0" width="12" height="182" rx="6"/>
+      <rect x="22" y="0" width="12" height="180" rx="6"/>
+      <rect x="46" y="0" width="12" height="176" rx="6"/>
+      <rect x="70" y="0" width="14" height="170" rx="7"/>
+      <path d="M -84 20 L -84 -10 C -84 -80, 84 -80, 84 -10 L 84 20 Z"/>
+    </g>
+    <path d="M -66 -8 C -60 -56, 60 -56, 66 -8" fill="none" stroke="#7C3518" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#F2E7CD">
+      <circle cx="-44" cy="-22" r="5"/>
+      <circle cx="-16" cy="-34" r="5"/>
+      <circle cx="16" cy="-34" r="5"/>
+      <circle cx="44" cy="-22" r="5"/>
+    </g>
+  </g>
+
+  <!-- watch -->
+  <g transform="translate(420 560) rotate(8)">
+    <circle cx="0" cy="-114" r="17" fill="none" stroke="#C9A455" stroke-width="8"/>
+    <rect x="-13" y="-102" width="26" height="22" rx="4" fill="#C9A455"/>
+    <circle r="88" fill="#C9A455"/>
+    <circle r="70" fill="#F2E7CD"/>
+    <g stroke="#1F3B3D" stroke-width="4" stroke-linecap="round">
+      <line x1="0" y1="-60" x2="0" y2="-50"/>
+      <line x1="60" y1="0" x2="50" y2="0"/>
+      <line x1="0" y1="60" x2="0" y2="50"/>
+      <line x1="-60" y1="0" x2="-50" y2="0"/>
+    </g>
+    <g stroke="#1F3B3D" stroke-linecap="round">
+      <line x1="0" y1="0" x2="-26" y2="-26" stroke-width="7"/>
+      <line x1="0" y1="0" x2="10" y2="-48" stroke-width="5"/>
+    </g>
+    <circle r="6" fill="#1F3B3D"/>
+  </g>
+
+  <text x="300" y="800" font-family="Georgia, 'Times New Roman', serif" font-size="44" text-anchor="middle" fill="#F2E7CD" letter-spacing="3">O. HENRY</text>
+</svg>
