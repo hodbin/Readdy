@@ -24,7 +24,8 @@ import {
 import { SHOW_DRAFTS, visibleTextsByLevel } from '@/content';
 import { suggest, type Profile } from '@/content/profile';
 import { TOPIC_PICTURES } from '@/content/topicPictures';
-import { MUSEUM_TOPICS } from '../../../content/museum';
+import { BRAND_TOPICS } from '../../../content/brand';
+import { museumPicture } from '../../../content/museum';
 import {
   NO_FILTER,
   READ_STATES,
@@ -65,7 +66,7 @@ import { dateLocale } from '@/i18n/locale';
 
 export default function TextsScreen() {
   const { colors, styles } = useThemed(makeStyles);
-  const museum = useTheme().design === 'museum';
+  const { design } = useTheme();
   const { t } = useTranslation();
   const db = useDb();
   const [savedCounts, setSavedCounts] = useState<Record<string, number>>({});
@@ -471,8 +472,16 @@ export default function TextsScreen() {
                 android_ripple={{ color: colors.border }}
               >
                 <Image
-                  source={(museum ? MUSEUM_TOPICS : TOPIC_PICTURES)[item.topic ?? 'story']}
-                  style={[styles.picture, museum && styles.arch]}
+                  source={
+                    design === 'museum'
+                      ? museumPicture(item.topic ?? 'story', item.id)
+                      : (design === 'brand' ? BRAND_TOPICS : TOPIC_PICTURES)[item.topic ?? 'story']
+                  }
+                  style={[
+                    styles.picture,
+                    design === 'museum' && styles.arch,
+                    design === 'brand' && styles.square,
+                  ]}
                 />
                 <View style={styles.cardBody}>
                   <View style={styles.cardHeader}>
@@ -555,6 +564,8 @@ const makeStyles = (colors: Palette) =>
       borderBottomColor: colors.border,
     },
     picture: { width: 52, height: 68, borderRadius: radius.sm },
+    // The brand design: a square photograph with sharp corners.
+    square: { width: 60, height: 60, borderRadius: 0 },
     // The museum design: a painting under an arch.
     arch: { borderTopLeftRadius: 26, borderTopRightRadius: 26 },
     cardBody: { flex: 1 },

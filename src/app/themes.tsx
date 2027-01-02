@@ -15,6 +15,7 @@ import {
 } from '@/components/theme';
 import { DESIGNS } from '@/db/designStore';
 import { BOOK_FILES } from '../../content/books';
+import { BRAND_TOPICS } from '../../content/brand';
 import { MUSEUM_HERO } from '../../content/museum';
 
 /**
@@ -45,6 +46,8 @@ export default function ThemesScreen() {
           <View style={styles.line}>
             {one === 'museum' ? (
               <Image source={MUSEUM_HERO} style={styles.picture} />
+            ) : one === 'brand' ? (
+              <Image source={BRAND_TOPICS.geography} style={styles.photo} />
             ) : (
               <BookCover
                 title={sample.title}
@@ -86,6 +89,7 @@ const makeStyles = (colors: Palette) =>
       borderTopRightRadius: 32,
       borderRadius: 4,
     },
+    photo: { width: 64, height: 93 },
     body: { flex: 1 },
     label: { marginTop: 0, marginBottom: 2, fontSize: 11 },
     title: { fontFamily: readingFont, fontSize: 19, lineHeight: 25, color: colors.text },

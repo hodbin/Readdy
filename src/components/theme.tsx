@@ -265,6 +265,35 @@ const museum: Palette = {
   glassBar: 'rgba(239, 231, 216, 0.62)',
 };
 
+/**
+ * The light look of the brand design: a beige wall, cream cards and
+ * brown-black ink, which is its accent too. No gold.
+ */
+const brand: Palette = {
+  ...light,
+  background: '#E4DBCF',
+  surface: '#F1ECE4',
+  inset: '#D9CEBF',
+  text: '#2B2623',
+  muted: '#5A5046',
+  border: '#CDBFAE',
+  sheetEdge: '#CDBFAE',
+  primary: '#2B2623',
+  onPrimary: '#F1ECE4',
+  selected: '#CDBFAE',
+  selectedCard: '#DCD2C4',
+  badge: '#D9CEBF',
+  glass: 'rgba(241, 236, 228, 0.92)',
+  glassEdge: 'rgba(250, 247, 242, 0.9)',
+  glassBar: 'rgba(228, 219, 207, 0.62)',
+};
+
+/** The light looks of the designs that have one of their own. */
+const DESIGN_LIGHT: Partial<Record<Design, Palette>> = { museum, brand };
+
+/** The panel beside the photograph in the brand design's book box, with its ink: the same in every look. */
+export const brandPanel = { ground: '#C9B8A4', ink: '#2B2623', quiet: '#5D5146' };
+
 /** The type and the shade over the painting at the head of the museum design's home tab. */
 export const museumHero = {
   ink: '#F6ECD8',
@@ -391,7 +420,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const look: Look =
       preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
     return {
-      colors: design === 'museum' && look === 'light' ? museum : palettes[look],
+      colors: (look === 'light' ? DESIGN_LIGHT[design] : undefined) ?? palettes[look],
       dark: !LIGHT_LOOKS.includes(look),
       preference,
       setPreference,

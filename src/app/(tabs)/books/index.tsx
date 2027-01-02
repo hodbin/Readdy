@@ -59,7 +59,8 @@ export default function BooksScreen() {
     }, [db]),
   );
 
-  const museum = useTheme().design === 'museum';
+  // A design with covers of its own shows them three in a row.
+  const museum = useTheme().design !== 'classic';
   /** The list's width, for the size of a ticket. */
   const [width, setWidth] = useState(0);
 

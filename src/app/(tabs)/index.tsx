@@ -22,6 +22,7 @@ import { SectionLabel } from '@/components/SectionLabel';
 import { TextLink } from '@/components/TextLink';
 import {
   boxLook,
+  brandPanel,
   museumHero,
   readingFont,
   spacing,
@@ -29,6 +30,8 @@ import {
   useThemed,
   type Palette,
 } from '@/components/theme';
+import { BRAND_COVERS } from '../../../content/brand';
+import { caps } from '@/i18n/caps';
 import { MUSEUM_HERO } from '../../../content/museum';
 import { SHOW_DRAFTS, findText, isVisible, visibleTextsByLevel } from '@/content';
 import { chaptersOf, findBook, visibleBooks } from '@/content/books';
@@ -227,6 +230,8 @@ export default function HomeScreen() {
       : { pathname: '/books/[id]', params: { id: book.book.id } };
 
   const bookBegun = book ? book.read > 0 || book.openedAt !== null : false;
+  const brandPhoto =
+    design === 'brand' && book && book.book.own === null ? BRAND_COVERS[book.book.id] : undefined;
   const openBook = () => {
     if (!book) return;
     if (bookBegun && book.next) {
@@ -284,7 +289,36 @@ export default function HomeScreen() {
               />
             </Pressable>
           </View>
-          {book && (
+          {book && brandPhoto !== undefined && (
+            // The brand design: the book's name on a beige panel beside its photograph.
+            <View style={[styles.box, styles.split]}>
+              <Pressable style={styles.splitText} onPress={openBook} accessibilityRole="button">
+                <Text style={styles.splitLabel}>
+                  {caps(t(bookBegun ? 'home.bookGoOn' : 'home.book'))}
+                </Text>
+                <Text style={[styles.splitTitle, { fontFamily: display }]} numberOfLines={3}>
+                  {book.book.title.replace(/ and Other (Tales|Stories)$/, '').toUpperCase()}
+                </Text>
+                <Text style={styles.splitAuthor} numberOfLines={1}>
+                  {book.book.author}
+                </Text>
+                <Text style={styles.splitMeta}>
+                  {book.read > 0
+                    ? t('home.bookProgress', { read: book.read, all: book.book.chapters.length })
+                    : t('texts.chapters', { n: book.book.chapters.length })}
+                </Text>
+                <View style={styles.splitFoot}>
+                  <Button
+                    compact
+                    label={t(bookBegun ? 'home.continue' : 'home.openBook')}
+                    onPress={openBook}
+                  />
+                </View>
+              </Pressable>
+              <Image source={brandPhoto} style={styles.splitPhoto} resizeMode="cover" />
+            </View>
+          )}
+          {book && brandPhoto === undefined && (
             <View style={styles.box}>
               <Link href={bookHref} asChild>
                 <Pressable
@@ -503,6 +537,32 @@ const makeStyles = (colors: Palette) =>
     scene: { flex: 1, backgroundColor: colors.background },
     status: { position: 'absolute', top: 0, left: 0, right: 0 },
     bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.xs },
+    split: {
+      flexDirection: 'row',
+      padding: 0,
+      overflow: 'hidden',
+      borderRadius: 6,
+      backgroundColor: brandPanel.ground,
+    },
+    splitText: { flex: 1, padding: spacing.md, paddingRight: spacing.sm },
+    splitLabel: { fontSize: 10, letterSpacing: 2.4, color: brandPanel.quiet },
+    splitTitle: {
+      marginTop: spacing.md - 4,
+      fontSize: 27,
+      lineHeight: 29,
+      letterSpacing: 0.8,
+      color: brandPanel.ink,
+    },
+    splitAuthor: {
+      marginTop: 2,
+      fontFamily: readingFont,
+      fontStyle: 'italic',
+      fontSize: 16,
+      color: brandPanel.quiet,
+    },
+    splitMeta: { marginTop: spacing.md, fontSize: 13, color: brandPanel.quiet },
+    splitFoot: { alignItems: 'flex-start', marginTop: spacing.sm },
+    splitPhoto: { width: '44%', height: '100%', minHeight: 220 },
     hero: { position: 'absolute', top: 0, left: 0, right: 0, height: HERO },
     heroPicture: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
     // The first box lies over the foot of the painting.

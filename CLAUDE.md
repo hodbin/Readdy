@@ -1030,6 +1030,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   in the browser (light look: themes screen, home, books, a book, texts);
   not the dark looks, not on the phone (the gradient over the painting
   and the dotted line may differ on Android).
+  Later the same day: a topic has three to five paintings and a text
+  takes one by its id (`museumPicture`; the owner found the seven
+  repeated too often), 33 files, about 950 KB. **"Brand"** is the third
+  design (chosen from the eleventh drawn proposal): in the light look
+  beige, cream cards and brown-black ink as the accent, no gold (`brand`
+  in `theme.tsx`); a book's cover is a square photograph over its number,
+  the title in capitals and the author in italics, on cream, beige or
+  brown (`CARDS` in `BookCover`); the home tab's book box is the title on
+  a beige panel beside the photograph (`brandPanel`, `split`); a text's
+  row has a square photograph of its topic (one a topic, so they repeat).
+  The photographs are nineteenth-century ones from the same museum's open
+  collection, cut square and toned brown (`content/brand/`, 16 files,
+  about 550 KB, `SOURCES.md`; the same note on the policy page holds).
+  Not built from the proposal: numbered rows and capitals in the texts
+  list, underlined filters, sharp corners on the other boxes, the day in
+  capitals with an italic weekday. A design with covers of its own shows
+  the books three in a row. Seen in the browser (light look), not on the
+  phone.
 - **Highlighter and notes** (asked by the owner 2027-01-02, apart from
   the saved words and the translations): the rail's brush takes the pen
   and shows a bar of its own at the lower left (four colours, the list

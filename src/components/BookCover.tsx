@@ -1,6 +1,7 @@
 import { Image, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 
 import { COVER_LABEL, COVER_LABEL_INK, coverInk, coverTone, seedOf } from './coverTones';
+import { BRAND_COVERS } from '../../content/brand';
 import { MUSEUM_COVERS } from '../../content/museum';
 import { useDisplayFont } from './displayFont';
 import { readingFont, useTheme, useThemed, type Palette } from './theme';
@@ -34,6 +35,65 @@ export function BookCover({
   const { design } = useTheme();
   const display = useDisplayFont();
   const unit = width / 120;
+  const photo = design === 'brand' && book !== undefined ? BRAND_COVERS[book] : undefined;
+  if (photo !== undefined && book !== undefined) {
+    // The brand design: a photograph over the title, on cream, beige or brown.
+    const number = Object.keys(BRAND_COVERS).indexOf(book);
+    const [ground, ink] = CARDS[number % CARDS.length];
+    const small = width < 100;
+    const short = title
+      .replace(/ and Other (Tales|Stories)$/, '')
+      .replace(/^The Adventures of /, '')
+      .toUpperCase();
+    return (
+      <View
+        style={[
+          styles.card,
+          { width, height: width * 1.45, backgroundColor: ground, padding: 6 * unit },
+        ]}
+        accessibilityLabel={`${title}, ${author}`}
+      >
+        <Image source={photo} style={styles.painting} />
+        {!small && (
+          <Text
+            style={[
+              styles.cardNote,
+              { color: ink, fontSize: 5.4 * unit, letterSpacing: 1.2 * unit, marginTop: 6 * unit },
+            ]}
+            allowFontScaling={false}
+          >
+            {`Nº ${String(number + 1).padStart(2, '0')}`}
+          </Text>
+        )}
+        <Text
+          style={{
+            color: ink,
+            fontFamily: display,
+            fontSize: (small ? 11 : 11.5) * unit,
+            lineHeight: (small ? 12.5 : 12.5) * unit,
+            letterSpacing: 0.4 * unit,
+            marginTop: (small ? 5 : 2) * unit,
+            height: (small ? 25 : 25) * unit,
+          }}
+          numberOfLines={2}
+          adjustsFontSizeToFit
+          minimumFontScale={0.7}
+          allowFontScaling={false}
+        >
+          {short}
+        </Text>
+        {!small && (
+          <Text
+            style={[styles.cardAuthor, { color: ink, fontSize: 8.5 * unit, marginTop: 2 * unit }]}
+            numberOfLines={1}
+            allowFontScaling={false}
+          >
+            {author}
+          </Text>
+        )}
+      </View>
+    );
+  }
   const painting = design === 'museum' && book !== undefined ? MUSEUM_COVERS[book] : undefined;
   if (painting !== undefined && book !== undefined) {
     // The museum design: a ticket with a painting, in one of five grounds.
@@ -193,6 +253,13 @@ const TICKETS = [
   ['#2F2A24', '#EAD9B4'],
 ] as const;
 
+// The grounds of the brand design's covers with their ink: cream, beige, brown-black.
+const CARDS = [
+  ['#F1ECE4', '#2B2623'],
+  ['#C9B8A4', '#2B2623'],
+  ['#3A322C', '#EFE6D9'],
+] as const;
+
 // A tile of fine grain, laid over the cover's colour like the weave of cloth.
 const CLOTH = require('../../assets/cover-cloth.png') as ImageSourcePropType;
 
@@ -211,6 +278,9 @@ const makeStyles = (colors: Palette) =>
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
     },
+    card: { boxShadow: `0 6 12 -6 ${colors.shade}` },
+    cardNote: { opacity: 0.7 },
+    cardAuthor: { fontFamily: readingFont, fontStyle: 'italic', opacity: 0.75 },
     ticket: { boxShadow: `0 6 12 -6 ${colors.shade}` },
     painting: { flex: 1, width: '100%' },
     ticketLine: { flexDirection: 'row', alignItems: 'center', gap: 4 },
