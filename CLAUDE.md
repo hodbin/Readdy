@@ -1062,9 +1062,15 @@ docs/checklists/ step-by-step lists for first-time tasks
   home tab's boxes, and a black tab bar with round ends that stands
   clear of the edges (`mono` of the theme: the classic design in the
   light look; the bar stays in the flow, nothing scrolls under it). The
-  museum and brand palettes keep their own edge and shadow. The app's
-  books keep their covers. A book without a picture has, in the classic
-  design, a plain binding: dark or light grey in turn, a black spine, a
+  museum and brand palettes keep their own edge and shadow. The nine
+  covers of the app's books are new (the owner gave a reference picture:
+  white paper with the title, a photograph with a torn upper edge under
+  it): the title in EB Garamond bold, a short rule, the author, the
+  book's number, and a grey photograph that fits the book, from the Met's
+  open collection (`content/books/covers/<id>.jpg`, `SOURCES.md` there;
+  drawn by a script that stayed in the scratchpad; the `.svg` files are
+  the series before). A new book needs such a cover. A book without a
+  picture has, in the classic design, a plain binding: dark or light grey in turn, a black spine, a
   white label with the title and the author (`BINDINGS` in `BookCover`;
   the cloth binding in twenty colours stays for the other designs). The
   other four looks are unchanged. Seen in the browser (five tabs, light
