@@ -608,12 +608,14 @@
     "names": {
       "classic": "Readdy",
       "museum": "Museum",
-      "brand": "Brand"
+      "brand": "Brand",
+      "nature": "Nature"
     },
     "about": {
       "classic": "Plain paper, ink and gold.",
       "museum": "Paintings by old masters, book covers as tickets, the colour of a gallery wall.",
-      "brand": "Sepia photographs, fine titles in capitals, beige cards."
+      "brand": "Sepia photographs, fine titles in capitals, beige cards.",
+      "nature": "A sunlit forest, cream boxes, dark green; landscape paintings on the covers."
     },
     "chosen": "Chosen",
     "choose": "Choose this theme",

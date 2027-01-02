@@ -608,12 +608,14 @@
     "names": {
       "classic": "Readdy",
       "museum": "Müze",
-      "brand": "Brand"
+      "brand": "Brand",
+      "nature": "Nature"
     },
     "about": {
       "classic": "Sade kâğıt, mürekkep ve altın.",
       "museum": "Eski ustaların tabloları, bilet biçiminde kitap kapakları, galeri duvarı rengi.",
-      "brand": "Sepya fotoğraflar, ince büyük harfli başlıklar, bej kartlar."
+      "brand": "Sepya fotoğraflar, ince büyük harfli başlıklar, bej kartlar.",
+      "nature": "Güneşli bir orman, krem kutular, koyu yeşil; kapaklarda manzara tabloları."
     },
     "chosen": "Seçili",
     "choose": "Bu temayı seç",

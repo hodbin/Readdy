@@ -17,6 +17,7 @@ import { DESIGNS } from '@/db/designStore';
 import { BOOK_FILES } from '../../content/books';
 import { BRAND_TOPICS } from '../../content/brand';
 import { MUSEUM_HERO } from '../../content/museum';
+import { NATURE_FOREST } from '../../content/nature';
 
 /**
  * The designs of the whole app (the owner, 2027-01-02): each a box with a
@@ -46,6 +47,8 @@ export default function ThemesScreen() {
           <View style={styles.line}>
             {one === 'museum' ? (
               <Image source={MUSEUM_HERO} style={styles.picture} />
+            ) : one === 'nature' ? (
+              <Image source={NATURE_FOREST} style={styles.picture} />
             ) : one === 'brand' ? (
               <Image source={BRAND_TOPICS.geography} style={styles.photo} />
             ) : (

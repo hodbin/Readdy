@@ -4,19 +4,29 @@ import { useTranslation } from 'react-i18next';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useRouter, type Href } from 'expo-router';
-import { Pressable, Text, View, type ColorValue } from 'react-native';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type ColorValue,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { columnStyle, useGutter } from '@/components/column';
 import { useDisplayFont } from '@/components/displayFont';
 import { mixHex } from '@/components/mix';
-import { museumHero, spacing, useTheme } from '@/components/theme';
+import { museumHero, natureForest, spacing, useTheme } from '@/components/theme';
 import { useDb } from '@/db/DbProvider';
 import { getProfile } from '@/db/profileStore';
 import { getReviewQueue } from '@/db/reviewCards';
 import { loadReviewSettings } from '@/db/reviewSettings';
 import { syncReminders } from '@/device/reminders';
 import { setDueCount, useDueCount } from '@/review/dueStore';
+
+import { NATURE_FOREST } from '../../../content/nature';
 
 /** How long one tab takes to fade into another. */
 const TAB_FADE_MS = 180;
@@ -28,13 +38,16 @@ const HEADER = 84;
 
 /** A tab's title: the app's name in small spaced capitals, the title large under it. */
 function TabTitle({ children }: { children: string }) {
-  const { colors } = useTheme();
+  const { colors, forest } = useTheme();
   const display = useDisplayFont();
+  const ink = forest ? natureForest.ink : colors.text;
   return (
     <View>
-      <Text style={{ fontSize: 10.5, letterSpacing: 3.2, color: colors.muted }}>READDY</Text>
+      <Text style={{ fontSize: 10.5, letterSpacing: 3.2, color: forest ? ink : colors.muted }}>
+        READDY
+      </Text>
       <Text
-        style={{ fontFamily: display, fontSize: 30, lineHeight: 38, color: colors.text }}
+        style={{ fontFamily: display, fontSize: 30, lineHeight: 38, color: ink }}
         numberOfLines={1}
         accessibilityRole="header"
       >
@@ -46,7 +59,7 @@ function TabTitle({ children }: { children: string }) {
 
 /** An icon in the header that opens another screen. */
 function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: string }) {
-  const { colors } = useTheme();
+  const { colors, forest } = useTheme();
   return (
     <Link href={href} asChild>
       <Pressable
@@ -55,20 +68,28 @@ function HeaderLink({ href, icon, label }: { href: Href; icon: IconName; label: 
         accessibilityLabel={label}
         style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md }}
       >
-        <Ionicons name={icon} size={22} color={colors.text} />
+        <Ionicons name={icon} size={22} color={forest ? natureForest.ink : colors.text} />
       </Pressable>
     </Link>
   );
 }
 
+/** In the nature design the page under a tab's header begins with round corners, this high. */
+const SHEET = 20;
+
 /** The height of the museum design's tab bar, with its arches. */
 const ARCHES = 74;
 
 export default function TabsLayout() {
-  const { colors, design, mono } = useTheme();
+  const { colors, design, mono, forest } = useTheme();
+  // A bar with round ends that stands clear of the screen's edges.
+  const floating = mono || forest;
+  const barColor = forest ? natureForest.bar : colors.text;
+  const barInk = forest ? natureForest.ink : colors.onPrimary;
   const museum = design === 'museum';
   const gutter = useGutter();
   const insets = useSafeAreaInsets();
+  const screen = useWindowDimensions();
   const { t } = useTranslation();
   const db = useDb();
   const dueCount = useDueCount();
@@ -109,7 +130,7 @@ export default function TabsLayout() {
 
   if (unasked) return null;
 
-  return (
+  const tabs = (
     <Tabs
       screenListeners={{ focus: refreshDue }}
       screenOptions={{
@@ -119,7 +140,50 @@ export default function TabsLayout() {
         // A tab fades into the next one (a trial, the owner 2026-12-31).
         animation: 'fade',
         transitionSpec: { animation: 'timing', config: { duration: TAB_FADE_MS } },
-        headerStyle: { backgroundColor: colors.background, height: insets.top + HEADER },
+        headerStyle: {
+          backgroundColor: forest ? 'transparent' : colors.background,
+          height: insets.top + HEADER + (forest ? SHEET : 0),
+        },
+        // The nature design: the header lies on the forest, and the page
+        // begins under it with round corners.
+        ...(forest && {
+          headerBackground: () => (
+            <View style={{ flex: 1, justifyContent: 'flex-end', overflow: 'hidden' }}>
+              {/* The same forest as behind the tabs, so that the two meet. */}
+              <Image
+                source={NATURE_FOREST}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: screen.height,
+                }}
+                resizeMode="cover"
+              />
+              <View
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: natureForest.shade,
+                }}
+              />
+              <View
+                style={{
+                  height: SHEET,
+                  backgroundColor: colors.background,
+                  borderTopLeftRadius: 24,
+                  borderTopRightRadius: 24,
+                }}
+              />
+            </View>
+          ),
+          headerTitleContainerStyle: { marginLeft: spacing.lg, paddingBottom: SHEET },
+          headerRightContainerStyle: { paddingRight: spacing.sm, paddingBottom: SHEET },
+        }),
         headerTintColor: colors.text,
         headerTitle: TabTitle,
         headerTitleAlign: 'left',
@@ -132,14 +196,14 @@ export default function TabsLayout() {
         // its header lies inside the column too.
         sceneStyle: [{ backgroundColor: colors.background }, columnStyle(gutter)],
         tabBarStyle: {
-          backgroundColor: colors.background,
+          backgroundColor: forest ? 'transparent' : colors.background,
           borderTopColor: colors.border,
           elevation: 0,
           ...(museum && { height: ARCHES + insets.bottom, paddingHorizontal: 4 }),
           // The main design's light look: a black bar with round ends that
           // stands clear of the screen's edges.
-          ...(mono && {
-            backgroundColor: colors.text,
+          ...(floating && {
+            backgroundColor: barColor,
             borderTopWidth: 0,
             height: 62,
             paddingBottom: 0,
@@ -164,14 +228,14 @@ export default function TabsLayout() {
           },
           tabBarActiveBackgroundColor: colors.text,
         }),
-        tabBarActiveTintColor: museum ? museumHero.gilt : mono ? colors.onPrimary : colors.primary,
+        tabBarActiveTintColor: museum ? museumHero.gilt : floating ? barInk : colors.primary,
         // On the black bar a tab that is not open is a grey between the bar and its lettering.
-        tabBarInactiveTintColor: mono ? mixHex(colors.text, colors.onPrimary, 0.55) : colors.muted,
+        tabBarInactiveTintColor: floating ? mixHex(barColor, barInk, 0.55) : colors.muted,
         tabBarLabelStyle: { fontSize: 12 },
         // Beside the icon, not on it.
         tabBarBadgeStyle: {
-          backgroundColor: mono ? colors.onPrimary : colors.primary,
-          color: mono ? colors.primary : colors.onPrimary,
+          backgroundColor: floating ? barInk : colors.primary,
+          color: floating ? barColor : colors.onPrimary,
           fontSize: 12,
           marginLeft: 8,
           marginTop: -2,
@@ -184,6 +248,8 @@ export default function TabsLayout() {
           title: t('tabs.home'),
           // The home tab draws its own bar, of glass over its page.
           headerShown: false,
+          // The nature design: the forest shows through the home tab's page.
+          ...(forest && { sceneStyle: [{ backgroundColor: 'transparent' }, columnStyle(gutter)] }),
           tabBarIcon: tabIcon('home-outline'),
         }}
       />
@@ -223,5 +289,25 @@ export default function TabsLayout() {
         }}
       />
     </Tabs>
+  );
+  if (!forest) return tabs;
+  // The nature design: a forest lies behind every tab, darker towards the foot.
+  return (
+    <View style={{ flex: 1, backgroundColor: natureForest.bar }}>
+      <Image
+        source={NATURE_FOREST}
+        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+        resizeMode="cover"
+      />
+      <View
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            backgroundImage: `linear-gradient(${natureForest.shade}, rgba(16, 24, 15, 0) 25%, ${natureForest.shade} 60%, ${natureForest.shadeLow})`,
+          },
+        ]}
+      />
+      {tabs}
+    </View>
   );
 }

@@ -3,6 +3,7 @@ import { Image, StyleSheet, Text, View, type ImageSourcePropType } from 'react-n
 import { COVER_LABEL, COVER_LABEL_INK, coverInk, coverTone, seedOf } from './coverTones';
 import { BRAND_COVERS } from '../../content/brand';
 import { MUSEUM_COVERS } from '../../content/museum';
+import { NATURE_COVERS } from '../../content/nature';
 import { useDisplayFont } from './displayFont';
 import { readingFont, useTheme, useThemed, type Palette } from './theme';
 
@@ -91,6 +92,58 @@ export function BookCover({
             {author}
           </Text>
         )}
+      </View>
+    );
+  }
+  const landscape = design === 'nature' && book !== undefined ? NATURE_COVERS[book] : undefined;
+  if (landscape !== undefined) {
+    // The nature design: a landscape over the whole cover, the title and the
+    // author on a cream label at its foot.
+    const small = width < 100;
+    return (
+      <View
+        style={[styles.card, styles.landscape, { width, height: width * 1.45 }]}
+        accessibilityLabel={`${title}, ${author}`}
+      >
+        <Image source={landscape} style={styles.landscapePicture} resizeMode="cover" />
+        <View
+          style={[
+            styles.landscapeLabel,
+            { left: 8 * unit, right: 8 * unit, bottom: 9 * unit, padding: 5 * unit },
+          ]}
+        >
+          <Text
+            style={{
+              color: LABEL_INK,
+              fontFamily: display,
+              fontSize: 9.5 * unit,
+              lineHeight: 11 * unit,
+              letterSpacing: 0.4 * unit,
+              textAlign: 'center',
+            }}
+            numberOfLines={3}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+            allowFontScaling={false}
+          >
+            {title.toUpperCase()}
+          </Text>
+          {!small && (
+            <Text
+              style={{
+                color: LABEL_INK,
+                fontSize: 5.6 * unit,
+                letterSpacing: 0.5 * unit,
+                marginTop: 4 * unit,
+                textAlign: 'center',
+              }}
+              numberOfLines={1}
+              allowFontScaling={false}
+            >
+              {author}
+            </Text>
+          )}
+        </View>
       </View>
     );
   }
@@ -306,6 +359,10 @@ const TICKETS = [
   ['#2F2A24', '#EAD9B4'],
 ] as const;
 
+// The label of the nature design's covers and its ink.
+const LABEL = '#F3EDDC';
+const LABEL_INK = '#1F2D1F';
+
 // The grounds of the brand design's covers with their ink: cream, beige, brown-black.
 const CARDS = [
   ['#F1ECE4', '#2B2623'],
@@ -333,6 +390,9 @@ const makeStyles = (colors: Palette) =>
     },
     card: { boxShadow: `0 6 12 -6 ${colors.shade}` },
     cardNote: { opacity: 0.7 },
+    landscape: { overflow: 'hidden', borderRadius: 4, backgroundColor: LABEL_INK },
+    landscapePicture: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+    landscapeLabel: { position: 'absolute', backgroundColor: LABEL },
     cardAuthor: { fontFamily: readingFont, fontStyle: 'italic', opacity: 0.75 },
     ticket: { boxShadow: `0 6 12 -6 ${colors.shade}` },
     painting: { flex: 1, width: '100%' },

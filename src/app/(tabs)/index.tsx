@@ -24,6 +24,7 @@ import {
   boxLook,
   brandPanel,
   museumHero,
+  natureForest,
   readingFont,
   spacing,
   useTheme,
@@ -92,7 +93,7 @@ interface Loaded {
  */
 export default function HomeScreen() {
   const { colors, styles } = useThemed(makeStyles);
-  const { design, mono } = useTheme();
+  const { design, mono, forest } = useTheme();
   const museum = design === 'museum';
   const { t } = useTranslation();
   const db = useDb();
@@ -243,8 +244,8 @@ export default function HomeScreen() {
 
   return (
     // The status bar's room is glass, and the boxes scroll under it.
-    <View style={styles.scene}>
-      <BlurTargetView ref={under} style={styles.scene}>
+    <View style={[styles.scene, forest && styles.clear]}>
+      <BlurTargetView ref={under} style={[styles.scene, forest && styles.clear]}>
         <ScrollView contentContainerStyle={[styles.screen, { paddingTop: insets.top }]}>
           {museum && (
             // The museum design: a painting at the head of the page, which
@@ -261,11 +262,18 @@ export default function HomeScreen() {
               />
             </View>
           )}
-          <View style={[styles.bar, museum && styles.barOnHero]}>
+          <View style={[styles.bar, museum && styles.barOnHero, forest && styles.barOnForest]}>
             <View style={styles.body}>
-              <Text style={[styles.brand, museum && styles.brandOnHero]}>READDY</Text>
+              <Text style={[styles.brand, museum && styles.brandOnHero, forest && styles.onForest]}>
+                READDY
+              </Text>
               <Text
-                style={[styles.day, { fontFamily: display }, museum && styles.onHero]}
+                style={[
+                  styles.day,
+                  { fontFamily: display },
+                  museum && styles.onHero,
+                  forest && styles.onForest,
+                ]}
                 numberOfLines={museum ? 2 : 1}
                 accessibilityRole="header"
               >
@@ -288,7 +296,7 @@ export default function HomeScreen() {
               <Ionicons
                 name="settings-outline"
                 size={22}
-                color={museum ? museumHero.ink : colors.text}
+                color={museum ? museumHero.ink : forest ? natureForest.ink : colors.text}
               />
             </Pressable>
           </View>
@@ -382,7 +390,7 @@ export default function HomeScreen() {
                   unstable_pressDelay={PRESS_DELAY}
                   android_ripple={{ color: colors.border }}
                 >
-                  <View style={[styles.sign, mono && styles.gone]}>
+                  <View style={[styles.sign, (mono || forest) && styles.gone]}>
                     <Ionicons name="book-outline" size={20} color={colors.text} />
                   </View>
                   <View style={styles.body}>
@@ -412,7 +420,7 @@ export default function HomeScreen() {
           )}
 
           <View style={[styles.box, styles.line]}>
-            <View style={[styles.sign, mono && styles.gone]}>
+            <View style={[styles.sign, (mono || forest) && styles.gone]}>
               <Ionicons
                 name={due > 0 || data.words === 0 ? 'layers-outline' : 'checkmark'}
                 size={20}
@@ -449,7 +457,7 @@ export default function HomeScreen() {
           {suggested.length > 0 && (
             <View style={styles.box}>
               <View style={styles.line}>
-                <View style={[styles.sign, mono && styles.gone]}>
+                <View style={[styles.sign, (mono || forest) && styles.gone]}>
                   <Ionicons name="sparkles-outline" size={20} color={colors.text} />
                 </View>
                 <SectionLabel style={[styles.label, styles.body]}>{t('home.forYou')}</SectionLabel>
@@ -483,7 +491,7 @@ export default function HomeScreen() {
 
           <View style={styles.box}>
             <View style={styles.line}>
-              <View style={[styles.sign, mono && styles.gone]}>
+              <View style={[styles.sign, (mono || forest) && styles.gone]}>
                 <Ionicons name="stats-chart-outline" size={20} color={colors.text} />
               </View>
               <SectionLabel style={[styles.label, styles.body]}>{t('home.week')}</SectionLabel>
@@ -506,7 +514,7 @@ export default function HomeScreen() {
             android_ripple={{ color: colors.border }}
             accessibilityRole="button"
           >
-            <View style={[styles.sign, mono && styles.gone]}>
+            <View style={[styles.sign, (mono || forest) && styles.gone]}>
               <Ionicons name="color-palette-outline" size={20} color={colors.text} />
             </View>
             <View style={styles.body}>
@@ -515,7 +523,7 @@ export default function HomeScreen() {
             </View>
             <Ionicons name="chevron-forward" size={16} color={colors.muted} />
           </Pressable>
-          <View style={styles.last}>
+          <View style={[styles.last, forest && styles.lastOnForest]}>
             <TextLink label={t('settings.title')} onPress={() => router.push('/settings')} />
           </View>
         </ScrollView>
@@ -538,6 +546,16 @@ const HERO = 300;
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     scene: { flex: 1, backgroundColor: colors.background },
+    // The nature design: the forest behind the tabs shows through the page.
+    clear: { backgroundColor: 'transparent' },
+    barOnForest: { height: 150, alignItems: 'flex-end', paddingBottom: spacing.md },
+    onForest: { color: natureForest.ink },
+    lastOnForest: {
+      alignSelf: 'center',
+      paddingHorizontal: spacing.lg,
+      borderRadius: 999,
+      backgroundColor: colors.glass,
+    },
     status: { position: 'absolute', top: 0, left: 0, right: 0 },
     bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.xs },
     split: {

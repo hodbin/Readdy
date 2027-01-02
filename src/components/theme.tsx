@@ -295,8 +295,42 @@ const brand: Palette = {
   glassBar: 'rgba(228, 219, 207, 0.62)',
 };
 
+/**
+ * The light look of the nature design: cream paper and a dark forest green
+ * as ink and accent. Behind its tabs lies a forest (`forest` of the theme).
+ */
+const nature: Palette = {
+  ...light,
+  shade: 'rgba(10, 20, 10, 0.35)',
+  badgeText: '#4C5A49',
+  backdrop: 'rgba(16, 24, 15, 0.5)',
+  background: '#EFE8D6',
+  surface: '#F6F1E3',
+  inset: '#E2DAC6',
+  text: '#1F2A1F',
+  muted: '#566052',
+  border: '#D5CDB8',
+  sheetEdge: '#D5CDB8',
+  primary: '#1F2D1F',
+  onPrimary: '#F3EDDC',
+  selected: '#D5CDB8',
+  selectedCard: '#E6DFCC',
+  badge: '#E2DAC6',
+  glass: 'rgba(243, 237, 220, 0.95)',
+  glassEdge: 'rgba(243, 237, 220, 0.95)',
+  glassBar: 'rgba(24, 36, 26, 0.45)',
+};
+
 /** The light looks of the designs that have one of their own. */
-const DESIGN_LIGHT: Partial<Record<Design, Palette>> = { museum, brand };
+const DESIGN_LIGHT: Partial<Record<Design, Palette>> = { museum, brand, nature };
+
+/** The nature design's forest: the type over it, its tab bar and the shade that lies on it. */
+export const natureForest = {
+  ink: '#F3EDDC',
+  bar: '#18241A',
+  shade: 'rgba(16, 24, 15, 0.2)',
+  shadeLow: 'rgba(18, 28, 18, 0.7)',
+};
 
 /** The panel beside the photograph in the brand design's book box, with its ink: the same in every look. */
 export const brandPanel = { ground: '#C9B8A4', ink: '#2B2623', quiet: '#5D5146' };
@@ -323,7 +357,7 @@ export const boxLook = (colors: Palette) =>
     borderWidth: 1,
     borderColor: colors.glassEdge,
     // The main design's light look has rounder boxes.
-    borderRadius: colors === light ? 24 : radius.box,
+    borderRadius: colors === light || colors === nature ? 24 : radius.box,
     backgroundColor: colors.glass,
     boxShadow: `0 8 18 -10 ${colors.shade}`,
   }) as const;
@@ -352,6 +386,8 @@ interface Theme {
   dark: boolean;
   /** The main design in its light look: black and white, with a tab bar of its own. */
   mono: boolean;
+  /** The nature design in its light look: a forest lies behind the tabs. */
+  forest: boolean;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
   /** The design of the whole app; pictures and shapes go by it. */
@@ -363,6 +399,7 @@ const ThemeContext = createContext<Theme>({
   colors: light,
   dark: false,
   mono: true,
+  forest: false,
   preference: 'system',
   setPreference: () => {},
   design: 'classic',
@@ -434,6 +471,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       colors: (look === 'light' ? DESIGN_LIGHT[design] : undefined) ?? palettes[look],
       dark: !LIGHT_LOOKS.includes(look),
       mono: design === 'classic' && look === 'light',
+      forest: design === 'nature' && look === 'light',
       preference,
       setPreference,
       design,

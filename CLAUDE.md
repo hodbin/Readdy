@@ -1006,7 +1006,7 @@ docs/checklists/ step-by-step lists for first-time tasks
   files to APK 1.10.0 is not known: `expo-font` is in that APK).
 - **Designs of the whole app** ("Temalar", asked by the owner
   2027-01-02, who means to have three or four and let the reader choose):
-  a design is apart from the five looks. `Design` (`classic`, `museum`) is
+  a design is apart from the five looks. `Design` (`classic`, `museum`, `brand`, `nature`) is
   kept with kv-store (`src/db/designStore.ts`) and handed out by the theme
   (`useTheme().design`, `setDesign`); a box at the end of the home tab
   leads to `src/app/themes.tsx`, where one is chosen. The first extra one
@@ -1053,6 +1053,24 @@ docs/checklists/ step-by-step lists for first-time tasks
   capitals with an italic weekday. A design with covers of its own shows
   the books three in a row. Seen in the browser (light look), not on the
   phone.
+  **"Nature"** is the fourth design (2027-01-02; the owner gave an example
+  picture after two drawn proposals were refused as stifling): in the
+  light look (`forest` of the theme) a forest lies behind the tabs
+  (`content/nature/forest.jpg`, drawn in `(tabs)/_layout.tsx` behind the
+  navigator and again in each tab's header, so that the two meet), the
+  home tab's page is clear over it with the day in cream, the other tabs
+  are a cream page that begins under the header with round corners, and
+  the tab bar is the floating one in dark green. Palette `nature` (cream,
+  dark green as ink and accent), `natureForest` for the type over the
+  forest. A book's cover is a landscape with the title on a cream label
+  (`NATURE_COVERS`; chosen as landscapes, not for the book's content), a
+  text's row has a landscape (`naturePicture`, only loosely by topic).
+  The pictures are paintings from the Met's open collection
+  (`content/nature/`, 27 pictures, about 1.2 MB, `SOURCES.md`; the same
+  note on the policy page holds); the owner's example picture is not
+  used. Seen in the browser (light look: home, texts, books); not the
+  review and words tabs closely, not the dark looks, not on the phone
+  (the gradient over the forest may not be drawn on Android).
   **The main design is black and white since 2027-01-02** (the owner
   chose it from drawn proposals, the fourth of the thirteenth sheet, and
   it replaces the cream and gold of "The look since 2027-01-02" in the
